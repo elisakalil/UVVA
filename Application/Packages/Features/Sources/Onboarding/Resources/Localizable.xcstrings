@@ -122,6 +122,16 @@
         }
       }
     },
+    "Closest to “%@”" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais próximos de “%@”"
+          }
+        }
+      }
+    },
     "Contacts" : {
       "localizations" : {
         "pt-BR" : {

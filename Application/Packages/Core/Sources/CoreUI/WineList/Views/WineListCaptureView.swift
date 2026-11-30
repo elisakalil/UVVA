@@ -3,18 +3,24 @@ import DesignSystem
 import PhotosUI
 import SwiftUI
 
-/// "Scan · Wine list" (WINELIST-R03): the camera behind a page-shaped frame of four corners, the shutter, and a pane
-/// of glass that counts the wines found. Each photo is one page: the wines add up until "Use this list".
+/// "Scan · Menu" (WINELIST-R03), drawn as the label's camera: a bar of two steps at the top (the photo, the
+/// reading), "Wine menu" and what it is for, and the camera behind the same rounded frame, the rest darkened. Under
+/// it, as the label's lines read, only what went wrong with the last page. A page read with wines goes straight on to
+/// the ones to order, with no button between; back from there, another photo adds its wines to the ones read.
 struct WineListCaptureView: View {
     var model: WineListUIModel
     var onCapture: (Data) -> Void
-    var onUseList: () -> Void
 
+    @Environment(\.reservesScanModes) private var reservesScanModes
     @State private var camera = LabelCamera()
     @State private var isTaking = false
     @State private var picked: PhotosPickerItem?
     @State private var flash = 0.0
     @State private var shots = 0
+    /// The frame on screen, to darken everything around it.
+    @State private var pageFrameRect: CGRect = .zero
+    /// The reading's segment, moving on while a page is read.
+    @State private var readingProgress = 0.0
 
     private var resources: WineListResourcesUIModel { model.resources }
     private var isBusy: Bool { isTaking || model.isReading }
@@ -23,20 +29,30 @@ struct WineListCaptureView: View {
         ZStack {
             NotePalette.cameraGround.ignoresSafeArea()
             background.ignoresSafeArea()
-            // A page is bright: held still while it is read, it steps back further, so the glass stays legible.
-            NotePalette.cameraGround.opacity(model.readingPhoto == nil ? 0.28 : 0.5)
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-                .animation(.easeOut(duration: 0.3), value: model.readingPhoto == nil)
-            VStack(spacing: 16) {
-                pageFrame
-                    .padding(.horizontal, 22)
-                    .padding(.top, 8)
-                panel
-                    .padding(.horizontal, 22)
+            dim.ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 0) {
+                progressBar
+                    .padding(.horizontal, 30)
+                    .padding(.top, 28)
+                header
+                    .padding(.horizontal, 30)
+                    .padding(.top, 22)
+                pageWindow
+                    .padding(.horizontal, 40)
+                    .padding(.top, 22)
+                status
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 44)
+                    .padding(.horizontal, 30)
+                Spacer(minLength: 8)
+                // The same foot as the label's, so the shutter and the modes over it stay put (WINELIST-R01).
+                if reservesScanModes {
+                    Color.clear.frame(height: ScanLayout.modesHeight)
+                }
                 foot
-                    .frame(height: 84)
-                    .padding(.bottom, 12)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: ScanLayout.footHeight)
+                    .padding(.bottom, ScanLayout.footBottom)
             }
             Color.white.opacity(flash).ignoresSafeArea().allowsHitTesting(false)
         }
@@ -46,6 +62,56 @@ struct WineListCaptureView: View {
         .sensoryFeedback(.success, trigger: model.wineCount) { old, new in new > old }
         .onAppear { camera.start() }
         .onDisappear { camera.stop() }
+        .onChange(of: model.isReading) { _, reading in
+            guard reading else { return }
+            // No stages to follow here: it moves on, slower as it gets close, and the end fills it.
+            readingProgress = 0
+            withAnimation(.easeOut(duration: 8)) { readingProgress = 0.9 }
+        }
+    }
+
+    // MARK: The two steps
+
+    /// The photo and the reading: the photo full once a page is taken, the reading as it goes, full once read.
+    private var progressBar: some View {
+        let hasPage = model.pagesRead > 0
+        return HStack(spacing: 6) {
+            segment(model.isReading || hasPage ? 1 : 0, isCurrent: !model.isReading)
+            segment(model.isReading ? readingProgress : hasPage ? 1 : 0, isCurrent: model.isReading)
+        }
+        .frame(height: 3)
+        .animation(.easeOut(duration: 0.3), value: hasPage)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(model.isReading ? resources.readingTitleText : resources.pageText(model.pagesRead + 1))
+    }
+
+    private func segment(_ fill: Double, isCurrent: Bool) -> some View {
+        Capsule()
+            .fill(UVVAColor.creamFill.opacity(isCurrent ? 0.3 : 0.14))
+            .overlay(alignment: .leading) {
+                GeometryReader { proxy in
+                    Capsule()
+                        .fill(UVVAColor.creamFill)
+                        .frame(width: proxy.size.width * fill)
+                }
+            }
+    }
+
+    // MARK: Title
+
+    /// As the label's camera: what this is, in a word or two, and what it is for.
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(resources.menuTitleText)
+                .font(UVVAFont.sans(26, .ultraLight))
+                .tracking(-0.4)
+                .accessibilityAddTraits(.isHeader)
+            Text(resources.menuSubtitleText)
+                .font(UVVAFont.sans(13))
+                .foregroundStyle(UVVAColor.creamFill.opacity(0.84))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Camera
@@ -63,15 +129,14 @@ struct WineListCaptureView: View {
             .allowsHitTesting(false)
     }
 
-    /// Four corners where the page goes; while it is read, the grape line sweeps it.
-    private var pageFrame: some View {
-        PageCorners()
-            .stroke(UVVAColor.creamFill, style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
+    /// The page's frame, as the label's: rounded, in cream, a page's shape; while it is read, the grape line sweeps
+    /// it.
+    private var pageWindow: some View {
+        RoundedRectangle(cornerRadius: 18)
+            .strokeBorder(UVVAColor.creamFill.opacity(0.9), lineWidth: 1)
             .overlay {
                 if model.isReading {
-                    CaptureScanSweep(color: UVVAColor.grape)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                        .transition(.opacity)
+                    CaptureScanSweep(color: UVVAColor.grape).transition(.opacity)
                 }
             }
             .overlay {
@@ -80,50 +145,39 @@ struct WineListCaptureView: View {
                 }
             }
             .animation(.easeOut(duration: 0.3), value: model.isReading)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .aspectRatio(310.0 / 430.0, contentMode: .fit)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { pageFrameRect = $0 }
+            .frame(maxWidth: .infinity)
     }
 
-    // MARK: The glass
-
-    private var panel: some View {
-        WineListGlassPanel {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    Text((model.isReading ? resources.readingTitleText : resources.pageText(model.pagesRead + 1)).uppercased())
-                        .font(UVVAFont.sans(10, .regular))
-                        .tracking(1.8)
-                    if model.isReading {
-                        ReadingDots()
-                    }
-                }
-                Text(model.captureTitle)
-                    .font(UVVAFont.sans(17))
-                    .contentTransition(.numericText(value: Double(model.wineCount)))
-                Text(model.captureBody)
-                    .font(UVVAFont.sans(12.5))
-                    .lineSpacing(3)
-                    .foregroundStyle(UVVAColor.creamFill.opacity(0.84))
-                    .fixedSize(horizontal: false, vertical: true)
-                if model.canUseList {
-                    Button(action: onUseList) {
-                        HStack {
-                            Text(resources.useListText.uppercased())
-                                .font(UVVAFont.sans(10, .semibold))
-                                .tracking(2.6)
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 13, weight: .light))
-                        }
-                        .padding(.top, 14)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .overlay(alignment: .top) { Rectangle().fill(UVVAColor.creamFill.opacity(0.14)).frame(height: 1) }
-                    .padding(.top, 6)
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
-                }
+    /// Everything outside the frame darkened, as on the label's camera.
+    private var dim: some View {
+        GeometryReader { proxy in
+            let origin = proxy.frame(in: .global).origin
+            let frame = pageFrameRect.offsetBy(dx: -origin.x, dy: -origin.y)
+            Path { path in
+                path.addRect(CGRect(origin: .zero, size: proxy.size).insetBy(dx: -100, dy: -100))
+                if frame != .zero { path.addRoundedRect(in: frame, cornerSize: CGSize(width: 18, height: 18)) }
             }
-            .animation(.easeOut(duration: 0.3), value: model.wineCount)
-            .animation(.easeOut(duration: 0.3), value: model.canUseList)
+            .fill(NotePalette.cameraGround.opacity(0.66), style: FillStyle(eoFill: true))
+        }
+        .allowsHitTesting(false)
+    }
+
+    // MARK: Under the frame
+
+    /// What went wrong with the last page; nothing while a page is read. A page with wines goes straight on to the
+    /// ones to order.
+    @ViewBuilder private var status: some View {
+        if !model.isReading, let message = model.pageMessage {
+            Text(message)
+                .font(UVVAFont.sans(12))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .opacity(0.8)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 12)
+                .transition(.opacity)
         }
     }
 
@@ -212,38 +266,4 @@ struct WineListCaptureView: View {
     }
 }
 
-/// The four corners of the page frame.
-private struct PageCorners: Shape {
-    var arm: CGFloat = 24
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        let corners: [(CGPoint, CGFloat, CGFloat)] = [
-            (CGPoint(x: rect.minX, y: rect.minY), 1, 1), (CGPoint(x: rect.maxX, y: rect.minY), -1, 1),
-            (CGPoint(x: rect.minX, y: rect.maxY), 1, -1), (CGPoint(x: rect.maxX, y: rect.maxY), -1, -1)
-        ]
-        for (point, dx, dy) in corners {
-            path.move(to: CGPoint(x: point.x, y: point.y + arm * dy))
-            path.addLine(to: point)
-            path.addLine(to: CGPoint(x: point.x + arm * dx, y: point.y))
-        }
-        return path
-    }
-}
-
-/// Three dots that breathe while the page is read.
-private struct ReadingDots: View {
-    var body: some View {
-        HStack(spacing: 3) {
-            ForEach(0..<3, id: \.self) { index in
-                Circle()
-                    .frame(width: 3, height: 3)
-                    .phaseAnimator([0.25, 1.0]) { dot, opacity in dot.opacity(opacity) } animation: { _ in
-                        .easeInOut(duration: 0.6).delay(Double(index) * 0.18)
-                    }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
 #endif

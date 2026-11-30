@@ -9,7 +9,9 @@ struct CertificationKeywordsTests {
         ("Chianti Classico D.O.C.G.", "Chianti Classico", "DOCG", .top),
         ("Appellation Margaux Contrôlée", "Margaux", "AOC", .protected),
         ("Rioja DOCa", "Rioja", "DOCa", .top),
-        ("Bourgogne Premier Cru", "Bourgogne", "Premier Cru", .top)
+        ("Bourgogne Premier Cru", "Bourgogne", "Premier Cru", .top),
+        ("Ribera del Duero DO", "Ribera del Duero", "DO", .protected),
+        ("Colchagua Valley DO", "Colchagua Valley", "DO", .protected)
     ])
     func CELLAR_R30_appellation_splitsIntoPlaceAndCategory(text: String, name: String, category: String,
                                                            tier: AppellationTier) {
@@ -24,6 +26,12 @@ struct CertificationKeywordsTests {
         #expect(split.name == "Colchagua Valley")
         #expect(split.category == nil)
         #expect(split.tier == nil)
+    }
+
+    @Test func CELLAR_R30_aPortugueseDo_isNotACategory() {
+        // "do" is "of the" in Portuguese: only the capitals stand for Denominación de Origen.
+        #expect(CertificationKeywords.split("Rio Grande do Sul").category == nil)
+        #expect(CertificationKeywords.split("Vinho do Porto").name == "Vinho do Porto")
     }
 
     @Test func CELLAR_R30_categoryWrittenInFull_isFound() {

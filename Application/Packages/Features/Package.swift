@@ -54,7 +54,8 @@ let package = Package(
                     dependencies: ["Friends"] + Dependencies.tests + [Dependencies.match]),
 
         .testTarget(name: "HomeTests",
-                    dependencies: ["Home", "Learn", .product(name: "Storage", package: "Core")] + Dependencies.tests + [Dependencies.match]),
+                    dependencies: ["Home", "Learn", .product(name: "Storage", package: "Core")] + Dependencies.tests + [Dependencies.match,
+                                  .product(name: "DesignSystem", package: "DesignSystem")]),
 
         .testTarget(name: "LearnTests",
                     dependencies: ["Learn"] + Dependencies.tests),

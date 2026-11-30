@@ -8,30 +8,53 @@ struct LearnSearchPresentationBuilder {
 
     var isSearching: Bool { !Self.words(query).isEmpty }
 
-    var searchResults: [SearchGroupUIModel] {
+    var searchResults: [SearchGroupUIModel] { search.groups }
+
+    /// What the search found, in bands: Regions, Grapes, The path, Lessons. With nothing as typed, it forgives a
+    /// typo, then offers the closest courses and lessons instead of nothing.
+    var search: (groups: [SearchGroupUIModel], isApproximate: Bool) {
         let words = Self.words(query)
-        guard !words.isEmpty else { return [] }
+        guard !words.isEmpty else { return ([], false) }
         let bands: [(CourseKind, String)] = [(.region, String(localized: "Regions", bundle: .module)),
                                              (.grape, String(localized: "Grapes", bundle: .module)),
                                              (.path, String(localized: "The path", bundle: .module))]
+        let candidates: [Hit] = bands.flatMap { kind, _ in (courses[kind] ?? []).map(Hit.course) }
+            + CourseKind.allCases.flatMap { courses[$0] ?? [] }.flatMap { course in
+                course.lessons.map { Hit.lesson(course, $0) }
+            }
+        let found = FuzzySearch.search(candidates, query: query) { hit in
+            switch hit {
+            case let .course(course): Self.fields(of: course)
+            case let .lesson(_, lesson): [lesson.title]
+            }
+        }
+        let foundCourses = found.items.compactMap { hit -> Course? in
+            if case let .course(course) = hit { return course } else { return nil }
+        }
         var groups = bands.map { kind, title in
-            let found = (courses[kind] ?? []).filter { Self.matches(words, in: Self.fields(of: $0)) }
-            // Names that match come before courses found only by a country or a grape.
-            let byName = found.filter { Self.matches(words, in: [$0.title]) }
-            let others = found.filter { !Self.matches(words, in: [$0.title]) }
+            let inBand = foundCourses.filter { $0.kind == kind }
+            // As typed, names that match come before courses found only by a country or a grape; the closest keep
+            // their nearness.
+            let byName = found.isApproximate ? inBand : inBand.filter { Self.matches(words, in: [$0.title]) }
+            let others = found.isApproximate ? [] : inBand.filter { !Self.matches(words, in: [$0.title]) }
             return SearchGroupUIModel(id: kind.rawValue, title: title, results: (byName + others).map(Self.result))
         }
-        let lessons = CourseKind.allCases.flatMap { courses[$0] ?? [] }.flatMap { course in
-            course.lessons.filter { Self.matches(words, in: [$0.title]) }.map { lesson in
-                SearchResultUIModel(
-                    id: lesson.id, title: lesson.title,
-                    detail: "\(course.title) · " + String(localized: "Lesson \(lesson.order)", bundle: .module),
-                    target: .lesson(courseID: course.id, lessonID: lesson.id))
-            }
+        let lessons = found.items.compactMap { hit -> SearchResultUIModel? in
+            guard case let .lesson(course, lesson) = hit else { return nil }
+            return SearchResultUIModel(
+                id: lesson.id, title: lesson.title,
+                detail: "\(course.title) · " + String(localized: "Lesson \(lesson.order)", bundle: .module),
+                target: .lesson(courseID: course.id, lessonID: lesson.id))
         }
         groups.append(SearchGroupUIModel(id: "lessons", title: String(localized: "Lessons", bundle: .module),
                                          results: Array(lessons.prefix(Self.lessonLimit))))
-        return groups.filter { !$0.results.isEmpty }
+        return (groups.filter { !$0.results.isEmpty }, found.isApproximate)
+    }
+
+    /// One thing the search can find.
+    private enum Hit {
+        case course(Course)
+        case lesson(Course, LessonSummary)
     }
 
     // MARK: Matching

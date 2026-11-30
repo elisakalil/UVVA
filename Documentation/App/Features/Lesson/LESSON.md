@@ -192,7 +192,7 @@ A capa da lição ("By the end you can") não conta como etapa.
 
 ## 8. O que as lições não têm
 
-**LESSON-R16 · Sem glossário.** As lições não têm termos tocáveis nem folha de glossário. O glossário é acessado por um card na Home. Termos novos são explicados no próprio texto da lição.
+**LESSON-R16 · Termos no texto.** As lições não têm termos tocáveis. Termos novos são explicados no próprio texto da lição.
 
 **LESSON-R17 · Visual.** Este documento não define o visual das lições. O fundo, as imagens, as cores, a tipografia e os componentes vêm do design: consultar o artboard Lessons em *UVVA Telas* e o *UVVA Design System*.
 

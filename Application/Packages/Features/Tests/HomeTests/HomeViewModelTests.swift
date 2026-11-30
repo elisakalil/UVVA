@@ -34,7 +34,6 @@ private struct CatalogStub: CatalogRepository {
                 ingredients: [RecipeIngredient(name: "lamb", quantity: 800, unit: "g", note: nil, role: "base")],
                 steps: ["Brown the lamb."])]
     }
-    func glossary() async throws -> [GlossaryTerm] { HomeContentModel.full.glossary }
     func firstPathModule() async throws -> CourseSummary? { nil }
 }
 
@@ -50,7 +49,6 @@ private struct RankedCatalogStub: CatalogRepository {
         return Array(ranked.prefix(limit))
     }
     func recipes() async throws -> [Recipe] { try await CatalogStub().recipes() }
-    func glossary() async throws -> [GlossaryTerm] { HomeContentModel.full.glossary }
     func firstPathModule() async throws -> CourseSummary? { nil }
 }
 
@@ -87,13 +85,16 @@ private struct LearningStub: LearningRepository {
         Dictionary(uniqueKeysWithValues: saved.map { ($0.lessonID, $0) })
     }
     func save(_ progress: LessonProgress) async throws {}
-    func certificates() async throws -> [Certificate] { [] }
+    var finished: [Certificate] = []
+    func certificates() async throws -> [Certificate] { finished }
     func addCertificate(_ certificate: Certificate) async throws {}
 }
 
 private actor CellarStub: CellarRepository {
     private(set) var added: [String] = []
-    func entries() async throws -> [CellarEntry] { [] }
+    private let stored: [CellarEntry]
+    init(stored: [CellarEntry] = []) { self.stored = stored }
+    func entries() async throws -> [CellarEntry] { stored }
     func update(_ wineKey: String, verdict: Verdict?, score: Int?, note: String?) async throws {}
     func delete(_ wineKey: String) async throws {}
     func save(_ draft: NewNoteDraft) async throws -> CellarEntry? { nil }
@@ -123,28 +124,38 @@ struct HomeViewModelTests {
         #expect(cards?.first == .header(greeting: "Welcome back, Elisa", hasUnread: false))
     }
 
-    @Test func HOME_R06_R09_daySuggestion_comesWithTheRecipe() async throws {
-        let cards = try #require(await load(at: day).uiModel.content?.cards)
-        guard case let .topMatch(wine) = cards.first(where: { $0.kind == "topMatch" }) else {
-            Issue.record("no suggestion"); return
+    /// HOME-R06: the first card paints the Cellar's wines with a verdict, not the ones only wanted, and dots the
+    /// finished regions.
+    @Test func HOME_R06_theFirstCard_isTheMapOfTastedWinesAndFinishedRegions() async throws {
+        let douro = CellarEntry(id: "douro", name: "Douro red", region: "Douro", country: "Portugal",
+                                status: .tasted, verdict: .yes, createdAt: day)
+        let wanted = CellarEntry(id: "rioja", name: "Rioja red", region: "Rioja", country: "Spain",
+                                 status: .wantToTry, createdAt: day)
+        var learning = LearningStub()
+        learning.finished = [Certificate(courseID: "region-pt-douro", date: day)]
+        let cards = try #require(await load(at: day, cellar: CellarStub(stored: [douro, wanted]), learning: learning)
+            .uiModel.content?.cards)
+        guard case let .glassMap(card) = cards.dropFirst().first else {
+            Issue.record("the map is not the first card"); return
         }
-        #expect(wine.dish?.title == "Lamb stew")
-        #expect(wine.dish?.ingredients == ["800 g lamb"])
+        #expect(card.wines == 1)
+        #expect(card.regions == 1 && card.countries == 1)
+        #expect(card.map.pins(.bottle).flatMap(\.wines).map(\.id) == ["douro"])
+        #expect(card.map.pins(.region).map(\.id) == ["region-pt-douro"])
     }
 
-    @Test func HOME_R07_aNoteThatMovesTheMap_theHeroFollows() async throws {
+    @Test func HOME_R07_aNoteThatMovesTheMap_theListFollows() async throws {
         let maps = MovingMapStub(map: HomeContentModel.full.palateMap)
         let viewModel = HomeFactory(profiles: ProfilesStub(), maps: maps, catalog: RankedCatalogStub(),
                                     cellar: CellarStub(), courses: CoursesStub(), learning: LearningStub(),
                                     friends: FriendsRepositoryStub())
             .makeViewModel(coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in }))
-        func hero() -> Wine? {
-            guard case let .topMatch(wine) = viewModel.uiModel.content?.cards.first(where: { $0.kind == "topMatch" }) else { return nil }
-            return wine
+        func topOfList() -> Wine? {
+            guard case let .chooseYourWine(list) = viewModel.uiModel.content?.cards.first(where: { $0.kind == "chooseYourWine" }) else { return nil }
+            return list.wines.first
         }
         await viewModel.load()
-        let before = try #require(hero())
-        #expect(before.dish?.title == "Lamb stew")
+        let before = try #require(topOfList())
 
         // A note on a wine the user loved pulls the map all the way to it (the stub saves the wine's own map); the
         // saved note reads the whole Home again.
@@ -152,9 +163,8 @@ struct HomeViewModelTests {
         try await maps.saveRatedMap(loved.profile, wineKey: loved.id, verdict: .yes, at: .now)
         await viewModel.reload()
 
-        let after = try #require(hero())
+        let after = try #require(topOfList())
         #expect(after.id == loved.id)
-        #expect(after.dish?.title == "Lamb stew")
         #expect(viewModel.uiModel.content?.palateMap == loved.profile)
     }
 
@@ -210,12 +220,6 @@ struct HomeViewModelTests {
         let viewModel = await load(at: day)
         #expect(viewModel.uiModel.content?.cards.contains(.friends(.noFriends)) == true)
         #expect(viewModel.uiModel.inviteLink?.absoluteString == "https://uvva.app/invite/u1")
-    }
-
-    @Test func HOME_R19_wordOfTheDay_staysAllDay() async {
-        let morning = await load(at: day).uiModel.content?.cards.first { $0.kind == "wordOfTheDay" }
-        let evening = await load(at: day.addingTimeInterval(3 * 3600)).uiModel.content?.cards.first { $0.kind == "wordOfTheDay" }
-        #expect(morning == evening)
     }
 
     // MARK: CELLAR-R01 · Add to cellar from the day's suggestion

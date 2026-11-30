@@ -12,6 +12,4 @@ enum WineListStep: Equatable {
     case questions
     /// "Order this" (WINELIST-R07).
     case results
-    /// "Say it or show it" (WINELIST-R08).
-    case ask
 }

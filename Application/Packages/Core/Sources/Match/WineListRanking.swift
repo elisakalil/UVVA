@@ -4,7 +4,9 @@ import Foundation
 /// The wines of a list ranked for tonight (WINELIST-R07). The palates at the table are crossed into one map
 /// (`TableMatch.crossed`); each wine is scored by its distance to it (`Similarity`), and, with dishes chosen, by
 /// its distance to the recipes of those dishes made for its type. A wine of a type none of a dish's recipes are made
-/// for keeps a share of that dish's score. The wines within the budget come first, best first.
+/// for keeps a share of that dish's score. With types chosen, only the wines of those types. The wines within the
+/// budget come first; then those UVVA knows by the catalog or the grape, then by the region alone, then by the type
+/// alone; each best first. The score orders, it is never shown: a menu says too little for a number.
 public enum WineListRanking {
     /// The weight of the dishes against the palates, when there are dishes.
     static let dishWeight = 0.45
@@ -14,11 +16,12 @@ public enum WineListRanking {
     static let closestRecipes = 3
 
     public static func rank(_ wines: [WineListWine], palates: [PalateMap], dishes: Set<MenuDish>, recipes: [Recipe],
-                            budget: Double?) -> [WineListPick] {
+                            budget: Double?, types: Set<String> = []) -> [WineListPick] {
         let palate = palates.isEmpty ? nil : TableMatch.crossed(palates)
         let pools = dishes.map { dish in
-            recipes.filter { dish.mainIngredients.contains($0.mainIngredient) && dish.courses.contains($0.course) }
+            recipes.filter(dish.matches)
         }.filter { !$0.isEmpty }
+        let wines = types.isEmpty ? wines : wines.filter { types.contains($0.wine.type) }
         let picks = wines.map { listed -> WineListPick in
             let profile = listed.wine.profile
             let palateScore = palate.map { Similarity.between($0, profile) } ?? 0.5
@@ -31,6 +34,7 @@ public enum WineListRanking {
         }
         return picks.sorted { lhs, rhs in
             if lhs.fitsBudget != rhs.fitsBudget { return lhs.fitsBudget }
+            if lhs.wine.basis.tier != rhs.wine.basis.tier { return lhs.wine.basis.tier > rhs.wine.basis.tier }
             if lhs.percent != rhs.percent { return lhs.percent > rhs.percent }
             if lhs.wine.isKnown != rhs.wine.isKnown { return lhs.wine.isKnown }
             return (lhs.wine.entry.price ?? 0) < (rhs.wine.entry.price ?? 0)

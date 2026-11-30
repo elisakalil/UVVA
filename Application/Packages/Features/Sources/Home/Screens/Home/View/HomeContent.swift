@@ -11,23 +11,18 @@ struct HomeContent: View {
     var cellarWineKeys: Set<String> = []
     var isRefreshingMatches = false
     var isReloading = false
-    /// The reload follows a note from the Hero: the Home goes back to its top.
-    var isReturningToTop = false
     var onInvite: () -> Void
     var onOpenLesson: (HomeLessonSuggestion) -> Void = { _ in }
     var onOpenCourse: (String) -> Void = { _ in }
-    var onOpenGlossary: (GlossaryTerm) -> Void = { _ in }
     var onOpenLearn: (CourseKind) -> Void = { _ in }
     var onOpenWine: (WineSheetModel) -> Void = { _ in }
-    var onSaveToCellar: (Wine) -> Void = { _ in }
+    var onOpenGlassMap: () -> Void = {}
     var onScan: () -> Void = {}
     var onOpenFriends: () -> Void = {}
     var onOpenFriendTable: (String) -> Void = { _ in }
     var onOpenMapHistory: () -> Void = {}
 
     @State private var scroll = HeaderScrollModel()
-    /// The scroll back to the top, after a note from the Hero, has ended: the Hero may fold.
-    @State private var reachedTop = false
     static let topID = "home.top"
 
     private var rows: [[HomeCardModel]] {
@@ -54,12 +49,12 @@ struct HomeContent: View {
                             if row[0].isHalfWidth {
                                 HStack(spacing: 14) {
                                     ForEach(row, id: \.kind) {
-                                        squareCard($0, proxy: proxy)
+                                        squareCard($0)
                                     }
                                 }
                                 .fixedSize(horizontal: false, vertical: true)
                             } else {
-                                card(row[0], proxy: proxy)
+                                card(row[0])
                             }
                         }
                         footer
@@ -76,14 +71,6 @@ struct HomeContent: View {
                 } action: { _, offset in
                     scroll.offset = offset
                 }
-                // A note saved from the Hero: under the curtains, the Home goes back to its top and the Hero folds
-                // there, where the new Hero comes in (HOME-R10c). Other notes leave the Home where it is.
-                .onChange(of: isReturningToTop) { _, returning in
-                    guard returning else { reachedTop = false; return }
-                    withAnimation(.smooth(duration: 0.6)) { proxy.scrollTo(Self.topID, anchor: .top) } completion: {
-                        reachedTop = true
-                    }
-                }
                 .onChange(of: tourTarget) { _, _ in
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.9)) {
                         proxy.scrollTo(Self.topID, anchor: .top)
@@ -98,10 +85,10 @@ struct HomeContent: View {
         .foregroundStyle(Color.white)
     }
 
-    private func squareCard(_ model: HomeCardModel, proxy: ScrollViewProxy) -> some View {
+    private func squareCard(_ model: HomeCardModel) -> some View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
-            .overlay { card(model, proxy: proxy) }
+            .overlay { card(model) }
             .containerRelativeFrame(.horizontal) { width, _ in
                 (width - 2 * UVVASpace.gutter - 14) / 2
             }
@@ -136,15 +123,12 @@ struct HomeContent: View {
         .padding(.top, 16)
     }
 
-    @ViewBuilder private func card(_ card: HomeCardModel, proxy: ScrollViewProxy) -> some View {
+    @ViewBuilder private func card(_ card: HomeCardModel) -> some View {
         HomeCardView(resources: resources, card: card, palateMap: model.palateMap, cellarWineKeys: cellarWineKeys, isRefreshingMatches: isRefreshingMatches, isReloading: isReloading,
-                     heroHoldsOpen: isReturningToTop && !reachedTop, onInvite: onInvite, onOpenFriends: onOpenFriends,
+                     onInvite: onInvite, onOpenFriends: onOpenFriends,
                      onOpenFriendTable: onOpenFriendTable, onOpenMapHistory: onOpenMapHistory,
-                     onOpenLesson: onOpenLesson, onOpenCourse: onOpenCourse, onOpenGlossary: onOpenGlossary, onOpenLearn: onOpenLearn,
-                     onShowLess: { then in
-                         withAnimation(.smooth) { proxy.scrollTo(Self.topID, anchor: .top) } completion: { then() }
-                     },
-                     onOpenWine: onOpenWine, onSaveToCellar: onSaveToCellar)
+                     onOpenLesson: onOpenLesson, onOpenCourse: onOpenCourse, onOpenLearn: onOpenLearn,
+                     onOpenWine: onOpenWine, onOpenGlassMap: onOpenGlassMap, onScan: onScan)
             .foregroundStyle(.white)
             .id(card.spotlightID ?? card.kind)
             .modifier(SpotlightModifier(id: card.spotlightID))

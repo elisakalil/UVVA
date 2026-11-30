@@ -1,0 +1,1059 @@
+{
+  "Toscana": {
+    "aliases": ["Rosso di Toscana", "Tuscany", "Toscano"],
+    "pt-BR": {
+      "from": "da Toscana",
+      "region": "A Toscana, no centro da Itália, das colinas do Chianti até o litoral de Bolgheri. Nas colinas, os dias quentes e as noites frescas dão à Sangiovese tintos frescos e com sabor de cereja; no litoral, a brisa do mar e o chão de cascalho, parecido com o de Bordeaux, fazem uvas francesas como a Cabernet amadurecerem perfeitamente. Foi aqui que, nos anos 1970, nasceram os Supertoscanos, tintos que hoje estão entre os mais caros da Itália.",
+      "grapes": "Pelo menos 85% das uvas são da Toscana. Muitas vezes é Cabernet Sauvignon e Merlot com Sangiovese, a uva típica da região."
+    },
+    "en": {
+      "from": "from Tuscany",
+      "region": "Tuscany, in central Italy, from the Chianti hills to the Bolgheri coast. In the hills, warm days and cool nights give Sangiovese fresh, cherry-flavoured reds; on the coast, sea breeze and gravel soil much like Bordeaux's let French grapes such as Cabernet ripen perfectly. It was here, in the 1970s, that the Super Tuscans were born, reds now among Italy's most expensive.",
+      "grapes": "At least 85% of the grapes are from Tuscany. Often Cabernet Sauvignon and Merlot with Sangiovese, the region's typical grape."
+    }
+  },
+  "Costa Toscana": {
+    "pt-BR": {
+      "from": "do litoral da Toscana",
+      "region": "O litoral da Toscana, da Versília à Maremma. A brisa do mar refresca as noites e o sol forte amadurece bem as uvas, que dão vinhos maduros e frescos ao mesmo tempo.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot, Vermentino e Syrah."
+    },
+    "en": {
+      "from": "from the Tuscan coast",
+      "region": "Tuscany's coast, from Versilia to the Maremma. The sea breeze cools the nights and the strong sun ripens the grapes well, giving wines that are ripe and fresh at once.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot, Vermentino and Syrah."
+    }
+  },
+  "Alta Valle della Greve": {
+    "pt-BR": {
+      "from": "do alto vale do Greve",
+      "region": "O alto vale do rio Greve, no coração do Chianti Classico. A altitude dá noites frias, e a Sangiovese amadurece devagar, guardando frescor e aroma de cereja.",
+      "grapes": "Sangiovese, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "from": "from the upper Greve valley",
+      "region": "The upper Greve valley, in the heart of Chianti Classico. Altitude brings cold nights, and Sangiovese ripens slowly, keeping its freshness and cherry aroma.",
+      "grapes": "Sangiovese, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Colli della Toscana Centrale": {
+    "pt-BR": {
+      "from": "do centro da Toscana",
+      "region": "As colinas do centro da Toscana, entre Florença e Siena, a terra do Chianti. Os dias quentes e as noites frescas das colinas dão à Sangiovese tintos frescos, com sabor de cereja e ervas.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot e Canaiolo."
+    },
+    "en": {
+      "from": "from central Tuscany",
+      "region": "The hills of central Tuscany, between Florence and Siena, Chianti country. Warm days and cool hill nights give Sangiovese fresh reds tasting of cherry and herbs.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot and Canaiolo."
+    }
+  },
+  "Chianti Classico": {
+    "pt-BR": {
+      "region": "As colinas entre Florença e Siena, o coração histórico do Chianti, com o galo preto como símbolo. O chão de pedras e marga e a altitude dão à Sangiovese tintos frescos, com sabor de cereja e um toque de terra, que melhoram com o tempo. Ganhou o selo porque, em 1716, o grão-duque da Toscana desenhou as fronteiras desta zona por lei, uma das primeiras regiões de vinho com fronteiras oficiais do mundo.",
+      "grapes": "Pelo menos 80% de Sangiovese, com Canaiolo, Colorino ou uvas francesas, todas da zona Classico."
+    },
+    "en": {
+      "region": "The hills between Florence and Siena, the historic heart of Chianti, with the black rooster as its emblem. Stony, marly soil and altitude give Sangiovese fresh reds tasting of cherry with an earthy touch, which improve with time. It earned its seal because in 1716 the Grand Duke of Tuscany drew this zone's borders by law, making it one of the first wine regions in the world with official borders.",
+      "grapes": "At least 80% Sangiovese, with Canaiolo, Colorino or French grapes, all from the Classico zone."
+    }
+  },
+  "Chianti": {
+    "aliases": ["Chianti Superiore", "Chianti Colli Senesi", "Chianti Montalbano", "Chianti Colli Fiorentini", "Chianti Colli Aretini", "Chianti Colline Pisane", "Chianti Montespertoli"],
+    "pt-BR": {
+      "region": "Uma grande área das colinas da Toscana, em volta da zona histórica do Chianti Classico, dividida em sete subzonas. A Sangiovese dá aqui tintos frescos e frutados, com sabor de cereja, para a comida do dia a dia. É o vinho italiano mais famoso do mundo, antigamente vendido em garrafas bojudas cobertas de palha. Ganhou o selo mais alto para proteger esse nome tão copiado.",
+      "grapes": "Pelo menos 70% de Sangiovese, com Canaiolo e outras uvas, todas da zona do Chianti."
+    },
+    "en": {
+      "region": "A large area of Tuscan hills around the historic Chianti Classico zone, split into seven subzones. Sangiovese makes fresh, fruity reds here tasting of cherry, for everyday food. It is the world's most famous Italian wine, once sold in round, straw-covered bottles. It received the highest seal to protect that much-copied name.",
+      "grapes": "At least 70% Sangiovese, with Canaiolo and other grapes, all from the Chianti zone."
+    }
+  },
+  "Chianti Rufina": {
+    "pt-BR": {
+      "region": "A menor e mais alta subzona do Chianti, a nordeste de Florença, nas encostas dos Apeninos. O ar frio da montanha dá tintos mais ácidos e firmes, que envelhecem décadas. Ganhou o selo por esse frescor: já estava entre as zonas protegidas pela lei de 1716.",
+      "grapes": "Pelo menos 75% de Sangiovese, toda da Rufina."
+    },
+    "en": {
+      "region": "Chianti's smallest, highest subzone, north-east of Florence, on the slopes of the Apennines. Cold mountain air gives sharper, firmer reds that age for decades. It earned its seal for that freshness: it was already among the zones protected by the 1716 law.",
+      "grapes": "At least 75% Sangiovese, all from the Rufina."
+    }
+  },
+  "Pomino": {
+    "pt-BR": {
+      "region": "Um vale alto nos Apeninos, acima da Rufina, na Toscana, já protegido pela lei de 1716. Por ser mais fresco, foi um dos primeiros lugares da Itália a plantar uvas francesas, no século 19, e faz brancos e tintos elegantes.",
+      "grapes": "Chardonnay e Pinot Bianco nos vinhos brancos; Sangiovese e Pinot Noir nos vinhos tintos."
+    },
+    "en": {
+      "region": "A high valley in the Apennines, above the Rufina, in Tuscany, already protected by the 1716 law. Being cooler, it was one of the first places in Italy to plant French grapes, in the 19th century, and makes elegant whites and reds.",
+      "grapes": "Chardonnay and Pinot Bianco for whites; Sangiovese and Pinot Noir for reds."
+    }
+  },
+  "Carmignano": {
+    "pt-BR": {
+      "region": "Colinas a oeste de Florença, uma das zonas protegidas pela lei de 1716. Os Médici trouxeram para cá uvas francesas há séculos, e por isso, muito antes dos Supertoscanos, o tinto daqui já misturava Sangiovese com Cabernet. Ganhou o selo mais alto por essa história.",
+      "grapes": "Sangiovese, com Cabernet Sauvignon ou Cabernet Franc e Canaiolo, todas de Carmignano."
+    },
+    "en": {
+      "region": "Hills west of Florence, one of the zones protected by the 1716 law. The Medici brought French grapes here centuries ago, so long before the Super Tuscans its red already blended Sangiovese with Cabernet. It received the highest seal for that history.",
+      "grapes": "Sangiovese, with Cabernet Sauvignon or Cabernet Franc and Canaiolo, all from Carmignano."
+    }
+  },
+  "Vin Santo del Chianti Classico": {
+    "aliases": ["Vin Santo del Chianti Rufina", "Vin Santo del Chianti", "Vin Santo"],
+    "pt-BR": {
+      "region": "O vinho doce tradicional da Toscana. As uvas secam meses penduradas ou sobre esteiras até quase virarem passas, e o vinho envelhece anos em barris pequenos fechados. Sai âmbar, com sabor de mel, nozes e frutas secas; na Toscana é servido com biscoitos de amêndoa para molhar.",
+      "grapes": "Sobretudo Trebbiano e Malvasia, todas da zona do Chianti."
+    },
+    "en": {
+      "region": "Tuscany's traditional sweet wine. The grapes dry for months, hung up or on mats, until almost raisins, and the wine ages for years in small sealed barrels. It comes out amber, tasting of honey, nuts and dried fruit; in Tuscany it is served with almond biscuits for dipping.",
+      "grapes": "Mostly Trebbiano and Malvasia, all from the Chianti zone."
+    }
+  },
+  "Brunello di Montalcino": {
+    "pt-BR": {
+      "region": "Uma cidade no alto de uma colina ao sul de Siena, mais quente e mais seca que o Chianti, protegida das tempestades pelo Monte Amiata. A Sangiovese amadurece por completo e dá tintos potentes, com sabor de cereja e couro, que duram décadas. Ganhou o selo porque, no século 19, uma família daqui passou a fazer vinho só de Sangiovese, envelhecido por anos, e criou um dos tintos mais famosos da Itália; em 1980 recebeu o selo mais alto, entre os primeiros do país.",
+      "grapes": "Só Sangiovese, toda de Montalcino.",
+      "method": "É o nível mais alto da Itália. O vinho precisa descansar pelo menos 5 anos antes de ser vendido, 2 deles em barril de madeira, e cada garrafa leva no gargalo um selo numerado do governo."
+    },
+    "en": {
+      "region": "A hilltop town south of Siena, warmer and drier than Chianti, shielded from storms by Monte Amiata. Sangiovese ripens fully and gives powerful reds tasting of cherry and leather that last decades. It earned its seal because in the 19th century a family here began making wine from Sangiovese alone, aged for years, creating one of Italy's most famous reds; in 1980 it received the highest seal, among the country's first.",
+      "grapes": "Only Sangiovese, all from Montalcino.",
+      "method": "Italy's highest level. The wine must rest at least 5 years before it is sold, 2 of them in wooden barrels, and every bottle carries a numbered government seal on its neck."
+    }
+  },
+  "Rosso di Montalcino": {
+    "pt-BR": {
+      "region": "O irmão mais novo do Brunello, das mesmas vinhas de Montalcino, ao sul de Siena. Envelhece só um ano antes de ser vendido, e sai frutado e fresco, com o estilo do Brunello por um preço bem menor.",
+      "grapes": "Só Sangiovese, toda de Montalcino."
+    },
+    "en": {
+      "region": "Brunello's younger sibling, from the same Montalcino vineyards south of Siena. It ages only a year before release and comes out fruity and fresh, with Brunello's style for much less.",
+      "grapes": "Only Sangiovese, all from Montalcino."
+    }
+  },
+  "Sant'Antimo": {
+    "pt-BR": {
+      "region": "A área de Montalcino, ao sul de Siena, com o nome da abadia medieval de Sant'Antimo. Cobre os vinhos de Montalcino feitos com outras uvas além da Sangiovese, como Cabernet e Merlot.",
+      "grapes": "Cabernet Sauvignon, Merlot, Pinot Noir, Sangiovese e Chardonnay."
+    },
+    "en": {
+      "region": "The Montalcino area, south of Siena, named after the medieval abbey of Sant'Antimo. It covers Montalcino wines made from grapes other than Sangiovese, such as Cabernet and Merlot.",
+      "grapes": "Cabernet Sauvignon, Merlot, Pinot Noir, Sangiovese and Chardonnay."
+    }
+  },
+  "Montecucco": {
+    "aliases": ["Montecucco Sangiovese"],
+    "pt-BR": {
+      "region": "Colinas entre Montalcino e o Monte Amiata, no sul da Toscana, com o mesmo clima quente e seco. A Sangiovese dá tintos maduros, parecidos com os de Montalcino, por bem menos. Ganhou o selo mais alto em 2011.",
+      "grapes": "Sobretudo Sangiovese, toda de Montecucco."
+    },
+    "en": {
+      "region": "Hills between Montalcino and Monte Amiata, in southern Tuscany, with the same warm, dry climate. Sangiovese gives ripe reds much like Montalcino's for far less. It received the highest seal in 2011.",
+      "grapes": "Mostly Sangiovese, all from Montecucco."
+    }
+  },
+  "Orcia": {
+    "pt-BR": {
+      "region": "O Val d'Orcia, entre Montalcino e Montepulciano, a paisagem de colinas e ciprestes dos cartões-postais da Toscana, Patrimônio Mundial da UNESCO. A Sangiovese dá tintos frescos e elegantes.",
+      "grapes": "Sobretudo Sangiovese, toda do Val d'Orcia."
+    },
+    "en": {
+      "region": "The Val d'Orcia, between Montalcino and Montepulciano, the postcard Tuscan landscape of hills and cypresses, a UNESCO World Heritage Site. Sangiovese gives fresh, elegant reds.",
+      "grapes": "Mostly Sangiovese, all from the Val d'Orcia."
+    }
+  },
+  "Vino Nobile di Montepulciano": {
+    "pt-BR": {
+      "region": "Uma cidade renascentista no alto de uma colina no sul da Toscana. A Sangiovese, aqui chamada Prugnolo Gentile, dá tintos firmes e elegantes, com sabor de ameixa e cereja. O nome “nobre” vem de ser o vinho das famílias nobres da cidade. Ganhou o selo mais alto em 1980, entre os primeiros da Itália.",
+      "grapes": "Pelo menos 70% de Sangiovese (Prugnolo Gentile), toda de Montepulciano."
+    },
+    "en": {
+      "region": "A Renaissance hilltop town in southern Tuscany. Sangiovese, called Prugnolo Gentile here, makes firm, elegant reds tasting of plum and cherry. The “noble” name comes from its being the wine of the town's noble families. It received the highest seal in 1980, among Italy's first.",
+      "grapes": "At least 70% Sangiovese (Prugnolo Gentile), all from Montepulciano."
+    }
+  },
+  "Rosso di Montepulciano": {
+    "pt-BR": {
+      "region": "O irmão mais novo do Vino Nobile, das mesmas vinhas de Montepulciano, no sul da Toscana. É vendido mais jovem, frutado e fresco, por um preço menor.",
+      "grapes": "Pelo menos 70% de Sangiovese, toda de Montepulciano."
+    },
+    "en": {
+      "region": "Vino Nobile's younger sibling, from the same Montepulciano vineyards in southern Tuscany. It is sold younger, fruity and fresh, for less.",
+      "grapes": "At least 70% Sangiovese, all from Montepulciano."
+    }
+  },
+  "Cortona": {
+    "pt-BR": {
+      "region": "Colinas em volta da cidade etrusca de Cortona, no leste da Toscana. O clima quente fez daqui a terra da Syrah na Toscana, que dá tintos maduros e apimentados.",
+      "grapes": "Syrah, Sangiovese, Merlot e Cabernet, todas de Cortona."
+    },
+    "en": {
+      "region": "Hills around the Etruscan town of Cortona, in eastern Tuscany. The warm climate made it Tuscany's home of Syrah, which gives ripe, peppery reds.",
+      "grapes": "Syrah, Sangiovese, Merlot and Cabernet, all from Cortona."
+    }
+  },
+  "Montecarlo": {
+    "pt-BR": {
+      "region": "Colinas perto de Lucca, no norte da Toscana, onde se plantaram uvas francesas já no século 19. Faz brancos e tintos que misturam uvas toscanas e francesas.",
+      "grapes": "Trebbiano, Sémillon, Pinot, Sangiovese, Syrah e Cabernet."
+    },
+    "en": {
+      "region": "Hills near Lucca, in northern Tuscany, where French grapes were planted as early as the 19th century. It makes whites and reds blending Tuscan and French grapes.",
+      "grapes": "Trebbiano, Sémillon, Pinot, Sangiovese, Syrah and Cabernet."
+    }
+  },
+  "Vernaccia di San Gimignano": {
+    "pt-BR": {
+      "region": "As colinas em volta de San Gimignano, a cidade das torres medievais na Toscana. A Vernaccia dá um branco seco, fresco e com um final levemente amargo, de amêndoa, citado já por Dante. Ganhou o selo porque, em 1966, foi o primeiro vinho da Itália a receber uma denominação de origem.",
+      "grapes": "Pelo menos 85% de Vernaccia, toda de San Gimignano."
+    },
+    "en": {
+      "region": "The hills around San Gimignano, Tuscany's town of medieval towers. Vernaccia makes a dry, fresh white with a slightly bitter almond finish, already mentioned by Dante. It earned its seal because in 1966 it was the first wine in Italy to receive an appellation of origin.",
+      "grapes": "At least 85% Vernaccia, all from San Gimignano."
+    }
+  },
+  "San Gimignano": {
+    "pt-BR": {
+      "region": "As colinas da cidade das torres medievais, na Toscana. Este nome cobre os tintos e rosados de San Gimignano, de Sangiovese, terra famosa pelo branco Vernaccia.",
+      "grapes": "Sangiovese, com Cabernet, Merlot e Syrah."
+    },
+    "en": {
+      "region": "The hills of the town of medieval towers, in Tuscany. This name covers San Gimignano's reds and rosés, from Sangiovese, in a land famous for its white Vernaccia.",
+      "grapes": "Sangiovese, with Cabernet, Merlot and Syrah."
+    }
+  },
+  "Bolgheri": {
+    "aliases": ["Bolgheri Superiore", "Bolgheri Rosso", "Bolgheri Sassicaia"],
+    "pt-BR": {
+      "region": "Uma faixa de terra no litoral da Toscana, entre o mar e as colinas, com chão de cascalho parecido com o de Bordeaux. A brisa do mar refresca as vinhas, e a Cabernet amadurece aqui com perfeição. Ganhou o selo porque foi aqui que nasceu o Sassicaia, em 1968, o vinho que provou que a Itália podia fazer tintos de nível mundial com uvas de Bordeaux; a fama dele criou a região.",
+      "grapes": "Cabernet Sauvignon, Merlot, Cabernet Franc e Syrah, com Sangiovese, todas de Bolgheri."
+    },
+    "en": {
+      "region": "A strip of land on the Tuscan coast, between the sea and the hills, with gravel soil much like Bordeaux's. The sea breeze cools the vines, and Cabernet ripens perfectly here. It earned its seal because Sassicaia was born here in 1968, the wine that proved Italy could make world-class reds from Bordeaux grapes; its fame created the region.",
+      "grapes": "Cabernet Sauvignon, Merlot, Cabernet Franc and Syrah, with Sangiovese, all from Bolgheri."
+    }
+  },
+  "Maremma Toscana": {
+    "aliases": ["Maremma"],
+    "pt-BR": {
+      "from": "da Maremma",
+      "region": "O litoral sul da Toscana, um antigo pântano drenado, terra de vaqueiros e de cavalos selvagens. O sol forte e a brisa do mar dão tintos maduros e frutados, de Sangiovese e uvas francesas.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot, Syrah e Vermentino."
+    },
+    "en": {
+      "from": "from the Maremma",
+      "region": "Tuscany's southern coast, a drained former marsh, land of cowboys and wild horses. Strong sun and sea breeze give ripe, fruity reds from Sangiovese and French grapes.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot, Syrah and Vermentino."
+    }
+  },
+  "Morellino di Scansano": {
+    "pt-BR": {
+      "region": "Colinas na Maremma, o litoral sul da Toscana, em volta de Scansano. A Sangiovese, aqui chamada Morellino, amadurece ao sol do litoral e dá tintos macios e frutados, para beber jovens. Ganhou o selo mais alto em 2007.",
+      "grapes": "Pelo menos 85% de Sangiovese (Morellino), toda de Scansano."
+    },
+    "en": {
+      "region": "Hills in the Maremma, Tuscany's southern coast, around Scansano. Sangiovese, called Morellino here, ripens in the coastal sun and gives soft, fruity reds to drink young. It received the highest seal in 2007.",
+      "grapes": "At least 85% Sangiovese (Morellino), all from Scansano."
+    }
+  },
+  "Monteregio di Massa Marittima": {
+    "pt-BR": {
+      "region": "As colinas em volta da cidade medieval de Massa Marittima, na Maremma toscana. Faz tintos de Sangiovese e brancos de Vermentino, maduros e frescos.",
+      "grapes": "Sangiovese e Vermentino, com Cabernet e Merlot."
+    },
+    "en": {
+      "region": "The hills around the medieval town of Massa Marittima, in the Tuscan Maremma. It makes Sangiovese reds and Vermentino whites, ripe and fresh.",
+      "grapes": "Sangiovese and Vermentino, with Cabernet and Merlot."
+    }
+  },
+  "Sovana": {
+    "pt-BR": {
+      "region": "Uma vila etrusca sobre rocha vulcânica, no sul da Maremma toscana. Faz tintos maduros de Sangiovese e de uvas locais.",
+      "grapes": "Sangiovese, Ciliegiolo, Aleatico, Cabernet e Merlot."
+    },
+    "en": {
+      "region": "An Etruscan village on volcanic rock, in the southern Tuscan Maremma. It makes ripe reds from Sangiovese and local grapes.",
+      "grapes": "Sangiovese, Ciliegiolo, Aleatico, Cabernet and Merlot."
+    }
+  },
+  "Umbria": {
+    "pt-BR": {
+      "from": "da Úmbria",
+      "region": "A Úmbria, no centro da Itália, uma região sem mar, cheia de colinas verdes. O verão quente e as noites frescas das colinas dão tintos de Sangiovese e Sagrantino e brancos de Grechetto.",
+      "grapes": "Sangiovese, Sagrantino, Merlot, Grechetto e Trebbiano."
+    },
+    "en": {
+      "from": "from Umbria",
+      "region": "Umbria, in central Italy, a landlocked region of green hills. Hot summers and cool hill nights give Sangiovese and Sagrantino reds and Grechetto whites.",
+      "grapes": "Sangiovese, Sagrantino, Merlot, Grechetto and Trebbiano."
+    }
+  },
+  "Montefalco Sagrantino": {
+    "aliases": ["Sagrantino di Montefalco"],
+    "pt-BR": {
+      "region": "Colinas em volta da vila de Montefalco, na Úmbria, terra da Sagrantino, uma uva que quase só existe aqui. É a uva com mais tanino do mundo, aquela sensação de boca seca do chá forte: o vinho sai escuro e potente e precisa de anos para amaciar. Ganhou o selo mais alto em 1992 por essa uva única.",
+      "grapes": "Só Sagrantino, toda de Montefalco.",
+      "method": "É o nível mais alto da Itália. O vinho envelhece pelo menos 3 anos antes de ser vendido, um deles em barril de madeira, e cada garrafa leva no gargalo um selo numerado do governo."
+    },
+    "en": {
+      "region": "Hills around the village of Montefalco, in Umbria, home of Sagrantino, a grape found almost only here. It has more tannin than any other grape, the dry-mouth feel of strong tea: the wine comes out dark and powerful and needs years to soften. It received the highest seal in 1992 for that unique grape.",
+      "grapes": "Only Sagrantino, all from Montefalco.",
+      "method": "Italy's highest level. The wine ages at least 3 years before it is sold, one of them in wooden barrels, and every bottle carries a numbered government seal on its neck."
+    }
+  },
+  "Montefalco Rosso": {
+    "aliases": ["Montefalco"],
+    "pt-BR": {
+      "region": "As colinas de Montefalco, na Úmbria, terra da Sagrantino. Este tinto mistura Sangiovese com um pouco de Sagrantino, que dá força ao vinho, e sai mais macio e pronto mais cedo que o Sagrantino puro.",
+      "grapes": "Sangiovese, com Sagrantino, todas de Montefalco."
+    },
+    "en": {
+      "region": "The hills of Montefalco, in Umbria, home of Sagrantino. This red blends Sangiovese with a little Sagrantino for strength, and comes out softer and readier sooner than pure Sagrantino.",
+      "grapes": "Sangiovese, with Sagrantino, all from Montefalco."
+    }
+  },
+  "Torgiano": {
+    "aliases": ["Torgiano Rosso Riserva"],
+    "pt-BR": {
+      "region": "Uma vila no alto de uma colina perto de Perugia, na Úmbria, onde uma família de produtores criou nos anos 1960 tintos de Sangiovese que puseram a região no mapa. O Rosso Riserva ganhou o selo mais alto em 1990.",
+      "grapes": "Sangiovese, com Canaiolo, todas de Torgiano."
+    },
+    "en": {
+      "region": "A hilltop village near Perugia, in Umbria, where a winemaking family created Sangiovese reds in the 1960s that put the area on the map. Its Rosso Riserva received the highest seal in 1990.",
+      "grapes": "Sangiovese, with Canaiolo, all from Torgiano."
+    }
+  },
+  "Orvieto": {
+    "aliases": ["Orvieto Classico", "Orvieto Classico Superiore"],
+    "pt-BR": {
+      "region": "A cidade de Orvieto, na Úmbria, construída sobre uma rocha vulcânica macia, o tufo, onde se cavaram adegas há séculos. O chão vulcânico dá um branco fresco e mineral. Ganhou o selo por esse branco, que já era bebido pelos papas da Idade Média.",
+      "grapes": "Grechetto e Trebbiano (Procanico), todas de Orvieto."
+    },
+    "en": {
+      "region": "The town of Orvieto, in Umbria, built on soft volcanic rock, tuff, into which cellars have been dug for centuries. The volcanic soil gives a fresh, mineral white. It earned its seal for that white, already drunk by the popes of the Middle Ages.",
+      "grapes": "Grechetto and Trebbiano (Procanico), all from Orvieto."
+    }
+  },
+  "Lago di Corbara": {
+    "pt-BR": {
+      "region": "As colinas em volta do lago de Corbara, perto de Orvieto, na Úmbria. Faz tintos maduros de Sangiovese e uvas francesas.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot e Pinot Noir."
+    },
+    "en": {
+      "region": "The hills around Lake Corbara, near Orvieto, in Umbria. It makes ripe reds from Sangiovese and French grapes.",
+      "grapes": "Sangiovese, Cabernet Sauvignon, Merlot and Pinot Noir."
+    }
+  },
+  "Colli Martani": {
+    "pt-BR": {
+      "region": "As colinas do centro da Úmbria, entre Todi e Montefalco. É a terra do Grechetto, que dá brancos frescos e encorpados.",
+      "grapes": "Grechetto, Trebbiano e Sangiovese."
+    },
+    "en": {
+      "region": "The hills of central Umbria, between Todi and Montefalco. It is the home of Grechetto, which makes fresh, full whites.",
+      "grapes": "Grechetto, Trebbiano and Sangiovese."
+    }
+  },
+  "Marche": {
+    "pt-BR": {
+      "from": "das Marcas",
+      "region": "As Marcas, no centro da Itália, entre os Apeninos e o mar Adriático. As colinas descem até o mar, e a brisa refresca as vinhas: os brancos de Verdicchio saem frescos e os tintos de Montepulciano, maduros.",
+      "grapes": "Verdicchio, Montepulciano e Sangiovese."
+    },
+    "en": {
+      "from": "from the Marche",
+      "region": "The Marche, in central Italy, between the Apennines and the Adriatic. The hills run down to the sea, and the breeze cools the vines: Verdicchio whites come out fresh and Montepulciano reds ripe.",
+      "grapes": "Verdicchio, Montepulciano and Sangiovese."
+    }
+  },
+  "Verdicchio dei Castelli di Jesi": {
+    "aliases": ["Verdicchio dei Castelli di Jesi Classico", "Verdicchio dei Castelli di Jesi Classico Superiore", "Castelli di Jesi Verdicchio"],
+    "pt-BR": {
+      "region": "Colinas em volta das vilas fortificadas de Jesi, nas Marcas, que descem até o mar Adriático. A Verdicchio dá brancos frescos, com sabor de amêndoa e limão, que melhoram com o tempo, e antes eram vendidos numa garrafa em forma de ânfora. Ganhou o selo como o grande branco das Marcas.",
+      "grapes": "Pelo menos 85% de Verdicchio, toda de Jesi."
+    },
+    "en": {
+      "region": "Hills around the walled villages of Jesi, in the Marche, running down to the Adriatic. Verdicchio makes fresh whites tasting of almond and lemon that improve with time, once sold in an amphora-shaped bottle. It earned its seal as the Marche's great white.",
+      "grapes": "At least 85% Verdicchio, all from Jesi."
+    }
+  },
+  "Verdicchio di Matelica": {
+    "pt-BR": {
+      "region": "Um vale alto nos Apeninos, nas Marcas, o único vale da região que corre de norte a sul, longe do mar. O frio da montanha dá à Verdicchio brancos mais ácidos e minerais que os de Jesi.",
+      "grapes": "Pelo menos 85% de Verdicchio, toda de Matelica."
+    },
+    "en": {
+      "region": "A high valley in the Apennines, in the Marche, the only valley in the region running north to south, away from the sea. Mountain cold gives Verdicchio sharper, more mineral whites than Jesi's.",
+      "grapes": "At least 85% Verdicchio, all from Matelica."
+    }
+  },
+  "Rosso Conero": {
+    "aliases": ["Conero", "Rosso Conero Riserva"],
+    "pt-BR": {
+      "region": "As encostas do Monte Conero, uma montanha de calcário que cai direto no mar Adriático, perto de Ancona. O sol e a brisa do mar dão à Montepulciano tintos escuros e encorpados. A versão Riserva tem o selo mais alto da Itália.",
+      "grapes": "Pelo menos 85% de Montepulciano, toda do Conero."
+    },
+    "en": {
+      "region": "The slopes of Monte Conero, a limestone mountain dropping straight into the Adriatic near Ancona. Sun and sea breeze give Montepulciano dark, full reds. The Riserva version holds Italy's highest seal.",
+      "grapes": "At least 85% Montepulciano, all from the Conero."
+    }
+  },
+  "Rosso Piceno": {
+    "aliases": ["Rosso Piceno Superiore"],
+    "pt-BR": {
+      "region": "As colinas do sul das Marcas, entre os Apeninos e o mar. A mistura de Montepulciano e Sangiovese dá tintos macios e frutados, com bom preço.",
+      "grapes": "Montepulciano e Sangiovese, todas do Piceno."
+    },
+    "en": {
+      "region": "The hills of the southern Marche, between the Apennines and the sea. A blend of Montepulciano and Sangiovese gives soft, fruity reds at a good price.",
+      "grapes": "Montepulciano and Sangiovese, all from the Piceno."
+    }
+  },
+  "Lazio": {
+    "pt-BR": {
+      "from": "do Lácio",
+      "region": "A região de Roma, no centro da Itália, com colinas de vulcões antigos. O chão vulcânico dá vinhos minerais, e os romanos já faziam vinho aqui há dois mil anos.",
+      "grapes": "Malvasia, Trebbiano, Cesanese, Sangiovese, Merlot e Cabernet."
+    },
+    "en": {
+      "from": "from Lazio",
+      "region": "The Rome region, in central Italy, with hills of ancient volcanoes. The volcanic soil gives mineral wines, and the Romans already made wine here two thousand years ago.",
+      "grapes": "Malvasia, Trebbiano, Cesanese, Sangiovese, Merlot and Cabernet."
+    }
+  },
+  "Frascati": {
+    "aliases": ["Frascati Superiore"],
+    "pt-BR": {
+      "region": "As colinas vulcânicas ao sul de Roma, os Castelli Romani, onde os romanos ricos tinham casas de campo. O chão vulcânico dá um branco leve, fresco e mineral, o vinho de Roma há séculos. Ganhou o selo como o branco da capital.",
+      "grapes": "Malvasia e Trebbiano, todas de Frascati."
+    },
+    "en": {
+      "region": "The volcanic hills south of Rome, the Castelli Romani, where wealthy Romans had country houses. The volcanic soil gives a light, fresh, mineral white, Rome's wine for centuries. It earned its seal as the capital's white.",
+      "grapes": "Malvasia and Trebbiano, all from Frascati."
+    }
+  },
+  "Montepulciano d'Abruzzo": {
+    "pt-BR": {
+      "region": "O Abruzzo, no centro-leste da Itália, entre as montanhas mais altas dos Apeninos e o mar Adriático. O sol e a brisa do mar amadurecem as uvas, e o ar frio da montanha à noite guarda o frescor. A Montepulciano (uma uva, não a cidade da Toscana) dá tintos escuros, macios e frutados, com ótimo preço. Ganhou o selo como o tinto mais vendido do centro da Itália.",
+      "grapes": "Pelo menos 85% de Montepulciano, toda do Abruzzo."
+    },
+    "en": {
+      "region": "Abruzzo, in central-eastern Italy, between the highest peaks of the Apennines and the Adriatic. Sun and sea breeze ripen the grapes, and cold mountain air at night keeps them fresh. Montepulciano (a grape, not the Tuscan town) makes dark, soft, fruity reds at a great price. It earned its seal as central Italy's best-selling red.",
+      "grapes": "At least 85% Montepulciano, all from Abruzzo."
+    }
+  },
+  "Montepulciano d'Abruzzo Colline Teramane": {
+    "aliases": ["Colline Teramane"],
+    "pt-BR": {
+      "region": "As colinas de Teramo, no norte do Abruzzo, entre o Gran Sasso e o mar. A Montepulciano dá aqui os seus tintos mais encorpados e longevos. Ganhou o selo mais alto em 2003, o único do Abruzzo.",
+      "grapes": "Pelo menos 90% de Montepulciano, toda de Teramo."
+    },
+    "en": {
+      "region": "The hills of Teramo, in northern Abruzzo, between the Gran Sasso and the sea. Montepulciano makes its fullest, longest-lived reds here. It received the highest seal in 2003, Abruzzo's only one.",
+      "grapes": "At least 90% Montepulciano, all from Teramo."
+    }
+  },
+  "Montepulciano d'Abruzzo Cerasuolo": {
+    "aliases": ["Cerasuolo d'Abruzzo"],
+    "pt-BR": {
+      "region": "O rosado do Abruzzo, feito de Montepulciano. O nome vem de cereja, pela cor viva: sai mais escuro e encorpado que um rosado comum, fresco e frutado.",
+      "grapes": "Montepulciano, toda do Abruzzo."
+    },
+    "en": {
+      "region": "Abruzzo's rosé, made from Montepulciano. Its name comes from cherry, for its vivid colour: it comes out darker and fuller than an ordinary rosé, fresh and fruity.",
+      "grapes": "Montepulciano, all from Abruzzo."
+    }
+  },
+  "Trebbiano d'Abruzzo": {
+    "pt-BR": {
+      "region": "O branco do Abruzzo, entre as montanhas e o Adriático. Costuma ser leve e fresco, mas alguns produtores fazem com ele brancos encorpados que envelhecem décadas.",
+      "grapes": "Trebbiano Abruzzese, toda do Abruzzo."
+    },
+    "en": {
+      "region": "Abruzzo's white, between the mountains and the Adriatic. It is usually light and fresh, but some producers make full whites from it that age for decades.",
+      "grapes": "Trebbiano Abruzzese, all from Abruzzo."
+    }
+  },
+  "Abruzzo": {
+    "pt-BR": {
+      "from": "do Abruzzo",
+      "region": "O Abruzzo, no centro-leste da Itália, entre as montanhas mais altas dos Apeninos e o mar Adriático. O sol e a brisa do mar amadurecem as uvas de dia, e o ar frio da montanha à noite guarda o frescor. A Montepulciano dá tintos escuros, macios e frutados.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino e Passerina."
+    },
+    "en": {
+      "from": "from Abruzzo",
+      "region": "Abruzzo, in central-eastern Italy, between the highest Apennine peaks and the Adriatic. Sun and sea breeze ripen the grapes by day, and cold mountain air at night keeps them fresh. Montepulciano gives dark, soft, fruity reds.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino and Passerina."
+    }
+  },
+  "Terre di Chieti": {
+    "pt-BR": {
+      "from": "de Chieti",
+      "region": "A província de Chieti, no sul do Abruzzo, entre a montanha Majella e o mar Adriático. De dia, o sol e a brisa do mar; à noite, o ar frio da montanha: a Montepulciano amadurece bem e guarda frescor.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino e Sangiovese."
+    },
+    "en": {
+      "from": "from Chieti",
+      "region": "The province of Chieti, in southern Abruzzo, between the Majella mountain and the Adriatic. By day, sun and sea breeze; at night, cold mountain air: Montepulciano ripens well and stays fresh.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino and Sangiovese."
+    }
+  },
+  "Colline Teatine": {
+    "pt-BR": {
+      "from": "de Chieti",
+      "region": "As colinas de Chieti, no Abruzzo, que descem da montanha Majella até o mar. A brisa do mar e o ar da montanha dão vinhos maduros e frescos de Montepulciano e Trebbiano.",
+      "grapes": "Montepulciano, Trebbiano e Pecorino."
+    },
+    "en": {
+      "from": "from Chieti",
+      "region": "The hills of Chieti, in Abruzzo, running from the Majella mountain down to the sea. Sea breeze and mountain air give ripe, fresh Montepulciano and Trebbiano wines.",
+      "grapes": "Montepulciano, Trebbiano and Pecorino."
+    }
+  },
+  "Colline Pescaresi": {
+    "pt-BR": {
+      "from": "de Pescara",
+      "region": "As colinas de Pescara, no Abruzzo, entre o Gran Sasso e o mar Adriático. A brisa do mar refresca as vinhas, e os vinhos saem frescos e frutados.",
+      "grapes": "Montepulciano, Trebbiano e Pecorino."
+    },
+    "en": {
+      "from": "from Pescara",
+      "region": "The hills of Pescara, in Abruzzo, between the Gran Sasso and the Adriatic. The sea breeze cools the vines, and the wines come out fresh and fruity.",
+      "grapes": "Montepulciano, Trebbiano and Pecorino."
+    }
+  },
+  "Colli Aprutini": {
+    "pt-BR": {
+      "from": "de Teramo",
+      "region": "As colinas de Teramo, no norte do Abruzzo, entre o Gran Sasso, a montanha mais alta dos Apeninos, e o mar. As noites frias da montanha dão vinhos maduros e frescos.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino e Passerina."
+    },
+    "en": {
+      "from": "from Teramo",
+      "region": "The hills of Teramo, in northern Abruzzo, between the Gran Sasso, the highest Apennine peak, and the sea. Cold mountain nights give ripe, fresh wines.",
+      "grapes": "Montepulciano, Trebbiano, Pecorino and Passerina."
+    }
+  },
+  "Controguerra": {
+    "pt-BR": {
+      "from": "de Controguerra",
+      "region": "Uma vila no extremo norte do Abruzzo, junto às Marcas, entre as colinas e o mar Adriático. A brisa do mar e o sol dão tintos e brancos maduros.",
+      "grapes": "Montepulciano, Merlot, Cabernet, Trebbiano e Passerina."
+    },
+    "en": {
+      "from": "from Controguerra",
+      "region": "A village at the northern tip of Abruzzo, by the Marche, between the hills and the Adriatic. Sea breeze and sun give ripe reds and whites.",
+      "grapes": "Montepulciano, Merlot, Cabernet, Trebbiano and Passerina."
+    }
+  },
+  "Molise": {
+    "pt-BR": {
+      "from": "do Molise",
+      "region": "Uma das menores regiões da Itália, entre o Abruzzo e a Puglia, com montanhas e uma costa curta no Adriático. As noites frescas das montanhas dão tintos maduros de Montepulciano e de Tintilia, uma uva que só existe aqui.",
+      "grapes": "Montepulciano, Tintilia, Aglianico e Trebbiano."
+    },
+    "en": {
+      "from": "from Molise",
+      "region": "One of Italy's smallest regions, between Abruzzo and Puglia, with mountains and a short Adriatic coast. Cool mountain nights give ripe reds from Montepulciano and Tintilia, a grape found only here.",
+      "grapes": "Montepulciano, Tintilia, Aglianico and Trebbiano."
+    }
+  },
+  "Biferno": {
+    "pt-BR": {
+      "region": "O vale do rio Biferno, no Molise, entre as montanhas e o Adriático. Faz tintos maduros de Montepulciano e Aglianico.",
+      "grapes": "Montepulciano, Aglianico e Trebbiano."
+    },
+    "en": {
+      "region": "The Biferno river valley, in Molise, between the mountains and the Adriatic. It makes ripe Montepulciano and Aglianico reds.",
+      "grapes": "Montepulciano, Aglianico and Trebbiano."
+    }
+  },
+  "Terra degli Osci": {
+    "pt-BR": {
+      "from": "do Molise",
+      "region": "O Molise, a terra dos oscos, um povo antigo da Itália, entre as montanhas e o mar. As uvas locais dão vinhos simples e frutados.",
+      "grapes": "Montepulciano, Aglianico, Tintilia e Falanghina."
+    },
+    "en": {
+      "from": "from Molise",
+      "region": "Molise, land of the Oscans, an ancient Italian people, between the mountains and the sea. Local grapes give simple, fruity wines.",
+      "grapes": "Montepulciano, Aglianico, Tintilia and Falanghina."
+    }
+  },
+  "Campania": {
+    "pt-BR": {
+      "from": "da Campânia",
+      "region": "A região de Nápoles, no sul da Itália, com vulcões como o Vesúvio e colinas altas no interior. O chão vulcânico e as noites frias das colinas dão vinhos minerais e frescos, de uvas antiquíssimas que os gregos e os romanos já plantavam, como Aglianico, Fiano e Greco.",
+      "grapes": "Aglianico, Piedirosso, Fiano, Greco e Falanghina."
+    },
+    "en": {
+      "from": "from Campania",
+      "region": "The Naples region, in southern Italy, with volcanoes such as Vesuvius and high hills inland. Volcanic soil and cold hill nights give mineral, fresh wines from very old grapes the Greeks and Romans already planted, such as Aglianico, Fiano and Greco.",
+      "grapes": "Aglianico, Piedirosso, Fiano, Greco and Falanghina."
+    }
+  },
+  "Taurasi": {
+    "pt-BR": {
+      "region": "Colinas altas da Irpínia, no interior da Campânia, com chão vulcânico e noites frias. A Aglianico, uma uva trazida pelos gregos, amadurece devagar e dá tintos escuros, firmes e longevos, chamados de “o Barolo do sul”. Ganhou o selo mais alto em 1993, o primeiro do sul da Itália.",
+      "grapes": "Pelo menos 85% de Aglianico, toda de Taurasi.",
+      "method": "É o nível mais alto da Itália. O vinho envelhece pelo menos 3 anos antes de ser vendido, um deles em barril de madeira, e cada garrafa leva no gargalo um selo numerado do governo."
+    },
+    "en": {
+      "region": "High hills of Irpinia, inland Campania, with volcanic soil and cold nights. Aglianico, a grape brought by the Greeks, ripens slowly and gives dark, firm, long-lived reds known as “the Barolo of the south”. It received the highest seal in 1993, the first in southern Italy.",
+      "grapes": "At least 85% Aglianico, all from Taurasi.",
+      "method": "Italy's highest level. The wine ages at least 3 years before it is sold, one of them in wooden barrels, and every bottle carries a numbered government seal on its neck."
+    }
+  },
+  "Irpinia": {
+    "aliases": ["Irpinia Campi Taurasini", "Campi Taurasini"],
+    "pt-BR": {
+      "region": "As colinas altas do interior da Campânia, em volta de Avellino, terra do Taurasi, do Fiano e do Greco. A altitude e o chão vulcânico dão tintos de Aglianico e brancos frescos, mais simples e baratos que os vizinhos famosos.",
+      "grapes": "Aglianico, Fiano, Greco e Falanghina, todas da Irpínia."
+    },
+    "en": {
+      "region": "The high hills of inland Campania, around Avellino, home of Taurasi, Fiano and Greco. Altitude and volcanic soil give Aglianico reds and fresh whites, simpler and cheaper than their famous neighbours.",
+      "grapes": "Aglianico, Fiano, Greco and Falanghina, all from Irpinia."
+    }
+  },
+  "Fiano di Avellino": {
+    "pt-BR": {
+      "region": "Colinas altas em volta de Avellino, no interior da Campânia, com chão vulcânico e noites frias. A Fiano, uma uva antiga que os romanos já conheciam, dá brancos encorpados, com sabor de avelã, mel e pera, que melhoram por anos. Ganhou o selo mais alto em 2003 como um dos grandes brancos da Itália.",
+      "grapes": "Pelo menos 85% de Fiano, toda de Avellino."
+    },
+    "en": {
+      "region": "High hills around Avellino, inland Campania, with volcanic soil and cold nights. Fiano, an old grape the Romans already knew, makes full whites tasting of hazelnut, honey and pear that improve for years. It received the highest seal in 2003 as one of Italy's great whites.",
+      "grapes": "At least 85% Fiano, all from Avellino."
+    }
+  },
+  "Greco di Tufo": {
+    "pt-BR": {
+      "region": "Colinas em volta da vila de Tufo, na Campânia, sobre um chão rico em enxofre, onde antes havia minas. A Greco, uva trazida pelos gregos, dá brancos firmes, minerais e com sabor de pêssego e amêndoa. Ganhou o selo mais alto em 2003.",
+      "grapes": "Pelo menos 85% de Greco, toda de Tufo."
+    },
+    "en": {
+      "region": "Hills around the village of Tufo, in Campania, on sulphur-rich soil once mined. Greco, a grape brought by the Greeks, makes firm, mineral whites tasting of peach and almond. It received the highest seal in 2003.",
+      "grapes": "At least 85% Greco, all from Tufo."
+    }
+  },
+  "Sannio": {
+    "pt-BR": {
+      "region": "As colinas de Benevento, no interior da Campânia, a maior zona de vinho da região. É a terra da Falanghina, que dá brancos frescos e frutados, e de tintos de Aglianico.",
+      "grapes": "Falanghina, Aglianico, Greco e Fiano, todas do Sannio."
+    },
+    "en": {
+      "region": "The hills of Benevento, inland Campania, the region's largest wine zone. It is the home of Falanghina, which makes fresh, fruity whites, and of Aglianico reds.",
+      "grapes": "Falanghina, Aglianico, Greco and Fiano, all from the Sannio."
+    }
+  },
+  "Taburno": {
+    "aliases": ["Aglianico del Taburno"],
+    "pt-BR": {
+      "region": "As encostas do monte Taburno, perto de Benevento, na Campânia. A altitude dá à Aglianico tintos firmes e frescos, e à Falanghina brancos vivos.",
+      "grapes": "Aglianico e Falanghina, todas do Taburno."
+    },
+    "en": {
+      "region": "The slopes of Mount Taburno, near Benevento, in Campania. Altitude gives Aglianico firm, fresh reds and Falanghina lively whites.",
+      "grapes": "Aglianico and Falanghina, all from the Taburno."
+    }
+  },
+  "Falanghina del Beneventano": {
+    "aliases": ["Beneventano", "Benevento"],
+    "pt-BR": {
+      "region": "A província de Benevento, na Campânia. Com o selo regional, a Falanghina dá brancos frescos, frutados e com aroma de flores, por um ótimo preço.",
+      "grapes": "Falanghina, toda da província."
+    },
+    "en": {
+      "region": "The province of Benevento, in Campania. Under the regional seal, Falanghina gives fresh, fruity, floral whites at a great price.",
+      "grapes": "Falanghina, all from the province."
+    }
+  },
+  "Vesuvio": {
+    "aliases": ["Lacryma Christi del Vesuvio", "Lacryma Christi"],
+    "pt-BR": {
+      "region": "As encostas do vulcão Vesúvio, sobre Nápoles e Pompeia, com chão de cinza vulcânica. O vinho mais famoso daqui se chama Lacryma Christi, “lágrima de Cristo”: diz a lenda que Cristo chorou ao ver o golfo de Nápoles, e nas lágrimas nasceram as videiras. Os vinhos saem frescos e minerais.",
+      "grapes": "Piedirosso e Aglianico nos vinhos tintos; Coda di Volpe e Falanghina nos vinhos brancos."
+    },
+    "en": {
+      "region": "The slopes of Mount Vesuvius, above Naples and Pompeii, on volcanic ash. Its most famous wine is called Lacryma Christi, “tear of Christ”: legend says Christ wept on seeing the Bay of Naples, and vines grew from his tears. The wines come out fresh and mineral.",
+      "grapes": "Piedirosso and Aglianico for reds; Coda di Volpe and Falanghina for whites."
+    }
+  },
+  "Pompeiano": {
+    "pt-BR": {
+      "region": "A área de Pompeia, ao pé do Vesúvio, com chão vulcânico. Os romanos faziam vinho aqui antes da erupção de 79 d.C., e hoje há até videiras replantadas dentro das ruínas da cidade.",
+      "grapes": "Piedirosso, Aglianico, Falanghina e Coda di Volpe."
+    },
+    "en": {
+      "region": "The area of Pompeii, at the foot of Vesuvius, on volcanic soil. The Romans made wine here before the eruption of 79 AD, and today vines have even been replanted inside the ruined city.",
+      "grapes": "Piedirosso, Aglianico, Falanghina and Coda di Volpe."
+    }
+  },
+  "Ischia": {
+    "pt-BR": {
+      "region": "Uma ilha vulcânica no golfo de Nápoles, com vinhas em degraus nas encostas. Em 1966 foi a segunda zona da Itália a receber denominação. Os brancos saem frescos e minerais, com um toque salgado do mar.",
+      "grapes": "Biancolella e Forastera nos vinhos brancos; Piedirosso nos vinhos tintos."
+    },
+    "en": {
+      "region": "A volcanic island in the Bay of Naples, with terraced vineyards on its slopes. In 1966 it was the second zone in Italy to receive an appellation. Its whites come out fresh and mineral, with a salty touch of the sea.",
+      "grapes": "Biancolella and Forastera for whites; Piedirosso for reds."
+    }
+  },
+  "Costa d'Amalfi": {
+    "pt-BR": {
+      "region": "A Costa Amalfitana, com vinhas em degraus de pedra penduradas sobre o mar, entre limoeiros. Tudo é feito à mão, e as uvas locais dão brancos frescos e salgados e tintos leves.",
+      "grapes": "Falanghina, Biancolella, Fenile, Piedirosso e Aglianico."
+    },
+    "en": {
+      "region": "The Amalfi Coast, with stone-terraced vineyards hanging over the sea among lemon trees. Everything is done by hand, and the local grapes give fresh, salty whites and light reds.",
+      "grapes": "Falanghina, Biancolella, Fenile, Piedirosso and Aglianico."
+    }
+  },
+  "Roccamonfina": {
+    "pt-BR": {
+      "from": "de Roccamonfina",
+      "region": "As encostas de um vulcão extinto, o Roccamonfina, no norte da Campânia. O chão vulcânico dá vinhos minerais e frescos de uvas locais.",
+      "grapes": "Aglianico, Piedirosso, Falanghina e Fiano."
+    },
+    "en": {
+      "from": "from Roccamonfina",
+      "region": "The slopes of an extinct volcano, Roccamonfina, in northern Campania. The volcanic soil gives mineral, fresh wines from local grapes.",
+      "grapes": "Aglianico, Piedirosso, Falanghina and Fiano."
+    }
+  },
+  "Aglianico del Vulture": {
+    "aliases": ["Aglianico del Vulture Superiore"],
+    "pt-BR": {
+      "region": "As encostas do Monte Vulture, um vulcão extinto na Basilicata, no sul da Itália, com chão de cinza vulcânica e vinhas entre 200 e 700 metros. A altitude dá noites frias, e a Aglianico amadurece devagar, dando tintos escuros, firmes e minerais, que duram décadas. Ganhou o selo pelo vulcão, que faz deste um dos grandes tintos do sul.",
+      "grapes": "Só Aglianico, toda do Vulture."
+    },
+    "en": {
+      "region": "The slopes of Monte Vulture, an extinct volcano in Basilicata, southern Italy, on volcanic ash with vineyards between 200 and 700 metres. Altitude brings cold nights, and Aglianico ripens slowly, giving dark, firm, mineral reds that last decades. It earned its seal for the volcano, which makes this one of the south's great reds.",
+      "grapes": "Only Aglianico, all from the Vulture."
+    }
+  },
+  "Basilicata": {
+    "pt-BR": {
+      "from": "da Basilicata",
+      "region": "Uma região montanhosa do sul da Itália, entre a Campânia e a Puglia, terra do vulcão extinto Monte Vulture. As montanhas dão noites frias, e a Aglianico amadurece devagar, dando tintos escuros e firmes.",
+      "grapes": "Aglianico, Primitivo, Malvasia e Moscato."
+    },
+    "en": {
+      "from": "from Basilicata",
+      "region": "A mountainous region of southern Italy, between Campania and Puglia, home of the extinct volcano Monte Vulture. The mountains bring cold nights, and Aglianico ripens slowly, giving dark, firm reds.",
+      "grapes": "Aglianico, Primitivo, Malvasia and Moscato."
+    }
+  },
+  "Puglia": {
+    "aliases": ["Apulia"],
+    "pt-BR": {
+      "from": "da Puglia",
+      "region": "O salto da bota italiana, uma planície longa entre dois mares, o Adriático e o Jônico. O sol forte e o calor amadurecem muito as uvas, e os vinhos tintos saem escuros, maduros e macios, com sabor de frutas pretas, por um ótimo preço.",
+      "grapes": "Primitivo, Negroamaro, Nero di Troia, Malvasia Nera e Chardonnay."
+    },
+    "en": {
+      "from": "from Puglia",
+      "region": "The heel of the Italian boot, a long plain between two seas, the Adriatic and the Ionian. Strong sun and heat ripen the grapes a lot, and the reds come out dark, ripe and soft, tasting of black fruit, at a great price.",
+      "grapes": "Primitivo, Negroamaro, Nero di Troia, Malvasia Nera and Chardonnay."
+    }
+  },
+  "Salento": {
+    "pt-BR": {
+      "from": "do Salento",
+      "region": "A ponta sul da Puglia, o salto da bota italiana, entre o Adriático e o Jônico. O calor e o vento dos dois mares dão vinhos tintos maduros e macios de Negroamaro e Primitivo, com sabor de frutas pretas e ervas.",
+      "grapes": "Negroamaro, Primitivo e Malvasia Nera."
+    },
+    "en": {
+      "from": "from the Salento",
+      "region": "The southern tip of Puglia, the heel of the Italian boot, between the Adriatic and the Ionian. Heat and wind from both seas give ripe, soft Negroamaro and Primitivo reds tasting of black fruit and herbs.",
+      "grapes": "Negroamaro, Primitivo and Malvasia Nera."
+    }
+  },
+  "Primitivo di Manduria": {
+    "pt-BR": {
+      "region": "A planície em volta de Manduria, no sul da Puglia, perto do mar Jônico, com chão de terra vermelha e calor intenso. A Primitivo amadurece cedo, como diz o nome, e dá tintos escuros, potentes e macios, com sabor de ameixa e geleia. Ganhou o selo como a terra da Primitivo, a mesma uva que nos Estados Unidos se chama Zinfandel.",
+      "grapes": "Pelo menos 85% de Primitivo, toda de Manduria."
+    },
+    "en": {
+      "region": "The plain around Manduria, in southern Puglia near the Ionian sea, with red earth and intense heat. Primitivo ripens early, as its name says, and makes dark, powerful, soft reds tasting of plum and jam. It earned its seal as the home of Primitivo, the same grape called Zinfandel in the United States.",
+      "grapes": "At least 85% Primitivo, all from Manduria."
+    }
+  },
+  "Salice Salentino": {
+    "pt-BR": {
+      "region": "Uma vila do Salento, no sul da Puglia, terra da Negroamaro, uma uva “negra e amarga” que dá tintos escuros e macios, com sabor de ameixa e um final levemente amargo. Ganhou o selo como o tinto clássico do Salento.",
+      "grapes": "Sobretudo Negroamaro, com Malvasia Nera, todas de Salice."
+    },
+    "en": {
+      "region": "A village in the Salento, southern Puglia, home of Negroamaro, a “black and bitter” grape that makes dark, soft reds tasting of plum with a faintly bitter finish. It earned its seal as the Salento's classic red.",
+      "grapes": "Mostly Negroamaro, with Malvasia Nera, all from Salice."
+    }
+  },
+  "Brindisi": {
+    "pt-BR": {
+      "region": "A área em volta do porto de Brindisi, na Puglia, junto ao Adriático. A Negroamaro dá tintos macios e rosados frutados.",
+      "grapes": "Negroamaro, com Malvasia Nera e Montepulciano."
+    },
+    "en": {
+      "region": "The area around the port of Brindisi, in Puglia, by the Adriatic. Negroamaro gives soft reds and fruity rosés.",
+      "grapes": "Negroamaro, with Malvasia Nera and Montepulciano."
+    }
+  },
+  "Nardò": {
+    "pt-BR": {
+      "region": "Uma vila do Salento, na Puglia, perto do mar Jônico. A Negroamaro dá tintos macios e rosados frutados.",
+      "grapes": "Negroamaro, com Malvasia Nera e Montepulciano."
+    },
+    "en": {
+      "region": "A village in the Salento, Puglia, near the Ionian sea. Negroamaro gives soft reds and fruity rosés.",
+      "grapes": "Negroamaro, with Malvasia Nera and Montepulciano."
+    }
+  },
+  "Castel del Monte": {
+    "pt-BR": {
+      "region": "O planalto da Murgia, no norte da Puglia, em volta de um castelo octogonal do século 13, Patrimônio Mundial da UNESCO. A altitude dá noites mais frescas que no resto da Puglia, e a Nero di Troia dá tintos firmes e elegantes.",
+      "grapes": "Nero di Troia, Aglianico, Bombino Nero e Montepulciano."
+    },
+    "en": {
+      "region": "The Murgia plateau, in northern Puglia, around a 13th-century octagonal castle listed by UNESCO. Altitude brings cooler nights than the rest of Puglia, and Nero di Troia makes firm, elegant reds.",
+      "grapes": "Nero di Troia, Aglianico, Bombino Nero and Montepulciano."
+    }
+  },
+  "Calabria": {
+    "pt-BR": {
+      "from": "da Calábria",
+      "region": "A ponta da bota italiana, montanhosa e cercada de mar. Os gregos plantaram videiras aqui há milênios, e as montanhas dão noites frescas que deixam a Gaglioppo, uma uva local, fazer vinhos tintos firmes e frescos.",
+      "grapes": "Gaglioppo, Magliocco, Greco e Mantonico."
+    },
+    "en": {
+      "from": "from Calabria",
+      "region": "The toe of the Italian boot, mountainous and ringed by sea. The Greeks planted vines here millennia ago, and the mountains bring cool nights that let Gaglioppo, a local grape, make firm, fresh reds.",
+      "grapes": "Gaglioppo, Magliocco, Greco and Mantonico."
+    }
+  },
+  "Cirò": {
+    "aliases": ["Cirò Classico", "Cirò Rosso"],
+    "pt-BR": {
+      "region": "Colinas junto ao mar Jônico, na Calábria, onde os gregos fundaram colônias. Diz a tradição que o vinho daqui era dado aos campeões dos Jogos Olímpicos da Grécia antiga. A Gaglioppo dá tintos claros, firmes e frescos.",
+      "grapes": "Sobretudo Gaglioppo, toda de Cirò."
+    },
+    "en": {
+      "region": "Hills by the Ionian sea, in Calabria, where the Greeks founded colonies. Tradition says its wine was given to the champions of the ancient Olympic Games. Gaglioppo makes pale, firm, fresh reds.",
+      "grapes": "Mostly Gaglioppo, all from Cirò."
+    }
+  },
+  "Val di Neto": {
+    "pt-BR": {
+      "from": "do vale do Neto",
+      "region": "O vale do rio Neto, na Calábria, perto de Cirò e do mar Jônico. O sol e a brisa do mar dão vinhos maduros de uvas calabresas.",
+      "grapes": "Gaglioppo, Greco e Magliocco."
+    },
+    "en": {
+      "from": "from the Neto valley",
+      "region": "The Neto river valley, in Calabria, near Cirò and the Ionian sea. Sun and sea breeze give ripe wines from Calabrian grapes.",
+      "grapes": "Gaglioppo, Greco and Magliocco."
+    }
+  },
+  "Sicilia": {
+    "aliases": ["Sicily"],
+    "pt-BR": {
+      "from": "da Sicília",
+      "region": "A maior ilha do Mediterrâneo, com sol quase o ano inteiro, vento que seca as uvas e protege de doenças, e montanhas que dão noites frescas. É a terra da Nero d'Avola, que dá tintos escuros e frutados, e de brancos frescos de uvas locais. Ganhou um selo próprio em 2011, para mostrar que a Sicília deixou de mandar vinho a granel para o norte e passou a fazer vinhos com a sua cara.",
+      "grapes": "Todas as uvas vêm da Sicília: Nero d'Avola, Frappato e Nerello nos vinhos tintos; Grillo, Catarratto, Inzolia e Carricante nos vinhos brancos."
+    },
+    "en": {
+      "from": "from Sicily",
+      "region": "The largest island in the Mediterranean, with sun almost all year, wind that dries the grapes and keeps disease away, and mountains that bring cool nights. It is the home of Nero d'Avola, which makes dark, fruity reds, and of fresh whites from local grapes. It got a seal of its own in 2011, to show that Sicily had stopped shipping bulk wine north and was making wines with its own character.",
+      "grapes": "Every grape comes from Sicily: Nero d'Avola, Frappato and Nerello for reds; Grillo, Catarratto, Inzolia and Carricante for whites."
+    }
+  },
+  "Terre Siciliane": {
+    "pt-BR": {
+      "from": "da Sicília",
+      "region": "Toda a Sicília, a maior ilha do Mediterrâneo, com sol quase o ano inteiro e vento constante, que seca as uvas e as protege de doenças. As uvas amadurecem por completo, e os vinhos saem maduros e frutados por um ótimo preço.",
+      "grapes": "Nero d'Avola, Syrah, Merlot, Grillo, Catarratto e Chardonnay."
+    },
+    "en": {
+      "from": "from Sicily",
+      "region": "All of Sicily, the largest island in the Mediterranean, with sun almost all year and constant wind that dries the grapes and keeps disease away. The grapes ripen fully, and the wines come out ripe and fruity at a great price.",
+      "grapes": "Nero d'Avola, Syrah, Merlot, Grillo, Catarratto and Chardonnay."
+    }
+  },
+  "Etna": {
+    "pt-BR": {
+      "region": "As encostas do Etna, o maior vulcão ativo da Europa, na Sicília, com vinhas até mais de mil metros de altitude em terra preta de lava. A altitude dá noites frias numa ilha quente, e a lava, pobre, faz as videiras darem pouca uva. Muitas videiras são centenárias, plantadas no próprio pé, porque a praga da filoxera não vinga nessa terra. Os vinhos saem finos, frescos e minerais. Ganhou o selo em 1968, o primeiro da Sicília.",
+      "grapes": "Nerello Mascalese e Nerello Cappuccio nos vinhos tintos; Carricante nos vinhos brancos. Todas do Etna."
+    },
+    "en": {
+      "region": "The slopes of Etna, Europe's largest active volcano, in Sicily, with vineyards above a thousand metres in black lava soil. Altitude brings cold nights on a hot island, and the poor lava makes the vines give few grapes. Many vines are a century old, on their own roots, because the phylloxera pest cannot thrive in this soil. The wines come out fine, fresh and mineral. It earned its seal in 1968, Sicily's first.",
+      "grapes": "Nerello Mascalese and Nerello Cappuccio for reds; Carricante for whites. All from Etna."
+    }
+  },
+  "Cerasuolo di Vittoria": {
+    "aliases": ["Cerasuolo di Vittoria Classico"],
+    "pt-BR": {
+      "region": "Uma planície de areia vermelha no sudeste da Sicília, perto de Vittoria. A mistura da escura Nero d'Avola com a leve e perfumada Frappato dá um tinto cor de cereja (cerasuolo), fresco e frutado. Ganhou o selo mais alto em 2005, o único da Sicília.",
+      "grapes": "Nero d'Avola e Frappato, todas de Vittoria."
+    },
+    "en": {
+      "region": "A plain of red sand in south-east Sicily, near Vittoria. Blending dark Nero d'Avola with light, fragrant Frappato gives a cherry-coloured (cerasuolo), fresh, fruity red. It received the highest seal in 2005, Sicily's only one.",
+      "grapes": "Nero d'Avola and Frappato, all from Vittoria."
+    }
+  },
+  "Vittoria": {
+    "aliases": ["Vittoria Frappato"],
+    "pt-BR": {
+      "region": "A área de Vittoria, no sudeste da Sicília, com areia vermelha sobre calcário. É a terra da Frappato, que dá tintos leves, claros e perfumados, com aroma de morango e flores, para beber levemente gelados.",
+      "grapes": "Frappato e Nero d'Avola, todas de Vittoria."
+    },
+    "en": {
+      "region": "The Vittoria area, in south-east Sicily, with red sand over limestone. It is the home of Frappato, which makes light, pale, fragrant reds smelling of strawberry and flowers, to drink lightly chilled.",
+      "grapes": "Frappato and Nero d'Avola, all from Vittoria."
+    }
+  },
+  "Noto": {
+    "pt-BR": {
+      "region": "A área da cidade barroca de Noto, no sudeste da Sicília, perto de Avola, a vila que deu nome à Nero d'Avola. O calor e o calcário dão tintos maduros de Nero d'Avola e o Moscato di Noto, doce e perfumado.",
+      "grapes": "Nero d'Avola e Moscato Bianco, todas de Noto."
+    },
+    "en": {
+      "region": "The area of the baroque town of Noto, in south-east Sicily, near Avola, the village that gave Nero d'Avola its name. Heat and limestone give ripe Nero d'Avola reds and Moscato di Noto, sweet and fragrant.",
+      "grapes": "Nero d'Avola and Moscato Bianco, all from Noto."
+    }
+  },
+  "Eloro": {
+    "pt-BR": {
+      "region": "O extremo sudeste da Sicília, entre Noto e Pachino, a terra natal da Nero d'Avola. O calor e o chão de calcário dão tintos escuros e maduros.",
+      "grapes": "Nero d'Avola, Frappato e Pignatello, todas da área."
+    },
+    "en": {
+      "region": "The far south-east of Sicily, between Noto and Pachino, the birthplace of Nero d'Avola. Heat and limestone soil give dark, ripe reds.",
+      "grapes": "Nero d'Avola, Frappato and Pignatello, all from the area."
+    }
+  },
+  "Siracusa": {
+    "pt-BR": {
+      "region": "A área de Siracusa, cidade grega no sudeste da Sicília. Faz tintos de Nero d'Avola e o Moscato di Siracusa, um dos vinhos doces mais antigos da Itália.",
+      "grapes": "Nero d'Avola e Moscato Bianco."
+    },
+    "en": {
+      "region": "The area of Syracuse, a Greek city in south-east Sicily. It makes Nero d'Avola reds and Moscato di Siracusa, one of Italy's oldest sweet wines.",
+      "grapes": "Nero d'Avola and Moscato Bianco."
+    }
+  },
+  "Menfi": {
+    "pt-BR": {
+      "region": "A costa sudoeste da Sicília, perto de Menfi, junto ao mar. A brisa do mar refresca as vinhas, e faz brancos frescos e tintos maduros de uvas sicilianas e francesas.",
+      "grapes": "Grillo, Inzolia, Chardonnay, Nero d'Avola e Syrah."
+    },
+    "en": {
+      "region": "Sicily's south-west coast, near Menfi, by the sea. The sea breeze cools the vines, and it makes fresh whites and ripe reds from Sicilian and French grapes.",
+      "grapes": "Grillo, Inzolia, Chardonnay, Nero d'Avola and Syrah."
+    }
+  },
+  "Contea di Sclafani": {
+    "pt-BR": {
+      "region": "Colinas altas no interior da Sicília, entre Palermo e o centro da ilha, frescas para uma ilha tão quente. Faz brancos frescos e tintos elegantes.",
+      "grapes": "Nero d'Avola, Perricone, Catarratto, Inzolia e Chardonnay."
+    },
+    "en": {
+      "region": "High hills in inland Sicily, between Palermo and the centre of the island, cool for so hot an island. It makes fresh whites and elegant reds.",
+      "grapes": "Nero d'Avola, Perricone, Catarratto, Inzolia and Chardonnay."
+    }
+  },
+  "Faro": {
+    "pt-BR": {
+      "region": "As colinas sobre o estreito de Messina, na ponta nordeste da Sicília, de frente para a Calábria. Uma das menores denominações da Itália, quase desapareceu e foi salva nos anos 1990. Faz tintos finos e frescos de Nerello.",
+      "grapes": "Nerello Mascalese, Nerello Cappuccio e Nocera, todas de Faro."
+    },
+    "en": {
+      "region": "The hills above the Strait of Messina, at Sicily's north-east tip, facing Calabria. One of Italy's smallest appellations, it almost disappeared and was saved in the 1990s. It makes fine, fresh Nerello reds.",
+      "grapes": "Nerello Mascalese, Nerello Cappuccio and Nocera, all from Faro."
+    }
+  },
+  "Passito di Pantelleria": {
+    "aliases": ["Pantelleria"],
+    "pt-BR": {
+      "region": "Uma ilha vulcânica entre a Sicília e a Tunísia, varrida por ventos fortes. As videiras são plantadas baixas, em buracos no chão, para se protegerem do vento, uma forma de cultivo que é Patrimônio Mundial da UNESCO. As uvas secam ao sol depois da colheita e dão um vinho doce, com aroma de damasco, mel e figo seco.",
+      "grapes": "Só Zibibbo (Moscato de Alexandria), toda da ilha."
+    },
+    "en": {
+      "region": "A volcanic island between Sicily and Tunisia, swept by strong winds. The vines are trained low, in hollows in the ground, to shelter from the wind, a way of growing listed by UNESCO. The grapes dry in the sun after picking and give a sweet wine smelling of apricot, honey and dried fig.",
+      "grapes": "Only Zibibbo (Muscat of Alexandria), all from the island."
+    }
+  },
+  "Sardegna": {
+    "aliases": ["Sardinia"],
+    "pt-BR": {
+      "from": "da Sardenha",
+      "region": "A Sardenha, uma grande ilha no Mediterrâneo, com sol, vento e chão de granito. Guarda uvas que vieram da Espanha séculos atrás, como a Cannonau (Grenache), que dá tintos maduros, e a Vermentino, que dá brancos frescos com um toque salgado.",
+      "grapes": "Cannonau, Carignano, Monica e Vermentino."
+    },
+    "en": {
+      "from": "from Sardinia",
+      "region": "Sardinia, a large Mediterranean island with sun, wind and granite soil. It keeps grapes that came from Spain centuries ago, such as Cannonau (Grenache), which gives ripe reds, and Vermentino, which gives fresh whites with a salty touch.",
+      "grapes": "Cannonau, Carignano, Monica and Vermentino."
+    }
+  },
+  "Isola dei Nuraghi": {
+    "pt-BR": {
+      "from": "da Sardenha",
+      "region": "Toda a Sardenha, a ilha dos nuragues, torres de pedra de mais de três mil anos. O sol, o vento e o chão de granito dão vinhos maduros, com sabor de ervas do Mediterrâneo.",
+      "grapes": "Cannonau, Carignano, Bovale, Vermentino e Cabernet."
+    },
+    "en": {
+      "from": "from Sardinia",
+      "region": "All of Sardinia, the island of nuraghi, stone towers over three thousand years old. Sun, wind and granite soil give ripe wines tasting of Mediterranean herbs.",
+      "grapes": "Cannonau, Carignano, Bovale, Vermentino and Cabernet."
+    }
+  },
+  "Cannonau di Sardegna": {
+    "pt-BR": {
+      "region": "Toda a Sardenha, sobretudo as montanhas do leste, em volta de Nuoro. A Cannonau, a Grenache da Sardenha, amadurece ao sol forte e dá tintos maduros e quentes, com sabor de frutas vermelhas e ervas. Ganhou o selo como o tinto típico da ilha.",
+      "grapes": "Pelo menos 85% de Cannonau, toda da Sardenha."
+    },
+    "en": {
+      "region": "All of Sardinia, above all the eastern mountains around Nuoro. Cannonau, Sardinia's Grenache, ripens in the strong sun and gives ripe, warm reds tasting of red fruit and herbs. It earned its seal as the island's typical red.",
+      "grapes": "At least 85% Cannonau, all from Sardinia."
+    }
+  },
+  "Vermentino di Gallura": {
+    "pt-BR": {
+      "region": "A Gallura, o nordeste da Sardenha, com chão de granito e varrida pelo vento. O granito pobre e o vento dão à Vermentino brancos encorpados, minerais e com sabor de ervas e um toque salgado. Ganhou o selo mais alto em 1996, o único da Sardenha.",
+      "grapes": "Pelo menos 95% de Vermentino, toda da Gallura."
+    },
+    "en": {
+      "region": "Gallura, north-east Sardinia, on granite and swept by wind. The poor granite and the wind give Vermentino full, mineral whites tasting of herbs with a salty touch. It received the highest seal in 1996, Sardinia's only one.",
+      "grapes": "At least 95% Vermentino, all from Gallura."
+    }
+  },
+  "Vermentino di Sardegna": {
+    "pt-BR": {
+      "region": "Toda a Sardenha. A Vermentino dá brancos frescos, com sabor de limão, ervas e um toque salgado do mar, perfeitos com peixe.",
+      "grapes": "Pelo menos 85% de Vermentino, toda da Sardenha."
+    },
+    "en": {
+      "region": "All of Sardinia. Vermentino gives fresh whites tasting of lemon and herbs with a salty touch of the sea, perfect with fish.",
+      "grapes": "At least 85% Vermentino, all from Sardinia."
+    }
+  },
+  "Carignano del Sulcis": {
+    "pt-BR": {
+      "region": "O sudoeste da Sardenha, com chão de areia junto ao mar. Na areia a praga da filoxera não vinga, e ainda há videiras velhas de Carignano plantadas no próprio pé, em arbusto. Dão tintos concentrados e macios, com sabor de frutas pretas.",
+      "grapes": "Pelo menos 85% de Carignano, toda do Sulcis."
+    },
+    "en": {
+      "region": "South-west Sardinia, with sandy soil by the sea. The phylloxera pest cannot thrive in sand, so there are still old bush-trained Carignano vines on their own roots. They give concentrated, soft reds tasting of black fruit.",
+      "grapes": "At least 85% Carignano, all from the Sulcis."
+    }
+  },
+  "Vino d'Italia": {
+    "aliases": ["Vino Rosso d'Italia", "Vino Bianco d'Italia"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Itália, e quase não há regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Italy, with almost no rules on grapes or production."
+    }
+  }
+}

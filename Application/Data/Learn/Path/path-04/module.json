@@ -6,6 +6,7 @@
   "complexity": "C",
   "title": "Tasting Basics",
   "description": "Look, smell, taste: a simple order that lets you describe any wine and compare two of them.",
+  "summary": "Learn to taste and describe a wine",
   "lessonCount": 6,
   "xp": 90,
   "estimatedMinutes": 18,

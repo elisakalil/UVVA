@@ -193,7 +193,9 @@ public final class LearnViewModel: LearnViewModelProtocol {
         model.countryFilters = lists.countryFilters
         model.regionGroups = lists.regionGroups
         model.regionMap = lists.regionMap
-        model.searchResults = LearnSearchPresentationBuilder(courses: content.courses, query: query).searchResults
+        let search = LearnSearchPresentationBuilder(courses: content.courses, query: query).search
+        model.searchResults = search.groups
+        model.isApproximateSearch = search.isApproximate
         uiModel = model
     }
 }

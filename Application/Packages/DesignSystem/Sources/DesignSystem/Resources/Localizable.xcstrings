@@ -11,6 +11,16 @@
         }
       }
     },
+    "Refresh" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar"
+          }
+        }
+      }
+    },
     "‹" : {
       "extractionState" : "stale",
       "localizations" : {

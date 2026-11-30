@@ -81,6 +81,12 @@ public enum CertificationKeywords {
             let name = words.dropFirst().dropLast().joined(separator: " ")
             return (clean(name), last == ["controlee"] ? "AOC" : "AOP", .protected)
         }
+        // "Ribera del Duero DO", "Colchagua Valley DO": the capitals alone, since a folded "do" is also Portuguese
+        // for "of the".
+        if let index = words.firstIndex(where: { $0 == "DO" || $0 == "D.O." }), words.count > 1 {
+            words.remove(at: index)
+            return (clean(words.joined(separator: " ")), "DO", .protected)
+        }
         for entry in categories.sorted(by: { $0.phrase.count > $1.phrase.count }) {
             let phrase = entry.phrase.split(separator: " ").map(String.init)
             guard let range = window(of: phrase, in: folded) else { continue }

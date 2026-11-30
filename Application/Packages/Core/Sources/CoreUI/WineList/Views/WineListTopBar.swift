@@ -2,31 +2,39 @@
 import DesignSystem
 import SwiftUI
 
-/// The top of the list's screens: a chevron back, and a caption on the right ("8 WINES ON THE LIST").
+/// The top of the list's screens: "Back" in a pill, when there is somewhere to go back to, and on the right a caption
+/// ("8 WINES ON THE LIST") or "Close" in a pill, in ink on the parchment of the list's screens.
 struct WineListTopBar: View {
     var caption: String
-    var backText: String
-    var onBack: () -> Void
+    var backText = ""
+    var onBack: (() -> Void)?
+    var closeText = ""
+    var onClose: (() -> Void)?
+    var ink = UVVAColor.mossDeep
 
     var body: some View {
         HStack(alignment: .center) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 18, weight: .light))
-                    .frame(width: 44, height: 44, alignment: .leading)
-                    .contentShape(Rectangle())
+            if let onBack {
+                BackPillButton(title: backText, tint: ink, action: onBack)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(backText)
             Spacer(minLength: 12)
+            if let onClose {
+                Button(action: onClose) {
+                    PillLabel(text: closeText, tint: ink)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(closeText))
+            }
             Text(caption.uppercased())
                 .font(UVVAFont.sans(9.5))
                 .tracking(1.9)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .foregroundStyle(UVVAColor.creamFill.opacity(0.8))
+                .foregroundStyle(ink.opacity(0.62))
         }
-        .foregroundStyle(UVVAColor.creamFill)
+        .foregroundStyle(ink)
     }
 }
 #endif

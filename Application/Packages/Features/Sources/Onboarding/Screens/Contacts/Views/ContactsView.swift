@@ -56,6 +56,14 @@ struct ContactsView<ViewModel: ContactsViewModelProtocol>: View {
                                 .padding(.horizontal, 40)
                                 .padding(.top, 80)
                         } else if !model.isLoading {
+                            if model.isApproximate {
+                                Text(viewModel.uiModel.closestMessage)
+                                    .font(UVVAFont.sans(13))
+                                    .opacity(0.6)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal, 40)
+                                    .padding(.top, 30)
+                            }
                             if !model.onUVVA.isEmpty {
                                 section(image: model.accountsIllustration, title: model.onUVVATitle, rows: model.onUVVA)
                                     .padding(.top, 30)

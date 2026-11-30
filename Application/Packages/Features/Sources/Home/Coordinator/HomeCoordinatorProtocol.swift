@@ -8,9 +8,10 @@ public protocol HomeCoordinatorProtocol {
     /// The `+` (HOME-R03): the Cellar's new note (CELLAR-R14).
     func scan()
     /// Opens the Cellar's new note with the wine already loaded (CELLAR-R14a), and the verdict it was rated with
-    /// before, if any, so the note asks whether to rate it again. `fromHero`: once saved, the Home goes back to its
-    /// top (HOME-R10c).
-    func openCellarNote(for wine: Wine, ratedVerdict: Verdict?, fromHero: Bool)
+    /// before, if any, so the note asks whether to rate it again.
+    func openCellarNote(for wine: Wine, ratedVerdict: Verdict?)
+    /// A wine from a place of "Where your glass has been" (HOME-R06a): its saved note in the Cellar (CELLAR-R26).
+    func openCellarEntry(_ wineKey: String)
     /// The friends card with two or more friends (HOME-R11, FRI-R20): the Friends tab, choosing who comes.
     func openFriends()
     /// The match card (HOME-R11): a table with the closest friend (FRI-R13).
@@ -32,7 +33,8 @@ extension HomeCoordinatorProtocol {
     public func openReceivedWine(_ id: String) {}
     public func openLesson(_ suggestion: HomeLessonSuggestion) { openCourse(suggestion.course.id) }
     public func scan() {}
-    public func openCellarNote(for wine: Wine, ratedVerdict: Verdict?, fromHero: Bool) {}
+    public func openCellarNote(for wine: Wine, ratedVerdict: Verdict?) {}
+    public func openCellarEntry(_ wineKey: String) {}
     public func openFriends() {}
     public func openFriendTable(_ id: String) {}
     public func openFriend(_ id: String) {}

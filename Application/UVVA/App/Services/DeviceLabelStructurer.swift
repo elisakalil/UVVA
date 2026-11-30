@@ -29,7 +29,7 @@ private struct FoundationLabelStructurer {
         var producer: String?
         @Guide(description: "The vintage year, only if printed as the harvest year; never a founding date")
         var vintage: Int?
-        @Guide(description: "One of: Red, White, Rosé, Sparkling, Fortified")
+        @Guide(description: "One of: Red, White, Rosé, Sparkling, Fortified. Take the colour the label prints (Branco, White, Blanc is White). Fortified only for Port, Sherry, Madeira and wines like them; the Douro e Porto seal, a Porto address or ageing in madeira (wood) do not make a wine Fortified")
         var type: String?
         @Guide(description: "The wine region, as printed, such as Douro, Lisboa or Rioja")
         var region: String?

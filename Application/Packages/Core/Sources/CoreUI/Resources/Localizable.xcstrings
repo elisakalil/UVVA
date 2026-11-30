@@ -11,496 +11,6 @@
         }
       }
     },
-    "% vol" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "% vol"
-          }
-        }
-      }
-    },
-    "%lld pts" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld pts"
-          }
-        }
-      }
-    },
-    "12–24 months" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "12–24 meses"
-          }
-        }
-      }
-    },
-    "6–12 months" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "6–12 meses"
-          }
-        }
-      }
-    },
-    "A year from 1900 to %lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um ano de 1900 a %lld"
-          }
-        }
-      }
-    },
-    "Acacia" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acácia"
-          }
-        }
-      }
-    },
-    "Alcohol" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Álcool"
-          }
-        }
-      }
-    },
-    "American oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho americano"
-          }
-        }
-      }
-    },
-    "Between 4.5 and 23% vol" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entre 4,5 e 23% vol"
-          }
-        }
-      }
-    },
-    "Bronze" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bronze"
-          }
-        }
-      }
-    },
-    "Caucasian oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho do Cáucaso"
-          }
-        }
-      }
-    },
-    "Checking…" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verificando…"
-          }
-        }
-      }
-    },
-    "Chestnut" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Castanheiro"
-          }
-        }
-      }
-    },
-    "Commended" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menção honrosa"
-          }
-        }
-      }
-    },
-    "Competition or critic" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Concurso ou crítico"
-          }
-        }
-      }
-    },
-    "Did you mean" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você quis dizer"
-          }
-        }
-      }
-    },
-    "Double Gold" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grande Ouro"
-          }
-        }
-      }
-    },
-    "French oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho francês"
-          }
-        }
-      }
-    },
-    "Gold" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouro"
-          }
-        }
-      }
-    },
-    "Hungarian oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho húngaro"
-          }
-        }
-      }
-    },
-    "Medal" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medalha"
-          }
-        }
-      }
-    },
-    "No oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem madeira"
-          }
-        }
-      }
-    },
-    "No suggestions yet" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda sem sugestões"
-          }
-        }
-      }
-    },
-    "Over 24 months" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mais de 24 meses"
-          }
-        }
-      }
-    },
-    "Platinum" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Platina"
-          }
-        }
-      }
-    },
-    "Portuguese oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho português"
-          }
-        }
-      }
-    },
-    "Remove" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remover"
-          }
-        }
-      }
-    },
-    "Silver" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prata"
-          }
-        }
-      }
-    },
-    "Slavonian oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carvalho da Eslavônia"
-          }
-        }
-      }
-    },
-    "Something went wrong checking this word. Try again." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algo deu errado ao verificar esse termo. Tente novamente."
-          }
-        }
-      }
-    },
-    "Tasting notes" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notas de prova"
-          }
-        }
-      }
-    },
-    "This doesn’t look like a valid appellation. Try another." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esse termo não parece ser nenhuma denominação válida, tente outro."
-          }
-        }
-      }
-    },
-    "This doesn’t look like a valid aroma. Try another." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esse termo não parece ser nenhum aroma válido, tente outro."
-          }
-        }
-      }
-    },
-    "This doesn’t look like a valid dish. Try another." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esse termo não parece ser nenhum prato válido, tente outro."
-          }
-        }
-      }
-    },
-    "This doesn’t look like a valid grape. Try another." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esse termo não parece ser nenhuma casta válida, tente outro."
-          }
-        }
-      }
-    },
-    "This doesn’t look like a valid wine region. Try another." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esse termo não parece ser nenhuma região de vinho válida, tente outro."
-          }
-        }
-      }
-    },
-    "Time in oak" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempo em madeira"
-          }
-        }
-      }
-    },
-    "To draw the map, choose the type and at least a grape, region, appellation, tasting note or time in oak." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para desenhar o mapa, escolha o tipo e pelo menos uma casta, região, denominação, nota de prova ou tempo em madeira."
-          }
-        }
-      }
-    },
-    "Trophy" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Troféu"
-          }
-        }
-      }
-    },
-    "Type the name and choose the rest from the lists. The type and one more detail draw the map." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digite o nome e escolha o resto nas listas. O tipo e mais um dado desenham o mapa."
-          }
-        }
-      }
-    },
-    "Up to 6 months" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Até 6 meses"
-          }
-        }
-      }
-    },
-    "We couldn’t read it on this iPhone. Turn on Apple Intelligence and try again." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não conseguimos ler neste iPhone, ative o Apple Intelligence e tente novamente."
-          }
-        }
-      }
-    },
-    "Wood" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Madeira"
-          }
-        }
-      }
-    },
-    "Write a dish" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva um prato"
-          }
-        }
-      }
-    },
-    "Write a grape" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva uma casta"
-          }
-        }
-      }
-    },
-    "Write a region" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva uma região"
-          }
-        }
-      }
-    },
-    "Write an appellation" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva uma denominação"
-          }
-        }
-      }
-    },
-    "Write an aroma" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escreva um aroma"
-          }
-        }
-      }
-    },
-    "Year" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ano"
-          }
-        }
-      }
-    },
     "–" : {
       "localizations" : {
         "pt-BR" : {
@@ -517,6 +27,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "—"
+          }
+        }
+      }
+    },
+    "%lld%% match" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% de match"
           }
         }
       }
@@ -541,62 +61,32 @@
         }
       }
     },
-    "**Grapes:** international ones allowed." : {
+    "**Grapes:** %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Uva:** internacionais permitidas."
+            "value" : "**Uva:** %@"
           }
         }
       }
     },
-    "**Grapes:** only the permitted ones." : {
+    "**Method:** %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Uva:** só as permitidas."
+            "value" : "**Método:** %@"
           }
         }
       }
     },
-    "**Method:** a yield limit and an official tasting." : {
+    "**Region:** %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**Método:** limite de produção e prova oficial."
-          }
-        }
-      }
-    },
-    "**Method:** higher yields, freer blends." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "**Método:** mais produção, misturas livres."
-          }
-        }
-      }
-    },
-    "**Region:** 85% local grapes." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "**Região:** 85% das uvas locais."
-          }
-        }
-      }
-    },
-    "**Region:** 100% local grapes." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "**Região:** 100% das uvas locais."
+            "value" : "**Região:** %@"
           }
         }
       }
@@ -611,8 +101,15 @@
         }
       }
     },
-    "%" : {
-
+    "% vol" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "% vol"
+          }
+        }
+      }
     },
     "%@ · %lld years" : {
       "localizations" : {
@@ -676,22 +173,22 @@
         }
       }
     },
-    "%@, by law requires:" : {
+    "%@, as %@ usually is" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, por lei exige:"
+            "value" : "%1$@, como costuma ser um %2$@"
           }
         }
       }
     },
-    "%@, fewer rules than a DOC:" : {
+    "%@, as wines from %@ usually are" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, menos regras que um DOC:"
+            "value" : "%1$@, como costumam ser os vinhos da região %2$@"
           }
         }
       }
@@ -706,20 +203,11 @@
         }
       }
     },
-    "%@, unbound" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, sem amarras"
-          }
-        }
-      }
-    },
     "%lld" : {
 
     },
     "%lld already fit your palate. Turn the page if there’s more." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -755,6 +243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld de 5"
+          }
+        }
+      }
+    },
+    "%lld pts" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pts"
           }
         }
       }
@@ -849,6 +347,26 @@
         }
       }
     },
+    "6–12 months" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6–12 meses"
+          }
+        }
+      }
+    },
+    "12–24 months" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12–24 meses"
+          }
+        }
+      }
+    },
     "A bottle, up to" : {
       "localizations" : {
         "pt-BR" : {
@@ -859,22 +377,42 @@
         }
       }
     },
-    "A regional wine, unbound" : {
+    "A council of the region controls the grapes, how much each vineyard produces and how long the wine ages. Crianza, Reserva and Gran Reserva on the label say how many years it aged before it was sold. Above DO, only Rioja and Priorat." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vinho regional, sem amarras"
+            "value" : "Um conselho da região controla as uvas, quanto cada vinha produz e quanto tempo o vinho envelhece. As palavras Crianza, Reserva e Gran Reserva no rótulo dizem quantos anos o vinho envelheceu antes de ser vendido. Acima da DO, só Rioja e Priorat."
           }
         }
       }
     },
-    "A US region: 85% local grapes, no other rules." : {
+    "A Geographical Indication: at least 85% of the grapes come from the area on the label. It says where the wine comes from, not how it is made." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Região dos EUA: 85% das uvas locais, sem outras regras."
+            "value" : "É uma Indicação Geográfica: pelo menos 85% das uvas vêm da área do rótulo. Diz de onde o vinho vem, não como é feito."
+          }
+        }
+      }
+    },
+    "A government board confirms the origin, the vintage and the grape on the label and tastes the wine before giving it the seal, which is stuck on the bottle." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um órgão do governo confirma a origem, o ano e a uva do rótulo e prova o vinho antes de dar o selo, que vem colado na garrafa."
+          }
+        }
+      }
+    },
+    "A regional level, below the country's highest seal: at least 85% of the grapes come from the area named, with freer rules on grapes and blends." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É um nível regional, abaixo do selo mais alto do país: pelo menos 85% das uvas vêm da área do rótulo, com regras mais livres de uvas e misturas."
           }
         }
       }
@@ -885,6 +423,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vinho com selo de origem"
+          }
+        }
+      }
+    },
+    "A year from 1900 to %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um ano de 1900 a %lld"
+          }
+        }
+      }
+    },
+    "Acacia" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acácia"
           }
         }
       }
@@ -940,12 +498,54 @@
         }
       }
     },
+    "Add to Cellar" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colocar na adega"
+          }
+        }
+      }
+    },
+    "Aged in wood, it has hints of vanilla and toast." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passou por madeira, o que traz notas de baunilha e tostado."
+          }
+        }
+      }
+    },
+    "Alcohol" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Álcool"
+          }
+        }
+      }
+    },
     "Also on the list" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Também na carta"
+          }
+        }
+      }
+    },
+    "American oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho americano"
           }
         }
       }
@@ -970,12 +570,12 @@
         }
       }
     },
-    "any price" : {
+    "And it goes well with %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "qualquer preço"
+            "value" : "E vai bem com %@."
           }
         }
       }
@@ -990,12 +590,32 @@
         }
       }
     },
+    "Argentina's origin seal (Geographical Indication): the grapes come from the area on the label. It says where the wine comes from, not how it is made." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o selo de origem da Argentina (Indicação Geográfica): as uvas vêm da área do rótulo. Diz de onde o vinho vem, não como é feito."
+          }
+        }
+      }
+    },
     "At the nose" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No nariz"
+          }
+        }
+      }
+    },
+    "Austria's quality wine: the grapes come from one of its wine regions, and the wine is tasted by a government panel and given a control number." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o vinho de qualidade da Áustria: as uvas vêm de uma das suas regiões de vinho, e o vinho é provado por um painel do governo e recebe um número de controle."
           }
         }
       }
@@ -1050,6 +670,26 @@
         }
       }
     },
+    "Beef" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carne bovina"
+          }
+        }
+      }
+    },
+    "Between 4.5 and 23% vol" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre 4,5 e 23% vol"
+          }
+        }
+      }
+    },
     "Body" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1081,12 +721,42 @@
         }
       }
     },
-    "Canada's seal: local grapes, an official tasting." : {
+    "Brazil's highest origin seal. Only the region's chosen grapes, all grown and bottled there, with a limit on how much each vineyard produces; the wine is tasted before it gets the seal." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selo do Canadá: uvas locais e prova oficial."
+            "value" : "É o selo de origem mais alto do Brasil. Só entram as uvas escolhidas pela região, todas cultivadas e engarrafadas lá, com limite de quanto cada vinha produz. O vinho é provado antes de receber o selo."
+          }
+        }
+      }
+    },
+    "Bronze" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bronze"
+          }
+        }
+      }
+    },
+    "Canada's seal: only grapes from the province on the label, and the wine is analysed and tasted by a panel before it may carry the seal." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o selo do Canadá: só uvas da província do rótulo, e o vinho é analisado e provado por um painel antes de levar o selo."
+          }
+        }
+      }
+    },
+    "Caucasian oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho do Cáucaso"
           }
         }
       }
@@ -1111,6 +781,16 @@
         }
       }
     },
+    "Checking…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando…"
+          }
+        }
+      }
+    },
     "Cheese" : {
       "localizations" : {
         "pt-BR" : {
@@ -1121,12 +801,42 @@
         }
       }
     },
+    "Chestnut" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Castanheiro"
+          }
+        }
+      }
+    },
     "Chicken" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frango"
+          }
+        }
+      }
+    },
+    "Chile's origin seal: at least 85% of the grapes come from the valley on the label. It says where the wine comes from, not how it is made: there are no rules on grapes or on how much each vineyard produces." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o selo de origem do Chile: pelo menos 85% das uvas vêm do vale do rótulo. Diz de onde o vinho vem, não como é feito: não há regras de quais uvas usar nem de quanto cada vinha produz."
+          }
+        }
+      }
+    },
+    "Chocolate cake" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bolo de chocolate"
           }
         }
       }
@@ -1162,6 +872,7 @@
       }
     },
     "Close second" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1182,11 +893,52 @@
       }
     },
     "Close to your palate on every axis." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perto do seu paladar em todos os eixos."
+          }
+        }
+      }
+    },
+    "Closest to “%@”" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais próximos de “%@”"
+          }
+        }
+      }
+    },
+    "Cod" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacalhau"
+          }
+        }
+      }
+    },
+    "Commended" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menção honrosa"
+          }
+        }
+      }
+    },
+    "Competition or critic" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concurso ou crítico"
           }
         }
       }
@@ -1221,12 +973,62 @@
         }
       }
     },
+    "Did you mean" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você quis dizer"
+          }
+        }
+      }
+    },
     "Different from the strongest axes on your map." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diferente dos eixos mais fortes do seu mapa."
+          }
+        }
+      }
+    },
+    "Different style" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estilo diferente"
+          }
+        }
+      }
+    },
+    "Double Gold" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande Ouro"
+          }
+        }
+      }
+    },
+    "dry" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seco"
+          }
+        }
+      }
+    },
+    "Duck" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pato"
           }
         }
       }
@@ -1272,6 +1074,16 @@
         }
       }
     },
+    "Fewer rules than a DOC: at least 85% of the grapes from the region, grapes from other countries allowed, free blends and more wine per vineyard. It does not mean a worse wine: it means more freedom." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem menos regras que uma DOC: pelo menos 85% das uvas da região, uvas de outros países permitidas, misturas livres e mais vinho por vinha. Não quer dizer vinho pior: quer dizer mais liberdade."
+          }
+        }
+      }
+    },
     "Fill in by hand" : {
       "localizations" : {
         "pt-BR" : {
@@ -1298,6 +1110,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando o vinho"
+          }
+        }
+      }
+    },
+    "firm" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "firme"
           }
         }
       }
@@ -1332,6 +1154,16 @@
         }
       }
     },
+    "floral" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "floral"
+          }
+        }
+      }
+    },
     "Floral" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1353,12 +1185,22 @@
         }
       }
     },
-    "For %lld" : {
+    "For a change: a %@ instead of a %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para %lld"
+            "value" : "Para variar: um %1$@ em vez de %2$@."
+          }
+        }
+      }
+    },
+    "For a change: another grape, %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para variar: outra uva, %@."
           }
         }
       }
@@ -1383,12 +1225,42 @@
         }
       }
     },
-    "Friends with a palate map are read together." : {
+    "France invented this system in 1935, and the rest of the world copied it. The law sets the grapes, how much each vineyard may produce and how ripe the grapes must be, and the wine is tasted before it may carry the name." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os mapas do paladar dos amigos são lidos juntos."
+            "value" : "A França inventou esse sistema em 1935, e o resto do mundo copiou. A lei define as uvas, quanto cada vinha pode produzir e o quanto a uva precisa amadurecer, e o vinho é provado antes de ter direito ao nome."
+          }
+        }
+      }
+    },
+    "France's regional level, below AOC: at least 85% of the grapes from the area, a much wider choice of grapes and freer rules. Many producers pick it to make wines the AOC would not allow." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível regional da França, abaixo da AOC: pelo menos 85% das uvas da área, muito mais escolha de uvas e regras mais livres. Muitos produtores o escolhem para fazer vinhos que a AOC não permitiria."
+          }
+        }
+      }
+    },
+    "French oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho francês"
+          }
+        }
+      }
+    },
+    "fresh" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fresco"
           }
         }
       }
@@ -1434,6 +1306,36 @@
         }
       }
     },
+    "Fruit tart & crumble" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torta de fruta e crumble"
+          }
+        }
+      }
+    },
+    "fruity" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "frutado"
+          }
+        }
+      }
+    },
+    "full-bodied" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "encorpado"
+          }
+        }
+      }
+    },
     "Game" : {
       "localizations" : {
         "pt-BR" : {
@@ -1444,12 +1346,32 @@
         }
       }
     },
-    "Germany's top vineyards." : {
+    "Germany's quality wine seal: the grapes come from one of its 13 regions, and every batch is analysed and tasted officially and given a control number, printed on the label (A.P. Nr.)." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os vinhedos de topo da Alemanha."
+            "value" : "É o selo de vinho de qualidade da Alemanha: as uvas vêm de uma das suas 13 regiões, e cada lote é analisado e provado oficialmente e recebe um número de controle, impresso no rótulo (A.P. Nr.)."
+          }
+        }
+      }
+    },
+    "Goat’s cheese" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queijo de cabra"
+          }
+        }
+      }
+    },
+    "Gold" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouro"
           }
         }
       }
@@ -1557,6 +1479,7 @@
       }
     },
     "High in %@ and %@, like your palate." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1583,6 +1506,7 @@
       }
     },
     "High in %@, like your palate." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1593,6 +1517,7 @@
       }
     },
     "Holds up to %@." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1612,22 +1537,42 @@
         }
       }
     },
-    "How to ask for it" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Como pedir"
-          }
-        }
-      }
-    },
     "How to serve" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Como servir"
+          }
+        }
+      }
+    },
+    "Hungarian oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho húngaro"
+          }
+        }
+      }
+    },
+    "Ice cream & sorbet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorvete"
+          }
+        }
+      }
+    },
+    "In Austria every quality wine is tasted by a government panel and given a control number. To carry a DAC name it must also taste typical of its region, and only the grapes the region chose may use it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Áustria, todo vinho de qualidade é provado por um painel do governo e recebe um número de controle. Para levar o nome de uma DAC, também precisa ter o gosto típico da região, e só as uvas que a região escolheu podem usar o nome."
           }
         }
       }
@@ -1662,6 +1607,16 @@
         }
       }
     },
+    "In the United States the seal only guarantees where the grapes come from: at least 85% from the area named. There are no rules on which grapes to use, how much to produce or an official tasting." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos Estados Unidos, o selo só garante de onde vem a uva: pelo menos 85% da área do rótulo. Não há regras de quais uvas usar, de quanto produzir nem prova oficial."
+          }
+        }
+      }
+    },
     "Intensity" : {
       "localizations" : {
         "pt-BR" : {
@@ -1672,12 +1627,52 @@
         }
       }
     },
-    "It guarantees the origin, not the quality." : {
+    "It fills the mouth, with a bold flavor." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garante a origem, não a qualidade."
+            "value" : "Enche a boca, com sabor marcante."
+          }
+        }
+      }
+    },
+    "It has a sweet touch." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem um toque doce."
+          }
+        }
+      }
+    },
+    "It has a touch of spice, like pepper." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem um toque de especiarias, como pimenta."
+          }
+        }
+      }
+    },
+    "It has plenty of fruit flavor." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem bastante sabor de fruta."
+          }
+        }
+      }
+    },
+    "It leaves the mouth a little dry, which is great with meat." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixa a boca levemente seca, ótimo com carne."
           }
         }
       }
@@ -1692,7 +1687,58 @@
         }
       }
     },
+    "It’s %@, %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "It’s %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É %@."
+          }
+        }
+      }
+    },
+    "It’s dry, with no sugary taste." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É seco, sem gosto de açúcar."
+          }
+        }
+      }
+    },
+    "It’s fragrant, with a scent of flowers." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É perfumado, com aroma de flores."
+          }
+        }
+      }
+    },
+    "It’s light and easy to drink." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É leve e fácil de beber."
+          }
+        }
+      }
+    },
     "It’s on the table · add to Cellar" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1702,22 +1748,52 @@
         }
       }
     },
-    "Italy's top level, with an official tasting." : {
+    "It’s refreshing: it makes your mouth water and calls for another sip." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O topo da Itália, com prova oficial."
+            "value" : "É refrescante: dá água na boca e pede outro gole."
           }
         }
       }
     },
-    "Just below Grand Cru." : {
+    "It’s smooth, without that drying feeling in the mouth." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Logo abaixo do Grand Cru."
+            "value" : "É macio, sem aquela sensação de secar a boca."
+          }
+        }
+      }
+    },
+    "Italy has four levels and this is the second highest. The law sets which grapes go in and how much each vineyard may produce, and the wine is analysed and tasted before it gets the seal." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Itália tem quatro níveis, e este é o segundo mais alto. A lei define quais uvas entram e quanto cada vinha pode produzir, e o vinho é analisado e provado antes de receber o selo."
+          }
+        }
+      }
+    },
+    "Italy's highest level. The rules are stricter than a DOC's: less wine per vineyard and, often, a minimum time to age. Every batch is analysed and tasted, and each bottle carries a numbered government seal on its neck." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível mais alto da Itália. As regras são mais duras que as de uma DOC: menos vinho por vinha e, muitas vezes, um tempo mínimo de envelhecimento. Cada lote é analisado e provado, e cada garrafa leva no gargalo um selo numerado do governo."
+          }
+        }
+      }
+    },
+    "Italy's third level, with fewer rules: at least 85% of the grapes from the region, and the producer chooses the grapes and the blend. Italy created it in 1992 for the Super Tuscans, great wines that did not follow the old rules." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o terceiro nível da Itália, com menos regras: pelo menos 85% das uvas da região, e o produtor escolhe as uvas e a mistura. A Itália o criou em 1992 para os Supertoscanos, grandes vinhos que não seguiam as regras antigas."
           }
         }
       }
@@ -1750,6 +1826,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leitura do rótulo"
+          }
+        }
+      }
+    },
+    "Lamb" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cordeiro"
           }
         }
       }
@@ -1795,11 +1881,22 @@
       }
     },
     "Less %@ than you usually like." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menos %@ do que você costuma gostar."
+          }
+        }
+      }
+    },
+    "light" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leve"
           }
         }
       }
@@ -1848,6 +1945,7 @@
       }
     },
     "Made for %@." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1873,6 +1971,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Talvez"
+          }
+        }
+      }
+    },
+    "Medal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medalha"
           }
         }
       }
@@ -1908,11 +2016,52 @@
       }
     },
     "More %@ than you usually like." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais %@ do que você costuma gostar."
+          }
+        }
+      }
+    },
+    "More dishes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais pratos"
+          }
+        }
+      }
+    },
+    "More friends" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais amigos"
+          }
+        }
+      }
+    },
+    "More limits" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais limites"
+          }
+        }
+      }
+    },
+    "Mousse & custard" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mousse e pudim"
           }
         }
       }
@@ -1923,6 +2072,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vá para um lugar mais iluminado e evite sombras no rótulo."
+          }
+        }
+      }
+    },
+    "Mushrooms" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cogumelos"
           }
         }
       }
@@ -1967,12 +2126,32 @@
         }
       }
     },
+    "No oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem madeira"
+          }
+        }
+      }
+    },
     "No score" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem nota"
+          }
+        }
+      }
+    },
+    "No suggestions yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda sem sugestões"
           }
         }
       }
@@ -2007,7 +2186,18 @@
         }
       }
     },
+    "No wines yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum vinho ainda"
+          }
+        }
+      }
+    },
     "No. %lld in %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2054,6 +2244,7 @@
       }
     },
     "Not the obvious match for %@." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2126,12 +2317,32 @@
         }
       }
     },
-    "Officially ranked among the region's best." : {
+    "oaky" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Classificado entre os melhores da região."
+            "value" : "amadeirado"
+          }
+        }
+      }
+    },
+    "Of the wines on this menu, it’s the one that best suits %@: %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos vinhos desta carta, é o que mais combina com %1$@: %2$@."
+          }
+        }
+      }
+    },
+    "Of the wines on this menu, it’s the one that best suits %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos vinhos desta carta, é o que mais combina com %@."
           }
         }
       }
@@ -2147,6 +2358,7 @@
       }
     },
     "One already fits your palate. Turn the page if there’s more." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2206,6 +2418,16 @@
         }
       }
     },
+    "Over 24 months" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais de 24 meses"
+          }
+        }
+      }
+    },
     "Over budget" : {
       "localizations" : {
         "pt-BR" : {
@@ -2246,6 +2468,16 @@
         }
       }
     },
+    "Pasta & risotto" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa e risoto"
+          }
+        }
+      }
+    },
     "Photograph the wine" : {
       "localizations" : {
         "pt-BR" : {
@@ -2257,11 +2489,22 @@
       }
     },
     "Pick what you ordered. Skip anything you don’t know yet." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha o que pediu. Pule o que ainda não sabe."
+          }
+        }
+      }
+    },
+    "Platinum" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platina"
           }
         }
       }
@@ -2272,6 +2515,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Porco"
+          }
+        }
+      }
+    },
+    "Portugal's highest origin seal. Before the wine gets it, it is analysed in a laboratory and tasted by an official panel; if it fails, it cannot carry the region's name." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o selo de origem mais alto de Portugal. Antes de recebê-lo, o vinho é analisado em laboratório e provado por um painel oficial. Se não passar, não pode levar o nome da região."
+          }
+        }
+      }
+    },
+    "Portuguese oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho português"
+          }
+        }
+      }
+    },
+    "Prawns" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camarão"
           }
         }
       }
@@ -2316,7 +2589,18 @@
         }
       }
     },
+    "Raw fish" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peixe cru"
+          }
+        }
+      }
+    },
     "Read from %lld palate maps · %lld wines" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2333,6 +2617,7 @@
       }
     },
     "Read from the list" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2343,6 +2628,7 @@
       }
     },
     "Read from your palate map · %lld wines" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2432,6 +2718,46 @@
         }
       }
     },
+    "Regional wine" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinho regional"
+          }
+        }
+      }
+    },
+    "Regional wine %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinho regional %@"
+          }
+        }
+      }
+    },
+    "Regional wine from %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinho regional de %@"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
+          }
+        }
+      }
+    },
     "Rosé" : {
       "localizations" : {
         "pt-BR" : {
@@ -2453,7 +2779,28 @@
         }
       }
     },
+    "Salad" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salada"
+          }
+        }
+      }
+    },
+    "Salmon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salmão"
+          }
+        }
+      }
+    },
     "Same feel, less money" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2483,6 +2830,16 @@
         }
       }
     },
+    "Scan mode" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo do scan"
+          }
+        }
+      }
+    },
     "Score" : {
       "localizations" : {
         "pt-BR" : {
@@ -2503,12 +2860,62 @@
         }
       }
     },
+    "Search dishes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar pratos"
+          }
+        }
+      }
+    },
+    "Search friends" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar amigos"
+          }
+        }
+      }
+    },
     "Shown" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visível"
+          }
+        }
+      }
+    },
+    "Silver" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prata"
+          }
+        }
+      }
+    },
+    "Similar, cheaper" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parecido, mais barato"
+          }
+        }
+      }
+    },
+    "Slavonian oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carvalho da Eslavônia"
           }
         }
       }
@@ -2524,32 +2931,52 @@
         }
       }
     },
-    "Something different" : {
+    "smooth" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Algo diferente"
+            "value" : "macio"
           }
         }
       }
     },
-    "South Africa's seal: local grapes." : {
+    "Something went wrong checking this word. Try again." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selo da África do Sul: uvas locais."
+            "value" : "Algo deu errado ao verificar esse termo. Tente novamente."
           }
         }
       }
     },
-    "Spain's top level: only Rioja and Priorat." : {
+    "Soup" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O topo da Espanha: só Rioja e Priorat."
+            "value" : "Sopa"
+          }
+        }
+      }
+    },
+    "Spain's highest level, held only by Rioja and Priorat. It takes decades of steady quality to earn, and the control runs from the vineyard to the bottle." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível mais alto da Espanha, que só Rioja e Priorat têm. Só se ganha depois de décadas de qualidade constante, e o controle vai da vinha até a garrafa."
+          }
+        }
+      }
+    },
+    "Spain's regional level, below DO: the grapes come from the area named, with freer rules on grapes and blends." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível regional da Espanha, abaixo da DO: as uvas vêm da área do rótulo, com regras mais livres de uvas e misturas."
           }
         }
       }
@@ -2585,12 +3012,42 @@
         }
       }
     },
+    "spicy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "condimentado"
+          }
+        }
+      }
+    },
+    "Spicy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apimentado"
+          }
+        }
+      }
+    },
     "Start recording" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciar gravação"
+          }
+        }
+      }
+    },
+    "Stew & ragù" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensopado e ragu"
           }
         }
       }
@@ -2611,6 +3068,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo"
+          }
+        }
+      }
+    },
+    "sweet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doce"
           }
         }
       }
@@ -2717,6 +3184,16 @@
         }
       }
     },
+    "Tasting notes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de prova"
+          }
+        }
+      }
+    },
     "Tell me what to order" : {
       "localizations" : {
         "pt-BR" : {
@@ -2738,6 +3215,7 @@
       }
     },
     "The closest to all %lld palate maps." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2753,6 +3231,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O prato"
+          }
+        }
+      }
+    },
+    "The highest level of German law, graded by how ripe the grapes were on the day they were picked: from Kabinett, the lightest, to Trockenbeerenauslese, made from grapes almost dried on the vine. No sugar may be added: it all comes from the grape. Ripe does not mean sweet; that depends on how the wine is made." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível mais alto da lei alemã, separado pelo quanto a uva estava madura no dia da colheita: do Kabinett, o mais leve, ao Trockenbeerenauslese, feito de uvas quase secas no pé. É proibido adicionar açúcar: tudo vem da uva. Maduro não quer dizer doce; isso depende de como o vinho é feito."
+          }
+        }
+      }
+    },
+    "The highest rank. The seal goes to the plot of land, not to the winery: only a small share of the region's wine comes from these vineyards, and each may produce less than the others." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o nível mais alto. O selo não vai para a vinícola, vai para o pedaço de terra: só uma pequena parte do vinho da região vem dessas vinhas, e cada uma pode produzir menos que as outras."
           }
         }
       }
@@ -2777,6 +3275,16 @@
         }
       }
     },
+    "The menu only says it’s a %@, so this one is a guess." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A carta só diz que é um %@, então este é um palpite."
+          }
+        }
+      }
+    },
     "The note wasn’t saved. Try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -2787,17 +3295,108 @@
         }
       }
     },
-    "The region's finest vineyards." : {
+    "The regional level of German and Austrian law, below quality wine: grapes from the area named, with fewer rules." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os melhores vinhedos da região."
+            "value" : "É o nível regional da lei alemã e austríaca, abaixo do vinho de qualidade: uvas da área do rótulo, com menos regras."
+          }
+        }
+      }
+    },
+    "The regional seal is for those who want to blend the region's grapes freely with others, under fewer rules than the country's highest seal." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O selo regional existe para quem quer misturar livremente as uvas da região com as de fora, com menos regras que o selo mais alto do país."
+          }
+        }
+      }
+    },
+    "The rules come from the growers themselves and go beyond the law: much less wine per vineyard and picking by hand. The dry wine of these vineyards is called Grosses Gewächs, or GG." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As regras são das próprias vinícolas e vão além da lei: bem menos vinho por vinha e colheita à mão. O vinho seco dessas vinhas se chama Grosses Gewächs, ou GG."
+          }
+        }
+      }
+    },
+    "The same style as the first one, %@, for %@ less." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mesmo estilo do primeiro, %1$@, por %2$@ a menos."
+          }
+        }
+      }
+    },
+    "The same style as the first one, for %@ less." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mesmo estilo do primeiro, por %@ a menos."
+          }
+        }
+      }
+    },
+    "The seal goes to the château, in an official ranking of the region's best estates. In the Médoc the 1855 ranking has barely changed since; in Saint-Émilion it is reviewed about every ten years." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O selo vai para o château, numa lista oficial das melhores vinícolas da região. No Médoc, a lista de 1855 quase não mudou até hoje; em Saint-Émilion, ela é revista a cada dez anos, mais ou menos."
+          }
+        }
+      }
+    },
+    "The second rank, just below Grand Cru. The seal goes to the vineyard, and the label names the village and the vineyard." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É o segundo nível, logo abaixo do Grand Cru. O selo vai para a vinha, e o rótulo traz o nome da vila e da vinha."
+          }
+        }
+      }
+    },
+    "the table’s taste" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o gosto da mesa"
+          }
+        }
+      }
+    },
+    "the way the table likes it" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do jeito que a mesa gosta"
+          }
+        }
+      }
+    },
+    "the way you like it" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do jeito que você gosta"
           }
         }
       }
     },
     "The wine list" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2818,12 +3417,72 @@
         }
       }
     },
+    "This doesn’t look like a valid appellation. Try another." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse termo não parece ser nenhuma denominação válida, tente outro."
+          }
+        }
+      }
+    },
+    "This doesn’t look like a valid aroma. Try another." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse termo não parece ser nenhum aroma válido, tente outro."
+          }
+        }
+      }
+    },
+    "This doesn’t look like a valid dish. Try another." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse termo não parece ser nenhum prato válido, tente outro."
+          }
+        }
+      }
+    },
+    "This doesn’t look like a valid grape. Try another." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse termo não parece ser nenhuma casta válida, tente outro."
+          }
+        }
+      }
+    },
+    "This doesn’t look like a valid wine region. Try another." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse termo não parece ser nenhuma região de vinho válida, tente outro."
+          }
+        }
+      }
+    },
     "This doesn’t look like a wine" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Isso não parece ser um vinho"
+          }
+        }
+      }
+    },
+    "This doesn’t look like a wine list. Point the camera at the wines page." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isto não parece uma carta de vinhos. Aponte a câmera para a página dos vinhos."
           }
         }
       }
@@ -2848,12 +3507,52 @@
         }
       }
     },
+    "Time in oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo em madeira"
+          }
+        }
+      }
+    },
+    "To draw the map, choose the type and at least a grape, region, appellation, tasting note or time in oak." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para desenhar o mapa, escolha o tipo e pelo menos uma casta, região, denominação, nota de prova ou tempo em madeira."
+          }
+        }
+      }
+    },
+    "Trophy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troféu"
+          }
+        }
+      }
+    },
     "Try again" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar novamente"
+          }
+        }
+      }
+    },
+    "Tuna" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atum"
           }
         }
       }
@@ -2869,6 +3568,7 @@
       }
     },
     "Turn the page if there’s more." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2888,6 +3588,26 @@
         }
       }
     },
+    "Type of wine" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de vinho"
+          }
+        }
+      }
+    },
+    "Type the name and choose the rest from the lists. The type and one more detail draw the map." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o nome e escolha o resto nas listas. O tipo e mais um dado desenham o mapa."
+          }
+        }
+      }
+    },
     "Understanding it" : {
       "localizations" : {
         "pt-BR" : {
@@ -2898,12 +3618,32 @@
         }
       }
     },
-    "up to %@" : {
+    "Up to %@" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "até %@"
+            "value" : "Até %@"
+          }
+        }
+      }
+    },
+    "Up to 6 months" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Até 6 meses"
+          }
+        }
+      }
+    },
+    "Use this limit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar este limite"
           }
         }
       }
@@ -2988,6 +3728,16 @@
         }
       }
     },
+    "We couldn’t read it on this iPhone. Turn on Apple Intelligence and try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conseguimos ler neste iPhone, ative o Apple Intelligence e tente novamente."
+          }
+        }
+      }
+    },
     "We couldn’t read this page. Try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -3018,6 +3768,16 @@
         }
       }
     },
+    "We’ll help you choose what to order at the restaurant." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te ajudamos a escolher o que pedir no restaurante."
+          }
+        }
+      }
+    },
     "What stood out in the glass?" : {
       "localizations" : {
         "pt-BR" : {
@@ -3029,6 +3789,7 @@
       }
     },
     "What’s on the table?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -3083,7 +3844,27 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carta de vinhos"
+            "value" : "Menu"
+          }
+        }
+      }
+    },
+    "Wine menu" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu de vinhos"
+          }
+        }
+      }
+    },
+    "Wood" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Madeira"
           }
         }
       }
@@ -3094,6 +3875,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você beberia de novo?"
+          }
+        }
+      }
+    },
+    "Write a dish" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva um prato"
+          }
+        }
+      }
+    },
+    "Write a grape" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva uma casta"
+          }
+        }
+      }
+    },
+    "Write a region" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva uma região"
+          }
+        }
+      }
+    },
+    "Write an appellation" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva uma denominação"
+          }
+        }
+      }
+    },
+    "Write an aroma" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva um aroma"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano"
           }
         }
       }
@@ -3246,6 +4087,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sua avaliação: %1$@ · %2$lld/5"
+          }
+        }
+      }
+    },
+    "your taste" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o seu gosto"
           }
         }
       }

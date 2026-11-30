@@ -18,6 +18,15 @@ struct WineRow: View {
                     .padding(.top, 10)
             }
             Spacer(minLength: 0)
+            // HOME-R22: the match with the user's map, as on the wine's sheet.
+            // The thinnest stroke, with a smaller "%", as the friend's match on its card: light beside the name.
+            Text("\(Text(resources.compatibilityNumber(suggestion.match)))\(Text(resources.compatibilitySign).font(UVVAFont.sans(11, .ultraLight)))")
+                .font(UVVAFont.sans(19, .ultraLight))
+                .monospacedDigit()
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(.white.opacity(0.9))
+                .accessibilityLabel(resources.wineRowMatchAccessibility(suggestion.match))
             Image(systemName: resources.wineRowChevronIcon)
                 .font(.system(size: 12, weight: .light))
                 .foregroundStyle(.white)

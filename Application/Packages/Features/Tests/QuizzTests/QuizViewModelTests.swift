@@ -50,10 +50,20 @@ struct QuizViewModelTests {
         let viewModel = await makeViewModel()
         viewModel.start()
         viewModel.select(6)
+        guard case let .reading(first) = viewModel.uiModel.screen else { Issue.record("not reading"); return }
         viewModel.changeQuestion()
-        guard case let .reading(model) = viewModel.uiModel.screen else { Issue.record("not reading"); return }
-        #expect(model.prompt == "sweetness v2?")
-        #expect(model.answer == "sweetness v2 #6")
+        // The words come from the QuizQuestions string catalog, so the test compares versions, not the text.
+        guard case let .reading(changed) = viewModel.uiModel.screen else { Issue.record("not reading"); return }
+        #expect(changed.index == first.index)
+        #expect(changed.selection == 6)
+        #expect(!changed.prompt.isEmpty && changed.prompt != first.prompt)
+        #expect(changed.answer != nil && changed.answer != first.answer)
+        // Three versions: two more changes bring the first one back, at the same position.
+        viewModel.changeQuestion()
+        viewModel.changeQuestion()
+        guard case let .reading(back) = viewModel.uiModel.screen else { Issue.record("not reading"); return }
+        #expect(back.prompt == first.prompt)
+        #expect(back.answer == first.answer)
     }
 
     @Test func QUIZ_R11_lastReading_saysDrawTheMap() async {

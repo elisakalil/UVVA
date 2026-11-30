@@ -87,10 +87,11 @@ public final class HomeViewModel: HomeViewModelProtocol {
         matchesMayBeStale = true
     }
 
-    /// HOME-R10c: reads again only what follows the map (the Hero, "Wines for your palate" and the map the other
-    /// cards are drawn on), under the curtain. The rest of the Home is not read. If nothing those cards follow has
-    /// changed (a note that only changed its text), there is no curtain and the catalog is not ranked; if only the
-    /// Cellar's wines changed, the list is built again without the curtain (HOME-R23).
+    /// HOME-R10c: reads again only what follows the map ("Wines for your palate" and the map the other cards are drawn
+    /// on), under the curtain, and the tasted wines of "Where your glass has been" (HOME-R06). The rest of the Home is
+    /// not read. If nothing those cards follow has changed (a note that only changed its text), there is no curtain
+    /// and the catalog is not ranked; if only the Cellar's wines changed, the cards are built again without the
+    /// curtain (HOME-R23).
     public func refreshMatches() async {
         // A read in flight may have started before the change: wait for it, then read on the new map.
         if let pending = loadTask { try? await pending.value }
@@ -115,7 +116,8 @@ public final class HomeViewModel: HomeViewModelProtocol {
         let mapMoved = state.palateMap != result.model.palateMap
         let ratingsChanged = state.ratedVerdicts != result.model.ratedVerdicts || state.lastRating != result.model.lastRating
         let cellarChanged = state.cellarWineKeys != result.model.cellarWineKeys
-        guard mapMoved || ratingsChanged || cellarChanged else { return }
+        let tastedChanged = state.tasted != result.model.tasted
+        guard mapMoved || ratingsChanged || cellarChanged || tastedChanged else { return }
         // A wine that left the Cellar is new again (HOME-R08a): only a new ranking brings it back.
         let cellarLostWines = !state.cellarWineKeys.isSuperset(of: result.model.cellarWineKeys)
 
@@ -129,13 +131,13 @@ public final class HomeViewModel: HomeViewModelProtocol {
         result.model.ratedVerdicts = state.ratedVerdicts
         result.model.lastRating = state.lastRating
         result.model.cellarWineKeys = state.cellarWineKeys
+        result.model.tasted = state.tasted
         // The ranking depends on the map and on the Cellar, whose wines it leaves out (HOME-R08a). Ratings that left the
         // map where it was keep the one already read; wines that only went to the Cellar leave it without a new one.
         if mapMoved || cellarLostWines {
             result.model.catalog = try await rankWinesUseCase.execute(for: state.palateMap, excluding: state.cellarWineKeys)
         } else if cellarChanged {
-            result.model.catalog = try await rankWinesUseCase.narrow(result.model.catalog, excluding: state.cellarWineKeys,
-                                                                     for: state.palateMap)
+            result.model.catalog = await rankWinesUseCase.narrow(result.model.catalog, excluding: state.cellarWineKeys)
         }
         try Task.checkCancellation()
         let cards = await buildCards(from: result.model, at: presentedDay ?? now())
@@ -170,19 +172,17 @@ public final class HomeViewModel: HomeViewModelProtocol {
         try Task.checkCancellation()
     }
 
-    /// A new note was saved: the match of every wine, "A wine for each strong trait" and the map may all have moved, so
-    /// the whole Home is read again, under the curtain of every card. The cards keep their place meanwhile; the new
-    /// ones come in as the curtains lift. `returningToTop`, for a note from the Hero: the Home also goes back to its
-    /// top, where the new Hero comes in (HOME-R10c).
-    public func reload(returningToTop: Bool = false) async {
+    /// A new note was saved: the match of every wine, "A wine for each strong trait" and both maps may all have moved,
+    /// so the whole Home is read again, under the curtain of every card. The cards keep their place meanwhile; the new
+    /// ones come in as the curtains lift.
+    public func reload() async {
         if let pending = loadTask { try? await pending.value }
         // Never shown yet: the first read has its own loading.
         guard uiModel.content != nil else { return await load() }
 
         uiModel.isReloading = true
-        uiModel.isReturningToTop = returningToTop
         let task = Task {
-            defer { self.loadTask = nil; self.uiModel.isReloading = false; self.uiModel.isReturningToTop = false }
+            defer { self.loadTask = nil; self.uiModel.isReloading = false }
             try await self.readHome(underCurtain: true)
         }
         loadTask = task
@@ -208,11 +208,10 @@ public final class HomeViewModel: HomeViewModelProtocol {
         Task { await refreshNotifications() }
     }
 
-    /// The cards read the whole catalog (the top of the match list, a wine per axis), so they are built away from the
+    /// The cards read the whole catalog (a wine per axis, the map of tasted wines), so they are built away from the
     /// main actor, which only publishes them. Only Sendable values cross into the background task.
     private func buildCards(from model: HomeContentModel, at date: Date) async -> [HomeCardModel] {
-        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
-        let builder = HomeCardsBuilder(calendar: calendar, pickWordIndex: { day % $0 })
+        let builder = HomeCardsBuilder(calendar: calendar)
         return await Task.detached(priority: .userInitiated) {
             builder.build(from: model, now: date)
         }.value
@@ -227,7 +226,7 @@ public final class HomeViewModel: HomeViewModelProtocol {
         let notice = uiModel.notice
         uiModel = HomeUIModel(
             content: HomeContentUIModel(cards: withHeader(cards, for: content.model),
-                                         glossary: content.model.glossary, firstName: content.model.firstName, palateMap: content.model.palateMap),
+                                         firstName: content.model.firstName, palateMap: content.model.palateMap),
             inviteLink: content.inviteLink, cellarWineKeys: content.model.cellarWineKeys,
             ratedVerdicts: content.model.ratedVerdicts, tasteHistory: uiModel.tasteHistory, isLoading: false,
             notice: notice,
@@ -312,11 +311,13 @@ public final class HomeViewModel: HomeViewModelProtocol {
         await refreshMatches()
     }
 
-    /// The Hero and the wine sheet open the Cellar's new note with the wine already read, and the verdict it was rated
-    /// with before, if any (CELLAR-R14a): the note is the only place a wine is rated.
-    public func openCellarNote(for wine: Wine, fromHero: Bool) {
-        coordinator.openCellarNote(for: wine, ratedVerdict: uiModel.ratedVerdicts[wine.id], fromHero: fromHero)
+    /// The wine sheet opens the Cellar's new note with the wine already read, and the verdict it was rated with
+    /// before, if any (CELLAR-R14a): the note is the only place a wine is rated.
+    public func openCellarNote(for wine: Wine) {
+        coordinator.openCellarNote(for: wine, ratedVerdict: uiModel.ratedVerdicts[wine.id])
     }
+
+    public func openTastedWine(_ id: String) { coordinator.openCellarEntry(id) }
 
     private func show(_ notice: String) {
         noticeTask?.cancel()

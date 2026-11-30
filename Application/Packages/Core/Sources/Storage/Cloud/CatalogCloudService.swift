@@ -40,6 +40,7 @@ public protocol CatalogCloudService: Sendable {
     func snapshotWines() async throws -> [CatalogWineData]
     /// Exact source strings mapped to their pt-BR variants.
     func portugueseTexts() async throws -> [String: String]
+    func englishTexts() async throws -> [String: String]
     /// Every `CatalogWine` changed after this date.
     func changes(since date: Date) async throws -> [CatalogChange]
     /// The catalog's wines with any of these words in their name or producer.
@@ -50,4 +51,5 @@ public protocol CatalogCloudService: Sendable {
 
 extension CatalogCloudService {
     public func portugueseTexts() async throws -> [String: String] { [:] }
+    public func englishTexts() async throws -> [String: String] { [:] }
 }

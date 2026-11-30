@@ -1,0 +1,662 @@
+{
+  "Bourgogne": {
+    "aliases": ["Burgundy"],
+    "pt-BR": {
+      "region": "Uma faixa estreita de encostas no centro-leste da França, virada para o nascer do sol, com chão de calcário e argila. Durante séculos, monges estudaram cada pedaço dessas encostas e perceberam que vinhas vizinhas davam vinhos diferentes; por isso aqui cada vinha tem nome próprio. Quase todo vinho é de uma só uva, Pinot Noir ou Chardonnay, para o lugar aparecer no copo. Ganhou o selo porque é a região que inventou a ideia de que o lugar faz o vinho; em 2015 esse mosaico de vinhas virou Patrimônio Mundial da UNESCO.",
+      "grapes": "Todas as uvas vêm da Borgonha: Pinot Noir nos vinhos tintos e Chardonnay nos vinhos brancos."
+    },
+    "en": {
+      "region": "A narrow strip of slopes in east-central France, facing the sunrise, on limestone and clay. For centuries monks studied every piece of these slopes and found that neighbouring vineyards gave different wines; that is why every vineyard here has its own name. Almost every wine is a single grape, Pinot Noir or Chardonnay, so the place shows in the glass. It earned its seal because it is the region that invented the idea that the place makes the wine; in 2015 this mosaic of vineyards became a UNESCO World Heritage Site.",
+      "grapes": "Every grape comes from Burgundy: Pinot Noir for reds and Chardonnay for whites."
+    }
+  },
+  "Bourgogne Aligoté": {
+    "pt-BR": {
+      "region": "O outro branco da Borgonha, feito com a Aligoté, uma uva de muita acidez. Sai leve, fresco e com sabor de limão. É o vinho do Kir, o aperitivo da Borgonha, misturado com licor de cassis.",
+      "grapes": "Só Aligoté, toda da Borgonha."
+    },
+    "en": {
+      "region": "Burgundy's other white, made from Aligoté, a very acidic grape. It comes out light, fresh and lemony. It is the wine of Kir, Burgundy's aperitif, mixed with blackcurrant liqueur.",
+      "grapes": "Only Aligoté, all from Burgundy."
+    }
+  },
+  "Bouzéron": {
+    "pt-BR": {
+      "region": "Uma vila da Côte Chalonnaise, na Borgonha, com encostas de calcário onde a Aligoté dá os seus melhores vinhos: mais encorpados e minerais que o normal. Ganhou o selo em 1998 porque é a única vila da Borgonha com denominação própria para a Aligoté.",
+      "grapes": "Só Aligoté, toda de Bouzeron."
+    },
+    "en": {
+      "region": "A village of the Côte Chalonnaise, in Burgundy, with limestone slopes where Aligoté makes its best wines: fuller and more mineral than usual. It earned its seal in 1998 as the only village in Burgundy with an appellation of its own for Aligoté.",
+      "grapes": "Only Aligoté, all from Bouzeron."
+    }
+  },
+  "Bourgogne Hautes Côtes de Beaune": {
+    "pt-BR": {
+      "region": "As colinas mais altas atrás das encostas famosas de Beaune, na Borgonha. Por serem mais altas, são mais frescas, e as uvas amadurecem mais tarde. Os vinhos saem leves e frescos, no estilo da Borgonha, por um preço bem menor.",
+      "grapes": "Pinot Noir nos vinhos tintos e Chardonnay nos vinhos brancos, todas das Hautes Côtes."
+    },
+    "en": {
+      "region": "The higher hills behind the famous slopes of Beaune, in Burgundy. Being higher, they are cooler, and the grapes ripen later. The wines come out light and fresh, in the Burgundy style, for much less.",
+      "grapes": "Pinot Noir for reds and Chardonnay for whites, all from the Hautes Côtes."
+    }
+  },
+  "Bourgogne Hautes Côtes de Nuits": {
+    "pt-BR": {
+      "region": "As colinas mais altas atrás das encostas famosas de Nuits, na Borgonha. São mais frescas, e as uvas amadurecem mais tarde. Os tintos saem leves e frescos, no estilo da Borgonha, por um preço bem menor.",
+      "grapes": "Pinot Noir nos vinhos tintos e Chardonnay nos vinhos brancos, todas das Hautes Côtes."
+    },
+    "en": {
+      "region": "The higher hills behind the famous slopes of Nuits, in Burgundy. They are cooler, and the grapes ripen later. The reds come out light and fresh, in the Burgundy style, for much less.",
+      "grapes": "Pinot Noir for reds and Chardonnay for whites, all from the Hautes Côtes."
+    }
+  },
+  "Coteaux Bourguignons": {
+    "pt-BR": {
+      "region": "Um nome criado em 2011 para os vinhos simples de toda a Borgonha, incluindo o Beaujolais. Permite misturar Pinot Noir com Gamay, e os vinhos saem frutados e fáceis, para o dia a dia.",
+      "grapes": "Pinot Noir e Gamay nos vinhos tintos; Chardonnay e Aligoté nos vinhos brancos."
+    },
+    "en": {
+      "region": "A name created in 2011 for simple wines from all of Burgundy, including Beaujolais. It allows Pinot Noir to be blended with Gamay, and the wines come out fruity and easy, for every day.",
+      "grapes": "Pinot Noir and Gamay for reds; Chardonnay and Aligoté for whites."
+    }
+  },
+  "Crémant de Bourgogne": {
+    "pt-BR": {
+      "region": "O espumante da Borgonha, feito como na Champagne, com as mesmas uvas: a segunda fermentação acontece dentro da garrafa, criando bolhas finas. O clima fresco da Borgonha dá um espumante elegante por bem menos que um Champagne.",
+      "grapes": "Chardonnay e Pinot Noir, com Aligoté e Gamay, todas da Borgonha.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "Burgundy's sparkling wine, made as in Champagne and from the same grapes: the second fermentation happens inside the bottle, making fine bubbles. Burgundy's cool climate gives an elegant sparkling wine for far less than Champagne.",
+      "grapes": "Chardonnay and Pinot Noir, with Aligoté and Gamay, all from Burgundy.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months. The grapes are picked by hand."
+    }
+  },
+  "Chablis": {
+    "pt-BR": {
+      "region": "A ponta norte da Borgonha, uma região fria. O chão é um calcário de 150 milhões de anos, cheio de conchas de ostra fossilizadas de um mar que existia ali. O frio faz a uva amadurecer devagar e guardar muita acidez, e o solo dá um gosto mineral, quase salgado. O resultado é um vinho branco fresco e leve, diferente de qualquer outro. Ganhou o selo porque o nome ficou tão famoso que nos Estados Unidos chegaram a chamar de “Chablis” qualquer vinho branco barato; o selo, de 1938, garante que é o verdadeiro.",
+      "grapes": "Só Chardonnay, toda colhida em Chablis."
+    },
+    "en": {
+      "region": "The northern tip of Burgundy, a cold region. The ground is 150-million-year-old limestone full of fossilised oyster shells from a sea that once lay there. The cold makes the grapes ripen slowly and keep a lot of acidity, and the soil gives a mineral, almost salty taste. The result is a fresh, light white unlike any other. It earned its seal because the name became so famous that in the United States any cheap white wine was once called “Chablis”; the seal, from 1938, guarantees the real one.",
+      "grapes": "Only Chardonnay, all picked in Chablis."
+    }
+  },
+  "Petit Chablis": {
+    "pt-BR": {
+      "region": "As vinhas mais afastadas e mais altas de Chablis, num calcário mais jovem que o das encostas famosas. O vinho sai ainda mais leve e mais ácido: um branco fresco, com sabor de limão, para beber jovem.",
+      "grapes": "Só Chardonnay, toda de Chablis."
+    },
+    "en": {
+      "region": "Chablis's outlying, higher vineyards, on a younger limestone than the famous slopes'. The wine comes out even lighter and sharper: a fresh, lemony white to drink young.",
+      "grapes": "Only Chardonnay, all from Chablis."
+    }
+  },
+  "Beaune": {
+    "pt-BR": {
+      "region": "A cidade capital do vinho da Borgonha, cercada de encostas de calcário viradas para o leste. Os tintos de Pinot Noir saem macios e com sabor de frutas vermelhas. Ganhou o selo pela fama: o hospital medieval da cidade, de 1443, faz desde 1859 o leilão de vinhos de caridade mais famoso do mundo.",
+      "grapes": "Pinot Noir nos vinhos tintos e Chardonnay nos vinhos brancos, todas de Beaune."
+    },
+    "en": {
+      "region": "The wine capital of Burgundy, ringed by east-facing limestone slopes. Its Pinot Noir reds come out soft and tasting of red fruit. It earned its seal for its fame: the town's medieval hospital, founded in 1443, has held the world's most famous charity wine auction since 1859.",
+      "grapes": "Pinot Noir for reds and Chardonnay for whites, all from Beaune."
+    }
+  },
+  "Savigny-lès-Beaune": {
+    "pt-BR": {
+      "region": "Uma vila ao norte de Beaune, num vale entre duas encostas. A Pinot Noir dá tintos leves e perfumados, com sabor de cereja, que estão entre os de melhor preço da Côte de Beaune.",
+      "grapes": "Sobretudo Pinot Noir, com um pouco de Chardonnay, todas de Savigny."
+    },
+    "en": {
+      "region": "A village north of Beaune, in a valley between two slopes. Pinot Noir gives light, fragrant reds tasting of cherry, among the best value in the Côte de Beaune.",
+      "grapes": "Mostly Pinot Noir, with a little Chardonnay, all from Savigny."
+    }
+  },
+  "Chorey-lès-Beaune": {
+    "pt-BR": {
+      "region": "Uma vila na planície em frente a Beaune, com terra mais funda. Os tintos de Pinot Noir saem macios e frutados, para beber cedo, por um ótimo preço.",
+      "grapes": "Sobretudo Pinot Noir, toda de Chorey."
+    },
+    "en": {
+      "region": "A village on the flat land in front of Beaune, with deeper soil. Its Pinot Noir reds come out soft and fruity, to drink young, at a great price.",
+      "grapes": "Mostly Pinot Noir, all from Chorey."
+    }
+  },
+  "Pernand-Vergelesses": {
+    "pt-BR": {
+      "region": "Uma vila escondida atrás da colina de Corton, na Borgonha, com encostas mais frescas. Parte da famosa vinha de Corton-Charlemagne fica aqui; diz a lenda que Carlos Magno mandou plantar uvas brancas para não manchar de vinho tinto a barba branca. Os brancos saem frescos e minerais.",
+      "grapes": "Chardonnay e Pinot Noir, todas de Pernand-Vergelesses."
+    },
+    "en": {
+      "region": "A village tucked behind the hill of Corton, in Burgundy, with cooler slopes. Part of the famous Corton-Charlemagne vineyard lies here; legend says Charlemagne had white grapes planted so red wine would not stain his white beard. The whites come out fresh and mineral.",
+      "grapes": "Chardonnay and Pinot Noir, all from Pernand-Vergelesses."
+    }
+  },
+  "Aloxe-Corton": {
+    "pt-BR": {
+      "region": "A vila ao pé da colina de Corton, uma colina redonda de calcário coberta de vinhas, com um bosque no topo. A Pinot Noir dá aqui tintos firmes e encorpados. Ganhou o selo porque a colina tem o único Grand Cru de tintos de toda a Côte de Beaune.",
+      "grapes": "Sobretudo Pinot Noir, com Chardonnay, todas de Aloxe-Corton."
+    },
+    "en": {
+      "region": "The village at the foot of the hill of Corton, a round limestone hill covered in vines with woods on top. Pinot Noir makes firm, full reds here. It earned its seal because the hill holds the only red Grand Cru in the whole Côte de Beaune.",
+      "grapes": "Mostly Pinot Noir, with Chardonnay, all from Aloxe-Corton."
+    }
+  },
+  "Corton-Rognet": {
+    "aliases": ["Corton", "Corton Les Rognet"],
+    "pt-BR": {
+      "region": "Uma das vinhas da colina de Corton, uma colina redonda de calcário, virada para o leste, que recebe o sol da manhã. É o único Grand Cru de tintos da Côte de Beaune: a Pinot Noir dá aqui tintos firmes e profundos, que precisam de anos na garrafa.",
+      "grapes": "Pinot Noir, colhida nessa vinha.",
+      "method": "É o nível mais alto da Borgonha. O selo vai para o pedaço de terra, não para a vinícola, e as vinhas Grand Cru produzem menos que as outras."
+    },
+    "en": {
+      "region": "One of the vineyards on the hill of Corton, a round limestone hill facing east into the morning sun. It is the only red Grand Cru in the Côte de Beaune: Pinot Noir makes firm, deep reds here that need years in bottle.",
+      "grapes": "Pinot Noir, picked in this vineyard.",
+      "method": "Burgundy's highest rank. The seal goes to the plot of land, not to the winery, and Grand Cru vineyards produce less than the others."
+    }
+  },
+  "Volnay": {
+    "pt-BR": {
+      "region": "Uma vila no alto das encostas da Côte de Beaune, com chão de calcário mais pedregoso. A Pinot Noir dá aqui os tintos mais delicados e perfumados da região, com aroma de flores e frutas vermelhas. Ganhou o selo pela elegância: os duques da Borgonha já tinham vinhas aqui na Idade Média.",
+      "grapes": "Só Pinot Noir, toda de Volnay."
+    },
+    "en": {
+      "region": "A village high on the slopes of the Côte de Beaune, with stonier limestone soil. Pinot Noir makes the region's most delicate, fragrant reds here, smelling of flowers and red fruit. It earned its seal for that elegance: the Dukes of Burgundy already owned vineyards here in the Middle Ages.",
+      "grapes": "Only Pinot Noir, all from Volnay."
+    }
+  },
+  "Meursault": {
+    "pt-BR": {
+      "region": "Uma vila da Côte de Beaune com encostas de calcário que dão alguns dos brancos mais ricos do mundo: encorpados, cremosos, com sabor de avelã e manteiga. Ganhou o selo por esses brancos; a festa da colheita da vila, a Paulée, é uma das mais famosas da Borgonha.",
+      "grapes": "Sobretudo Chardonnay, toda de Meursault."
+    },
+    "en": {
+      "region": "A village of the Côte de Beaune whose limestone slopes give some of the world's richest whites: full, creamy, tasting of hazelnut and butter. It earned its seal for those whites; the village's harvest feast, the Paulée, is one of Burgundy's most famous.",
+      "grapes": "Mostly Chardonnay, all from Meursault."
+    }
+  },
+  "Puligny-Montrachet": {
+    "pt-BR": {
+      "region": "Uma vila da Côte de Beaune com encostas de calcário que dão, para muitos, os melhores brancos secos do mundo: precisos, minerais, que melhoram por anos. A água está tão perto da superfície que quase não há adegas subterrâneas. Ganhou o selo porque aqui fica o Montrachet, a vinha de Chardonnay mais famosa do planeta.",
+      "grapes": "Sobretudo Chardonnay, toda de Puligny."
+    },
+    "en": {
+      "region": "A village of the Côte de Beaune whose limestone slopes give what many consider the world's best dry whites: precise, mineral, improving for years. The water table is so close to the surface that there are almost no underground cellars. It earned its seal because Le Montrachet, the most famous Chardonnay vineyard on earth, lies here.",
+      "grapes": "Mostly Chardonnay, all from Puligny."
+    }
+  },
+  "Bâtard-Montrachet": {
+    "pt-BR": {
+      "region": "Um Grand Cru logo abaixo do Montrachet, a vinha de Chardonnay mais famosa do mundo, entre as vilas de Puligny e Chassagne. Fica um pouco mais baixo na encosta, com terra mais funda, e dá brancos ricos e encorpados, que duram décadas.",
+      "grapes": "Só Chardonnay, colhida nessa vinha.",
+      "method": "É o nível mais alto da Borgonha. O selo vai para o pedaço de terra, não para a vinícola, e as vinhas Grand Cru produzem menos que as outras."
+    },
+    "en": {
+      "region": "A Grand Cru just below Le Montrachet, the world's most famous Chardonnay vineyard, between the villages of Puligny and Chassagne. It sits a little lower on the slope, on deeper soil, and gives rich, full whites that last decades.",
+      "grapes": "Only Chardonnay, picked in this vineyard.",
+      "method": "Burgundy's highest rank. The seal goes to the plot of land, not to the winery, and Grand Cru vineyards produce less than the others."
+    }
+  },
+  "Saint-Aubin": {
+    "pt-BR": {
+      "region": "Uma vila num vale atrás de Puligny e Chassagne-Montrachet, mais alta e mais fresca. Os brancos saem frescos e minerais, parecidos com os dos vizinhos famosos, por bem menos.",
+      "grapes": "Sobretudo Chardonnay, com Pinot Noir, todas de Saint-Aubin."
+    },
+    "en": {
+      "region": "A village in a valley behind Puligny and Chassagne-Montrachet, higher and cooler. Its whites come out fresh and mineral, much like its famous neighbours', for far less.",
+      "grapes": "Mostly Chardonnay, with Pinot Noir, all from Saint-Aubin."
+    }
+  },
+  "Saint-Romain": {
+    "pt-BR": {
+      "region": "A vila mais alta e mais fresca da Côte de Beaune, sob falésias de calcário. As uvas amadurecem tarde e dão brancos e tintos leves e frescos. É também uma vila de tanoeiros, que fazem barris para os grandes vinhos da Borgonha.",
+      "grapes": "Chardonnay e Pinot Noir, todas de Saint-Romain."
+    },
+    "en": {
+      "region": "The highest, coolest village of the Côte de Beaune, below limestone cliffs. The grapes ripen late and give light, fresh whites and reds. It is also a village of coopers, who make barrels for Burgundy's great wines.",
+      "grapes": "Chardonnay and Pinot Noir, all from Saint-Romain."
+    }
+  },
+  "Santenay": {
+    "pt-BR": {
+      "region": "A vila no extremo sul da Côte de Beaune, com encostas de calcário e argila. A Pinot Noir dá tintos firmes e frutados, por um preço menor que o das vilas do meio da Côte.",
+      "grapes": "Sobretudo Pinot Noir, com Chardonnay, todas de Santenay."
+    },
+    "en": {
+      "region": "The village at the southern tip of the Côte de Beaune, with limestone and clay slopes. Pinot Noir gives firm, fruity reds for less than the villages in the middle of the Côte.",
+      "grapes": "Mostly Pinot Noir, with Chardonnay, all from Santenay."
+    }
+  },
+  "Nuits-St.-Georges": {
+    "aliases": ["Nuits-Saint-Georges"],
+    "pt-BR": {
+      "region": "A cidade que dá nome à Côte de Nuits, a metade norte das grandes encostas da Borgonha, a terra dos grandes tintos. A Pinot Noir dá aqui tintos firmes, escuros e terrosos, que precisam de anos na garrafa.",
+      "grapes": "Sobretudo Pinot Noir, toda de Nuits-Saint-Georges."
+    },
+    "en": {
+      "region": "The town that gives its name to the Côte de Nuits, the northern half of Burgundy's great slopes, home of its great reds. Pinot Noir makes firm, dark, earthy reds here that need years in bottle.",
+      "grapes": "Mostly Pinot Noir, all from Nuits-Saint-Georges."
+    }
+  },
+  "Côte de Nuits-Villages": {
+    "pt-BR": {
+      "region": "As vilas nas duas pontas da Côte de Nuits, a metade norte das grandes encostas da Borgonha. Têm o mesmo calcário dos vizinhos famosos e dão tintos de Pinot Noir firmes e frutados, por um preço bem menor.",
+      "grapes": "Sobretudo Pinot Noir, toda da Côte de Nuits."
+    },
+    "en": {
+      "region": "The villages at both ends of the Côte de Nuits, the northern half of Burgundy's great slopes. They share their famous neighbours' limestone and give firm, fruity Pinot Noir reds for much less.",
+      "grapes": "Mostly Pinot Noir, all from the Côte de Nuits."
+    }
+  },
+  "Marsannay": {
+    "pt-BR": {
+      "region": "A vila mais ao norte da Côte de Nuits, junto a Dijon. É a única vila da Borgonha com denominação para tinto, branco e rosado, e o seu rosado de Pinot Noir é famoso. Os tintos saem frutados e frescos.",
+      "grapes": "Pinot Noir e Chardonnay, todas de Marsannay."
+    },
+    "en": {
+      "region": "The northernmost village of the Côte de Nuits, next to Dijon. It is the only village in Burgundy with an appellation for red, white and rosé, and its Pinot Noir rosé is famous. The reds come out fruity and fresh.",
+      "grapes": "Pinot Noir and Chardonnay, all from Marsannay."
+    }
+  },
+  "Morey-Saint-Denis": {
+    "pt-BR": {
+      "region": "Uma vila pequena da Côte de Nuits, entre Gevrey-Chambertin e Chambolle-Musigny, e os seus tintos ficam entre os dois: firmes e perfumados. Ganhou o selo porque, mesmo sendo pequena, tem cinco vinhas Grand Cru, como o Clos de Tart e o Clos de la Roche.",
+      "grapes": "Sobretudo Pinot Noir, toda de Morey."
+    },
+    "en": {
+      "region": "A small village of the Côte de Nuits, between Gevrey-Chambertin and Chambolle-Musigny, and its reds sit between the two: firm and fragrant. It earned its seal because, small as it is, it has five Grand Cru vineyards, such as Clos de Tart and Clos de la Roche.",
+      "grapes": "Mostly Pinot Noir, all from Morey."
+    }
+  },
+  "Chambertin": {
+    "pt-BR": {
+      "region": "Uma vinha Grand Cru em Gevrey-Chambertin, na Côte de Nuits, numa encosta de calcário virada para o sol da manhã. A Pinot Noir dá aqui um dos tintos mais potentes e profundos da Borgonha, que dura décadas. Era o vinho preferido de Napoleão, que o levava nas campanhas.",
+      "grapes": "Pinot Noir, colhida nessa vinha.",
+      "method": "É o nível mais alto da Borgonha. O selo vai para o pedaço de terra, não para a vinícola, e as vinhas Grand Cru produzem menos que as outras."
+    },
+    "en": {
+      "region": "A Grand Cru vineyard in Gevrey-Chambertin, in the Côte de Nuits, on a limestone slope facing the morning sun. Pinot Noir makes one of Burgundy's most powerful, deep reds here, lasting decades. It was Napoleon's favourite wine, which he took on his campaigns.",
+      "grapes": "Pinot Noir, picked in this vineyard.",
+      "method": "Burgundy's highest rank. The seal goes to the plot of land, not to the winery, and Grand Cru vineyards produce less than the others."
+    }
+  },
+  "Chambertin Clos de Bèze": {
+    "pt-BR": {
+      "region": "Uma vinha Grand Cru em Gevrey-Chambertin, vizinha do Chambertin, plantada por monges da abadia de Bèze por volta do ano 630, uma das vinhas com nome mais antigas da Borgonha. A Pinot Noir dá aqui tintos potentes e elegantes, que duram décadas.",
+      "grapes": "Pinot Noir, colhida nessa vinha.",
+      "method": "É o nível mais alto da Borgonha. O selo vai para o pedaço de terra, não para a vinícola, e as vinhas Grand Cru produzem menos que as outras."
+    },
+    "en": {
+      "region": "A Grand Cru vineyard in Gevrey-Chambertin, next to Chambertin, planted by monks of the abbey of Bèze around the year 630, one of Burgundy's oldest named vineyards. Pinot Noir makes powerful, elegant reds here that last decades.",
+      "grapes": "Pinot Noir, picked in this vineyard.",
+      "method": "Burgundy's highest rank. The seal goes to the plot of land, not to the winery, and Grand Cru vineyards produce less than the others."
+    }
+  },
+  "Charmes-Chambertin": {
+    "pt-BR": {
+      "region": "A maior das vinhas Grand Cru de Gevrey-Chambertin, na Côte de Nuits, logo abaixo do Chambertin. A Pinot Noir dá aqui tintos mais macios e perfumados que os do vizinho, mas igualmente profundos.",
+      "grapes": "Pinot Noir, colhida nessa vinha.",
+      "method": "É o nível mais alto da Borgonha. O selo vai para o pedaço de terra, não para a vinícola, e as vinhas Grand Cru produzem menos que as outras."
+    },
+    "en": {
+      "region": "The largest of Gevrey-Chambertin's Grand Cru vineyards, in the Côte de Nuits, just below Chambertin. Pinot Noir makes reds here that are softer and more fragrant than its neighbour's, but just as deep.",
+      "grapes": "Pinot Noir, picked in this vineyard.",
+      "method": "Burgundy's highest rank. The seal goes to the plot of land, not to the winery, and Grand Cru vineyards produce less than the others."
+    }
+  },
+  "Mercurey": {
+    "pt-BR": {
+      "region": "A maior vila da Côte Chalonnaise, ao sul das encostas famosas da Borgonha. Com o mesmo calcário e as mesmas uvas, faz tintos de Pinot Noir firmes e frutados por um preço bem menor.",
+      "grapes": "Sobretudo Pinot Noir, com Chardonnay, todas de Mercurey."
+    },
+    "en": {
+      "region": "The largest village of the Côte Chalonnaise, south of Burgundy's famous slopes. With the same limestone and grapes, it makes firm, fruity Pinot Noir reds for much less.",
+      "grapes": "Mostly Pinot Noir, with Chardonnay, all from Mercurey."
+    }
+  },
+  "Givry": {
+    "pt-BR": {
+      "region": "Uma vila da Côte Chalonnaise, na Borgonha, com encostas de calcário. Os tintos de Pinot Noir saem leves e frutados. Diz a história que era o vinho preferido do rei Henrique IV.",
+      "grapes": "Sobretudo Pinot Noir, com Chardonnay, todas de Givry."
+    },
+    "en": {
+      "region": "A village of the Côte Chalonnaise, in Burgundy, with limestone slopes. Its Pinot Noir reds come out light and fruity. The story goes that it was King Henri IV's favourite wine.",
+      "grapes": "Mostly Pinot Noir, with Chardonnay, all from Givry."
+    }
+  },
+  "Rully": {
+    "pt-BR": {
+      "region": "Uma vila da Côte Chalonnaise, na Borgonha, conhecida pelos brancos frescos. Foi aqui que, no século 19, se começou a fazer o espumante da Borgonha, e o frescor das uvas ainda faz daqui uma terra de bons espumantes.",
+      "grapes": "Sobretudo Chardonnay, com Pinot Noir, todas de Rully."
+    },
+    "en": {
+      "region": "A village of the Côte Chalonnaise, in Burgundy, known for fresh whites. It was here, in the 19th century, that Burgundy's sparkling wine began, and the grapes' freshness still makes it good sparkling-wine country.",
+      "grapes": "Mostly Chardonnay, with Pinot Noir, all from Rully."
+    }
+  },
+  "Montagny": {
+    "pt-BR": {
+      "region": "A vila mais ao sul da Côte Chalonnaise, na Borgonha, só de vinhos brancos. As encostas de calcário dão Chardonnay fresco e mineral, por um ótimo preço.",
+      "grapes": "Só Chardonnay, toda de Montagny."
+    },
+    "en": {
+      "region": "The southernmost village of the Côte Chalonnaise, in Burgundy, making white wine only. Its limestone slopes give fresh, mineral Chardonnay at a great price.",
+      "grapes": "Only Chardonnay, all from Montagny."
+    }
+  },
+  "Mâcon-Villages": {
+    "aliases": ["Mâcon"],
+    "pt-BR": {
+      "region": "O Mâconnais, a parte sul da Borgonha, mais quente, com colinas de calcário. A Chardonnay amadurece bem e dá brancos maduros, frutados e com ótimo preço, no estilo da Borgonha.",
+      "grapes": "Só Chardonnay, toda do Mâconnais."
+    },
+    "en": {
+      "region": "The Mâconnais, Burgundy's warmer southern part, with limestone hills. Chardonnay ripens well and gives ripe, fruity whites at a great price, in the Burgundy style.",
+      "grapes": "Only Chardonnay, all from the Mâconnais."
+    }
+  },
+  "Mâcon-Chardonnay": {
+    "pt-BR": {
+      "region": "Uma vila do Mâconnais, no sul da Borgonha, chamada Chardonnay, que pode ter dado o nome à uva branca mais famosa do mundo. Os brancos saem maduros e frutados.",
+      "grapes": "Só Chardonnay, toda da vila."
+    },
+    "en": {
+      "region": "A village in the Mâconnais, southern Burgundy, called Chardonnay, which may have given its name to the world's most famous white grape. Its whites come out ripe and fruity.",
+      "grapes": "Only Chardonnay, all from the village."
+    }
+  },
+  "Mâcon-Milly Lamartine": {
+    "pt-BR": {
+      "region": "Uma vila do Mâconnais, no sul da Borgonha, onde o poeta Lamartine passou a infância e tinha vinhas. As colinas de calcário dão Chardonnay maduro e frutado.",
+      "grapes": "Só Chardonnay, toda da vila."
+    },
+    "en": {
+      "region": "A village in the Mâconnais, southern Burgundy, where the poet Lamartine grew up and owned vineyards. Its limestone hills give ripe, fruity Chardonnay.",
+      "grapes": "Only Chardonnay, all from the village."
+    }
+  },
+  "Mâcon-Lugny": {
+    "pt-BR": {
+      "region": "Uma vila do Mâconnais, no sul da Borgonha, com colinas de calcário viradas para o sol. Faz brancos de Chardonnay frescos e frutados, com ótimo preço.",
+      "grapes": "Só Chardonnay, toda da vila."
+    },
+    "en": {
+      "region": "A village in the Mâconnais, southern Burgundy, with sunny limestone hills. It makes fresh, fruity Chardonnay whites at a great price.",
+      "grapes": "Only Chardonnay, all from the village."
+    }
+  },
+  "Mâcon-Cruzille": {
+    "pt-BR": {
+      "region": "Uma vila no norte do Mâconnais, no sul da Borgonha, com colinas de calcário. Faz brancos de Chardonnay frescos e tintos leves.",
+      "grapes": "Chardonnay, com Gamay e Pinot Noir nos vinhos tintos."
+    },
+    "en": {
+      "region": "A village in the northern Mâconnais, southern Burgundy, with limestone hills. It makes fresh Chardonnay whites and light reds.",
+      "grapes": "Chardonnay, with Gamay and Pinot Noir for reds."
+    }
+  },
+  "Macon-Bussières": {
+    "pt-BR": {
+      "region": "Uma vila do Mâconnais, no sul da Borgonha, ao pé das rochas de Solutré e Vergisson. As colinas de calcário dão Chardonnay maduro e mineral.",
+      "grapes": "Só Chardonnay, toda da vila."
+    },
+    "en": {
+      "region": "A village in the Mâconnais, southern Burgundy, at the foot of the rocks of Solutré and Vergisson. Its limestone hills give ripe, mineral Chardonnay.",
+      "grapes": "Only Chardonnay, all from the village."
+    }
+  },
+  "Pouilly-Fuissé": {
+    "pt-BR": {
+      "region": "Encostas de calcário ao pé de duas grandes rochas, Solutré e Vergisson, no sul da Borgonha. As rochas guardam o calor e o calcário dá frescor: o Chardonnay sai maduro, encorpado e mineral. Ganhou o selo porque é o melhor branco do Mâconnais; em 2020 foi a primeira denominação da região a ter vinhas Premier Cru.",
+      "grapes": "Só Chardonnay, toda de Pouilly-Fuissé."
+    },
+    "en": {
+      "region": "Limestone slopes at the foot of two great rocks, Solutré and Vergisson, in southern Burgundy. The rocks hold the heat and the limestone brings freshness: the Chardonnay comes out ripe, full and mineral. It earned its seal as the Mâconnais's best white; in 2020 it became the first appellation there to have Premier Cru vineyards.",
+      "grapes": "Only Chardonnay, all from Pouilly-Fuissé."
+    }
+  },
+  "Pouilly-Vinzelles": {
+    "pt-BR": {
+      "region": "Uma vila pequena vizinha de Pouilly-Fuissé, no sul da Borgonha, com o mesmo calcário. O Chardonnay sai maduro e mineral, por um preço menor que o do vizinho famoso.",
+      "grapes": "Só Chardonnay, toda de Pouilly-Vinzelles."
+    },
+    "en": {
+      "region": "A small village next to Pouilly-Fuissé, in southern Burgundy, on the same limestone. The Chardonnay comes out ripe and mineral, for less than its famous neighbour.",
+      "grapes": "Only Chardonnay, all from Pouilly-Vinzelles."
+    }
+  },
+  "Saint-Véran": {
+    "pt-BR": {
+      "region": "As colinas de calcário em volta de Pouilly-Fuissé, no sul da Borgonha. O Chardonnay sai fresco e mineral, no estilo do vizinho famoso, por um preço menor.",
+      "grapes": "Só Chardonnay, toda de Saint-Véran."
+    },
+    "en": {
+      "region": "The limestone hills around Pouilly-Fuissé, in southern Burgundy. The Chardonnay comes out fresh and mineral, in its famous neighbour's style, for less.",
+      "grapes": "Only Chardonnay, all from Saint-Véran."
+    }
+  },
+  "Viré-Clessé": {
+    "pt-BR": {
+      "region": "Duas vilas do norte do Mâconnais, no sul da Borgonha, unidas num selo em 1999. O calcário dá Chardonnay maduro e encorpado, às vezes com um toque de doçura de uvas colhidas tarde.",
+      "grapes": "Só Chardonnay, toda de Viré e Clessé."
+    },
+    "en": {
+      "region": "Two villages in the northern Mâconnais, southern Burgundy, joined under one seal in 1999. The limestone gives ripe, full Chardonnay, sometimes with a touch of sweetness from late-picked grapes.",
+      "grapes": "Only Chardonnay, all from Viré and Clessé."
+    }
+  },
+  "Beaujolais": {
+    "pt-BR": {
+      "region": "Colinas ao sul da Borgonha, com chão de granito no norte e de argila e calcário no sul. É a terra da Gamay, feita muitas vezes com os cachos inteiros num tanque fechado, o que dá tintos leves, muito frutados, com aroma de morango e banana. Ganhou o selo por esse estilo próprio; o Beaujolais Nouveau, o primeiro vinho do ano, é lançado na terceira quinta-feira de novembro no mundo inteiro.",
+      "grapes": "Nos vinhos tintos, só Gamay; nos vinhos brancos, Chardonnay. Todas do Beaujolais."
+    },
+    "en": {
+      "region": "Hills south of Burgundy, with granite soil in the north and clay and limestone in the south. It is Gamay country, often made with whole bunches in a closed tank, which gives light, very fruity reds smelling of strawberry and banana. It earned its seal for that style of its own; Beaujolais Nouveau, the year's first wine, is released on the third Thursday of November around the world.",
+      "grapes": "For reds, only Gamay; for whites, Chardonnay. All from Beaujolais."
+    }
+  },
+  "Beaujolais-Villages": {
+    "pt-BR": {
+      "region": "As colinas de granito do norte do Beaujolais, melhores que as do sul. O granito, pobre, faz a Gamay dar menos uva e mais sabor, e o vinho sai mais encorpado e frutado que o Beaujolais simples.",
+      "grapes": "Só Gamay nos vinhos tintos, toda do Beaujolais."
+    },
+    "en": {
+      "region": "The granite hills of northern Beaujolais, better than the south's. The poor granite makes Gamay give fewer grapes and more flavour, and the wine comes out fuller and fruitier than plain Beaujolais.",
+      "grapes": "Only Gamay for reds, all from Beaujolais."
+    }
+  },
+  "Beaujolais Blanc": {
+    "pt-BR": {
+      "region": "O branco raro do Beaujolais, sobretudo das colinas de calcário vizinhas do Mâconnais. O Chardonnay sai fresco e frutado.",
+      "grapes": "Chardonnay, toda do Beaujolais."
+    },
+    "en": {
+      "region": "Beaujolais's rare white, mostly from the limestone hills next to the Mâconnais. The Chardonnay comes out fresh and fruity.",
+      "grapes": "Chardonnay, all from Beaujolais."
+    }
+  },
+  "Beaujolais Rosé": {
+    "pt-BR": {
+      "region": "O rosado do Beaujolais, feito de Gamay. Sai leve e muito frutado, com aroma de morango e framboesa.",
+      "grapes": "Gamay, toda do Beaujolais."
+    },
+    "en": {
+      "region": "Beaujolais's rosé, made from Gamay. It comes out light and very fruity, smelling of strawberry and raspberry.",
+      "grapes": "Gamay, all from Beaujolais."
+    }
+  },
+  "Morgon": {
+    "pt-BR": {
+      "region": "Um dos dez crus do Beaujolais, as vilas de granito com selo próprio. Aqui o chão é uma rocha que se desfaz em terra, e o vinho sai mais encorpado e firme que o Beaujolais comum, com sabor de cereja; envelhece tão bem que os locais dizem que ele “morgona”, que fica parecido com um Borgonha.",
+      "grapes": "Só Gamay, toda de Morgon."
+    },
+    "en": {
+      "region": "One of Beaujolais's ten crus, the granite villages with a seal of their own. Here the ground is a rock that crumbles into soil, and the wine comes out fuller and firmer than ordinary Beaujolais, tasting of cherry; it ages so well that locals say it “morgons”, coming to resemble a Burgundy.",
+      "grapes": "Only Gamay, all from Morgon."
+    }
+  },
+  "Moulin-à-Vent": {
+    "pt-BR": {
+      "region": "Um dos dez crus do Beaujolais, que leva o nome de um velho moinho de vento no alto da colina. O granito daqui tem manganês, e a Gamay dá o vinho mais encorpado e mais longevo do Beaujolais, que melhora por anos. É chamado de “o rei do Beaujolais”.",
+      "grapes": "Só Gamay, toda de Moulin-à-Vent."
+    },
+    "en": {
+      "region": "One of Beaujolais's ten crus, named after an old windmill on top of the hill. The granite here contains manganese, and Gamay makes Beaujolais's fullest, longest-lived wine, improving for years. It is called “the king of Beaujolais”.",
+      "grapes": "Only Gamay, all from Moulin-à-Vent."
+    }
+  },
+  "Fleurie": {
+    "pt-BR": {
+      "region": "Um dos dez crus do Beaujolais, sobre um granito rosado. O nome lembra flor, e o vinho também: leve, perfumado, com aroma de violeta e frutas vermelhas. É um dos crus mais delicados.",
+      "grapes": "Só Gamay, toda de Fleurie."
+    },
+    "en": {
+      "region": "One of Beaujolais's ten crus, on pink granite. The name suggests flowers, and so does the wine: light and fragrant, smelling of violets and red fruit. It is one of the most delicate crus.",
+      "grapes": "Only Gamay, all from Fleurie."
+    }
+  },
+  "Juliénas": {
+    "pt-BR": {
+      "region": "Um dos dez crus do Beaujolais, com granito e xisto. O nome viria de Júlio César, que teria passado por aqui. O vinho sai frutado e firme, com sabor de frutas vermelhas e especiarias.",
+      "grapes": "Só Gamay, toda de Juliénas."
+    },
+    "en": {
+      "region": "One of Beaujolais's ten crus, on granite and schist. The name is said to come from Julius Caesar, who supposedly passed through. The wine comes out fruity and firm, tasting of red fruit and spice.",
+      "grapes": "Only Gamay, all from Juliénas."
+    }
+  },
+  "Brouilly": {
+    "pt-BR": {
+      "region": "O maior e mais ao sul dos dez crus do Beaujolais, em volta do monte Brouilly. O vinho sai frutado e fácil, com sabor de frutas vermelhas, o mais leve dos crus.",
+      "grapes": "Só Gamay, toda de Brouilly."
+    },
+    "en": {
+      "region": "The largest and southernmost of Beaujolais's ten crus, around Mount Brouilly. The wine comes out fruity and easy, tasting of red fruit, the lightest of the crus.",
+      "grapes": "Only Gamay, all from Brouilly."
+    }
+  },
+  "Côte de Brouilly": {
+    "pt-BR": {
+      "region": "As encostas do monte Brouilly, um antigo vulcão no Beaujolais, com uma rocha azulada e dura. As encostas pegam muito sol, e o vinho sai mais concentrado e mineral que o Brouilly da planície em volta.",
+      "grapes": "Só Gamay, toda da Côte de Brouilly."
+    },
+    "en": {
+      "region": "The slopes of Mount Brouilly, an ancient volcano in Beaujolais, made of a hard, bluish rock. The slopes catch a lot of sun, and the wine comes out more concentrated and mineral than the Brouilly of the flatter land around it.",
+      "grapes": "Only Gamay, all from the Côte de Brouilly."
+    }
+  },
+  "Chiroubles": {
+    "pt-BR": {
+      "region": "O mais alto dos dez crus do Beaujolais, com vinhas a mais de 400 metros. O frescor da altitude dá o vinho mais leve e mais perfumado dos crus, para beber jovem e levemente fresco.",
+      "grapes": "Só Gamay, toda de Chiroubles."
+    },
+    "en": {
+      "region": "The highest of Beaujolais's ten crus, with vineyards above 400 metres. The cool altitude gives the lightest, most fragrant wine of the crus, to drink young and lightly chilled.",
+      "grapes": "Only Gamay, all from Chiroubles."
+    }
+  },
+  "Régnié": {
+    "pt-BR": {
+      "region": "O cru mais novo do Beaujolais, reconhecido em 1988, com encostas de granito entre Morgon e Brouilly. O vinho sai frutado e macio, com sabor de framboesa.",
+      "grapes": "Só Gamay, toda de Régnié."
+    },
+    "en": {
+      "region": "Beaujolais's newest cru, recognised in 1988, with granite slopes between Morgon and Brouilly. The wine comes out fruity and soft, tasting of raspberry.",
+      "grapes": "Only Gamay, all from Régnié."
+    }
+  },
+  "Chénas": {
+    "pt-BR": {
+      "region": "O menor dos dez crus do Beaujolais, cujo nome vem dos carvalhos (chênes) que cobriam a colina. O granito dá vinhos firmes, parecidos com os do vizinho Moulin-à-Vent, que envelhecem bem.",
+      "grapes": "Só Gamay, toda de Chénas."
+    },
+    "en": {
+      "region": "The smallest of Beaujolais's ten crus, named after the oaks (chênes) that once covered the hill. Its granite gives firm wines, much like neighbouring Moulin-à-Vent's, that age well.",
+      "grapes": "Only Gamay, all from Chénas."
+    }
+  },
+  "Saint-Amour": {
+    "pt-BR": {
+      "region": "O cru mais ao norte do Beaujolais, na fronteira com o Mâconnais. O vinho sai frutado e macio, e o nome, “santo amor”, faz dele um sucesso no Dia dos Namorados.",
+      "grapes": "Só Gamay, toda de Saint-Amour."
+    },
+    "en": {
+      "region": "Beaujolais's northernmost cru, on the border with the Mâconnais. The wine comes out fruity and soft, and its name, “saint love”, makes it a Valentine's Day favourite.",
+      "grapes": "Only Gamay, all from Saint-Amour."
+    }
+  },
+  "Champagne": {
+    "pt-BR": {
+      "region": "A região de vinho mais ao norte da França, tão fria que as uvas mal amadurecem e guardam muita acidez, a base perfeita para um espumante. Embaixo das vinhas há giz, que guarda a água e mantém o chão fresco; os romanos cavaram nele galerias que hoje são adegas. O vinho faz uma segunda fermentação dentro da garrafa, e é isso que cria as bolhas finas. Ganhou o selo porque inventou e aperfeiçoou esse espumante, e foi a primeira região a defender o próprio nome; em 2015 as encostas e as adegas viraram Patrimônio Mundial da UNESCO.",
+      "grapes": "Todas as uvas vêm da Champagne: Chardonnay, Pinot Noir e Pinot Meunier.",
+      "method": "Só pode se chamar Champagne o espumante feito aqui com a segunda fermentação na garrafa. O vinho descansa sobre as leveduras pelo menos 15 meses, e 3 anos quando tem safra no rótulo. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "France's northernmost wine region, so cold the grapes barely ripen and keep a lot of acidity, the perfect base for a sparkling wine. Beneath the vineyards lies chalk, which holds water and keeps the ground cool; the Romans dug galleries in it that are now cellars. The wine goes through a second fermentation inside the bottle, which makes the fine bubbles. It earned its seal because it invented and perfected this sparkling wine and was the first region to defend its own name; in 2015 its slopes and cellars became a UNESCO World Heritage Site.",
+      "grapes": "Every grape comes from Champagne: Chardonnay, Pinot Noir and Pinot Meunier.",
+      "method": "Only sparkling wine made here with its second fermentation in the bottle may be called Champagne. The wine rests on its yeasts for at least 15 months, and 3 years when a vintage is on the label. The grapes are picked by hand."
+    }
+  },
+  "Arbois": {
+    "pt-BR": {
+      "region": "Uma cidade do Jura, no leste da França, entre a Borgonha e a Suíça, com encostas de argila e calcário. É a terra do vin jaune, um vinho que envelhece mais de seis anos num barril sem ser completado, sob uma camada de leveduras que o protege do ar e dá a ele um sabor de nozes. Ganhou o selo em 1936, a primeira denominação da França; foi também a cidade de Louis Pasteur, que estudou aqui a fermentação do vinho.",
+      "grapes": "Savagnin e Chardonnay nos vinhos brancos; Poulsard, Trousseau e Pinot Noir nos vinhos tintos. Todas de Arbois."
+    },
+    "en": {
+      "region": "A town in the Jura, eastern France, between Burgundy and Switzerland, with clay and limestone slopes. It is the home of vin jaune, a wine that ages over six years in a barrel without being topped up, under a layer of yeast that shields it from the air and gives it a nutty taste. It earned its seal in 1936, France's first appellation; it was also the town of Louis Pasteur, who studied wine fermentation here.",
+      "grapes": "Savagnin and Chardonnay for whites; Poulsard, Trousseau and Pinot Noir for reds. All from Arbois."
+    }
+  },
+  "Côtes du Jura": {
+    "aliases": ["Jura"],
+    "pt-BR": {
+      "region": "As encostas do Jura, no leste da França, entre a Borgonha e a Suíça, com argila e calcário. A região guarda uvas e jeitos de fazer vinho que só existem aqui, como o vin jaune, que envelhece anos sob uma camada de leveduras, e tintos muito leves de Poulsard. Ganhou o selo por esse estilo único.",
+      "grapes": "Savagnin e Chardonnay nos vinhos brancos; Poulsard, Trousseau e Pinot Noir nos vinhos tintos."
+    },
+    "en": {
+      "region": "The slopes of the Jura, eastern France, between Burgundy and Switzerland, on clay and limestone. The region keeps grapes and ways of making wine found only here, such as vin jaune, which ages for years under a layer of yeast, and very light Poulsard reds. It earned its seal for that unique style.",
+      "grapes": "Savagnin and Chardonnay for whites; Poulsard, Trousseau and Pinot Noir for reds."
+    }
+  },
+  "Crémant du Jura": {
+    "pt-BR": {
+      "region": "O espumante do Jura, no leste da França, feito como na Champagne: a segunda fermentação acontece dentro da garrafa, criando bolhas finas. O clima fresco da montanha dá um espumante elegante por bem menos.",
+      "grapes": "Sobretudo Chardonnay, com Pinot Noir e Poulsard, todas do Jura.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "The Jura's sparkling wine, eastern France, made as in Champagne: the second fermentation happens inside the bottle, making fine bubbles. The cool mountain climate gives an elegant sparkling wine for much less.",
+      "grapes": "Mostly Chardonnay, with Pinot Noir and Poulsard, all from the Jura.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months. The grapes are picked by hand."
+    }
+  },
+  "Vin de Savoie": {
+    "aliases": ["Savoie"],
+    "pt-BR": {
+      "region": "Encostas nos Alpes franceses, perto dos lagos e das montanhas. O frio da altitude dá brancos leves, frescos e minerais, perfeitos com fondue e queijos da montanha, e tintos leves e apimentados de Mondeuse. Ganhou o selo pelas uvas alpinas que só crescem aqui.",
+      "grapes": "Jacquère, Altesse e Roussanne nos vinhos brancos; Mondeuse e Gamay nos vinhos tintos. Todas da Savoia."
+    },
+    "en": {
+      "region": "Slopes in the French Alps, near the lakes and mountains. The mountain cold gives light, fresh, mineral whites, perfect with fondue and mountain cheeses, and light, peppery Mondeuse reds. It earned its seal for the Alpine grapes that grow only here.",
+      "grapes": "Jacquère, Altesse and Roussanne for whites; Mondeuse and Gamay for reds. All from Savoie."
+    }
+  },
+  "Chignin": {
+    "pt-BR": {
+      "region": "Uma vila da Savoia, nos Alpes franceses, com encostas de pedra viradas para o sol, sob as montanhas. É famosa pelo Chignin-Bergeron, um branco encorpado e perfumado de Roussanne, raro nos Alpes.",
+      "grapes": "Jacquère e Roussanne (aqui chamada Bergeron) nos vinhos brancos; Mondeuse nos vinhos tintos."
+    },
+    "en": {
+      "region": "A village in Savoie, in the French Alps, with stony, sunny slopes beneath the mountains. It is famous for Chignin-Bergeron, a full, fragrant white of Roussanne, rare in the Alps.",
+      "grapes": "Jacquère and Roussanne (called Bergeron here) for whites; Mondeuse for reds."
+    }
+  },
+  "Vin de France": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da França, e quase não há regras de uvas ou de produção. Muitos produtores ousados o escolhem para fazer vinhos que nenhuma denominação permitiria."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in France, with almost no rules on grapes or production. Many bold producers choose it to make wines no appellation would allow."
+    }
+  }
+}

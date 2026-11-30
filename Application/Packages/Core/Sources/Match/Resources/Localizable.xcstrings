@@ -1692,6 +1692,76 @@
           }
         }
       }
+    },
+    "In Portugal: approved by tasting, for outstanding wines." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Portugal: aprovado em prova, para vinhos de qualidade excepcional."
+          }
+        }
+      }
+    },
+    "In Spain: 5 years of ageing, 18 months in oak." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Espanha: 5 anos de envelhecimento, 18 meses em barril de carvalho."
+          }
+        }
+      }
+    },
+    "In Italy: longer ageing than the standard wine." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Itália: envelhece mais tempo que o vinho comum da mesma região."
+          }
+        }
+      }
+    },
+    "In Portugal: approved by tasting." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Portugal: aprovado em prova oficial."
+          }
+        }
+      }
+    },
+    "In Spain: 3 years of ageing, 1 in oak." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Espanha: 3 anos de envelhecimento, 1 em barril de carvalho."
+          }
+        }
+      }
+    },
+    "In Spain: 2 years of ageing, 6 months in oak." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Espanha: 2 anos de envelhecimento, 6 meses em barril de carvalho."
+          }
+        }
+      }
+    },
+    "Not defined by law here: the producer's own term." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqui não é definido por lei: é um termo do próprio produtor."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

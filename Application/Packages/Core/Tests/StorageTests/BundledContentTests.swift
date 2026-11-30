@@ -34,7 +34,6 @@ struct BundledContentTests {
         #expect(try context.fetchCount(FetchDescriptor<RecipeEntity>()) == manifest.counts["recipes"])
         #expect(try context.fetchCount(FetchDescriptor<ModuleEntity>()) == manifest.counts["modules"])
         #expect(try context.fetchCount(FetchDescriptor<LessonEntity>()) == manifest.counts["lessons"])
-        #expect(try context.fetchCount(FetchDescriptor<GlossaryTermEntity>()) == manifest.counts["glossary"])
         #expect(try context.fetchCount(FetchDescriptor<QuizQuestionEntity>()) == manifest.counts["quiz"])
 
         let start2 = Date()
@@ -44,6 +43,5 @@ struct BundledContentTests {
 
         let catalog = CatalogStore(modelContainer: container)
         #expect(try await catalog.recipes().count == manifest.counts["recipes"])
-        #expect(try await catalog.glossary().count == manifest.counts["glossary"])
     }
 }

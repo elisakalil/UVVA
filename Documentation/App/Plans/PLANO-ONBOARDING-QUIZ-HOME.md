@@ -1,7 +1,7 @@
 # UVVA · Plano: Onboarding, Quiz e Home com tour
 
 > Status: v0.1 · 2026-10-31 · proposta para revisão
-> Base: `UVVA.MD`, `ARCHITECTURE.md`, `PROJECT.md`, `ONBOARDING.md`, `QUIZZ.md`, `HOME.md`, `SHARED.md`, `MATCH.md`, canvas UVVA Telas (Onboarding, Quiz, HomeTour, Glossário) e Design System (README, tokens).
+> Base: `UVVA.MD`, `ARCHITECTURE.md`, `PROJECT.md`, `ONBOARDING.md`, `QUIZZ.md`, `HOME.md`, `SHARED.md`, `MATCH.md`, canvas UVVA Telas (Onboarding, Quiz, HomeTour) e Design System (README, tokens).
 
 ## 0. Decisões já tomadas (2026-10-31)
 
@@ -12,7 +12,7 @@
 | Telefone (D8) | **Seletor de país**, padrão pelo locale do aparelho, validação pelo tamanho de cada país, gravado em E.164 |
 | Plataforma | Só iOS agora, mas o código tem de deixar a porta aberta para Android (secção 9) |
 | iCloud | **Obrigatório**: sem iCloud não há amigos reais. Sem sessão, a Welcome avisa e pede para entrar no iCloud nas Definições |
-| Idioma do conteúdo | Vinhos, receitas, lições, glossário e perguntas do Quiz **só em inglês** por agora. A interface continua em String Catalog (en + pt-BR, SHARED-R19a) |
+| Idioma do conteúdo | Vinhos, receitas, lições e perguntas do Quiz **só em inglês** por agora. A interface continua em String Catalog (en + pt-BR, SHARED-R19a) |
 | Algoritmo | O `ALGORITMO.md` é o `MATCH.md` (referências corrigidas) |
 
 ## 1. O que já existe
@@ -28,10 +28,9 @@
 | `Learn/{Path,Grapes,Region}` | 130 módulos, 1012 arquivos (index, module, lições com 9 tipos de passo) | 4,9 MB |
 
 **Falta no bundle** (existe só no canvas):
-- **Glossário**: 40 termos em `Glossario.dc.html` (`[term, lesson, definition, pronunciation, aka]`).
 - **Perguntas do Quiz**: 8 eixos × 3 versões × 10 respostas em `Quiz.dc.html` (`QUESTIONS`).
 
-Vou extraí-los para `Application/Data/Glossary/glossary.json` e `Application/Data/Quiz/questions.json`, para que tudo o que vai para a Loja Conteúdo saia da mesma pasta.
+Vou extraí-las para `Application/Data/Quiz/questions.json`, para que tudo o que vai para a Loja Conteúdo saia da mesma pasta.
 
 **Dados dos vinhos, corrigidos em 2026-10-31**
 - **Um só identificador.** A `wineKey` é o `id` do `UVVAWines.json`: slug de produtor, nome e ano, sem limite de tamanho (regra na ARCHITECTURE §2.2). Os `id` antigos eram cortados aos 60 caracteres (466 vinhos perdiam o ano ou parte do nome) e foram recalculados.
@@ -53,7 +52,7 @@ Application/
 │       ├── Fonts/  Assets.xcassets  Localizable.xcstrings
 │       └── Content/              GERADO por Scripts/pack_content.py (não editar)
 │           ├── manifest.json     { version, counts, sha256 }
-│           ├── wines.json  recipes.json  learn.json  glossary.json  quiz.json
+│           ├── wines.json  recipes.json  learn.json  quiz.json
 ├── Data/                         Fonte editável do conteúdo (já existe)
 ├── Scripts/pack_content.py       Valida e empacota Data/ → Resources/Content/
 └── Packages/
@@ -93,7 +92,7 @@ O código atual migra assim: `Shared/DesignSystem` → `DesignSystem`, `Shared/D
 - **wines.json**: os vinhos, com a `wineKey` conferida (o script recalcula-a e falha se não bater com o `id`) e o mapa como objeto (`{"floral": 6.2, …}`) em vez da lista de objetos de uma chave.
 - **recipes.json**: igual, com o mapa como objeto.
 - **learn.json**: os 130 módulos com as lições dentro, num só arquivo. Evita levar 1012 arquivos (vários com o mesmo nome, `module.json`, `index.json`) e a pasta `_src` para dentro da app.
-- **glossary.json**, **quiz.json**: extraídos do canvas.
+- **quiz.json**: extraído do canvas.
 - **manifest.json**: `version` (um hash dos arquivos empacotados: muda sozinho quando o conteúdo muda, sem ninguém ter de o subir à mão), contagens e o hash de cada arquivo.
 
 O script falha se um eixo faltar, sair de 0…9, se houver chaves repetidas ou se um passo de lição não tiver os campos do seu tipo. Correr o script é um passo manual sempre que `Data/` muda (documentado no README do Scripts).
@@ -104,12 +103,12 @@ Na primeira abertura, e sempre que `manifest.version` for diferente da versão g
 
 | Ordem | O quê | Porquê nesta ordem |
 | --- | --- | --- |
-| 1 | `QuizQuestion` (24), `GlossaryTerm` (40) | O Quiz não pode esperar (responde à D10: o Splash não espera por nada) |
+| 1 | `QuizQuestion` (24) | O Quiz não pode esperar (responde à D10: o Splash não espera por nada) |
 | 2 | `Recipe` (500) | A Home precisa |
 | 3 | `Module`, `Lesson` | Learn |
 | 4 | `Wine` (10 000), em lotes de 500 com `save()` por lote | É o mais pesado; o Onboarding + Quiz levam minutos, o import leva poucos segundos |
 
-- Receitas, lições, glossário e perguntas: apaga e insere de novo (só mudam com versão nova da app).
+- Receitas, lições e perguntas: apaga e insere de novo (só mudam com versão nova da app).
 - Vinhos: *upsert* pela `wineKey`. Nunca apaga um vinho que veio do sync da base pública nem um que esteja no Cellar ou numa avaliação (ARCHITECTURE §4.1).
 - A versão só é gravada no fim. Se a app fechar a meio, o import recomeça do zero na abertura seguinte.
 - O estado (`ContentStatus`: `importing(etapa)` / `ready`) é observável. Se a Home abrir antes de os vinhos estarem prontos, mostra a GrapeSheet.
@@ -131,10 +130,9 @@ As duas num só `ModelContainer`, com duas `ModelConfiguration`, cada uma com o 
 | `RecipeEntity` | id, title, why, course, mainIngredient, cuisine, season, diet, allergens, wineTypes, os 8 eixos, servings, prep/cook, difficulty; `twist`, `flavor`, `ingredients`, `steps` como `Codable` | `#Unique(id)`, `#Index` em course |
 | `ModuleEntity` | id, kind (path/grape/region), order, title, description, xp, minutes, complexity, meta (`Codable`: level, color, country…), `lessons` (cascade) | `#Index` em kind+order |
 | `LessonEntity` | id, moduleId, order, title, subtitle, xp, minutes, isReview, objectives, `stepsData` (JSON dos passos, decodificado só ao abrir a lição) | `#Index` em moduleId |
-| `GlossaryTermEntity` | id, term, pronunciation, definition, aka, lessonRef | — |
 | `QuizQuestionEntity` | axis, version (1…3), prompt, answers (10) | `#Unique(axis, version)` |
 
-Os modelos SwiftData levam o sufixo `Entity`, para não colidirem com os tipos de domínio do `Core` (`Wine`, `GlossaryTerm`). O `GlossaryTermEntity.lesson` guarda o número de lição que o canvas usa, que ainda não corresponde a nenhum id de `Data/Learn`.
+Os modelos SwiftData levam o sufixo `Entity`, para não colidirem com os tipos de domínio do `Core` (`Wine`, `Recipe`).
 
 Os eixos ficam em colunas próprias (e não num dicionário) para o SwiftData poder filtrar e ordenar vinhos por eixo sem carregar os 10 000.
 
@@ -219,7 +217,7 @@ Profile e com mapa         → Tabs (Home)
 
 ## 7. Home e tour (package `Features/Home`)
 
-**Dados reais.** Um `HomeRepository` monta o `HomeState` a partir das lojas: nome e mapa (Pessoal); catálogo, receitas e glossário (Conteúdo). Amigos, cursos, avaliações e notificações chegam vazios até as suas features existirem. O `HomeCardsBuilder` e os cards atuais ficam.
+**Dados reais.** Um `HomeRepository` monta o `HomeState` a partir das lojas: nome e mapa (Pessoal); catálogo e receitas (Conteúdo). Amigos, cursos, avaliações e notificações chegam vazios até as suas features existirem. O `HomeCardsBuilder` e os cards atuais ficam.
 
 **Não carregar 10 000 vinhos na Home.** As regras que precisam de "os mais semelhantes" (HOME-R06, R22) usam o package `Match` sobre uma pré-seleção feita no SwiftData (por exemplo, eixos dominantes do usuário dentro de ±2), e só depois ordenam por similaridade. O teste garante o mesmo resultado que ordenar o catálogo inteiro.
 
@@ -247,13 +245,12 @@ Profile e com mapa         → Tabs (Home)
 | Tour interrompido | Aparece de novo na abertura seguinte; só conta como visto em "Start" (implementado) |
 | Pular o tour | Sem "Skip" |
 | Passo 1 sem sugestão do dia | Destaca o card de amigos |
-| Palavra do dia | Fixa durante o dia (semente = dia) (implementado) |
 | Saudação depois do tour | "Welcome back" sempre |
 
 ## 8. Textos e idiomas
 
 - String Catalog (`Localizable.xcstrings`) por package, em **en** e **pt-BR** (SHARED-R19a), criado à medida que cada tela é feita (os textos de um package usam `bundle: .module`). Escrevo as traduções em pt-BR e você revê.
-- Perguntas do Quiz, textos por eixo (Anexo A), vinhos, receitas, lições e glossário ficam só em inglês por agora (decidido em 2026-10-31).
+- Perguntas do Quiz, textos por eixo (Anexo A), vinhos, receitas e lições ficam só em inglês por agora (decidido em 2026-10-31).
 
 ## 9. Android no futuro
 
@@ -278,10 +275,10 @@ Cada etapa termina com testes a passar e a app a abrir no simulador. Não faço 
 | # | Etapa | Entrega |
 | --- | --- | --- |
 | M0 | Infra | **Feito em 2026-10-31.** Packages `Core`, `Match`, `DesignSystem` e `Features/Home`; código migrado (um tipo por arquivo); Swift 6; workspace `UVVA.xcworkspace` com o scheme UVVA a correr os 29 testes; capabilities e bundle ID `app.uvva` (feitos no Xcode pela Elisa) |
-| M1 | Conteúdo | **Feito em 2026-10-31.** Package `Storage` (modelos `WineEntity`, `RecipeEntity`, `ModuleEntity`, `LessonEntity`, `GlossaryTermEntity`, `QuizQuestionEntity`), `Scripts/pack_content.py`, glossário e perguntas em `Data/Glossary` e `Data/Quiz`, `ContentImporter` e `ContentLoader` no arranque. 10 testes, um deles importa o conteúdo real. Import completo: ~3,3 s no simulador |
+| M1 | Conteúdo | **Feito em 2026-10-31.** Package `Storage` (modelos `WineEntity`, `RecipeEntity`, `ModuleEntity`, `LessonEntity`, `QuizQuestionEntity`), `Scripts/pack_content.py`, perguntas em `Data/Quiz`, `ContentImporter` e `ContentLoader` no arranque. 10 testes, um deles importa o conteúdo real. Import completo: ~3,3 s no simulador |
 | M2 | Quiz | **Feito em 2026-10-31.** Package `Quizz` (Intro, Leitura, Resultado, Partilha), `MapUpdate` no `Match` (QUIZ-R22, R23), loja Pessoal com `PalateMapEntity`, `AppCoordinator` (sem mapa → Quiz, com mapa → abas). 29 testes no Quizz; 82 no total |
 | M3 | Onboarding | **Feito em 2026-10-31.** Package `Onboarding` (Splash, Welcome, Legal, Nome, Telefone com seletor de país, Find friends, Contacts), Sign in with Apple com o nome guardado no Keychain, `ProfileEntity` com id UUID, `CloudKitSocialService` (chave de contato, perfil público, pedidos de amizade), rotas da ONB-R02. 126 testes no total |
-| M4 | Home | **Feito em 2026-10-31.** `HomeViewModel` com dados reais (`CatalogStore`: os 33 vinhos mais próximos entre 10 000, receitas, glossário), sugestão do dia com a receita (`Pairing` no `Match`), convite com o link, tour guiado com recorte de luz (`SpotlightAnchors` no DesignSystem). 147 testes no total |
+| M4 | Home | **Feito em 2026-10-31.** `HomeViewModel` com dados reais (`CatalogStore`: os 33 vinhos mais próximos entre 10 000, receitas), sugestão do dia com a receita (`Pairing` no `Match`), convite com o link, tour guiado com recorte de luz (`SpotlightAnchors` no DesignSystem). 147 testes no total |
 | M4b | You | **Feito em 2026-10-31.** Package `Features/You`: Progress (números a 0 até existirem Learn e Cellar; primeiro curso do path), Map (leitura, "Over time" com `MapEvolution` no `Match`, partilha, refazer → volta a You › Map), Settings (nome, telefone, foto, lembrete com 4 momentos + qualquer hora, mapa público, Sign out, Delete). `ReminderStore` e `LocalReminderScheduler`. Linha Language escondida até haver pt-BR. 21 testes no You; 181 no total. Testado no simulador em modo demo |
 | M5 | Ligação | `AppCoordinator` com as rotas da ONB-R02, build no TestFlight |
 

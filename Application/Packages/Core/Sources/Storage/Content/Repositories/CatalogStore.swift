@@ -160,12 +160,6 @@ public actor CatalogStore: StoreActor, CatalogRepository, WineLookup, LabelCatal
         }
     }
 
-    public func glossary() throws -> [GlossaryTerm] {
-        try modelContext.fetch(FetchDescriptor<GlossaryTermEntity>(sortBy: [SortDescriptor(\.term)])).map {
-            GlossaryTerm(term: $0.term, pronunciation: $0.pronunciation ?? "", definition: $0.definition, aka: $0.aka, lesson: $0.lesson)
-        }
-    }
-
     public func firstPathModule() throws -> CourseSummary? {
         var descriptor = FetchDescriptor<ModuleEntity>(predicate: #Predicate { $0.kind == "path" },
                                                        sortBy: [SortDescriptor(\.order)])

@@ -22,6 +22,7 @@ struct NewNoteCaptureView: View {
     /// Fewer lines than this and the scan is not offered as done, however still the count is.
     private static let settledMinLines = 6
 
+    @Environment(\.reservesScanModes) private var reservesScanModes
     @State private var camera = LabelCamera()
     @State private var isTaking = false
     /// The back label is being recorded: started by the shutter, ended by it.
@@ -77,10 +78,14 @@ struct NewNoteCaptureView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 44)
                 Spacer(minLength: 8)
+                // The Home's scan draws its modes here, over the shutter (WINELIST-R01).
+                if reservesScanModes {
+                    Color.clear.frame(height: ScanLayout.modesHeight)
+                }
                 foot
                     .frame(maxWidth: .infinity)
-                    .frame(height: 96)
-                    .padding(.bottom, 24)
+                    .frame(height: ScanLayout.footHeight)
+                    .padding(.bottom, ScanLayout.footBottom)
             }
             .animation(.easeOut(duration: 0.3), value: title)
             flyingLayer

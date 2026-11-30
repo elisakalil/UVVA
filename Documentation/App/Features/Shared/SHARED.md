@@ -52,16 +52,12 @@ Regras e conceitos usados por mais de uma feature. Cada feature aponta para cá 
 - **SHARED-R16 · Módulo em andamento.** Um módulo está em andamento quando tem pelo menos uma lição iniciada (o usuário abriu o primeiro passo) e nem todas as lições estão concluídas.
 - **SHARED-R17 · Ponto de retomada.** Para cada módulo guarda-se a lição e o passo onde o usuário parou, e a data da última abertura (`lastOpenedAt`).
 
-## 7. Glossário
-
-- **SHARED-R18 · Fonte única.** O glossário é uma lista de termos com termo, pronúncia, definição, sinônimos e a lição de origem. A Home, as lições e a busca do Learn leem da mesma lista.
-
-## 8. Linguagem da interface
+## 7. Linguagem da interface
 
 - **SHARED-R19 · Textos.** A interface fala diretamente com o usuário e não usa ponto de exclamação nem emoji (ver o README do design system UVVA).
 - **SHARED-R19a · Idiomas.** A app existe em dois idiomas: **inglês** e **português do Brasil**. Os textos citados nestes arquivos estão em inglês; cada um tem a sua tradução em pt-BR. No futuro serão 6 idiomas (English, Português, Español, Français, Italiano, Deutsch), por isso nenhum texto fica escrito direto no código: todos vêm de um arquivo de strings.
 
-## 8a. Partilha
+## 7a. Partilha
 
 - **SHARED-R20 · Formatos.** Toda partilha da app (mapa do paladar, convite da Home, certificados e mesas) tem os mesmos três formatos: **Story** (Instagram, imagem 9:16), **WhatsApp** (imagem 4:5 com mensagem) e **Save image** (guarda nas fotos). "Not now" fecha. Não existe formato Link. A imagem partilhada ou guardada tem cantos retos: o arredondado do cartão é só na tela (2026-11-23).
 

@@ -9,6 +9,7 @@ import Foundation
 /// - `CLOUDKIT_CONTAINER`: `iCloud.app.uvva` unless given.
 /// - `CATALOG_SEED`: the file `pack_content.py --seed` wrote.
 /// - `CATALOG_TEXTS_PT_BR`: optional JSON mapping source text to translated text.
+/// - `CATALOG_TRANSLATION_API_KEY`: optional OpenAI API key to translate new public texts.
 let environment = ProcessInfo.processInfo.environment
 
 func required(_ name: String) -> String {
@@ -29,8 +30,10 @@ do {
     let portugueseTexts = try environment["CATALOG_TEXTS_PT_BR"].map {
         try JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: $0)))
     } ?? [:]
+    let translator = environment["CATALOG_TRANSLATION_API_KEY"]
+        .flatMap { $0.isEmpty ? nil : OpenAICatalogTranslator(key: $0) }
     let robot = CatalogRobot(cloud: cloud, seed: seed, dryRun: CommandLine.arguments.contains("--dry-run"),
-                             portugueseTexts: portugueseTexts)
+                             portugueseTexts: portugueseTexts, translator: translator?.translate)
     try await robot.run()
 } catch {
     let message = "Robot failed: \(error.localizedDescription)"

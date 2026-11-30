@@ -3,16 +3,31 @@ import Foundation
 /// The words a label uses, in the languages UVVA reads (pt, en, fr, it, es, de), already folded by `WineText`.
 enum LabelKeywords {
     /// Checked in this order: a fortified or sparkling word wins over a colour (a "Porto Tinto" is Fortified,
-    /// a "Rosé Brut" is Sparkling).
+    /// a "Rosé Brut" is Sparkling). Only words that always mean a fortified wine are here; `fortifiedPlaces` has the
+    /// others.
     static let types: [(type: String, words: [String])] = [
-        ("Fortified", ["porto", "port", "oporto", "sherry", "jerez", "xeres", "madeira", "marsala", "vin doux naturel",
-                       "moscatel de setubal", "vinho generoso", "tawny", "ruby port", "fino", "oloroso", "amontillado"]),
+        ("Fortified", ["sherry", "jerez", "xeres", "marsala", "vin doux naturel", "moscatel de setubal",
+                       "vinho generoso", "tawny", "ruby port", "oloroso", "amontillado", "manzanilla", "vinho do porto",
+                       "port wine", "porto tinto", "porto branco", "porto rose", "white port", "pink port",
+                       "vintage port", "porto vintage", "late bottled vintage", "lbv", "vinho da madeira",
+                       "vinho madeira", "madeira wine"]),
         ("Sparkling", ["espumante", "sparkling", "champagne", "cava", "prosecco", "cremant", "sekt", "spumante",
                        "franciacorta", "methode traditionnelle", "metodo classico", "metodo tradicional", "brut",
                        "extra brut", "brut nature", "pet nat", "frizzante", "mousseux"]),
         ("Rosé", ["rose", "rosado", "rosato", "rosewein"]),
         ("White", ["branco", "white", "blanc", "bianco", "blanco", "weiss", "weisswein", "weissburgunder"]),
         ("Red", ["tinto", "red", "rouge", "rosso", "rotwein", "vino tinto", "vinho tinto"])
+    ]
+
+    /// Names of a fortified wine that are also a city, an island or a word: every Douro bottle carries the seal of
+    /// the "Instituto dos Vinhos do Douro e do Porto", a back label says "estágio em madeira", a producer's address
+    /// is in Porto. They make the wine Fortified only when the label names no colour, the uses below left out.
+    static let fortifiedPlaces: [String] = ["porto", "oporto", "port", "madeira"]
+
+    /// Where those names say nothing of the wine, folded: the Douro seal, the wood it aged in, an address.
+    static let notFortified: [String] = [
+        "douro e do porto", "douro e porto", "porto portugal", "oporto portugal",
+        "em madeira", "sem madeira", "de madeira", "na madeira", "com madeira", "madeira de carvalho"
     ]
 
     /// Words that start or mark the producer's line.

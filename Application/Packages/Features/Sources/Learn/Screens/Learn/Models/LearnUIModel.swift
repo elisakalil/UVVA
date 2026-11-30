@@ -14,6 +14,8 @@ public struct LearnUIModel {
     var regionGroups: [CourseGroupUIModel] = []
     var regionMap: RegionMapUIModel?
     var searchResults: [SearchGroupUIModel] = []
+    /// Nothing holds the search as typed: the results are the closest.
+    var isApproximateSearch = false
     var isPresentingPlayer = false
     var isLoadingLesson = false
     var lessonError: String?

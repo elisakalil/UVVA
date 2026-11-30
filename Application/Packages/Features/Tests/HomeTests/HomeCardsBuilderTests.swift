@@ -10,7 +10,6 @@ struct HomeCardsBuilderTests {
     var builder: HomeCardsBuilder {
         var b = HomeCardsBuilder()
         b.calendar = Calendar(identifier: .gregorian)
-        b.pickWordIndex = { _ in 0 }
         return b
     }
 
@@ -18,8 +17,8 @@ struct HomeCardsBuilderTests {
 
     @Test func HOME_R01_withoutLessonCatalog_omitsSuggestions() {
         let kinds = builder.build(from: .full, now: now).map(\.kind)
-        #expect(kinds == ["header", "topMatch", "friends", "continueLesson", "changedMapCard",
-                          "wordOfTheDay", "winesForPalate", "chooseYourWine"])
+        #expect(kinds == ["header", "glassMap", "friends", "continueLesson", "changedMapCard",
+                          "winesForPalate", "chooseYourWine"])
     }
 
     @Test func HOME_R01_noLessonNoRating_hidesThoseCardsAndKeepsOrder() {
@@ -27,8 +26,8 @@ struct HomeCardsBuilderTests {
         model.courses = []
         model.lastRating = nil
         let kinds = builder.build(from: model, now: now).map(\.kind)
-        #expect(kinds == ["header", "topMatch", "friends",
-                          "wordOfTheDay", "winesForPalate", "chooseYourWine"])
+        #expect(kinds == ["header", "glassMap", "friends",
+                          "winesForPalate", "chooseYourWine"])
     }
 
     // MARK: HOME-R04 · Sino
@@ -45,54 +44,57 @@ struct HomeCardsBuilderTests {
         #expect(builder.header(model) == .header(greeting: "Welcome back, Elisa", hasUnread: false))
     }
 
-    // MARK: HOME-R07 · Topo do match
+    // MARK: HOME-R06 · Por onde sua taça passou
 
-    @Test func HOME_R07_showsTheWineWithADishClosestToTheMap() throws {
-        let model = HomeContentModel.full
-        let paired = model.catalog.filter { $0.dish != nil }
-        let closest = try #require(paired.max { Similarity.between($0.profile, model.palateMap) < Similarity.between($1.profile, model.palateMap) })
-        #expect(builder.topMatch(model) == closest)
+    private func glassMap(_ model: HomeContentModel) -> GlassMapCardModel? {
+        guard case let .glassMap(card) = builder.build(from: model, now: now).first(where: { $0.kind == "glassMap" }) else { return nil }
+        return card
     }
 
-    @Test func HOME_R07_anotherDay_sameWine() {
-        func top(at date: Date) -> HomeCardModel? { builder.build(from: .full, now: date).first { $0.kind == "topMatch" } }
-        #expect(top(at: now) != nil)
-        for days in 1...30 {
-            #expect(top(at: now.addingTimeInterval(Double(days) * 60 * 60 * 24)) == top(at: now))
-        }
+    @Test func HOME_R06_theMapComesFirst_withItsRegionsAndCountries() throws {
+        let card = try #require(glassMap(.full))
+        #expect(card.wines == 3)
+        // Two Douro wines and one from Mendoza: two regions, two countries.
+        #expect(card.regions == 2)
+        #expect(card.countries == 2)
+        #expect(card.map.pins(.bottle).map(\.count).sorted() == [1, 2])
+        #expect(!card.isEmpty)
+        #expect(HomeResourcesUIModel().glassMapCardSummary(card) == "2 regions · 2 countries")
     }
 
-    @Test func HOME_R07_theMapMoves_theTopFollows() throws {
+    @Test func HOME_R06_oneRegionAndOneCountry_areSingular() {
+        let one = GlassMapCardModel(map: GlassMapUIModel(), wines: 1, regions: 1, countries: 1)
+        #expect(HomeResourcesUIModel().glassMapCardSummary(one) == "1 region · 1 country")
+    }
+
+    @Test func HOME_R06_aWineWithoutARegion_countsOnlyItsCountry_andNamesAreCountedOnce() throws {
         var model = HomeContentModel.full
-        let before = try #require(builder.topMatch(model))
-        let other = try #require(model.catalog.first { $0.dish != nil && $0.id != before.id })
-        model.palateMap = other.profile
-        #expect(builder.topMatch(model) == other)
+        model.tasted.append(CellarEntry(id: "chile", name: "Chile red", region: nil, country: "Chile", status: .tasted,
+                                        verdict: .yes, createdAt: .now))
+        model.tasted.append(CellarEntry(id: "douro", name: "Another Douro", region: "douro", country: "portugal",
+                                        status: .tasted, verdict: .no, createdAt: .now))
+        let card = try #require(glassMap(model))
+        #expect(card.regions == 2)
+        #expect(card.countries == 3)
     }
 
-    @Test func HOME_R07_equallyClose_keepsTheCatalogOrder() throws {
+    @Test func HOME_R06_finishedRegions_areDotsOnTheMap_gradesAreNot() throws {
         var model = HomeContentModel.full
-        let first = try #require(model.catalog.first { $0.dish != nil })
-        var twin = first
-        twin.id = "twin"
-        model.palateMap = first.profile
-        model.catalog = [first, twin]
-        #expect(builder.topMatch(model) == first)
-        model.catalog = [twin, first]
-        #expect(builder.topMatch(model) == twin)
+        let douro = Course(id: "region-pt-douro", kind: .region, order: 1, title: "Douro", about: "", countries: ["Portugal"], lessons: [])
+        let tannat = Course(id: "grape-tannat", kind: .grape, order: 1, title: "Tannat", about: "", lessons: [])
+        model.lessonCatalog = [douro, tannat]
+        model.certificates = [douro, tannat].map { Certificate(courseID: $0.id, date: .now) }
+        let regions = try #require(glassMap(model)).map.pins(.region)
+        #expect(regions.map(\.id) == ["region-pt-douro"])
+        #expect(regions.first?.name == "Douro")
     }
 
-    @Test func HOME_R10_noWineWithDish_hidesSuggestion() {
+    @Test func HOME_R06_nothingTastedNorLearned_invitesTheFirstScan_andStillComesFirst() throws {
         var model = HomeContentModel.full
-        model.catalog = model.catalog.map { var w = $0; w.dish = nil; return w }
-        #expect(builder.topMatch(model) == nil)
-    }
-
-    @Test func HOME_R10_farFromTheMap_stillShowsTheTop() {
-        var model = HomeContentModel.full
-        model.palateMap = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 0.0) }))
-        model.catalog = model.catalog.map { var w = $0; w.profile = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 9.0) })); return w }
-        #expect(builder.topMatch(model) != nil)
+        model.tasted = []
+        let card = try #require(glassMap(model))
+        #expect(card.isEmpty)
+        #expect(builder.build(from: model, now: now).map(\.kind).prefix(2) == ["header", "glassMap"])
     }
 
     // MARK: HOME-R11 · Amigos
@@ -163,14 +165,6 @@ struct HomeCardsBuilderTests {
         #expect(builder.axisChanged(rating)?.axis == .body)
     }
 
-    // MARK: HOME-R19, R21 · Palavra do dia
-
-    @Test func HOME_R21_emptyGlossary_hidesCard() {
-        var model = HomeContentModel.full
-        model.glossary = []
-        #expect(!builder.build(from: model, now: now).map(\.kind).contains("wordOfTheDay"))
-    }
-
     // MARK: HOME-R22, R23, R25 · Vinhos para o seu paladar
 
     @Test func HOME_R22_matchesEachExtremeAxis_includingBoundaryScores() {
@@ -187,6 +181,16 @@ struct HomeCardsBuilderTests {
         #expect(suggestions.map(\.axis) == [.floral, .tannin])
         #expect(suggestions.map(\.level) == [.high, .low])
         #expect(suggestions.map(\.wine.id) == ["boundary", "boundary"])
+    }
+
+    @Test func HOME_R22_eachWine_showsItsMatchWithTheMap_asOnItsSheet() {
+        let suggestions = builder.winesForPalate(.full)
+        #expect(!suggestions.isEmpty)
+        for suggestion in suggestions {
+            #expect(suggestion.match == Similarity.percent(suggestion.wine.profile, HomeContentModel.full.palateMap))
+            #expect(suggestion.match == WineDetailUIModel(wine: suggestion.wine, source: .palate(suggestion),
+                                                           palateMap: HomeContentModel.full.palateMap).matchPercent)
+        }
     }
 
     @Test func HOME_R23_wineInTheCellar_leavesAndNextEnters() throws {

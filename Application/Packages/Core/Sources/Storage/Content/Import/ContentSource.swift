@@ -5,7 +5,6 @@ public struct ContentSource: Sendable {
     public var manifest: URL
     public var recipes: URL
     public var learn: URL
-    public var glossary: URL
     public var quiz: URL
 
     /// The files written by pack_content.py, all in one folder.
@@ -13,21 +12,18 @@ public struct ContentSource: Sendable {
         manifest = directory.appending(path: "manifest.json")
         recipes = directory.appending(path: "recipes.json")
         learn = directory.appending(path: "learn.json")
-        glossary = directory.appending(path: "glossary.json")
         quiz = directory.appending(path: "quiz.json")
 
         if let language {
             let localizedManifest = directory.appending(path: "manifest-\(language).json")
             let localizedLearn = directory.appending(path: "learn-\(language).json")
-            let localizedGlossary = directory.appending(path: "glossary-\(language).json")
             let localizedRecipes = directory.appending(path: "recipes-\(language).json")
-            if [localizedManifest, localizedLearn, localizedGlossary, localizedRecipes].allSatisfy({
+            if [localizedManifest, localizedLearn, localizedRecipes].allSatisfy({
                 FileManager.default.fileExists(atPath: $0.path)
             }) {
                 manifest = localizedManifest
                 learn = localizedLearn
                 recipes = localizedRecipes
-                glossary = localizedGlossary
             }
         }
     }

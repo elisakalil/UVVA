@@ -5,7 +5,7 @@ Run it every time something in Data/ changes:
 
     python3 Application/Scripts/pack_content.py
 
-It writes recipes.json, learn.json, glossary.json, quiz.json and manifest.json, and the share of the catalog's wines
+It writes recipes.json, learn.json, quiz.json and manifest.json, and the share of the catalog's wines
 at each level of appellation and legal term for the "Top X%" of CELLAR-R30 (Match's QualityPrevalence+Packed.swift:
 code, not a resource, so no build can leave it behind; the app uses it until it has the robot's).
 manifest.version is a hash of the packed files: the app imports the content again whenever it changes
@@ -147,12 +147,6 @@ def pack_learn():
     return modules
 
 
-def pack_glossary():
-    terms = load(DATA / "Glossary" / "glossary.json")["terms"]
-    unique(terms, "id", "glossary")
-    return terms
-
-
 def localized_record(base, translated, text_fields):
     """Apply editorial fields while keeping IDs, scoring and other metadata canonical."""
     unknown = translated.keys() - text_fields - {"id"}
@@ -163,7 +157,6 @@ def localized_record(base, translated, text_fields):
 
 def pack_localized_content(payloads, language):
     source = DATA / "Localizations" / language
-    glossary = load(source / "glossary.json")
     learn = load(source / "learn.json")
     recipes = payloads["recipes.json"]["recipes"]
 
@@ -174,8 +167,6 @@ def pack_localized_content(payloads, language):
             fail(f"{label}: unknown IDs {sorted(unknown)}")
         return {r["id"]: r for r in records}
 
-    terms = payloads["glossary.json"]["terms"]
-    translated_terms = by_id(glossary["terms"], terms, "glossary translation")
     modules = payloads["learn.json"]["modules"]
     translated_modules = by_id(learn["modules"], modules, "module translation")
     lessons = [lesson for module in modules for lesson in module["lessons"]]
@@ -228,12 +219,8 @@ def pack_localized_content(payloads, language):
 
     return {
         f"recipes-{language}.json": {"recipes": [localize_recipe(recipe) for recipe in recipes]},
-        f"glossary-{language}.json": {"terms": [
-            localized_record(t, translated_terms.get(t["id"], {}), {"term", "definition", "pronunciation", "aka"})
-            for t in terms
-        ]},
         f"learn-{language}.json": {"modules": [
-            {**localized_record(m, translated_modules.get(m["id"], {}), {"title", "description"}),
+            {**localized_record(m, translated_modules.get(m["id"], {}), {"title", "description", "summary"}),
              "lessons": [localize_lesson(lesson) for lesson in m["lessons"]]}
             for m in modules
         ]},
@@ -359,7 +346,6 @@ def main():
     payloads = {
         "recipes.json": {"recipes": pack_recipes()},
         "learn.json": {"modules": pack_learn()},
-        "glossary.json": {"terms": pack_glossary()},
         "quiz.json": {"questions": pack_quiz()},
     }
     localized = pack_localized_content(payloads, "pt-BR")
@@ -381,7 +367,6 @@ def main():
         "recipes": len(payloads["recipes.json"]["recipes"]),
         "modules": len(payloads["learn.json"]["modules"]),
         "lessons": sum(len(m["lessons"]) for m in payloads["learn.json"]["modules"]),
-        "glossary": len(payloads["glossary.json"]["terms"]),
         "quiz": len(payloads["quiz.json"]["questions"]),
     }
     manifest = {"version": version, "counts": counts, "files": hashes}

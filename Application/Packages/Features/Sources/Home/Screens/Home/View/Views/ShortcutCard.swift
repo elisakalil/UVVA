@@ -4,7 +4,8 @@ import SwiftUI
 struct ShortcutCard: View {
     var eyebrow: String
     var title: String
-    var subtitle: String
+    /// Nil for a module of the path: its summary is the title, the only line (HOME-R18b).
+    var subtitle: String? = nil
     var height: CGFloat? = nil
 
     var body: some View {
@@ -17,13 +18,15 @@ struct ShortcutCard: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 12)
-                Text(subtitle)
-                    .font(UVVAFont.sans(12, .regular))
-                    .foregroundStyle(.white)
-                    .lineLimit(nil)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 8)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(UVVAFont.sans(12, .regular))
+                        .foregroundStyle(.white)
+                        .lineLimit(nil)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 8)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .topLeading)
             .frame(minHeight: height.map { max(0, $0 - 36) }, alignment: .topLeading)

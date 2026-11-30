@@ -401,6 +401,16 @@
         }
       }
     },
+    "Closest to “%@”" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais próximos de “%@”"
+          }
+        }
+      }
+    },
     "Collapse" : {
       "localizations" : {
         "pt-BR" : {
@@ -1181,16 +1191,6 @@
         }
       }
     },
-    "Requested" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solicitação enviada"
-          }
-        }
-      }
-    },
     "Requests" : {
       "localizations" : {
         "pt-BR" : {
@@ -1417,16 +1417,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verão"
-          }
-        }
-      }
-    },
-    "Takes the request back" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancela a solicitação"
           }
         }
       }

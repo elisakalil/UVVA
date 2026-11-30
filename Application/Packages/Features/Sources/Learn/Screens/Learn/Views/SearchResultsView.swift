@@ -6,12 +6,20 @@ struct SearchResultsView: View {
     var resources = LearnResourcesUIModel()
     var groups: [SearchGroupUIModel]
     var query: String
+    /// Nothing holds the query as typed: the groups are the closest.
+    var isApproximate = false
     var onOpen: (SearchResultUIModel) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if groups.isEmpty {
                 Text(resources.noResults(query))
+                    .font(UVVAFont.sans(13.5))
+                    .lineSpacing(5)
+                    .opacity(0.72)
+                    .padding(.top, 28)
+            } else if isApproximate {
+                Text(resources.closest(query))
                     .font(UVVAFont.sans(13.5))
                     .lineSpacing(5)
                     .opacity(0.72)

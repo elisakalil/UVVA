@@ -16,8 +16,9 @@ public struct WineOutlook: Equatable, Sendable {
 
     /// At or above this match, the user will likely enjoy it.
     public static let likelyFrom = 80
-    /// Below this match, it will likely not be for them.
-    public static let unlikelyBelow = 65
+    /// Below this match, it will likely not be for them. Low on purpose: from 50% up a wine still shares enough with
+    /// the map to read as "could go either way", not as one to stay away from.
+    public static let unlikelyBelow = 50
 
     public init(wine: PalateMap, map: PalateMap) {
         let fit = WineFit(wine: wine, map: map)

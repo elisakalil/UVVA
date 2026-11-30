@@ -134,17 +134,15 @@ struct CellarEntry {
 - Dada uma entrada Tasted, quando o mesmo vinho é guardado com "Not yet · Add to cellar", então a entrada continua Tasted.
 
 **CELLAR-R13c · Entradas vindas da Home (2026-11-10).**
-- "Add to cellar" no card do melhor match abre a nota nova já no vinho (CELLAR-R14a).
 - "Add to cellar" na folha do vinho (HOME-R24) abre a nota nova (CELLAR-R14a); a entrada é a que essa nota guardar.
 - Em todos vale a CELLAR-R13b. A entrada não tem fotos, e os dados e a leitura vêm do catálogo.
 
 **Critérios**
-- Quando o usuário toca em "Add to cellar" no card do melhor match, então a nota abre com esse vinho. A entrada aparece no Cellar ao tocar em "Save note".
 - Quando o usuário toca em "Add to cellar" na folha de um vinho da Home, responde Yes e Maybe na nota e a guarda, então aparece no Cellar uma entrada com tag Maybe e o mapa é recalculado uma única vez.
 
 **CELLAR-R14 · O botão +.** O `+` do Cellar e o da Home (HOME-R03) abrem este mesmo fluxo. A nota aparece como uma folha sobre a aba de origem e volta a essa aba ao fechar ou guardar. Nenhum passo tem barra, logo, título nem botão de fechar: a folha fecha-se arrastando para baixo (CELLAR-R25).
 
-**CELLAR-R14a · Vinho vindo da Home (2026-11-12).** "Add to cellar" no card do melhor match ou na folha do vinho da Home (HOME-R24) abre este fluxo já no vinho em papel (CELLAR-R18), sem câmara nem fotos, com o vinho do catálogo. A folha não avalia: a nota é o único lugar onde um vinho é avaliado.
+**CELLAR-R14a · Vinho vindo da Home (2026-11-12).** "Add to cellar" na folha do vinho da Home (HOME-R24) abre este fluxo já no vinho em papel (CELLAR-R18), sem câmara nem fotos, com o vinho do catálogo. A folha não avalia: a nota é o único lugar onde um vinho é avaliado.
 - Um vinho ainda não avaliado abre com o link "Rate this wine" (CELLAR-R18).
 - Um vinho avaliado antes (na Home, antes desta regra, ou numa nota) abre com o link mostrando o veredito que tinha ("Your rating: Maybe"). Escolher outro na folha substitui o anterior (CELLAR-R13b). Guardada sem mexer, a nota mantém esse veredito: a entrada entra como Tasted (2026-11-14).
 - Sem fotos, o topo mostra "ADD PHOTO +" (CELLAR-R24). Guardar e fechar seguem a CELLAR-R19, R20 e R25.
@@ -191,9 +189,9 @@ O resultado preenche os dados do vinho (WineFacts) e a leitura da UVVA (UvvaRead
 - **"Among the top X% of the world's wines".** É a parte estimada dos vinhos do mundo com sinais pelo menos tão fortes quanto os deste vinho nos três critérios, tomados como independentes: P(denominação) × P(menção) × P(reconhecimento). P da denominação e da menção é medida nos 10.000 vinhos do catálogo, a nossa amostra do mundo (`pack_content.py` escreve-a como código, `QualityPrevalence+Packed.swift`, a cada empacotamento, para que nenhum build a deixe de fora: topo 20%, Grande/Gran Reserva/Riserva 2,2%). O catálogo não tem medalhas, por isso P do reconhecimento é uma premissa, escrita no mesmo ficheiro: nível 4 = 0,5%, 3 = 2%, 2 = 5%, 1 = 10%. Arredondamento: abaixo de 1% é "Top 1%"; até 10%, inteiro; acima, de 5 em 5. Só aparece até 20% (2026-11-14): uma denominação de topo sozinha chega lá. Ex.: Colossal (Vinho Regional Lisboa, Grande Reserva) → Top 2%.
 - **O card (2026-11-14).** Dois casos:
   - **No top 20%** ("Among the top 2% of the world's wines" / "Entre os 2% melhores vinhos do mundo"): selo, título e, por baixo, o que o põe lá ("DOCG · Grande Reserva · Gold · Decanter…"). Aberto, uma secção por motivo, com o que é e quão raro é: "O topo da Itália: regras rígidas e prova oficial antes de sair." + "Só 1 em cada 5 vinhos chega a esse nível."; "Grande Reserva" + a nota da lei + "Só 2% dos vinhos têm."; os prémios, um por linha.
-  - **Fora do top 20%**: sem selo. Título sobre a denominação: protegida, "Authentic Bordeaux Supérieur" ("Bordeaux Supérieur autêntico"); regional, "Lisboa, unbound" ("Lisboa, sem amarras"). Por baixo, a denominação como escrita, a menção e o número de prémios. Aberto, o que o selo exige:
-    - Selo de origem (DOC, DOP, DO, AOC, AOP, DAC, Qualitätswein, Prädikatswein): "Bordeaux Supérieur AOC, por lei exige:" **Região:** 100% das uvas locais. **Uva:** só as permitidas. **Método:** limite de produção e prova oficial. "Garante a origem, não a qualidade." (esta última não aparece num vinho do top).
-    - Regional (IGT, IGP, Vinho Regional, Vin de Pays, Vino de la Tierra, Landwein): "Vinho Regional Lisboa, menos regras que um DOC:" **Região:** 85% das uvas locais. **Uva:** internacionais permitidas. **Método:** mais produção, misturas livres.
+  - **Fora do top 20%**: sem selo. Título sobre a denominação: protegida, "Authentic Bordeaux Supérieur" ("Bordeaux Supérieur autêntico"); regional, "Regional wine from Lisboa" ("Vinho regional de Lisboa"), que já diz o que "Vinho Regional Lisboa" diria; sem lugar conhecido, só "Regional wine" ("Vinho regional"). Por baixo, a denominação como escrita, a menção e o número de prémios. Aberto, o que o selo exige:
+    - Selo de origem (DOC, DOP, DO, AOC, AOP, DAC, Qualitätswein, Prädikatswein): a seção mostra a denominação como escrita ("Bordeaux Supérieur AOC") e, aberta, até três linhas para quem não entende de vinho, cada uma com a palavra-guia em negrito: **Região:** o lugar e por que ganhou o selo; **Uva:** as uvas da região; **Método:** como o vinho tem de ser feito. Região e Uva vêm do guia de denominações (`Appellations-*.json`, no CoreUI); o Método vem do guia ou, sem ele, da regra da categoria naquele país (um DOC de Portugal não é o mesmo que um DOC da Itália) (2026-11-28).
+    - Regional (IGT, IGP, Vinho Regional, Vin de Pays, Vino de la Tierra, Landwein): uma linha só, **Região:** do guia seguida de "O selo regional existe para quem quer misturar livremente as uvas da região com as de fora, com menos regras que o selo mais alto do país." Sem o lugar no guia, só essa frase (2026-11-28).
     - AVA, VQA e WO têm uma linha curta própria; uma denominação sem categoria usa a explicação do catálogo.
     - Textos curtos e diretos (2026-11-15): no top, cada motivo numa linha ("O topo da Itália, com prova oficial." + "Só 1 em cada 5 vinhos."; a menção com a regra da lei em poucas palavras + "Só 2% dos vinhos.").
   - Sem denominação, o título é a menção ou o prémio. Não há mais a secção "How UVVA estimates it".
@@ -326,7 +324,7 @@ Os dados vêm da cópia guardada na entrada e, por trás, do catálogo (How to s
 | D1 | O que é Tag | Yes, Maybe, No e Not yet | CELLAR-R01a |
 | D5 | Not yet passa a provado | Sim, ao responder Yes e dar o veredito | CELLAR-R01b |
 | D9 | O mesmo vinho duas vezes | Atualiza a entrada existente | CELLAR-R13a, R13b |
-| D10 | Add to cellar do melhor match | Abre a nota nova no vinho | CELLAR-R13c, R14a |
+| D10 | Add to cellar do melhor match | Saiu com o melhor match (2026-11-29); a folha do vinho faz o mesmo | CELLAR-R13c, R14a |
 | D11 | Add to cellar da folha do vinho (2026-11-10) | Abre a nota nova no vinho; entra o que a nota guardar | CELLAR-R13c, R14a |
 | D7 | Nota livre | Opcional; o veredito é obrigatório | CELLAR-R20 |
 

@@ -6,6 +6,7 @@
   "complexity": "C",
   "title": "Sparkling Wine",
   "description": "Where the bubbles come from, and how each method gives a different wine.",
+  "summary": "Learn where sparkling wine gets its bubbles and each way it's made",
   "lessonCount": 6,
   "xp": 90,
   "estimatedMinutes": 18,

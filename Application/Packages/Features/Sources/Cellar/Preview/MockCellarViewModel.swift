@@ -42,5 +42,6 @@ final class MockCellarViewModel: CellarViewModelProtocol {
     func clearOpenFilter() {}
     func clearFilters() {}
     func updateQuery(_ query: String) { uiModel.query = query }
+    func dismissBanner() { uiModel.isBannerVisible = false }
 }
 #endif

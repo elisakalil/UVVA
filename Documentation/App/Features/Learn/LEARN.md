@@ -2,7 +2,7 @@
 
 > Status: rascunho v0.3 · 2026-10-31 · sem envio de certificados por e-mail
 > Depende de: [`_shared.md`](_shared.md)
-> Fonte: canvas UVVA App, artboards Learn, Lessons e Glossário.
+> Fonte: canvas UVVA App, artboards Learn e Lessons.
 
 ## 1. Objetivo
 
@@ -113,7 +113,7 @@ struct LessonProgress { lessonId; currentStep; completedAt?; lastOpenedAt; answe
 
 **LEARN-R15 · Concept e Tip.** Um Concept tem título, texto e, opcionalmente, uma "Key idea". Um Tip ("Uvva tip") tem só texto. Os dois têm "Continue", sempre ativo.
 
-**LEARN-R16 · Sem glossário.** As lições não têm termos tocáveis nem folha de glossário. O glossário é acessado por um card na Home (LESSON-R16).
+**LEARN-R16 · Termos no texto.** As lições não têm termos tocáveis: termos novos são explicados no próprio texto da lição (LESSON-R16).
 
 ### 4.3 Perguntas
 

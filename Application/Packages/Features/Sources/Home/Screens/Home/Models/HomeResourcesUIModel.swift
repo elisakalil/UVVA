@@ -18,11 +18,17 @@ struct HomeResourcesUIModel {
     var dailySuggestionCardFindWineTitle = String(localized: "Find the wine", bundle: .module)
     var dailySuggestionCardSavedTitle = String(localized: "In your cellar", bundle: .module)
     var dailySuggestionCardAddTitle = String(localized: "Add to cellar", bundle: .module)
-    var dailySuggestionCardExpandTitle = String(localized: "See the wine & the dish", bundle: .module)
-    var dailySuggestionCardCollapseTitle = String(localized: "Show less", bundle: .module)
-    var dailySuggestionCardSavedIcon = "checkmark"
-    var dailySuggestionCardExpandIcon = "chevron.down"
-    var dailySuggestionCardCollapseIcon = "chevron.up"
+    var glassMapCardTitle = String(localized: "Where your glass has been", bundle: .module)
+    var glassMapCardEmptyText = String(localized: "Your first wine shows up here, at the place it was made.", bundle: .module)
+
+    /// "8 regions · 5 countries" (HOME-R06).
+    func glassMapCardSummary(_ model: GlassMapCardModel) -> String {
+        let regions = model.regions == 1 ? String(localized: "1 region", bundle: .module)
+            : String(localized: "\(model.regions) regions", bundle: .module)
+        let countries = model.countries == 1 ? String(localized: "1 country", bundle: .module)
+            : String(localized: "\(model.countries) countries", bundle: .module)
+        return "\(regions) · \(countries)"
+    }
     var friendsCardInviteTitle = String(localized: "Invite friends to discover their palate and find a wine you'll both love", bundle: .module)
     var friendsCardTableTitle = String(localized: "Set a table with your friends", bundle: .module)
     var continueLessonCardContinueTitle = String(localized: "Continue  →", bundle: .module)
@@ -33,11 +39,41 @@ struct HomeResourcesUIModel {
     var learnShortcutsCardGrapeEyebrow = String(localized: "Learn a grape", bundle: .module)
     var learnShortcutsCardGrapeTitle = String(localized: "Tempranillo", bundle: .module)
     var learnShortcutsCardGrapeSubtitle = String(localized: "Spain's great red", bundle: .module)
+
+    /// The text of a small Learn shortcut. A grape: where it comes from, under its name (HOME-R18a). A module of the
+    /// path: the only line, "Learn x and y", its short summary; without one, its description in the Learn catalog
+    /// (HOME-R18b).
+    func learnShortcutSubtitle(_ suggestion: HomeLessonSuggestion) -> String {
+        guard suggestion.course.kind == .grape else {
+            let course = suggestion.course
+            if let summary = course.summary, !summary.isEmpty { return summary }
+            return course.about.isEmpty ? suggestion.lesson.subtitle : course.about
+        }
+        return suggestion.grapeOrigin.map(grapeOriginText) ?? suggestion.lesson.title
+    }
+
+    /// "A grape from Rioja, in Spain" (pt-BR "Uma uva de Rioja, na Espanha"); only the country when no region course
+    /// grows it: "A grape from Italy" (HOME-R18a). The phrases with "from" and "in" are in the strings catalog, one per
+    /// region and country, so each language contracts them as it should ("do Douro", "em Portugal", "no Chile").
+    func grapeOriginText(_ origin: GrapeOrigin) -> String {
+        guard let region = origin.region else {
+            return String(localized: "A grape \(phrase("from", origin.country))", bundle: .module)
+        }
+        return String(localized: "A grape \(phrase("from", region)), \(phrase("in", origin.country))", bundle: .module)
+    }
+
+    /// "from Rioja", "in Spain": the catalog's phrase for that place, or the plain one when it has none.
+    private func phrase(_ preposition: String, _ place: String) -> String {
+        let missing = "\u{0}"
+        let found = Bundle.module.localizedString(forKey: "\(preposition) \(place)", value: missing, table: nil)
+        if found != missing { return found }
+        return preposition == "in" ? String(localized: "in \(place)", bundle: .module)
+            : String(localized: "from \(place)", bundle: .module)
+    }
     var learnShortcutsCardLessonEyebrow = String(localized: "Learn a lesson", bundle: .module)
     var learnShortcutsCardLessonTitle = String(localized: "Organic, biodynamic and natural", bundle: .module)
     var learnShortcutsCardLessonSubtitle = String(localized: "What the labels really mean", bundle: .module)
     var winesForPalateCardTitle = String(localized: "A wine for each strong trait of your map", bundle: .module)
-    var wordOfTheDayCardSectionTitle = String(localized: "Word of the day", bundle: .module)
     var chooseYourWineCardTitle = String(localized: "Choose yourself", bundle: .module)
     var chooseYourWineFamiliarTitle = String(localized: "For my palate", bundle: .module)
     var chooseYourWineSurpriseTitle = String(localized: "Surprise me", bundle: .module)
@@ -49,14 +85,15 @@ struct HomeResourcesUIModel {
     var chooseYourWineCardNotesTitle = String(localized: "Notes", bundle: .module)
     var chooseYourWineCardNotesHint = String(localized: "Pick up to three", bundle: .module)
     var chooseYourWineCardFindTitle = String(localized: "Find my wine", bundle: .module)
-    var perfectTableTitle = String(localized: "The perfect table", bundle: .module)
-    var perfectTableIngredientsTitle = String(localized: "What you need", bundle: .module)
-    var perfectTableStepsTitle = String(localized: "How to make it", bundle: .module)
     var wineMapPagerWineMapTitle = String(localized: "The map of this wine", bundle: .module)
     var wineMapPagerComparisonTitle = String(localized: "This wine and you", bundle: .module)
     var wineMapPagerWineLegend = String(localized: "This wine", bundle: .module)
     var wineMapPagerPalateLegend = String(localized: "Your map", bundle: .module)
     var wineRowChevronIcon = "chevron.right"
+    /// "82%" beside each wine of "A wine for each strong trait of your map" (HOME-R22).
+    func wineRowMatch(_ percent: Int) -> String { "\(percent)%" }
+    /// "82% match with your map" (pt-BR "82% de match com seu mapa"), for VoiceOver.
+    func wineRowMatchAccessibility(_ percent: Int) -> String { "\(wineRowMatch(percent)) \(palateMatchCaption)" }
     var wineFactsProducerTitle = String(localized: "Producer", bundle: .module)
     var wineFactsOriginTitle = String(localized: "Origin", bundle: .module)
     var wineFactsAppellationTitle = String(localized: "Appellation", bundle: .module)
@@ -76,9 +113,6 @@ struct HomeResourcesUIModel {
 
     var palateMatchTitle = String(localized: "With your palate", bundle: .module)
     var palateMatchCaption = String(localized: "match with your map", bundle: .module)
-    /// The hero card says just "82% match", larger, beside the percentage.
-    var heroMatchCaption = String(localized: "match", bundle: .module)
-    var plateImage: Image { UVVAIllustration.plate }
     var maximumNotes = 3
 
     func wineFilterLabel(_ key: String) -> String {

@@ -7,6 +7,8 @@ struct PackedModule: Decodable {
     var order: Int
     var title: String
     var description: String
+    /// Path only: "Learn x and y", what the module teaches in a line.
+    var summary: String?
     var complexity: String
     var lessonCount: Int
     var xp: Int

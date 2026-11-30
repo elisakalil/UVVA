@@ -36,9 +36,15 @@ struct HomeMatchRefreshTests {
         return model
     }
 
-    private func hero(_ model: HomeViewModel) -> Wine? {
-        guard case let .topMatch(wine) = model.uiModel.content?.cards.first(where: { $0.kind == "topMatch" }) else { return nil }
-        return wine
+    /// The closest new wine to the map: the first of the ranked list "Choose yourself" reads.
+    private func topOfList(_ model: HomeViewModel) -> Wine? {
+        guard case let .chooseYourWine(list) = model.uiModel.content?.cards.first(where: { $0.kind == "chooseYourWine" }) else { return nil }
+        return list.wines.first
+    }
+
+    private func glassMap(_ model: HomeViewModel) -> GlassMapCardModel? {
+        guard case let .glassMap(card) = model.uiModel.content?.cards.first(where: { $0.kind == "glassMap" }) else { return nil }
+        return card
     }
 
     private func palateWines(_ model: HomeViewModel) -> [Wine] {
@@ -48,7 +54,7 @@ struct HomeMatchRefreshTests {
 
     @Test func HOME_R10c_theMapMoved_onlyTheMatchIsReadAgain_underTheCurtain() async throws {
         let model = await loadedViewModel()
-        let other = try #require(HomeContentModel.full.catalog.first { $0.id != hero(model)?.id })
+        let other = try #require(HomeContentModel.full.catalog.first { $0.id != topOfList(model)?.id })
         var curtain: [Bool] = []
         let subscription = model.$uiModel.map(\.isRefreshingMatches).removeDuplicates().sink { curtain.append($0) }
         defer { subscription.cancel() }
@@ -58,7 +64,7 @@ struct HomeMatchRefreshTests {
 
         #expect(loader.calls == 1)
         #expect(ranking.calls == 1)
-        #expect(hero(model)?.id == other.id)
+        #expect(topOfList(model)?.id == other.id)
         #expect(model.uiModel.content?.palateMap == other.profile)
         // Down, up while the wines are read, down again with the new cards.
         #expect(curtain == [false, true, false])
@@ -66,12 +72,13 @@ struct HomeMatchRefreshTests {
 
     @Test func HOME_R10c_newCardsAndTheEndOfTheCurtain_arriveTogether() async throws {
         let model = await loadedViewModel()
-        let before = try #require(hero(model))
+        let before = try #require(topOfList(model))
         let other = try #require(HomeContentModel.full.catalog.first { $0.id != before.id })
         var whileLoading: Set<String> = []
         let subscription = model.$uiModel.sink { ui in
-            guard ui.isRefreshingMatches, case let .topMatch(wine)? = ui.content?.cards.first(where: { $0.kind == "topMatch" }) else { return }
-            whileLoading.insert(wine.id)
+            guard ui.isRefreshingMatches, case let .chooseYourWine(list)? = ui.content?.cards.first(where: { $0.kind == "chooseYourWine" }),
+                  let first = list.wines.first else { return }
+            whileLoading.insert(first.id)
         }
         defer { subscription.cancel() }
 
@@ -80,7 +87,7 @@ struct HomeMatchRefreshTests {
 
         // Under the curtain the card still holds the old wine; the new one comes with the curtain's end.
         #expect(whileLoading == [before.id])
-        #expect(hero(model)?.id == other.id)
+        #expect(topOfList(model)?.id == other.id)
         #expect(model.uiModel.isRefreshingMatches == false)
     }
 
@@ -126,7 +133,7 @@ struct HomeMatchRefreshTests {
 
     @Test func HOME_R10c_notesChanged_areReadOnce_whenTheHomeIsShownAgain() async throws {
         let model = await loadedViewModel()
-        let other = try #require(HomeContentModel.full.catalog.first { $0.id != hero(model)?.id })
+        let other = try #require(HomeContentModel.full.catalog.first { $0.id != topOfList(model)?.id })
 
         // Shown again with nothing changed: nothing is read.
         await model.loadIfNeeded()
@@ -142,7 +149,7 @@ struct HomeMatchRefreshTests {
         await model.loadIfNeeded()
         #expect(palate.calls == 1)
         #expect(ranking.calls == 1)
-        #expect(hero(model)?.id == other.id)
+        #expect(topOfList(model)?.id == other.id)
 
         await model.loadIfNeeded()
         #expect(palate.calls == 1)
@@ -169,19 +176,23 @@ struct HomeMatchRefreshTests {
         #expect(model.uiModel.content != nil)
     }
 
-    @Test func HOME_R10c_aNoteFromTheHero_takesTheHomeBackToTheTop_andOthersDoNot() async throws {
+    /// HOME-R06: a note deleted in the Cellar leaves the map with the matches, without reading the Home again, ranking
+    /// or a curtain.
+    @Test func HOME_R06_aTastedWineThatLeftTheCellar_leavesTheMap_withoutCurtainOrRanking() async throws {
         let model = await loadedViewModel()
-        var returning: [Bool] = []
-        let subscription = model.$uiModel.map(\.isReturningToTop).removeDuplicates().sink { returning.append($0) }
+        let before = try #require(glassMap(model))
+        #expect(before.wines == HomeContentModel.full.tasted.count)
+        var raised = false
+        let subscription = model.$uiModel.sink { if $0.isRefreshingMatches { raised = true } }
         defer { subscription.cancel() }
 
-        // A note from the wine sheet or the Cellar: the curtains, and the Home stays where it is.
-        await model.reload()
-        #expect(returning == [false])
+        palate.state.tasted = Array(HomeContentModel.full.tasted.dropFirst())
+        await model.refreshMatches()
 
-        // A note from the Hero: back to the top while the curtains run, and the flag goes with them.
-        await model.reload(returningToTop: true)
-        #expect(returning == [false, true, false])
+        #expect(!raised)
+        #expect(ranking.calls == 0)
+        #expect(loader.calls == 1)
+        #expect(glassMap(model)?.wines == before.wines - 1)
     }
 
     @Test func aNewNote_beforeTheFirstLoad_readsTheHomeWithoutCurtain() async {

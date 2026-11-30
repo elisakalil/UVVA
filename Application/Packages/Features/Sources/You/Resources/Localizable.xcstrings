@@ -53,16 +53,6 @@
         }
       }
     },
-    "%lld bottles" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld garrafas"
-          }
-        }
-      }
-    },
     "%lld lessons · %lld min" : {
       "localizations" : {
         "en" : {
@@ -75,16 +65,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld lições · %2$lld min"
-          }
-        }
-      }
-    },
-    "1 bottle" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 garrafa"
           }
         }
       }
@@ -191,16 +171,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No nível intermediário da Trilha, você começa a conectar melhor seus estudos ao que encontra na taça."
-          }
-        }
-      }
-    },
-    "Back" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar"
           }
         }
       }
@@ -595,26 +565,6 @@
         }
       }
     },
-    "Open" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir"
-          }
-        }
-      }
-    },
-    "Opens the map full screen" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre o mapa em tela cheia"
-          }
-        }
-      }
-    },
     "Other modules" : {
       "localizations" : {
         "pt-BR" : {
@@ -681,26 +631,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um horário e os dias da semana. Você pode mudar quando quiser."
-          }
-        }
-      }
-    },
-    "Pinch · tap" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom · toque"
-          }
-        }
-      }
-    },
-    "Pinch to zoom, tap a place to see its wines" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faça o gesto de pinça para ampliar e toque em um lugar para ver seus vinhos"
           }
         }
       }
@@ -781,26 +711,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover foto"
-          }
-        }
-      }
-    },
-    "Reset" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redefinir"
-          }
-        }
-      }
-    },
-    "Reset the map" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redefinir o mapa"
           }
         }
       }
@@ -1051,16 +961,6 @@
         }
       }
     },
-    "Where your glass has been" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por onde sua taça passou"
-          }
-        }
-      }
-    },
     "White grapes" : {
       "localizations" : {
         "pt-BR" : {
@@ -1077,42 +977,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com meu café"
-          }
-        }
-      }
-    },
-    "World map: %lld regions" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapa mundial: %lld regiões"
-          }
-        }
-      }
-    },
-    "World map: %lld regions and %lld tasted wines" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "World map: %1$lld regions and %2$lld tasted wines"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapa mundial: %1$lld regiões e %2$lld vinhos degustados"
-          }
-        }
-      }
-    },
-    "World map: %lld tasted wines" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapa mundial: %lld vinhos degustados"
           }
         }
       }

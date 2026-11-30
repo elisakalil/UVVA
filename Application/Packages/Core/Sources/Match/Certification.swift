@@ -25,6 +25,8 @@ public struct WineCertificate: Equatable, Sendable {
     public var topPercent: Int?
     /// What the "Top X%" was worked out from: "DOCG", "Grande Reserva", "Gold · Decanter World Wine Awards · 2023".
     public var basis: [String]
+    /// "Portugal": a DOC means one thing there and another in Italy.
+    public var country: String? = nil
 }
 
 public enum Certification {
@@ -55,7 +57,7 @@ public enum Certification {
             designation: designation, designationStrength: strength,
             designationNote: designation.flatMap { note(for: $0, strength: strength, country: wine.country) },
             awards: awards, recognition: recognition, topPercent: topPercent,
-            basis: basis.filter { !$0.isEmpty })
+            basis: basis.filter { !$0.isEmpty }, country: wine.country)
     }
 
     /// How high the wine's appellation ranks. An appellation the catalog writes with no category but describes
@@ -130,19 +132,19 @@ public enum Certification {
     static func note(for designation: String, strength: DesignationStrength?, country: String?) -> String? {
         switch (designation, country, strength) {
         case ("Grande Reserva", "Portugal", .strong?):
-            "In Portugal: approved by tasting, for outstanding wines."
+            String(localized: "In Portugal: approved by tasting, for outstanding wines.", bundle: .module)
         case ("Gran Reserva", "Spain", .strong?):
-            "In Spain: 5 years of ageing, 18 months in oak."
+            String(localized: "In Spain: 5 years of ageing, 18 months in oak.", bundle: .module)
         case ("Riserva", "Italy", .strong?):
-            "In Italy: longer ageing than the standard wine."
+            String(localized: "In Italy: longer ageing than the standard wine.", bundle: .module)
         case ("Reserva", "Portugal", .aged?):
-            "In Portugal: approved by tasting."
+            String(localized: "In Portugal: approved by tasting.", bundle: .module)
         case ("Reserva", "Spain", .aged?):
-            "In Spain: 3 years of ageing, 1 in oak."
+            String(localized: "In Spain: 3 years of ageing, 1 in oak.", bundle: .module)
         case ("Crianza", "Spain", .aged?):
-            "In Spain: 2 years of ageing, 6 months in oak."
+            String(localized: "In Spain: 2 years of ageing, 6 months in oak.", bundle: .module)
         case (_, _, .weak?):
-            "Not defined by law here: the producer's own term."
+            String(localized: "Not defined by law here: the producer's own term.", bundle: .module)
         default:
             nil
         }

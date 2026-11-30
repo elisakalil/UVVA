@@ -105,36 +105,12 @@ struct ChipWordValidator: Sendable {
     }
 
     /// Lowercase, no accents, words split on anything but letters: "Grüner-Veltliner" and "gruner veltliner" match.
-    static func folded(_ text: String) -> String {
-        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-            .components(separatedBy: CharacterSet.alphanumerics.inverted)
-            .filter { !$0.isEmpty }
-            .joined(separator: " ")
-    }
+    static func folded(_ text: String) -> String { FuzzySearch.folded(text) }
 
     /// How many letters may be off before "Did you mean …?" stops: none for a short word, where one letter makes
     /// another word.
-    static func tolerance(for key: String) -> Int? {
-        switch key.count {
-        case ..<4: nil
-        case 4...6: 1
-        default: 2
-        }
-    }
+    static func tolerance(for key: String) -> Int? { FuzzySearch.tolerance(for: key) }
 
     /// The letters to change, add or take out to turn one into the other (Levenshtein).
-    static func distance(_ lhs: String, _ rhs: String) -> Int {
-        let a = Array(lhs), b = Array(rhs)
-        guard !a.isEmpty else { return b.count }
-        guard !b.isEmpty else { return a.count }
-        var previous = Array(0...b.count)
-        for i in 1...a.count {
-            var current = [i] + Array(repeating: 0, count: b.count)
-            for j in 1...b.count {
-                current[j] = min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
-            }
-            previous = current
-        }
-        return previous[b.count]
-    }
+    static func distance(_ lhs: String, _ rhs: String) -> Int { FuzzySearch.distance(lhs, rhs) }
 }

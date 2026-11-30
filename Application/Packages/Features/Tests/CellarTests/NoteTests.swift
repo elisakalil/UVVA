@@ -122,7 +122,7 @@ struct NoteViewModelTests {
         await model.load()
         let certificate = try #require(model.uiModel.content?.certificate)
         // Not the kept 1 %: only the regional label remains, outside the top.
-        #expect(certificate.headline == "Lisboa, unbound")
+        #expect(certificate.headline == "Regional wine from Lisboa")
         #expect(certificate.sections.first { $0.title == "Awards" } == nil)
     }
 
@@ -170,10 +170,10 @@ struct NoteViewModelTests {
         #expect(certificate.headline == "Among the top 1% of the world's wines")
         #expect(certificate.subline == "DOC · Reserva · Gold · Mundus Vini · 2022")
         #expect(certificate.sections.map(\.title) == ["Appellation", "Legal term", "Awards"])
-        #expect(certificate.sections[0].value == "Alentejo DOC, by law requires:")
-        // What a DOC requires, in place of the catalog's line; in the top, without "not the quality".
-        #expect(certificate.sections[0].lines.first == "**Region:** 100% local grapes.")
-        #expect(certificate.sections[0].lines.count == 3)
+        #expect(certificate.sections[0].value == "Alentejo DOC")
+        // What the appellation means, from the guide, in place of the catalog's line: its place, grapes and method.
+        #expect(certificate.sections[0].lines.map { $0.prefix { $0 != " " } } == ["**Region:**", "**Grapes:**", "**Method:**"])
+        #expect(certificate.sections[0].lines.contains("The Alentejo's own rules.") == false)
         #expect(certificate.sections[2].lines == ["Gold · Mundus Vini · 2022"])
     }
 

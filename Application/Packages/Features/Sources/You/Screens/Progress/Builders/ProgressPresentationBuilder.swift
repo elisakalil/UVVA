@@ -9,8 +9,7 @@ struct ProgressPresentationBuilder {
         let completed = lessons.values.filter(\.isCompleted)
         let stats = [
             stat(label: String(localized: "Grapes", bundle: .module), certificates: certificates.filter { $0.kind == .grape }, content: content),
-            stat(label: String(localized: "Regions", bundle: .module), certificates: certificates.filter { $0.kind == .region }, content: content,
-                 mapKind: .region),
+            stat(label: String(localized: "Regions", bundle: .module), certificates: certificates.filter { $0.kind == .region }, content: content),
             stat(label: String(localized: "Modules", bundle: .module), certificates: certificates, content: content),
             ProgressStat(value: "\(completed.reduce(0) { $0 + $1.xp })", label: String(localized: "XP", bundle: .module)),
             bottles(content.tasted),
@@ -19,7 +18,6 @@ struct ProgressPresentationBuilder {
         let module = recommendation?.course
         return ProgressUIModel(
             stats: stats,
-            map: ProgressMapBuilder().build(regions: certificates.filter { $0.kind == .region }, content: content),
             specialist: SpecialistReading().text(
                 completed: certificates.compactMap { content.certificateCourses[$0.courseID] },
                 regionCatalog: content.regionCatalog
@@ -57,12 +55,10 @@ struct ProgressPresentationBuilder {
             return ProgressStatItem(id: entry.id, title: entry.name, detail: detail,
                                     group: country ?? String(localized: "Other wines", bundle: .module), chips: chips)
         }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-        return ProgressStat(value: "\(items.count)", label: String(localized: "Bottles", bundle: .module), items: items,
-                            mapKind: .bottle)
+        return ProgressStat(value: "\(items.count)", label: String(localized: "Bottles", bundle: .module), items: items)
     }
 
-    private func stat(label: String, certificates: [Certificate], content: YouContentModel,
-                      mapKind: ProgressMapPin.Kind? = nil) -> ProgressStat {
+    private func stat(label: String, certificates: [Certificate], content: YouContentModel) -> ProgressStat {
         let items: [ProgressStatItem] = certificates.map { certificate -> ProgressStatItem in
             let course = content.certificateCourses[certificate.courseID]
             let countries = course?.countries ?? []
@@ -92,6 +88,6 @@ struct ProgressPresentationBuilder {
             return ProgressStatItem(id: certificate.courseID, title: course?.title ?? certificate.courseID,
                                     detail: course?.about ?? "", group: group, chips: chips)
         }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-        return ProgressStat(value: "\(items.count)", label: label, items: items, mapKind: mapKind)
+        return ProgressStat(value: "\(items.count)", label: label, items: items)
     }
 }

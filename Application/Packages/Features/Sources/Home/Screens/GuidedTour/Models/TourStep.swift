@@ -7,17 +7,17 @@ struct TourStep {
     var body: String
     /// The `spotlightAnchor` id of the area.
     var target: String
-    /// Used when the target is not on screen (HOME, step 1 without a suggestion).
+    /// Used when the target is not on screen.
     var fallback: String?
     var cornerRadius: CGFloat
     /// How far the light reaches past the area.
     var padding: CGFloat
 
-    /// HOME-R31: five steps; the Hero comes first, the tabs last.
+    /// HOME-R31: five steps; "Where your glass has been" comes first, the tabs last.
     static let all: [TourStep] = [
-        TourStep(title: String(localized: "Your best match", bundle: .module),
-                 body: String(localized: "First on your Home is the wine with the highest match to your map, with a dish to pour it with. It changes as your map does.", bundle: .module),
-                 target: HomeSpotlightID.today, fallback: HomeSpotlightID.friends, cornerRadius: 38, padding: 6),
+        TourStep(title: String(localized: "Where your glass has been", bundle: .module),
+                 body: String(localized: "Every wine you rate shows up on this map, at the place it was made. The more bottles from one place, the deeper its color. The regions of the courses you finish show up too.", bundle: .module),
+                 target: HomeSpotlightID.glassMap, cornerRadius: 38, padding: 6),
         TourStep(title: String(localized: "Scan a label", bundle: .module),
                  body: String(localized: "Tap + and photograph the front and back of a bottle. UVVA reads the label and keeps the wine in your cellar. Every wine you rate moves your map.", bundle: .module),
                  target: HomeSpotlightID.scan, cornerRadius: 23, padding: 6),

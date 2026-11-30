@@ -1,0 +1,230 @@
+{
+  "Douro": {
+    "pt-BR": {
+      "region": "Um vale no norte de Portugal, muito quente e seco, com vinhas plantadas em degraus nas encostas do rio. O chão é de xisto, uma pedra que se parte em lâminas, e as raízes descem mais de 10 metros pelas fendas atrás de água. Com tanto esforço, cada videira dá poucas uvas, pequenas e cheias de sabor, e o vinho sai mais intenso. Ganhou o selo porque o vinho daqui, o Vinho do Porto, valia tanto que era falsificado: em 1756 Portugal demarcou o Douro para protegê-lo, e ele virou a primeira região de vinho com fronteiras oficiais no mundo.",
+      "grapes": "Todas as uvas precisam ser colhidas no Douro. Nos vinhos tintos, as principais são Touriga Nacional, Touriga Franca e Tinta Roriz; nos vinhos brancos, Viosinho, Rabigato e Gouveio."
+    },
+    "en": {
+      "region": "A valley in northern Portugal, very hot and dry, with vines planted on terraces cut into the river's slopes. The ground is schist, a rock that splits into sheets, and the roots go more than 10 metres down its cracks looking for water. Working that hard, each vine gives few grapes, small and full of flavour, and the wine comes out more intense. It earned its seal because its wine, Port, was worth so much that it was being faked: in 1756 Portugal drew the Douro's borders to protect it, making it the first wine region in the world with official borders.",
+      "grapes": "Every grape must be picked in the Douro. For reds, the main ones are Touriga Nacional, Touriga Franca and Tinta Roriz; for whites, Viosinho, Rabigato and Gouveio."
+    }
+  },
+  "Douro Superior": {
+    "pt-BR": {
+      "region": "A parte mais distante do mar do Douro, já perto da Espanha. É a parte mais quente e mais seca do vale. As uvas amadurecem por completo todos os anos e dão vinhos escuros, maduros e potentes. Tem o mesmo selo do Douro, de 1756: é a última das três partes do vale a ser plantada, depois do Baixo Corgo e do Cima Corgo.",
+      "grapes": "Todas as uvas são colhidas no Douro Superior, sobretudo Touriga Nacional, Touriga Franca e Tinta Roriz."
+    },
+    "en": {
+      "region": "The part of the Douro furthest from the sea, close to Spain. It is the hottest and driest stretch of the valley. The grapes ripen fully every year and make dark, ripe, powerful wines. It shares the Douro's seal from 1756: it was the last of the valley's three parts to be planted, after the Baixo Corgo and the Cima Corgo.",
+      "grapes": "Every grape is picked in the Douro Superior, mostly Touriga Nacional, Touriga Franca and Tinta Roriz."
+    }
+  },
+  "Porto": {
+    "aliases": ["Port", "Vinho do Porto"],
+    "pt-BR": {
+      "region": "O Vinho do Porto nasce no vale do Douro, nas mesmas encostas de xisto, quentes e secas, onde as videiras dão poucas uvas e muito concentradas. No meio da fermentação, o produtor junta aguardente de uva: as leveduras param, e o vinho fica doce e forte, com cerca de 20% de álcool. Depois envelhece em Vila Nova de Gaia, em frente à cidade do Porto, que dá o nome ao vinho. Ganhou o selo porque era tão valioso e tão imitado que, em 1756, Portugal criou para ele a primeira região de vinho demarcada do mundo.",
+      "grapes": "Todas as uvas vêm do Douro. Nos vinhos tintos, Touriga Nacional, Touriga Franca, Tinta Roriz, Tinta Barroca e Tinto Cão; no Porto branco, uvas brancas do Douro, como Malvasia Fina e Gouveio.",
+      "method": "Cada lote é provado e aprovado pelo instituto oficial do Douro e do Porto antes de ser vendido, e o selo numerado vai colado na garrafa. Ruby e Tawny dizem como envelheceu: o Ruby fica pouco tempo em grandes tonéis e guarda a cor e a fruta; o Tawny passa anos em barris pequenos e ganha cor de âmbar e sabor de nozes."
+    },
+    "en": {
+      "region": "Port is born in the Douro valley, on the same hot, dry schist slopes where vines give few, very concentrated grapes. Halfway through fermentation, the producer adds grape brandy: the yeasts stop, and the wine stays sweet and strong, at about 20% alcohol. It then ages in Vila Nova de Gaia, across the river from the city of Porto, which gives the wine its name. It earned its seal because it was so valuable and so often copied that, in 1756, Portugal created for it the first demarcated wine region in the world.",
+      "grapes": "Every grape comes from the Douro. For red Port, Touriga Nacional, Touriga Franca, Tinta Roriz, Tinta Barroca and Tinto Cão; for white Port, Douro white grapes such as Malvasia Fina and Gouveio.",
+      "method": "Every batch is tasted and approved by the official Douro and Port institute before it is sold, and its numbered seal is stuck on the bottle. Ruby and Tawny say how it aged: a Ruby spends a short time in large vats and keeps its colour and fruit; a Tawny spends years in small barrels and turns amber, tasting of nuts."
+    }
+  },
+  "Alentejo": {
+    "aliases": ["Alentejano"],
+    "pt-BR": {
+      "from": "do Alentejo",
+      "region": "Planícies quentes e secas no sul de Portugal, com sol quase o ano inteiro. A uva amadurece por completo todo ano, sem chuva que a estrague, e o vinho sai maduro, macio e frutado, gostoso de beber logo. É também a terra do vinho de talha, feito em grandes potes de barro como no tempo dos romanos. Ganhou o selo porque, nos anos 1980, os produtores daqui mostraram que o sul quente fazia vinhos tão bons quanto os do norte, e hoje o Alentejo é a região mais vendida em Portugal.",
+      "grapes": "Todas as uvas são do Alentejo. Nos vinhos tintos, Aragonez, Trincadeira e Alicante Bouschet; nos vinhos brancos, Antão Vaz, Arinto e Roupeiro."
+    },
+    "en": {
+      "from": "from the Alentejo",
+      "region": "Hot, dry plains in the south of Portugal, with sun almost all year. The grapes ripen fully every year with no rain to spoil them, and the wine comes out ripe, soft and fruity, good to drink young. It is also the home of talha wine, made in large clay pots as in Roman times. It earned its seal because in the 1980s its producers showed that the hot south could make wines as good as the north's, and today the Alentejo is the best-selling region in Portugal.",
+      "grapes": "Every grape is from the Alentejo. For reds, Aragonez, Trincadeira and Alicante Bouschet; for whites, Antão Vaz, Arinto and Roupeiro."
+    }
+  },
+  "Vinho Verde": {
+    "pt-BR": {
+      "region": "O noroeste de Portugal, verde porque chove muito, vindo direto do Atlântico. A chuva e o frescor fazem as uvas amadurecerem sem perder a acidez, aquela sensação de frescor na boca. O vinho sai leve, com pouco álcool e às vezes uma leve picada de gás. Ganhou o selo porque é um estilo que só existe aqui: em 1908 foi uma das primeiras regiões de Portugal a ter fronteiras oficiais.",
+      "grapes": "Todas as uvas são do Minho. As principais são Alvarinho, Loureiro, Arinto (aqui chamado Pedernã), Avesso e Trajadura."
+    },
+    "en": {
+      "region": "The north-west of Portugal, green because it rains a lot, straight off the Atlantic. The rain and the cool air let the grapes ripen without losing their acidity, the fresh feeling in the mouth. The wine comes out light, low in alcohol and sometimes with a faint prickle of bubbles. It earned its seal because the style exists only here: in 1908 it was one of the first regions in Portugal to get official borders.",
+      "grapes": "Every grape is from the Minho. The main ones are Alvarinho, Loureiro, Arinto (called Pedernã here), Avesso and Trajadura."
+    }
+  },
+  "Monção e Melgaço": {
+    "pt-BR": {
+      "region": "O cantinho do Vinho Verde junto ao rio Minho, na fronteira com a Espanha. As montanhas barram parte da chuva do Atlântico, e o verão é mais quente e mais seco que no resto da região. É onde a Alvarinho amadurece melhor, e o vinho sai mais encorpado e aromático, com cheiro de pêssego e flor. Ganhou um nome próprio dentro do Vinho Verde porque é a terra da Alvarinho, a uva branca mais famosa de Portugal.",
+      "grapes": "Sobretudo Alvarinho, colhida em Monção e Melgaço."
+    },
+    "en": {
+      "region": "The corner of Vinho Verde by the Minho river, on the border with Spain. The mountains block some of the Atlantic rain, and the summer is warmer and drier than in the rest of the region. It is where Alvarinho ripens best, and the wine comes out fuller and more aromatic, smelling of peach and flowers. It earned its own name within Vinho Verde because it is the home of Alvarinho, Portugal's most famous white grape.",
+      "grapes": "Mostly Alvarinho, picked in Monção and Melgaço."
+    }
+  },
+  "Dão": {
+    "pt-BR": {
+      "region": "Um planalto no centro de Portugal, cercado de montanhas que o protegem do vento e da chuva do mar e do calor da Espanha. O chão é de granito. Os dias quentes e as noites frescas dão vinhos elegantes, que guardam a acidez e envelhecem bem. Ganhou o selo porque é uma das regiões mais antigas do país, demarcada em 1908, e é considerada a terra natal da Touriga Nacional, a uva mais famosa de Portugal.",
+      "grapes": "Todas as uvas são do Dão. Nos vinhos tintos, Touriga Nacional, Alfrocheiro, Jaen e Tinta Roriz; nos vinhos brancos, sobretudo Encruzado."
+    },
+    "en": {
+      "region": "A plateau in central Portugal, ringed by mountains that shelter it from the sea's wind and rain and from the heat of Spain. The ground is granite. Warm days and cool nights make elegant wines that keep their acidity and age well. It earned its seal because it is one of the country's oldest regions, demarcated in 1908, and is thought to be the birthplace of Touriga Nacional, Portugal's most famous grape.",
+      "grapes": "Every grape is from the Dão. For reds, Touriga Nacional, Alfrocheiro, Jaen and Tinta Roriz; for whites, above all Encruzado."
+    }
+  },
+  "Bairrada": {
+    "pt-BR": {
+      "region": "Uma faixa de terra perto do mar, no centro de Portugal, com chão de barro e calcário e clima fresco e úmido. É a terra da Baga, uma uva de casca fina e muita acidez que dá tintos firmes, que precisam de anos na garrafa para amaciar. O frescor também faz daqui o maior centro de espumantes de Portugal. Ganhou o selo em 1979 por esse estilo próprio: tintos de Baga que duram décadas e espumantes feitos como na Champagne.",
+      "grapes": "Todas as uvas são da Bairrada. Nos vinhos tintos, sobretudo Baga; nos vinhos brancos e espumantes, Maria Gomes, Bical e Arinto."
+    },
+    "en": {
+      "region": "A strip of land near the sea in central Portugal, with clay and limestone soils and a cool, damp climate. It is the home of Baga, a thin-skinned, very acidic grape that makes firm reds needing years in the bottle to soften. The cool weather also makes it Portugal's main sparkling wine centre. It earned its seal in 1979 for that style of its own: Baga reds that last decades and sparkling wines made as in Champagne.",
+      "grapes": "Every grape is from Bairrada. For reds, above all Baga; for whites and sparkling wines, Maria Gomes, Bical and Arinto."
+    }
+  },
+  "Beira Interior": {
+    "pt-BR": {
+      "region": "A região de vinho mais alta de Portugal, no interior junto à Espanha, com vinhas entre 300 e 900 metros de altitude e chão de granito e xisto. Os invernos são frios e os verões quentes, e as noites frescas guardam a acidez das uvas. Os vinhos saem frescos e minerais. Ganhou o selo pela altitude e pelas uvas antigas que só sobrevivem aqui.",
+      "grapes": "Todas as uvas são da Beira Interior. Nos vinhos tintos, Rufete, Touriga Nacional e Tinta Roriz; nos vinhos brancos, Síria e Fonte Cal."
+    },
+    "en": {
+      "region": "Portugal's highest wine region, inland by the Spanish border, with vineyards between 300 and 900 metres up on granite and schist. Winters are cold and summers hot, and cool nights keep the grapes' acidity. The wines come out fresh and mineral. It earned its seal for its altitude and for old grape varieties that survive only here.",
+      "grapes": "Every grape is from Beira Interior. For reds, Rufete, Touriga Nacional and Tinta Roriz; for whites, Síria and Fonte Cal."
+    }
+  },
+  "Beira": {
+    "pt-BR": {
+      "from": "das Beiras",
+      "region": "As Beiras, no centro de Portugal, entre o mar e a Serra da Estrela, englobam regiões como o Dão e a Bairrada. O vinho com este nome pode usar uvas de toda essa área, por isso é mais livre e mais variado que os das regiões dentro dela.",
+      "grapes": "Uvas das Beiras, como Baga, Touriga Nacional, Jaen, Bical e Encruzado, e também uvas de fora.",
+      "method": "É um selo regional, com menos regras que uma DOC: pelo menos 85% das uvas da região, misturas livres e mais vinho por vinha."
+    },
+    "en": {
+      "from": "from the Beiras",
+      "region": "The Beiras, in central Portugal between the sea and the Serra da Estrela mountains, take in regions such as the Dão and Bairrada. A wine under this name may use grapes from all that area, so it is freer and more varied than those of the regions within it.",
+      "grapes": "Grapes from the Beiras, such as Baga, Touriga Nacional, Jaen, Bical and Encruzado, and grapes from elsewhere too.",
+      "method": "A regional seal, with fewer rules than a DOC: at least 85% of the grapes from the region, free blends and more wine per vineyard."
+    }
+  },
+  "Lisboa": {
+    "pt-BR": {
+      "from": "de Lisboa",
+      "region": "A faixa de terra ao norte de Lisboa, de frente para o Atlântico. O vento do mar refresca as vinhas o ano inteiro, e as uvas amadurecem devagar, guardando frescor. É uma das regiões que mais produzem em Portugal, com vinhos frutados e fáceis de gostar.",
+      "grapes": "Pelo menos 85% das uvas são da região. Nos vinhos tintos, Castelão, Touriga Nacional e Syrah; nos vinhos brancos, Arinto, Fernão Pires e Chardonnay."
+    },
+    "en": {
+      "from": "from Lisboa",
+      "region": "The strip of land north of Lisbon, facing the Atlantic. The sea wind cools the vines all year, and the grapes ripen slowly, keeping their freshness. It is one of Portugal's biggest producers, with fruity, easy-to-like wines.",
+      "grapes": "At least 85% of the grapes are from the region. For reds, Castelão, Touriga Nacional and Syrah; for whites, Arinto, Fernão Pires and Chardonnay."
+    }
+  },
+  "Alenquer": {
+    "pt-BR": {
+      "region": "Um vale na região de Lisboa protegido do vento do mar pela Serra de Montejunto. Fica mais quente que o litoral em volta, e as uvas amadurecem mais, dando os tintos mais encorpados da região. Ganhou o selo por essa proteção da serra, que faz dela uma ilha mais quente perto do Atlântico.",
+      "grapes": "Todas as uvas são de Alenquer. Nos vinhos tintos, Touriga Nacional, Tinta Roriz e Castelão; nos vinhos brancos, Arinto e Fernão Pires."
+    },
+    "en": {
+      "region": "A valley in the Lisbon region sheltered from the sea wind by the Montejunto hills. It is warmer than the coast around it, and the grapes ripen more, giving the region's fullest reds. It earned its seal for that shelter, which makes it a warmer pocket close to the Atlantic.",
+      "grapes": "Every grape is from Alenquer. For reds, Touriga Nacional, Tinta Roriz and Castelão; for whites, Arinto and Fernão Pires."
+    }
+  },
+  "Bucelas": {
+    "pt-BR": {
+      "region": "Um pequeno vale perto de Lisboa, fresco e com chão de calcário. É a terra da Arinto, uma uva branca que guarda muita acidez e dá vinhos vivos e minerais, que melhoram com o tempo. Ganhou o selo em 1911 porque o seu branco era tão famoso que era bebido na corte inglesa e copiado lá fora.",
+      "grapes": "Pelo menos 75% de Arinto, toda de Bucelas."
+    },
+    "en": {
+      "region": "A small, cool valley near Lisbon with limestone soil. It is the home of Arinto, a white grape that keeps a lot of acidity and makes lively, mineral wines that improve with time. It earned its seal in 1911 because its white was so famous it was drunk at the English court and copied abroad.",
+      "grapes": "At least 75% Arinto, all from Bucelas."
+    }
+  },
+  "Óbidos": {
+    "pt-BR": {
+      "region": "Colinas junto ao mar, na região de Lisboa, muito expostas ao vento e à neblina do Atlântico. O frio faz as uvas amadurecerem devagar e guardarem muita acidez, o que dá vinhos frescos e bons espumantes. Ganhou o selo por esse clima fresco de beira-mar, raro em Portugal.",
+      "grapes": "Todas as uvas são de Óbidos. Nos vinhos brancos, Arinto, Fernão Pires e Vital; nos vinhos tintos, Castelão, Tinta Roriz e Touriga Nacional."
+    },
+    "en": {
+      "region": "Hills by the sea in the Lisbon region, wide open to the Atlantic wind and fog. The cold makes the grapes ripen slowly and keep plenty of acidity, which gives fresh wines and good sparkling ones. It earned its seal for that cool seaside climate, rare in Portugal.",
+      "grapes": "Every grape is from Óbidos. For whites, Arinto, Fernão Pires and Vital; for reds, Castelão, Tinta Roriz and Touriga Nacional."
+    }
+  },
+  "Tejo": {
+    "pt-BR": {
+      "from": "do Tejo",
+      "region": "As margens do rio Tejo, no centro de Portugal. Perto do rio o chão é fértil e a uva cresce com facilidade; mais longe, o chão é pobre e de areia, e a uva dá menos e com mais sabor. Os vinhos saem frutados e macios, bons de beber jovens.",
+      "grapes": "Pelo menos 85% das uvas são do Tejo. Nos vinhos tintos, Castelão, Trincadeira, Touriga Nacional e Syrah; nos vinhos brancos, Fernão Pires e Arinto."
+    },
+    "en": {
+      "from": "from the Tejo",
+      "region": "The banks of the Tagus, in central Portugal. Near the river the soil is fertile and the vines grow easily; further away it is poor and sandy, and they give less, with more flavour. The wines come out fruity and soft, good to drink young.",
+      "grapes": "At least 85% of the grapes are from the Tejo. For reds, Castelão, Trincadeira, Touriga Nacional and Syrah; for whites, Fernão Pires and Arinto."
+    }
+  },
+  "Península de Setúbal": {
+    "pt-BR": {
+      "from": "da Península de Setúbal",
+      "region": "A península ao sul de Lisboa, entre o rio Tejo e o mar, com chão de areia e o calor amenizado pela brisa do Atlântico. A areia escoa a água e obriga as raízes a descer, e as uvas amadurecem por completo sem perder o frescor. É a terra da Castelão e do Moscatel.",
+      "grapes": "Pelo menos 85% das uvas são da península. Nos vinhos tintos, Castelão, Syrah e Touriga Nacional; nos vinhos brancos, Moscatel, Fernão Pires e Arinto."
+    },
+    "en": {
+      "from": "from the Setúbal Peninsula",
+      "region": "The peninsula south of Lisbon, between the Tagus and the sea, with sandy soil and heat softened by the Atlantic breeze. The sand drains water and forces the roots down, and the grapes ripen fully without losing freshness. It is the home of Castelão and Moscatel.",
+      "grapes": "At least 85% of the grapes are from the peninsula. For reds, Castelão, Syrah and Touriga Nacional; for whites, Moscatel, Fernão Pires and Arinto."
+    }
+  },
+  "Palmela": {
+    "pt-BR": {
+      "region": "Encostas e areais na península de Setúbal, ao sul de Lisboa, onde o sol amadurece bem a uva e a brisa do mar guarda o frescor. É a terra da Castelão, que aqui dá tintos macios, com sabor de frutas vermelhas. Ganhou o selo porque a Castelão de Palmela é a referência dessa uva em Portugal.",
+      "grapes": "Todas as uvas são de Palmela, sobretudo Castelão nos vinhos tintos e Fernão Pires e Moscatel nos vinhos brancos."
+    },
+    "en": {
+      "region": "Slopes and sandy plains on the Setúbal peninsula, south of Lisbon, where the sun ripens the grapes well and the sea breeze keeps them fresh. It is the home of Castelão, which here makes soft reds tasting of red fruit. It earned its seal because Palmela's Castelão is the benchmark for that grape in Portugal.",
+      "grapes": "Every grape is from Palmela, mostly Castelão for reds and Fernão Pires and Moscatel for whites."
+    }
+  },
+  "Setúbal": {
+    "aliases": ["Moscatel de Setúbal"],
+    "pt-BR": {
+      "region": "As encostas da Serra da Arrábida, ao sul de Lisboa, entre o sol forte e a brisa do mar. É a terra do Moscatel de Setúbal, um vinho doce em que se junta aguardente de uva ao mosto e se deixam as cascas de molho por meses, o que dá um aroma intenso de laranja, mel e flor. Ganhou o selo em 1907 porque esse vinho doce é único no mundo e já era exportado há séculos.",
+      "grapes": "Pelo menos 85% de Moscatel de Setúbal ou Moscatel Roxo, todos da região."
+    },
+    "en": {
+      "region": "The slopes of the Arrábida hills, south of Lisbon, between strong sun and the sea breeze. It is the home of Moscatel de Setúbal, a sweet wine in which grape brandy is added to the juice and the skins are left to soak for months, giving an intense aroma of orange, honey and flowers. It earned its seal in 1907 because this sweet wine is unique in the world and had been exported for centuries.",
+      "grapes": "At least 85% Moscatel de Setúbal or Moscatel Roxo, all from the region."
+    }
+  },
+  "Trás-os-Montes": {
+    "pt-BR": {
+      "region": "O nordeste de Portugal, atrás das montanhas, como diz o nome. Invernos muito frios, verões muito quentes e chão de xisto e granito, onde a videira dá pouca uva. Os vinhos saem intensos e frescos ao mesmo tempo. Ganhou o selo pelas vinhas velhas e pelas uvas antigas que sobreviveram aqui, longe de tudo.",
+      "grapes": "Todas as uvas são de Trás-os-Montes. Nos vinhos tintos, Bastardo, Touriga Nacional e Tinta Roriz; nos vinhos brancos, Gouveio, Malvasia Fina e Viosinho."
+    },
+    "en": {
+      "region": "The north-east of Portugal, behind the mountains, as its name says. Very cold winters, very hot summers and schist and granite soils where the vine gives few grapes. The wines come out intense and fresh at once. It earned its seal for its old vineyards and the old grape varieties that survived here, far from everything.",
+      "grapes": "Every grape is from Trás-os-Montes. For reds, Bastardo, Touriga Nacional and Tinta Roriz; for whites, Gouveio, Malvasia Fina and Viosinho."
+    }
+  },
+  "Madeira": {
+    "aliases": ["Vinho da Madeira"],
+    "pt-BR": {
+      "region": "Uma ilha vulcânica no meio do Atlântico, com vinhas em degraus nas encostas. O Vinho da Madeira é fortificado com aguardente e depois aquecido durante meses ou anos, como acontecia nos porões dos navios que o levavam pelos trópicos. O calor deixa o vinho praticamente indestrutível: uma garrafa aberta dura meses, e há vinhos com mais de cem anos ainda bons. Ganhou o selo porque esse jeito de fazer vinho só existe aqui.",
+      "grapes": "Todas as uvas são da ilha. As nobres são Sercial (o mais seco), Verdelho, Boal e Malvasia (o mais doce); a mais plantada é a Tinta Negra.",
+      "method": "Cada lote é provado pelo instituto oficial da ilha antes de ser vendido. As idades no rótulo, como 5, 10 ou 20 anos, e as safras são controladas por ele."
+    },
+    "en": {
+      "region": "A volcanic island in the middle of the Atlantic, with vines on terraces up its slopes. Madeira wine is fortified with brandy and then heated for months or years, as used to happen in the holds of the ships that carried it through the tropics. The heat makes the wine almost indestructible: an open bottle lasts months, and wines over a hundred years old are still good. It earned its seal because this way of making wine exists only here.",
+      "grapes": "Every grape is from the island. The noble ones are Sercial (the driest), Verdelho, Boal and Malvasia (the sweetest); the most planted is Tinta Negra.",
+      "method": "Every batch is tasted by the island's official institute before it is sold, and the ages on the label, such as 5, 10 or 20 years, and the vintages are checked by it."
+    }
+  },
+  "Vinho de Portugal": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar de Portugal, e quase não há regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Portugal, with almost no rules on grapes or production."
+    }
+  }
+}

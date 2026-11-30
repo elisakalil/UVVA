@@ -196,7 +196,7 @@ func exit(for entry: QuizEntry) -> QuizExit
 
 **QUIZ-R14a · Empates e tom (2026-11-01).**
 - **Patamares:** os eixos com o mesmo nível exibido (QUIZ-R05) formam um patamar e contam como empatados. Usar o nível, e não o valor, evita que 7.2 contra 6.8 eleja um "mais forte" que os pips não mostram.
-- **Tom:** um eixo é *baixo* com nível abaixo de 5, *neutro* com nível 5 e *alto* com nível acima de 5. Vale para o mapa e para os vinhos (HOME-R10a).
+- **Tom:** um eixo é *baixo* com nível abaixo de 5, *neutro* com nível 5 e *alto* com nível acima de 5. Vale para o mapa e para os vinhos (HOME-R10b).
 - **Líderes:** os eixos do topo, em patamares inteiros, até um limite. Um patamar que não cabe inteiro fica de fora. Um mapa plano não tem líderes.
 - **Formato:**
   - *plano* (baixo, neutro ou alto): os 8 eixos no mesmo nível;

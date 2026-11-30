@@ -1,0 +1,875 @@
+{
+  "Santorini": {
+    "pt-BR": {
+      "region": "Uma ilha vulcânica no mar Egeu, na Grécia, quase sem chuva e varrida por ventos fortes. As videiras são enroladas em forma de cesto rente ao chão, para proteger as uvas do vento, e bebem a umidade da névoa do mar. A cinza vulcânica mantém longe a praga da filoxera, e há videiras com raízes de séculos. A Assyrtiko dá brancos secos, muito minerais e salgados. Ganhou o selo por essa paisagem e esse branco únicos.",
+      "grapes": "Sobretudo Assyrtiko, toda de Santorini."
+    },
+    "en": {
+      "region": "A volcanic island in the Aegean, in Greece, with almost no rain and strong winds. The vines are coiled into baskets close to the ground to protect the grapes from the wind, and drink moisture from the sea mist. Volcanic ash keeps the phylloxera pest away, and some vines have centuries-old roots. Assyrtiko makes dry, very mineral, salty whites. It earned its seal for that unique landscape and white.",
+      "grapes": "Mostly Assyrtiko, all from Santorini."
+    }
+  },
+  "Mantinia": {
+    "pt-BR": {
+      "region": "Um planalto alto no centro do Peloponeso, na Grécia, a mais de 600 metros, fresco para um país tão quente. A Moschofilero, uma uva de casca rosada, dá brancos leves, frescos e muito perfumados, com aroma de rosa.",
+      "grapes": "Sobretudo Moschofilero, toda de Mantinia."
+    },
+    "en": {
+      "region": "A high plateau in the central Peloponnese, Greece, over 600 metres up, cool for so hot a country. Moschofilero, a pink-skinned grape, makes light, fresh, very fragrant whites smelling of rose.",
+      "grapes": "Mostly Moschofilero, all from Mantinia."
+    }
+  },
+  "Nemea": {
+    "pt-BR": {
+      "region": "Um vale e colinas no nordeste do Peloponeso, na Grécia, onde, segundo o mito, Hércules matou o leão de Nemeia. A Agiorgitiko dá tintos macios e frutados, com sabor de ameixa e especiarias. É a principal região de tintos da Grécia.",
+      "grapes": "Só Agiorgitiko, toda de Nemea."
+    },
+    "en": {
+      "region": "A valley and hills in the north-eastern Peloponnese, Greece, where, in myth, Hercules slew the Nemean lion. Agiorgitiko makes soft, fruity reds tasting of plum and spice. It is Greece's main red-wine region.",
+      "grapes": "Only Agiorgitiko, all from Nemea."
+    }
+  },
+  "Naoussa": {
+    "pt-BR": {
+      "region": "As encostas do monte Vermio, na Macedônia grega, mais frescas que o resto do país. A Xinomavro, “ácida e negra”, dá tintos firmes, de cor clara mas muito tanino e acidez, que lembram o Barolo e envelhecem décadas. Ganhou o selo em 1971, a primeira denominação da Grécia.",
+      "grapes": "Só Xinomavro, toda de Naoussa."
+    },
+    "en": {
+      "region": "The slopes of Mount Vermio, in Greek Macedonia, cooler than the rest of the country. Xinomavro, “sour and black”, makes firm reds, pale but full of tannin and acidity, recalling Barolo and ageing for decades. It earned its seal in 1971, Greece's first appellation.",
+      "grapes": "Only Xinomavro, all from Naoussa."
+    }
+  },
+  "Amyndeon": {
+    "pt-BR": {
+      "region": "Um planalto alto e frio na Macedônia grega, entre lagos, a região mais fresca da Grécia. A Xinomavro dá aqui tintos leves, rosados e espumantes frescos.",
+      "grapes": "Xinomavro, toda de Amyndeon."
+    },
+    "en": {
+      "region": "A high, cold plateau in Greek Macedonia, among lakes, Greece's coolest region. Xinomavro gives light reds, rosés and fresh sparkling wines here.",
+      "grapes": "Xinomavro, all from Amyndeon."
+    }
+  },
+  "Florina": {
+    "pt-BR": {
+      "region": "Montanhas no noroeste da Macedônia grega, junto à fronteira, altas e frias. Fazem tintos frescos de Xinomavro e brancos leves.",
+      "grapes": "Xinomavro, Moschomavro e uvas brancas locais."
+    },
+    "en": {
+      "region": "Mountains in north-western Greek Macedonia, by the border, high and cold. They make fresh Xinomavro reds and light whites.",
+      "grapes": "Xinomavro, Moschomavro and local white grapes."
+    }
+  },
+  "Macedonia": {
+    "aliases": ["Greek Macedonia"],
+    "pt-BR": {
+      "region": "O norte da Grécia, mais fresco e montanhoso que o sul. É a terra da Xinomavro, que dá tintos firmes, e de brancos frescos de uvas locais recuperadas.",
+      "grapes": "Xinomavro, Malagousia, Assyrtiko, Syrah e Merlot."
+    },
+    "en": {
+      "region": "Northern Greece, cooler and more mountainous than the south. It is the home of Xinomavro, which makes firm reds, and of fresh whites from revived local grapes.",
+      "grapes": "Xinomavro, Malagousia, Assyrtiko, Syrah and Merlot."
+    }
+  },
+  "Epanomi": {
+    "pt-BR": {
+      "region": "Colinas junto ao mar perto de Tessalônica, no norte da Grécia, com chão de areia. Foi aqui que um produtor salvou da extinção a Malagousia, uma uva branca muito perfumada, nos anos 1980. A brisa do mar dá brancos frescos e aromáticos.",
+      "grapes": "Malagousia, Assyrtiko, Syrah e Limnio."
+    },
+    "en": {
+      "region": "Seaside hills near Thessaloniki, northern Greece, on sandy soil. It was here that a producer saved Malagousia, a very fragrant white grape, from extinction in the 1980s. The sea breeze gives fresh, aromatic whites.",
+      "grapes": "Malagousia, Assyrtiko, Syrah and Limnio."
+    }
+  },
+  "Pangeon": {
+    "aliases": ["Pangaio"],
+    "pt-BR": {
+      "region": "As encostas do monte Pangeu, perto de Kavala, no norte da Grécia, viradas para o mar. A brisa do mar e a altitude dão vinhos frescos, de uvas gregas e francesas.",
+      "grapes": "Assyrtiko, Sauvignon Blanc, Agiorgitiko, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "The slopes of Mount Pangaion, near Kavala in northern Greece, facing the sea. Sea breeze and altitude give fresh wines from Greek and French grapes.",
+      "grapes": "Assyrtiko, Sauvignon Blanc, Agiorgitiko, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Drama": {
+    "pt-BR": {
+      "region": "Um vale no nordeste da Grécia, cercado de montanhas, com invernos frios. Nos anos 1980, produtores plantaram aqui uvas francesas e gregas e fizeram alguns dos primeiros vinhos modernos do país.",
+      "grapes": "Cabernet Sauvignon, Merlot, Sauvignon Blanc, Assyrtiko e Agiorgitiko."
+    },
+    "en": {
+      "region": "A valley in north-eastern Greece, ringed by mountains, with cold winters. In the 1980s producers planted French and Greek grapes here and made some of the country's first modern wines.",
+      "grapes": "Cabernet Sauvignon, Merlot, Sauvignon Blanc, Assyrtiko and Agiorgitiko."
+    }
+  },
+  "Chalkidiki": {
+    "aliases": ["Halkidiki"],
+    "pt-BR": {
+      "region": "A península de três braços no norte da Grécia, banhada pelo mar Egeu. A brisa do mar dá vinhos frescos de uvas gregas e francesas.",
+      "grapes": "Limnio, Assyrtiko, Malagousia, Cabernet Sauvignon e Syrah."
+    },
+    "en": {
+      "region": "The three-fingered peninsula of northern Greece, washed by the Aegean. The sea breeze gives fresh wines from Greek and French grapes.",
+      "grapes": "Limnio, Assyrtiko, Malagousia, Cabernet Sauvignon and Syrah."
+    }
+  },
+  "Mount Athos": {
+    "aliases": ["Agion Oros", "Athos"],
+    "pt-BR": {
+      "region": "A montanha sagrada do norte da Grécia, onde só vivem monges, que cultivam vinhas há mais de mil anos. As encostas sobre o mar dão vinhos frescos de uvas gregas e francesas.",
+      "grapes": "Limnio, Xinomavro, Cabernet Sauvignon, Assyrtiko e Athiri."
+    },
+    "en": {
+      "region": "The holy mountain of northern Greece, home only to monks, who have tended vines for over a thousand years. The slopes above the sea give fresh wines from Greek and French grapes.",
+      "grapes": "Limnio, Xinomavro, Cabernet Sauvignon, Assyrtiko and Athiri."
+    }
+  },
+  "Atalanti Valley": {
+    "aliases": ["Atalanti"],
+    "pt-BR": {
+      "region": "Um vale no centro da Grécia, junto ao mar, onde um produtor plantou nos anos 1970 uvas gregas e francesas. O sol e a brisa dão tintos maduros e brancos frescos.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Assyrtiko e Robola."
+    },
+    "en": {
+      "region": "A valley in central Greece, by the sea, where a producer planted Greek and French grapes in the 1970s. Sun and breeze give ripe reds and fresh whites.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Assyrtiko and Robola."
+    }
+  },
+  "Zitsa": {
+    "pt-BR": {
+      "region": "Colinas altas no Épiro, noroeste da Grécia, frias e chuvosas. A Debina dá brancos leves e frescos e espumantes delicados.",
+      "grapes": "Só Debina, toda de Zitsa."
+    },
+    "en": {
+      "region": "High hills in Epirus, north-western Greece, cool and rainy. Debina makes light, fresh whites and delicate sparkling wines.",
+      "grapes": "Only Debina, all from Zitsa."
+    }
+  },
+  "Peloponnese": {
+    "aliases": ["Peloponnisos"],
+    "pt-BR": {
+      "region": "A grande península do sul da Grécia, com planaltos frescos e vales quentes. Aqui ficam Nemea, terra da Agiorgitiko, e Mantinia, terra da Moschofilero.",
+      "grapes": "Agiorgitiko, Moschofilero, Roditis e Mavrodaphne."
+    },
+    "en": {
+      "region": "The great peninsula of southern Greece, with cool plateaus and hot valleys. Here lie Nemea, home of Agiorgitiko, and Mantinia, home of Moschofilero.",
+      "grapes": "Agiorgitiko, Moschofilero, Roditis and Mavrodaphne."
+    }
+  },
+  "Achaia": {
+    "aliases": ["Patras"],
+    "pt-BR": {
+      "region": "O norte do Peloponeso, em volta de Patras, na Grécia, com encostas viradas para o golfo. É conhecida pela Mavrodaphne, um vinho tinto doce e fortificado, e por brancos frescos de Roditis.",
+      "grapes": "Mavrodaphne, Roditis e Muscat."
+    },
+    "en": {
+      "region": "The northern Peloponnese, around Patras, Greece, with slopes facing the gulf. It is known for Mavrodaphne, a sweet, fortified red, and fresh Roditis whites.",
+      "grapes": "Mavrodaphne, Roditis and Muscat."
+    }
+  },
+  "Cephalonia": {
+    "aliases": ["Kefalonia", "Robola of Cephalonia"],
+    "pt-BR": {
+      "region": "Uma ilha do mar Jônico, na Grécia, com vinhas nas encostas de calcário de uma montanha. A Robola dá um branco seco, mineral e com sabor de limão.",
+      "grapes": "Robola, Mavrodaphne e Muscat."
+    },
+    "en": {
+      "region": "An island in the Ionian Sea, Greece, with vineyards on a mountain's limestone slopes. Robola makes a dry, mineral, lemony white.",
+      "grapes": "Robola, Mavrodaphne and Muscat."
+    }
+  },
+  "Crete": {
+    "aliases": ["Kriti"],
+    "pt-BR": {
+      "region": "A maior ilha da Grécia, onde se achou uma das prensas de uva mais antigas do mundo, com mais de três mil anos. As montanhas dão vinhas altas e frescas, e a ilha recuperou uvas antigas que dão vinhos com caráter.",
+      "grapes": "Vidiano, Vilana, Liatiko, Kotsifali e Mandilaria."
+    },
+    "en": {
+      "region": "Greece's largest island, where one of the world's oldest grape presses, over three thousand years old, was found. The mountains give high, cool vineyards, and the island has revived old grapes that make wines with character.",
+      "grapes": "Vidiano, Vilana, Liatiko, Kotsifali and Mandilaria."
+    }
+  },
+  "Retsina": {
+    "pt-BR": {
+      "region": "Um vinho branco tradicional da Grécia, feito com um pouco de resina de pinheiro. O costume vem da Antiguidade, quando a resina selava as ânforas e protegia o vinho do ar. Sai fresco, com aroma de pinho e ervas.",
+      "grapes": "Sobretudo Savatiano e Roditis."
+    },
+    "en": {
+      "region": "A traditional Greek white made with a little pine resin. The custom dates from antiquity, when resin sealed the amphorae and protected the wine from the air. It comes out fresh, smelling of pine and herbs.",
+      "grapes": "Mostly Savatiano and Roditis."
+    }
+  },
+  "Greece": {
+    "aliases": ["Hellas"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Grécia, com poucas regras."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Greece, with few rules."
+    }
+  },
+  "Barossa Valley": {
+    "aliases": ["Barossa"],
+    "pt-BR": {
+      "region": "Um vale quente perto de Adelaide, no sul da Austrália, colonizado por imigrantes alemães nos anos 1840, que plantaram as primeiras vinhas. A praga da filoxera nunca chegou ao sul da Austrália, e por isso aqui sobrevivem algumas das videiras de Shiraz mais antigas do mundo, de mais de 150 anos. Dão tintos escuros, potentes e com sabor de frutas pretas e chocolate.",
+      "grapes": "Sobretudo Shiraz, com Grenache, Mourvèdre e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A warm valley near Adelaide, in South Australia, settled by German immigrants in the 1840s, who planted the first vines. Phylloxera never reached South Australia, so some of the world's oldest Shiraz vines, over 150 years old, survive here. They give dark, powerful reds tasting of black fruit and chocolate.",
+      "grapes": "Mostly Shiraz, with Grenache, Mourvèdre and Cabernet Sauvignon."
+    }
+  },
+  "Eden Valley": {
+    "pt-BR": {
+      "region": "As colinas mais altas e frias ao lado do Barossa, no sul da Austrália. O frio da altitude dá Rieslings secos, ácidos e com aroma de limão, e Shiraz mais elegante.",
+      "grapes": "Riesling, Shiraz e Chardonnay."
+    },
+    "en": {
+      "region": "The higher, cooler hills next to the Barossa, in South Australia. Altitude cold gives dry, sharp, lemony Rieslings and more elegant Shiraz.",
+      "grapes": "Riesling, Shiraz and Chardonnay."
+    }
+  },
+  "Clare Valley": {
+    "pt-BR": {
+      "region": "Um vale ao norte de Adelaide, no sul da Austrália, quente de dia e frio de noite. Essa diferença dá Rieslings secos, ácidos e com aroma de lima, que são a referência da Austrália.",
+      "grapes": "Riesling, Shiraz e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A valley north of Adelaide, in South Australia, warm by day and cold by night. That swing gives dry, sharp, lime-scented Rieslings, Australia's benchmark.",
+      "grapes": "Riesling, Shiraz and Cabernet Sauvignon."
+    }
+  },
+  "McLaren Vale": {
+    "pt-BR": {
+      "region": "Colinas entre o mar e as montanhas ao sul de Adelaide, no sul da Austrália. O clima mediterrâneo e a brisa do mar à tarde dão Shiraz e Grenache maduros e macios, muitas vezes de vinhas velhas.",
+      "grapes": "Shiraz, Grenache, Cabernet Sauvignon e Mourvèdre."
+    },
+    "en": {
+      "region": "Hills between the sea and the mountains south of Adelaide, in South Australia. A Mediterranean climate and the afternoon sea breeze give ripe, soft Shiraz and Grenache, often from old vines.",
+      "grapes": "Shiraz, Grenache, Cabernet Sauvignon and Mourvèdre."
+    }
+  },
+  "Adelaide Hills": {
+    "pt-BR": {
+      "region": "Os morros acima da cidade de Adelaide, no sul da Austrália, a mais de 400 metros. O frio da altitude dá brancos frescos e Pinot Noir elegante, num país em geral quente.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir e Shiraz."
+    },
+    "en": {
+      "region": "The hills above the city of Adelaide, South Australia, over 400 metres up. Altitude cold gives fresh whites and elegant Pinot Noir, in a mostly hot country.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir and Shiraz."
+    }
+  },
+  "Adelaide Plains": {
+    "pt-BR": {
+      "region": "A planície quente ao norte de Adelaide, no sul da Austrália. O sol forte dá tintos maduros e frutados.",
+      "grapes": "Shiraz, Cabernet Sauvignon e Chardonnay."
+    },
+    "en": {
+      "region": "The hot plain north of Adelaide, in South Australia. Strong sun gives ripe, fruity reds.",
+      "grapes": "Shiraz, Cabernet Sauvignon and Chardonnay."
+    }
+  },
+  "Margaret River": {
+    "pt-BR": {
+      "region": "Uma ponta de terra no sudoeste da Austrália, cercada pelo oceano em três lados. O mar deixa o clima ameno e estável, parecido com o de Bordeaux num ano bom. As primeiras vinhas foram plantadas em 1967, depois de um estudo que apontou essa semelhança, e hoje dá alguns dos melhores Cabernets e Chardonnays da Austrália.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Sauvignon Blanc e Sémillon."
+    },
+    "en": {
+      "region": "A point of land in south-western Australia, surrounded by ocean on three sides. The sea keeps the climate mild and steady, much like Bordeaux in a good year. The first vines were planted in 1967 after a study pointed out that likeness, and today it makes some of Australia's best Cabernets and Chardonnays.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Sauvignon Blanc and Sémillon."
+    }
+  },
+  "Frankland River": {
+    "pt-BR": {
+      "region": "Uma área isolada e fresca no sudoeste da Austrália, longe de cidades. Os dias amenos e as noites frias dão Shiraz e Riesling frescos e intensos.",
+      "grapes": "Shiraz, Riesling e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A remote, cool area in south-western Australia, far from any city. Mild days and cold nights give fresh, intense Shiraz and Riesling.",
+      "grapes": "Shiraz, Riesling and Cabernet Sauvignon."
+    }
+  },
+  "Western Australia": {
+    "pt-BR": {
+      "region": "O enorme oeste da Austrália, com vinhas no canto sudoeste, refrescado pelo oceano. Faz Cabernet e Chardonnay elegantes, sobretudo em Margaret River.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Shiraz e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "Australia's vast west, with vineyards in its south-west corner, cooled by the ocean. It makes elegant Cabernet and Chardonnay, above all in Margaret River.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Shiraz and Sauvignon Blanc."
+    }
+  },
+  "Hunter Valley": {
+    "pt-BR": {
+      "region": "Um vale ao norte de Sydney, a região de vinho mais antiga da Austrália, plantada nos anos 1820. O clima é quente e úmido, e a Semillon é colhida cedo e dá um branco leve, com pouco álcool, que ganha sabor de mel e torrada depois de anos na garrafa, um estilo que só existe aqui.",
+      "grapes": "Semillon, Shiraz e Chardonnay."
+    },
+    "en": {
+      "region": "A valley north of Sydney, Australia's oldest wine region, planted in the 1820s. The climate is hot and humid, and Semillon is picked early to make a light, low-alcohol white that takes on honey and toast after years in bottle, a style found only here.",
+      "grapes": "Semillon, Shiraz and Chardonnay."
+    }
+  },
+  "Hilltops": {
+    "pt-BR": {
+      "region": "Colinas altas no interior de Nova Gales do Sul, na Austrália, a mais de 450 metros. Os dias quentes e as noites frias dão Shiraz e Cabernet maduros e frescos.",
+      "grapes": "Shiraz, Cabernet Sauvignon e Nebbiolo."
+    },
+    "en": {
+      "region": "High hills in inland New South Wales, Australia, over 450 metres up. Warm days and cold nights give ripe, fresh Shiraz and Cabernet.",
+      "grapes": "Shiraz, Cabernet Sauvignon and Nebbiolo."
+    }
+  },
+  "Pyrenees": {
+    "aliases": ["Pyrenees (Victoria)"],
+    "pt-BR": {
+      "region": "Colinas no oeste de Vitória, na Austrália (não as montanhas da Europa), com dias quentes e noites frias. Fazem Shiraz e Cabernet encorpados e com sabor de menta.",
+      "grapes": "Shiraz, Cabernet Sauvignon e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "Hills in western Victoria, Australia (not Europe's mountains), with warm days and cold nights. They make full Shiraz and Cabernet with a minty note.",
+      "grapes": "Shiraz, Cabernet Sauvignon and Sauvignon Blanc."
+    }
+  },
+  "Victoria": {
+    "pt-BR": {
+      "region": "O estado do sudeste da Austrália, em volta de Melbourne, o mais fresco do continente. Faz de tudo: Pinot Noir e Chardonnay elegantes perto do mar, e Shiraz e vinhos doces fortificados no interior.",
+      "grapes": "Pinot Noir, Chardonnay, Shiraz e Muscat."
+    },
+    "en": {
+      "region": "The south-eastern Australian state around Melbourne, the coolest on the mainland. It makes everything: elegant Pinot Noir and Chardonnay near the sea, and Shiraz and sweet fortified wines inland.",
+      "grapes": "Pinot Noir, Chardonnay, Shiraz and Muscat."
+    }
+  },
+  "Tasmania": {
+    "pt-BR": {
+      "region": "Uma ilha ao sul da Austrália, a região de vinho mais fria do país. As uvas amadurecem devagar e guardam muita acidez, e daqui vêm os melhores espumantes e Pinot Noir da Austrália.",
+      "grapes": "Pinot Noir, Chardonnay, Riesling e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "An island south of Australia, the country's coolest wine region. The grapes ripen slowly and keep a lot of acidity, and Australia's best sparkling wines and Pinot Noir come from here.",
+      "grapes": "Pinot Noir, Chardonnay, Riesling and Sauvignon Blanc."
+    }
+  },
+  "South Eastern Australia": {
+    "pt-BR": {
+      "region": "Uma área enorme que junta vários estados do sudeste da Austrália. Permite misturar uvas de muitas regiões, e é a origem dos vinhos australianos frutados e fáceis vendidos no mundo inteiro."
+    },
+    "en": {
+      "region": "A huge area joining several states of south-eastern Australia. It allows grapes from many regions to be blended, and it is the source of the fruity, easy Australian wines sold worldwide."
+    }
+  },
+  "Australia": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Austrália, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Australia, with no rules on grapes or production."
+    }
+  },
+  "Marlborough": {
+    "pt-BR": {
+      "region": "O norte da Ilha Sul da Nova Zelândia, um dos lugares mais ensolarados do país, com noites frias. O sol forte e o frio da noite dão à Sauvignon Blanc um aroma explosivo de maracujá, ervas e lima. Ganhou fama nos anos 1980, quando esse estilo novo de Sauvignon Blanc conquistou o mundo e pôs a Nova Zelândia no mapa do vinho.",
+      "grapes": "Sobretudo Sauvignon Blanc, com Pinot Noir e Chardonnay."
+    },
+    "en": {
+      "region": "The north of New Zealand's South Island, one of the country's sunniest places, with cold nights. Strong sun and night cold give Sauvignon Blanc an explosive aroma of passion fruit, herbs and lime. It became famous in the 1980s, when this new style of Sauvignon Blanc won over the world and put New Zealand on the wine map.",
+      "grapes": "Mostly Sauvignon Blanc, with Pinot Noir and Chardonnay."
+    }
+  },
+  "Nelson": {
+    "pt-BR": {
+      "region": "O canto noroeste da Ilha Sul da Nova Zelândia, ensolarado e protegido por montanhas. Faz brancos frescos e aromáticos e Pinot Noir.",
+      "grapes": "Sauvignon Blanc, Pinot Noir, Chardonnay e Riesling."
+    },
+    "en": {
+      "region": "The north-west corner of New Zealand's South Island, sunny and sheltered by mountains. It makes fresh, aromatic whites and Pinot Noir.",
+      "grapes": "Sauvignon Blanc, Pinot Noir, Chardonnay and Riesling."
+    }
+  },
+  "Canterbury": {
+    "aliases": ["Waipara", "North Canterbury"],
+    "pt-BR": {
+      "region": "A costa leste da Ilha Sul da Nova Zelândia, perto de Christchurch, seca e fresca. As montanhas barram a chuva, e as noites frias dão Pinot Noir e Riesling elegantes.",
+      "grapes": "Pinot Noir, Riesling, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The east coast of New Zealand's South Island, near Christchurch, dry and cool. The mountains block the rain, and cold nights give elegant Pinot Noir and Riesling.",
+      "grapes": "Pinot Noir, Riesling, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Martinborough": {
+    "aliases": ["Wairarapa"],
+    "pt-BR": {
+      "region": "Uma vila no sul da Ilha Norte da Nova Zelândia, protegida da chuva por montanhas e varrida por vento. O chão pedregoso e o vento dão poucas uvas, e o Pinot Noir sai concentrado e elegante, entre os melhores do país.",
+      "grapes": "Pinot Noir, Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "A village in the south of New Zealand's North Island, sheltered from rain by mountains and swept by wind. Stony soil and wind give few grapes, and the Pinot Noir comes out concentrated and elegant, among the country's best.",
+      "grapes": "Pinot Noir, Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Hawke's Bay": {
+    "aliases": ["Gimblett Gravels"],
+    "pt-BR": {
+      "region": "A costa leste da Ilha Norte da Nova Zelândia, uma das partes mais quentes e ensolaradas do país. Um antigo leito de rio, de cascalho, guarda o calor e dá tintos de Syrah e Cabernet maduros e elegantes.",
+      "grapes": "Merlot, Cabernet Sauvignon, Syrah e Chardonnay."
+    },
+    "en": {
+      "region": "The east coast of New Zealand's North Island, one of the country's warmest, sunniest parts. An old gravel riverbed holds the heat and gives ripe, elegant Syrah and Cabernet reds.",
+      "grapes": "Merlot, Cabernet Sauvignon, Syrah and Chardonnay."
+    }
+  },
+  "Tokaj": {
+    "aliases": ["Tokaji", "Tokaj-Hegyalja"],
+    "pt-BR": {
+      "region": "Colinas vulcânicas no nordeste da Hungria, onde dois rios se encontram. No outono a névoa dos rios faz nascer a podridão nobre, um fungo que seca as uvas e concentra o açúcar, e delas sai o Tokaji Aszú, um vinho doce dourado, com aroma de damasco, mel e laranja, que dura séculos. Ganhou o selo porque foi uma das primeiras regiões do mundo a ter as vinhas classificadas por lei, no século 18; Luís XIV o chamou de “vinho dos reis, rei dos vinhos”, e é Patrimônio Mundial da UNESCO.",
+      "grapes": "Sobretudo Furmint e Hárslevelű, todas de Tokaj."
+    },
+    "en": {
+      "region": "Volcanic hills in north-eastern Hungary, where two rivers meet. In autumn the river mist grows noble rot, a fungus that dries the grapes and concentrates their sugar, and from them comes Tokaji Aszú, a golden sweet wine smelling of apricot, honey and orange that lasts centuries. It earned its seal because it was one of the world's first regions with its vineyards ranked by law, in the 18th century; Louis XIV called it “the wine of kings, the king of wines”, and it is a UNESCO World Heritage Site.",
+      "grapes": "Mostly Furmint and Hárslevelű, all from Tokaj."
+    }
+  },
+  "Villány": {
+    "pt-BR": {
+      "region": "As colinas de calcário no extremo sul da Hungria, a região mais quente do país. Faz os tintos mais encorpados da Hungria, sobretudo de Cabernet Franc.",
+      "grapes": "Cabernet Franc, Cabernet Sauvignon, Merlot e Portugieser."
+    },
+    "en": {
+      "region": "The limestone hills of Hungary's far south, the country's warmest region. It makes Hungary's fullest reds, above all from Cabernet Franc.",
+      "grapes": "Cabernet Franc, Cabernet Sauvignon, Merlot and Portugieser."
+    }
+  },
+  "Eger": {
+    "pt-BR": {
+      "region": "As colinas em volta da cidade de Eger, no norte da Hungria, com adegas cavadas na rocha vulcânica. É a terra do Egri Bikavér, o “sangue de touro”: diz a lenda que os defensores da cidade beberam vinho tinto antes de resistir aos turcos, em 1552, e estes acharam que era sangue de touro. Sai um tinto de mistura, fresco e com sabor de frutas vermelhas.",
+      "grapes": "Kékfrankos, Kadarka, Merlot e Cabernet Franc."
+    },
+    "en": {
+      "region": "The hills around the town of Eger, in northern Hungary, with cellars dug into volcanic rock. It is the home of Egri Bikavér, “bull's blood”: legend says the town's defenders drank red wine before holding off the Turks in 1552, who thought it was bull's blood. It is a fresh blended red tasting of red fruit.",
+      "grapes": "Kékfrankos, Kadarka, Merlot and Cabernet Franc."
+    }
+  },
+  "Sopron": {
+    "pt-BR": {
+      "region": "As colinas junto ao lago Neusiedl, na Hungria, na fronteira com a Áustria. É a terra da Kékfrankos, a Blaufränkisch húngara, que dá tintos frescos e apimentados.",
+      "grapes": "Kékfrankos (Blaufränkisch), Zweigelt e Pinot Noir."
+    },
+    "en": {
+      "region": "The hills by Lake Neusiedl, in Hungary, on the Austrian border. It is the home of Kékfrankos, Hungary's Blaufränkisch, which makes fresh, peppery reds.",
+      "grapes": "Kékfrankos (Blaufränkisch), Zweigelt and Pinot Noir."
+    }
+  },
+  "Hungary": {
+    "aliases": ["Magyarország"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Hungria, com poucas regras."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Hungary, with few rules."
+    }
+  },
+  "Kakheti": {
+    "pt-BR": {
+      "region": "O vale do rio Alazani, no leste da Geórgia, ao pé do Cáucaso, a principal região de vinho do país. A Geórgia tem os vestígios de vinho mais antigos do mundo, de cerca de 8 mil anos, e aqui ainda se faz vinho em qvevri, grandes potes de barro enterrados no chão, uma tradição reconhecida pela UNESCO. Os brancos fermentados com as cascas saem cor de âmbar, e os tintos de Saperavi, escuros e firmes.",
+      "grapes": "Saperavi nos vinhos tintos; Rkatsiteli e Mtsvane nos vinhos brancos."
+    },
+    "en": {
+      "region": "The Alazani river valley, in eastern Georgia, at the foot of the Caucasus, the country's main wine region. Georgia has the world's oldest traces of wine, about 8,000 years old, and wine is still made here in qvevri, large clay pots buried in the ground, a tradition recognised by UNESCO. Whites fermented with their skins come out amber, and Saperavi reds dark and firm.",
+      "grapes": "Saperavi for reds; Rkatsiteli and Mtsvane for whites."
+    }
+  },
+  "Telavi": {
+    "pt-BR": {
+      "region": "A principal cidade da Kakheti, no leste da Geórgia, ao pé do Cáucaso, na região de vinho mais antiga do mundo. Faz vinhos em potes de barro enterrados, os qvevri, e tintos escuros de Saperavi.",
+      "grapes": "Saperavi, Rkatsiteli e Mtsvane."
+    },
+    "en": {
+      "region": "The main town of Kakheti, in eastern Georgia, at the foot of the Caucasus, in the world's oldest wine region. It makes wine in buried clay pots, qvevri, and dark Saperavi reds.",
+      "grapes": "Saperavi, Rkatsiteli and Mtsvane."
+    }
+  },
+  "Moldova": {
+    "pt-BR": {
+      "region": "Um pequeno país entre a Romênia e a Ucrânia, com colinas férteis e uma das maiores proporções de vinhas do mundo. Tem adegas subterrâneas gigantes, com dezenas de quilômetros de túneis, que guardam a maior coleção de vinhos do mundo.",
+      "grapes": "Fetească Neagră, Rară Neagră, Cabernet Sauvignon, Merlot e Fetească Albă.",
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Moldávia."
+    },
+    "en": {
+      "region": "A small country between Romania and Ukraine, with fertile hills and one of the highest shares of vineyards in the world. It has giant underground cellars, with tens of kilometres of tunnels, holding the world's largest wine collection.",
+      "grapes": "Fetească Neagră, Rară Neagră, Cabernet Sauvignon, Merlot and Fetească Albă.",
+      "method": "The label only names the country: the grapes may come from anywhere in Moldova."
+    }
+  },
+  "Codru": {
+    "pt-BR": {
+      "region": "As colinas cobertas de florestas no centro da Moldávia, a principal região de vinho do país. A floresta ameniza o clima, e os brancos saem frescos e os tintos, equilibrados.",
+      "grapes": "Fetească Albă, Sauvignon Blanc, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "The forested hills of central Moldova, the country's main wine region. The forest softens the climate, and the whites come out fresh and the reds balanced.",
+      "grapes": "Fetească Albă, Sauvignon Blanc, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Thracian Valley": {
+    "aliases": ["Thracian Lowlands", "Upper Thracian Plain"],
+    "pt-BR": {
+      "region": "A planície quente do sul da Bulgária, entre montanhas, onde os trácios já faziam vinho há milênios. O calor dá tintos maduros, sobretudo de Mavrud, uma uva búlgara antiga.",
+      "grapes": "Mavrud, Rubin, Cabernet Sauvignon, Merlot e Syrah."
+    },
+    "en": {
+      "region": "The warm plain of southern Bulgaria, between mountains, where the Thracians made wine millennia ago. The heat gives ripe reds, above all from Mavrud, an old Bulgarian grape.",
+      "grapes": "Mavrud, Rubin, Cabernet Sauvignon, Merlot and Syrah."
+    }
+  },
+  "Pazardjik": {
+    "aliases": ["Pazardzhik"],
+    "pt-BR": {
+      "region": "Uma cidade da planície da Trácia, no sul da Bulgária, junto ao rio Maritsa. O calor dá tintos maduros de Mavrud e de uvas francesas.",
+      "grapes": "Mavrud, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "A town on the Thracian plain, southern Bulgaria, by the Maritsa river. The heat gives ripe reds from Mavrud and French grapes.",
+      "grapes": "Mavrud, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Danube Plain": {
+    "pt-BR": {
+      "region": "A planície do norte da Bulgária, junto ao rio Danúbio, mais fresca que o sul. Faz brancos frescos e tintos leves de Gamza, uma uva local.",
+      "grapes": "Gamza, Cabernet Sauvignon, Chardonnay e Muscat."
+    },
+    "en": {
+      "region": "The plain of northern Bulgaria, by the Danube, cooler than the south. It makes fresh whites and light reds from Gamza, a local grape.",
+      "grapes": "Gamza, Cabernet Sauvignon, Chardonnay and Muscat."
+    }
+  },
+  "Melnik": {
+    "pt-BR": {
+      "region": "Uma das menores cidades da Bulgária, no sudoeste, perto da Grécia, cercada de pirâmides de areia e com adegas cavadas na rocha. O calor do vale dá tintos encorpados de uma uva local, a Melnik de folha larga.",
+      "grapes": "Shiroka Melnishka (Melnik), Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "One of Bulgaria's smallest towns, in the south-west near Greece, ringed by sand pyramids, with cellars dug into the rock. The valley's heat gives full reds from a local grape, broad-leaved Melnik.",
+      "grapes": "Shiroka Melnishka (Melnik), Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Western Cape": {
+    "pt-BR": {
+      "region": "A ponta sudoeste da África do Sul, onde se faz quase todo o vinho do país, entre montanhas e dois oceanos. O clima é mediterrâneo, e o vento frio do oceano e as montanhas refrescam as vinhas.",
+      "grapes": "Chenin Blanc, Cabernet Sauvignon, Shiraz, Pinotage e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The south-western tip of South Africa, where almost all the country's wine is made, between mountains and two oceans. The climate is Mediterranean, and cold ocean wind and the mountains cool the vines.",
+      "grapes": "Chenin Blanc, Cabernet Sauvignon, Shiraz, Pinotage and Sauvignon Blanc."
+    }
+  },
+  "Stellenbosch": {
+    "pt-BR": {
+      "region": "Vales entre montanhas perto da Cidade do Cabo. À tarde, um vento do mar que os moradores chamam de “Cape Doctor” refresca as vinhas e evita doenças, e a uva amadurece ao sol sem perder o frescor. Ganhou o selo porque faz vinho desde 1679 e é o coração do vinho sul-africano; foi aqui que nasceu a Pinotage, uma uva criada na universidade local em 1925.",
+      "grapes": "Todas as uvas vêm de Stellenbosch. As principais são Cabernet Sauvignon e Pinotage."
+    },
+    "en": {
+      "region": "Valleys between mountains near Cape Town. In the afternoon a sea wind locals call the “Cape Doctor” cools the vines and keeps disease away, and the grapes ripen in the sun without losing freshness. It earned its seal because it has made wine since 1679 and is the heart of South African wine; it was here that Pinotage was born, a grape created at the local university in 1925.",
+      "grapes": "Every grape comes from Stellenbosch. The main ones are Cabernet Sauvignon and Pinotage."
+    }
+  },
+  "Swartland": {
+    "pt-BR": {
+      "region": "Colinas secas ao norte da Cidade do Cabo, chamadas de “terra negra” pela cor de um arbusto nativo. As videiras velhas, em arbusto e sem irrigação, dão pouca uva e muito concentrada. Nos anos 2000, jovens produtores começaram a fazer aqui vinhos naturais e ousados que mudaram o vinho sul-africano.",
+      "grapes": "Chenin Blanc, Shiraz, Grenache e Cinsault."
+    },
+    "en": {
+      "region": "Dry hills north of Cape Town, called “black land” for the colour of a native shrub. Old, bush-trained, unirrigated vines give few, very concentrated grapes. In the 2000s young producers began making bold, natural wines here that changed South African wine.",
+      "grapes": "Chenin Blanc, Shiraz, Grenache and Cinsault."
+    }
+  },
+  "Wellington": {
+    "pt-BR": {
+      "region": "Um vale quente no interior do Cabo, na África do Sul, ao pé das montanhas, perto de Paarl. O calor dá tintos maduros e encorpados.",
+      "grapes": "Shiraz, Cabernet Sauvignon, Pinotage e Chenin Blanc."
+    },
+    "en": {
+      "region": "A warm inland valley in the Cape, South Africa, at the foot of the mountains near Paarl. The heat gives ripe, full reds.",
+      "grapes": "Shiraz, Cabernet Sauvignon, Pinotage and Chenin Blanc."
+    }
+  },
+  "Dealu Mare": {
+    "pt-BR": {
+      "region": "O “monte grande”, encostas viradas para o sul ao pé dos Cárpatos, na Romênia. O sol e a proteção das montanhas dão os tintos mais famosos do país, de Fetească Neagră, uma uva romena antiga.",
+      "grapes": "Fetească Neagră, Cabernet Sauvignon, Merlot e Pinot Noir."
+    },
+    "en": {
+      "region": "The “big hill”, south-facing slopes at the foot of the Carpathians, in Romania. Sun and mountain shelter give the country's most famous reds, from Fetească Neagră, an old Romanian grape.",
+      "grapes": "Fetească Neagră, Cabernet Sauvignon, Merlot and Pinot Noir."
+    }
+  },
+  "Murfatlar": {
+    "pt-BR": {
+      "region": "Colinas de calcário perto do mar Negro, no sudeste da Romênia, das mais ensolaradas do país. O calor e o outono longo dão vinhos maduros e alguns doces famosos.",
+      "grapes": "Chardonnay, Pinot Gris, Cabernet Sauvignon e Fetească Neagră."
+    },
+    "en": {
+      "region": "Limestone hills near the Black Sea, in south-east Romania, among the country's sunniest. The heat and long autumn give ripe wines and some famous sweet ones.",
+      "grapes": "Chardonnay, Pinot Gris, Cabernet Sauvignon and Fetească Neagră."
+    }
+  },
+  "Tarnave": {
+    "pt-BR": {
+      "region": "Um planalto na Transilvânia, no centro da Romênia, cercado pelos Cárpatos, fresco e alto. O frio dá brancos frescos e aromáticos.",
+      "grapes": "Fetească Regală, Sauvignon Blanc, Riesling e Traminer."
+    },
+    "en": {
+      "region": "A plateau in Transylvania, central Romania, ringed by the Carpathians, cool and high. The cold gives fresh, aromatic whites.",
+      "grapes": "Fetească Regală, Sauvignon Blanc, Riesling and Traminer."
+    }
+  },
+  "Viile Timisului": {
+    "pt-BR": {
+      "region": "As vinhas em volta de Timișoara, no oeste da Romênia, perto da Sérvia e da Hungria. O clima ameno dá vinhos frescos e frutados.",
+      "grapes": "Cadarcă, Fetească Regală, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "The vineyards around Timișoara, in western Romania, near Serbia and Hungary. The mild climate gives fresh, fruity wines.",
+      "grapes": "Cadarcă, Fetească Regală, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Romania": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Romênia, com poucas regras."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Romania, with few rules."
+    }
+  },
+  "Kent": {
+    "pt-BR": {
+      "region": "O sudeste da Inglaterra, sobre a mesma camada de giz da Champagne, que passa por baixo do Canal da Mancha. O clima frio dá uvas muito ácidas, perfeitas para espumante, e os espumantes ingleses daqui já vencem provas contra Champagnes.",
+      "grapes": "Chardonnay, Pinot Noir e Pinot Meunier."
+    },
+    "en": {
+      "region": "South-east England, on the same chalk seam as Champagne, which runs under the English Channel. The cool climate gives very sharp grapes, perfect for sparkling wine, and English sparkling wines from here now beat Champagnes in tastings.",
+      "grapes": "Chardonnay, Pinot Noir and Pinot Meunier."
+    }
+  },
+  "United Kingdom": {
+    "aliases": ["England", "English Wine"],
+    "pt-BR": {
+      "region": "A Inglaterra e o País de Gales, no limite norte de onde a uva amadurece. O frio dá uvas muito ácidas, ideais para espumantes feitos como na Champagne, que são hoje o vinho mais famoso do país."
+    },
+    "en": {
+      "region": "England and Wales, at the northern limit of where grapes ripen. The cold gives very sharp grapes, ideal for sparkling wines made as in Champagne, now the country's most famous wine."
+    }
+  },
+  "Istria": {
+    "aliases": ["Istra"],
+    "pt-BR": {
+      "region": "Uma península no norte da Croácia, no mar Adriático, com terra vermelha e cidades venezianas. A brisa do mar dá brancos frescos de Malvazija e tintos de Teran.",
+      "grapes": "Malvazija Istarska, Teran e Muškat."
+    },
+    "en": {
+      "region": "A peninsula in northern Croatia, on the Adriatic, with red earth and Venetian towns. The sea breeze gives fresh Malvazija whites and Teran reds.",
+      "grapes": "Malvazija Istarska, Teran and Muškat."
+    }
+  },
+  "Dalmatia": {
+    "aliases": ["Dalmacija"],
+    "pt-BR": {
+      "region": "A costa e as ilhas do sul da Croácia, ensolaradas e pedregosas. É a terra da Plavac Mali, filha da uva que deu origem à Zinfandel, que dá tintos encorpados e maduros.",
+      "grapes": "Plavac Mali, Pošip e Grk."
+    },
+    "en": {
+      "region": "The coast and islands of southern Croatia, sunny and stony. It is the home of Plavac Mali, an offspring of the grape behind Zinfandel, which makes full, ripe reds.",
+      "grapes": "Plavac Mali, Pošip and Grk."
+    }
+  },
+  "Krk": {
+    "pt-BR": {
+      "region": "Uma ilha no norte do Adriático, na Croácia. É a terra da Žlahtina, uma uva que só cresce aqui e dá um branco leve e fresco.",
+      "grapes": "Žlahtina, toda de Krk."
+    },
+    "en": {
+      "region": "An island in the northern Adriatic, Croatia. It is the home of Žlahtina, a grape that grows only here and gives a light, fresh white.",
+      "grapes": "Žlahtina, all from Krk."
+    }
+  },
+  "Croatia": {
+    "aliases": ["Hrvatska"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Croácia, com poucas regras."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Croatia, with few rules."
+    }
+  },
+  "Galilee": {
+    "aliases": ["Upper Galilee", "Golan Heights"],
+    "pt-BR": {
+      "region": "As montanhas do norte de Israel, com vinhas até mais de mil metros, sobre chão vulcânico e calcário. A altitude dá noites frias num país quente, e desde os anos 1980 a região faz os vinhos mais elogiados do país.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The mountains of northern Israel, with vineyards above a thousand metres on volcanic soil and limestone. Altitude brings cold nights to a hot country, and since the 1980s the region has made the country's most praised wines.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Crimea": {
+    "pt-BR": {
+      "region": "Uma península no mar Negro, com encostas ensolaradas entre as montanhas e o mar. É famosa pelos vinhos doces e fortificados da vinícola de Massandra, criada no fim do século 19 para a corte dos czares.",
+      "grapes": "Muscat, Cabernet Sauvignon, Saperavi e Aligoté."
+    },
+    "en": {
+      "region": "A peninsula on the Black Sea, with sunny slopes between the mountains and the sea. It is famous for the sweet and fortified wines of the Massandra winery, created in the late 19th century for the tsars' court.",
+      "grapes": "Muscat, Cabernet Sauvignon, Saperavi and Aligoté."
+    }
+  },
+  "Ukraine": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Ucrânia, com poucas regras."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Ukraine, with few rules."
+    }
+  },
+  "Thrace": {
+    "aliases": ["Trakya"],
+    "pt-BR": {
+      "region": "A parte europeia da Turquia, entre o mar Negro e o mar de Mármara. A brisa dos dois mares refresca as vinhas, e faz tintos e brancos de uvas turcas e francesas.",
+      "grapes": "Adakarası, Papazkarası, Cabernet Sauvignon, Merlot e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The European part of Turkey, between the Black Sea and the Sea of Marmara. Breezes from both seas cool the vines, and it makes reds and whites from Turkish and French grapes.",
+      "grapes": "Adakarası, Papazkarası, Cabernet Sauvignon, Merlot and Sauvignon Blanc."
+    }
+  },
+  "Ankara": {
+    "pt-BR": {
+      "region": "O planalto da Anatólia em volta de Ankara, na Turquia, alto e seco, com invernos frios. É a terra da Kalecik Karası, uma uva local que dá tintos leves e frutados.",
+      "grapes": "Kalecik Karası, Narince e Öküzgözü."
+    },
+    "en": {
+      "region": "The Anatolian plateau around Ankara, in Turkey, high and dry, with cold winters. It is the home of Kalecik Karası, a local grape that makes light, fruity reds.",
+      "grapes": "Kalecik Karası, Narince and Öküzgözü."
+    }
+  },
+  "Podravje": {
+    "aliases": ["Štajerska Slovenija"],
+    "pt-BR": {
+      "region": "O nordeste da Eslovênia, com colinas íngremes junto à Áustria e à Hungria. Em Maribor cresce a videira mais velha do mundo, com mais de 400 anos. O frio dá brancos frescos e aromáticos.",
+      "grapes": "Šipon (Furmint), Laški Rizling, Sauvignon Blanc e Traminer."
+    },
+    "en": {
+      "region": "North-eastern Slovenia, with steep hills by Austria and Hungary. In Maribor grows the world's oldest vine, over 400 years old. The cool climate gives fresh, aromatic whites.",
+      "grapes": "Šipon (Furmint), Laški Rizling, Sauvignon Blanc and Traminer."
+    }
+  },
+  "Slovenia": {
+    "aliases": ["Slovenija"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Eslovênia."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Slovenia."
+    }
+  },
+  "Valais": {
+    "aliases": ["Wallis"],
+    "pt-BR": {
+      "region": "O alto vale do Ródano, nos Alpes suíços, com vinhas em degraus de pedra nas encostas íngremes viradas para o sol. É a parte mais seca e ensolarada da Suíça, e guarda uvas que só existem aqui, como a Petite Arvine.",
+      "grapes": "Chasselas (Fendant), Pinot Noir, Petite Arvine, Cornalin e Humagne Rouge."
+    },
+    "en": {
+      "region": "The upper Rhône valley, in the Swiss Alps, with stone-terraced vineyards on steep sunny slopes. It is the driest, sunniest part of Switzerland and keeps grapes found only here, such as Petite Arvine.",
+      "grapes": "Chasselas (Fendant), Pinot Noir, Petite Arvine, Cornalin and Humagne Rouge."
+    }
+  },
+  "Vetroz": {
+    "pt-BR": {
+      "region": "Uma vila do Valais, nos Alpes suíços, com encostas de pedra viradas para o sol. É a terra da Amigne, uma uva branca rara que quase só existe aqui e dá vinhos secos ou doces, com aroma de tangerina.",
+      "grapes": "Amigne, Petite Arvine e Pinot Noir."
+    },
+    "en": {
+      "region": "A village in the Valais, Swiss Alps, with stony sunny slopes. It is the home of Amigne, a rare white grape found almost only here, making dry or sweet wines smelling of tangerine.",
+      "grapes": "Amigne, Petite Arvine and Pinot Noir."
+    }
+  },
+  "Chablais": {
+    "pt-BR": {
+      "region": "A ponta leste do Lago Léman, no cantão de Vaud, na Suíça, ao pé dos Alpes. A Chasselas dá brancos leves, frescos e minerais.",
+      "grapes": "Chasselas e Pinot Noir."
+    },
+    "en": {
+      "region": "The eastern end of Lake Geneva, in the canton of Vaud, Switzerland, at the foot of the Alps. Chasselas gives light, fresh, mineral whites.",
+      "grapes": "Chasselas and Pinot Noir."
+    }
+  },
+  "Zürich": {
+    "pt-BR": {
+      "region": "As margens do lago de Zurique, no norte da Suíça, frias para a uva. O lago ameniza o clima. Foi um suíço que criou a Müller-Thurgau, uva hoje plantada em toda a Europa.",
+      "grapes": "Pinot Noir e Müller-Thurgau."
+    },
+    "en": {
+      "region": "The shores of Lake Zurich, in northern Switzerland, cool for grapes. The lake softens the climate. It was a Swiss scientist who created Müller-Thurgau, a grape now planted all over Europe.",
+      "grapes": "Pinot Noir and Müller-Thurgau."
+    }
+  },
+  "Moselle": {
+    "aliases": ["Moselle Luxembourgeoise"],
+    "pt-BR": {
+      "region": "As margens do rio Mosela em Luxemburgo, de frente para a Alemanha, com calcário. O frio dá brancos leves e frescos e espumantes, o Crémant de Luxembourg.",
+      "grapes": "Rivaner, Auxerrois, Riesling, Pinot Gris e Elbling."
+    },
+    "en": {
+      "region": "The banks of the Moselle in Luxembourg, facing Germany, on limestone. The cool climate gives light, fresh whites and sparkling Crémant de Luxembourg.",
+      "grapes": "Rivaner, Auxerrois, Riesling, Pinot Gris and Elbling."
+    }
+  },
+  "Župa": {
+    "pt-BR": {
+      "region": "Um vale no centro da Sérvia, protegido por montanhas, uma das regiões de vinho mais antigas do país. É a terra da Prokupac, uma uva sérvia que dá tintos frutados.",
+      "grapes": "Prokupac, Tamjanika e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A valley in central Serbia, sheltered by mountains, one of the country's oldest wine regions. It is the home of Prokupac, a Serbian grape that makes fruity reds.",
+      "grapes": "Prokupac, Tamjanika and Cabernet Sauvignon."
+    }
+  },
+  "Muzla": {
+    "pt-BR": {
+      "region": "Uma vila no sul da Eslováquia, perto do Danúbio e da Hungria, com clima quente para o país. Faz brancos frescos e tintos leves.",
+      "grapes": "Grüner Veltliner, Welschriesling, Frankovka (Blaufränkisch) e Cabernet."
+    },
+    "en": {
+      "region": "A village in southern Slovakia, near the Danube and Hungary, warm for the country. It makes fresh whites and light reds.",
+      "grapes": "Grüner Veltliner, Welschriesling, Frankovka (Blaufränkisch) and Cabernet."
+    }
+  },
+  "Commandaria": {
+    "pt-BR": {
+      "region": "Aldeias nas encostas das montanhas de Troodos, no Chipre. As uvas secam ao sol depois da colheita e dão um vinho doce, escuro, com sabor de passas e mel. Os cavaleiros cruzados já o faziam no século 12, e é considerado o vinho com nome mais antigo ainda produzido no mundo.",
+      "grapes": "Xynisteri e Mavro, todas das aldeias."
+    },
+    "en": {
+      "region": "Villages on the slopes of the Troodos mountains, in Cyprus. The grapes dry in the sun after harvest and give a dark, sweet wine tasting of raisins and honey. Crusader knights already made it in the 12th century, and it is thought the oldest named wine still produced in the world.",
+      "grapes": "Xynisteri and Mavro, all from the villages."
+    }
+  },
+  "Tikveš": {
+    "pt-BR": {
+      "region": "A maior região de vinho da Macedônia do Norte, um vale quente e ensolarado junto ao rio Vardar. É a terra da Vranec, que dá tintos escuros e encorpados.",
+      "grapes": "Vranec, Kratošija e Smederevka."
+    },
+    "en": {
+      "region": "North Macedonia's largest wine region, a hot, sunny valley by the Vardar river. It is the home of Vranec, which makes dark, full reds.",
+      "grapes": "Vranec, Kratošija and Smederevka."
+    }
+  },
+  "Limburg": {
+    "pt-BR": {
+      "region": "O sul da Holanda, em volta de Maastricht, com colinas de calcário raras no país. O frio dá brancos leves e frescos e espumantes.",
+      "grapes": "Pinot Blanc, Pinot Gris, Auxerrois, Riesling e Pinot Noir."
+    },
+    "en": {
+      "region": "The south of the Netherlands, around Maastricht, with limestone hills rare in the country. The cool climate gives light, fresh whites and sparkling wines.",
+      "grapes": "Pinot Blanc, Pinot Gris, Auxerrois, Riesling and Pinot Noir."
+    }
+  }
+}

@@ -141,6 +141,11 @@ struct NewNoteResourcesUIModel {
     var checkingText = String(localized: "Checking…", bundle: .module)
     var didYouMeanText = String(localized: "Did you mean", bundle: .module)
 
+    /// Over the closest chips, when none holds the search as typed.
+    func closestText(_ query: String) -> String {
+        String(localized: "Closest to “\(query)”", bundle: .module)
+    }
+
     /// The field of a chip sheet for a word of one's own (CELLAR-R18a).
     func writePrompt(_ kind: ChipWordKind) -> String {
         switch kind {

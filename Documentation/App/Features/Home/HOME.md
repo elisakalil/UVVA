@@ -6,7 +6,7 @@
 
 ## 1. Objetivo
 
-A Home é a primeira aba da app. Ela junta, numa lista fixa de cards, o que é mais útil para o usuário hoje: um vinho com prato, os amigos, a lição em andamento, o efeito do último vinho no paladar, atalhos para aprender, uma palavra do glossário e vinhos para avaliar.
+A Home é a primeira aba da app. Ela junta, numa lista fixa de cards, o que é mais útil para o usuário hoje: um vinho com prato, os amigos, a lição em andamento, o efeito do último vinho no paladar, atalhos para aprender e vinhos para avaliar.
 
 Cada card decide sozinho se aparece e em que variante, a partir do seu próprio estado. Não existe um modo "primeiro uso" da Home inteira.
 
@@ -17,17 +17,18 @@ A Home também é dona do **tour guiado** (seção 5): uma camada por cima da Ho
 | Dado | De onde vem | Usado por |
 | --- | --- | --- |
 | `user.firstName` | Onboarding | Header, Tour guiado |
-| `palateMap` | Quiz | Melhor match, Vinhos para o paladar |
+| `palateMap` | Quiz | Vinhos para o paladar |
 | `seenTours` (por conta; o tour da Home é `"home"`) | Home | Tour guiado |
 | `quizExit` (`.homeWithTour`) | Quiz (QUIZ-R25) | Tour guiado |
 | `friends: [Friend]` (com `hasMap`, `compatibility`) | Friends | Card de amigos |
 | `moduleProgress: [ModuleProgress]` (com `lastOpenedAt`, lição e passo atuais) | Learn | Continuar lição |
 | `lastRating: Rating?` (com variação por eixo) | Cellar / Home | Eixo que mudou |
 | `ratedWineIDs: Set<WineID>` | Cellar / Home | Vinhos para o paladar |
-| `wineCatalog: [Wine]` | Catálogo | Melhor match, Vinhos para o paladar, Escolha o seu vinho |
-| `glossary: [GlossaryTerm]` | Glossário | Palavra do dia |
+| `wineCatalog: [Wine]` | Catálogo | Vinhos para o paladar, Escolha o seu vinho |
+| `tasted: [CellarEntry]` (os do Cellar com veredito) | Cellar | Por onde sua taça passou |
+| `certificates: [Certificate]` | Learn | Por onde sua taça passou (regiões) |
 | `notifications: [Notification]` (com `isRead`) | Notificações | Header |
-| `clock` | Aparelho | Palavra do dia |
+| `clock` | Aparelho | Learn (sugestões do dia) |
 
 **Para TDD:** a montagem dos cards é uma função pura, sem UI:
 
@@ -44,17 +45,16 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 | # | Card | Pode não aparecer? |
 | --- | --- | --- |
 | 1 | Header (saudação, `+`, sino) | Não |
-| 2 | Melhor match (vinho e prato) | Sim |
+| 2 | Por onde sua taça passou (mapa) | Não |
 | 3 | Amigos | Não (muda de variante) |
 | 4 | Continuar lição | Sim |
 | 5 | O eixo que mudou | Sim |
 | 6 | Learn (A region, A grape, A lesson) | Não |
-| 7 | Palavra do dia | Sim |
-| 8 | Vinhos para o seu paladar | Sim |
-| 9 | Escolha o seu vinho | Não |
+| 7 | Vinhos para o seu paladar | Sim |
+| 8 | Escolha o seu vinho | Não |
 
 **Critérios**
-- Dado um estado em que todos os cards aparecem, quando a Home é montada, então a lista tem os 9 cards na ordem da tabela.
+- Dado um estado em que todos os cards aparecem, quando a Home é montada, então a lista tem os 8 cards na ordem da tabela.
 - Dado um estado sem lição em andamento e sem avaliações, quando a Home é montada, então "Continuar lição" e "O eixo que mudou" não estão na lista, e a ordem dos outros se mantém.
 
 ---
@@ -101,50 +101,62 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - Dados dois cursos começados, quando a Home carrega, então só a lição do curso aberto por último aparece como à espera.
 - Dada uma notificação lida, quando a app abre de novo, então continua lida.
 
-### 4.2 Melhor match (vinho e prato)
+### 4.2 Por onde sua taça passou (2026-11-29)
 
-**HOME-R06 · Escolha.** Um vinho do catálogo escolhido a partir do mapa do paladar, com o prato que o acompanha. O card abre direto no nome do vinho, sem título por cima (2026-11-10).
+**HOME-R06 · O mapa no topo (2026-11-29).** O primeiro card depois do header é "Where your glass has been" (pt-BR "Por onde sua taça passou"), que saiu de You › Progress (antes YOU-R07a). Substitui o melhor match (vinho e prato), que saiu da app.
+- **Título:** "Where your glass has been", numa fonte simples e de peso médio, que se destaca pelo peso e não pelo tamanho (2026-11-29).
+- **Subtítulo:** de quantas regiões e de quantos países vieram os vinhos provados (os do Cellar com veredito): "8 regions · 5 countries" (pt-BR "8 regiões · 5 países"). Cada nome conta uma vez, sem diferença entre maiúsculas e minúsculas; um vinho sem região conta só no país. 1 região e 1 país vão no singular.
+- **Miniatura:** o mapa-múndi parado, sem legenda. As regiões dos cursos concluídos são pontos creme com um anel, e os vinhos provados aparecem pintados na terra em **branco**, numa mancha que esmaece a partir do lugar; quanto mais garrafas de um lugar, maior a mancha. No card, o desenho é mais forte que na tela cheia, para ler de relance sobre o vidro: terra mais preenchida, contorno quase opaco e mais grosso, e a mancha já branca cheia com 1 garrafa, mais larga e esmaecendo mais devagar (2026-11-29). A mancha de um lugar nunca sai do continente dele: um vinho de Portugal pinta no máximo a Europa, nunca o norte da África. Como o atlas tem Europa, África e Ásia num bloco só de terra (e as Américas noutro), os continentes são separados por linhas pelo mar: Gibraltar, Mediterrâneo, Suez e mar Vermelho, Bósforo, Cáucaso, Urais, Panamá e Timor. Chipre, a Geórgia e a Turquia ficam na Ásia. A miniatura é desenhada uma vez e não se mexe, para não pesar na rolagem da Home.
+- **Toque:** tocar em qualquer parte do card abre o mapa em tela cheia (HOME-R06a).
+- **Vazio:** sem nenhum vinho provado e nenhuma região concluída, o card continua lá, com o mundo em branco, o texto "Your first wine shows up here, at the place it was made." (pt-BR "Seu primeiro vinho aparece aqui, no lugar onde foi feito.") e o botão "Scan a label", que abre o scan do `+` (HOME-R03). Tocar no card também abre o scan.
+- **Quando muda:** depois de uma nota nova, com a Home inteira (HOME-R10c); depois de uma nota editada ou apagada no Cellar, na próxima vez que a Home aparece, sem cortina (HOME-R10c); depois de concluir um curso, quando a Home é lida de novo.
 
-**HOME-R07 · Topo do match (2026-11-09).** O card mostra o vinho no topo da lista de match: o vinho com prato mais próximo do mapa (SHARED-R07). Não segue o dia: fica o mesmo enquanto o mapa for o mesmo e muda quando o mapa muda, numa avaliação (a nota do Cellar, CELLAR-R19, QUIZ-R22) ou num Quiz refeito (QUIZ-R18a). Só o vinho do topo recebe o prato; se nenhuma receita servir ao tipo dele, o lugar passa ao seguinte. Vinhos igualmente próximos seguem a ordem da chave do vinho, para o topo ser o mesmo em todas as leituras. Substitui a troca diária.
-
-**HOME-R08 · Pode repetir o Cellar.** Substituída pela HOME-R08a (2026-11-12): o melhor match já não sugere um vinho que está no Cellar.
-
-**HOME-R08a · Só vinhos novos (2026-11-12).** Os cards que sugerem vinhos (o melhor match, "A wine for each strong trait" e "Choose yourself") só sugerem vinhos novos: vinhos que não estão no Cellar do usuário, provados ou Not yet. Um vinho avaliado que não está no Cellar (avaliado na Home antes da HOME-R24 atual) continua novo.
-- **Uma lista só:** o catálogo é ordenado pelo mapa (SHARED-R07) e os vinhos do Cellar saem dessa lista antes de o prato ser escolhido; os três cards leem a mesma lista. O prato vai para o primeiro vinho novo a que uma receita sirva (HOME-R07).
-- **Um vinho entra no Cellar:** sai dos três cards sem ranking novo e sem cortina, porque o mapa não mexeu (HOME-R23). Se era o melhor match, o vinho novo seguinte com receita passa a ser o melhor match, com o seu prato. Depois de uma nota nova, a Home é lida toda de novo (HOME-R10c).
-- **Um vinho sai do Cellar** (a nota apagada, CELLAR-R29): volta a ser novo, e o catálogo é ordenado de novo para ele voltar ao lugar dele; sem cortina, se o mapa não mexeu.
-- **Sem travar a app:** o ranking dos vinhos do catálogo e as receitas são lidos na fila do catálogo, fora da main thread; tirar os vinhos do Cellar, escolher o prato, montar os cards e a busca de "Find my wine" correm em tarefas em segundo plano. A main thread só publica o resultado, e a Home mostra o que já tinha até lá.
+**HOME-R06a · O mapa em tela cheia (2026-11-29).** O mapa ocupa a tela, sobre a foto das colinas, com as manchas em burgundy (o vinho das lições), com "Back" à esquerda e o título à direita, por cima do mapa. A legenda fica no pé: "BOTTLES 1 ━━ 8+", do vinho transparente (1 garrafa) ao cheio (8 ou mais).
+- **Mover:** o mapa abre no zoom mínimo, com o mundo inteiro no quadro, e "Reset" volta a ele. Pinçar aproxima onde estão os dedos; ampliado, arrastar move o mapa para qualquer lado, e ao soltar ele desliza e desacelera. Cada duplo toque aproxima mais um passo e, no máximo, volta ao mundo inteiro. De perto aparecem os nomes dos lugares.
+- **Um lugar:** tocar num lugar pintado abre uma folha com o nome do lugar, quantas garrafas e os vinhos provados dali (nome, produtor e safra). Tocar num vinho fecha a folha e o mapa, vai para a Adega e abre a nota desse vinho (CELLAR-R26).
+- **Onde cada vinho cai:** na sua região, se ela estiver no atlas; senão, no meio do país, e o lugar leva o nome do país. Sem região nem país conhecidos, o vinho não aparece no mapa nem conta no subtítulo. Vinhos do mesmo lugar dividem a mancha.
 
 **Critérios**
-- Dado o melhor match A, quando A vai para o Cellar, então o card mostra o vinho novo seguinte com prato, e A não aparece em "Choose yourself".
-- Dado um vinho no Cellar como Not yet, então ele não aparece em nenhum dos três cards.
+- Dados 3 vinhos provados, 2 do Douro e 1 de Mendoza, quando a Home é montada, então o card 2 é o mapa, com "2 regions · 2 countries".
+- Dado um vinho no Cellar como Not yet, então ele não aparece no mapa nem conta no subtítulo.
+- Dado um curso de região concluído, então a região aparece como ponto; um curso de casta não aparece.
+- Dado nenhum vinho provado e nenhum curso de região concluído, então o card mostra o mundo em branco, o convite e "Scan a label".
+- Dado o mapa em tela cheia, quando o usuário toca num lugar e depois num vinho, então o mapa fecha e a nota do vinho abre na Adega.
+- Dada uma nota apagada no Cellar, quando a Home volta a aparecer, então o vinho sai do mapa sem cortina e sem a Home ser lida toda de novo.
+
+**HOME-R07 · Topo do match.** Removida (2026-11-29): o melhor match saiu da Home (HOME-R06).
+
+**HOME-R08 · Pode repetir o Cellar.** Substituída pela HOME-R08a (2026-11-12).
+
+**HOME-R08a · Só vinhos novos (2026-11-12).** Os cards que sugerem vinhos ("A wine for each strong trait" e "Choose yourself") só sugerem vinhos novos: vinhos que não estão no Cellar do usuário, provados ou Not yet. Um vinho avaliado que não está no Cellar (avaliado na Home antes da HOME-R24 atual) continua novo.
+- **Uma lista só:** o catálogo é ordenado pelo mapa (SHARED-R07) e os vinhos do Cellar saem dessa lista; os dois cards leem a mesma lista. A Home não lê receitas (2026-11-29: o prato era só do melhor match).
+- **Um vinho entra no Cellar:** sai dos dois cards sem ranking novo e sem cortina, porque o mapa não mexeu (HOME-R23). Depois de uma nota nova, a Home é lida toda de novo (HOME-R10c).
+- **Um vinho sai do Cellar** (a nota apagada, CELLAR-R29): volta a ser novo, e o catálogo é ordenado de novo para ele voltar ao lugar dele; sem cortina, se o mapa não mexeu.
+- **Sem travar a app:** o ranking dos vinhos do catálogo é lido na fila do catálogo, fora da main thread; tirar os vinhos do Cellar, montar os cards e a busca de "Find my wine" correm em tarefas em segundo plano. A main thread só publica o resultado, e a Home mostra o que já tinha até lá.
+
+**Critérios**
+- Dado o primeiro vinho de "Choose yourself" A, quando A vai para o Cellar, então A sai de "Choose yourself" sem o catálogo ser ordenado de novo.
+- Dado um vinho no Cellar como Not yet, então ele não aparece em nenhum dos dois cards.
 - Dado um vinho do Cellar cuja nota é apagada, quando a Home volta a aparecer, então ele pode voltar a ser sugerido.
 - Dada uma Home aberta, quando um vinho entra no Cellar, então o catálogo não é ordenado de novo.
 
-**HOME-R09 · Receita.** "See the wine & the dish" expande o card: o prato, por que combina, ingredientes, passos e como servir. "Show less" recolhe.
+**HOME-R09 · Receita.** Removida (2026-11-29), com o melhor match.
 
-**HOME-R09a · Find the wine.** Abre, dentro da app (Safari em folha), uma pesquisa na internet com o produtor, o nome e o ano do vinho; sem ano, só produtor e nome. O produtor não se repete quando já está no nome (2026-10-31).
+**HOME-R09a · Find the wine.** Na folha do vinho (HOME-R24, HOME-R28a), abre, dentro da app (Safari em folha), uma pesquisa na internet com o produtor, o nome e o ano do vinho; sem ano, só produtor e nome. O produtor não se repete quando já está no nome (2026-10-31).
 
-**HOME-R10 · Ausência.** O card não aparece se o catálogo não tiver nenhum vinho com prato associado. Não há match mínimo: com o mapa longe de todos os vinhos, o topo aparece na mesma, com a sua % (2026-11-09).
+**HOME-R10 · Ausência.** Removida (2026-11-29): o mapa do topo aparece sempre, vazio ou não (HOME-R06).
 
-**HOME-R10c · Só o que segue o mapa (2026-11-10).** Quando o mapa muda, a Home não é lida toda de novo: lê só o que segue o mapa (o mapa, as avaliações, as chaves do Cellar e o ranking do catálogo) e refaz os cards sobre isso.
+**HOME-R10c · Só o que segue o mapa (2026-11-10).** Quando o mapa muda, a Home não é lida toda de novo: lê só o que segue o mapa (o mapa, as avaliações, as chaves do Cellar, os vinhos provados e o ranking do catálogo) e refaz os cards sobre isso.
 - **Quando:** numa nota editada ou apagada no Cellar (CELLAR-R29), na próxima vez que a Home aparece, uma vez só, por mais notas que tenham mudado.
-- **Depois de uma nota nova (2026-11-12):** a Home é lida toda de novo, não só o que segue o mapa, porque o match de cada vinho e "A wine for each strong trait" mudam com a avaliação. Durante a leitura, todos os cards mostram a cortina de uvinhas descrita em **Loading**, cada um com o seu tamanho e cantos, e não respondem a toques; os cards novos chegam com o fim das cortinas. Quando a nota veio do "Add to cellar" do melhor match, a Home também volta ao topo, numa rolagem suave, e o card recolhe quando ela chega lá (as duas coisas ao mesmo tempo faziam os cards saltar), tudo sob a cortina, para o melhor match novo aparecer ali; vinda da folha do vinho ou do Cellar, a Home fica onde estava (2026-11-12).
-- **Antes de ler o catálogo:** a Home compara o mapa, os vinhos avaliados, a última avaliação e as chaves do Cellar com os que tem. Se nada mudou (uma nota que só mudou o texto), não há loading nem ranking. Se só o Cellar mudou, não há loading: um vinho que entrou no Cellar sai das sugestões sem ranking novo, e um que saiu dele obriga a ordenar o catálogo de novo (HOME-R08a).
-- **Loading:** o card do melhor match e "Wines for your palate" mostram uma cortina de uvinhas, em vários tamanhos e opacidades, que escorre devagar de cima para baixo. O card mantém o tamanho (o do melhor match recolhe, se estava aberto), o conteúdo some por baixo da cortina e não responde a toques. Com Reduce Motion, as uvas ficam paradas.
+- **Depois de uma nota nova (2026-11-12):** a Home é lida toda de novo, não só o que segue o mapa, porque o match de cada vinho e "A wine for each strong trait" mudam com a avaliação. Durante a leitura, todos os cards mostram a cortina de uvinhas descrita em **Loading**, cada um com o seu tamanho e cantos, e não respondem a toques; os cards novos chegam com o fim das cortinas. A Home fica onde estava.
+- **Antes de ler o catálogo:** a Home compara o mapa, os vinhos avaliados, a última avaliação, as chaves do Cellar e os vinhos provados com os que tem. Se nada mudou (uma nota que só mudou o texto), não há loading nem ranking. Se só o Cellar mudou, não há loading: um vinho que entrou no Cellar sai das sugestões sem ranking novo, um que saiu dele obriga a ordenar o catálogo de novo (HOME-R08a), e o mapa do topo é refeito com os vinhos provados de agora (HOME-R06).
+- **Loading:** "Wines for your palate" mostra uma cortina de uvinhas, em vários tamanhos e opacidades, que escorre devagar de cima para baixo. O card mantém o tamanho, o conteúdo some por baixo da cortina e não responde a toques. Com Reduce Motion, as uvas ficam paradas.
 - **Fim:** os cards novos e o fim do loading chegam juntos; a cortina sai num fade lento (1,4 s) enquanto o conteúdo novo aparece. A cortina fica pelo menos 1,8 s, para ser vista a correr e não como um piscar.
-- Os outros cards não mostram loading; os que usam o mapa (amigos, o eixo que mudou, "Choose your wine") são refeitos em silêncio.
+- Os outros cards não mostram loading; os que usam o mapa (amigos, o eixo que mudou, "Choose your wine") e o mapa do topo são refeitos em silêncio.
 
-**HOME-R10a · Por que foi escolhido (2026-11-01).** O card lê o vinho contra o mapa com a mesma leitura para todos os textos (`WineFit`), para que eles nunca se contradigam. "Alto" é nível acima de 5, no mapa e no vinho; 5 é neutro (QUIZ-R14a).
-- **Eixos mostrados:** os 3 eixos mais fortes do mapa. Entre eixos empatados no mapa, vão os que o vinho tem mais altos (nunca a ordem canônica).
-- **Eixos em comum:** até 2 eixos altos no mapa e no vinho, na mesma ordem.
-- **Frase:**
-  - 2 em comum: "Your map likes [a] and [b], and this wine is high on both.";
-  - 1 em comum: "Your map likes [a], and this wine is high on it.";
-  - nenhum, sem eixo alto no mapa nem no vinho: "Nothing runs high on your map, and nothing runs high on this wine.";
-  - nenhum nos outros casos: sem frase.
+**HOME-R10a · Por que foi escolhido.** Removida (2026-11-29), com o melhor match.
 
-**HOME-R10b · With your palate (2026-11-01).** O match em % (QUIZ-R21) e duas linhas. No card hero, ao lado do número só "match", em tamanho maior ("81% match"); a folha do vinho (HOME-R28a) mantém "match with your map" (2026-11-25).
+**HOME-R10b · With your palate (2026-11-01).** O match em % (QUIZ-R21) e duas linhas, na folha do vinho (HOME-R28a), com "match with your map" (2026-11-25).
 - **Em comum:**
   - "High in [a] and [b], like your map." / "High in [a], like your map.";
   - sem eixo alto no mapa: "Bolder than your map, which has no high axis." se o vinho tem algum eixo alto, ou então "Quiet on every axis, like your map.";
@@ -154,11 +166,8 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - Todos os textos estão no catálogo de strings da Home.
 
 **Critérios**
-- Dado o mesmo mapa, quando a Home é montada nos dias 27/10 e 28/10, então o vinho do card é o mesmo nos dois.
-- Dado o vinho A no topo, quando o usuário guarda uma nota que avalia um vinho e o mapa passa a estar mais perto do vinho B, então o card mostra B sem a Home ser reaberta.
-- Dados dois vinhos igualmente próximos do mapa, então o card mostra sempre o mesmo dos dois.
-- Dado um mapa a 40% do vinho mais próximo, então o card aparece com esse vinho.
-- Dada uma nota cujo veredito mudou no Cellar, quando a Home volta a aparecer, então só o melhor match e "Wines for your palate" mostram a cortina, e o resto da Home não é lido.
+- Dado o vinho A no topo de "Choose yourself", quando o usuário guarda uma nota que avalia um vinho e o mapa passa a estar mais perto do vinho B, então B vai para o topo sem a Home ser reaberta.
+- Dada uma nota cujo veredito mudou no Cellar, quando a Home volta a aparecer, então só "Wines for your palate" mostra a cortina, e o resto da Home não é lido.
 - Dadas três notas editadas no Cellar, quando a Home volta a aparecer, então o que segue o mapa é lido uma vez.
 - Dada uma nota que só mudou o texto, quando a Home volta a aparecer, então não há cortina e o catálogo não é ordenado de novo.
 - Dado um mapa todo em 3 e um vinho alto em Fruit (8) e Acidity (7), então os eixos mostrados são Fruit e Acidity primeiro, a frase do card não aparece e a linha em comum é "Bolder than your map, which has no high axis."
@@ -218,21 +227,24 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - "A grape" abre Learn › By grape.
 - "A lesson" abre Learn › The path, no módulo em andamento; sem módulo em andamento, abre no primeiro módulo não concluído.
 
-### 4.7 Palavra do dia
-
-**HOME-R19 · Escolha.** Uma palavra aleatória do glossário (SHARED-R18), independente do usuário, do progresso e do paladar.
-
-**HOME-R20 · Conteúdo.** Termo, pronúncia e definição.
-
-**HOME-R21 · Ausência.** O card não aparece se o glossário estiver vazio.
+**HOME-R18a · De onde vem a casta (2026-11-29).** No atalho "Learn a grape" (pt-BR "Conheça uma casta"), o subtítulo diz de onde a uva vem: "A grape from Rioja, in Spain" (pt-BR "Uma uva de Rioja, na Espanha").
+- **A região:** o curso de região do Learn que lista a casta (pelo nome ou por um dos outros nomes dela) mais acima entre as suas uvas, no primeiro país da casta que tenha um; entre regiões empatadas, a que vem primeiro no catálogo. Por exemplo: Touriga Nacional, do Douro, em Portugal; Malbec, de Mendoza, na Argentina; Pinot Noir, da Borgonha, na França.
+- **Sem região:** quando nenhum curso de região lista a casta, só o país: "A grape from Italy" (pt-BR "Uma uva da Itália").
+- **As preposições:** em pt-BR cada região e cada país tem a sua frase no catálogo de textos, para contrair certo: "do Douro", "da Toscana", "de Rioja"; "em Portugal", "na França", "no Chile", "nos Estados Unidos". Um lugar sem frase usa "de" e "em".
+- Substitui o subtítulo antigo, que era o nome da lição.
 
 **Critérios**
-- Dado um glossário com 1 termo, então a palavra do dia é esse termo.
-- Dado um gerador aleatório com semente fixa, então a palavra escolhida é sempre a mesma (o gerador é injetado para os testes).
+- Dada a casta Tempranillo (Espanha, Portugal) e os cursos Rioja e Ribera del Duero, que a listam em primeiro, então o subtítulo é "A grape from Rioja, in Spain".
+- Dada uma casta que nenhum curso de região lista, só de Itália, então o subtítulo é "A grape from Italy".
 
-### 4.8 Vinhos para o seu paladar
+**HOME-R18b · Um módulo da trilha (2026-11-29).** O atalho "Learn a lesson" (pt-BR "Faça uma lição") sugere um módulo da trilha, não uma lição solta: o card mostra só o resumo do módulo, sem o nome dele, no formato "Aprenda x e y", com no máximo duas coisas que o módulo ensina, ditas de forma concreta ("Aprenda a reconhecer defeitos e a avaliar a qualidade", não "Defeitos e qualidade"). O resumo ocupa o lugar e o tamanho do título (2026-11-30). O resumo é o campo `summary` de cada módulo da trilha (`Data/Learn/Path/*/module.json`, e `Data/Localizations/pt-BR/learn.json` em pt-BR); a descrição longa continua só no Learn, porque no card ela ocupava linhas demais (2026-11-30). Tocar continua abrindo o módulo na lição onde o usuário está. Sem resumo, o subtítulo é a descrição do módulo; sem descrição, o da lição. Substitui o título e o subtítulo da lição ("Gosto de rolha / A falha do musty"), que sozinhos não diziam do que a lição tratava.
 
-**HOME-R22 · Lista.** Mostra uma sugestão para cada eixo do mapa com valor alto (≥ 7) ou baixo (≤ 4) que tenha um vinho elegível no catálogo. O vinho precisa estar na mesma faixa naquele eixo. Quando o mapa está abaixo de 4, o vinho também precisa estar abaixo de 4. A menor distância no eixo tem prioridade, seguida pela similaridade geral (SHARED-R07). As linhas seguem a ordem canônica dos eixos e um vinho pode aparecer em mais de um eixo. Cada linha mostra nome e produtor e o ícone com o nível do eixo, sem safra nem frase sobre o encaixe (2026-11-10). O card não tem título de seção: o título fica dentro do card, em Red Grapes, e diz o que a lista é: "A wine for each strong trait of your map" (2026-11-10).
+**Critérios**
+- Dado o módulo "Defeitos e qualidade" sugerido, então o card mostra só "Aprenda a reconhecer defeitos e a avaliar a qualidade", sem o nome do módulo nem o da lição.
+
+### 4.7 Vinhos para o seu paladar
+
+**HOME-R22 · Lista.** Mostra uma sugestão para cada eixo do mapa com valor alto (≥ 7) ou baixo (≤ 4) que tenha um vinho elegível no catálogo. O vinho precisa estar na mesma faixa naquele eixo. Quando o mapa está abaixo de 4, o vinho também precisa estar abaixo de 4. A menor distância no eixo tem prioridade, seguida pela similaridade geral (SHARED-R07). As linhas seguem a ordem canônica dos eixos e um vinho pode aparecer em mais de um eixo. Cada linha mostra nome e produtor e o ícone com o nível do eixo, sem safra nem frase sobre o encaixe (2026-11-10). À direita, antes da seta, cada linha mostra o match do vinho com o mapa do usuário ("82%"), o mesmo número da folha do vinho (SHARED-R07); o VoiceOver lê "82% match with your map" (pt-BR "82% de match com seu mapa") (2026-11-30). O card não tem título de seção: o título fica dentro do card, em Red Grapes, e diz o que a lista é: "A wine for each strong trait of your map" (2026-11-10).
 
 **HOME-R23 · Exclusão (2026-11-10).** Vinhos que estão no Cellar, provados ou não, ficam fora da seleção (HOME-R08a, que vale para os três cards que sugerem vinhos). Quando um vinho vai para o Cellar, os eixos que ele representava passam a usar os próximos vinhos elegíveis, quando houver; a lista é refeita sem cortina (HOME-R10c), porque o mapa não mexeu. Um vinho avaliado que não foi para o Cellar continua na lista. Substitui a exclusão por avaliação.
 
@@ -253,7 +265,7 @@ Substitui a pergunta da folha ("Have you had this wine?" e "Would you drink it a
 - Dada uma nota nova guardada com um veredito que muda o mapa, então a lista é recalculada com o mapa novo.
 - Dada a folha de um vinho, então o rodapé mostra "Find the wine" e "Add to cellar", sem pergunta.
 
-### 4.9 Escolha o seu vinho
+### 4.8 Escolha o seu vinho
 
 **HOME-R26 · Sempre visível.** Um formulário no fim da Home com direção, tipo, região, harmonização opcional e até 3 notas. A harmonização usa as categorias de pratos registradas no catálogo. Tocar novamente no prato selecionado limpa esse filtro.
 
@@ -270,7 +282,7 @@ A direção é a primeira escolha do formulário. **Para o meu paladar** vem sel
 - o match (HOME-R10b), sem título, "match with your map"; em "Surprise me" também, o match real, mesmo baixo, nunca invertido (2026-11-16);
 - os factos, sem título, em duas colunas onde há par: Origin | Vintage ("2023 · 3 years", ou "Non-vintage"); Style | Grape & notes; Pairings. Os que o vinho não tem ficam fora;
 - How to serve: a temperatura de servir ("8–10 °C") e, por baixo, a frase sobre como servir; aparece com uma das duas. Não há campo "Serve at" (2026-11-11);
-- a lista dos eixos do vinho em pontos, como no card do melhor match (2026-11-11);
+- a lista dos eixos do vinho em pontos (2026-11-11);
 - os dois mapas, com a legenda This wine, Your map e In common;
 - no rodapé, fixos, "Find the wine" (HOME-R09a) e "Add to cellar" (HOME-R24) (2026-11-12).
 
@@ -306,13 +318,13 @@ func shouldShowTour(quizExit: QuizExit?, seenTours: Set<String>) -> Bool
 
 | # | Passo | Título | Texto | Área destacada |
 | --- | --- | --- | --- | --- |
-| 1 | Hero | Your best match | First on your Home is the wine with the highest match to your map, with a dish to pour it with. It changes as your map does. | Melhor match (4.2) |
+| 1 | Mapa | Where your glass has been | Every wine you rate shows up on this map, at the place it was made. The more bottles from one place, the deeper its color. The regions of the courses you finish show up too. | Por onde sua taça passou (4.2) |
 | 2 | Scan | Scan a label | Tap + and photograph the front and back of a bottle. UVVA reads the label and keeps the wine in your cellar. Every wine you rate moves your map. | Botão + (HOME-R03) |
 | 3 | Learn | Learn about wine | Short lessons on regions, grapes and tasting, a few minutes at a time. Finish a course and share your certificate. | Aba Learn |
 | 4 | Cellar | Your cellar | The wines you have tasted, with your rating, and the ones you want to try, each with its match to your map. | Aba Cellar |
 | 5 | Friends | Set a table | Add friends and see how your palates compare. Set a table and UVVA picks three bottles and a dinner menu for everyone. | Aba Friends |
 
-Sem melhor match (HOME-R10), o passo 1 destaca o card de amigos.
+O card do mapa aparece sempre (HOME-R06), então o passo 1 sempre tem o que destacar (2026-11-29).
 
 **HOME-R32 · Navegação.** O contador mostra "N of 5" (na intro, "Tour"). "Next" avança; no passo 5, o botão diz "Start". `‹` volta um passo; no passo 1, volta à intro. Tocar num dos 5 pontos de progresso abre esse passo. Durante o tour, a Home por baixo não responde a toques.
 
@@ -339,12 +351,11 @@ Sem melhor match (HOME-R10), o passo 1 destaca o card de amigos.
 ## 7. Dúvidas em aberto
 
 - [x] **Amigos pelos contatos.** Contam só os contatos adicionados como amigos pelo Quick add (FRI-R08).
-- [ ] **Palavra do dia.** É sorteada uma vez por dia (fixa durante o dia) ou a cada abertura da Home? Pode repetir a palavra de ontem?
-- [x] **Sugestão do dia.** Deixou de ser diária: é o vinho no topo da lista de match e repete-se enquanto o mapa não mudar (HOME-R07, 2026-11-09).
+- [x] **Sugestão do dia.** Saiu da Home em 2026-11-29: o topo passou a ser "Por onde sua taça passou" (HOME-R06).
 - [ ] **Eixo que mudou.** Se uma avaliação não mudar nenhum eixo (por exemplo, Maybe num vinho já muito próximo do mapa), o card mostra o quê?
 - [ ] **Escolha o seu vinho.** O que aparece quando nenhum vinho corresponde aos filtros? E "Another one" quando acabam os vinhos do tipo?
 - [ ] **Saudação.** É sempre "Welcome back", ou "Welcome" na primeira abertura depois do Onboarding (logo depois do tour, que já diz "Welcome in")?
 - [ ] **Pular o tour.** O tour pode ser pulado (por exemplo, um "Skip" na intro)? Pular conta como visto?
 - [ ] **Rever o tour.** O tour pode ser visto de novo depois (por exemplo, em You › Settings)?
 - [ ] **Tour interrompido.** Se a app fechar no meio do tour, ele aparece de novo na próxima abertura, ou só conta como visto ao tocar em "Start"?
-- [ ] **Passo 1 sem sugestão.** Se o card "Melhor match" não aparecer (HOME-R10), o passo 1 é pulado ou destaca outro card?
+- [x] **Passo 1 sem sugestão.** Não se aplica mais: o card do mapa aparece sempre (HOME-R06, 2026-11-29).

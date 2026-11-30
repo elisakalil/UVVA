@@ -68,9 +68,9 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 
 **FRI-R07a · Acesso aos contatos.** O acesso é pedido em Find friends, no Onboarding (ONB-R36a). Se foi recusado, o Quick add mostra o pedido de novo; se o iOS já não deixa pedir, mostra um botão para os Ajustes. O link e o QR de convite funcionam sem acesso.
 
-**FRI-R07b · Ninguém para adicionar.** Com amigos e com o acesso dado, mas sem nenhum contato para sugerir, o Quick add dá lugar a o card bege padrão da app (como o banner do Cellar), perto da lista, com "Invite your friends and find out what they like to drink." na fonte normal, escura. Tocar no card abre a lista de contatos do Onboarding, como o "Invite friends" da FRI-R06. Durante a escolha de quem vem, o card dá lugar ao pedido da mesa (FRI-R18).
+**FRI-R07b · Ninguém para adicionar.** Com amigos e com o acesso dado, mas sem nenhum contato para sugerir (inclusive depois de adicionar o último), o Quick add dá lugar ao card bege padrão da app (como o banner do Cellar), perto da lista, com "Invite your friends and find out what they like to drink." na fonte normal, escura. Tocar no card abre a lista de contatos do Onboarding, como o "Invite friends" da FRI-R06. Durante a escolha de quem vem, o card dá lugar ao pedido da mesa (FRI-R18).
 
-**FRI-R08 · Add envia um pedido.** Tocar no cartão envia um pedido de amizade ao contato. O `+` passa a `✓`, o cartão esbate-se ("Requested" no VoiceOver) e a sugestão fica na lista com esse estado até o pedido ser respondido. Enquanto o pedido não for aceite, o contato não aparece na lista de amigos, e nenhum dos dois vê o paladar do outro.
+**FRI-R08 · Add envia um pedido.** Tocar no cartão envia um pedido de amizade ao contato. O cartão sai do Quick add (com um fade) e o contato passa a aparecer só no fim da lista, esmaecido, como "ADDED" (FRI-R04b), até o pedido ser respondido. Se o pedido não for enviado, o cartão volta. Enquanto o pedido não for aceito, o contato não aparece entre os amigos, e nenhum dos dois vê o paladar do outro.
 
 **FRI-R08a · Receber um pedido.** Quem recebe um pedido vê-o na aba Friends (e numa notificação, ver D10), com o nome, a foto e a assinatura do paladar de quem o enviou, e dois botões:
 - **Accept:** os dois passam a ser amigos, e aparece "[nome] is now your friend." Os dois veem o paladar um do outro e podem montar mesas (secção 6).
@@ -81,7 +81,7 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 **FRI-R09 · Not now.** "Not now", ao manter o cartão premido (ou nas ações do VoiceOver), tira a sugestão da lista sem enviar pedido. Ela não volta a ser sugerida (ver D4).
 
 **Critérios**
-- Dado o contato Sofia, que usa a UVVA, quando o usuário toca no cartão dela, então o `+` passa a `✓` e Sofia ainda não está na lista de amigos.
+- Dado o contato Sofia, que usa a UVVA, quando o usuário toca no cartão dela, então Sofia sai do Quick add, aparece como "Sofia Reis · ADDED" no fim da lista e ainda não está entre os amigos.
 - Dado um pedido de Marina, quando o usuário toca em Accept, então Marina passa a estar na lista de amigos dos dois e aparece "Marina Alves is now your friend."
 - Dado um pedido de Marina, quando o usuário toca em Decline, então o pedido some e Marina não é avisada.
 - Dado um pedido de A para B e outro de B para A, então A e B passam a ser amigos.

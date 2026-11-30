@@ -100,4 +100,88 @@ struct WineListParserTests {
         #expect(entries.first?.details == ["Touriga Nacional, Douro"])
         #expect(entries.allSatisfy { $0.price == nil })
     }
+
+    // MARK: WINELIST-R04a · O resto do menu
+
+    @Test func WINELIST_R04a_headingsOfTheRestOfTheMenu_areNotWine() {
+        #expect(WineListSection.isOther("Refrigerantes"))
+        #expect(WineListSection.isOther("Águas e Refrigerantes"))
+        #expect(WineListSection.isOther("Soft drinks"))
+        #expect(WineListSection.isOther("SOBREMESAS"))
+        #expect(WineListSection.isOther("Cervejas artesanais"))
+        #expect(!WineListSection.isOther("Vinhos de sobremesa"))
+        #expect(!WineListSection.isOther("Quinta da Água Alta"))
+        #expect(!WineListSection.isOther("Tintos"))
+        #expect(WineListSection.isWineHeading("Carta de Vinhos"))
+        #expect(!WineListSection.isWineHeading("Copo · Garrafa"))
+    }
+
+    @Test func WINELIST_R04a_aDrinksMenu_keepsOnlyTheWines() {
+        let entries = WineListParser.entries(in: [
+            line("Vinhos Tintos", row: 0),
+            line("Quinta do Crasto Douro 2021   45", row: 1),
+            line("Refrigerantes", row: 2),
+            line("Coca-Cola   2,50", row: 3),
+            line("Água das Pedras   2", row: 4),
+            line("Cervejas", row: 5),
+            line("Super Bock   2,50", row: 6),
+            line("Carta de vinhos", row: 7),
+            line("Esporão Reserva Branco   28", row: 8)
+        ])
+        #expect(entries.map(\.name) == ["Quinta do Crasto Douro 2021", "Esporão Reserva Branco"])
+        #expect(entries.map(\.sectionType) == ["Red", nil])
+    }
+
+    @Test func WINELIST_R04a_contents_listTheWineHeadings() {
+        let contents = WineListParser.contents(in: [
+            line("Tintos", row: 0),
+            line("Crasto 45", row: 1),
+            line("Sobremesas", row: 2),
+            line("Pudim 6", row: 3)
+        ])
+        #expect(contents.wineHeadings == ["Tintos"])
+        #expect(contents.entries.map(\.name) == ["Crasto"])
+    }
+
+    @Test func WINELIST_R04a_otherDrinks_areNotWines() {
+        let item = { (name: String) in WineListEvidence.isOtherItem(WineListEntry(name: name), grapes: []) }
+        #expect(item("Coca-Cola"))
+        #expect(item("Água das Pedras"))
+        #expect(item("Gin Tónico"))
+        #expect(item("Red Bull"))
+        #expect(item("Sangria de vinho tinto"))
+        #expect(item("Café expresso"))
+        #expect(!item("Quinta da Água Alta"))
+        #expect(!item("Quinta do Crasto"))
+        #expect(!item("Vinho da casa tinto"))
+        #expect(!WineListEvidence.isOtherItem(WineListEntry(name: "Licor de Alvarinho"), grapes: ["Alvarinho"]))
+    }
+
+    @Test func WINELIST_R04a_aPageIsAWineList_byItsHeadingsOrItsWines() {
+        let wine = { (grapes: [String], known: Bool) in
+            WineListWine(entry: WineListEntry(name: "x"),
+                         wine: Wine(id: "x", name: "x", type: "Red", origin: "", grapes: grapes, profile: PalateMap([:])),
+                         isKnown: known)
+        }
+        let entries = (0..<10).map { WineListEntry(name: "Line \($0)") }
+        // "Tintos" says it; "Porto" alone is a city too.
+        #expect(WineListEvidence.isWineList(WineListContents(entries: entries, wineHeadings: ["Tintos"], rowCount: 12),
+                                            wines: [wine([], false)]))
+        #expect(!WineListEvidence.isWineList(WineListContents(entries: entries, wineHeadings: ["Porto"], rowCount: 12),
+                                             wines: [wine([], false)]))
+        #expect(WineListEvidence.isWineList(WineListContents(entries: entries, wineHeadings: ["Porto", "Rosé"],
+                                                             rowCount: 12), wines: []))
+        // Two wines it is sure of, or one that is most of the page.
+        #expect(WineListEvidence.isWineList(WineListContents(entries: entries, rowCount: 12),
+                                            wines: [wine(["Baga"], false), wine([], true)]))
+        #expect(!WineListEvidence.isWineList(WineListContents(entries: entries, rowCount: 12),
+                                             wines: [wine(["Baga"], false), wine([], false)]))
+        #expect(WineListEvidence.isWineList(WineListContents(entries: Array(entries.prefix(2)), rowCount: 3),
+                                            wines: [wine(["Baga"], false)]))
+        // A document: words, prices, a "Red" here and there, nothing sure.
+        #expect(!WineListEvidence.isWineList(WineListContents(entries: entries, rowCount: 30),
+                                             wines: [wine([], false), wine([], false), wine([], false)]))
+        // Almost nothing read: maybe a list out of focus.
+        #expect(WineListEvidence.isWineList(WineListContents(entries: [], rowCount: 1), wines: []))
+    }
 }

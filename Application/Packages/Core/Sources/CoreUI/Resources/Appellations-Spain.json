@@ -1,0 +1,624 @@
+{
+  "Rioja": {
+    "pt-BR": {
+      "region": "Uma região no norte da Espanha onde se encontram dois climas: o do Atlântico, fresco e úmido, e o do Mediterrâneo, quente e seco. Nem muito quente nem muito frio, a uva amadurece devagar e fica equilibrada, nem pesada nem ácida demais. A fama vem do costume de guardar o vinho por anos em barris de carvalho antes de vender: a madeira suaviza o vinho e dá aroma de baunilha. Ganhou o selo porque foi a primeira região da Espanha a ter selo de origem, em 1925, e, em 1991, depois de quase 70 anos de qualidade constante, a primeira a subir ao nível mais alto do país.",
+      "grapes": "Todas as uvas vêm da Rioja. Nos vinhos tintos, a principal é a Tempranillo, com Garnacha, Graciano e Mazuelo; nos vinhos brancos, a Viura.",
+      "method": "É o nível mais alto da Espanha, que só Rioja e Priorat têm. O vinho precisa ser engarrafado dentro da região, e o tempo em barril e em garrafa de cada Crianza, Reserva e Gran Reserva é controlado da vinha até a garrafa."
+    },
+    "en": {
+      "region": "A region in northern Spain where two climates meet: the Atlantic's, cool and damp, and the Mediterranean's, hot and dry. Neither too hot nor too cold, the grapes ripen slowly and come out balanced, neither heavy nor too sharp. Its fame comes from the habit of keeping the wine for years in oak barrels before selling it: the wood softens the wine and gives it a vanilla aroma. It earned its seal because it was the first region in Spain to get an origin seal, in 1925, and in 1991, after almost 70 years of steady quality, the first to rise to the country's highest level.",
+      "grapes": "Every grape comes from Rioja. For reds, mainly Tempranillo, with Garnacha, Graciano and Mazuelo; for whites, Viura.",
+      "method": "Spain's highest level, held only by Rioja and Priorat. The wine must be bottled inside the region, and the time each Crianza, Reserva and Gran Reserva spends in barrel and bottle is checked from the vineyard to the bottle."
+    }
+  },
+  "Rioja Alta": {
+    "pt-BR": {
+      "region": "A parte oeste e mais alta da Rioja, a que recebe mais influência do Atlântico. É mais fresca e mais chuvosa que o resto da região, e as uvas amadurecem devagar, dando tintos elegantes, feitos para envelhecer anos em barril. Muitas das vinícolas mais antigas da Rioja, fundadas no fim do século 19, estão aqui, em volta da estação de trem de Haro.",
+      "grapes": "Todas as uvas vêm da Rioja Alta, sobretudo Tempranillo, com Garnacha, Graciano e Mazuelo."
+    },
+    "en": {
+      "region": "The western, higher part of Rioja, the one most touched by the Atlantic. It is cooler and wetter than the rest of the region, and the grapes ripen slowly, giving elegant reds made to age for years in barrel. Many of Rioja's oldest wineries, founded at the end of the 19th century, stand here, around Haro's railway station.",
+      "grapes": "Every grape comes from Rioja Alta, mostly Tempranillo, with Garnacha, Graciano and Mazuelo."
+    }
+  },
+  "Rioja Alavesa": {
+    "pt-BR": {
+      "region": "A parte da Rioja que fica no País Basco, ao norte do rio Ebro, encostada na Sierra de Cantabria, que a protege do vento e da chuva do norte. O chão de calcário e o clima fresco dão tintos finos e perfumados. Muitos produtores daqui ainda fazem o vinho jovem à moda antiga, fermentando os cachos inteiros.",
+      "grapes": "Todas as uvas vêm da Rioja Alavesa, quase só Tempranillo."
+    },
+    "en": {
+      "region": "The part of Rioja that lies in the Basque Country, north of the Ebro, against the Sierra de Cantabria, which shields it from northern wind and rain. Limestone soil and a cool climate give fine, fragrant reds. Many producers here still make young wine the old way, fermenting whole bunches.",
+      "grapes": "Every grape comes from Rioja Alavesa, almost all Tempranillo."
+    }
+  },
+  "Ribera del Duero": {
+    "pt-BR": {
+      "region": "Um planalto no centro da Espanha, entre 750 e 1000 metros de altitude, bem mais alto que a maioria das regiões de vinho. O dia é quente e a noite é muito fria: o calor amadurece a uva e dá açúcar, e o frio guarda a acidez, que é o que deixa o vinho fresco. Para se proteger dessa diferença, a uva cria uma casca mais grossa, e como no vinho tinto a cor e boa parte do sabor vêm da casca, o vinho sai mais escuro e mais saboroso. Ganhou o selo porque, por décadas, uma só vinícola, a Vega Sicilia, fez aqui um dos vinhos mais caros da Espanha e provou o valor da região; em 1982 a região inteira ganhou o selo, e hoje é a grande rival da Rioja.",
+      "grapes": "Pelo menos 75% é Tempranillo, a uva mais plantada da Espanha, que aqui se chama Tinto Fino."
+    },
+    "en": {
+      "region": "A plateau in central Spain, 750 to 1,000 metres up, much higher than most wine regions. Days are hot and nights very cold: the heat ripens the grapes and gives sugar, and the cold keeps their acidity, which is what makes the wine fresh. To protect itself from that swing, the grape grows a thicker skin, and since the colour and much of the flavour of a red wine come from the skin, the wine comes out darker and tastier. It earned its seal because, for decades, a single winery, Vega Sicilia, made one of Spain's most expensive wines here and proved what the region was worth; in 1982 the whole region got the seal, and today it is Rioja's great rival.",
+      "grapes": "At least 75% Tempranillo, Spain's most planted grape, called Tinto Fino here."
+    }
+  },
+  "Toro": {
+    "pt-BR": {
+      "region": "Uma região de verões muito quentes e secos no oeste de Castela, junto ao rio Douro, com chão de areia. A praga que destruiu as vinhas da Europa no século 19, a filoxera, não consegue viver na areia, por isso aqui ainda há videiras centenárias plantadas no próprio pé. Elas dão pouca uva, muito concentrada, e o vinho sai escuro e potente. Ganhou o selo em 1987 por esses tintos fortes e pelas vinhas antigas.",
+      "grapes": "Sobretudo Tinta de Toro, uma forma local da Tempranillo, com casca grossa, toda de Toro."
+    },
+    "en": {
+      "region": "A region of very hot, dry summers in western Castile, by the Duero river, on sandy soil. The pest that destroyed Europe's vineyards in the 19th century, phylloxera, cannot live in sand, so here there are still hundred-year-old vines growing on their own roots. They give few, very concentrated grapes, and the wine comes out dark and powerful. It earned its seal in 1987 for those strong reds and old vineyards.",
+      "grapes": "Mostly Tinta de Toro, a local, thick-skinned form of Tempranillo, all from Toro."
+    }
+  },
+  "Rueda": {
+    "pt-BR": {
+      "region": "Um planalto a uns 700 metros de altitude no centro da Espanha, com chão de pedras e cascalho. Os dias quentes amadurecem a uva, e as noites frias guardam o frescor; muitos produtores colhem de noite, para a uva chegar fresca à adega. O vinho branco sai aromático, com cheiro de ervas e frutas cítricas. Ganhou o selo em 1980, o primeiro de Castela e Leão, por ser a terra da Verdejo.",
+      "grapes": "Sobretudo Verdejo, uma uva branca local, com Sauvignon Blanc e Viura, todas de Rueda."
+    },
+    "en": {
+      "region": "A plateau about 700 metres up in central Spain, with stony, gravelly soil. Hot days ripen the grapes and cold nights keep them fresh; many producers pick at night so the grapes reach the winery cool. The white wine comes out aromatic, smelling of herbs and citrus. It earned its seal in 1980, the first in Castile and León, as the home of Verdejo.",
+      "grapes": "Mostly Verdejo, a local white grape, with Sauvignon Blanc and Viura, all from Rueda."
+    }
+  },
+  "Rías Baixas": {
+    "pt-BR": {
+      "region": "A costa da Galícia, no noroeste da Espanha, recortada por braços de mar chamados rías. Chove muito, e para proteger as uvas da umidade as videiras são erguidas em pérgolas de pedra, longe do chão. O mar e o frio dão um vinho branco fresco, com cheiro de pêssego e um toque salgado, perfeito com frutos do mar. Ganhou o selo em 1988 porque é a terra da Albariño, que só aqui dá esse estilo.",
+      "grapes": "Quase só Albariño, toda colhida em Rías Baixas."
+    },
+    "en": {
+      "region": "The coast of Galicia, in north-west Spain, cut by arms of the sea called rías. It rains a lot, and to keep the grapes away from the damp the vines are raised on stone pergolas, high off the ground. The sea and the cool weather give a fresh white smelling of peach with a salty touch, perfect with seafood. It earned its seal in 1988 as the home of Albariño, which makes this style only here.",
+      "grapes": "Almost all Albariño, picked in Rías Baixas."
+    }
+  },
+  "Jumilla": {
+    "pt-BR": {
+      "region": "Um planalto quente e muito seco no sudeste da Espanha, entre 400 e 900 metros de altitude. Pouca coisa cresce aqui, mas a Monastrell adora calor e seca: dá pouca uva e muito concentrada. O vinho sai escuro, com sabor de frutas pretas maduras. Ganhou o selo em 1966 como a terra da Monastrell.",
+      "grapes": "Sobretudo Monastrell, toda de Jumilla, com Syrah, Garnacha Tintorera e Cabernet."
+    },
+    "en": {
+      "region": "A hot, very dry plateau in south-east Spain, 400 to 900 metres up. Little grows here, but Monastrell loves heat and drought: it gives few, very concentrated grapes. The wine comes out dark, tasting of ripe black fruit. It earned its seal in 1966 as the home of Monastrell.",
+      "grapes": "Mostly Monastrell, all from Jumilla, with Syrah, Garnacha Tintorera and Cabernet."
+    }
+  },
+  "Yecla": {
+    "pt-BR": {
+      "region": "Uma cidade só, no planalto seco do sudeste da Espanha, com selo próprio. O clima é extremo, com verões quentes e invernos frios, e a Monastrell dá aqui tintos escuros e maduros. Ganhou o selo por ser uma das regiões mais antigas da Monastrell, com chão de calcário pobre.",
+      "grapes": "Sobretudo Monastrell, toda de Yecla."
+    },
+    "en": {
+      "region": "A single town on the dry plateau of south-east Spain, with a seal of its own. The climate is extreme, with hot summers and cold winters, and Monastrell gives dark, ripe reds here. It earned its seal as one of Monastrell's oldest homes, on poor limestone soil.",
+      "grapes": "Mostly Monastrell, all from Yecla."
+    }
+  },
+  "Alicante": {
+    "pt-BR": {
+      "region": "A costa e o interior de Alicante, no leste da Espanha, com sol forte e pouca chuva. A Monastrell dá tintos maduros, e os Moscatéis dão vinhos doces. É a terra do Fondillón, um vinho de Monastrell muito madura, envelhecido por anos, que já era famoso nas cortes da Europa séculos atrás. Ganhou o selo por essa tradição de vinhos doces e de Monastrell.",
+      "grapes": "Todas as uvas vêm de Alicante, sobretudo Monastrell e Moscatel."
+    },
+    "en": {
+      "region": "The coast and hinterland of Alicante, in eastern Spain, with strong sun and little rain. Monastrell gives ripe reds and Moscatel gives sweet wines. It is the home of Fondillón, a wine of very ripe Monastrell aged for years, famous at Europe's courts centuries ago. It earned its seal for that tradition of sweet wines and Monastrell.",
+      "grapes": "Every grape comes from Alicante, mostly Monastrell and Moscatel."
+    }
+  },
+  "Murcia": {
+    "pt-BR": {
+      "region": "O sudeste da Espanha, uma das regiões mais quentes e secas da Europa. A Monastrell, que gosta de calor e de pouca água, é a rainha daqui e dá tintos escuros e maduros. Dentro de Murcia ficam as regiões de Jumilla, Yecla e Bullas.",
+      "grapes": "Sobretudo Monastrell, com Syrah e Garnacha Tintorera."
+    },
+    "en": {
+      "region": "South-east Spain, one of the hottest, driest regions in Europe. Monastrell, which likes heat and little water, is the queen here and makes dark, ripe reds. Within Murcia lie the regions of Jumilla, Yecla and Bullas.",
+      "grapes": "Mostly Monastrell, with Syrah and Garnacha Tintorera."
+    }
+  },
+  "Cava": {
+    "pt-BR": {
+      "region": "Cava não é um lugar, é um espumante: o vinho faz a segunda fermentação dentro da própria garrafa, como na Champagne, e é isso que cria as bolhas finas. Quase todo o Cava vem do Penedès, perto de Barcelona, onde o clima mediterrâneo amadurece as uvas sem perder o frescor. Ganhou o selo porque, desde o fim do século 19, Sant Sadurní d'Anoia se tornou a capital mundial desse espumante, e o selo protege o nome e o método.",
+      "grapes": "Sobretudo três uvas brancas catalãs: Macabeo, Xarel·lo e Parellada; também Chardonnay, e Garnacha e Trepat nos vinhos rosados.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses antes de ser vendido; os Reserva e Gran Reserva descansam muito mais. Um conselho controla as uvas e o tempo de cada garrafa."
+    },
+    "en": {
+      "region": "Cava is not a place but a sparkling wine: it goes through its second fermentation inside the bottle, as in Champagne, and that makes the fine bubbles. Almost all Cava comes from the Penedès, near Barcelona, where the Mediterranean climate ripens the grapes without losing freshness. It earned its seal because since the late 19th century Sant Sadurní d'Anoia has been the world capital of this sparkling wine, and the seal protects the name and the method.",
+      "grapes": "Mostly three Catalan white grapes: Macabeo, Xarel·lo and Parellada; also Chardonnay, and Garnacha and Trepat for rosé.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months before it is sold; Reserva and Gran Reserva rest much longer. A council checks the grapes and each bottle's time."
+    }
+  },
+  "Penedès": {
+    "pt-BR": {
+      "region": "A região ao sul de Barcelona, que sobe em degraus do mar até as montanhas. Perto do mar é quente; no alto, fresco, e por isso dá de tudo, de brancos leves a tintos encorpados. É o berço do Cava, e foi aqui que, nos anos 1960, a família Torres trouxe uvas francesas e técnicas modernas que mudaram o vinho espanhol. Ganhou o selo em 1960 por essa variedade e pela história.",
+      "grapes": "Todas as uvas vêm do Penedès. Nos vinhos brancos, Xarel·lo, Macabeo e Parellada; nos vinhos tintos, Tempranillo, Garnacha e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The region south of Barcelona, rising in steps from the sea to the mountains. Near the sea it is hot; up high, cool, so it makes everything from light whites to full reds. It is the cradle of Cava, and it was here that, in the 1960s, the Torres family brought in French grapes and modern methods that changed Spanish wine. It earned its seal in 1960 for that range and history.",
+      "grapes": "Every grape comes from the Penedès. For whites, Xarel·lo, Macabeo and Parellada; for reds, Tempranillo, Garnacha and Cabernet Sauvignon."
+    }
+  },
+  "Catalunya": {
+    "pt-BR": {
+      "region": "A Catalunha inteira, no nordeste da Espanha, do Mediterrâneo aos Pirineus. Este selo deixa o produtor misturar uvas de várias partes da região, como Penedès, Priorat e Terra Alta, para fazer o vinho que quiser. Os vinhos saem mediterrâneos: maduros, com sabor de ervas e frutas.",
+      "grapes": "Uvas de toda a Catalunha: Garnacha, Cariñena, Tempranillo, Xarel·lo, Macabeo e também uvas francesas."
+    },
+    "en": {
+      "region": "All of Catalonia, in north-east Spain, from the Mediterranean to the Pyrenees. This seal lets producers blend grapes from several parts of the region, such as the Penedès, Priorat and Terra Alta, to make the wine they want. The wines come out Mediterranean: ripe, tasting of herbs and fruit.",
+      "grapes": "Grapes from all over Catalonia: Garnacha, Cariñena, Tempranillo, Xarel·lo, Macabeo and French grapes too."
+    }
+  },
+  "Priorat": {
+    "pt-BR": {
+      "region": "Montanhas no sul da Catalunha, com encostas tão íngremes que as vinhas são plantadas em degraus e trabalhadas à mão ou com mulas. O chão é a llicorella, uma pedra escura e brilhante que se parte em lâminas; as raízes descem fundo atrás de água, e as videiras velhas dão pouquíssima uva. O vinho sai escuro, concentrado e mineral. Ganhou o selo porque, a partir de 1989, um grupo de cinco produtores recuperou vinhas quase abandonadas e fez vinhos que entraram entre os mais caros do mundo; hoje é uma das duas regiões com o selo mais alto da Espanha.",
+      "grapes": "Sobretudo Garnacha e Cariñena de vinhas velhas, com Cabernet Sauvignon e Syrah, todas do Priorat.",
+      "method": "É o nível mais alto da Espanha, que só Priorat e Rioja têm. A lei limita cada vinha a pouca uva, e o vinho é provado e controlado da vinha até a garrafa."
+    },
+    "en": {
+      "region": "Mountains in southern Catalonia, with slopes so steep the vines are planted on terraces and worked by hand or with mules. The ground is llicorella, a dark, glittering rock that splits into sheets; the roots go deep for water, and the old vines give very few grapes. The wine comes out dark, concentrated and mineral. It earned its seal because from 1989 a group of five producers revived almost abandoned vineyards and made wines that joined the world's most expensive; today it is one of only two regions with Spain's highest seal.",
+      "grapes": "Mostly Garnacha and Cariñena from old vines, with Cabernet Sauvignon and Syrah, all from Priorat.",
+      "method": "Spain's highest level, held only by Priorat and Rioja. The law keeps the vineyards to very few grapes, and the wine is tasted and checked from the vineyard to the bottle."
+    }
+  },
+  "Montsant": {
+    "pt-BR": {
+      "region": "As colinas que cercam o Priorat como um anel, no sul da Catalunha. Têm as mesmas uvas e o mesmo sol, mas o chão é mais variado e as encostas menos duras, e o vinho sai mais macio e mais barato que o do vizinho famoso. Ganhou o selo próprio em 2001, quando se separou de Tarragona para mostrar esse caráter.",
+      "grapes": "Sobretudo Garnacha e Cariñena, todas de Montsant."
+    },
+    "en": {
+      "region": "The hills that ring Priorat in southern Catalonia. Same grapes and same sun, but more varied soil and gentler slopes, so the wine comes out softer and cheaper than its famous neighbour's. It earned its own seal in 2001, when it split from Tarragona to show that character.",
+      "grapes": "Mostly Garnacha and Cariñena, all from Montsant."
+    }
+  },
+  "Terra Alta": {
+    "pt-BR": {
+      "region": "Terras altas e secas no sul da Catalunha, varridas por um vento quente do mar e outro frio do norte, que mantêm as uvas saudáveis. É o lugar do mundo com mais Garnacha Blanca, uma uva branca que aqui dá vinhos encorpados e com sabor de ervas. Ganhou o selo por ser a terra dessa uva.",
+      "grapes": "Sobretudo Garnacha Blanca nos vinhos brancos e Garnacha e Cariñena nos vinhos tintos, todas de Terra Alta."
+    },
+    "en": {
+      "region": "High, dry land in southern Catalonia, swept by a warm wind from the sea and a cold one from the north, which keep the grapes healthy. It has more Garnacha Blanca than anywhere in the world, a white grape that here makes full wines tasting of herbs. It earned its seal as that grape's home.",
+      "grapes": "Mostly Garnacha Blanca for whites and Garnacha and Cariñena for reds, all from Terra Alta."
+    }
+  },
+  "Tarragona": {
+    "pt-BR": {
+      "region": "A costa e o interior em volta da cidade de Tarragona, na Catalunha, com clima mediterrâneo quente. Já no tempo dos romanos o vinho daqui era levado para Roma. Hoje faz vinhos maduros e fáceis, de muitas uvas.",
+      "grapes": "Todas as uvas vêm de Tarragona: Garnacha, Cariñena, Tempranillo, Macabeo e Xarel·lo."
+    },
+    "en": {
+      "region": "The coast and hinterland around the city of Tarragona, in Catalonia, with a hot Mediterranean climate. Already in Roman times its wine was shipped to Rome. Today it makes ripe, easy wines from many grapes.",
+      "grapes": "Every grape comes from Tarragona: Garnacha, Cariñena, Tempranillo, Macabeo and Xarel·lo."
+    }
+  },
+  "Empordà": {
+    "pt-BR": {
+      "region": "O canto nordeste da Catalunha, junto à fronteira com a França e ao mar. É varrido pela Tramontana, um vento forte e seco do norte que seca as uvas e as protege de doenças. Os vinhos saem maduros e com sabor de ervas do campo. Ganhou o selo por esse vento e pela tradição: os gregos e os romanos já faziam vinho aqui.",
+      "grapes": "Sobretudo Garnacha e Cariñena, todas do Empordà."
+    },
+    "en": {
+      "region": "The north-east corner of Catalonia, by the French border and the sea. It is swept by the Tramontana, a strong, dry north wind that dries the grapes and keeps disease away. The wines come out ripe, tasting of wild herbs. It earned its seal for that wind and for its tradition: the Greeks and Romans already made wine here.",
+      "grapes": "Mostly Garnacha and Cariñena, all from the Empordà."
+    }
+  },
+  "Costers del Segre": {
+    "pt-BR": {
+      "region": "O interior seco da Catalunha, perto de Lleida, com verões quentes e invernos frios. Chove pouco, e muitas vinhas foram plantadas onde antes só havia terra árida, com irrigação. Faz vinhos modernos, de uvas espanholas e francesas.",
+      "grapes": "Todas as uvas vêm da região: Tempranillo, Garnacha, Cabernet Sauvignon, Merlot, Chardonnay e Macabeo."
+    },
+    "en": {
+      "region": "Dry inland Catalonia, near Lleida, with hot summers and cold winters. Little rain falls, and many vineyards were planted on once barren land with irrigation. It makes modern wines from Spanish and French grapes.",
+      "grapes": "Every grape comes from the region: Tempranillo, Garnacha, Cabernet Sauvignon, Merlot, Chardonnay and Macabeo."
+    }
+  },
+  "Navarra": {
+    "pt-BR": {
+      "region": "O norte da Espanha, entre os Pirineus e o rio Ebro, onde o clima vai do úmido e fresco, no norte, ao quente e seco, no sul. Isso dá uvas muito diferentes num espaço pequeno. A região ficou famosa pelos rosados de Garnacha, frescos e frutados. É uma das regiões com selo mais antigas da Espanha.",
+      "grapes": "Todas as uvas vêm de Navarra: Garnacha, Tempranillo, Cabernet Sauvignon, Merlot e Chardonnay.",
+      "method": "Um conselho da região controla as uvas, quanto cada vinha produz e quanto tempo o vinho envelhece. As palavras Crianza, Reserva e Gran Reserva no rótulo dizem quantos anos o vinho envelheceu antes de ser vendido."
+    },
+    "en": {
+      "region": "Northern Spain, between the Pyrenees and the Ebro, where the climate runs from damp and cool in the north to hot and dry in the south. That gives very different grapes in a small space. The region became famous for its Garnacha rosés, fresh and fruity. It is one of Spain's oldest regions with a seal.",
+      "grapes": "Every grape comes from Navarra: Garnacha, Tempranillo, Cabernet Sauvignon, Merlot and Chardonnay.",
+      "method": "A council of the region controls the grapes, how much each vineyard produces and how long the wine ages. Crianza, Reserva and Gran Reserva on the label say how many years it aged before it was sold."
+    }
+  },
+  "Cariñena": {
+    "pt-BR": {
+      "region": "Um planalto em Aragão, no nordeste da Espanha, com verões quentes, invernos duros e o cierzo, um vento frio e seco que limpa as vinhas de doenças. A Garnacha dá aqui tintos maduros e fáceis de gostar, por um bom preço. Ganhou o selo em 1932, um dos primeiros da Espanha.",
+      "grapes": "Todas as uvas vêm de Cariñena, sobretudo Garnacha, com Tempranillo e Cariñena (a uva que nasceu aqui e levou o nome da cidade)."
+    },
+    "en": {
+      "region": "A plateau in Aragon, north-east Spain, with hot summers, hard winters and the cierzo, a cold, dry wind that keeps the vines free of disease. Garnacha makes ripe, easy-to-like reds here at a good price. It earned its seal in 1932, one of Spain's first.",
+      "grapes": "Every grape comes from Cariñena, mostly Garnacha, with Tempranillo and Cariñena (the grape born here, which took the town's name)."
+    }
+  },
+  "Campo de Borja": {
+    "pt-BR": {
+      "region": "Terras secas ao pé do monte Moncayo, em Aragão, chamadas de “o império da Garnacha”. Aqui há muitas videiras velhas de Garnacha, que dão pouca uva e muito concentrada, e o vento cierzo mantém as uvas saudáveis. O vinho sai maduro, com sabor de frutas vermelhas, e costuma ter ótimo preço. Ganhou o selo em 1980 por essas vinhas antigas.",
+      "grapes": "Sobretudo Garnacha, toda de Campo de Borja."
+    },
+    "en": {
+      "region": "Dry land at the foot of Mount Moncayo, in Aragon, known as “the empire of Garnacha”. There are many old Garnacha vines here giving few, very concentrated grapes, and the cierzo wind keeps them healthy. The wine comes out ripe, tasting of red fruit, and is usually great value. It earned its seal in 1980 for those old vineyards.",
+      "grapes": "Mostly Garnacha, all from Campo de Borja."
+    }
+  },
+  "Calatayud": {
+    "pt-BR": {
+      "region": "Vales altos em Aragão, com vinhas que passam dos 900 metros, entre as mais altas da Espanha. As noites frias guardam o frescor das uvas, e as videiras velhas de Garnacha dão vinhos intensos e cheios de fruta. Ganhou o selo em 1990 por essas vinhas antigas de altitude.",
+      "grapes": "Sobretudo Garnacha, toda de Calatayud."
+    },
+    "en": {
+      "region": "High valleys in Aragon, with vineyards above 900 metres, among Spain's highest. Cold nights keep the grapes fresh, and old Garnacha vines make intense, fruit-packed wines. It earned its seal in 1990 for those old high-altitude vineyards.",
+      "grapes": "Mostly Garnacha, all from Calatayud."
+    }
+  },
+  "Somontano": {
+    "pt-BR": {
+      "region": "Somontano quer dizer “ao pé da montanha”: são as terras ao pé dos Pirineus, em Aragão. O ar fresco da montanha deixa as uvas amadurecerem devagar e guardarem frescor. É uma das regiões mais modernas da Espanha, que mistura uvas locais com francesas. Ganhou o selo em 1984 por esse clima fresco, raro na Espanha.",
+      "grapes": "Todas as uvas vêm de Somontano: Moristel e Garnacha, locais, e Cabernet Sauvignon, Merlot, Chardonnay e Gewürztraminer."
+    },
+    "en": {
+      "region": "Somontano means “at the foot of the mountain”: the land at the foot of the Pyrenees, in Aragon. The cool mountain air lets the grapes ripen slowly and stay fresh. It is one of Spain's most modern regions, blending local grapes with French ones. It earned its seal in 1984 for that cool climate, rare in Spain.",
+      "grapes": "Every grape comes from Somontano: the local Moristel and Garnacha, and Cabernet Sauvignon, Merlot, Chardonnay and Gewürztraminer."
+    }
+  },
+  "Aragón": {
+    "pt-BR": {
+      "region": "Uma região no nordeste da Espanha, entre os Pirineus e o vale do Ebro, de clima seco e varrida pelo vento cierzo. É a terra da Garnacha, que aqui cresce em vinhas velhas e dá tintos maduros. Dentro dela ficam Cariñena, Campo de Borja, Calatayud e Somontano.",
+      "grapes": "Sobretudo Garnacha, com Tempranillo e Cariñena."
+    },
+    "en": {
+      "region": "A region in north-east Spain, between the Pyrenees and the Ebro valley, dry and swept by the cierzo wind. It is Garnacha country, where old vines give ripe reds. Within it lie Cariñena, Campo de Borja, Calatayud and Somontano.",
+      "grapes": "Mostly Garnacha, with Tempranillo and Cariñena."
+    }
+  },
+  "de Valle del Cinca": {
+    "aliases": ["Valle del Cinca"],
+    "pt-BR": {
+      "from": "do vale do Cinca",
+      "region": "O vale do rio Cinca, em Aragão, ao sul dos Pirineus, com verões quentes e secos. O sol amadurece bem as uvas, e os vinhos saem maduros.",
+      "grapes": "Uvas do vale: Garnacha, Tempranillo, Cabernet Sauvignon e Chardonnay."
+    },
+    "en": {
+      "from": "from the Cinca valley",
+      "region": "The Cinca river valley, in Aragon south of the Pyrenees, with hot, dry summers. The sun ripens the grapes well, and the wines come out ripe.",
+      "grapes": "Grapes from the valley: Garnacha, Tempranillo, Cabernet Sauvignon and Chardonnay."
+    }
+  },
+  "Bierzo": {
+    "pt-BR": {
+      "region": "Um vale entre montanhas no noroeste da Espanha, entre a Galícia e Castela. Recebe chuva do Atlântico e calor do interior, e as vinhas crescem em encostas de xisto. É a terra da Mencía, que aqui dá tintos frescos, perfumados e com sabor de frutas vermelhas. Ganhou o selo em 1989, e ficou famoso no mundo quando, por volta de 2000, novos produtores recuperaram as vinhas velhas das encostas.",
+      "grapes": "Nos vinhos tintos, sobretudo Mencía; nos vinhos brancos, Godello. Todas do Bierzo."
+    },
+    "en": {
+      "region": "A valley between mountains in north-west Spain, between Galicia and Castile. It gets Atlantic rain and inland heat, and the vines grow on schist slopes. It is the home of Mencía, which here makes fresh, fragrant reds tasting of red fruit. It earned its seal in 1989 and became famous worldwide when, around 2000, new producers revived the old hillside vineyards.",
+      "grapes": "For reds, mostly Mencía; for whites, Godello. All from Bierzo."
+    }
+  },
+  "Galicia": {
+    "pt-BR": {
+      "region": "O noroeste verde e chuvoso da Espanha, de frente para o Atlântico. O frio e a chuva dão vinhos leves e frescos, sobretudo brancos. Dentro da Galícia ficam Rías Baixas, Ribeiro, Ribeira Sacra, Valdeorras e Monterrei.",
+      "grapes": "Nos vinhos brancos, Albariño, Godello e Treixadura; nos vinhos tintos, Mencía."
+    },
+    "en": {
+      "region": "The green, rainy north-west of Spain, facing the Atlantic. Cool weather and rain give light, fresh wines, mostly whites. Within Galicia lie Rías Baixas, Ribeiro, Ribeira Sacra, Valdeorras and Monterrei.",
+      "grapes": "For whites, Albariño, Godello and Treixadura; for reds, Mencía."
+    }
+  },
+  "Ribeira Sacra": {
+    "pt-BR": {
+      "region": "Os cânions dos rios Sil e Miño, na Galícia, com vinhas em degraus de pedra pendurados em encostas quase verticais, construídos por monges na Idade Média. Tudo é feito à mão, às vezes com a ajuda de pequenos trilhos. O sol bate forte nas encostas e a Mencía dá tintos frescos e minerais. Ganhou o selo em 1996 por essa viticultura heroica.",
+      "grapes": "Sobretudo Mencía, toda da Ribeira Sacra."
+    },
+    "en": {
+      "region": "The canyons of the Sil and Miño rivers, in Galicia, with stone terraces clinging to near-vertical slopes, built by monks in the Middle Ages. Everything is done by hand, sometimes helped by small rail tracks. The sun hits the slopes hard and Mencía gives fresh, mineral reds. It earned its seal in 1996 for that heroic winegrowing.",
+      "grapes": "Mostly Mencía, all from Ribeira Sacra."
+    }
+  },
+  "Valdeorras": {
+    "pt-BR": {
+      "region": "O vale do rio Sil, no interior da Galícia, com encostas de xisto e um clima mais quente e seco que o litoral. Nos anos 1970, os produtores daqui salvaram da extinção a Godello, uma uva branca que hoje dá alguns dos melhores brancos da Espanha: encorpados, frescos e minerais. Ganhou o selo por ser a terra da Godello.",
+      "grapes": "Nos vinhos brancos, sobretudo Godello; nos vinhos tintos, Mencía. Todas de Valdeorras."
+    },
+    "en": {
+      "region": "The Sil river valley, inland Galicia, with schist slopes and a warmer, drier climate than the coast. In the 1970s producers here saved Godello from extinction, a white grape that now makes some of Spain's best whites: full, fresh and mineral. It earned its seal as Godello's home.",
+      "grapes": "For whites, mostly Godello; for reds, Mencía. All from Valdeorras."
+    }
+  },
+  "Ribeiro": {
+    "pt-BR": {
+      "region": "Vales de rios no interior da Galícia, com chão de granito. Na Idade Média o vinho daqui já era vendido para a Inglaterra e para o norte da Europa. O clima é mais ameno que o do litoral, e os brancos saem aromáticos e frescos. Ganhou o selo por essa tradição de séculos.",
+      "grapes": "Sobretudo Treixadura, com Godello, Loureira e Albariño, todas do Ribeiro."
+    },
+    "en": {
+      "region": "River valleys in inland Galicia, with granite soil. In the Middle Ages its wine was already sold to England and northern Europe. The climate is milder than on the coast, and the whites come out aromatic and fresh. It earned its seal for that centuries-old tradition.",
+      "grapes": "Mostly Treixadura, with Godello, Loureira and Albariño, all from Ribeiro."
+    }
+  },
+  "Monterrei": {
+    "pt-BR": {
+      "region": "Um vale no interior da Galícia, junto à fronteira com Portugal, a parte mais quente e seca da Galícia. As uvas amadurecem mais que no resto da região, e os vinhos saem mais encorpados. Ganhou o selo por esse clima diferente dentro da Galícia.",
+      "grapes": "Nos vinhos brancos, Godello e Treixadura; nos vinhos tintos, Mencía. Todas de Monterrei."
+    },
+    "en": {
+      "region": "A valley in inland Galicia, by the Portuguese border, the warmest and driest part of Galicia. Grapes ripen more than in the rest of the region, and the wines come out fuller. It earned its seal for that different climate within Galicia.",
+      "grapes": "For whites, Godello and Treixadura; for reds, Mencía. All from Monterrei."
+    }
+  },
+  "Getariako Txakolina": {
+    "pt-BR": {
+      "region": "Encostas sobre o mar perto de San Sebastián, no País Basco, onde chove muito e o frio vem do Atlântico. As uvas amadurecem pouco e guardam muita acidez, e o vinho sai leve, ácido e com uma leve picada de gás. Tradicionalmente é servido de cima, para ganhar espuma no copo. Ganhou o selo em 1989 por esse vinho que só existe aqui.",
+      "grapes": "Sobretudo Hondarrabi Zuri, uma uva branca basca, toda colhida em Getaria e arredores."
+    },
+    "en": {
+      "region": "Slopes above the sea near San Sebastián, in the Basque Country, where it rains a lot and the cold comes off the Atlantic. Grapes ripen little and keep a lot of acidity, and the wine comes out light, sharp and faintly fizzy. It is traditionally poured from a height to foam in the glass. It earned its seal in 1989 for this wine found only here.",
+      "grapes": "Mostly Hondarrabi Zuri, a Basque white grape, all picked in and around Getaria."
+    }
+  },
+  "Basque Country": {
+    "pt-BR": {
+      "region": "O País Basco, no norte da Espanha, de frente para o mar e com muita chuva. É a terra do Txakoli, um branco leve e ácido, e também da Rioja Alavesa, a parte basca da Rioja.",
+      "grapes": "Sobretudo Hondarrabi Zuri nos vinhos brancos e Tempranillo na Rioja Alavesa."
+    },
+    "en": {
+      "region": "The Basque Country, in northern Spain, facing the sea and very rainy. It is the home of Txakoli, a light, sharp white, and of Rioja Alavesa, the Basque part of Rioja.",
+      "grapes": "Mostly Hondarrabi Zuri for whites and Tempranillo in Rioja Alavesa."
+    }
+  },
+  "Cigales": {
+    "pt-BR": {
+      "region": "Um vale do rio Pisuerga, ao norte de Valladolid, no planalto de Castela, com dias quentes e noites frias. Ficou famoso pelos rosados, chamados de claretes, e hoje faz também tintos de Tempranillo. Ganhou o selo por essa tradição de rosados.",
+      "grapes": "Sobretudo Tempranillo, com Garnacha e uvas brancas, todas de Cigales."
+    },
+    "en": {
+      "region": "A valley of the Pisuerga river, north of Valladolid on the Castilian plateau, with hot days and cold nights. It became famous for its rosés, called claretes, and now makes Tempranillo reds too. It earned its seal for that rosé tradition.",
+      "grapes": "Mostly Tempranillo, with Garnacha and white grapes, all from Cigales."
+    }
+  },
+  "de Castilla y León": {
+    "aliases": ["Castilla y León"],
+    "pt-BR": {
+      "from": "de Castela e Leão",
+      "region": "O grande planalto do noroeste da Espanha, a mais de 700 metros, onde ficam Ribera del Duero, Toro, Rueda e Bierzo. Os dias quentes e as noites muito frias dão uvas maduras e frescas ao mesmo tempo. Muitos grandes vinhos nascem aqui, fora das regiões famosas.",
+      "grapes": "Uvas de toda Castela e Leão, sobretudo Tempranillo, e também Cabernet Sauvignon, Merlot, Syrah e Verdejo."
+    },
+    "en": {
+      "from": "from Castilla y León",
+      "region": "The great plateau of north-west Spain, over 700 metres up, home to Ribera del Duero, Toro, Rueda and Bierzo. Hot days and very cold nights give grapes that are ripe and fresh at once. Many great wines are born here, outside the famous regions.",
+      "grapes": "Grapes from all over Castile and León, mostly Tempranillo, and also Cabernet Sauvignon, Merlot, Syrah and Verdejo."
+    }
+  },
+  "Sardon de Duero": {
+    "pt-BR": {
+      "region": "Uma vila junto ao rio Douro, logo ao lado da Ribera del Duero, onde se fazem tintos do mesmo estilo: escuros, firmes e frescos, graças aos dias quentes e às noites frias do planalto.",
+      "grapes": "Sobretudo Tempranillo, com Cabernet Sauvignon, Merlot e Syrah.",
+      "method": "Fica fora da Ribera del Duero, por isso os vinhos daqui usam o selo regional de Castela e Leão, com regras mais livres de uvas e misturas."
+    },
+    "en": {
+      "region": "A village by the Duero river, right next to Ribera del Duero, making reds in the same style: dark, firm and fresh, thanks to the plateau's hot days and cold nights.",
+      "grapes": "Mostly Tempranillo, with Cabernet Sauvignon, Merlot and Syrah.",
+      "method": "It lies outside Ribera del Duero, so its wines use Castile and León's regional seal, with freer rules on grapes and blends."
+    }
+  },
+  "Castilla-La Mancha": {
+    "pt-BR": {
+      "region": "O enorme planalto do centro da Espanha, com a maior área de vinhas do mundo. O sol forte e o clima seco amadurecem as uvas todos os anos, e os vinhos saem maduros, frutados e com ótimo preço. Dentro dela ficam La Mancha, Valdepeñas e outras regiões.",
+      "grapes": "Uvas de toda a região: Tempranillo, Garnacha, Airén, Cabernet Sauvignon e Syrah."
+    },
+    "en": {
+      "region": "The huge plateau of central Spain, with the largest vineyard area in the world. Strong sun and a dry climate ripen the grapes every year, and the wines come out ripe, fruity and great value. Within it lie La Mancha, Valdepeñas and other regions.",
+      "grapes": "Grapes from the whole region: Tempranillo, Garnacha, Airén, Cabernet Sauvignon and Syrah."
+    }
+  },
+  "La Mancha": {
+    "pt-BR": {
+      "region": "A planície de Dom Quixote, no centro da Espanha, a maior região de vinho com selo da Europa. Verões quentíssimos, invernos frios e pouquíssima chuva: as uvas amadurecem sempre, e o vinho sai maduro, frutado e barato. Ganhou o selo pelo tamanho e pela tradição; os moinhos de vento do livro ficam no meio das vinhas.",
+      "grapes": "Todas as uvas vêm de La Mancha. Nos vinhos tintos, Tempranillo (aqui chamada Cencibel); nos vinhos brancos, Airén."
+    },
+    "en": {
+      "region": "Don Quixote's plain, in central Spain, the largest wine region with a seal in Europe. Scorching summers, cold winters and very little rain: the grapes always ripen, and the wine comes out ripe, fruity and cheap. It earned its seal for its size and tradition; the windmills from the book stand among the vineyards.",
+      "grapes": "Every grape comes from La Mancha. For reds, Tempranillo (called Cencibel here); for whites, Airén."
+    }
+  },
+  "Valdepeñas": {
+    "pt-BR": {
+      "region": "Uma área no sul de La Mancha, no centro da Espanha, com sol intenso e chão de calcário. É conhecida pelos tintos de Tempranillo envelhecidos em barril, macios e com ótimo preço; antigamente era o vinho do dia a dia de Madri. Ganhou o selo por essa tradição de tintos envelhecidos.",
+      "grapes": "Sobretudo Tempranillo (aqui chamada Cencibel) nos vinhos tintos e Airén nos vinhos brancos, todas de Valdepeñas."
+    },
+    "en": {
+      "region": "An area in southern La Mancha, central Spain, with intense sun and limestone soil. It is known for barrel-aged Tempranillo reds, soft and great value; it used to be Madrid's everyday wine. It earned its seal for that tradition of aged reds.",
+      "grapes": "Mostly Tempranillo (called Cencibel here) for reds and Airén for whites, all from Valdepeñas."
+    }
+  },
+  "Uclés": {
+    "pt-BR": {
+      "region": "Colinas em Cuenca, no leste de La Mancha, mais altas e mais frescas que a planície em volta. As uvas amadurecem devagar e guardam frescor, e os tintos saem mais elegantes que os da planície. Ganhou o selo em 2005 por esse clima mais fresco.",
+      "grapes": "Sobretudo Tempranillo, todas de Uclés."
+    },
+    "en": {
+      "region": "Hills in Cuenca, on the eastern edge of La Mancha, higher and cooler than the plain around them. The grapes ripen slowly and keep their freshness, and the reds come out more elegant than the plain's. It earned its seal in 2005 for that cooler climate.",
+      "grapes": "Mostly Tempranillo, all from Uclés."
+    }
+  },
+  "Almansa": {
+    "pt-BR": {
+      "region": "Um planalto seco no sudeste de La Mancha, entre o centro e o Mediterrâneo. É conhecido pela Garnacha Tintorera, uma uva rara que tem a polpa vermelha, e não branca como quase todas, e dá vinhos muito escuros. Ganhou o selo por essa uva e pelas vinhas velhas.",
+      "grapes": "Garnacha Tintorera e Monastrell, todas de Almansa."
+    },
+    "en": {
+      "region": "A dry plateau in south-east La Mancha, between the centre and the Mediterranean. It is known for Garnacha Tintorera, a rare grape with red flesh, not white like nearly all grapes, which makes very dark wines. It earned its seal for that grape and its old vines.",
+      "grapes": "Garnacha Tintorera and Monastrell, all from Almansa."
+    }
+  },
+  "Manchuela": {
+    "pt-BR": {
+      "region": "Planaltos entre La Mancha e Valência, a mais de 600 metros de altitude, onde as noites frescas guardam o frescor das uvas. É uma das terras da Bobal, uma uva local que dá tintos escuros e frescos. Ganhou o selo por essa uva e pelo clima de altitude.",
+      "grapes": "Sobretudo Bobal, com Garnacha e Monastrell, todas da Manchuela."
+    },
+    "en": {
+      "region": "Plateaus between La Mancha and Valencia, over 600 metres up, where cool nights keep the grapes fresh. It is one of the homes of Bobal, a local grape that makes dark, fresh reds. It earned its seal for that grape and its altitude.",
+      "grapes": "Mostly Bobal, with Garnacha and Monastrell, all from Manchuela."
+    }
+  },
+  "Méntrida": {
+    "pt-BR": {
+      "region": "Terras ao pé da Serra de Gredos, perto de Toledo e de Madri, com muitas videiras velhas de Garnacha. Nas encostas mais altas, as noites frescas dão tintos de Garnacha leves e perfumados, que hoje estão entre os mais procurados da Espanha.",
+      "grapes": "Sobretudo Garnacha, toda de Méntrida."
+    },
+    "en": {
+      "region": "Land at the foot of the Gredos mountains, near Toledo and Madrid, with many old Garnacha vines. On the higher slopes, cool nights give light, fragrant Garnacha reds that are now among Spain's most sought after.",
+      "grapes": "Mostly Garnacha, all from Méntrida."
+    }
+  },
+  "Madrid": {
+    "aliases": ["Vinos de Madrid"],
+    "pt-BR": {
+      "region": "As vinhas em volta de Madri, sobretudo nas encostas da Serra de Gredos, a oeste da cidade, com chão de granito. As videiras velhas de Garnacha nas montanhas dão tintos leves e perfumados, que colocaram a região no mapa nos últimos anos.",
+      "grapes": "Garnacha e Tempranillo nos vinhos tintos; Albillo e Malvar nos vinhos brancos."
+    },
+    "en": {
+      "region": "The vineyards around Madrid, above all on the slopes of the Gredos mountains to the west, on granite soil. Old Garnacha vines in the mountains give light, fragrant reds that put the region on the map in recent years.",
+      "grapes": "Garnacha and Tempranillo for reds; Albillo and Malvar for whites."
+    }
+  },
+  "Dominio de Valdepusa Pago": {
+    "aliases": ["Dominio de Valdepusa", "Dominio de Valdepusa DO Pago"],
+    "pt-BR": {
+      "region": "Uma única propriedade perto de Toledo, do Marquês de Griñón, que estudou o solo e o clima de cada parcela e plantou as uvas certas em cada uma, com técnicas trazidas da França e da Califórnia. Os vinhos saem elegantes, muito diferentes dos da planície em volta. Ganhou o selo porque foi a primeira propriedade da Espanha reconhecida como Vino de Pago.",
+      "grapes": "Cabernet Sauvignon, Syrah, Petit Verdot e Graciano, todas da propriedade.",
+      "method": "Vino de Pago é o nível mais alto da Espanha, junto com Rioja e Priorat, mas dado a uma única propriedade: as uvas são cultivadas, vinificadas e engarrafadas ali."
+    },
+    "en": {
+      "region": "A single estate near Toledo, owned by the Marqués de Griñón, who studied the soil and climate of every plot and planted the right grapes in each, with methods brought from France and California. The wines come out elegant, very different from the plain around them. It earned its seal because it was the first estate in Spain recognised as a Vino de Pago.",
+      "grapes": "Cabernet Sauvignon, Syrah, Petit Verdot and Graciano, all from the estate.",
+      "method": "Vino de Pago is Spain's highest level, alongside Rioja and Priorat, but given to a single estate: the grapes are grown, made into wine and bottled there."
+    }
+  },
+  "de El Terrerazo": {
+    "aliases": ["El Terrerazo"],
+    "pt-BR": {
+      "from": "de El Terrerazo",
+      "region": "Uma única propriedade em Utiel-Requena, no interior de Valência, a mais de 800 metros de altitude. As noites frias guardam o frescor, e ali a vinícola Mustiguillo mostrou que a Bobal, uma uva local vista como simples, podia dar vinhos finos e frescos.",
+      "grapes": "Sobretudo Bobal, toda da propriedade.",
+      "method": "Hoje é um Vino de Pago, o nível mais alto da Espanha dado a uma única propriedade: as uvas são cultivadas, vinificadas e engarrafadas ali."
+    },
+    "en": {
+      "from": "from El Terrerazo",
+      "region": "A single estate in Utiel-Requena, inland Valencia, over 800 metres up. Cold nights keep the freshness, and there the Mustiguillo winery showed that Bobal, a local grape seen as plain, could make fine, fresh wines.",
+      "grapes": "Mostly Bobal, all from the estate.",
+      "method": "It is now a Vino de Pago, Spain's highest level given to a single estate: the grapes are grown, made into wine and bottled there."
+    }
+  },
+  "Valencia": {
+    "pt-BR": {
+      "region": "A costa e o interior de Valência, no leste da Espanha, com clima mediterrâneo quente. O porto de Valência exportou vinho por séculos, e a região é conhecida pelos Moscatéis doces e por tintos maduros e baratos. No interior, mais alto e fresco, a Bobal e a Monastrell dão tintos escuros.",
+      "grapes": "Todas as uvas vêm de Valência: Moscatel, Merseguera, Bobal, Monastrell e Tempranillo."
+    },
+    "en": {
+      "region": "The coast and hinterland of Valencia, in eastern Spain, with a hot Mediterranean climate. Valencia's port shipped wine for centuries, and the region is known for sweet Moscatels and ripe, cheap reds. Inland, higher and cooler, Bobal and Monastrell give dark reds.",
+      "grapes": "Every grape comes from Valencia: Moscatel, Merseguera, Bobal, Monastrell and Tempranillo."
+    }
+  },
+  "Utiel-Requena": {
+    "pt-BR": {
+      "region": "Um planalto no interior de Valência, entre 600 e 900 metros de altitude, com noites frias e verões secos. É a capital da Bobal, uma uva local de casca grossa que dá tintos escuros e frescos e rosados cheios de fruta. Ganhou o selo por ser a terra da Bobal.",
+      "grapes": "Sobretudo Bobal, com Tempranillo e Garnacha, todas de Utiel-Requena."
+    },
+    "en": {
+      "region": "A plateau inland from Valencia, 600 to 900 metres up, with cold nights and dry summers. It is the capital of Bobal, a thick-skinned local grape that makes dark, fresh reds and fruit-packed rosés. It earned its seal as Bobal's home.",
+      "grapes": "Mostly Bobal, with Tempranillo and Garnacha, all from Utiel-Requena."
+    }
+  },
+  "Jerez": {
+    "aliases": ["Sherry", "Jerez-Xérès-Sherry", "Xérès"],
+    "pt-BR": {
+      "region": "O triângulo entre as cidades de Jerez, El Puerto de Santa María e Sanlúcar, no sul da Espanha. O chão é a albariza, uma terra branca de giz que guarda a água da chuva do inverno para o verão escaldante. Em muitos barris, uma camada de leveduras chamada flor cobre o vinho e o protege do ar, dando o sabor seco e salgado do Fino. O vinho é envelhecido num sistema de barris empilhados, a solera, em que o novo se mistura aos poucos com o velho. Ganhou o selo porque o Jerez é exportado para a Inglaterra há mais de 500 anos e foi uma das primeiras regiões da Espanha a ter fronteiras oficiais.",
+      "grapes": "Sobretudo Palomino, com Pedro Ximénez e Moscatel para os doces, todas da região.",
+      "method": "O vinho precisa envelhecer dentro do triângulo, no sistema de solera, por pelo menos 2 anos. O Fino e a Manzanilla envelhecem sob a flor; o Oloroso, sem ela, em contato com o ar, e sai mais escuro e com sabor de nozes."
+    },
+    "en": {
+      "region": "The triangle between the towns of Jerez, El Puerto de Santa María and Sanlúcar, in southern Spain. The ground is albariza, a white chalky earth that holds the winter rain for the scorching summer. In many barrels a layer of yeast called flor covers the wine and shields it from the air, giving Fino its dry, salty taste. The wine ages in a system of stacked barrels, the solera, where young wine is blended little by little with old. It earned its seal because Sherry has been shipped to England for over 500 years and was one of the first regions in Spain with official borders.",
+      "grapes": "Mostly Palomino, with Pedro Ximénez and Moscatel for the sweet ones, all from the region.",
+      "method": "The wine must age inside the triangle, in the solera system, for at least 2 years. Fino and Manzanilla age under the flor; Oloroso ages without it, in contact with the air, and comes out darker and nutty."
+    }
+  },
+  "Montilla-Moriles": {
+    "pt-BR": {
+      "region": "Colinas perto de Córdoba, no sul da Espanha, um dos lugares mais quentes da Europa. A Pedro Ximénez amadurece tanto que o vinho chega a 15% de álcool sozinho, sem precisar de aguardente. É envelhecido como o Jerez, sob uma camada de leveduras ou em contato com o ar, e também dá vinhos doces de uvas secas ao sol, escuros e com sabor de passas. Ganhou o selo por esses vinhos que não precisam de aguardente.",
+      "grapes": "Sobretudo Pedro Ximénez, toda da região."
+    },
+    "en": {
+      "region": "Hills near Córdoba, in southern Spain, one of the hottest places in Europe. Pedro Ximénez ripens so much that the wine reaches 15% alcohol on its own, with no brandy added. It ages like Sherry, under a layer of yeast or in contact with the air, and also makes sweet wines from sun-dried grapes, dark and tasting of raisins. It earned its seal for those wines that need no added brandy.",
+      "grapes": "Mostly Pedro Ximénez, all from the region."
+    }
+  },
+  "Málaga": {
+    "pt-BR": {
+      "region": "As montanhas e a costa em volta de Málaga, no sul da Espanha. É famosa pelos vinhos doces de Moscatel e Pedro Ximénez, muitas vezes de uvas secas ao sol, que foram muito bebidos na Europa nos séculos 18 e 19. Ganhou o selo por essa tradição de vinhos doces.",
+      "grapes": "Sobretudo Moscatel e Pedro Ximénez, todas de Málaga."
+    },
+    "en": {
+      "region": "The mountains and coast around Málaga, in southern Spain. It is famous for sweet wines from Moscatel and Pedro Ximénez, often from sun-dried grapes, widely drunk in Europe in the 18th and 19th centuries. It earned its seal for that tradition of sweet wines.",
+      "grapes": "Mostly Moscatel and Pedro Ximénez, all from Málaga."
+    }
+  },
+  "Andalucía": {
+    "pt-BR": {
+      "region": "O sul da Espanha, muito quente e ensolarado, terra do Jerez, de Montilla-Moriles e de Málaga. É conhecida pelos vinhos envelhecidos em barris e pelos doces de uvas secas ao sol.",
+      "grapes": "Palomino, Pedro Ximénez e Moscatel, e também tintos de Tempranillo e Syrah."
+    },
+    "en": {
+      "region": "Southern Spain, very hot and sunny, home of Sherry, Montilla-Moriles and Málaga. It is known for barrel-aged wines and sweet wines from sun-dried grapes.",
+      "grapes": "Palomino, Pedro Ximénez and Moscatel, and reds from Tempranillo and Syrah too."
+    }
+  },
+  "Lanzarote": {
+    "pt-BR": {
+      "region": "Uma ilha vulcânica das Canárias, coberta de cinza negra. Cada videira é plantada num buraco cavado na cinza até a terra, protegida do vento por um muro de pedra em meia-lua. A cinza guarda a umidade do orvalho, e é só assim que a uva sobrevive num lugar quase sem chuva. Ganhou o selo por essa paisagem e esse jeito de plantar únicos no mundo.",
+      "grapes": "Sobretudo Malvasía Volcánica, uma uva branca da ilha, toda de Lanzarote."
+    },
+    "en": {
+      "region": "A volcanic island in the Canaries, covered in black ash. Each vine is planted in a pit dug through the ash down to the soil, sheltered from the wind by a half-moon stone wall. The ash holds the dew's moisture, and that is the only way the vine survives somewhere almost without rain. It earned its seal for that landscape and way of planting, unique in the world.",
+      "grapes": "Mostly Malvasía Volcánica, a white grape of the island, all from Lanzarote."
+    }
+  },
+  "de Mallorca": {
+    "aliases": ["Mallorca"],
+    "pt-BR": {
+      "from": "de Maiorca",
+      "region": "A ilha de Maiorca, no Mediterrâneo, com sol forte e brisa do mar. Os produtores recuperaram uvas que só existem na ilha, e os vinhos saem maduros e com sabor de ervas mediterrâneas.",
+      "grapes": "Uvas da ilha, como Manto Negro e Callet, com Cabernet Sauvignon, Syrah e Merlot."
+    },
+    "en": {
+      "from": "from Mallorca",
+      "region": "The island of Mallorca, in the Mediterranean, with strong sun and sea breeze. Producers have revived grapes found only on the island, and the wines come out ripe, tasting of Mediterranean herbs.",
+      "grapes": "Island grapes such as Manto Negro and Callet, with Cabernet Sauvignon, Syrah and Merlot."
+    }
+  },
+  "de Extremadura": {
+    "aliases": ["Extremadura"],
+    "pt-BR": {
+      "from": "da Extremadura",
+      "region": "Planícies quentes no oeste da Espanha, junto à fronteira com Portugal. O sol forte amadurece bem as uvas, e os vinhos saem maduros, macios e com bom preço.",
+      "grapes": "Uvas da região, como Tempranillo, Garnacha, Cabernet Sauvignon e Syrah."
+    },
+    "en": {
+      "from": "from Extremadura",
+      "region": "Hot plains in western Spain, by the Portuguese border. Strong sun ripens the grapes well, and the wines come out ripe, soft and good value.",
+      "grapes": "Grapes from the region, such as Tempranillo, Garnacha, Cabernet Sauvignon and Syrah."
+    }
+  },
+  "Ribera del Guadiana": {
+    "pt-BR": {
+      "region": "O vale do rio Guadiana, na Extremadura, oeste da Espanha, perto de Portugal. Os verões quentes e secos dão tintos maduros e frutados. Ganhou o selo como a principal região de vinho da Extremadura.",
+      "grapes": "Sobretudo Tempranillo, com Garnacha e Cabernet Sauvignon, todas da região."
+    },
+    "en": {
+      "region": "The Guadiana valley, in Extremadura, western Spain near Portugal. Hot, dry summers give ripe, fruity reds. It earned its seal as Extremadura's main wine region.",
+      "grapes": "Mostly Tempranillo, with Garnacha and Cabernet Sauvignon, all from the region."
+    }
+  },
+  "Vino de España": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Espanha, e quase não há regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Spain, with almost no rules on grapes or production."
+    }
+  }
+}

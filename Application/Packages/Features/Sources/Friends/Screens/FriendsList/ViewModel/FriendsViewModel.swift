@@ -177,7 +177,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         onAddToCellar(wine)
     }
 
-    /// Quick add leaves out friends and whoever already asked the user; those the user asked stay, as "Requested".
+    /// Quick add leaves out friends and whoever already asked the user. Those the user asked are kept for their
+    /// contact name at the end of the list (FRI-R04b), out of the strip.
     private func findSuggestions() async {
         guard let user = content.user else { return }
         let excluding = Set(content.snapshot.friends.map(\.id)).union(content.snapshot.incoming.map(\.id))
@@ -380,7 +381,10 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         let builder = FriendsPresentationBuilder(content: content, resources: uiModel.resources)
         var model = uiModel
         model.countText = builder.countText
-        model.friends = builder.friends(matching: query)
+        let search = builder.search(query)
+        model.friends = search.rows
+        model.closestText = search.isApproximate
+            ? uiModel.resources.closest(query.trimmingCharacters(in: .whitespaces)) : nil
         model.pending = builder.pending
         model.query = query
         model.isSearching = !query.trimmingCharacters(in: .whitespaces).isEmpty
@@ -394,6 +398,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         }
         model.quickAdd = builder.quickAdd
         model.isEmpty = builder.isEmpty
+        model.showsInviteCard = builder.showsInviteCard
         model.isLoading = content.isLoading
         model.isReady = content.isReady
         model.toastText = builder.toastText

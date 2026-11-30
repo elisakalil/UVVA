@@ -1,0 +1,622 @@
+{
+  "Napa": {
+    "aliases": ["Napa Valley"],
+    "pt-BR": {
+      "region": "Um vale na Califórnia entre duas serras. De manhã, uma neblina que vem do mar refresca as vinhas; à tarde, o sol esquenta, e a uva amadurece bem sem perder o frescor. Ganhou o selo porque, em 1976, numa prova às cegas em Paris, vinhos de Napa venceram os melhores da França e mostraram ao mundo que se fazia grande vinho fora da Europa; em 1981 foi uma das primeiras regiões dos Estados Unidos a ter selo.",
+      "grapes": "Pelo menos 85% das uvas vêm de Napa. A mais famosa é a Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A valley in California between two mountain ranges. In the morning a fog from the sea cools the vines; in the afternoon the sun warms them, and the grapes ripen well without losing freshness. It earned its seal because in 1976, at a blind tasting in Paris, Napa wines beat France's best and showed the world that great wine was made outside Europe; in 1981 it was one of the first regions in the United States to get a seal.",
+      "grapes": "At least 85% of the grapes come from Napa. The most famous is Cabernet Sauvignon."
+    }
+  },
+  "Napa-Sonoma": {
+    "aliases": ["Sonoma-Napa"],
+    "pt-BR": {
+      "region": "Um vinho que mistura uvas de Napa e Sonoma, os dois vales vizinhos mais famosos da Califórnia. Napa dá Cabernet maduro; Sonoma, mais fresca por causa da neblina do mar, dá frescor.",
+      "grapes": "Uvas de Napa e Sonoma, sobretudo Cabernet Sauvignon, Merlot e Chardonnay."
+    },
+    "en": {
+      "region": "A wine blending grapes from Napa and Sonoma, California's two most famous neighbouring valleys. Napa gives ripe Cabernet; Sonoma, cooler thanks to sea fog, gives freshness.",
+      "grapes": "Grapes from Napa and Sonoma, mostly Cabernet Sauvignon, Merlot and Chardonnay."
+    }
+  },
+  "Sonoma": {
+    "aliases": ["Sonoma County", "Sonoma Coast"],
+    "pt-BR": {
+      "region": "O condado vizinho de Napa, entre a baía de San Francisco e o Pacífico. A neblina do mar entra pelo vale do Russian River e refresca as vinhas, o que faz daqui um dos melhores lugares da Califórnia para Pinot Noir e Chardonnay. Ganhou fama porque é o berço do vinho californiano: a primeira vinícola comercial do estado foi fundada aqui em 1857.",
+      "grapes": "Pinot Noir, Chardonnay, Cabernet Sauvignon e Zinfandel."
+    },
+    "en": {
+      "region": "The county next to Napa, between San Francisco Bay and the Pacific. Sea fog flows up the Russian River valley and cools the vines, making it one of California's best places for Pinot Noir and Chardonnay. It is famous as the cradle of California wine: the state's first commercial winery was founded here in 1857.",
+      "grapes": "Pinot Noir, Chardonnay, Cabernet Sauvignon and Zinfandel."
+    }
+  },
+  "North Coast": {
+    "pt-BR": {
+      "region": "A costa norte da Califórnia, que junta Napa, Sonoma, Mendocino e Lake. A neblina do Pacífico refresca as vinhas, e os vinhos saem maduros e frescos.",
+      "grapes": "Cabernet Sauvignon, Pinot Noir, Chardonnay, Zinfandel e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "California's north coast, joining Napa, Sonoma, Mendocino and Lake. Pacific fog cools the vines, and the wines come out ripe and fresh.",
+      "grapes": "Cabernet Sauvignon, Pinot Noir, Chardonnay, Zinfandel and Sauvignon Blanc."
+    }
+  },
+  "Central Coast": {
+    "pt-BR": {
+      "region": "A costa da Califórnia entre San Francisco e Santa Bárbara. Aqui os vales correm em direção ao mar, e o vento frio e a neblina do Pacífico entram por eles: as uvas amadurecem devagar, sob sol forte e ar fresco. Dá Pinot Noir e Chardonnay elegantes e tintos maduros no interior, mais quente.",
+      "grapes": "Pinot Noir, Chardonnay, Cabernet Sauvignon, Syrah e Zinfandel."
+    },
+    "en": {
+      "region": "The California coast between San Francisco and Santa Barbara. Here the valleys run towards the sea, and cold Pacific wind and fog flow in along them: the grapes ripen slowly, under strong sun and cool air. It gives elegant Pinot Noir and Chardonnay, and ripe reds in the warmer interior.",
+      "grapes": "Pinot Noir, Chardonnay, Cabernet Sauvignon, Syrah and Zinfandel."
+    }
+  },
+  "South Coast": {
+    "pt-BR": {
+      "region": "A costa sul da Califórnia, perto de Los Angeles e San Diego, onde a brisa do Pacífico ameniza o calor. Faz vinhos maduros e frutados.",
+      "grapes": "Cabernet Sauvignon, Syrah, Merlot e Chardonnay."
+    },
+    "en": {
+      "region": "Southern California's coast, near Los Angeles and San Diego, where the Pacific breeze softens the heat. It makes ripe, fruity wines.",
+      "grapes": "Cabernet Sauvignon, Syrah, Merlot and Chardonnay."
+    }
+  },
+  "California": {
+    "pt-BR": {
+      "region": "O estado que faz quase todo o vinho dos Estados Unidos. O sol é garantido, e a neblina e o vento frio do Pacífico refrescam os vales perto da costa. Os vinhos saem maduros e frutados, com muito sabor de fruta.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Pinot Noir, Zinfandel e Merlot.",
+      "method": "Um vinho com “California” no rótulo precisa ser feito só com uvas do estado. Não há regras de quais uvas usar nem de quanto produzir."
+    },
+    "en": {
+      "region": "The state that makes almost all the wine in the United States. Sun is guaranteed, and fog and cold Pacific wind cool the valleys near the coast. The wines come out ripe, with lots of fruit flavour.",
+      "grapes": "Cabernet Sauvignon, Chardonnay, Pinot Noir, Zinfandel and Merlot.",
+      "method": "A wine with “California” on the label must be made only from the state's grapes. There are no rules on which grapes to use or how much to produce."
+    }
+  },
+  "Mendocino": {
+    "aliases": ["Mendocino County"],
+    "pt-BR": {
+      "region": "O condado ao norte de Sonoma, na Califórnia, entre florestas de sequoias. Os vales perto do mar são frios e com neblina; os do interior, quentes. Muitos produtores daqui são orgânicos, e há videiras velhas de Zinfandel e Carignan.",
+      "grapes": "Pinot Noir, Chardonnay, Zinfandel, Carignan e Petite Sirah."
+    },
+    "en": {
+      "region": "The county north of Sonoma, in California, among redwood forests. Valleys near the sea are cold and foggy; inland ones are hot. Many producers here are organic, and there are old Zinfandel and Carignan vines.",
+      "grapes": "Pinot Noir, Chardonnay, Zinfandel, Carignan and Petite Sirah."
+    }
+  },
+  "Anderson Valley": {
+    "pt-BR": {
+      "region": "Um vale estreito em Mendocino, na Califórnia, que corre até o Pacífico, por onde entra uma neblina fria quase todos os dias. É um dos lugares mais frios da Califórnia, perfeito para Pinot Noir delicado e espumante feito como na Champagne.",
+      "grapes": "Pinot Noir, Chardonnay e Gewürztraminer."
+    },
+    "en": {
+      "region": "A narrow valley in Mendocino, California, running to the Pacific, through which cold fog flows almost every day. It is one of California's coolest places, perfect for delicate Pinot Noir and sparkling wine made as in Champagne.",
+      "grapes": "Pinot Noir, Chardonnay and Gewürztraminer."
+    }
+  },
+  "Mendocino Ridge": {
+    "pt-BR": {
+      "region": "Os topos de montanha de Mendocino, na Califórnia, acima de 360 metros, onde as vinhas ficam acima da neblina, como ilhas no céu. Pegam sol o dia todo e dão Zinfandel e Pinot Noir concentrados e frescos.",
+      "grapes": "Zinfandel, Pinot Noir e Syrah."
+    },
+    "en": {
+      "region": "Mendocino's mountain tops, in California, above 360 metres, where the vineyards sit above the fog like islands in the sky. They get sun all day and give concentrated, fresh Zinfandel and Pinot Noir.",
+      "grapes": "Zinfandel, Pinot Noir and Syrah."
+    }
+  },
+  "Redwood Valley": {
+    "pt-BR": {
+      "region": "Um vale no norte de Mendocino, na Califórnia, cercado de sequoias, mais quente e protegido do mar. Faz tintos maduros de Zinfandel e Cabernet.",
+      "grapes": "Zinfandel, Cabernet Sauvignon e Petite Sirah."
+    },
+    "en": {
+      "region": "A valley in northern Mendocino, California, ringed by redwoods, warmer and sheltered from the sea. It makes ripe Zinfandel and Cabernet reds.",
+      "grapes": "Zinfandel, Cabernet Sauvignon and Petite Sirah."
+    }
+  },
+  "Lake County": {
+    "aliases": ["Lake County-Mendocino County"],
+    "pt-BR": {
+      "region": "As terras em volta do Clear Lake, o maior lago natural da Califórnia, com vinhas altas sobre chão vulcânico. O ar limpo e a altitude dão Cabernet e Sauvignon Blanc frescos, por um bom preço.",
+      "grapes": "Cabernet Sauvignon, Sauvignon Blanc e Zinfandel."
+    },
+    "en": {
+      "region": "The land around Clear Lake, California's largest natural lake, with high vineyards on volcanic soil. Clean air and altitude give fresh Cabernet and Sauvignon Blanc at a good price.",
+      "grapes": "Cabernet Sauvignon, Sauvignon Blanc and Zinfandel."
+    }
+  },
+  "Red Hills Lake County": {
+    "aliases": ["Red Hills"],
+    "pt-BR": {
+      "region": "Encostas vulcânicas de terra vermelha, com pedaços de obsidiana, junto ao Clear Lake, na Califórnia, a mais de 500 metros. O chão pobre e a altitude dão Cabernet concentrado e firme.",
+      "grapes": "Cabernet Sauvignon, Petite Sirah e Zinfandel."
+    },
+    "en": {
+      "region": "Volcanic slopes of red earth, strewn with obsidian, by Clear Lake in California, over 500 metres up. Poor soil and altitude give concentrated, firm Cabernet.",
+      "grapes": "Cabernet Sauvignon, Petite Sirah and Zinfandel."
+    }
+  },
+  "Sierra Foothills": {
+    "pt-BR": {
+      "region": "Os pés da Sierra Nevada, na Califórnia, a terra da corrida do ouro do século 19. Os mineiros plantaram vinhas, e ainda há videiras de Zinfandel com mais de cem anos que dão tintos maduros e encorpados.",
+      "grapes": "Zinfandel, Syrah, Barbera e Petite Sirah."
+    },
+    "en": {
+      "region": "The foothills of the Sierra Nevada, in California, the land of the 19th-century gold rush. Miners planted vines, and there are still Zinfandel vines over a hundred years old giving ripe, full reds.",
+      "grapes": "Zinfandel, Syrah, Barbera and Petite Sirah."
+    }
+  },
+  "Lodi": {
+    "pt-BR": {
+      "region": "Uma planície no centro da Califórnia, refrescada à tarde pela brisa do delta do rio Sacramento. É a capital mundial do Zinfandel de vinhas velhas, algumas com mais de cem anos, que dão tintos maduros e encorpados.",
+      "grapes": "Zinfandel, Cabernet Sauvignon, Chardonnay e Petite Sirah."
+    },
+    "en": {
+      "region": "A plain in central California, cooled in the afternoon by the breeze from the Sacramento river delta. It is the world capital of old-vine Zinfandel, some over a hundred years old, giving ripe, full reds.",
+      "grapes": "Zinfandel, Cabernet Sauvignon, Chardonnay and Petite Sirah."
+    }
+  },
+  "Mokelumne River": {
+    "pt-BR": {
+      "region": "Uma área de Lodi, na Califórnia, com chão de areia onde a filoxera não vinga, por isso há videiras velhas de Zinfandel no próprio pé. Dão tintos concentrados e macios.",
+      "grapes": "Zinfandel, Carignan e Cinsault."
+    },
+    "en": {
+      "region": "An area of Lodi, California, with sandy soil where phylloxera cannot thrive, so there are old Zinfandel vines on their own roots. They give concentrated, soft reds.",
+      "grapes": "Zinfandel, Carignan and Cinsault."
+    }
+  },
+  "Clarksburg": {
+    "pt-BR": {
+      "region": "As ilhas e margens do delta do rio Sacramento, na Califórnia, refrescadas à tarde pela brisa da baía. É conhecida pela Chenin Blanc, que dá brancos frescos e frutados.",
+      "grapes": "Chenin Blanc, Petite Sirah e Pinot Grigio."
+    },
+    "en": {
+      "region": "The islands and banks of the Sacramento river delta, in California, cooled in the afternoon by the bay breeze. It is known for Chenin Blanc, which gives fresh, fruity whites.",
+      "grapes": "Chenin Blanc, Petite Sirah and Pinot Grigio."
+    }
+  },
+  "Oregon": {
+    "pt-BR": {
+      "region": "O estado ao norte da Califórnia, mais fresco e chuvoso. O clima parecido com o da Borgonha faz dele a terra do Pinot Noir nos Estados Unidos, com vinhos elegantes e frescos.",
+      "grapes": "Pinot Noir, Pinot Gris e Chardonnay.",
+      "method": "Um vinho com “Oregon” no rótulo precisa ser feito só com uvas do estado, e as regras do Oregon são mais duras que as do resto dos Estados Unidos."
+    },
+    "en": {
+      "region": "The state north of California, cooler and rainier. A climate much like Burgundy's makes it the home of Pinot Noir in the United States, with elegant, fresh wines.",
+      "grapes": "Pinot Noir, Pinot Gris and Chardonnay.",
+      "method": "A wine with “Oregon” on the label must be made only from the state's grapes, and Oregon's rules are stricter than the rest of the United States'."
+    }
+  },
+  "Willamette Valley": {
+    "pt-BR": {
+      "region": "Um vale no norte do Oregon, entre a cordilheira da costa e as Cascatas, com verões secos e dias longos e frescos. A Pinot Noir amadurece devagar e dá tintos delicados e perfumados. Ganhou fama porque, em 1979, um Pinot daqui ficou entre os melhores numa prova em Paris contra os da Borgonha; anos depois, uma família da Borgonha comprou terras aqui.",
+      "grapes": "Sobretudo Pinot Noir, com Pinot Gris e Chardonnay."
+    },
+    "en": {
+      "region": "A valley in northern Oregon, between the coast range and the Cascades, with dry summers and long, cool days. Pinot Noir ripens slowly and gives delicate, fragrant reds. It became famous because in 1979 a Pinot from here placed among the best at a Paris tasting against Burgundies; years later a Burgundy family bought land here.",
+      "grapes": "Mostly Pinot Noir, with Pinot Gris and Chardonnay."
+    }
+  },
+  "Southern Oregon": {
+    "pt-BR": {
+      "region": "O sul do Oregon, mais quente e seco que o Willamette, com vales entre montanhas. Faz tintos mais encorpados, de Syrah, Tempranillo e Pinot Noir.",
+      "grapes": "Pinot Noir, Syrah, Tempranillo e Cabernet."
+    },
+    "en": {
+      "region": "Southern Oregon, warmer and drier than the Willamette, with valleys between mountains. It makes fuller reds from Syrah, Tempranillo and Pinot Noir.",
+      "grapes": "Pinot Noir, Syrah, Tempranillo and Cabernet."
+    }
+  },
+  "Washington": {
+    "aliases": ["Washington State"],
+    "pt-BR": {
+      "region": "O estado no noroeste dos Estados Unidos. A leste das montanhas Cascatas, a chuva quase não chega, e as vinhas crescem num deserto regado por rios, com dias de verão longos e noites frias. Os vinhos saem maduros e frescos ao mesmo tempo.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Riesling e Chardonnay."
+    },
+    "en": {
+      "region": "The state in the north-west of the United States. East of the Cascade mountains, rain barely arrives, and vines grow in a river-watered desert with long summer days and cold nights. The wines come out ripe and fresh at once.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Riesling and Chardonnay."
+    }
+  },
+  "Columbia Valley": {
+    "pt-BR": {
+      "region": "Um grande vale semidesértico no leste do estado de Washington, protegido da chuva pelas montanhas Cascatas. Tão ao norte, os dias de verão são mais longos que na Califórnia, e as noites são frias: as uvas amadurecem por completo guardando frescor. O frio do inverno e a areia mantêm longe a filoxera, e as videiras crescem no próprio pé.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Riesling e Chardonnay."
+    },
+    "en": {
+      "region": "A large semi-desert valley in eastern Washington, sheltered from rain by the Cascade mountains. So far north, summer days are longer than in California and the nights cold: the grapes ripen fully while keeping freshness. Winter cold and sand keep phylloxera away, and the vines grow on their own roots.",
+      "grapes": "Cabernet Sauvignon, Merlot, Syrah, Riesling and Chardonnay."
+    }
+  },
+  "Walla Walla Valley": {
+    "aliases": ["Walla Walla Valley (OR)", "Walla Walla"],
+    "pt-BR": {
+      "region": "Um vale na divisa entre Washington e Oregon, com chão de sedimentos de antigas inundações gigantes e de pedras de basalto. Os dias quentes e as noites frias dão tintos de Syrah e Cabernet intensos e elegantes.",
+      "grapes": "Syrah, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "A valley on the Washington–Oregon border, on sediments from ancient giant floods and basalt stones. Hot days and cold nights give intense, elegant Syrah and Cabernet reds.",
+      "grapes": "Syrah, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Columbia Gorge": {
+    "aliases": ["Columbia Gorge (WA)", "Columbia Gorge (OR)"],
+    "pt-BR": {
+      "region": "O cânion do rio Columbia, entre Washington e Oregon, onde em poucos quilômetros o clima passa de chuvoso a desértico. Por isso cabe aqui de tudo, de brancos frescos a tintos maduros.",
+      "grapes": "Pinot Noir, Chardonnay, Syrah, Zinfandel e Gewürztraminer."
+    },
+    "en": {
+      "region": "The Columbia river gorge, between Washington and Oregon, where within a few kilometres the climate goes from rainy to desert. So it makes everything, from fresh whites to ripe reds.",
+      "grapes": "Pinot Noir, Chardonnay, Syrah, Zinfandel and Gewürztraminer."
+    }
+  },
+  "Puget Sound": {
+    "pt-BR": {
+      "region": "As ilhas e margens em volta de Seattle, frias e chuvosas, a única parte de Washington a oeste das montanhas. As uvas de clima frio dão brancos leves e frescos.",
+      "grapes": "Müller-Thurgau, Madeleine Angevine, Siegerrebe e Pinot Noir."
+    },
+    "en": {
+      "region": "The islands and shores around Seattle, cool and rainy, the only part of Washington west of the mountains. Cool-climate grapes give light, fresh whites.",
+      "grapes": "Müller-Thurgau, Madeleine Angevine, Siegerrebe and Pinot Noir."
+    }
+  },
+  "Idaho": {
+    "aliases": ["Snake River Valley"],
+    "pt-BR": {
+      "region": "O vale do rio Snake, em Idaho, um deserto alto com dias quentes e noites muito frias. As uvas guardam acidez e dão vinhos frescos.",
+      "grapes": "Riesling, Chardonnay, Syrah e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The Snake River valley, in Idaho, a high desert with hot days and very cold nights. The grapes keep their acidity and give fresh wines.",
+      "grapes": "Riesling, Chardonnay, Syrah and Cabernet Sauvignon."
+    }
+  },
+  "New York": {
+    "aliases": ["New York State"],
+    "pt-BR": {
+      "region": "O estado de Nova York, com invernos duros. As vinhas ficam perto dos grandes lagos e do mar, que amenizam o frio. Os vinhos saem frescos e leves, sobretudo brancos.",
+      "grapes": "Riesling, Chardonnay, Cabernet Franc e Merlot."
+    },
+    "en": {
+      "region": "New York State, with harsh winters. The vineyards lie near the great lakes and the sea, which soften the cold. The wines come out fresh and light, mostly whites.",
+      "grapes": "Riesling, Chardonnay, Cabernet Franc and Merlot."
+    }
+  },
+  "Finger Lakes": {
+    "pt-BR": {
+      "region": "Lagos longos e fundos no estado de Nova York, cavados por geleiras. A água guarda calor no inverno e frescor no verão, protegendo as vinhas do frio extremo. Nos anos 1950, um imigrante ucraniano provou que uvas europeias sobreviviam aqui, e hoje a região é famosa pelo Riesling, vivo e mineral.",
+      "grapes": "Riesling, Cabernet Franc, Pinot Noir e Gewürztraminer."
+    },
+    "en": {
+      "region": "Long, deep lakes in New York State, carved by glaciers. The water holds heat in winter and coolness in summer, protecting the vines from extreme cold. In the 1950s a Ukrainian immigrant proved European grapes could survive here, and the region is now famous for lively, mineral Riesling.",
+      "grapes": "Riesling, Cabernet Franc, Pinot Noir and Gewürztraminer."
+    }
+  },
+  "Long Island": {
+    "aliases": ["North Fork of Long Island"],
+    "pt-BR": {
+      "region": "Uma ilha comprida a leste de Nova York, cercada pelo mar, que ameniza o clima. O outono longo dá Merlot e Cabernet Franc maduros e elegantes.",
+      "grapes": "Merlot, Cabernet Franc, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "A long island east of New York City, surrounded by sea that softens the climate. The long autumn gives ripe, elegant Merlot and Cabernet Franc.",
+      "grapes": "Merlot, Cabernet Franc, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Virginia": {
+    "pt-BR": {
+      "region": "O estado da costa leste dos Estados Unidos, com verões quentes e úmidos. Foi aqui que Thomas Jefferson tentou, sem sucesso, plantar uvas europeias; hoje faz tintos de Cabernet Franc e brancos de Viognier.",
+      "grapes": "Cabernet Franc, Viognier, Petit Manseng e Merlot."
+    },
+    "en": {
+      "region": "The east-coast state, with hot, humid summers. It was here that Thomas Jefferson tried, without success, to grow European grapes; today it makes Cabernet Franc reds and Viognier whites.",
+      "grapes": "Cabernet Franc, Viognier, Petit Manseng and Merlot."
+    }
+  },
+  "Monticello": {
+    "pt-BR": {
+      "region": "As colinas em volta de Charlottesville, na Virgínia, onde fica a casa de Thomas Jefferson, que sonhava fazer vinho americano. Hoje as encostas dão tintos de Cabernet Franc e brancos de Viognier.",
+      "grapes": "Cabernet Franc, Viognier, Petit Verdot e Merlot."
+    },
+    "en": {
+      "region": "The hills around Charlottesville, Virginia, home of Thomas Jefferson, who dreamt of American wine. Today the slopes give Cabernet Franc reds and Viognier whites.",
+      "grapes": "Cabernet Franc, Viognier, Petit Verdot and Merlot."
+    }
+  },
+  "Middleburg": {
+    "aliases": ["Middleburg Virginia"],
+    "pt-BR": {
+      "region": "As colinas ao pé das montanhas Blue Ridge, no norte da Virgínia, perto de Washington D.C. Faz tintos de Cabernet Franc e Petit Verdot.",
+      "grapes": "Cabernet Franc, Petit Verdot, Viognier e Chardonnay."
+    },
+    "en": {
+      "region": "The hills at the foot of the Blue Ridge mountains, in northern Virginia near Washington D.C. It makes Cabernet Franc and Petit Verdot reds.",
+      "grapes": "Cabernet Franc, Petit Verdot, Viognier and Chardonnay."
+    }
+  },
+  "Texas": {
+    "aliases": ["Texas Hill Country", "Texas High Plains"],
+    "pt-BR": {
+      "region": "O Texas, com vinhas no planalto alto do oeste e nas colinas do centro. O calor favorece uvas do sul da Europa, que dão tintos maduros.",
+      "grapes": "Tempranillo, Mourvèdre, Viognier e Tannat."
+    },
+    "en": {
+      "region": "Texas, with vineyards on the high western plains and in the central hills. The heat favours southern European grapes, which give ripe reds.",
+      "grapes": "Tempranillo, Mourvèdre, Viognier and Tannat."
+    }
+  },
+  "United States": {
+    "aliases": ["American", "USA"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar dos Estados Unidos, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in the United States, with no rules on grapes or production."
+    }
+  },
+  "Okanagan Valley": {
+    "aliases": ["Okanagan"],
+    "pt-BR": {
+      "region": "Um vale com um lago comprido na Colúmbia Britânica, no oeste do Canadá. A parte sul é quase um deserto, com verões quentes e secos; o lago ameniza o frio. Faz brancos frescos e tintos maduros.",
+      "grapes": "Merlot, Pinot Noir, Chardonnay, Pinot Gris e Riesling."
+    },
+    "en": {
+      "region": "A valley with a long lake in British Columbia, western Canada. The southern end is almost desert, with hot, dry summers; the lake softens the cold. It makes fresh whites and ripe reds.",
+      "grapes": "Merlot, Pinot Noir, Chardonnay, Pinot Gris and Riesling."
+    }
+  },
+  "Lake Erie North Shore": {
+    "pt-BR": {
+      "region": "A margem norte do lago Erie, a região de vinho mais ao sul do Canadá, em Ontário. O lago raso esquenta no verão e ameniza o clima, e as uvas amadurecem bem. Também faz Icewine, de uvas colhidas congeladas.",
+      "grapes": "Cabernet Franc, Merlot, Riesling, Chardonnay e Vidal."
+    },
+    "en": {
+      "region": "The north shore of Lake Erie, Canada's southernmost wine region, in Ontario. The shallow lake warms in summer and softens the climate, and the grapes ripen well. It also makes Icewine, from grapes picked frozen.",
+      "grapes": "Cabernet Franc, Merlot, Riesling, Chardonnay and Vidal."
+    }
+  },
+  "Valle de Guadalupe": {
+    "pt-BR": {
+      "region": "Um vale na Baixa Califórnia, no México, perto do Pacífico, onde se faz a maior parte do vinho mexicano. O clima é mediterrâneo, seco e quente, e a brisa do mar refresca as noites. Os tintos saem maduros e encorpados.",
+      "grapes": "Nebbiolo, Tempranillo, Cabernet Sauvignon, Grenache e Chenin Blanc."
+    },
+    "en": {
+      "region": "A valley in Baja California, Mexico, near the Pacific, where most Mexican wine is made. The climate is Mediterranean, dry and hot, and the sea breeze cools the nights. The reds come out ripe and full.",
+      "grapes": "Nebbiolo, Tempranillo, Cabernet Sauvignon, Grenache and Chenin Blanc."
+    }
+  },
+  "San Vicente": {
+    "pt-BR": {
+      "region": "Um vale na Baixa Califórnia, no México, ao sul de Ensenada, perto do Pacífico. O clima seco e a brisa do mar dão tintos maduros.",
+      "grapes": "Cabernet Sauvignon, Tempranillo, Grenache e Merlot."
+    },
+    "en": {
+      "region": "A valley in Baja California, Mexico, south of Ensenada, near the Pacific. The dry climate and sea breeze give ripe reds.",
+      "grapes": "Cabernet Sauvignon, Tempranillo, Grenache and Merlot."
+    }
+  },
+  "Ica": {
+    "pt-BR": {
+      "region": "Um vale no deserto do litoral sul do Peru, regado por rios que descem dos Andes. Aqui ficam algumas das vinícolas mais antigas das Américas, plantadas pelos espanhóis no século 16. É a terra do pisco, e também faz vinhos maduros.",
+      "grapes": "Quebranta, Malbec, Tannat, Cabernet Sauvignon e Moscatel."
+    },
+    "en": {
+      "region": "A desert valley on Peru's southern coast, watered by rivers running down from the Andes. Some of the oldest wineries in the Americas stand here, planted by the Spanish in the 16th century. It is pisco country, and also makes ripe wines.",
+      "grapes": "Quebranta, Malbec, Tannat, Cabernet Sauvignon and Moscatel."
+    }
+  },
+  "Serra Gaúcha": {
+    "pt-BR": {
+      "region": "As serras do nordeste do Rio Grande do Sul, colonizadas por imigrantes italianos a partir de 1875, que trouxeram as videiras e o jeito de fazer vinho. O clima úmido e fresco dá uvas com muita acidez, ótimas para espumante, e a região faz a maior parte do vinho brasileiro. É a terra dos espumantes premiados do Brasil.",
+      "grapes": "Chardonnay, Pinot Noir, Riesling Itálico, Moscato, Merlot e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The highlands of north-eastern Rio Grande do Sul, settled by Italian immigrants from 1875, who brought vines and their winemaking. The damp, cool climate gives high-acid grapes, ideal for sparkling wine, and the region makes most of Brazil's wine. It is the home of Brazil's award-winning sparkling wines.",
+      "grapes": "Chardonnay, Pinot Noir, Riesling Italico, Moscato, Merlot and Cabernet Sauvignon."
+    }
+  },
+  "Vale dos Vinhedos": {
+    "pt-BR": {
+      "region": "Um vale na Serra Gaúcha, entre Bento Gonçalves, Garibaldi e Monte Belo do Sul, colonizado por imigrantes italianos. O chão de basalto e argila e o clima fresco dão Merlot macio e elegante e bons espumantes. Ganhou o selo porque foi a primeira região do Brasil com indicação de origem, em 2002, e a primeira com o selo mais alto, a Denominação de Origem, em 2012.",
+      "grapes": "Merlot nos vinhos tintos e Chardonnay nos vinhos brancos, todas do vale."
+    },
+    "en": {
+      "region": "A valley in the Serra Gaúcha, between Bento Gonçalves, Garibaldi and Monte Belo do Sul, settled by Italian immigrants. Basalt and clay soils and a cool climate give soft, elegant Merlot and good sparkling wines. It earned its seal as Brazil's first region with an origin indication, in 2002, and the first with the highest seal, Denomination of Origin, in 2012.",
+      "grapes": "Merlot for reds and Chardonnay for whites, all from the valley."
+    }
+  },
+  "Pinto Bandeira": {
+    "aliases": ["Altos de Pinto Bandeira"],
+    "pt-BR": {
+      "region": "Um planalto alto da Serra Gaúcha, a mais de 600 metros, fresco e ventilado. As uvas guardam muita acidez, a base ideal para espumantes feitos como na Champagne, com a segunda fermentação na garrafa. Ganhou o selo como a região dos melhores espumantes do Brasil.",
+      "grapes": "Chardonnay e Pinot Noir, de Pinto Bandeira."
+    },
+    "en": {
+      "region": "A high plateau in the Serra Gaúcha, over 600 metres up, cool and breezy. The grapes keep a lot of acidity, the ideal base for sparkling wines made as in Champagne, with the second fermentation in the bottle. It earned its seal as the region of Brazil's best sparkling wines.",
+      "grapes": "Chardonnay and Pinot Noir, from Pinto Bandeira."
+    }
+  },
+  "Vale Trentino": {
+    "pt-BR": {
+      "region": "Uma área da Serra Gaúcha colonizada por imigrantes vindos do Trentino, no norte da Itália. O clima fresco das serras dá uvas com acidez, boas para espumantes e brancos frescos.",
+      "grapes": "Chardonnay, Pinot Noir, Moscato e Merlot."
+    },
+    "en": {
+      "region": "An area of the Serra Gaúcha settled by immigrants from Trentino, in northern Italy. The cool highland climate gives grapes with good acidity, ideal for sparkling wines and fresh whites.",
+      "grapes": "Chardonnay, Pinot Noir, Moscato and Merlot."
+    }
+  },
+  "Campanha Gaúcha": {
+    "aliases": ["Campanha"],
+    "pt-BR": {
+      "region": "O pampa no sul do Rio Grande do Sul, junto à fronteira com o Uruguai. Ao contrário da serra, é seco e ensolarado no verão, com chão arenoso que escoa a água, e as uvas amadurecem por completo. Os tintos saem mais maduros e encorpados que os da Serra Gaúcha.",
+      "grapes": "Cabernet Sauvignon, Tannat, Merlot, Tempranillo e Chardonnay."
+    },
+    "en": {
+      "region": "The pampas of southern Rio Grande do Sul, on the Uruguayan border. Unlike the highlands, it is dry and sunny in summer, with sandy soil that drains water, and the grapes ripen fully. The reds come out riper and fuller than the Serra Gaúcha's.",
+      "grapes": "Cabernet Sauvignon, Tannat, Merlot, Tempranillo and Chardonnay."
+    }
+  },
+  "Serra do Sudeste": {
+    "pt-BR": {
+      "region": "Serras de granito no sul do Rio Grande do Sul, em volta de Encruzilhada do Sul, mais secas e ensolaradas que a Serra Gaúcha. As uvas amadurecem bem e dão tintos encorpados.",
+      "grapes": "Cabernet Sauvignon, Merlot, Tannat e Chardonnay."
+    },
+    "en": {
+      "region": "Granite hills in southern Rio Grande do Sul, around Encruzilhada do Sul, drier and sunnier than the Serra Gaúcha. The grapes ripen well and give full reds.",
+      "grapes": "Cabernet Sauvignon, Merlot, Tannat and Chardonnay."
+    }
+  },
+  "Rio Grande do Sul": {
+    "pt-BR": {
+      "region": "O estado mais ao sul do Brasil, onde se faz quase todo o vinho do país, da Serra Gaúcha, fresca e úmida, à Campanha, seca e ensolarada.",
+      "grapes": "Merlot, Cabernet Sauvignon, Chardonnay, Moscato e Tannat."
+    },
+    "en": {
+      "region": "Brazil's southernmost state, where almost all the country's wine is made, from the cool, damp Serra Gaúcha to the dry, sunny Campanha.",
+      "grapes": "Merlot, Cabernet Sauvignon, Chardonnay, Moscato and Tannat."
+    }
+  },
+  "Santa Catarina": {
+    "aliases": ["Vinhos de Altitude de Santa Catarina", "São Joaquim"],
+    "pt-BR": {
+      "region": "As serras de Santa Catarina, com vinhas entre 900 e 1.400 metros, das mais altas do Brasil, onde às vezes neva no inverno. O frio da altitude faz as uvas amadurecerem devagar, e os vinhos saem frescos e elegantes.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "The highlands of Santa Catarina, with vineyards between 900 and 1,400 metres, among Brazil's highest, where it sometimes snows in winter. Altitude cold makes the grapes ripen slowly, and the wines come out fresh and elegant.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "São Paulo": {
+    "pt-BR": {
+      "region": "As serras do interior de São Paulo, onde se faz o “vinho de inverno”: a videira é podada duas vezes para a colheita cair no inverno, seco e com noites frias, em vez do verão chuvoso. A técnica, criada no Brasil, dá tintos de Syrah maduros e frescos.",
+      "grapes": "Syrah, Sauvignon Blanc, Cabernet Franc e Merlot."
+    },
+    "en": {
+      "region": "The inland hills of São Paulo, home of “winter wine”: the vine is pruned twice so that harvest falls in the dry winter, with cold nights, rather than the rainy summer. The technique, developed in Brazil, gives ripe, fresh Syrah reds.",
+      "grapes": "Syrah, Sauvignon Blanc, Cabernet Franc and Merlot."
+    }
+  },
+  "Serra Negra": {
+    "pt-BR": {
+      "region": "Uma cidade da serra no interior de São Paulo, onde as vinhas são podadas duas vezes para a colheita cair no inverno seco. Faz vinhos frescos de Syrah e Sauvignon Blanc.",
+      "grapes": "Syrah, Sauvignon Blanc e Cabernet Franc."
+    },
+    "en": {
+      "region": "A hill town in inland São Paulo, where vines are pruned twice so the harvest falls in the dry winter. It makes fresh Syrah and Sauvignon Blanc.",
+      "grapes": "Syrah, Sauvignon Blanc and Cabernet Franc."
+    }
+  },
+  "Minas Gerais": {
+    "pt-BR": {
+      "region": "As serras do sul de Minas Gerais, berço do “vinho de inverno”: pesquisadores mineiros criaram a técnica de podar a videira duas vezes para a colheita cair no inverno seco e frio, e não no verão chuvoso. Os tintos de Syrah saem maduros e frescos.",
+      "grapes": "Syrah, Sauvignon Blanc, Cabernet Franc e Merlot."
+    },
+    "en": {
+      "region": "The highlands of southern Minas Gerais, birthplace of “winter wine”: local researchers developed the technique of pruning the vine twice so the harvest falls in the dry, cold winter instead of the rainy summer. The Syrah reds come out ripe and fresh.",
+      "grapes": "Syrah, Sauvignon Blanc, Cabernet Franc and Merlot."
+    }
+  },
+  "Brazil": {
+    "aliases": ["Brasil", "Vinho do Brasil"],
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar do Brasil, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Brazil, with no rules on grapes or production."
+    }
+  },
+  "Canelones": {
+    "pt-BR": {
+      "region": "As colinas perto de Montevidéu, no sul do Uruguai, onde se faz a maior parte do vinho do país. A brisa do Atlântico e do rio da Prata refresca as vinhas, e a Tannat, trazida por um imigrante basco em 1870, virou a uva do Uruguai: dá tintos escuros e firmes, mais macios que na França.",
+      "grapes": "Tannat, Merlot, Cabernet Franc, Albariño e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The hills near Montevideo, in southern Uruguay, where most of the country's wine is made. Breezes from the Atlantic and the River Plate cool the vines, and Tannat, brought by a Basque immigrant in 1870, became Uruguay's grape: it gives dark, firm reds, softer than in France.",
+      "grapes": "Tannat, Merlot, Cabernet Franc, Albariño and Sauvignon Blanc."
+    }
+  },
+  "Montevideo": {
+    "pt-BR": {
+      "region": "As vinhas em volta da capital do Uruguai, junto ao rio da Prata, onde a brisa refresca as noites. A Tannat dá tintos escuros e firmes.",
+      "grapes": "Tannat, Merlot e Cabernet Franc."
+    },
+    "en": {
+      "region": "The vineyards around Uruguay's capital, by the River Plate, where the breeze cools the nights. Tannat gives dark, firm reds.",
+      "grapes": "Tannat, Merlot and Cabernet Franc."
+    }
+  },
+  "Juanico": {
+    "pt-BR": {
+      "region": "Uma vila de Canelones, no sul do Uruguai, com uma das adegas mais antigas do país, do século 19. A brisa do rio da Prata e do mar dá tintos de Tannat frescos e firmes.",
+      "grapes": "Tannat, Merlot, Cabernet Sauvignon e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "A village in Canelones, southern Uruguay, with one of the country's oldest cellars, from the 19th century. Breezes from the River Plate and the sea give fresh, firm Tannat reds.",
+      "grapes": "Tannat, Merlot, Cabernet Sauvignon and Sauvignon Blanc."
+    }
+  },
+  "Progreso": {
+    "pt-BR": {
+      "region": "Uma área de Canelones, perto de Montevidéu, no sul do Uruguai, com muitas vinícolas familiares. Faz tintos de Tannat firmes e frutados.",
+      "grapes": "Tannat, Merlot e Cabernet Franc."
+    },
+    "en": {
+      "region": "An area of Canelones, near Montevideo, southern Uruguay, with many family wineries. It makes firm, fruity Tannat reds.",
+      "grapes": "Tannat, Merlot and Cabernet Franc."
+    }
+  },
+  "Atlantida": {
+    "pt-BR": {
+      "region": "A costa de Canelones, no Uruguai, junto ao Atlântico. O vento frio do mar dá uvas muito frescas, e os vinhos saem leves e elegantes, sobretudo brancos e Pinot Noir.",
+      "grapes": "Albariño, Sauvignon Blanc, Pinot Noir e Tannat."
+    },
+    "en": {
+      "region": "The coast of Canelones, Uruguay, on the Atlantic. Cold sea wind gives very fresh grapes, and the wines come out light and elegant, mostly whites and Pinot Noir.",
+      "grapes": "Albariño, Sauvignon Blanc, Pinot Noir and Tannat."
+    }
+  },
+  "Maldonado": {
+    "aliases": ["Garzón"],
+    "pt-BR": {
+      "region": "Colinas de granito perto do Atlântico, no leste do Uruguai, perto de Punta del Este, plantadas há pouco tempo. O vento do mar e o granito dão brancos frescos e minerais e tintos elegantes.",
+      "grapes": "Albariño, Tannat, Cabernet Franc e Pinot Noir."
+    },
+    "en": {
+      "region": "Granite hills near the Atlantic, in eastern Uruguay near Punta del Este, planted only recently. Sea wind and granite give fresh, mineral whites and elegant reds.",
+      "grapes": "Albariño, Tannat, Cabernet Franc and Pinot Noir."
+    }
+  },
+  "San José": {
+    "pt-BR": {
+      "region": "Um departamento do sul do Uruguai, a oeste de Montevidéu, junto ao rio da Prata. Faz tintos de Tannat e Merlot.",
+      "grapes": "Tannat, Merlot e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A department of southern Uruguay, west of Montevideo, by the River Plate. It makes Tannat and Merlot reds.",
+      "grapes": "Tannat, Merlot and Cabernet Sauvignon."
+    }
+  },
+  "Cerro Chapeu": {
+    "aliases": ["Cerro Chapeau", "Rivera"],
+    "pt-BR": {
+      "region": "Colinas de areia no norte do Uruguai, junto à fronteira com o Brasil, mais quentes e longe do mar. A areia escoa a chuva, e as uvas amadurecem bem e dão tintos maduros.",
+      "grapes": "Tannat, Cabernet Sauvignon e Merlot."
+    },
+    "en": {
+      "region": "Sandy hills in northern Uruguay, on the Brazilian border, warmer and far from the sea. The sand drains the rain, and the grapes ripen well and give ripe reds.",
+      "grapes": "Tannat, Cabernet Sauvignon and Merlot."
+    }
+  },
+  "Uruguay": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar do Uruguai, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Uruguay, with no rules on grapes or production."
+    }
+  }
+}

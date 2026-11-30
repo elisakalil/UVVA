@@ -52,6 +52,22 @@ struct SearchTests {
         #expect(model.searchResults.flatMap(\.results).map(\.title) == ["Dão"])
     }
 
+    @Test func aTypo_findsTheCourse() async {
+        let model = await viewModel()
+        model.query = "Dourro"
+        let search = LearnSearchPresentationBuilder(courses: model.courses, query: model.query).search
+        #expect(search.groups.flatMap(\.results).map(\.title) == ["Douro"])
+        #expect(search.isApproximate)
+    }
+
+    @Test func nothingClose_offersTheClosestInsteadOfNothing() async {
+        let model = await viewModel()
+        model.query = "xyzzy"
+        let search = LearnSearchPresentationBuilder(courses: model.courses, query: model.query).search
+        #expect(!search.groups.isEmpty)
+        #expect(search.isApproximate)
+    }
+
     @Test func lessons_byTitle_withTheirCourse() async {
         let model = await viewModel()
         model.query = "method"

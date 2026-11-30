@@ -18,9 +18,10 @@ public protocol HomeViewModelProtocol: ObservableObject {
     func openMapHistory()
     /// Saves a wine to the Cellar as Not yet.
     func addToCellar(_ wine: Wine) async
-    /// "Add to cellar" on the Hero or the wine sheet: the Cellar's new note, which asks about the wine (CELLAR-R14a).
-    /// From the Hero, the Home goes back to its top once the note is saved (HOME-R10c).
-    func openCellarNote(for wine: Wine, fromHero: Bool)
+    /// "Add to cellar" on the wine sheet: the Cellar's new note, which asks about the wine (CELLAR-R14a).
+    func openCellarNote(for wine: Wine)
+    /// A wine picked from a place of "Where your glass has been" (HOME-R06a): its note in the Cellar.
+    func openTastedWine(_ id: String)
     /// The wine sheet opens: the Cellar's verdicts, for its grape and region lines.
     func loadTasteHistory() async
     /// HOME-R04: reads again what friends sent, when the Home comes back or the bell is tapped.
@@ -34,5 +35,6 @@ extension HomeViewModelProtocol {
     public func loadTasteHistory() async {}
     public func openNotification(_ notification: AppNotification) async {}
     public func openLesson(_ suggestion: HomeLessonSuggestion) { openCourse(suggestion.course.id) }
-    public func openCellarNote(for wine: Wine, fromHero: Bool) {}
+    public func openCellarNote(for wine: Wine) {}
+    public func openTastedWine(_ id: String) {}
 }

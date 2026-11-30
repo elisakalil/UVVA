@@ -6,7 +6,6 @@ struct QuickAddSection: View {
     var resources: FriendsResourcesUIModel
     var state: QuickAddState
     var onAdd: (String) -> Void
-    var onCancel: (String) -> Void
     var onDismiss: (String) -> Void
     var onAskAccess: () -> Void
     var onOpenSettings: () -> Void
@@ -27,8 +26,7 @@ struct QuickAddSection: View {
                     HStack(alignment: .top, spacing: 20) {
                         ForEach(rows) { row in
                             QuickAddCard(resources: resources, row: row,
-                                         onAdd: { onAdd(row.id) }, onCancel: { onCancel(row.id) },
-                                         onDismiss: { onDismiss(row.id) })
+                                         onAdd: { onAdd(row.id) }, onDismiss: { onDismiss(row.id) })
                                 .transition(.opacity)
                         }
                     }

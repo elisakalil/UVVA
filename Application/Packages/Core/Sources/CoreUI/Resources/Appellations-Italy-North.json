@@ -1,0 +1,816 @@
+{
+  "Piemonte": {
+    "aliases": ["Barbera di Piemonte", "Piemonte Barbera"],
+    "pt-BR": {
+      "region": "Piemonte quer dizer “ao pé da montanha”: é a região no noroeste da Itália cercada pelos Alpes. Os dias quentes e as noites frias, com neblina no outono, dão uvas maduras e frescas. É a terra da Nebbiolo, da Barbera, da Dolcetto e da Moscato, e de vinhos famosos como Barolo e Barbaresco. Ganhou o selo como uma das grandes regiões de vinho da Itália; parte das suas colinas é Patrimônio Mundial da UNESCO.",
+      "grapes": "Todas as uvas vêm do Piemonte: Barbera, Nebbiolo, Dolcetto, Moscato, Cortese e Arneis."
+    },
+    "en": {
+      "region": "Piemonte means “at the foot of the mountain”: the region in north-west Italy ringed by the Alps. Warm days and cold nights, with autumn fog, give ripe, fresh grapes. It is home to Nebbiolo, Barbera, Dolcetto and Moscato, and to famous wines such as Barolo and Barbaresco. It earned its seal as one of Italy's great wine regions; part of its hills is a UNESCO World Heritage Site.",
+      "grapes": "Every grape comes from Piedmont: Barbera, Nebbiolo, Dolcetto, Moscato, Cortese and Arneis."
+    }
+  },
+  "Barolo": {
+    "pt-BR": {
+      "region": "Onze vilas nas colinas do Piemonte, no norte da Itália. A uva daqui, a Nebbiolo, é muito exigente: precisa de muito sol para amadurecer e de noites frescas, e só dá grande vinho em poucas colinas do norte da Itália, a mais famosa delas é Barolo. O vinho deixa a boca seca, como um chá forte, e é isso que permite que ele dure e melhore na garrafa por décadas. Ganhou o selo porque era o vinho da família real italiana, conhecido como “o rei dos vinhos e o vinho dos reis”, e em 1980 foi um dos primeiros da Itália a receber o selo mais alto do país.",
+      "grapes": "Só Nebbiolo, toda colhida dentro das onze vilas.",
+      "method": "É o nível mais alto da Itália. O vinho precisa descansar pelo menos 3 anos antes de ser vendido, um e meio deles em barril de madeira, e cada garrafa leva no gargalo um selo numerado do governo."
+    },
+    "en": {
+      "region": "Eleven villages in the hills of Piedmont, in northern Italy. The grape here, Nebbiolo, is very demanding: it needs a lot of sun to ripen and cool nights, and it makes great wine on only a few hills in northern Italy, Barolo being the most famous. The wine dries the mouth like strong tea, and that is what lets it last and improve in bottle for decades. It earned its seal because it was the wine of the Italian royal family, known as “the king of wines and the wine of kings”, and in 1980 it was one of the first in Italy to receive the country's highest seal.",
+      "grapes": "Only Nebbiolo, all picked within the eleven villages.",
+      "method": "Italy's highest level. The wine must rest at least 3 years before it is sold, a year and a half of it in wooden barrels, and every bottle carries a numbered government seal on its neck."
+    }
+  },
+  "Barbaresco": {
+    "pt-BR": {
+      "region": "Três vilas nas colinas do Piemonte, vizinhas de Barolo e mais perto do rio Tanaro. O rio deixa o clima um pouco mais ameno, e a Nebbiolo amadurece mais cedo: o vinho sai mais elegante e fica pronto antes que o Barolo, com aroma de rosa e cereja. Ganhou o selo em 1980, junto com Barolo, entre os primeiros vinhos da Itália com o selo mais alto.",
+      "grapes": "Só Nebbiolo, toda de Barbaresco.",
+      "method": "É o nível mais alto da Itália. O vinho precisa descansar pelo menos 2 anos antes de ser vendido, nove meses deles em barril de madeira, e cada garrafa leva no gargalo um selo numerado do governo."
+    },
+    "en": {
+      "region": "Three villages in the hills of Piedmont, next to Barolo and closer to the Tanaro river. The river makes the climate a little milder, and Nebbiolo ripens earlier: the wine comes out more elegant and ready sooner than Barolo, smelling of rose and cherry. It earned its seal in 1980, alongside Barolo, among Italy's first wines with the highest seal.",
+      "grapes": "Only Nebbiolo, all from Barbaresco.",
+      "method": "Italy's highest level. The wine must rest at least 2 years before it is sold, nine months of it in wooden barrels, and every bottle carries a numbered government seal on its neck."
+    }
+  },
+  "Langhe": {
+    "pt-BR": {
+      "region": "As colinas do sul do Piemonte, onde ficam Barolo e Barbaresco. Este nome cobre os vinhos dessas colinas que não levam o nome das vilas famosas: Nebbiolo mais jovem e mais leve, Dolcetto, Barbera e brancos. As colinas são Patrimônio Mundial da UNESCO desde 2014.",
+      "grapes": "Nebbiolo, Dolcetto, Barbera, Chardonnay e Arneis, todas das Langhe."
+    },
+    "en": {
+      "region": "The hills of southern Piedmont, home of Barolo and Barbaresco. This name covers the wines of those hills that do not carry a famous village's name: younger, lighter Nebbiolo, Dolcetto, Barbera and whites. The hills have been a UNESCO World Heritage Site since 2014.",
+      "grapes": "Nebbiolo, Dolcetto, Barbera, Chardonnay and Arneis, all from the Langhe."
+    }
+  },
+  "Nebbiolo d'Alba": {
+    "pt-BR": {
+      "region": "As colinas em volta de Alba, no Piemonte, fora das zonas de Barolo e Barbaresco. A mesma uva, a Nebbiolo, dá aqui tintos mais leves e mais cedo prontos, com aroma de rosa e cereja, por um preço bem menor.",
+      "grapes": "Só Nebbiolo, toda da área de Alba."
+    },
+    "en": {
+      "region": "The hills around Alba, in Piedmont, outside the Barolo and Barbaresco zones. The same grape, Nebbiolo, makes lighter, earlier-drinking reds here, smelling of rose and cherry, for much less.",
+      "grapes": "Only Nebbiolo, all from around Alba."
+    }
+  },
+  "Roero": {
+    "aliases": ["Roero Arneis"],
+    "pt-BR": {
+      "region": "As colinas na margem esquerda do rio Tanaro, em frente às Langhe, no Piemonte, com chão de areia. A areia dá à Nebbiolo tintos mais leves e perfumados e é a terra da Arneis, uma uva branca que quase desapareceu e foi salva aqui nos anos 1970. Ganhou o selo mais alto em 2004.",
+      "grapes": "Nebbiolo nos vinhos tintos e Arneis nos vinhos brancos, todas do Roero."
+    },
+    "en": {
+      "region": "The hills on the left bank of the Tanaro, facing the Langhe, in Piedmont, on sandy soil. The sand gives Nebbiolo lighter, more fragrant reds, and it is the home of Arneis, a white grape that almost vanished and was saved here in the 1970s. It received the highest seal in 2004.",
+      "grapes": "Nebbiolo for reds and Arneis for whites, all from the Roero."
+    }
+  },
+  "Barbera d'Alba": {
+    "aliases": ["Barbera d'Alba Superiore"],
+    "pt-BR": {
+      "region": "As colinas em volta de Alba, no Piemonte, as mesmas de Barolo. A Barbera é a uva tinta mais plantada do Piemonte: tem muita cor e muita acidez, mas pouco tanino, por isso dá tintos frescos e suculentos, que não deixam a boca seca. Aqui ela divide as melhores encostas com a Nebbiolo e sai mais encorpada.",
+      "grapes": "Barbera, toda da área de Alba."
+    },
+    "en": {
+      "region": "The hills around Alba, in Piedmont, the same as Barolo's. Barbera is Piedmont's most planted red grape: lots of colour and acidity but little tannin, so it makes fresh, juicy reds that do not dry the mouth. Here it shares the best slopes with Nebbiolo and comes out fuller.",
+      "grapes": "Barbera, all from around Alba."
+    }
+  },
+  "Barbera d'Asti": {
+    "aliases": ["Barbera d'Asti Superiore"],
+    "pt-BR": {
+      "region": "As colinas em volta de Asti, no Piemonte, a terra natal da Barbera. A uva tem muita cor e acidez e pouco tanino, e dá tintos frescos e suculentos, com sabor de cereja. Nos anos 1980, um produtor daqui envelheceu Barbera em barris pequenos de carvalho e provou que ela podia dar vinhos de alto nível. Ganhou o selo mais alto em 2008.",
+      "grapes": "Pelo menos 90% de Barbera, toda da área de Asti."
+    },
+    "en": {
+      "region": "The hills around Asti, in Piedmont, Barbera's birthplace. The grape has lots of colour and acidity and little tannin, and makes fresh, juicy reds tasting of cherry. In the 1980s a producer here aged Barbera in small oak barrels and proved it could make top wines. It received the highest seal in 2008.",
+      "grapes": "At least 90% Barbera, all from around Asti."
+    }
+  },
+  "Barbera del Monferrato": {
+    "pt-BR": {
+      "region": "As colinas do Monferrato, no Piemonte, terra da Barbera. Os tintos saem frescos, frutados e às vezes com uma leve picada de gás, para o dia a dia.",
+      "grapes": "Sobretudo Barbera, toda do Monferrato."
+    },
+    "en": {
+      "region": "The hills of Monferrato, in Piedmont, Barbera country. The reds come out fresh, fruity and sometimes faintly fizzy, for every day.",
+      "grapes": "Mostly Barbera, all from Monferrato."
+    }
+  },
+  "Monferrato": {
+    "pt-BR": {
+      "region": "Colinas suaves entre Asti e Alessandria, no Piemonte, parte da paisagem de vinhas que é Patrimônio Mundial da UNESCO. Faz tintos frutados de Barbera e de uvas locais e brancos frescos.",
+      "grapes": "Barbera, Dolcetto, Grignolino, Freisa e Cortese, todas do Monferrato."
+    },
+    "en": {
+      "region": "Gentle hills between Asti and Alessandria, in Piedmont, part of the vineyard landscape listed by UNESCO. It makes fruity reds from Barbera and local grapes, and fresh whites.",
+      "grapes": "Barbera, Dolcetto, Grignolino, Freisa and Cortese, all from Monferrato."
+    }
+  },
+  "Dolcetto d'Alba": {
+    "pt-BR": {
+      "region": "As colinas em volta de Alba, no Piemonte. A Dolcetto, “docinha”, apesar do nome dá tintos secos, macios e frutados, com pouca acidez, para beber jovens. É o vinho do dia a dia do Piemonte, enquanto o Barolo espera na adega.",
+      "grapes": "Só Dolcetto, toda da área de Alba."
+    },
+    "en": {
+      "region": "The hills around Alba, in Piedmont. Dolcetto, “little sweet one”, despite its name makes dry, soft, fruity reds with low acidity, to drink young. It is Piedmont's everyday wine, while the Barolo waits in the cellar.",
+      "grapes": "Only Dolcetto, all from around Alba."
+    }
+  },
+  "Dogliani": {
+    "pt-BR": {
+      "region": "Colinas altas no sul das Langhe, no Piemonte, a terra natal da Dolcetto. Aqui ela dá os tintos mais encorpados e sérios, que podem envelhecer. Ganhou o selo mais alto em 2005, o único só de Dolcetto.",
+      "grapes": "Só Dolcetto, toda de Dogliani."
+    },
+    "en": {
+      "region": "High hills in the southern Langhe, in Piedmont, Dolcetto's birthplace. Here it makes its fullest, most serious reds, able to age. It received the highest seal in 2005, the only one for Dolcetto alone.",
+      "grapes": "Only Dolcetto, all from Dogliani."
+    }
+  },
+  "Verduno": {
+    "aliases": ["Verduno Pelaverga"],
+    "pt-BR": {
+      "region": "Uma vila dentro da zona de Barolo, no Piemonte, com denominação própria para uma uva rara, a Pelaverga. Ela dá tintos claros e leves, com aroma marcante de pimenta-branca.",
+      "grapes": "Pelaverga Piccolo, toda de Verduno."
+    },
+    "en": {
+      "region": "A village within the Barolo zone, in Piedmont, with its own appellation for a rare grape, Pelaverga. It makes pale, light reds with a striking white-pepper aroma.",
+      "grapes": "Pelaverga Piccolo, all from Verduno."
+    }
+  },
+  "Ruché di Castagnole Monferrato": {
+    "aliases": ["Ruchè"],
+    "pt-BR": {
+      "region": "Sete vilas nas colinas do Monferrato, no Piemonte, terra de uma uva tinta rara e muito aromática, a Ruchè, que quase desapareceu e foi salva por um padre da vila nos anos 1960. O vinho cheira a rosa e especiarias. Ganhou o selo mais alto em 2010.",
+      "grapes": "Sobretudo Ruchè, toda das sete vilas."
+    },
+    "en": {
+      "region": "Seven villages in the Monferrato hills, Piedmont, home of a rare, very aromatic red grape, Ruchè, which almost vanished and was saved by the village priest in the 1960s. The wine smells of rose and spice. It received the highest seal in 2010.",
+      "grapes": "Mostly Ruchè, all from the seven villages."
+    }
+  },
+  "Moscato d'Asti": {
+    "pt-BR": {
+      "region": "As colinas de calcário em volta de Asti, no Piemonte. A Moscato dá aqui um vinho doce, levemente frisante e com pouco álcool, cerca de 5%, com aroma intenso de pêssego, flores e uva fresca. A fermentação é parada no meio, para guardar o açúcar e o aroma. Ganhou o selo mais alto por esse vinho único.",
+      "grapes": "Só Moscato Bianco, toda da área de Asti."
+    },
+    "en": {
+      "region": "The limestone hills around Asti, in Piedmont. Moscato makes a sweet, lightly fizzy wine here with little alcohol, about 5%, smelling intensely of peach, flowers and fresh grapes. Fermentation is stopped halfway to keep the sugar and aroma. It earned the highest seal for that unique wine.",
+      "grapes": "Only Moscato Bianco, all from around Asti."
+    }
+  },
+  "Asti": {
+    "aliases": ["Asti Spumante"],
+    "pt-BR": {
+      "region": "As colinas em volta de Asti, no Piemonte. É o espumante doce de Moscato, com mais bolhas que o Moscato d'Asti, feito num tanque fechado que guarda o gás e o aroma intenso de uva e pêssego. Ganhou o selo mais alto como o espumante doce mais famoso da Itália.",
+      "grapes": "Só Moscato Bianco, toda da área de Asti."
+    },
+    "en": {
+      "region": "The hills around Asti, in Piedmont. It is the sweet Moscato sparkling wine, with more bubbles than Moscato d'Asti, made in a closed tank that keeps the gas and the intense grape-and-peach aroma. It earned the highest seal as Italy's most famous sweet sparkling wine.",
+      "grapes": "Only Moscato Bianco, all from around Asti."
+    }
+  },
+  "Gavi": {
+    "aliases": ["Cortese di Gavi"],
+    "pt-BR": {
+      "region": "Colinas no sudeste do Piemonte, já perto do mar da Ligúria, cuja brisa refresca as vinhas. A Cortese dá brancos secos, leves e minerais, com sabor de limão e maçã verde, bons com peixe. Ganhou o selo mais alto em 1998 como o branco mais famoso do Piemonte.",
+      "grapes": "Só Cortese, toda de Gavi."
+    },
+    "en": {
+      "region": "Hills in south-east Piedmont, close to the Ligurian sea, whose breeze cools the vines. Cortese makes dry, light, mineral whites tasting of lemon and green apple, good with fish. It received the highest seal in 1998 as Piedmont's most famous white.",
+      "grapes": "Only Cortese, all from Gavi."
+    }
+  },
+  "Alta Langa": {
+    "pt-BR": {
+      "region": "As colinas mais altas do sul do Piemonte, acima de Barolo, frescas e ventiladas. O frio guarda a acidez das uvas, e com elas se faz espumante como na Champagne, com a segunda fermentação dentro da garrafa.",
+      "grapes": "Pinot Noir e Chardonnay, todas da Alta Langa.",
+      "method": "É o nível mais alto da Itália. A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 30 meses antes de ser vendido."
+    },
+    "en": {
+      "region": "The highest hills of southern Piedmont, above Barolo, cool and breezy. The cold keeps the grapes' acidity, and they are made into sparkling wine as in Champagne, with the second fermentation inside the bottle.",
+      "grapes": "Pinot Noir and Chardonnay, all from the Alta Langa.",
+      "method": "Italy's highest level. The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 30 months before it is sold."
+    }
+  },
+  "Gattinara": {
+    "pt-BR": {
+      "region": "Uma vila no norte do Piemonte, ao pé dos Alpes, sobre as rochas de um antigo supervulcão, ácidas e pobres. A Nebbiolo, aqui chamada Spanna, dá tintos finos, perfumados e de acidez viva, que envelhecem décadas. Ganhou o selo mais alto em 1990: no século 19, os vinhos daqui eram tão famosos quanto o Barolo.",
+      "grapes": "Sobretudo Nebbiolo, toda de Gattinara."
+    },
+    "en": {
+      "region": "A village in northern Piedmont, at the foot of the Alps, on the poor, acidic rocks of an ancient supervolcano. Nebbiolo, called Spanna here, makes fine, fragrant reds with lively acidity that age for decades. It received the highest seal in 1990: in the 19th century its wines were as famous as Barolo.",
+      "grapes": "Mostly Nebbiolo, all from Gattinara."
+    }
+  },
+  "Ghemme": {
+    "pt-BR": {
+      "region": "Uma vila do norte do Piemonte, na margem do rio Sesia, em frente a Gattinara, sobre cascalho deixado pelas geleiras. A Nebbiolo dá tintos finos e frescos, que envelhecem bem. Ganhou o selo mais alto em 1997.",
+      "grapes": "Sobretudo Nebbiolo, com Vespolina, toda de Ghemme."
+    },
+    "en": {
+      "region": "A village in northern Piedmont, on the Sesia river opposite Gattinara, on gravel left by glaciers. Nebbiolo gives fine, fresh reds that age well. It received the highest seal in 1997.",
+      "grapes": "Mostly Nebbiolo, with Vespolina, all from Ghemme."
+    }
+  },
+  "Bramaterra": {
+    "pt-BR": {
+      "region": "Colinas do norte do Piemonte, ao pé dos Alpes, sobre rochas vulcânicas muito antigas. A Nebbiolo dá tintos frescos e finos, com aroma de flores e frutas vermelhas.",
+      "grapes": "Nebbiolo, com Croatina e Vespolina, todas de Bramaterra."
+    },
+    "en": {
+      "region": "Hills in northern Piedmont, at the foot of the Alps, on very old volcanic rock. Nebbiolo gives fresh, fine reds smelling of flowers and red fruit.",
+      "grapes": "Nebbiolo, with Croatina and Vespolina, all from Bramaterra."
+    }
+  },
+  "Lessona": {
+    "pt-BR": {
+      "region": "Uma vila do norte do Piemonte, ao pé dos Alpes, com chão de areia ácida e pobre. A Nebbiolo dá tintos delicados, perfumados e frescos, raros e muito procurados.",
+      "grapes": "Sobretudo Nebbiolo, toda de Lessona."
+    },
+    "en": {
+      "region": "A village in northern Piedmont, at the foot of the Alps, with poor, acidic sandy soil. Nebbiolo gives delicate, fragrant, fresh reds, rare and much sought after.",
+      "grapes": "Mostly Nebbiolo, all from Lessona."
+    }
+  },
+  "Boca": {
+    "pt-BR": {
+      "region": "Uma vila pequena do norte do Piemonte, ao pé do Monte Rosa, sobre rochas vulcânicas. A Nebbiolo dá tintos frescos e minerais.",
+      "grapes": "Nebbiolo, com Vespolina, todas de Boca."
+    },
+    "en": {
+      "region": "A small village in northern Piedmont, at the foot of Monte Rosa, on volcanic rock. Nebbiolo gives fresh, mineral reds.",
+      "grapes": "Nebbiolo, with Vespolina, all from Boca."
+    }
+  },
+  "Coste della Sesia": {
+    "pt-BR": {
+      "region": "As encostas do rio Sesia, no norte do Piemonte, ao pé dos Alpes. A Nebbiolo e outras uvas locais dão tintos frescos e leves, mais simples que os de Gattinara, por um ótimo preço.",
+      "grapes": "Nebbiolo, Croatina, Vespolina e Bonarda."
+    },
+    "en": {
+      "region": "The slopes of the Sesia river, in northern Piedmont, at the foot of the Alps. Nebbiolo and other local grapes give fresh, light reds, simpler than Gattinara's, at a great price.",
+      "grapes": "Nebbiolo, Croatina, Vespolina and Bonarda."
+    }
+  },
+  "Colline Novaresi": {
+    "pt-BR": {
+      "region": "As colinas de Novara, no norte do Piemonte, ao pé dos Alpes. A Nebbiolo e a Vespolina dão tintos frescos e leves.",
+      "grapes": "Nebbiolo, Vespolina e Uva Rara."
+    },
+    "en": {
+      "region": "The hills of Novara, in northern Piedmont, at the foot of the Alps. Nebbiolo and Vespolina give fresh, light reds.",
+      "grapes": "Nebbiolo, Vespolina and Uva Rara."
+    }
+  },
+  "Valle d'Aosta": {
+    "pt-BR": {
+      "region": "A menor região da Itália, um vale nos Alpes entre o Monte Branco e o Monte Rosa, com vinhas entre as mais altas da Europa. O sol forte da montanha e as noites geladas dão vinhos leves, frescos e perfumados, de uvas que só existem aqui.",
+      "grapes": "Petit Rouge, Fumin, Cornalin e Prié Blanc, e também Pinot Noir e Chardonnay."
+    },
+    "en": {
+      "region": "Italy's smallest region, an Alpine valley between Mont Blanc and Monte Rosa, with some of Europe's highest vineyards. Strong mountain sun and freezing nights give light, fresh, fragrant wines from grapes found only here.",
+      "grapes": "Petit Rouge, Fumin, Cornalin and Prié Blanc, and also Pinot Noir and Chardonnay."
+    }
+  },
+  "Liguria": {
+    "pt-BR": {
+      "region": "A costa estreita do noroeste da Itália, onde as montanhas caem no mar, com vinhas em degraus de pedra, como nas Cinque Terre. A brisa do mar e o sol dão brancos frescos, com sabor de ervas e um toque salgado.",
+      "grapes": "Vermentino e Pigato nos vinhos brancos; Rossese e Ormeasco (Dolcetto) nos vinhos tintos."
+    },
+    "en": {
+      "region": "The narrow coast of north-west Italy, where the mountains drop into the sea, with stone-terraced vineyards, as in the Cinque Terre. Sea breeze and sun give fresh whites tasting of herbs with a salty touch.",
+      "grapes": "Vermentino and Pigato for whites; Rossese and Ormeasco (Dolcetto) for reds."
+    }
+  },
+  "Lombardia": {
+    "aliases": ["Lombardy"],
+    "pt-BR": {
+      "from": "da Lombardia",
+      "region": "A região de Milão, no norte da Itália, dos Alpes aos lagos e à planície do rio Pó. Os lagos amenizam o clima e as montanhas trazem noites frias, por isso faz espumantes finos em Franciacorta e tintos de montanha na Valtellina.",
+      "grapes": "Chardonnay, Pinot Noir, Nebbiolo, Croatina e Trebbiano di Lugana."
+    },
+    "en": {
+      "from": "from Lombardy",
+      "region": "The Milan region, in northern Italy, from the Alps to the lakes and the Po plain. The lakes soften the climate and the mountains bring cold nights, so it makes fine sparkling wine in Franciacorta and mountain reds in Valtellina.",
+      "grapes": "Chardonnay, Pinot Noir, Nebbiolo, Croatina and Trebbiano di Lugana."
+    }
+  },
+  "Franciacorta": {
+    "pt-BR": {
+      "region": "Colinas ao sul do Lago de Iseo, na Lombardia, com pedras e cascalho deixados pelas geleiras. O lago ameniza o clima, e as uvas amadurecem sem perder a acidez, a base ideal para espumante. O vinho é feito como na Champagne, com a segunda fermentação dentro da garrafa. Ganhou o selo mais alto em 1995: é o grande espumante da Itália, feito aqui desde 1961.",
+      "grapes": "Chardonnay e Pinot Noir, com Pinot Blanc, todas de Franciacorta.",
+      "method": "É o nível mais alto da Itália. A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 18 meses antes de ser vendido."
+    },
+    "en": {
+      "region": "Hills south of Lake Iseo, in Lombardy, with stones and gravel left by glaciers. The lake softens the climate, and the grapes ripen without losing acidity, the ideal base for sparkling wine. The wine is made as in Champagne, with the second fermentation inside the bottle. It received the highest seal in 1995: it is Italy's great sparkling wine, made here since 1961.",
+      "grapes": "Chardonnay and Pinot Noir, with Pinot Blanc, all from Franciacorta.",
+      "method": "Italy's highest level. The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 18 months before it is sold."
+    }
+  },
+  "Sebino": {
+    "pt-BR": {
+      "region": "As margens do Lago de Iseo, na Lombardia, a mesma área de Franciacorta. Com o selo regional, as vinícolas fazem aqui os seus vinhos tranquilos, sem bolhas, tintos e brancos.",
+      "grapes": "Chardonnay, Pinot Noir, Cabernet e Merlot."
+    },
+    "en": {
+      "region": "The shores of Lake Iseo, in Lombardy, the same area as Franciacorta. Under the regional seal, the wineries make their still wines here, reds and whites without bubbles.",
+      "grapes": "Chardonnay, Pinot Noir, Cabernet and Merlot."
+    }
+  },
+  "Oltrepò Pavese": {
+    "pt-BR": {
+      "region": "Colinas ao sul do rio Pó, perto de Pavia, na Lombardia. É a região da Itália com mais Pinot Noir, usado em espumantes feitos como na Champagne, e faz tintos frutados de Croatina e Barbera.",
+      "grapes": "Pinot Noir, Croatina, Barbera e Riesling, todas do Oltrepò."
+    },
+    "en": {
+      "region": "Hills south of the Po river, near Pavia, in Lombardy. It is the Italian region with the most Pinot Noir, used for sparkling wines made as in Champagne, and it makes fruity reds from Croatina and Barbera.",
+      "grapes": "Pinot Noir, Croatina, Barbera and Riesling, all from the Oltrepò."
+    }
+  },
+  "Valtellina": {
+    "pt-BR": {
+      "region": "Um vale estreito nos Alpes, na Lombardia, junto à Suíça, com vinhas em degraus de pedra numa encosta virada para o sul. O sol bate em cheio e as noites são geladas, e a Nebbiolo, aqui chamada Chiavennasca, dá tintos leves, frescos e perfumados. Ganhou o selo por essa viticultura heroica de montanha.",
+      "grapes": "Sobretudo Nebbiolo, toda da Valtellina."
+    },
+    "en": {
+      "region": "A narrow Alpine valley in Lombardy, by the Swiss border, with stone-terraced vineyards on a south-facing slope. The sun hits it full on and the nights are freezing, and Nebbiolo, called Chiavennasca here, gives light, fresh, fragrant reds. It earned its seal for that heroic mountain winegrowing.",
+      "grapes": "Mostly Nebbiolo, all from the Valtellina."
+    }
+  },
+  "Valtellina Superiore": {
+    "pt-BR": {
+      "region": "As melhores encostas em degraus da Valtellina, nos Alpes, viradas para o sul sobre o rio Adda. A Nebbiolo amadurece aqui no limite, ao sol da montanha, e dá tintos finos, frescos e perfumados, que envelhecem bem. Ganhou o selo mais alto em 1998.",
+      "grapes": "Pelo menos 90% de Nebbiolo, toda da Valtellina."
+    },
+    "en": {
+      "region": "The best terraced slopes of the Valtellina, in the Alps, facing south above the Adda river. Nebbiolo ripens here at its limit, in the mountain sun, and gives fine, fresh, fragrant reds that age well. It received the highest seal in 1998.",
+      "grapes": "At least 90% Nebbiolo, all from the Valtellina."
+    }
+  },
+  "Lugana": {
+    "aliases": ["Lugana Superiore"],
+    "pt-BR": {
+      "region": "A margem sul do Lago de Garda, com chão de argila branca. O lago ameniza o clima, e a Turbiana, uma uva local, dá brancos frescos, minerais e encorpados, com sabor de amêndoa e frutas cítricas. Ganhou o selo como um dos brancos mais procurados do norte da Itália.",
+      "grapes": "Pelo menos 90% de Turbiana (Trebbiano di Lugana), toda de Lugana."
+    },
+    "en": {
+      "region": "The southern shore of Lake Garda, on white clay. The lake softens the climate, and Turbiana, a local grape, makes fresh, mineral, full whites tasting of almond and citrus. It earned its seal as one of northern Italy's most sought-after whites.",
+      "grapes": "At least 90% Turbiana (Trebbiano di Lugana), all from Lugana."
+    }
+  },
+  "Garda": {
+    "pt-BR": {
+      "region": "As margens do Lago de Garda, o maior da Itália, que ameniza o clima e deixa crescer até oliveiras e limoeiros tão ao norte. Faz vinhos leves e frescos de muitas uvas.",
+      "grapes": "Garganega, Chardonnay, Pinot Grigio, Corvina, Merlot e Cabernet."
+    },
+    "en": {
+      "region": "The shores of Lake Garda, Italy's largest, which softens the climate enough for olive and lemon trees to grow this far north. It makes light, fresh wines from many grapes.",
+      "grapes": "Garganega, Chardonnay, Pinot Grigio, Corvina, Merlot and Cabernet."
+    }
+  },
+  "Custoza": {
+    "aliases": ["Bianco di Custoza"],
+    "pt-BR": {
+      "region": "Colinas ao sul do Lago de Garda, no Vêneto, deixadas pelas geleiras. Faz um branco leve e fresco, com sabor de frutas e ervas, de várias uvas locais misturadas.",
+      "grapes": "Garganega, Trebbiano Toscano e Trebbianello, todas de Custoza."
+    },
+    "en": {
+      "region": "Hills south of Lake Garda, in the Veneto, left by glaciers. It makes a light, fresh white tasting of fruit and herbs, from several local grapes blended.",
+      "grapes": "Garganega, Trebbiano Toscano and Trebbianello, all from Custoza."
+    }
+  },
+  "Bardolino": {
+    "aliases": ["Bardolino Classico", "Bardolino Chiaretto"],
+    "pt-BR": {
+      "region": "A margem leste do Lago de Garda, no Vêneto. O lago ameniza o clima, e as mesmas uvas de Valpolicella dão aqui tintos leves e frescos, para beber levemente gelados, e o Chiaretto, um rosado claro e delicado.",
+      "grapes": "Sobretudo Corvina, com Rondinella, todas de Bardolino."
+    },
+    "en": {
+      "region": "The eastern shore of Lake Garda, in the Veneto. The lake softens the climate, and Valpolicella's grapes give light, fresh reds here, to drink lightly chilled, and Chiaretto, a pale, delicate rosé.",
+      "grapes": "Mostly Corvina, with Rondinella, all from Bardolino."
+    }
+  },
+  "Veneto": {
+    "pt-BR": {
+      "from": "do Vêneto",
+      "region": "A região de Veneza e Verona, no nordeste da Itália, dos Alpes ao mar Adriático. As montanhas mandam ar fresco à noite e os lagos e o mar amenizam o clima, por isso o Vêneto faz de tudo: dos espumantes leves aos tintos potentes. Daqui vêm o Prosecco, o Amarone, o Valpolicella e o Soave.",
+      "grapes": "Corvina, Garganega, Glera, Merlot, Cabernet e Pinot Grigio."
+    },
+    "en": {
+      "from": "from the Veneto",
+      "region": "The region of Venice and Verona, in north-east Italy, from the Alps to the Adriatic. The mountains send cool air at night and the lakes and sea soften the climate, so the Veneto makes everything, from light sparkling wines to powerful reds. Prosecco, Amarone, Valpolicella and Soave come from here.",
+      "grapes": "Corvina, Garganega, Glera, Merlot, Cabernet and Pinot Grigio."
+    }
+  },
+  "Verona": {
+    "aliases": ["Veronese", "Rosso Veronese", "Provincia di Verona"],
+    "pt-BR": {
+      "from": "de Verona",
+      "region": "As colinas em volta de Verona, no Vêneto, a terra do Valpolicella e do Amarone. As colinas pegam o sol e a brisa do Lago de Garda, e as uvas locais, às vezes secas ao ar como no Amarone, dão tintos encorpados com sabor de cereja e passas.",
+      "grapes": "Corvina, Corvinone, Rondinella, Merlot e Cabernet."
+    },
+    "en": {
+      "from": "from Verona",
+      "region": "The hills around Verona, in the Veneto, home of Valpolicella and Amarone. The hills catch the sun and the breeze from Lake Garda, and the local grapes, sometimes air-dried as for Amarone, give full reds tasting of cherry and raisins.",
+      "grapes": "Corvina, Corvinone, Rondinella, Merlot and Cabernet."
+    }
+  },
+  "Valpolicella": {
+    "aliases": ["Valpolicella Classico", "Valpolicella Superiore", "Valpolicella Classico Superiore"],
+    "pt-BR": {
+      "region": "Colinas no norte da Itália, perto de Verona. A tradição daqui é deixar as uvas colhidas secando por meses em salas arejadas, até virarem quase passas: elas perdem água e concentram o açúcar e o sabor, e o vinho sai mais forte e intenso. O vinho feito desse jeito se chama Amarone; o Valpolicella simples é o tinto jovem e leve das mesmas uvas, feito sem secá-las. Ganhou o selo em 1968 para proteger as uvas e esse jeito de fazer vinho, que nasceu aqui.",
+      "grapes": "Todas as uvas vêm de Valpolicella. A principal é a Corvina, com Corvinone e Rondinella."
+    },
+    "en": {
+      "region": "Hills in northern Italy, near Verona. The tradition here is to leave the picked grapes drying for months in airy rooms until they are almost raisins: they lose water and concentrate sugar and flavour, and the wine comes out stronger and more intense. Wine made that way is called Amarone; plain Valpolicella is the young, light red from the same grapes, made without drying them. It earned its seal in 1968 to protect the grapes and this way of making wine, which was born here.",
+      "grapes": "Every grape comes from Valpolicella. The main one is Corvina, with Corvinone and Rondinella."
+    }
+  },
+  "Valpolicella Ripasso": {
+    "aliases": ["Valpolicella Classico Superiore Ripasso", "Valpolicella Ripasso Classico", "Valpolicella Superiore Ripasso", "Ripasso"],
+    "pt-BR": {
+      "region": "Um vinho de Valpolicella, perto de Verona, feito com um truque: depois que o Amarone é tirado das cascas das uvas secas, o Valpolicella jovem é “repassado” sobre essas cascas e volta a fermentar. Ganha cor, corpo e sabor de passas: fica no meio do caminho entre o Valpolicella leve e o Amarone potente, por um preço bem menor.",
+      "grapes": "Corvina, Corvinone e Rondinella, todas de Valpolicella."
+    },
+    "en": {
+      "region": "A Valpolicella wine, from near Verona, made with a trick: once the Amarone is drawn off the dried grapes' skins, young Valpolicella is “passed again” over those skins and ferments once more. It gains colour, body and a raisin flavour: halfway between light Valpolicella and powerful Amarone, for much less.",
+      "grapes": "Corvina, Corvinone and Rondinella, all from Valpolicella."
+    }
+  },
+  "Amarone della Valpolicella": {
+    "aliases": ["Amarone della Valpolicella Classico", "Amarone"],
+    "pt-BR": {
+      "region": "Colinas perto de Verona, no norte da Itália. Depois da colheita, as uvas ficam três ou quatro meses secando em salas arejadas, até virarem quase passas; perdem água e concentram o açúcar e o sabor. Depois o vinho fermenta até ficar seco. Sai potente, com cerca de 15% de álcool e sabor de cereja, passas e chocolate. Só funciona aqui porque o outono é seco e ventilado. Ganhou o selo mais alto em 2010 como um dos grandes tintos da Itália.",
+      "grapes": "Corvina, Corvinone e Rondinella, todas de Valpolicella.",
+      "method": "É o nível mais alto da Itália. As uvas precisam secar antes da fermentação, e o vinho envelhece pelo menos 2 anos antes de ser vendido."
+    },
+    "en": {
+      "region": "Hills near Verona, in northern Italy. After harvest the grapes spend three or four months drying in airy rooms until they are almost raisins, losing water and concentrating sugar and flavour. The wine then ferments until dry. It comes out powerful, about 15% alcohol, tasting of cherry, raisins and chocolate. It only works here because autumn is dry and breezy. It received the highest seal in 2010 as one of Italy's great reds.",
+      "grapes": "Corvina, Corvinone and Rondinella, all from Valpolicella.",
+      "method": "Italy's highest level. The grapes must be dried before fermentation, and the wine ages at least 2 years before it is sold."
+    }
+  },
+  "Recioto della Valpolicella": {
+    "aliases": ["Recioto della Valpolicella Classico", "Recioto"],
+    "pt-BR": {
+      "region": "O vinho doce de Valpolicella, perto de Verona, o mais antigo da região. As uvas secam meses até virarem quase passas, e a fermentação para antes de consumir todo o açúcar. Diz a história que o Amarone nasceu de um Recioto que fermentou até o fim por engano.",
+      "grapes": "Corvina, Corvinone e Rondinella, todas de Valpolicella."
+    },
+    "en": {
+      "region": "Valpolicella's sweet wine, from near Verona, the region's oldest. The grapes dry for months until almost raisins, and fermentation stops before all the sugar is used up. The story goes that Amarone was born from a Recioto that fermented to the end by mistake.",
+      "grapes": "Corvina, Corvinone and Rondinella, all from Valpolicella."
+    }
+  },
+  "Soave": {
+    "aliases": ["Soave Classico", "Soave Classico Superiore", "Soave Superiore"],
+    "pt-BR": {
+      "region": "Colinas a leste de Verona, no Vêneto, com chão de rocha vulcânica escura no centro histórico, o Classico. A Garganega dá aqui brancos frescos e minerais, com sabor de amêndoa e flores, que melhoram com o tempo. Ganhou o selo como o branco mais famoso do Vêneto.",
+      "grapes": "Pelo menos 70% de Garganega, com Trebbiano di Soave, todas de Soave."
+    },
+    "en": {
+      "region": "Hills east of Verona, in the Veneto, with dark volcanic rock in the historic centre, the Classico. Garganega makes fresh, mineral whites here tasting of almond and flowers that improve with time. It earned its seal as the Veneto's most famous white.",
+      "grapes": "At least 70% Garganega, with Trebbiano di Soave, all from Soave."
+    }
+  },
+  "Prosecco": {
+    "aliases": ["Prosecco Treviso", "Prosecco di Treviso", "Prosecco del Veneto"],
+    "pt-BR": {
+      "region": "Uma grande área do nordeste da Itália, no Vêneto e no Friuli, que leva o nome de uma vila perto de Trieste. A uva Glera dá um espumante leve, fresco e frutado, com aroma de pera e maçã verde. A segunda fermentação acontece num tanque fechado, e não na garrafa: é mais rápido e guarda o aroma da fruta. Ganhou o selo em 2009 para proteger o nome, copiado no mundo todo.",
+      "grapes": "Pelo menos 85% de Glera, toda da área do Prosecco."
+    },
+    "en": {
+      "region": "A large area of north-east Italy, in the Veneto and Friuli, named after a village near Trieste. The Glera grape makes a light, fresh, fruity sparkling wine smelling of pear and green apple. The second fermentation happens in a closed tank rather than the bottle: it is quicker and keeps the fruit's aroma. It earned its seal in 2009 to protect the name, copied worldwide.",
+      "grapes": "At least 85% Glera, all from the Prosecco area."
+    }
+  },
+  "Conegliano Valdobbiadene Prosecco Superiore": {
+    "aliases": ["Valdobbiadene Prosecco Superiore", "Conegliano-Valdobbiadene Prosecco", "Prosecco di Valdobbiadene", "Prosecco di Conegliano e Valdobbiadene", "Prosecco di Conegliano", "Prosecco di Valdobbiadene Superiore", "Conegliano Valdobbiadene"],
+    "pt-BR": {
+      "region": "As colinas íngremes entre Conegliano e Valdobbiadene, no Vêneto, o berço histórico do Prosecco. As encostas são tão inclinadas que tudo é feito à mão, e as noites frescas guardam o aroma da uva. O espumante sai mais fino e perfumado que o Prosecco da planície. Ganhou o selo mais alto em 2009, e em 2019 as colinas viraram Patrimônio Mundial da UNESCO.",
+      "grapes": "Pelo menos 85% de Glera, toda das colinas."
+    },
+    "en": {
+      "region": "The steep hills between Conegliano and Valdobbiadene, in the Veneto, Prosecco's historic cradle. The slopes are so steep that everything is done by hand, and cool nights keep the grape's aroma. The sparkling wine comes out finer and more fragrant than plain Prosecco. It received the highest seal in 2009, and in 2019 the hills became a UNESCO World Heritage Site.",
+      "grapes": "At least 85% Glera, all from the hills."
+    }
+  },
+  "Valdobbiadene Superiore di Cartizze": {
+    "aliases": ["Prosecco Superiore di Cartizze", "Cartizze"],
+    "pt-BR": {
+      "region": "Uma única colina de pouco mais de cem hectares em Valdobbiadene, no Vêneto, a mais valorizada de todo o Prosecco. O chão e o sol fazem a Glera amadurecer mais, e o espumante sai mais rico e um pouco mais doce.",
+      "grapes": "Glera, toda da colina de Cartizze."
+    },
+    "en": {
+      "region": "A single hill of just over a hundred hectares in Valdobbiadene, in the Veneto, the most prized in all of Prosecco. The soil and sun make Glera riper, and the sparkling wine comes out richer and a little sweeter.",
+      "grapes": "Glera, all from the hill of Cartizze."
+    }
+  },
+  "Asolo Prosecco Superiore": {
+    "aliases": ["Asolo Prosecco", "Asolo"],
+    "pt-BR": {
+      "region": "As colinas em volta da vila medieval de Asolo, no Vêneto, vizinhas de Valdobbiadene. As encostas frescas dão um Prosecco fino e aromático, com o selo mais alto da Itália.",
+      "grapes": "Pelo menos 85% de Glera, toda de Asolo."
+    },
+    "en": {
+      "region": "The hills around the medieval village of Asolo, in the Veneto, next to Valdobbiadene. The cool slopes give a fine, aromatic Prosecco with Italy's highest seal.",
+      "grapes": "At least 85% Glera, all from Asolo."
+    }
+  },
+  "Delle Venezie": {
+    "aliases": ["Venezie", "Pinot Grigio delle Venezie"],
+    "pt-BR": {
+      "region": "O nordeste da Itália inteiro: Vêneto, Friuli e Trentino. Criado em 2017 sobretudo para o Pinot Grigio, que dá aqui brancos leves e frescos. É de onde vem a maior parte do Pinot Grigio italiano vendido no mundo.",
+      "grapes": "Sobretudo Pinot Grigio, de todo o nordeste da Itália."
+    },
+    "en": {
+      "region": "The whole of north-east Italy: the Veneto, Friuli and Trentino. Created in 2017 above all for Pinot Grigio, which makes light, fresh whites here. Most of the Italian Pinot Grigio sold worldwide comes from it.",
+      "grapes": "Mostly Pinot Grigio, from all over north-east Italy."
+    }
+  },
+  "Valdadige": {
+    "aliases": ["Adige", "Etschtaler"],
+    "pt-BR": {
+      "region": "O vale do rio Adige, dos Alpes até Verona. O vale traz ar fresco das montanhas, e os vinhos saem leves e frescos, sobretudo Pinot Grigio.",
+      "grapes": "Pinot Grigio, Chardonnay, Schiava e outras uvas do vale."
+    },
+    "en": {
+      "region": "The Adige valley, from the Alps down to Verona. The valley brings cool mountain air, and the wines come out light and fresh, mostly Pinot Grigio.",
+      "grapes": "Pinot Grigio, Chardonnay, Schiava and other valley grapes."
+    }
+  },
+  "Piave": {
+    "pt-BR": {
+      "region": "A planície do rio Piave, no Vêneto, perto de Treviso. É a terra do Raboso, uma uva local de muita acidez que dá tintos firmes, e de Merlot e Cabernet macios.",
+      "grapes": "Raboso, Merlot, Cabernet e Manzoni Bianco."
+    },
+    "en": {
+      "region": "The Piave river plain, in the Veneto near Treviso. It is the home of Raboso, a very acidic local grape that makes firm reds, and of soft Merlot and Cabernet.",
+      "grapes": "Raboso, Merlot, Cabernet and Manzoni Bianco."
+    }
+  },
+  "Colli Berici": {
+    "pt-BR": {
+      "region": "Colinas de calcário ao sul de Vicenza, no Vêneto, mais quentes que a planície. Fazem tintos maduros de Merlot e Cabernet e o Tai Rosso, um tinto leve de uma uva local.",
+      "grapes": "Merlot, Cabernet, Tai Rosso e Garganega."
+    },
+    "en": {
+      "region": "Limestone hills south of Vicenza, in the Veneto, warmer than the plain. They make ripe Merlot and Cabernet reds and Tai Rosso, a light red from a local grape.",
+      "grapes": "Merlot, Cabernet, Tai Rosso and Garganega."
+    }
+  },
+  "Marca Trevigiana": {
+    "pt-BR": {
+      "from": "de Treviso",
+      "region": "A província de Treviso, no Vêneto, entre os Alpes e a lagoa de Veneza, a terra do Prosecco. O ar fresco que desce das montanhas guarda a acidez das uvas, e os vinhos saem leves e frescos.",
+      "grapes": "Glera, Merlot, Cabernet, Raboso e Pinot Grigio."
+    },
+    "en": {
+      "from": "from Treviso",
+      "region": "The province of Treviso, in the Veneto, between the Alps and the Venetian lagoon, Prosecco country. Cool air coming down from the mountains keeps the grapes' acidity, and the wines come out light and fresh.",
+      "grapes": "Glera, Merlot, Cabernet, Raboso and Pinot Grigio."
+    }
+  },
+  "Colli Trevigiani": {
+    "pt-BR": {
+      "region": "As colinas de Treviso, no Vêneto, perto de Conegliano. Com o selo regional, faz vinhos leves e frescos.",
+      "grapes": "Glera, Merlot, Cabernet e Incrocio Manzoni."
+    },
+    "en": {
+      "region": "The hills of Treviso, in the Veneto, near Conegliano. Under the regional seal it makes light, fresh wines.",
+      "grapes": "Glera, Merlot, Cabernet and Incrocio Manzoni."
+    }
+  },
+  "Venezia": {
+    "pt-BR": {
+      "region": "As terras em volta da lagoa de Veneza, no Vêneto. A planície e a brisa do mar dão vinhos leves e frescos.",
+      "grapes": "Merlot, Cabernet, Raboso, Pinot Grigio e Glera."
+    },
+    "en": {
+      "region": "The land around the Venetian lagoon, in the Veneto. The plain and the sea breeze give light, fresh wines.",
+      "grapes": "Merlot, Cabernet, Raboso, Pinot Grigio and Glera."
+    }
+  },
+  "Friuli-Venezia Giulia": {
+    "aliases": ["Friuli", "Venezia Giulia"],
+    "pt-BR": {
+      "region": "O canto nordeste da Itália, entre os Alpes, o mar Adriático e a Eslovênia. O ar frio da montanha e a brisa do mar dão os brancos mais finos da Itália: frescos, aromáticos e minerais. Foi aqui que alguns produtores recuperaram o vinho laranja, branco feito com as cascas como um tinto.",
+      "grapes": "Friulano, Ribolla Gialla, Pinot Grigio e Sauvignon Blanc nos vinhos brancos; Refosco, Merlot e Schioppettino nos vinhos tintos."
+    },
+    "en": {
+      "region": "The north-east corner of Italy, between the Alps, the Adriatic and Slovenia. Cold mountain air and the sea breeze give Italy's finest whites: fresh, aromatic and mineral. It was here that some producers revived orange wine, white wine made with the skins like a red.",
+      "grapes": "Friulano, Ribolla Gialla, Pinot Grigio and Sauvignon Blanc for whites; Refosco, Merlot and Schioppettino for reds."
+    }
+  },
+  "Collio": {
+    "aliases": ["Collio Goriziano"],
+    "pt-BR": {
+      "region": "Colinas junto à fronteira com a Eslovênia, perto de Gorizia, no Friuli, com um chão de camadas de marga e arenito chamado ponca. Os Alpes protegem do frio do norte e o Adriático traz ar ameno, e os brancos saem encorpados, aromáticos e minerais. Ganhou o selo como a terra dos melhores brancos da Itália.",
+      "grapes": "Friulano, Ribolla Gialla, Malvasia, Pinot Grigio e Sauvignon Blanc, todas do Collio."
+    },
+    "en": {
+      "region": "Hills on the Slovenian border near Gorizia, in Friuli, on layered marl and sandstone called ponca. The Alps shield it from the northern cold and the Adriatic brings mild air, and the whites come out full, aromatic and mineral. It earned its seal as the home of Italy's best whites.",
+      "grapes": "Friulano, Ribolla Gialla, Malvasia, Pinot Grigio and Sauvignon Blanc, all from the Collio."
+    }
+  },
+  "Friuli Colli Orientali": {
+    "aliases": ["Colli Orientali del Friuli"],
+    "pt-BR": {
+      "region": "As colinas do leste do Friuli, junto à Eslovênia, com o mesmo chão de marga e arenito do Collio. Fazem brancos finos e aromáticos e tintos de uvas locais raras, e vinhos doces como o Picolit.",
+      "grapes": "Friulano, Ribolla Gialla e Picolit nos vinhos brancos; Refosco, Schioppettino e Pignolo nos vinhos tintos."
+    },
+    "en": {
+      "region": "The eastern hills of Friuli, by Slovenia, with the same marl and sandstone as the Collio. They make fine, aromatic whites, reds from rare local grapes and sweet wines such as Picolit.",
+      "grapes": "Friulano, Ribolla Gialla and Picolit for whites; Refosco, Schioppettino and Pignolo for reds."
+    }
+  },
+  "Friuli Grave": {
+    "aliases": ["Grave del Friuli"],
+    "pt-BR": {
+      "region": "A grande planície de cascalho do Friuli, entre os Alpes e o mar. O cascalho escoa a água e guarda o calor, e as uvas dão vinhos leves e frutados por um ótimo preço. É a maior zona de vinho do Friuli.",
+      "grapes": "Pinot Grigio, Friulano, Merlot e Refosco."
+    },
+    "en": {
+      "region": "Friuli's great gravel plain, between the Alps and the sea. The gravel drains water and holds heat, and the grapes give light, fruity wines at a great price. It is Friuli's largest wine zone.",
+      "grapes": "Pinot Grigio, Friulano, Merlot and Refosco."
+    }
+  },
+  "Friuli Isonzo": {
+    "aliases": ["Isonzo del Friuli", "Isonzo"],
+    "pt-BR": {
+      "region": "A planície do rio Isonzo, no Friuli, perto do mar, com cascalho que guarda o calor. As uvas amadurecem bem e dão brancos encorpados e tintos macios.",
+      "grapes": "Friulano, Pinot Grigio, Malvasia, Merlot e Refosco."
+    },
+    "en": {
+      "region": "The Isonzo river plain, in Friuli near the sea, with gravel that holds the heat. The grapes ripen well and give full whites and soft reds.",
+      "grapes": "Friulano, Pinot Grigio, Malvasia, Merlot and Refosco."
+    }
+  },
+  "Friuli Aquileia": {
+    "aliases": ["Aquileia"],
+    "pt-BR": {
+      "region": "A planície em volta de Aquileia, uma grande cidade romana junto ao Adriático, no Friuli. A brisa do mar dá vinhos leves e frescos.",
+      "grapes": "Refosco, Merlot, Friulano e Pinot Grigio."
+    },
+    "en": {
+      "region": "The plain around Aquileia, a great Roman city by the Adriatic, in Friuli. The sea breeze gives light, fresh wines.",
+      "grapes": "Refosco, Merlot, Friulano and Pinot Grigio."
+    }
+  },
+  "Alto Adige": {
+    "aliases": ["Südtirol", "Südtirol-Alto Adige", "Alto Adige Südtirol", "South Tyrol"],
+    "pt-BR": {
+      "region": "Vales nos Alpes, no extremo norte da Itália, onde se fala alemão. As montanhas barram o frio do norte, e os vales recebem muito sol durante o dia e ar gelado à noite. As uvas amadurecem e guardam frescor e aroma, e os brancos estão entre os mais puros da Itália. A Gewürztraminer leva o nome de uma vila daqui, Tramin. Ganhou o selo por esses vinhos de montanha.",
+      "grapes": "Pinot Grigio, Pinot Bianco, Gewürztraminer e Sauvignon Blanc nos vinhos brancos; Lagrein, Schiava e Pinot Noir nos vinhos tintos."
+    },
+    "en": {
+      "region": "Valleys in the Alps, in the far north of Italy, where German is spoken. The mountains block the northern cold, and the valleys get lots of sun by day and icy air at night. The grapes ripen while keeping freshness and aroma, and the whites are among Italy's purest. Gewürztraminer is named after a village here, Tramin. It earned its seal for those mountain wines.",
+      "grapes": "Pinot Grigio, Pinot Bianco, Gewürztraminer and Sauvignon Blanc for whites; Lagrein, Schiava and Pinot Noir for reds."
+    }
+  },
+  "Alto Adige Valle Isarco": {
+    "aliases": ["Eisacktal", "Valle Isarco"],
+    "pt-BR": {
+      "region": "O vale mais ao norte e mais frio do Alto Adige, nos Alpes, com vinhas altas em encostas íngremes. O frio dá brancos muito frescos, minerais e aromáticos, de uvas de clima frio.",
+      "grapes": "Kerner, Sylvaner, Grüner Veltliner, Riesling e Gewürztraminer."
+    },
+    "en": {
+      "region": "Alto Adige's northernmost, coldest valley, in the Alps, with high vineyards on steep slopes. The cold gives very fresh, mineral, aromatic whites from cool-climate grapes.",
+      "grapes": "Kerner, Sylvaner, Grüner Veltliner, Riesling and Gewürztraminer."
+    }
+  },
+  "Trentino": {
+    "pt-BR": {
+      "region": "O vale do rio Adige e as montanhas em volta de Trento, no norte da Itália, abaixo do Alto Adige. O ar fresco dos Alpes dá brancos leves e frescos e uvas ácidas, ideais para espumante.",
+      "grapes": "Chardonnay, Pinot Grigio, Müller-Thurgau, Teroldego e Marzemino."
+    },
+    "en": {
+      "region": "The Adige valley and the mountains around Trento, in northern Italy, below Alto Adige. Fresh Alpine air gives light, fresh whites and sharp grapes, ideal for sparkling wine.",
+      "grapes": "Chardonnay, Pinot Grigio, Müller-Thurgau, Teroldego and Marzemino."
+    }
+  },
+  "Trentino-Alto Adige": {
+    "pt-BR": {
+      "region": "As duas províncias alpinas do norte da Itália, Trento e Bolzano. As montanhas, o sol e as noites geladas dão vinhos frescos e aromáticos, sobretudo brancos e espumantes.",
+      "grapes": "Pinot Grigio, Chardonnay, Gewürztraminer, Lagrein e Teroldego."
+    },
+    "en": {
+      "region": "Northern Italy's two Alpine provinces, Trento and Bolzano. Mountains, sun and icy nights give fresh, aromatic wines, mostly whites and sparkling.",
+      "grapes": "Pinot Grigio, Chardonnay, Gewürztraminer, Lagrein and Teroldego."
+    }
+  },
+  "Trento": {
+    "aliases": ["Trentodoc"],
+    "pt-BR": {
+      "region": "As encostas das montanhas em volta de Trento, no norte da Itália. O frio da altitude guarda a acidez das uvas, e com elas se faz espumante como na Champagne, com a segunda fermentação dentro da garrafa; a primeira casa começou em 1902. Ganhou o selo em 1993, o primeiro da Itália só para espumante feito assim.",
+      "grapes": "Chardonnay e Pinot Noir, com Pinot Blanc e Meunier, todas do Trentino.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 15 meses antes de ser vendido."
+    },
+    "en": {
+      "region": "The mountain slopes around Trento, in northern Italy. The altitude's cold keeps the grapes' acidity, and they are made into sparkling wine as in Champagne, with the second fermentation inside the bottle; the first house started in 1902. It earned its seal in 1993, Italy's first just for sparkling wine made this way.",
+      "grapes": "Chardonnay and Pinot Noir, with Pinot Blanc and Meunier, all from Trentino.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 15 months before it is sold."
+    }
+  },
+  "Teroldego Rotaliano": {
+    "pt-BR": {
+      "region": "O Campo Rotaliano, uma planície de cascalho cercada de montanhas, no Trentino, chamada de “o mais belo jardim de vinhas da Europa”. É a terra do Teroldego, uma uva que quase só existe aqui e dá tintos escuros e frutados.",
+      "grapes": "Só Teroldego, toda do Campo Rotaliano."
+    },
+    "en": {
+      "region": "The Campo Rotaliano, a gravel plain ringed by mountains, in Trentino, called “the most beautiful vineyard garden in Europe”. It is the home of Teroldego, a grape found almost only here that makes dark, fruity reds.",
+      "grapes": "Only Teroldego, all from the Campo Rotaliano."
+    }
+  },
+  "Vigneti delle Dolomiti": {
+    "aliases": ["Dolomiti", "Weinberg Dolomiten"],
+    "pt-BR": {
+      "from": "das Dolomitas",
+      "region": "Os vales ao pé das Dolomitas, montanhas de rocha clara nos Alpes italianos. O sol forte de dia e o ar gelado à noite fazem as uvas amadurecerem devagar, e os vinhos saem frescos e muito aromáticos.",
+      "grapes": "Pinot Grigio, Chardonnay, Müller-Thurgau, Teroldego e Lagrein."
+    },
+    "en": {
+      "from": "from the Dolomites",
+      "region": "The valleys at the foot of the Dolomites, pale-rock mountains in the Italian Alps. Strong sun by day and icy air at night make the grapes ripen slowly, and the wines come out fresh and very aromatic.",
+      "grapes": "Pinot Grigio, Chardonnay, Müller-Thurgau, Teroldego and Lagrein."
+    }
+  },
+  "Emilia-Romagna": {
+    "aliases": ["Emilia", "Romagna"],
+    "pt-BR": {
+      "region": "A região de Bolonha, Parma e Modena, no norte da Itália, terra do presunto de Parma e do queijo Parmigiano. É a terra do Lambrusco, um tinto frisante e fresco, feito para cortar a gordura da comida local, e do Sangiovese da Romagna.",
+      "grapes": "Lambrusco, Sangiovese, Albana, Trebbiano e Malvasia."
+    },
+    "en": {
+      "region": "The region of Bologna, Parma and Modena, in northern Italy, home of Parma ham and Parmigiano cheese. It is the home of Lambrusco, a fresh, fizzy red made to cut through the richness of local food, and of Romagna's Sangiovese.",
+      "grapes": "Lambrusco, Sangiovese, Albana, Trebbiano and Malvasia."
+    }
+  },
+  "Lambrusco di Sorbara": {
+    "aliases": ["Sorbara"],
+    "pt-BR": {
+      "region": "A planície em volta de Modena, perto do rio Secchia, com chão de areia. É o Lambrusco mais claro e mais delicado: um tinto frisante, quase rosado, ácido e com aroma de violeta, perfeito com os embutidos de Modena.",
+      "grapes": "Sobretudo Lambrusco di Sorbara, toda da área."
+    },
+    "en": {
+      "region": "The plain around Modena, by the Secchia river, on sandy soil. It is the palest, most delicate Lambrusco: a fizzy red, almost rosé, sharp and smelling of violets, perfect with Modena's cured meats.",
+      "grapes": "Mostly Lambrusco di Sorbara, all from the area."
+    }
+  },
+  "Lambrusco Grasparossa di Castelvetro": {
+    "aliases": ["Grasparossa"],
+    "pt-BR": {
+      "region": "As colinas ao sul de Modena, em volta de Castelvetro. É o Lambrusco mais escuro e encorpado: um tinto frisante, com sabor de frutas pretas e um pouco de tanino, bom com a comida farta da Emília.",
+      "grapes": "Sobretudo Lambrusco Grasparossa, toda da área."
+    },
+    "en": {
+      "region": "The hills south of Modena, around Castelvetro. It is the darkest, fullest Lambrusco: a fizzy red tasting of black fruit with a little tannin, good with Emilia's hearty food.",
+      "grapes": "Mostly Lambrusco Grasparossa, all from the area."
+    }
+  },
+  "Modena": {
+    "aliases": ["Lambrusco di Modena"],
+    "pt-BR": {
+      "region": "A província de Modena, na Emília, terra do vinagre balsâmico e do Lambrusco. Os tintos frisantes saem frescos e frutados, feitos para a comida local.",
+      "grapes": "Lambrusco (várias), toda de Modena."
+    },
+    "en": {
+      "region": "The province of Modena, in Emilia, home of balsamic vinegar and Lambrusco. Its fizzy reds come out fresh and fruity, made for the local food.",
+      "grapes": "Lambrusco (several kinds), all from Modena."
+    }
+  },
+  "Reggiano": {
+    "aliases": ["Lambrusco Reggiano"],
+    "pt-BR": {
+      "region": "A província de Reggio Emilia, na Emília, terra do queijo Parmigiano-Reggiano. Faz Lambrusco frisante e frutado, às vezes levemente doce.",
+      "grapes": "Lambrusco (várias) e Ancellotta."
+    },
+    "en": {
+      "region": "The province of Reggio Emilia, in Emilia, home of Parmigiano-Reggiano cheese. It makes fizzy, fruity Lambrusco, sometimes lightly sweet.",
+      "grapes": "Lambrusco (several kinds) and Ancellotta."
+    }
+  },
+  "Rubicone": {
+    "pt-BR": {
+      "from": "do Rubicone",
+      "region": "A Romagna, entre os Apeninos e o mar Adriático, perto do rio Rubicão que Júlio César atravessou. O sol e a brisa do mar dão à Sangiovese e à Trebbiano vinhos frutados e fáceis de beber.",
+      "grapes": "Sangiovese, Trebbiano, Merlot e Cabernet."
+    },
+    "en": {
+      "from": "from the Rubicone",
+      "region": "Romagna, between the Apennines and the Adriatic, near the Rubicon river Julius Caesar crossed. Sun and sea breeze give Sangiovese and Trebbiano fruity, easy-drinking wines.",
+      "grapes": "Sangiovese, Trebbiano, Merlot and Cabernet."
+    }
+  },
+  "Sangiovese di Romagna Superiore": {
+    "aliases": ["Romagna Sangiovese", "Sangiovese di Romagna"],
+    "pt-BR": {
+      "region": "As colinas da Romagna, entre os Apeninos e o mar Adriático. A Sangiovese, a mesma uva do Chianti, dá aqui tintos frutados e macios, mais simples e mais baratos que os da Toscana.",
+      "grapes": "Pelo menos 85% de Sangiovese, toda da Romagna."
+    },
+    "en": {
+      "region": "The hills of Romagna, between the Apennines and the Adriatic. Sangiovese, Chianti's grape, makes fruity, soft reds here, simpler and cheaper than Tuscany's.",
+      "grapes": "At least 85% Sangiovese, all from Romagna."
+    }
+  }
+}

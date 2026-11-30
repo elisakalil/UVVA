@@ -13,7 +13,7 @@ struct CellarViewModelTests {
 
     private func makeUnloaded(_ entries: [CellarEntry], preferences: PreferencesStub = PreferencesStub()) -> CellarViewModel {
         CellarViewModel(loadCellar: CellarLoaderStub(entries: entries), preferences: preferences,
-                        bannerDuration: .milliseconds(10)) { entry, owner in
+                        noteSavedDuration: .milliseconds(10)) { entry, owner in
             NoteViewModel(entry: entry, loadNote: NoteLoaderStub(), deleteNote: DeleteNoteSpy(),
                           onChange: { _ in }, onClose: { [weak owner] in owner?.closeNote() })
         }
@@ -38,13 +38,13 @@ struct CellarViewModelTests {
         #expect(makeUnloaded(douro).uiModel.state == .idle)
     }
 
-    @Test func prefetch_readsTheWines_withoutUsingABannerVisit() async {
+    @Test func prefetch_readsTheWines_andTheBannerIsAlreadyThere() async {
         let preferences = PreferencesStub()
         let model = makeUnloaded(douro, preferences: preferences)
         await model.prefetch()
         #expect(model.uiModel.state == .items)
-        #expect(!model.uiModel.isBannerVisible)
-        #expect(preferences.bannerViews == 0)
+        #expect(model.uiModel.isBannerVisible)
+        #expect(!preferences.isBannerDismissed)
     }
 
     @Test func prefetch_ofAnEmptyCellar_showsTheEmptyState() async {
@@ -141,8 +141,8 @@ struct CellarViewModelTests {
     @Test func CELLAR_R12_cancel_backToTheCellarWithoutSearch() async {
         let model = await make(douro)
         model.updateQuery("Rioja")
-        #expect(model.uiModel.searchResults.isEmpty)
-        #expect(model.uiModel.noResultsText == "No notes for “Rioja”")
+        #expect(model.uiModel.searchResults.count == 2)
+        #expect(model.uiModel.searchCount == "Closest to “Rioja”")
         model.updateQuery("")
         #expect(!model.uiModel.isSearching)
         #expect(model.uiModel.items.count == 2)
@@ -150,22 +150,31 @@ struct CellarViewModelTests {
 
     // MARK: Banner
 
-    @Test func banner_showsOnTheFirstTwoVisitsOnly() async throws {
+    @Test func banner_staysUntilTheUserClosesIt() async throws {
         let preferences = PreferencesStub()
-        for _ in 0..<2 {
+        for _ in 0..<3 {
             let model = await make(douro, preferences: preferences)
             #expect(model.uiModel.isBannerVisible)
-            // The banner hides after its (shortened) duration; a busy test run may take a little longer.
-            for _ in 0..<100 where model.uiModel.isBannerVisible { try await Task.sleep(for: .milliseconds(20)) }
-            #expect(!model.uiModel.isBannerVisible)
+            try await Task.sleep(for: .milliseconds(50))
+            await model.load()
+            #expect(model.uiModel.isBannerVisible)
         }
+    }
+
+    @Test func banner_closed_neverComesBack() async {
+        let preferences = PreferencesStub()
+        let model = await make(douro, preferences: preferences)
+        model.dismissBanner()
+        #expect(!model.uiModel.isBannerVisible)
+        #expect(preferences.isBannerDismissed)
+        await model.load()
+        #expect(!model.uiModel.isBannerVisible)
         #expect(!(await make(douro, preferences: preferences)).uiModel.isBannerVisible)
     }
 
     @Test func banner_neverShowsOnAnEmptyCellar() async {
         let preferences = PreferencesStub()
         #expect(!(await make([], preferences: preferences)).uiModel.isBannerVisible)
-        #expect(preferences.bannerViews == 0)
     }
 
     // MARK: CELLAR-R13 · Abrir e voltar

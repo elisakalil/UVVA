@@ -187,15 +187,18 @@
         }
       }
     },
-    "Bottles marked Not yet wait in your cellar until you taste them." : {
+    "Bottles marked “Not yet” also stay in your cellar, so you can rate them once you taste them." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As garrafas marcadas como Ainda não ficam na sua adega até você prová-las."
+            "value" : "As garrafas marcadas com “Ainda não” também ficam na sua adega para você avaliar quando provar."
           }
         }
       }
+    },
+    "Bottles marked Not yet wait in your cellar until you taste them." : {
+
     },
     "Cancel" : {
       "localizations" : {
@@ -223,6 +226,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpar filtros"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "Closest to “%@”" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais próximos de “%@”"
           }
         }
       }

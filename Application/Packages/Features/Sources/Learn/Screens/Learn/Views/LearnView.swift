@@ -168,7 +168,8 @@ public struct LearnView<ViewModel: LearnViewModelProtocol>: View {
 
     @ViewBuilder private var sections: some View {
         if viewModel.uiModel.isSearching {
-            SearchResultsView(resources: resources, groups: viewModel.uiModel.searchResults, query: viewModel.uiModel.query) { result in
+            SearchResultsView(resources: resources, groups: viewModel.uiModel.searchResults, query: viewModel.uiModel.query,
+                              isApproximate: viewModel.uiModel.isApproximateSearch) { result in
                 isSearchFocused = false
                 Task {
                     await viewModel.openResult(result)

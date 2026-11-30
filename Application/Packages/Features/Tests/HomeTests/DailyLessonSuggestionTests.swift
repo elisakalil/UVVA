@@ -79,4 +79,56 @@ struct DailyLessonSuggestionTests {
         #expect(region?.lesson.order == 3)
     }
 
+    // MARK: HOME-R18a · De onde vem a casta
+
+    private func region(_ id: String, _ title: String, _ country: String, order: Int, grapes: [String]) -> Course {
+        Course(id: id, kind: .region, order: order, title: title, about: "", countries: [country], grapes: grapes, lessons: [])
+    }
+
+    @Test func HOME_R18a_theGrapeComesFrom_theRegionThatListsItFirst_inItsFirstCountry() {
+        let tempranillo = Course(id: "grape-tempranillo", kind: .grape, order: 1, title: "Tempranillo", about: "",
+                                 countries: ["Spain", "Portugal"], lessons: [])
+        let regions = [
+            region("region-pt-douro", "Douro", "Portugal", order: 1, grapes: ["Tempranillo"]),
+            region("region-es-priorat", "Priorat", "Spain", order: 2, grapes: ["Garnacha", "Tempranillo"]),
+            region("region-es-ribera", "Ribera del Duero", "Spain", order: 4, grapes: ["Tempranillo"]),
+            region("region-es-rioja", "Rioja", "Spain", order: 3, grapes: ["Tempranillo", "Garnacha"])
+        ]
+        let origin = GrapeOrigin(grape: tempranillo, regions: regions)
+        #expect(origin == GrapeOrigin(region: "Rioja", country: "Spain"))
+        #expect(origin.map(HomeResourcesUIModel().grapeOriginText) == "A grape from Rioja, in Spain")
+    }
+
+    @Test func HOME_R18a_anAlias_findsTheRegion_andNoRegion_leavesTheCountry() {
+        let grenache = Course(id: "grape-grenache", kind: .grape, order: 1, title: "Grenache", about: "",
+                              countries: ["Spain"], aliases: ["Garnacha"], lessons: [])
+        #expect(GrapeOrigin(grape: grenache, regions: [region("region-es-priorat", "Priorat", "Spain", order: 1, grapes: ["garnacha"])])
+                == GrapeOrigin(region: "Priorat", country: "Spain"))
+        let trebbiano = Course(id: "grape-trebbiano", kind: .grape, order: 1, title: "Trebbiano", about: "",
+                               countries: ["Italy", "France"], lessons: [])
+        let origin = GrapeOrigin(grape: trebbiano, regions: [])
+        #expect(origin == GrapeOrigin(region: nil, country: "Italy"))
+        #expect(origin.map(HomeResourcesUIModel().grapeOriginText) == "A grape from Italy")
+        let unknown = Course(id: "grape-x", kind: .grape, order: 1, title: "X", about: "", lessons: [])
+        #expect(GrapeOrigin(grape: unknown, regions: []) == nil)
+    }
+
+    // MARK: HOME-R18b · Um módulo da trilha
+
+    @Test func HOME_R18b_thePathShortcut_showsTheModule_withItsSummary() {
+        let lesson = LessonSummary(id: "path-28-l01", courseID: "path-28", order: 1, title: "Cork taint",
+                                   subtitle: "The musty fault", xp: 15, minutes: 3, isReview: false, objectives: [])
+        let module = Course(id: "path-28", kind: .path, order: 28, title: "Faults and quality",
+                            about: "How to tell a faulty wine from one you simply don't like, and how to judge quality.",
+                            summary: "Learn to spot faults and judge quality", lessons: [lesson])
+        let suggestion = HomeLessonSuggestion(course: module, lesson: lesson)
+        #expect(HomeResourcesUIModel().learnShortcutSubtitle(suggestion) == "Learn to spot faults and judge quality")
+        var noSummary = suggestion
+        noSummary.course.summary = nil
+        #expect(HomeResourcesUIModel().learnShortcutSubtitle(noSummary)
+            == "How to tell a faulty wine from one you simply don't like, and how to judge quality.")
+        var bare = noSummary
+        bare.course.about = ""
+        #expect(HomeResourcesUIModel().learnShortcutSubtitle(bare) == "The musty fault")
+    }
 }

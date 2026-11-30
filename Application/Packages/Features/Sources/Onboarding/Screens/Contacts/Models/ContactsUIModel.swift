@@ -23,6 +23,10 @@ struct ContactsUIModel: Equatable {
         [inviteMessage, inviteLink?.absoluteString].compactMap { $0 }.joined(separator: " ")
     }
     var noResultsMessage: String { String(localized: "No contacts match “\(query)”", bundle: .module) }
+    /// Over the closest names, when none holds the search as typed.
+    var closestMessage: String {
+        String(localized: "Closest to “\(query.trimmingCharacters(in: .whitespaces))”", bundle: .module)
+    }
     var isLoading: Bool
     /// "Contacts"; none when nobody is on UVVA and that section is left out.
     var title: String?
@@ -31,8 +35,10 @@ struct ContactsUIModel: Equatable {
     var toInvite: [ContactRowUIModel]
     /// Letters that have at least one contact to invite, for the A–Z bar.
     var letters: [String]
-    /// A search is on and no name matches it.
+    /// A search is on and there is no contact at all to offer.
     var noResults: Bool
+    /// No name holds the search as typed: the rows are the closest.
+    var isApproximate = false
     var inviteContactsWhoArenTOnText = String(localized: "Invite contacts who aren't on UVVA", bundle: .module)
     var searchContactsText = String(localized: "Search contacts", bundle: .module)
     var nextText = String(localized: "Next", bundle: .module)

@@ -78,9 +78,12 @@ struct CellarPresentationBuilder {
 
     var isSearching: Bool { !CellarSearchText.fold(query).isEmpty }
 
-    var searchResults: [CellarSearchResultUIModel] {
-        guard isSearching else { return [] }
-        return entries.filter { CellarSearchText.matches($0, query: query) }.map { entry in
+    var searchResults: [CellarSearchResultUIModel] { search.results }
+
+    /// The wines found; with nothing as typed, the closest take their place (CELLAR-R12).
+    var search: (results: [CellarSearchResultUIModel], isApproximate: Bool) {
+        let found = CellarSearchText.search(entries, query: query)
+        return (found.items.map { entry in
             CellarSearchResultUIModel(
                 id: entry.id,
                 title: [entry.name, entry.vintage.map(String.init)].compactMap { $0 }.joined(separator: " "),
@@ -88,7 +91,7 @@ struct CellarPresentationBuilder {
                     .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "),
                 tag: resources.tag(CellarTag(entry))
             )
-        }
+        }, found.isApproximate)
     }
 
     private func matches(_ entry: CellarEntry, skipping skipped: CellarFacet? = nil) -> Bool {

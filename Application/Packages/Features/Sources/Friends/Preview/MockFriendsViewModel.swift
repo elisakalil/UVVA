@@ -13,8 +13,8 @@ final class MockFriendsViewModel: FriendsViewModelProtocol {
         model.isLoading = false
         model.isReady = true
         model.quickAdd = .suggestions([
-            QuickAddRowUIModel(id: "sofia", name: "Sofia Reis", signature: "FLORAL · FRUIT · ACIDITY", isRequested: false),
-            QuickAddRowUIModel(id: "joao", name: "João Lima", signature: "TANNIN · OAK · BODY", isRequested: true)
+            QuickAddRowUIModel(id: "sofia", name: "Sofia Reis", signature: "FLORAL · FRUIT · ACIDITY"),
+            QuickAddRowUIModel(id: "joao", name: "João Lima", signature: "TANNIN · OAK · BODY")
         ])
         if empty {
             model.isEmpty = true

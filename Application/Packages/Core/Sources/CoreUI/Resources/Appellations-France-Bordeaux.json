@@ -1,0 +1,586 @@
+{
+  "Bordeaux": {
+    "pt-BR": {
+      "region": "Uma grande região no sudoeste da França, cortada por dois rios, o Garonne e o Dordogne, que se juntam no estuário da Gironde. O clima atlântico é ameno mas imprevisível, por isso quase todo vinho daqui é uma mistura de uvas: se uma sofre com o tempo, a outra compensa. Ganhou o selo porque é a região de vinhos finos mais famosa do mundo: desde o século 12 manda vinho para a Inglaterra, e foi aqui que nasceram os châteaux e as classificações oficiais.",
+      "grapes": "Todas as uvas vêm de Bordeaux. Nos vinhos tintos, sobretudo Merlot e Cabernet Sauvignon, com Cabernet Franc; nos vinhos brancos, Sauvignon Blanc e Sémillon."
+    },
+    "en": {
+      "region": "A large region in south-west France, crossed by two rivers, the Garonne and the Dordogne, which meet in the Gironde estuary. The Atlantic climate is mild but unpredictable, so almost every wine here is a blend of grapes: if one suffers from the weather, another makes up for it. It earned its seal because it is the most famous fine-wine region in the world: it has shipped wine to England since the 12th century, and it is where the châteaux and the official rankings were born.",
+      "grapes": "Every grape comes from Bordeaux. For reds, mostly Merlot and Cabernet Sauvignon, with Cabernet Franc; for whites, Sauvignon Blanc and Sémillon."
+    }
+  },
+  "Bordeaux Supérieur": {
+    "pt-BR": {
+      "region": "A mesma área do Bordeaux, mas com regras mais duras: as vinhas produzem menos, as uvas precisam estar mais maduras e o vinho espera mais antes de ser vendido. O resultado é um tinto mais encorpado e concentrado que o Bordeaux simples, quase sempre com ótimo preço.",
+      "grapes": "Todas as uvas vêm de Bordeaux, sobretudo Merlot, com Cabernet Sauvignon e Cabernet Franc."
+    },
+    "en": {
+      "region": "The same area as Bordeaux, but with stricter rules: the vineyards produce less, the grapes must be riper and the wine waits longer before it is sold. The result is a fuller, more concentrated red than plain Bordeaux, almost always great value.",
+      "grapes": "Every grape comes from Bordeaux, mostly Merlot, with Cabernet Sauvignon and Cabernet Franc."
+    }
+  },
+  "Bordeaux Blanc": {
+    "pt-BR": {
+      "region": "O branco seco de Bordeaux. O clima fresco do Atlântico guarda a acidez das uvas, e a mistura de Sauvignon Blanc, com cheiro de ervas e limão, e Sémillon, mais encorpada, dá um vinho fresco e equilibrado. Tem o selo de Bordeaux, a região de vinhos mais famosa do mundo.",
+      "grapes": "Sauvignon Blanc e Sémillon, às vezes com Muscadelle, todas de Bordeaux."
+    },
+    "en": {
+      "region": "Bordeaux's dry white. The cool Atlantic climate keeps the grapes' acidity, and the blend of Sauvignon Blanc, smelling of herbs and lemon, and fuller Sémillon gives a fresh, balanced wine. It carries the seal of Bordeaux, the most famous wine region in the world.",
+      "grapes": "Sauvignon Blanc and Sémillon, sometimes with Muscadelle, all from Bordeaux."
+    }
+  },
+  "Bordeaux Rosé": {
+    "pt-BR": {
+      "region": "O rosado de Bordeaux, feito com as mesmas uvas dos tintos, deixando o suco pouco tempo em contato com as cascas. Sai frutado, com mais cor e corpo que os rosados da Provence. Tem o selo de Bordeaux, a região de vinhos mais famosa do mundo.",
+      "grapes": "Sobretudo Merlot e Cabernet Sauvignon, todas de Bordeaux."
+    },
+    "en": {
+      "region": "Bordeaux's rosé, made from the same grapes as the reds, leaving the juice only a short time with the skins. It comes out fruity, with more colour and body than Provence rosés. It carries the seal of Bordeaux, the most famous wine region in the world.",
+      "grapes": "Mostly Merlot and Cabernet Sauvignon, all from Bordeaux."
+    }
+  },
+  "Crémant de Bordeaux": {
+    "pt-BR": {
+      "region": "O espumante de Bordeaux, feito como na Champagne: a segunda fermentação acontece dentro da garrafa, e é isso que cria as bolhas finas. As uvas brancas e tintas da região dão um espumante fresco e com bom preço.",
+      "grapes": "Sémillon, Sauvignon Blanc, Muscadelle, Merlot e Cabernet, todas de Bordeaux.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "Bordeaux's sparkling wine, made as in Champagne: the second fermentation happens inside the bottle, and that makes the fine bubbles. The region's white and red grapes give a fresh, good-value sparkling wine.",
+      "grapes": "Sémillon, Sauvignon Blanc, Muscadelle, Merlot and Cabernet, all from Bordeaux.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months. The grapes are picked by hand."
+    }
+  },
+  "Médoc": {
+    "pt-BR": {
+      "region": "Uma península estreita entre o estuário da Gironde e o Atlântico, ao norte da cidade de Bordeaux. Era um pântano até o século 17, quando engenheiros holandeses o drenaram e revelaram bancos de cascalho. O cascalho escoa a chuva e guarda o calor, e é isso que deixa a Cabernet Sauvignon, que demora a amadurecer, ficar madura. Ganhou o selo porque é a terra dos tintos mais famosos de Bordeaux, os da classificação de 1855.",
+      "grapes": "Sobretudo Cabernet Sauvignon e Merlot, com Cabernet Franc e Petit Verdot, todas do Médoc."
+    },
+    "en": {
+      "region": "A narrow peninsula between the Gironde estuary and the Atlantic, north of the city of Bordeaux. It was a marsh until the 17th century, when Dutch engineers drained it and uncovered banks of gravel. The gravel drains the rain and holds the heat, and that lets Cabernet Sauvignon, which ripens late, get ripe. It earned its seal as the home of Bordeaux's most famous reds, those of the 1855 ranking.",
+      "grapes": "Mostly Cabernet Sauvignon and Merlot, with Cabernet Franc and Petit Verdot, all from the Médoc."
+    }
+  },
+  "Haut-Médoc": {
+    "pt-BR": {
+      "region": "A parte sul do Médoc, mais perto da cidade de Bordeaux, com os melhores bancos de cascalho. Dentro dela ficam as vilas famosas de Margaux, Saint-Julien, Pauillac e Saint-Estèphe. O cascalho escoa a chuva e devolve o calor à noite, e a Cabernet Sauvignon dá aqui tintos firmes, que melhoram por anos. Ganhou o selo porque é o coração dos grandes tintos de Bordeaux; cinco châteaux da classificação de 1855 levam este nome.",
+      "grapes": "Sobretudo Cabernet Sauvignon e Merlot, com Cabernet Franc e Petit Verdot, todas do Haut-Médoc."
+    },
+    "en": {
+      "region": "The southern part of the Médoc, closer to the city of Bordeaux, with the best gravel banks. Within it lie the famous villages of Margaux, Saint-Julien, Pauillac and Saint-Estèphe. The gravel drains the rain and gives back heat at night, and Cabernet Sauvignon makes firm reds here that improve for years. It earned its seal as the heart of Bordeaux's great reds; five châteaux of the 1855 ranking carry this name.",
+      "grapes": "Mostly Cabernet Sauvignon and Merlot, with Cabernet Franc and Petit Verdot, all from the Haut-Médoc."
+    }
+  },
+  "Margaux": {
+    "pt-BR": {
+      "region": "A vila mais ao sul das quatro famosas do Médoc. O cascalho aqui é mais fino e mais pobre que nos vizinhos, e a videira sofre mais: o vinho sai mais perfumado e delicado, com aroma de flores e frutas vermelhas. Ganhou o selo porque tem mais châteaux na classificação de 1855 que qualquer outra vila, entre eles o Château Margaux, um dos cinco primeiros.",
+      "grapes": "Sobretudo Cabernet Sauvignon e Merlot, com Cabernet Franc e Petit Verdot, todas de Margaux."
+    },
+    "en": {
+      "region": "The southernmost of the Médoc's four famous villages. The gravel here is finer and poorer than its neighbours', and the vines struggle more: the wine comes out more perfumed and delicate, smelling of flowers and red fruit. It earned its seal because it has more châteaux in the 1855 ranking than any other village, among them Château Margaux, one of the five first growths.",
+      "grapes": "Mostly Cabernet Sauvignon and Merlot, with Cabernet Franc and Petit Verdot, all from Margaux."
+    }
+  },
+  "Saint-Julien": {
+    "pt-BR": {
+      "region": "Uma vila pequena do Médoc, entre Margaux e Pauillac, colada ao estuário, com cascalho profundo. Os vinhos ficam no meio-termo: mais firmes que os de Margaux, mais elegantes que os de Pauillac. Ganhou o selo porque quase toda a sua terra pertence a châteaux da classificação de 1855; não tem nenhum dos cinco primeiros, mas tem uma qualidade média que nenhuma outra vila iguala.",
+      "grapes": "Sobretudo Cabernet Sauvignon e Merlot, todas de Saint-Julien."
+    },
+    "en": {
+      "region": "A small Médoc village between Margaux and Pauillac, right on the estuary, with deep gravel. Its wines sit in between: firmer than Margaux's, more elegant than Pauillac's. It earned its seal because nearly all its land belongs to châteaux of the 1855 ranking; it has none of the five first growths, but an average quality no other village matches.",
+      "grapes": "Mostly Cabernet Sauvignon and Merlot, all from Saint-Julien."
+    }
+  },
+  "Pauillac": {
+    "pt-BR": {
+      "region": "Uma margem do estuário da Gironde, em Bordeaux, coberta por metros de cascalho que os rios deixaram. O cascalho escoa a chuva, obriga as raízes a descer fundo e devolve à noite o calor do dia. É isso que deixa a Cabernet Sauvignon, uma uva que demora a amadurecer, ficar madura num clima chuvoso. O vinho sai escuro, com sabor de cassis, e dura décadas. Ganhou o selo porque, em 1855, a França classificou os melhores vinhos de Bordeaux pelo preço que alcançavam, e três dos cinco primeiros lugares estão aqui: Lafite, Latour e Mouton.",
+      "grapes": "Principalmente Cabernet Sauvignon, misturada com Merlot, todas de Pauillac."
+    },
+    "en": {
+      "region": "A bank of the Gironde estuary, in Bordeaux, covered in metres of gravel left by the rivers. The gravel drains the rain, forces the roots deep and gives back the day's heat at night. That is what lets Cabernet Sauvignon, a grape slow to ripen, get ripe in a rainy climate. The wine comes out dark, tasting of blackcurrant, and lasts decades. It earned its seal because in 1855 France ranked Bordeaux's best wines by the price they fetched, and three of the five first places are here: Lafite, Latour and Mouton.",
+      "grapes": "Mainly Cabernet Sauvignon, blended with Merlot, all from Pauillac."
+    }
+  },
+  "Saint-Estèphe": {
+    "pt-BR": {
+      "region": "A vila mais ao norte das quatro famosas do Médoc. Aqui há mais argila misturada ao cascalho, o que segura mais água e deixa o chão mais frio: os vinhos saem mais firmes e encorpados, e levam mais Merlot que os vizinhos. Precisam de anos na garrafa e duram décadas. Ganhou o selo pelos châteaux da classificação de 1855, como Cos d'Estournel e Montrose.",
+      "grapes": "Cabernet Sauvignon e Merlot, com Cabernet Franc e Petit Verdot, todas de Saint-Estèphe."
+    },
+    "en": {
+      "region": "The northernmost of the Médoc's four famous villages. There is more clay mixed with the gravel here, which holds more water and keeps the ground cooler: the wines come out firmer and fuller, with more Merlot than their neighbours. They need years in bottle and last decades. It earned its seal for its châteaux in the 1855 ranking, such as Cos d'Estournel and Montrose.",
+      "grapes": "Cabernet Sauvignon and Merlot, with Cabernet Franc and Petit Verdot, all from Saint-Estèphe."
+    }
+  },
+  "Listrac-Médoc": {
+    "pt-BR": {
+      "region": "Uma vila do Médoc mais para dentro, longe do estuário, no ponto mais alto da península. Tem mais argila e calcário que cascalho, por isso leva mais Merlot e dá tintos firmes e frescos. Não tem châteaux na classificação de 1855, e por isso costuma ser um dos melhores preços do Médoc.",
+      "grapes": "Merlot e Cabernet Sauvignon, todas de Listrac."
+    },
+    "en": {
+      "region": "A Médoc village further inland, away from the estuary, on the peninsula's highest ground. It has more clay and limestone than gravel, so it uses more Merlot and makes firm, fresh reds. It has no châteaux in the 1855 ranking, which makes it one of the Médoc's best values.",
+      "grapes": "Merlot and Cabernet Sauvignon, all from Listrac."
+    }
+  },
+  "Moulis-en-Médoc": {
+    "aliases": ["Moulis"],
+    "pt-BR": {
+      "region": "A menor vila com nome próprio do Médoc, para dentro, entre Margaux e Listrac. Tem cascalho e calcário, e faz tintos equilibrados e elegantes. Sem châteaux na classificação de 1855, é um dos segredos de bom preço do Médoc.",
+      "grapes": "Cabernet Sauvignon e Merlot, todas de Moulis."
+    },
+    "en": {
+      "region": "The smallest village with its own name in the Médoc, inland between Margaux and Listrac. It has gravel and limestone and makes balanced, elegant reds. With no châteaux in the 1855 ranking, it is one of the Médoc's good-value secrets.",
+      "grapes": "Cabernet Sauvignon and Merlot, all from Moulis."
+    }
+  },
+  "Graves": {
+    "pt-BR": {
+      "region": "A região ao sul da cidade de Bordeaux, que leva o nome do seu chão: graves quer dizer cascalho. É a parte mais antiga das vinhas de Bordeaux, e é a única que é tão famosa pelos brancos quanto pelos tintos. O cascalho guarda o calor e dá tintos elegantes e brancos secos encorpados.",
+      "grapes": "Nos vinhos tintos, Cabernet Sauvignon e Merlot; nos vinhos brancos, Sauvignon Blanc e Sémillon. Todas de Graves."
+    },
+    "en": {
+      "region": "The region south of the city of Bordeaux, named after its soil: graves means gravel. It is the oldest part of Bordeaux's vineyards, and the only one as famous for its whites as for its reds. The gravel holds the heat and gives elegant reds and full dry whites.",
+      "grapes": "For reds, Cabernet Sauvignon and Merlot; for whites, Sauvignon Blanc and Sémillon. All from Graves."
+    }
+  },
+  "Pessac-Léognan": {
+    "pt-BR": {
+      "region": "A parte norte de Graves, hoje dentro dos subúrbios da cidade de Bordeaux, com o melhor cascalho da região. Os tintos têm um toque defumado e de terra, e os brancos estão entre os melhores secos da França. Ganhou o selo próprio em 1987, mas a fama é antiga: o Château Haut-Brion, daqui, foi o único de fora do Médoc entre os cinco primeiros da classificação de 1855.",
+      "grapes": "Nos vinhos tintos, Cabernet Sauvignon e Merlot; nos vinhos brancos, Sauvignon Blanc e Sémillon. Todas de Pessac-Léognan."
+    },
+    "en": {
+      "region": "The northern part of Graves, now within the suburbs of the city of Bordeaux, with the region's best gravel. The reds have a smoky, earthy touch, and the whites are among France's best dry wines. It got its own seal in 1987, but its fame is old: Château Haut-Brion, from here, was the only one outside the Médoc among the five first growths of 1855.",
+      "grapes": "For reds, Cabernet Sauvignon and Merlot; for whites, Sauvignon Blanc and Sémillon. All from Pessac-Léognan."
+    }
+  },
+  "Sauternes": {
+    "pt-BR": {
+      "region": "Uma área no sul de Bordeaux onde o riacho Ciron, de água fria, encontra o rio Garonne, mais quente. Nas manhãs de outono isso cria neblina, e a neblina faz nascer nas uvas um fungo, a podridão nobre, que fura a casca e deixa a água evaporar. A uva murcha e concentra o açúcar e o sabor, e o vinho sai doce, dourado, com aroma de mel e damasco, e dura décadas. Ganhou o selo porque esse vinho doce é único: na classificação de 1855, o Château d'Yquem, daqui, foi o único posto acima de todos.",
+      "grapes": "Sobretudo Sémillon, com Sauvignon Blanc e Muscadelle, todas de Sauternes.",
+      "method": "As uvas são colhidas à mão, às vezes bago a bago, em várias passagens pela vinha, só quando o fungo já as secou. Por isso cada videira dá às vezes só um copo de vinho."
+    },
+    "en": {
+      "region": "An area in southern Bordeaux where the cold Ciron stream meets the warmer Garonne river. On autumn mornings this makes mist, and the mist grows a fungus on the grapes, noble rot, which pierces the skin and lets the water evaporate. The grape shrivels and concentrates its sugar and flavour, and the wine comes out sweet and golden, smelling of honey and apricot, and lasts decades. It earned its seal because this sweet wine is unique: in the 1855 ranking, Château d'Yquem, from here, was the only one placed above all others.",
+      "grapes": "Mostly Sémillon, with Sauvignon Blanc and Muscadelle, all from Sauternes.",
+      "method": "The grapes are picked by hand, sometimes berry by berry, in several passes through the vineyard, only once the fungus has dried them. That is why a vine sometimes gives just one glass of wine."
+    }
+  },
+  "Entre-Deux-Mers": {
+    "pt-BR": {
+      "region": "O nome quer dizer “entre dois mares”: é a terra entre os rios Garonne e Dordogne, que sobem com a maré. Colinas de argila e calcário dão brancos secos, frescos e com cheiro de ervas, feitos para beber jovens com frutos do mar. Ganhou o selo por esses brancos.",
+      "grapes": "Sauvignon Blanc, Sémillon e Muscadelle, todas de Entre-Deux-Mers."
+    },
+    "en": {
+      "region": "The name means “between two seas”: the land between the Garonne and Dordogne rivers, which rise with the tide. Clay and limestone hills give dry, fresh whites smelling of herbs, made to drink young with seafood. It earned its seal for those whites.",
+      "grapes": "Sauvignon Blanc, Sémillon and Muscadelle, all from Entre-Deux-Mers."
+    }
+  },
+  "Saint-Émilion": {
+    "pt-BR": {
+      "region": "Uma vila medieval na margem direita do rio Dordogne, construída sobre um planalto de calcário, com encostas de argila. O calcário guarda a água e deixa o chão fresco, o que combina com a Merlot e a Cabernet Franc, que amadurecem mais cedo que a Cabernet Sauvignon. O vinho sai macio, com sabor de ameixa e frutas vermelhas. Ganhou o selo porque faz vinho desde os romanos, e em 1999 a paisagem das vinhas foi a primeira do mundo declarada Patrimônio Mundial pela UNESCO.",
+      "grapes": "Sobretudo Merlot e Cabernet Franc, com um pouco de Cabernet Sauvignon, todas de Saint-Émilion."
+    },
+    "en": {
+      "region": "A medieval town on the right bank of the Dordogne, built on a limestone plateau with clay slopes. The limestone holds water and keeps the ground cool, which suits Merlot and Cabernet Franc, which ripen earlier than Cabernet Sauvignon. The wine comes out soft, tasting of plum and red fruit. It earned its seal because it has made wine since Roman times, and in 1999 its vineyard landscape was the first in the world listed as a UNESCO World Heritage Site.",
+      "grapes": "Mostly Merlot and Cabernet Franc, with a little Cabernet Sauvignon, all from Saint-Émilion."
+    }
+  },
+  "Saint-Émilion Grand Cru": {
+    "aliases": ["Saint-Émilion AOC"],
+    "pt-BR": {
+      "region": "A mesma vila medieval de Saint-Émilion, sobre o planalto de calcário junto ao rio Dordogne, mas com regras mais duras: as vinhas produzem menos e o vinho envelhece mais antes de ser vendido. A Merlot e a Cabernet Franc dão tintos macios e profundos. Ganhou o selo porque a paisagem de vinhas daqui foi a primeira do mundo declarada Patrimônio Mundial pela UNESCO, em 1999.",
+      "grapes": "Sobretudo Merlot e Cabernet Franc, todas de Saint-Émilion.",
+      "method": "Aqui Grand Cru é o nome de uma denominação, não o nível mais alto: as vinhas produzem menos e o vinho é provado antes de ser vendido. Os melhores châteaux ainda entram numa lista à parte, revista a cada dez anos, mais ou menos: Grand Cru Classé e, acima, Premier Grand Cru Classé."
+    },
+    "en": {
+      "region": "The same medieval town of Saint-Émilion, on the limestone plateau by the Dordogne, but with stricter rules: the vineyards produce less and the wine ages longer before it is sold. Merlot and Cabernet Franc give soft, deep reds. It earned its seal because its vineyard landscape was the first in the world listed as a UNESCO World Heritage Site, in 1999.",
+      "grapes": "Mostly Merlot and Cabernet Franc, all from Saint-Émilion.",
+      "method": "Here Grand Cru is the name of an appellation, not the highest rank: the vineyards produce less and the wine is tasted before it is sold. The best châteaux also enter a separate list, reviewed about every ten years: Grand Cru Classé and, above it, Premier Grand Cru Classé."
+    }
+  },
+  "Montagne-Saint-Émilion": {
+    "pt-BR": {
+      "region": "Uma das vilas satélites ao norte de Saint-Émilion, do outro lado de um riacho, com o mesmo calcário e a mesma argila. A Merlot dá tintos macios e frutados, parecidos com os da vila famosa, por um preço bem menor. É a maior das satélites.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Montagne."
+    },
+    "en": {
+      "region": "One of the satellite villages north of Saint-Émilion, across a stream, with the same limestone and clay. Merlot gives soft, fruity reds much like the famous village's, for a much lower price. It is the largest of the satellites.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Montagne."
+    }
+  },
+  "Lussac Saint-Émilion": {
+    "pt-BR": {
+      "region": "A satélite mais ao norte de Saint-Émilion, com colinas de argila e calcário. A Merlot dá tintos macios e frutados, no estilo de Saint-Émilion, por um preço menor.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Lussac."
+    },
+    "en": {
+      "region": "The northernmost satellite of Saint-Émilion, with clay and limestone hills. Merlot gives soft, fruity reds in the Saint-Émilion style for a lower price.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Lussac."
+    }
+  },
+  "Puisseguin-Saint-Émilion": {
+    "pt-BR": {
+      "region": "Uma satélite a nordeste de Saint-Émilion, com colinas de calcário mais altas e frescas. A Merlot dá tintos firmes e frutados, no estilo de Saint-Émilion, por um preço menor.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Puisseguin."
+    },
+    "en": {
+      "region": "A satellite north-east of Saint-Émilion, with higher, cooler limestone hills. Merlot gives firm, fruity reds in the Saint-Émilion style for a lower price.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Puisseguin."
+    }
+  },
+  "Saint-Georges-Saint-Émilion": {
+    "pt-BR": {
+      "region": "A menor satélite de Saint-Émilion, uma colina de calcário de frente para a vila famosa. A Merlot dá tintos firmes e macios, que lembram muito os de Saint-Émilion.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Saint-Georges."
+    },
+    "en": {
+      "region": "The smallest satellite of Saint-Émilion, a limestone hill facing the famous town. Merlot gives firm, soft reds that strongly recall Saint-Émilion's.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Saint-Georges."
+    }
+  },
+  "Pomerol": {
+    "pt-BR": {
+      "region": "Uma área minúscula na margem direita de Bordeaux, vizinha de Saint-Émilion, sem castelos nem vila de verdade. O segredo está embaixo da terra: argila e uma camada de ferro que guardam água e deixam a Merlot amadurecer devagar. O vinho sai macio, aveludado e profundo, com sabor de ameixa e trufa. Ganhou o selo porque, mesmo sem nunca ter tido uma classificação oficial, faz alguns dos vinhos mais caros do mundo, como o Petrus.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Pomerol."
+    },
+    "en": {
+      "region": "A tiny area on Bordeaux's right bank, next to Saint-Émilion, with no grand châteaux or real village. Its secret lies underground: clay and a layer of iron that hold water and let Merlot ripen slowly. The wine comes out soft, velvety and deep, tasting of plum and truffle. It earned its seal because, though it has never had an official ranking, it makes some of the world's most expensive wines, such as Petrus.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Pomerol."
+    }
+  },
+  "Lalande de Pomerol": {
+    "pt-BR": {
+      "region": "A vizinha ao norte de Pomerol, do outro lado de um riacho, com cascalho e argila. A Merlot dá tintos macios e aveludados, no estilo de Pomerol, por um preço bem menor.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Lalande."
+    },
+    "en": {
+      "region": "Pomerol's northern neighbour, across a stream, with gravel and clay. Merlot gives soft, velvety reds in the Pomerol style for a much lower price.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Lalande."
+    }
+  },
+  "Fronsac": {
+    "pt-BR": {
+      "region": "Colinas de calcário sobre o rio Dordogne, a oeste de Pomerol. No século 18, os vinhos daqui eram mais famosos que os de Saint-Émilion. A Merlot dá tintos firmes, que precisam de alguns anos na garrafa, por um bom preço.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Fronsac."
+    },
+    "en": {
+      "region": "Limestone hills above the Dordogne, west of Pomerol. In the 18th century its wines were more famous than Saint-Émilion's. Merlot gives firm reds that need a few years in bottle, at a good price.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Fronsac."
+    }
+  },
+  "Canon-Fronsac": {
+    "pt-BR": {
+      "region": "As melhores encostas de Fronsac, sobre o rio Dordogne, com calcário mais puro. A Merlot dá tintos firmes e profundos, que melhoram anos na garrafa.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Canon-Fronsac."
+    },
+    "en": {
+      "region": "Fronsac's best slopes, above the Dordogne, with purer limestone. Merlot gives firm, deep reds that improve for years in bottle.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Canon-Fronsac."
+    }
+  },
+  "Côtes de Bordeaux": {
+    "pt-BR": {
+      "region": "As colinas da margem direita de Bordeaux, viradas para os rios, reunidas num só nome em 2009: Blaye, Cadillac, Castillon e Francs. As encostas pegam mais sol, e a Merlot dá tintos maduros e macios por um ótimo preço.",
+      "grapes": "Sobretudo Merlot, com Cabernet Sauvignon e Cabernet Franc."
+    },
+    "en": {
+      "region": "The hills on Bordeaux's right bank, facing the rivers, brought under one name in 2009: Blaye, Cadillac, Castillon and Francs. The slopes catch more sun, and Merlot gives ripe, soft reds at a great price.",
+      "grapes": "Mostly Merlot, with Cabernet Sauvignon and Cabernet Franc."
+    }
+  },
+  "Blaye Côtes de Bordeaux": {
+    "aliases": ["Blaye", "Côtes de Blaye", "Premières Côtes de Blaye"],
+    "pt-BR": {
+      "region": "Colinas na margem direita do estuário da Gironde, de frente para o Médoc, com uma cidadela do século 17. A Merlot dá tintos macios e frutados, por preços bem mais baixos que os do outro lado do rio.",
+      "grapes": "Sobretudo Merlot, com Cabernet Sauvignon e Cabernet Franc, todas de Blaye."
+    },
+    "en": {
+      "region": "Hills on the right bank of the Gironde estuary, facing the Médoc, crowned by a 17th-century citadel. Merlot gives soft, fruity reds at prices far below those across the river.",
+      "grapes": "Mostly Merlot, with Cabernet Sauvignon and Cabernet Franc, all from Blaye."
+    }
+  },
+  "Côtes de Bourg": {
+    "aliases": ["Bourg"],
+    "pt-BR": {
+      "region": "Colinas íngremes onde o rio Dordogne encontra a Gironde, de frente para Margaux, chamadas de “a Suíça da Gironde”. As encostas viradas para a água pegam sol e calor, e a Merlot dá tintos firmes e frutados por um ótimo preço.",
+      "grapes": "Sobretudo Merlot, com Cabernet Sauvignon e Malbec, todas de Bourg."
+    },
+    "en": {
+      "region": "Steep hills where the Dordogne meets the Gironde, facing Margaux, nicknamed “the Switzerland of the Gironde”. Slopes facing the water catch sun and warmth, and Merlot gives firm, fruity reds at a great price.",
+      "grapes": "Mostly Merlot, with Cabernet Sauvignon and Malbec, all from Bourg."
+    }
+  },
+  "Castillon Côtes de Bordeaux": {
+    "aliases": ["Castillon"],
+    "pt-BR": {
+      "region": "Colinas a leste de Saint-Émilion, com o mesmo calcário e a mesma argila. Foi aqui que, em 1453, a batalha de Castillon encerrou a Guerra dos Cem Anos entre França e Inglaterra. A Merlot dá tintos parecidos com os de Saint-Émilion, por bem menos.",
+      "grapes": "Sobretudo Merlot, com Cabernet Franc, todas de Castillon."
+    },
+    "en": {
+      "region": "Hills east of Saint-Émilion, with the same limestone and clay. It was here, in 1453, that the battle of Castillon ended the Hundred Years' War between France and England. Merlot gives reds much like Saint-Émilion's for far less.",
+      "grapes": "Mostly Merlot, with Cabernet Franc, all from Castillon."
+    }
+  },
+  "Francs Côtes de Bordeaux": {
+    "aliases": ["Francs"],
+    "pt-BR": {
+      "region": "A menor e mais a leste das Côtes de Bordeaux, colinas de calcário mais altas e mais frescas. As uvas amadurecem devagar e dão tintos frescos e brancos secos.",
+      "grapes": "Merlot e Cabernet Franc nos vinhos tintos; Sémillon e Sauvignon Blanc nos vinhos brancos."
+    },
+    "en": {
+      "region": "The smallest and easternmost of the Côtes de Bordeaux, higher, cooler limestone hills. The grapes ripen slowly and give fresh reds and dry whites.",
+      "grapes": "Merlot and Cabernet Franc for reds; Sémillon and Sauvignon Blanc for whites."
+    }
+  },
+  "Cadillac Côtes de Bordeaux": {
+    "pt-BR": {
+      "region": "Uma faixa de colinas na margem direita do rio Garonne, de frente para Graves e Sauternes. As encostas pegam bem o sol, e a Merlot dá tintos maduros e macios por um ótimo preço.",
+      "grapes": "Sobretudo Merlot, com Cabernet Sauvignon e Cabernet Franc."
+    },
+    "en": {
+      "region": "A strip of hills on the right bank of the Garonne, facing Graves and Sauternes. The slopes catch the sun well, and Merlot gives ripe, soft reds at a great price.",
+      "grapes": "Mostly Merlot, with Cabernet Sauvignon and Cabernet Franc."
+    }
+  },
+  "Cadillac": {
+    "pt-BR": {
+      "region": "Encostas na margem direita do Garonne, em frente a Sauternes, onde a neblina do rio também faz nascer a podridão nobre, o fungo que seca as uvas e concentra o açúcar. Daí vêm vinhos doces no estilo de Sauternes, mais leves e mais baratos.",
+      "grapes": "Sobretudo Sémillon, com Sauvignon Blanc e Muscadelle."
+    },
+    "en": {
+      "region": "Slopes on the right bank of the Garonne, opposite Sauternes, where the river mist also grows noble rot, the fungus that dries the grapes and concentrates their sugar. From it come sweet wines in the Sauternes style, lighter and cheaper.",
+      "grapes": "Mostly Sémillon, with Sauvignon Blanc and Muscadelle."
+    }
+  },
+  "Premieres Côtes de Bordeaux": {
+    "pt-BR": {
+      "region": "As colinas na margem direita do Garonne, de frente para Sauternes. Hoje o nome é usado para vinhos brancos doces, feitos de uvas colhidas bem maduras ou atacadas pela podridão nobre, um fungo que seca a uva e concentra o açúcar.",
+      "grapes": "Sobretudo Sémillon, com Sauvignon Blanc e Muscadelle."
+    },
+    "en": {
+      "region": "The hills on the right bank of the Garonne, facing Sauternes. Today the name is used for sweet whites, made from grapes picked very ripe or touched by noble rot, a fungus that dries the grape and concentrates its sugar.",
+      "grapes": "Mostly Sémillon, with Sauvignon Blanc and Muscadelle."
+    }
+  },
+  "Southwest France": {
+    "aliases": ["Sud-Ouest", "South West France"],
+    "pt-BR": {
+      "region": "O sudoeste da França, entre Bordeaux, os Pirineus e Toulouse. É uma colcha de pequenas regiões, cada uma com uvas antigas que só existem ali, como a Tannat de Madiran e a Malbec de Cahors, e com vinhos de muito caráter.",
+      "grapes": "Uvas locais como Tannat, Malbec, Négrette, Fer Servadou, Petit Manseng e Colombard, e as de Bordeaux."
+    },
+    "en": {
+      "region": "South-west France, between Bordeaux, the Pyrenees and Toulouse. It is a patchwork of small regions, each with old grapes found only there, such as Madiran's Tannat and Cahors's Malbec, and wines full of character.",
+      "grapes": "Local grapes such as Tannat, Malbec, Négrette, Fer Servadou, Petit Manseng and Colombard, and Bordeaux's."
+    }
+  },
+  "Cahors": {
+    "pt-BR": {
+      "region": "Os meandros do rio Lot e o planalto de calcário em volta, no sudoeste da França. É a terra natal da Malbec, que aqui dá tintos tão escuros que na Idade Média eram chamados de “vinho negro” e eram levados para Londres e para a Rússia. Ganhou o selo porque é o berço da Malbec, que séculos depois a Argentina tornaria famosa no mundo.",
+      "grapes": "Pelo menos 70% de Malbec (aqui chamada Côt), com Merlot e Tannat, todas de Cahors."
+    },
+    "en": {
+      "region": "The loops of the Lot river and the limestone plateau around them, in south-west France. It is the birthplace of Malbec, which here makes reds so dark that in the Middle Ages they were called “black wine” and shipped to London and Russia. It earned its seal as the cradle of Malbec, which centuries later Argentina would make famous worldwide.",
+      "grapes": "At least 70% Malbec (called Côt here), with Merlot and Tannat, all from Cahors."
+    }
+  },
+  "Madiran": {
+    "pt-BR": {
+      "region": "Colinas no sopé dos Pirineus, no sudoeste da França. É a terra da Tannat, uma uva com tanto tanino, aquela sensação de boca seca do chá forte, que o vinho jovem pode ser duro. Foi aqui que, nos anos 1990, um produtor inventou uma técnica de dar oxigênio ao vinho aos poucos para amaciá-lo, hoje usada no mundo inteiro. O vinho sai escuro, potente e dura décadas. Ganhou o selo por ser a terra da Tannat.",
+      "grapes": "Sobretudo Tannat, com Cabernet Franc e Cabernet Sauvignon, todas de Madiran."
+    },
+    "en": {
+      "region": "Hills at the foot of the Pyrenees, in south-west France. It is the home of Tannat, a grape with so much tannin, the dry-mouth feel of strong tea, that the young wine can be hard. It was here, in the 1990s, that a producer invented a way of feeding oxygen to the wine little by little to soften it, now used worldwide. The wine comes out dark, powerful and lasts decades. It earned its seal as Tannat's home.",
+      "grapes": "Mostly Tannat, with Cabernet Franc and Cabernet Sauvignon, all from Madiran."
+    }
+  },
+  "Pacherenc du Vic Bilh": {
+    "pt-BR": {
+      "region": "Os brancos da mesma área de Madiran, no sopé dos Pirineus. As uvas locais podem ficar no pé até o inverno, murchando ao sol e ao vento seco do sul, e dão vinhos doces com aroma de frutas tropicais; também há versões secas.",
+      "grapes": "Petit Manseng, Gros Manseng, Petit Courbu e Arrufiac, todas da região."
+    },
+    "en": {
+      "region": "The whites of the same area as Madiran, at the foot of the Pyrenees. The local grapes can stay on the vine into winter, shrivelling in the sun and the dry south wind, and give sweet wines smelling of tropical fruit; there are dry versions too.",
+      "grapes": "Petit Manseng, Gros Manseng, Petit Courbu and Arrufiac, all from the area."
+    }
+  },
+  "Jurançon": {
+    "pt-BR": {
+      "region": "Encostas no sopé dos Pirineus, perto de Pau. As uvas ficam no pé até o fim do outono e murcham com o sol e com o vento quente que desce da montanha, concentrando o açúcar sem perder a acidez. O vinho doce sai vivo, com aroma de manga, abacaxi e mel. Ganhou o selo em 1936, um dos primeiros da França; diz a história que o rei Henrique IV foi batizado com uma gota dele.",
+      "grapes": "Petit Manseng e Gros Manseng, todas de Jurançon."
+    },
+    "en": {
+      "region": "Slopes at the foot of the Pyrenees, near Pau. The grapes stay on the vine until late autumn and shrivel in the sun and the warm wind coming down the mountains, concentrating sugar without losing acidity. The sweet wine comes out lively, smelling of mango, pineapple and honey. It earned its seal in 1936, one of France's first; the story goes that King Henri IV was baptised with a drop of it.",
+      "grapes": "Petit Manseng and Gros Manseng, all from Jurançon."
+    }
+  },
+  "Jurançon Sec": {
+    "pt-BR": {
+      "region": "A versão seca do Jurançon, das encostas no sopé dos Pirineus. As uvas locais guardam muita acidez e dão brancos secos frescos, com aroma de frutas tropicais e cítricas.",
+      "grapes": "Sobretudo Gros Manseng, com Petit Manseng, todas de Jurançon."
+    },
+    "en": {
+      "region": "The dry version of Jurançon, from the slopes at the foot of the Pyrenees. The local grapes keep a lot of acidity and give fresh dry whites smelling of tropical and citrus fruit.",
+      "grapes": "Mostly Gros Manseng, with Petit Manseng, all from Jurançon."
+    }
+  },
+  "Saint-Mont": {
+    "pt-BR": {
+      "region": "Colinas na Gasconha, no sudoeste da França, onde os produtores guardaram uvas antigas que quase desapareceram. Aqui existe uma vinha de antes da praga da filoxera, do século 19, protegida como monumento histórico. Os tintos saem firmes, e os brancos, frescos.",
+      "grapes": "Tannat, Pinenc e Cabernet nos vinhos tintos; Gros Manseng, Petit Courbu e Arrufiac nos vinhos brancos."
+    },
+    "en": {
+      "region": "Hills in Gascony, south-west France, where growers kept old grapes that had almost vanished. A vineyard from before the 19th-century phylloxera plague survives here, protected as a historic monument. The reds come out firm and the whites fresh.",
+      "grapes": "Tannat, Pinenc and Cabernet for reds; Gros Manseng, Petit Courbu and Arrufiac for whites."
+    }
+  },
+  "Gaillac": {
+    "pt-BR": {
+      "region": "Colinas junto ao rio Tarn, perto de Toulouse, uma das regiões de vinho mais antigas da França, plantada pelos romanos. Guarda uvas que só existem aqui e um jeito antigo de fazer espumante, em que o vinho termina de fermentar na garrafa sem nada adicionado. Ganhou o selo por essa história e por essas uvas.",
+      "grapes": "Uvas locais: Mauzac, Len de l'El e Loin de l'Œil nos vinhos brancos; Duras, Braucol e Syrah nos vinhos tintos."
+    },
+    "en": {
+      "region": "Hills by the Tarn river, near Toulouse, one of France's oldest wine regions, planted by the Romans. It keeps grapes found only here and an old way of making sparkling wine, in which the wine finishes fermenting in the bottle with nothing added. It earned its seal for that history and those grapes.",
+      "grapes": "Local grapes: Mauzac and Len de l'El for whites; Duras, Braucol and Syrah for reds."
+    }
+  },
+  "Fronton": {
+    "pt-BR": {
+      "region": "Terraços de cascalho ao norte de Toulouse. É a terra da Négrette, uma uva que quase só existe aqui e dá tintos e rosados macios, com aroma de violeta e alcaçuz. Ganhou o selo por essa uva única.",
+      "grapes": "Sobretudo Négrette, com Syrah e Cabernet, todas de Fronton."
+    },
+    "en": {
+      "region": "Gravel terraces north of Toulouse. It is the home of Négrette, a grape found almost only here that makes soft reds and rosés smelling of violets and liquorice. It earned its seal for that unique grape.",
+      "grapes": "Mostly Négrette, with Syrah and Cabernet, all from Fronton."
+    }
+  },
+  "Marcillac": {
+    "pt-BR": {
+      "region": "Um vale de terra vermelha, rica em ferro, no Aveyron, sul da França. A Fer Servadou, aqui chamada Mansois, dá tintos leves, com sabor de frutas vermelhas e pimenta, feitos para beber jovens.",
+      "grapes": "Pelo menos 90% de Fer Servadou, toda de Marcillac."
+    },
+    "en": {
+      "region": "A valley of red, iron-rich earth in the Aveyron, southern France. Fer Servadou, called Mansois here, gives light reds tasting of red fruit and pepper, made to drink young.",
+      "grapes": "At least 90% Fer Servadou, all from Marcillac."
+    }
+  },
+  "Buzet": {
+    "pt-BR": {
+      "region": "Colinas junto ao rio Garonne, logo depois de Bordeaux, com as mesmas uvas e um clima um pouco mais quente. Os tintos saem maduros e macios, no estilo de Bordeaux, por um bom preço.",
+      "grapes": "Merlot, Cabernet Franc, Cabernet Sauvignon e Malbec, todas de Buzet."
+    },
+    "en": {
+      "region": "Hills by the Garonne, just past Bordeaux, with the same grapes and a slightly warmer climate. The reds come out ripe and soft, in the Bordeaux style, at a good price.",
+      "grapes": "Merlot, Cabernet Franc, Cabernet Sauvignon and Malbec, all from Buzet."
+    }
+  },
+  "Côtes du Marmandais": {
+    "pt-BR": {
+      "region": "Colinas junto ao Garonne, entre Bordeaux e Buzet. Usam as uvas de Bordeaux e uma uva local rara, a Abouriou, e fazem tintos frutados e fáceis.",
+      "grapes": "Merlot, Cabernet, Malbec, Abouriou e Syrah, todas do Marmandais."
+    },
+    "en": {
+      "region": "Hills by the Garonne, between Bordeaux and Buzet. They use Bordeaux's grapes and a rare local one, Abouriou, and make fruity, easy reds.",
+      "grapes": "Merlot, Cabernet, Malbec, Abouriou and Syrah, all from the Marmandais."
+    }
+  },
+  "Bergerac": {
+    "pt-BR": {
+      "region": "As margens do rio Dordogne, rio acima de Saint-Émilion, com as mesmas uvas de Bordeaux. O clima é parecido, e os vinhos saem no estilo de Bordeaux, por um preço menor.",
+      "grapes": "Nos vinhos tintos, Merlot, Cabernet Sauvignon e Cabernet Franc; nos vinhos brancos, Sauvignon Blanc e Sémillon. Todas de Bergerac."
+    },
+    "en": {
+      "region": "The banks of the Dordogne, upriver from Saint-Émilion, with the same grapes as Bordeaux. The climate is similar, and the wines come out in the Bordeaux style for less.",
+      "grapes": "For reds, Merlot, Cabernet Sauvignon and Cabernet Franc; for whites, Sauvignon Blanc and Sémillon. All from Bergerac."
+    }
+  },
+  "Bergerac Sec": {
+    "pt-BR": {
+      "region": "O branco seco de Bergerac, nas margens do rio Dordogne. A Sauvignon Blanc e a Sémillon dão brancos frescos, com cheiro de ervas e frutas cítricas.",
+      "grapes": "Sauvignon Blanc, Sémillon e Muscadelle, todas de Bergerac."
+    },
+    "en": {
+      "region": "Bergerac's dry white, from the banks of the Dordogne. Sauvignon Blanc and Sémillon give fresh whites smelling of herbs and citrus.",
+      "grapes": "Sauvignon Blanc, Sémillon and Muscadelle, all from Bergerac."
+    }
+  },
+  "Côtes de Bergerac": {
+    "pt-BR": {
+      "region": "A mesma área de Bergerac, mas com regras mais duras: as vinhas produzem menos e as uvas precisam estar mais maduras. Os tintos saem mais encorpados que o Bergerac simples.",
+      "grapes": "Merlot, Cabernet Sauvignon e Cabernet Franc, todas de Bergerac."
+    },
+    "en": {
+      "region": "The same area as Bergerac, but with stricter rules: the vineyards produce less and the grapes must be riper. The reds come out fuller than plain Bergerac.",
+      "grapes": "Merlot, Cabernet Sauvignon and Cabernet Franc, all from Bergerac."
+    }
+  },
+  "Pécharmant": {
+    "pt-BR": {
+      "region": "Colinas a nordeste da cidade de Bergerac, com chão rico em ferro. É considerada a melhor área de tintos de Bergerac: firmes, profundos e capazes de envelhecer anos.",
+      "grapes": "Merlot, Cabernet Sauvignon, Cabernet Franc e Malbec, todas de Pécharmant."
+    },
+    "en": {
+      "region": "Hills north-east of the town of Bergerac, with iron-rich soil. It is seen as Bergerac's best area for reds: firm, deep and able to age for years.",
+      "grapes": "Merlot, Cabernet Sauvignon, Cabernet Franc and Malbec, all from Pécharmant."
+    }
+  },
+  "Monbazillac": {
+    "pt-BR": {
+      "region": "Encostas sobre o rio Dordogne, ao sul de Bergerac, onde a neblina do outono faz nascer a podridão nobre, um fungo que seca as uvas e concentra o açúcar, como em Sauternes. O vinho sai doce, dourado, com aroma de mel e damasco, por um preço bem menor que o de Sauternes.",
+      "grapes": "Sobretudo Sémillon, com Sauvignon Blanc e Muscadelle, todas de Monbazillac."
+    },
+    "en": {
+      "region": "Slopes above the Dordogne, south of Bergerac, where autumn mist grows noble rot, a fungus that dries the grapes and concentrates their sugar, as in Sauternes. The wine comes out sweet and golden, smelling of honey and apricot, for much less than Sauternes.",
+      "grapes": "Mostly Sémillon, with Sauvignon Blanc and Muscadelle, all from Monbazillac."
+    }
+  },
+  "Côtes de Gascogne": {
+    "aliases": ["des Côtes de Gascogne IGP", "Gascogne", "Vin de Pays des Côtes de Gascogne"],
+    "pt-BR": {
+      "from": "da Gasconha",
+      "region": "A terra do Armagnac, no sudoeste da França, com clima fresco vindo do Atlântico. As uvas guardam muita acidez, e quando a venda de Armagnac caiu, nos anos 1980, os produtores passaram a fazer com elas vinhos brancos secos, frescos e frutados, que viraram sucesso no mundo.",
+      "grapes": "Colombard, Ugni Blanc, Gros Manseng e Sauvignon Blanc nos vinhos brancos; Tannat, Merlot e Cabernet nos vinhos tintos.",
+      "method": "É o nível regional da França, abaixo da AOC: pelo menos 85% das uvas da área, muito mais escolha de uvas e regras mais livres."
+    },
+    "en": {
+      "from": "from Gascony",
+      "region": "Armagnac country, in south-west France, with a cool Atlantic climate. The grapes keep a lot of acidity, and when Armagnac sales fell in the 1980s, producers began making dry, fresh, fruity whites from them, which became a worldwide success.",
+      "grapes": "Colombard, Ugni Blanc, Gros Manseng and Sauvignon Blanc for whites; Tannat, Merlot and Cabernet for reds.",
+      "method": "France's regional level, below AOC: at least 85% of the grapes from the area, a much wider choice of grapes and freer rules."
+    }
+  },
+  "Gers": {
+    "pt-BR": {
+      "from": "do Gers",
+      "region": "Um departamento da Gasconha, no sudoeste da França, a terra do Armagnac. O ar fresco do Atlântico guarda a acidez das uvas, e os vinhos brancos saem frescos e frutados.",
+      "grapes": "Colombard, Ugni Blanc, Gros Manseng, Tannat e Merlot."
+    },
+    "en": {
+      "from": "from the Gers",
+      "region": "A department of Gascony, in south-west France, Armagnac country. Cool Atlantic air keeps the grapes' acidity, and the whites come out fresh and fruity.",
+      "grapes": "Colombard, Ugni Blanc, Gros Manseng, Tannat and Merlot."
+    }
+  },
+  "Côtes du Tarn": {
+    "pt-BR": {
+      "from": "do Tarn",
+      "region": "As colinas em volta de Gaillac, junto ao rio Tarn, perto de Toulouse, uma das regiões de vinho mais antigas da França, plantada pelos romanos. Guarda uvas que só existem aqui e faz vinhos frutados e fáceis.",
+      "grapes": "Mauzac, Len de l'El, Duras, Braucol, Syrah e Sauvignon Blanc."
+    },
+    "en": {
+      "from": "from the Tarn",
+      "region": "The hills around Gaillac, by the Tarn river near Toulouse, one of France's oldest wine regions, planted by the Romans. It keeps grapes found only here and makes fruity, easy wines.",
+      "grapes": "Mauzac, Len de l'El, Duras, Braucol, Syrah and Sauvignon Blanc."
+    }
+  },
+  "Côtes du Lot": {
+    "pt-BR": {
+      "from": "do Lot",
+      "region": "O vale do rio Lot, em volta de Cahors, a terra natal da Malbec. O chão de calcário e o sol dão tintos de Malbec mais leves e frutados que os de Cahors.",
+      "grapes": "Malbec, Merlot, Chardonnay e Viognier."
+    },
+    "en": {
+      "from": "from the Lot",
+      "region": "The Lot valley, around Cahors, the birthplace of Malbec. Limestone soil and sun give lighter, fruitier Malbec reds than Cahors's.",
+      "grapes": "Malbec, Merlot, Chardonnay and Viognier."
+    }
+  }
+}

@@ -8,6 +8,8 @@ public struct Course: Identifiable, Equatable, Sendable {
     public var order: Int
     public var title: String
     public var about: String
+    /// Path only: "Learn x and y", at most two things the module teaches, for the Home's short shortcut (HOME-R18b).
+    public var summary: String?
     /// Path only: Essentials, Intermediate, Advanced or Expert (LEARN-R10).
     public var level: String?
     /// Grape only: red or white.
@@ -22,14 +24,15 @@ public struct Course: Identifiable, Equatable, Sendable {
     public var grapes: [String]
     public var lessons: [LessonSummary]
 
-    public init(id: String, kind: CourseKind, order: Int, title: String, about: String, level: String? = nil,
-                color: String? = nil, countries: [String] = [], countryCode: String? = nil, grapes: [String] = [], aliases: [String] = [],
-                lessons: [LessonSummary]) {
+    public init(id: String, kind: CourseKind, order: Int, title: String, about: String, summary: String? = nil,
+                level: String? = nil, color: String? = nil, countries: [String] = [], countryCode: String? = nil,
+                grapes: [String] = [], aliases: [String] = [], lessons: [LessonSummary]) {
         self.id = id
         self.kind = kind
         self.order = order
         self.title = title
         self.about = about
+        self.summary = summary
         self.level = level
         self.color = color
         self.countries = countries

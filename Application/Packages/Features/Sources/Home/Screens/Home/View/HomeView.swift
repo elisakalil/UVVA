@@ -11,11 +11,14 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
     /// WINELIST-R01: the `+` reads a label or a restaurant's wine list.
     private var wineList: WineListViewModel?
 
-    @State private var glossaryViewModel: GlossaryViewModel?
     @State private var inviting = false
     @State private var wineSheet: WineSheetModel?
     /// "Add to cellar" on the wine sheet: the note opens over the tabs once the sheet is gone (HOME-R24).
     @State private var cellarNote: Wine?
+    /// "Where your glass has been" full screen, opened from its card (HOME-R06a).
+    @State private var showsGlassMap = false
+    /// The wine picked from a place of the full-screen map: its note opens once the map has gone.
+    @State private var pickedWine: String?
 
     public init(viewModel: ViewModel, tour: GuidedTourViewModel? = nil,
                 newNote: Binding<NewNoteViewModel?> = .constant(nil), wineList: WineListViewModel? = nil) {
@@ -38,14 +41,6 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
                     PageBackground()
                     GrapeLoop().frame(width: 60, height: 84)
                 }
-            }
-        }
-        .fullScreenCover(isPresented: Binding(
-            get: { glossaryViewModel != nil },
-            set: { if !$0 { glossaryViewModel = nil } }
-        )) {
-            if let glossaryViewModel {
-                GlossaryView(viewModel: glossaryViewModel)
             }
         }
         .task { await viewModel.loadIfNeeded() }
@@ -72,6 +67,16 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
                 .task { await viewModel.loadTasteHistory() }
             }
         }
+        .fullScreenCover(isPresented: $showsGlassMap, onDismiss: openPickedWine) {
+            if let card = glassMapCard {
+                GlassMapScreen(title: viewModel.uiModel.resources.glassMapCardTitle, model: card.map,
+                               onPickWine: { wine in
+                                   pickedWine = wine
+                                   showsGlassMap = false
+                               },
+                               onClose: { showsGlassMap = false })
+            }
+        }
         .newNoteSheet($newNote, wineList: wineList)
         .overlay(alignment: .top) { HomeNoticeView(text: wineSheet == nil ? viewModel.uiModel.notice : nil) }
     }
@@ -79,7 +84,20 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
     private func openCellarNote() {
         guard let wine = cellarNote else { return }
         cellarNote = nil
-        viewModel.openCellarNote(for: wine, fromHero: false)
+        viewModel.openCellarNote(for: wine)
+    }
+
+    private var glassMapCard: GlassMapCardModel? {
+        viewModel.uiModel.content?.cards.lazy.compactMap { card -> GlassMapCardModel? in
+            if case let .glassMap(model) = card { return model }
+            return nil
+        }.first
+    }
+
+    private func openPickedWine() {
+        guard let id = pickedWine else { return }
+        pickedWine = nil
+        viewModel.openTastedWine(id)
     }
 
     private func content(_ model: HomeContentUIModel, target: String?) -> some View {
@@ -90,18 +108,12 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
             cellarWineKeys: viewModel.uiModel.cellarWineKeys,
             isRefreshingMatches: viewModel.uiModel.isRefreshingMatches,
             isReloading: viewModel.uiModel.isReloading,
-            isReturningToTop: viewModel.uiModel.isReturningToTop,
             onInvite: { inviting = true },
             onOpenLesson: viewModel.openLesson,
             onOpenCourse: viewModel.openCourse,
-            onOpenGlossary: { term in
-                glossaryViewModel = GlossaryViewModel(terms: model.glossary, initialTerm: term) {
-                    glossaryViewModel = nil
-                }
-            },
             onOpenLearn: viewModel.openLearn,
             onOpenWine: { wineSheet = $0 },
-            onSaveToCellar: { viewModel.openCellarNote(for: $0, fromHero: true) },
+            onOpenGlassMap: { showsGlassMap = true },
             onScan: viewModel.scan,
             onOpenFriends: viewModel.openFriends,
             onOpenFriendTable: viewModel.openFriendTable,

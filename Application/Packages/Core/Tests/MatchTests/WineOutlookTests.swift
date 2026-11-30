@@ -29,4 +29,20 @@ struct WineOutlookTests {
         #expect(Similarity.percent(wine, palate) == 73)
         #expect(WineOutlook(wine: wine, map: palate).lean == .mixed)
     }
+
+    @Test func fromFiftyPercent_isMixed_notUnlikely() {
+        // 5 apart in value on one axis: 62%, which once read "It may not be for you".
+        let wine = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, $0 == .oak ? 9 : 4) }))
+        let palate = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 4.0) }))
+        #expect(Similarity.percent(wine, palate) == 62)
+        #expect(WineOutlook(wine: wine, map: palate).lean == .mixed)
+    }
+
+    @Test func belowFiftyPercent_isUnlikely() {
+        // 7 apart in value on one axis: 46%.
+        let wine = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, $0 == .oak ? 9 : 2) }))
+        let palate = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 2.0) }))
+        #expect(Similarity.percent(wine, palate) == 46)
+        #expect(WineOutlook(wine: wine, map: palate).lean == .unlikely)
+    }
 }

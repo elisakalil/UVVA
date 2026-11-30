@@ -18,7 +18,7 @@ public actor ContentImporter: StoreActor {
         let manifest = try decode(ContentManifest.self, at: source.manifest)
         guard manifest.version != currentVersion else { return nil }
 
-        onStage(.quizAndGlossary)
+        onStage(.quiz)
         try importQuestionsIfNeeded(
             from: source,
             currentVersion: currentVersion
@@ -42,12 +42,6 @@ public actor ContentImporter: StoreActor {
 
         try replaceQuiz(
             try decode(PackedQuizFile.self, at: source.quiz).questions
-        )
-
-        try Task.checkCancellation()
-
-        try replaceGlossary(
-            try decode(PackedGlossaryFile.self, at: source.glossary).terms
         )
     }
 
@@ -87,20 +81,6 @@ public actor ContentImporter: StoreActor {
             let entity = QuizQuestionEntity(axis: packed.axis, version: packed.version)
             entity.prompt = packed.prompt
             entity.answers = packed.answers
-            modelContext.insert(entity)
-        }
-        try modelContext.save()
-    }
-
-    private func replaceGlossary(_ terms: [PackedGlossaryTerm]) throws {
-        try modelContext.delete(model: GlossaryTermEntity.self)
-        for packed in terms {
-            let entity = GlossaryTermEntity(id: packed.id)
-            entity.term = packed.term
-            entity.definition = packed.definition
-            entity.pronunciation = packed.pronunciation
-            entity.aka = packed.aka
-            entity.lesson = packed.lesson
             modelContext.insert(entity)
         }
         try modelContext.save()
@@ -154,6 +134,7 @@ public actor ContentImporter: StoreActor {
             module.order = packed.order
             module.title = packed.title
             module.about = packed.description
+            module.summary = packed.summary
             module.complexity = packed.complexity
             module.lessonCount = packed.lessonCount
             module.xp = packed.xp

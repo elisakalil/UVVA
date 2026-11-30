@@ -47,8 +47,16 @@ public final class CloudKitCatalogService: CatalogCloudService {
     }
 
     public func portugueseTexts() async throws -> [String: String] {
-        guard let record = try await snapshot(keys: [Snapshot.portugueseTexts]),
-              let url = (record[Snapshot.portugueseTexts] as? CKAsset)?.fileURL else { return [:] }
+        try await texts(field: Snapshot.portugueseTexts)
+    }
+
+    public func englishTexts() async throws -> [String: String] {
+        try await texts(field: Snapshot.englishTexts)
+    }
+
+    private func texts(field: String) async throws -> [String: String] {
+        guard let record = try await snapshot(keys: [field]),
+              let url = (record[field] as? CKAsset)?.fileURL else { return [:] }
         let json = try (Data(contentsOf: url) as NSData).decompressed(using: .zlib) as Data
         return try JSONDecoder().decode([String: String].self, from: json)
     }

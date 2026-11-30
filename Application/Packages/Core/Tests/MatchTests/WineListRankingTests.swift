@@ -57,6 +57,30 @@ struct WineListRankingTests {
         #expect(picks.map(\.fitsBudget) == [true, false])
     }
 
+    @Test func WINELIST_R07_aWineKnownOnlyByItsType_goesAfter_evenWithABetterScore() {
+        let guess = WineListWine(entry: WineListEntry(name: "House red", price: 20, sectionType: "White"),
+                                 wine: Wine(id: "g", name: "House", type: "White", origin: "", profile: map(crisp)),
+                                 isKnown: false)
+        let grape = WineListWine(entry: WineListEntry(name: "Big Syrah", price: 40, sectionType: "Red"),
+                                 wine: Wine(id: "s", name: "Big Syrah", type: "Red", origin: "", grapes: ["Syrah"],
+                                            profile: map(big)), isKnown: false)
+        #expect(guess.basis == .typeOnly)
+        #expect(grape.basis == .grape)
+        let picks = WineListRanking.rank([guess, grape], palates: [map(crisp)], dishes: [], recipes: recipes,
+                                         budget: nil)
+        #expect(picks.map(\.wine.entry.name) == ["Big Syrah", "House red"])
+    }
+
+    @Test func WINELIST_R06_theTypesChosen_areTheOnlyWines() {
+        let wines = [listed("Big", type: "Red", price: 40, big), listed("Crisp", type: "White", price: 30, crisp),
+                     listed("Pink", type: "Rosé", price: 28, crisp)]
+        let reds = WineListRanking.rank(wines, palates: [map(crisp)], dishes: [], recipes: recipes, budget: nil,
+                                        types: ["Red"])
+        #expect(reds.map(\.wine.entry.name) == ["Big"])
+        let any = WineListRanking.rank(wines, palates: [map(crisp)], dishes: [], recipes: recipes, budget: nil)
+        #expect(any.count == 3)
+    }
+
     @Test func WINELIST_R07_theTable_isReadAsOneMap() {
         let wines = [listed("Big", type: "Red", price: 40, big), listed("Crisp", type: "White", price: 30, crisp)]
         let alone = WineListRanking.rank(wines, palates: [map(crisp)], dishes: [], recipes: [], budget: nil)
@@ -94,5 +118,42 @@ struct WineListRankingTests {
         #expect(found?.isKnown == false)
         #expect(found?.wine.profile == map(big))
         #expect(found?.wine.type == "Red")
+    }
+
+    @Test func WINELIST_R04a_aSodaUnderTheReds_isNotAWine() {
+        let crasto = Wine(id: "crasto", name: "Touriga Nacional", producer: "Quinta do Crasto", type: "Red",
+                          origin: "Douro", grapes: ["Touriga Nacional"], profile: map(big))
+        let wines = [crasto]
+        for name in ["Coca-Cola", "Água das Pedras", "Gin tónico"] {
+            let found = WineListIdentifier.wine(
+                for: WineListEntry(name: name, price: 3, sectionType: "Red"),
+                index: LabelCatalogIndex(wines: wines), vocabulary: LabelVocabulary(wines: wines), wines: wines,
+                currentYear: 2026)
+            #expect(found == nil, "\(name)")
+        }
+    }
+
+    // MARK: WINELIST-R06 · Mais pratos
+
+    @Test func WINELIST_R06_theDishesBehindThePlus_areFoundByTheRecipe() {
+        let recipe = { (id: String, ingredient: String, course: String) in
+            Recipe(id: id, title: id, why: "", course: course, wineTypes: [], profile: PalateMap([:]),
+                   mainIngredient: ingredient)
+        }
+        #expect(MenuDish.lamb.matches(recipe("rack-of-lamb-with-a-coffee-crust", "red meat", "main")))
+        #expect(MenuDish.redMeat.matches(recipe("rack-of-lamb-with-a-coffee-crust", "red meat", "main")))
+        #expect(!MenuDish.duck.matches(recipe("duck-fat-fried-fish-with-salsa", "fish", "main")))
+        #expect(!MenuDish.cod.matches(recipe("hake-with-cod-roe", "fish", "main")))
+        #expect(MenuDish.mushrooms.matches(recipe("salmon-with-red-wine-butter-and-mushrooms", "fish", "main")))
+        #expect(MenuDish.rawFish.matches(recipe("sea-bass-ceviche-with-passion-fruit", "fish", "starter")))
+        #expect(!MenuDish.rawFish.matches(recipe("beetroot-tartare-with-hazelnuts", "vegetable", "starter")))
+        #expect(!MenuDish.salad.matches(recipe("fruit-salad-with-mint", "fruit", "dessert")))
+        #expect(MenuDish.chocolateCake.matches(recipe("flourless-chocolate-cake-with-espresso", "chocolate", "dessert")))
+        #expect(!MenuDish.chocolateCake.matches(recipe("honey-and-almond-cake-with-orange-blossom", "fruit", "dessert")))
+        #expect(MenuDish.fruitTart.matches(recipe("plum-crumble-with-ground-ginger", "fruit", "dessert")))
+        #expect(MenuDish.goatCheese.matches(recipe("warm-goat-s-cheese-with-beetroot", "cheese", "starter")))
+        #expect(!MenuDish.beef.matches(recipe("pork-ribs-with-fennel", "pork", "main")))
+        #expect(MenuDish.soup.matches(recipe("pea-and-lovage-soup", "vegetable", "starter")))
+        #expect(Set(MenuDish.main + MenuDish.more) == Set(MenuDish.allCases))
     }
 }

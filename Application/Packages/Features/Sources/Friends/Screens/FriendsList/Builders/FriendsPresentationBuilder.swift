@@ -8,17 +8,20 @@ struct FriendsPresentationBuilder {
     var resources: FriendsResourcesUIModel
 
     /// FRI-R04: by name, with the signature and the compatibility with the user.
-    /// "Search by name" keeps only the friends whose name holds the query, ignoring case and accents.
-    func friends(matching query: String) -> [FriendRowUIModel] {
-        let query = query.trimmingCharacters(in: .whitespaces)
-        return content.snapshot.friends
-            .filter { query.isEmpty || $0.name.localizedStandardContains(query) }
+    /// "Search by name" keeps the friends whose name holds the query, ignoring case and accents; with none, it forgives
+    /// a typo, then offers the closest names instead of nothing.
+    func friends(matching query: String) -> [FriendRowUIModel] { search(query).rows }
+
+    func search(_ query: String) -> (rows: [FriendRowUIModel], isApproximate: Bool) {
+        let byName = content.snapshot.friends
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-            .map { friend in
-                let compatibility = content.user.map { TableMatch.compatibility($0.map, friend.map) } ?? 0
-                return FriendRowUIModel(id: friend.id, name: friend.name, signature: MapReading(map: friend.map).signature,
-                                        compatibilityText: resources.compatibility(compatibility))
-            }
+        let found = FuzzySearch.search(byName, query: query) { [$0.name] }
+        let rows = found.items.map { friend in
+            let compatibility = content.user.map { TableMatch.compatibility($0.map, friend.map) } ?? 0
+            return FriendRowUIModel(id: friend.id, name: friend.name, signature: MapReading(map: friend.map).signature,
+                                    compatibilityText: resources.compatibility(compatibility))
+        }
+        return (rows, found.isApproximate)
     }
 
     var countText: String { resources.count(content.snapshot.friends.count) }
@@ -58,19 +61,18 @@ struct FriendsPresentationBuilder {
         }
     }
 
-    /// FRI-R07, R07a, R08.
+    /// FRI-R07, R07a, R08. Whoever the user asked leaves the strip: they wait at the end of the list (FRI-R04b).
     var quickAdd: QuickAddState {
         switch content.contactsAccess {
         case .notDetermined: return .askAccess
         case .denied: return .openSettings
         case .granted:
-            let friendIDs = Set(content.snapshot.friends.map(\.id))
+            let leftOut = Set(content.snapshot.friends.map(\.id)).union(content.snapshot.requested)
             let rows = content.suggestions
-                .filter { !friendIDs.contains($0.id) }
+                .filter { !leftOut.contains($0.id) }
                 .map { suggestion in
                     QuickAddRowUIModel(id: suggestion.id, name: suggestion.contactName,
-                                       signature: MapReading(map: suggestion.map).signature,
-                                       isRequested: content.snapshot.requested.contains(suggestion.id))
+                                       signature: MapReading(map: suggestion.map).signature)
                 }
             return rows.isEmpty ? .noSuggestions : .suggestions(rows)
         }
@@ -78,6 +80,9 @@ struct FriendsPresentationBuilder {
 
     /// FRI-R06: nothing to list, so the invite shows.
     var isEmpty: Bool { content.snapshot.friends.isEmpty && content.snapshot.incoming.isEmpty }
+
+    /// FRI-R07b: with friends, access given and nobody left to quick add, the invite card takes the strip's place.
+    var showsInviteCard: Bool { !isEmpty && quickAdd == .noSuggestions }
 
     var toastText: String? { content.newFriendName.map(resources.newFriend) }
 

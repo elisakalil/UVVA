@@ -4,8 +4,8 @@ import Foundation
 import Match
 import OSLog
 
-/// The wine list (WINELIST.md): the pages read by the camera, "What's on the table?", the wines to order, best first,
-/// and the line to say to the waiter.
+/// The wine list (WINELIST.md): the pages read by the camera, "What's on the table?" and the wines to order, best
+/// first, each of which can go to the Cellar.
 @MainActor
 public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
     @Published public private(set) var uiModel = WineListUIModel()
@@ -73,27 +73,30 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
         }
         do {
             let page = try await readWineList.execute(photo)
+            guard page.isWineList else {
+                state.pageMessage = uiModel.resources.notWineListText
+                return
+            }
             let before = state.wines.count
             state.add(page.wines)
             state.currency = state.currency ?? page.currency
             state.pagesRead += 1
-            if state.wines.count == before { state.pageMessage = uiModel.resources.noWinesText }
+            guard state.wines.count > before else {
+                state.pageMessage = uiModel.resources.noWinesText
+                return
+            }
+            // Wines read: straight to "What's on the table?", no button between (WINELIST-R03).
+            state.step = .questions
         } catch {
             logger.error("Wine list not read: \(error.localizedDescription, privacy: .public)")
             state.pageMessage = uiModel.resources.readFailedText
         }
     }
 
-    public func useList() {
-        guard state.step == .capture, !state.wines.isEmpty, !state.isReading else { return }
-        state.step = .questions
-    }
-
     public func back() {
         switch state.step {
         case .questions: state.step = .capture
         case .results: state.step = .questions
-        case .ask: state.step = .results
         default: break
         }
     }
@@ -101,6 +104,12 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
     public func toggleDish(_ id: String) {
         guard let dish = MenuDish(rawValue: id) else { return }
         if state.dishes.contains(dish) { state.dishes.remove(dish) } else { state.dishes.insert(dish) }
+    }
+
+    public func toggleType(_ type: String) {
+        guard state.listTypes.contains(type) else { return }
+        // One kind at most: another replaces it, the same one again lets it go.
+        state.type = state.type == type ? nil : type
     }
 
     public func chooseBudget(_ id: String) { state.budget = Double(id) }
@@ -112,25 +121,19 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
 
     public func showPicks() {
         guard state.step == .questions else { return }
+        rank()
+    }
+
+    /// The wines ranked with what is chosen so far, and the screen of the ones to order.
+    private func rank() {
         state.picks = WineListRanking.rank(state.wines, palates: state.palates, dishes: state.dishes,
-                                           recipes: state.recipes, budget: state.budget)
-        state.askedID = nil
+                                           recipes: state.recipes, budget: state.budget,
+                                           types: state.type.map { [$0] } ?? [])
         state.step = .results
     }
 
-    public func ask(_ id: String) {
-        guard state.step == .results, state.picks.contains(where: { $0.id == id }) else { return }
-        state.askedID = id
-        state.step = .ask
-    }
-
-    public func chooseLanguage(_ language: String) {
-        guard let language = WineListLanguage(rawValue: language) else { return }
-        state.language = language
-    }
-
-    public func addToCellar() {
-        guard state.step == .ask, let pick = state.asked else { return }
+    public func addToCellar(_ id: String) {
+        guard state.step == .results, let pick = state.picks.first(where: { $0.id == id }) else { return }
         onAddToCellar(pick.wine.wine)
     }
 

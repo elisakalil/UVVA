@@ -15,13 +15,15 @@ struct CellarResourcesUIModel {
     var noMatchesText = String(localized: "No bottles in your cellar match these filters.", bundle: .module)
     var noteSavedText = String(localized: "Note saved", bundle: .module)
     var bannerTitleText = String(localized: "Every wine you rate moves your map", bundle: .module)
-    var bannerBodyText = String(localized: "Bottles marked Not yet wait in your cellar until you taste them.", bundle: .module)
+    var bannerBodyText = String(localized: "Bottles marked “Not yet” also stay in your cellar, so you can rate them once you taste them.", bundle: .module)
+    var bannerCloseText = String(localized: "Close", bundle: .module)
     var searchHintText = String(localized: "Search by wine, grape, region or producer.", bundle: .module)
     var searchIcon = "magnifyingglass"
     var gridIcon = "square.grid.2x2"
     var listIcon = "line.3.horizontal"
     var chipIcon = "chevron.down"
     var checkIcon = "checkmark"
+    var closeIcon = "xmark"
 
     func tag(_ tag: CellarTag) -> String {
         switch tag {
@@ -85,5 +87,10 @@ struct CellarResourcesUIModel {
 
     func noNotes(_ query: String) -> String {
         String(localized: "No notes for “\(query)”", bundle: .module)
+    }
+
+    /// Over the closest wines, when none holds the search as typed (CELLAR-R12).
+    func closest(_ query: String) -> String {
+        String(localized: "Closest to “\(query)”", bundle: .module)
     }
 }

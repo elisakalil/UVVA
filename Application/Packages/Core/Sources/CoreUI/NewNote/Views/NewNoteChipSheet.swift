@@ -11,12 +11,15 @@ struct NewNoteChipWriting {
 
 /// Chips to add to a field: the suggestions, and a word of one's own (CELLAR-R18a). The word is not looked for
 /// among the suggestions: "Add" checks it, and takes it, offers the word of the list it is close to, or says why
-/// not. Without `writing`, the field is a fixed list, only chosen from. `allowsMany` off keeps one chip at a time.
+/// not. Without `writing`, the field is a fixed list, only chosen from; with a `searchPrompt`, what is typed then
+/// narrows the list instead. `allowsMany` off keeps one chip at a time.
 struct NewNoteChipSheet: View {
     var title: String
     var resources: NewNoteResourcesUIModel
     var existing: [String]
     var writing: NewNoteChipWriting?
+    /// For a fixed list: a search field that narrows it, with this prompt.
+    var searchPrompt: String?
     var allowsMany = true
     /// How an option reads: an aroma or a wood in the phone's language.
     var display: (String) -> String = { $0 }
@@ -36,13 +39,19 @@ struct NewNoteChipSheet: View {
 
     private var typed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// The suggestions not chosen yet; what is typed does not filter them.
-    private var visibleOptions: [String] {
+    /// The suggestions not chosen yet; what is typed filters them only in a fixed list, where it is a search that
+    /// forgives a typo and offers the closest instead of nothing.
+    private var search: FuzzySearch.Results<String> {
         let available = options.filter { option in
             !existing.contains { $0.localizedCaseInsensitiveCompare(option) == .orderedSame }
         }
-        return Array(available.prefix(48))
+        guard writing == nil, searchPrompt != nil, !typed.isEmpty else {
+            return FuzzySearch.Results(items: Array(available.prefix(48)), isApproximate: false)
+        }
+        return FuzzySearch.search(available, query: typed) { [display($0), $0] }
     }
+
+    private var visibleOptions: [String] { search.items }
 
     var body: some View {
         Group {
@@ -99,6 +108,30 @@ struct NewNoteChipSheet: View {
                         .onChange(of: text) { feedback = nil }
                     if let feedback { feedbackView(feedback, kind: writing.kind) }
                 }
+            } else if let searchPrompt {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 13, weight: .light))
+                        .foregroundStyle(UVVAColor.cream84)
+                        .accessibilityHidden(true)
+                    TextField(searchPrompt, text: $text)
+                        .font(UVVAFont.sans(14))
+                        .textFieldStyle(.plain)
+                        .submitLabel(.search)
+                        .autocorrectionDisabled()
+                        .tint(UVVAColor.creamFill)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Capsule().strokeBorder(UVVAColor.creamFill.opacity(0.4), lineWidth: 0.75))
+            }
+
+            // Nothing holds the search as typed: the chips below are the closest.
+            if search.isApproximate {
+                Text(resources.closestText(typed))
+                    .font(UVVAFont.sans(13))
+                    .foregroundStyle(UVVAColor.cream84)
+                    .padding(.bottom, -8)
             }
 
             // "Add" floats over the chips: they scroll on behind it, with no band of their own.

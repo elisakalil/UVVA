@@ -22,6 +22,7 @@ let package = Package(
         .target(name: "Storage", dependencies: ["Core", "Match"]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "MatchTests", dependencies: ["Match", "Core"]),
+        .testTarget(name: "CoreUITests", dependencies: ["CoreUI", "Match", "Core"]),
         .testTarget(name: "StorageTests", dependencies: ["Storage", "Core"])
     ]
 )

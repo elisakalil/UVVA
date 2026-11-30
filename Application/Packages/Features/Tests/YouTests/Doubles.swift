@@ -32,7 +32,6 @@ struct MapsStub: PalateMapRepository {
 struct CatalogStub: CatalogRepository {
     func winesClosest(to map: PalateMap, limit: Int) async throws -> [Wine] { [] }
     func recipes() async throws -> [Recipe] { [] }
-    func glossary() async throws -> [GlossaryTerm] { [] }
     func firstPathModule() async throws -> CourseSummary? {
         CourseSummary(id: "path-01", title: "What Wine Is", lessonCount: 5, minutes: 15)
     }

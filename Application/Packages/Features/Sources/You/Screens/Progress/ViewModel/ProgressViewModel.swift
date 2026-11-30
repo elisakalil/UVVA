@@ -22,5 +22,4 @@ public final class ProgressViewModel: ProgressViewModelProtocol {
         else { coordinator.openLearn() }
     }
 
-    public func openWine(_ id: String) { coordinator.openWine(id) }
 }

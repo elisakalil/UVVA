@@ -1,0 +1,630 @@
+{
+  "Côtes du Rhône": {
+    "pt-BR": {
+      "region": "O vale do rio Ródano, no sudeste da França, de Lyon até Avignon. No norte, encostas íngremes de granito; no sul, planícies quentes cobertas de pedras redondas e varridas pelo mistral, um vento forte e seco que mantém as uvas saudáveis. O sol do sul amadurece bem as uvas, e os tintos saem maduros, macios e com sabor de frutas e ervas. Ganhou o selo em 1937, um dos primeiros da França, como a grande região de tintos do sul.",
+      "grapes": "Todas as uvas vêm do vale do Ródano. Nos vinhos tintos, sobretudo Grenache, com Syrah e Mourvèdre; nos vinhos brancos, Grenache Blanc, Marsanne, Roussanne e Viognier."
+    },
+    "en": {
+      "region": "The Rhône valley, in south-east France, from Lyon to Avignon. In the north, steep granite slopes; in the south, hot plains covered in round stones and swept by the mistral, a strong, dry wind that keeps the grapes healthy. The southern sun ripens the grapes well, and the reds come out ripe, soft, tasting of fruit and herbs. It earned its seal in 1937, one of France's first, as the great red-wine region of the south.",
+      "grapes": "Every grape comes from the Rhône valley. For reds, mostly Grenache, with Syrah and Mourvèdre; for whites, Grenache Blanc, Marsanne, Roussanne and Viognier."
+    }
+  },
+  "Côtes du Rhône Villages": {
+    "pt-BR": {
+      "region": "As melhores vilas do sul do vale do Ródano, com regras mais duras que o Côtes du Rhône simples: menos uva por vinha e uvas mais maduras. Os tintos saem mais encorpados e concentrados, com sabor de frutas pretas e ervas.",
+      "grapes": "Sobretudo Grenache, com Syrah e Mourvèdre, todas das vilas."
+    },
+    "en": {
+      "region": "The best villages of the southern Rhône valley, with stricter rules than plain Côtes du Rhône: fewer grapes per vine and riper grapes. The reds come out fuller and more concentrated, tasting of black fruit and herbs.",
+      "grapes": "Mostly Grenache, with Syrah and Mourvèdre, all from the villages."
+    }
+  },
+  "Côtes-du-Rhône-Villages 'Plan de Dieu'": {
+    "aliases": ["Plan de Dieu"],
+    "pt-BR": {
+      "region": "Um planalto plano e pedregoso no sul do vale do Ródano, coberto de pedras redondas que guardam o calor do dia. A Grenache amadurece muito bem e dá tintos encorpados e maduros. Ganhou o direito de pôr o nome no rótulo em 2005.",
+      "grapes": "Sobretudo Grenache, com Syrah e Mourvèdre, todas do Plan de Dieu."
+    },
+    "en": {
+      "region": "A flat, stony plateau in the southern Rhône, covered in round stones that hold the day's heat. Grenache ripens very well and gives full, ripe reds. It won the right to put its name on the label in 2005.",
+      "grapes": "Mostly Grenache, with Syrah and Mourvèdre, all from the Plan de Dieu."
+    }
+  },
+  "Laudun": {
+    "pt-BR": {
+      "region": "Uma vila do sul do vale do Ródano, na margem direita do rio, com direito a pôr o nome no rótulo. É conhecida pelos brancos frescos, raros na região, e por tintos de Grenache equilibrados.",
+      "grapes": "Grenache, Syrah e Mourvèdre nos vinhos tintos; Clairette, Roussanne e Viognier nos vinhos brancos."
+    },
+    "en": {
+      "region": "A village in the southern Rhône, on the river's right bank, entitled to put its name on the label. It is known for fresh whites, rare in the region, and balanced Grenache reds.",
+      "grapes": "Grenache, Syrah and Mourvèdre for reds; Clairette, Roussanne and Viognier for whites."
+    }
+  },
+  "Châteauneuf-du-Pape": {
+    "pt-BR": {
+      "region": "Uma vila no sul do vale do Ródano onde os papas, quando viviam em Avignon no século 14, construíram o seu castelo de verão. As vinhas são cobertas de pedras redondas que o rio trouxe dos Alpes: elas guardam o calor do dia e o devolvem às uvas à noite, e a Grenache amadurece por completo. O vinho sai potente, quente e com sabor de frutas maduras e ervas. Ganhou o selo porque foi aqui que, em 1923, os produtores escreveram as primeiras regras de origem da França, que serviram de modelo ao sistema de denominações do país.",
+      "grapes": "Mais de dez uvas são permitidas, todas de Châteauneuf; a principal é a Grenache, com Syrah e Mourvèdre."
+    },
+    "en": {
+      "region": "A village in the southern Rhône where the popes, while living in Avignon in the 14th century, built their summer castle. The vineyards are covered in round stones the river brought down from the Alps: they hold the day's heat and give it back to the grapes at night, and Grenache ripens fully. The wine comes out powerful, warm and tasting of ripe fruit and herbs. It earned its seal because it was here, in 1923, that growers wrote France's first rules of origin, which became the model for the country's appellation system.",
+      "grapes": "More than ten grapes are allowed, all from Châteauneuf; the main one is Grenache, with Syrah and Mourvèdre."
+    }
+  },
+  "Gigondas": {
+    "pt-BR": {
+      "region": "Uma vila no sul do vale do Ródano, ao pé dos Dentelles de Montmirail, picos de calcário recortados como renda. As vinhas sobem pelas encostas, onde o ar é mais fresco, e a Grenache dá tintos potentes mas frescos. Ganhou o selo próprio em 1971, o primeiro do sul do Ródano depois de Châteauneuf-du-Pape.",
+      "grapes": "Sobretudo Grenache, com Syrah e Mourvèdre, todas de Gigondas."
+    },
+    "en": {
+      "region": "A village in the southern Rhône at the foot of the Dentelles de Montmirail, limestone peaks jagged like lace. The vines climb the slopes, where the air is cooler, and Grenache makes powerful yet fresh reds. It got its own seal in 1971, the first in the southern Rhône after Châteauneuf-du-Pape.",
+      "grapes": "Mostly Grenache, with Syrah and Mourvèdre, all from Gigondas."
+    }
+  },
+  "Vacqueyras": {
+    "pt-BR": {
+      "region": "Uma vila vizinha de Gigondas, no sul do vale do Ródano, em terraços de pedras na planície. Os tintos de Grenache saem encorpados, com sabor de frutas pretas e ervas, por um preço menor que o de Châteauneuf.",
+      "grapes": "Sobretudo Grenache, com Syrah e Mourvèdre, todas de Vacqueyras."
+    },
+    "en": {
+      "region": "A village next to Gigondas, in the southern Rhône, on stony terraces on the plain. Its Grenache reds come out full, tasting of black fruit and herbs, for less than Châteauneuf.",
+      "grapes": "Mostly Grenache, with Syrah and Mourvèdre, all from Vacqueyras."
+    }
+  },
+  "Lirac": {
+    "pt-BR": {
+      "region": "Uma área na margem direita do Ródano, em frente a Châteauneuf-du-Pape, com as mesmas pedras redondas no chão. Os tintos saem parecidos com os do vizinho famoso, por bem menos.",
+      "grapes": "Grenache, Syrah e Mourvèdre nos vinhos tintos; Grenache Blanc e Clairette nos vinhos brancos."
+    },
+    "en": {
+      "region": "An area on the right bank of the Rhône, opposite Châteauneuf-du-Pape, with the same round stones on the ground. Its reds come out much like its famous neighbour's for far less.",
+      "grapes": "Grenache, Syrah and Mourvèdre for reds; Grenache Blanc and Clairette for whites."
+    }
+  },
+  "Tavel": {
+    "pt-BR": {
+      "region": "Uma vila no sul do vale do Ródano que só faz rosado, a única denominação da França assim. O rosado de Tavel é escuro, encorpado e seco, mais parecido com um tinto leve que com os rosados claros da Provence. Ganhou o selo por esse rosado, chamado de “rei dos rosados”.",
+      "grapes": "Sobretudo Grenache, com Cinsault e outras, todas de Tavel."
+    },
+    "en": {
+      "region": "A village in the southern Rhône that makes only rosé, the only appellation in France like it. Tavel rosé is dark, full and dry, closer to a light red than to Provence's pale rosés. It earned its seal for that rosé, called “the king of rosés”.",
+      "grapes": "Mostly Grenache, with Cinsault and others, all from Tavel."
+    }
+  },
+  "Ventoux": {
+    "aliases": ["Côtes du Ventoux"],
+    "pt-BR": {
+      "region": "As encostas do Mont Ventoux, a montanha mais alta da Provence, no sul do vale do Ródano. A altitude dá noites frescas, e os vinhos saem mais leves e frescos que os do resto do sul do Ródano, por um ótimo preço.",
+      "grapes": "Grenache, Syrah, Cinsault e Carignan, todas do Ventoux."
+    },
+    "en": {
+      "region": "The slopes of Mont Ventoux, the highest mountain in Provence, in the southern Rhône. The altitude gives cool nights, and the wines come out lighter and fresher than the rest of the southern Rhône's, at a great price.",
+      "grapes": "Grenache, Syrah, Cinsault and Carignan, all from the Ventoux."
+    }
+  },
+  "Luberon": {
+    "pt-BR": {
+      "region": "As montanhas do Luberon, um parque natural na Provence, mais altas e frescas que o vale do Ródano. O ar fresco dá vinhos leves e equilibrados, sobretudo brancos e rosados.",
+      "grapes": "Grenache, Syrah e Cinsault nos vinhos tintos e rosados; Grenache Blanc, Vermentino e Roussanne nos vinhos brancos."
+    },
+    "en": {
+      "region": "The Luberon mountains, a nature park in Provence, higher and cooler than the Rhône valley. The cool air gives light, balanced wines, mostly whites and rosés.",
+      "grapes": "Grenache, Syrah and Cinsault for reds and rosés; Grenache Blanc, Vermentino and Roussanne for whites."
+    }
+  },
+  "Costières de Nîmes": {
+    "pt-BR": {
+      "region": "Colinas cobertas de pedras redondas, como as de Châteauneuf-du-Pape, perto de Nîmes e da Camargue. As pedras guardam o calor e a brisa do Mediterrâneo refresca as noites, e os tintos saem maduros e frescos, por um ótimo preço.",
+      "grapes": "Grenache, Syrah e Mourvèdre nos vinhos tintos; Grenache Blanc, Roussanne e Marsanne nos vinhos brancos."
+    },
+    "en": {
+      "region": "Hills covered in round stones, like Châteauneuf-du-Pape's, near Nîmes and the Camargue. The stones hold the heat and the Mediterranean breeze cools the nights, and the reds come out ripe and fresh at a great price.",
+      "grapes": "Grenache, Syrah and Mourvèdre for reds; Grenache Blanc, Roussanne and Marsanne for whites."
+    }
+  },
+  "Hermitage": {
+    "pt-BR": {
+      "region": "Uma colina de granito virada para o sul sobre o rio Ródano, com uma pequena capela no topo, construída, diz a lenda, por um cavaleiro que voltou das Cruzadas e virou eremita ali. O sol bate em cheio na encosta, e a Syrah dá um dos tintos mais potentes e longevos da França. Ganhou o selo porque, no século 19, era tão valioso que se misturava aos grandes Bordeaux para lhes dar força.",
+      "grapes": "Syrah nos vinhos tintos; Marsanne e Roussanne nos vinhos brancos. Todas da colina."
+    },
+    "en": {
+      "region": "A south-facing granite hill above the Rhône, with a small chapel on top built, legend says, by a knight who came back from the Crusades and became a hermit there. The sun hits the slope full on, and Syrah makes one of France's most powerful, long-lived reds. It earned its seal because in the 19th century it was so prized that it was blended into great Bordeaux to give them strength.",
+      "grapes": "Syrah for reds; Marsanne and Roussanne for whites. All from the hill."
+    }
+  },
+  "Crozes-Hermitage": {
+    "pt-BR": {
+      "region": "As terras em volta da colina de Hermitage, no norte do vale do Ródano, a maior denominação da região. A Syrah dá tintos frescos, com sabor de frutas pretas e pimenta, no estilo de Hermitage, por um preço bem menor.",
+      "grapes": "Syrah nos vinhos tintos; Marsanne e Roussanne nos vinhos brancos. Todas de Crozes."
+    },
+    "en": {
+      "region": "The land around the hill of Hermitage, in the northern Rhône, the region's largest appellation. Syrah gives fresh reds tasting of black fruit and pepper, in the Hermitage style, for much less.",
+      "grapes": "Syrah for reds; Marsanne and Roussanne for whites. All from Crozes."
+    }
+  },
+  "Saint-Joseph": {
+    "pt-BR": {
+      "region": "Uma faixa longa de encostas de granito na margem direita do rio Ródano, no norte do vale. As encostas íngremes dão à Syrah tintos frescos e elegantes, com sabor de frutas pretas e pimenta.",
+      "grapes": "Syrah nos vinhos tintos; Marsanne e Roussanne nos vinhos brancos. Todas de Saint-Joseph."
+    },
+    "en": {
+      "region": "A long strip of granite slopes on the right bank of the Rhône, in the northern valley. The steep slopes give Syrah fresh, elegant reds tasting of black fruit and pepper.",
+      "grapes": "Syrah for reds; Marsanne and Roussanne for whites. All from Saint-Joseph."
+    }
+  },
+  "Cornas": {
+    "pt-BR": {
+      "region": "Um anfiteatro de granito no norte do vale do Ródano, abrigado do vento e virado para o sol. O nome viria de uma palavra celta para “terra queimada”, pelo calor. A Syrah dá aqui tintos escuros, potentes e selvagens, que precisam de anos na garrafa. Ganhou o selo pela força única desses vinhos.",
+      "grapes": "Só Syrah, toda de Cornas."
+    },
+    "en": {
+      "region": "A granite amphitheatre in the northern Rhône, sheltered from the wind and facing the sun. The name is said to come from a Celtic word for “scorched earth”, for the heat. Syrah makes dark, powerful, wild reds here that need years in bottle. It earned its seal for the unique strength of those wines.",
+      "grapes": "Only Syrah, all from Cornas."
+    }
+  },
+  "Clairette de Die Méthode Dioise Ancestrale": {
+    "aliases": ["Clairette de Die"],
+    "pt-BR": {
+      "region": "Um vale nos pés dos Alpes, perto de Die, no leste do vale do Ródano. Faz um espumante pelo método mais antigo: o vinho é engarrafado antes de terminar a fermentação, sem açúcar adicionado, e as bolhas nascem do próprio açúcar da uva. Sai doce, leve, com pouco álcool e muito aroma de uva e flores.",
+      "grapes": "Sobretudo Muscat, com Clairette, todas de Die."
+    },
+    "en": {
+      "region": "A valley at the foot of the Alps, near Die, east of the Rhône valley. It makes sparkling wine by the oldest method: the wine is bottled before fermentation ends, with no sugar added, and the bubbles come from the grape's own sugar. It comes out sweet, light, low in alcohol and full of grape and flower aromas.",
+      "grapes": "Mostly Muscat, with Clairette, all from Die."
+    }
+  },
+  "Vaucluse": {
+    "aliases": ["de Vaucluse IGP", "Vin de Pays de Vaucluse"],
+    "pt-BR": {
+      "from": "do Vaucluse",
+      "region": "O departamento do sul do vale do Ródano, do Mont Ventoux a Avignon. O sol forte e o mistral, um vento seco que mantém as uvas saudáveis, dão vinhos maduros e frutados.",
+      "grapes": "Grenache, Syrah, Cinsault, Merlot e Viognier."
+    },
+    "en": {
+      "from": "from the Vaucluse",
+      "region": "The department of the southern Rhône, from Mont Ventoux to Avignon. Strong sun and the mistral, a dry wind that keeps the grapes healthy, give ripe, fruity wines.",
+      "grapes": "Grenache, Syrah, Cinsault, Merlot and Viognier."
+    }
+  },
+  "Ardèche": {
+    "aliases": ["Coteaux de l'Ardèche"],
+    "pt-BR": {
+      "from": "da Ardèche",
+      "region": "Planaltos de calcário na margem direita do Ródano, mais frescos que o vale. O frescor faz daqui um bom lugar para brancos: um grande produtor da Borgonha faz Chardonnay aqui há décadas.",
+      "grapes": "Chardonnay, Viognier, Syrah, Grenache e Gamay."
+    },
+    "en": {
+      "from": "from the Ardèche",
+      "region": "Limestone plateaus on the right bank of the Rhône, cooler than the valley. The freshness makes it good white-wine country: a major Burgundy house has made Chardonnay here for decades.",
+      "grapes": "Chardonnay, Viognier, Syrah, Grenache and Gamay."
+    }
+  },
+  "Gard": {
+    "pt-BR": {
+      "from": "do Gard",
+      "region": "O departamento entre o vale do Ródano e o Languedoc, em volta de Nîmes. O sol do sul e o vento seco dão uvas maduras e saudáveis, e os vinhos saem maduros e frutados.",
+      "grapes": "Grenache, Syrah, Merlot, Cabernet e Chardonnay."
+    },
+    "en": {
+      "from": "from the Gard",
+      "region": "The department between the Rhône valley and Languedoc, around Nîmes. Southern sun and dry wind give ripe, healthy grapes, and the wines come out ripe and fruity.",
+      "grapes": "Grenache, Syrah, Merlot, Cabernet and Chardonnay."
+    }
+  },
+  "des Cévennes IGP": {
+    "aliases": ["Cévennes", "Vin de Pays des Cévennes"],
+    "pt-BR": {
+      "from": "das Cévennes",
+      "region": "Os pés das montanhas das Cévennes, no sul da França. O ar que desce das montanhas deixa as noites mais frescas que na planície, e os vinhos saem frescos e frutados.",
+      "grapes": "Syrah, Grenache, Merlot, Chardonnay e Viognier."
+    },
+    "en": {
+      "from": "from the Cévennes",
+      "region": "The foothills of the Cévennes mountains, in southern France. Air coming down from the mountains makes the nights cooler than on the plain, and the wines come out fresh and fruity.",
+      "grapes": "Syrah, Grenache, Merlot, Chardonnay and Viognier."
+    }
+  },
+  "Côtes de Provence": {
+    "pt-BR": {
+      "region": "A Provence, no sudeste da França, entre os Alpes e o Mediterrâneo. É a região de vinho mais antiga do país: os gregos plantaram videiras aqui há 2.600 anos. O sol forte amadurece as uvas, e o mistral, um vento seco, as mantém saudáveis. É a capital mundial do rosado: quase todo vinho daqui é rosado, claro, seco e fresco. Ganhou o selo por esse rosado, que virou referência no mundo.",
+      "grapes": "Todas as uvas vêm da Provence: Grenache, Cinsault, Syrah, Mourvèdre e Tibouren nos vinhos rosados e tintos; Rolle (Vermentino) nos vinhos brancos."
+    },
+    "en": {
+      "region": "Provence, in south-east France, between the Alps and the Mediterranean. It is the country's oldest wine region: the Greeks planted vines here 2,600 years ago. Strong sun ripens the grapes, and the mistral, a dry wind, keeps them healthy. It is the world capital of rosé: almost every wine here is a pale, dry, fresh rosé. It earned its seal for that rosé, which became the world's benchmark.",
+      "grapes": "Every grape comes from Provence: Grenache, Cinsault, Syrah, Mourvèdre and Tibouren for rosés and reds; Rolle (Vermentino) for whites."
+    }
+  },
+  "Provence": {
+    "pt-BR": {
+      "region": "O sudeste da França, entre os Alpes e o Mediterrâneo, a região de vinho mais antiga do país, plantada pelos gregos há 2.600 anos. O sol e o mistral, um vento seco, dão uvas maduras e saudáveis, e a região é a capital mundial do rosado claro e seco.",
+      "grapes": "Grenache, Cinsault, Syrah, Mourvèdre e Rolle (Vermentino)."
+    },
+    "en": {
+      "region": "South-east France, between the Alps and the Mediterranean, the country's oldest wine region, planted by the Greeks 2,600 years ago. Sun and the mistral, a dry wind, give ripe, healthy grapes, and the region is the world capital of pale, dry rosé.",
+      "grapes": "Grenache, Cinsault, Syrah, Mourvèdre and Rolle (Vermentino)."
+    }
+  },
+  "Côtes de Provence Sainte-Victoire": {
+    "pt-BR": {
+      "region": "Os pés da montanha Sainte-Victoire, perto de Aix, que o pintor Cézanne pintou dezenas de vezes. A montanha protege as vinhas e dá noites frescas, e os rosados saem mais finos e frescos que o normal na Provence.",
+      "grapes": "Grenache, Cinsault e Syrah, todas da área."
+    },
+    "en": {
+      "region": "The foot of Mont Sainte-Victoire, near Aix, which the painter Cézanne painted dozens of times. The mountain shelters the vines and brings cool nights, and the rosés come out finer and fresher than usual in Provence.",
+      "grapes": "Grenache, Cinsault and Syrah, all from the area."
+    }
+  },
+  "Côtes de Provence La Londe": {
+    "pt-BR": {
+      "region": "Encostas de xisto junto ao mar, perto de Hyères, na Provence. A brisa do Mediterrâneo refresca as vinhas, e os rosados saem finos e minerais, entre os melhores da região.",
+      "grapes": "Grenache, Cinsault e Syrah nos vinhos rosados; Rolle (Vermentino) nos vinhos brancos."
+    },
+    "en": {
+      "region": "Schist slopes by the sea near Hyères, in Provence. The Mediterranean breeze cools the vines, and the rosés come out fine and mineral, among the region's best.",
+      "grapes": "Grenache, Cinsault and Syrah for rosés; Rolle (Vermentino) for whites."
+    }
+  },
+  "Coteaux d'Aix-en-Provence": {
+    "pt-BR": {
+      "region": "As colinas em volta de Aix-en-Provence, no oeste da Provence, varridas pelo mistral, um vento seco que mantém as uvas saudáveis. Faz rosados frescos e tintos que misturam uvas do sul com Cabernet.",
+      "grapes": "Grenache, Cinsault, Syrah, Counoise e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The hills around Aix-en-Provence, in western Provence, swept by the mistral, a dry wind that keeps the grapes healthy. It makes fresh rosés and reds that blend southern grapes with Cabernet.",
+      "grapes": "Grenache, Cinsault, Syrah, Counoise and Cabernet Sauvignon."
+    }
+  },
+  "Les Baux de Provence": {
+    "pt-BR": {
+      "region": "Os pés das montanhas Alpilles, na Provence, em volta de uma vila medieval no alto das rochas. O vento seco quase elimina as doenças, e por isso quase todos os produtores daqui são orgânicos. Os tintos saem encorpados, com sabor de ervas.",
+      "grapes": "Grenache, Syrah, Mourvèdre, Cinsault e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The foot of the Alpilles mountains, in Provence, around a medieval village perched on the rocks. The dry wind almost rules out disease, so nearly every producer here is organic. The reds come out full, tasting of herbs.",
+      "grapes": "Grenache, Syrah, Mourvèdre, Cinsault and Cabernet Sauvignon."
+    }
+  },
+  "Bandol": {
+    "pt-BR": {
+      "region": "Encostas em degraus viradas para o Mediterrâneo, perto de Toulon, num anfiteatro de colinas que guarda o calor. É o único lugar da França onde a Mourvèdre, uma uva que precisa de muito sol, amadurece por completo. O tinto sai escuro, firme e com sabor de ervas e couro, e dura décadas. Ganhou o selo por ser a terra da Mourvèdre.",
+      "grapes": "No vinho tinto, pelo menos metade de Mourvèdre, com Grenache e Cinsault, todas de Bandol.",
+      "method": "O tinto precisa passar pelo menos 18 meses em barril de madeira antes de ser vendido."
+    },
+    "en": {
+      "region": "Terraced slopes facing the Mediterranean, near Toulon, in an amphitheatre of hills that traps the heat. It is the one place in France where Mourvèdre, a grape that needs a lot of sun, ripens fully. The red comes out dark, firm and tasting of herbs and leather, and lasts decades. It earned its seal as the home of Mourvèdre.",
+      "grapes": "For the red, at least half Mourvèdre, with Grenache and Cinsault, all from Bandol.",
+      "method": "The red must spend at least 18 months in wooden barrels before it is sold."
+    }
+  },
+  "Palette": {
+    "pt-BR": {
+      "region": "Uma denominação minúscula perto de Aix-en-Provence, em encostas de calcário cercadas de pinheiros. Os vinhos, sobretudo de uma vinícola antiga, envelhecem anos em barris e saem complexos, com sabor de ervas e pinho, raros na Provence.",
+      "grapes": "Mourvèdre, Grenache e Cinsault nos vinhos tintos; Clairette nos vinhos brancos."
+    },
+    "en": {
+      "region": "A tiny appellation near Aix-en-Provence, on limestone slopes ringed by pines. Its wines, mostly from one old estate, age for years in barrels and come out complex, tasting of herbs and pine, rare in Provence.",
+      "grapes": "Mourvèdre, Grenache and Cinsault for reds; Clairette for whites."
+    }
+  },
+  "Coteaux Varois en Provence": {
+    "aliases": ["Coteaux Varois"],
+    "pt-BR": {
+      "region": "O centro da Provence, em volta de Brignoles, mais alto e mais fresco que o litoral. As noites frias dão rosados frescos e tintos leves.",
+      "grapes": "Grenache, Cinsault, Syrah e Mourvèdre, todas da área."
+    },
+    "en": {
+      "region": "The heart of Provence, around Brignoles, higher and cooler than the coast. Cold nights give fresh rosés and light reds.",
+      "grapes": "Grenache, Cinsault, Syrah and Mourvèdre, all from the area."
+    }
+  },
+  "Var": {
+    "pt-BR": {
+      "from": "do Var",
+      "region": "O departamento do Var, na Provence, entre os Alpes e o Mediterrâneo. O sol e o mistral, um vento seco, dão uvas maduras e saudáveis, e a região faz sobretudo rosados claros e frescos.",
+      "grapes": "Grenache, Cinsault, Syrah e Rolle (Vermentino)."
+    },
+    "en": {
+      "from": "from the Var",
+      "region": "The Var department, in Provence, between the Alps and the Mediterranean. Sun and the mistral, a dry wind, give ripe, healthy grapes, and it makes mostly pale, fresh rosés.",
+      "grapes": "Grenache, Cinsault, Syrah and Rolle (Vermentino)."
+    }
+  },
+  "Patrimonio": {
+    "pt-BR": {
+      "region": "Encostas de calcário no norte da Córsega, junto ao mar, perto do Cap Corse. O sol da ilha e a brisa do mar dão tintos firmes de Nielluccio, parente da Sangiovese, e brancos de Vermentinu com sabor de ervas. Ganhou o selo em 1968, a primeira denominação da Córsega.",
+      "grapes": "Nielluccio nos vinhos tintos e Vermentinu nos vinhos brancos, todas de Patrimonio."
+    },
+    "en": {
+      "region": "Limestone slopes in northern Corsica, by the sea near Cap Corse. Island sun and sea breeze give firm reds from Nielluccio, a relative of Sangiovese, and Vermentinu whites tasting of herbs. It earned its seal in 1968, Corsica's first appellation.",
+      "grapes": "Nielluccio for reds and Vermentinu for whites, all from Patrimonio."
+    }
+  },
+  "Languedoc-Roussillon": {
+    "aliases": ["Languedoc"],
+    "pt-BR": {
+      "region": "O grande arco do sul da França, do rio Ródano até a Espanha, a maior região de vinhas do país. Sol forte, pouca chuva e colinas cobertas de ervas selvagens, a garrigue, que se sentem no vinho. Por séculos fez vinho barato em grande quantidade; desde os anos 1980, produtores novos recuperaram as vinhas velhas das colinas e mudaram a fama da região.",
+      "grapes": "Grenache, Syrah, Carignan, Mourvèdre e Cinsault nos vinhos tintos; Grenache Blanc, Picpoul e Rolle nos vinhos brancos."
+    },
+    "en": {
+      "region": "The great arc of southern France, from the Rhône to Spain, the country's largest vineyard region. Strong sun, little rain and hills covered in wild herbs, the garrigue, which you can taste in the wine. For centuries it made cheap wine in bulk; since the 1980s new producers have revived the old hillside vineyards and changed the region's reputation.",
+      "grapes": "Grenache, Syrah, Carignan, Mourvèdre and Cinsault for reds; Grenache Blanc, Picpoul and Rolle for whites."
+    }
+  },
+  "Coteaux du Languedoc": {
+    "pt-BR": {
+      "region": "As colinas do Languedoc, no sul da França, entre o mar e as montanhas, com chão de calcário e xisto e cobertas de ervas selvagens. As colinas dão uvas mais concentradas que a planície, e os tintos saem maduros e com sabor de ervas.",
+      "grapes": "Grenache, Syrah, Mourvèdre e Carignan, todas das colinas."
+    },
+    "en": {
+      "region": "The hills of Languedoc, in southern France, between the sea and the mountains, on limestone and schist and covered in wild herbs. The hills give more concentrated grapes than the plain, and the reds come out ripe and herby.",
+      "grapes": "Grenache, Syrah, Mourvèdre and Carignan, all from the hills."
+    }
+  },
+  "Coteaux du Languedoc Pic Saint Loup": {
+    "aliases": ["Pic Saint Loup"],
+    "pt-BR": {
+      "region": "Os pés do Pic Saint-Loup, um pico de calcário ao norte de Montpellier, a parte mais fresca e chuvosa do Languedoc. As noites frias dão à Syrah tintos frescos e elegantes. Ganhou denominação própria em 2017 por esse frescor.",
+      "grapes": "Syrah, Grenache e Mourvèdre, todas do Pic Saint-Loup."
+    },
+    "en": {
+      "region": "The foot of the Pic Saint-Loup, a limestone peak north of Montpellier, the coolest, wettest part of Languedoc. Cold nights give Syrah fresh, elegant reds. It got its own appellation in 2017 for that freshness.",
+      "grapes": "Syrah, Grenache and Mourvèdre, all from the Pic Saint-Loup."
+    }
+  },
+  "Terrasses du Larzac": {
+    "pt-BR": {
+      "region": "As encostas abaixo do planalto do Larzac, no Languedoc. De noite, o ar frio desce do planalto, e a diferença de temperatura entre o dia e a noite é das maiores do sul da França. As uvas amadurecem sem perder frescor, e os tintos saem intensos e frescos. Ganhou denominação própria em 2014.",
+      "grapes": "Syrah, Grenache, Mourvèdre e Carignan, todas da área."
+    },
+    "en": {
+      "region": "The slopes below the Larzac plateau, in Languedoc. At night cold air drains down from the plateau, and the gap between day and night temperatures is among the widest in southern France. The grapes ripen without losing freshness, and the reds come out intense and fresh. It got its own appellation in 2014.",
+      "grapes": "Syrah, Grenache, Mourvèdre and Carignan, all from the area."
+    }
+  },
+  "Saint-Drézéry": {
+    "pt-BR": {
+      "region": "Uma vila minúscula perto de Montpellier, no Languedoc, com colinas de pedras e argila. Faz tintos maduros de Syrah e Grenache.",
+      "grapes": "Syrah, Grenache e Mourvèdre, todas da vila."
+    },
+    "en": {
+      "region": "A tiny village near Montpellier, in Languedoc, with stony clay hills. It makes ripe Syrah and Grenache reds.",
+      "grapes": "Syrah, Grenache and Mourvèdre, all from the village."
+    }
+  },
+  "Faugères": {
+    "pt-BR": {
+      "region": "Colinas de xisto no norte do Languedoc, ao pé das montanhas. O xisto, pobre, faz as videiras darem pouca uva, e os tintos saem concentrados, macios e com sabor de ervas.",
+      "grapes": "Syrah, Grenache, Mourvèdre e Carignan, todas de Faugères."
+    },
+    "en": {
+      "region": "Schist hills in northern Languedoc, at the foot of the mountains. The poor schist makes the vines give few grapes, and the reds come out concentrated, soft and herby.",
+      "grapes": "Syrah, Grenache, Mourvèdre and Carignan, all from Faugères."
+    }
+  },
+  "Picpoul de Pinet": {
+    "pt-BR": {
+      "region": "As margens da lagoa de Thau, no Languedoc, cheia de criações de ostras. A brisa do mar refresca as vinhas, e a Picpoul, cujo nome quer dizer “pica-lábios” por causa da acidez, dá um branco seco, fresco e salgado, feito para as ostras da lagoa.",
+      "grapes": "Só Picpoul, toda de Pinet."
+    },
+    "en": {
+      "region": "The shores of the Thau lagoon, in Languedoc, full of oyster beds. The sea breeze cools the vines, and Picpoul, whose name means “lip-stinger” for its acidity, gives a dry, fresh, salty white made for the lagoon's oysters.",
+      "grapes": "Only Picpoul, all from Pinet."
+    }
+  },
+  "Corbières": {
+    "pt-BR": {
+      "region": "Colinas selvagens e secas no sul do Languedoc, entre Narbonne e os Pirineus, com castelos em ruínas no alto das rochas. Muitas videiras velhas de Carignan dão pouca uva, e os tintos saem encorpados e com sabor de ervas da garrigue.",
+      "grapes": "Carignan, Grenache, Syrah e Mourvèdre, todas de Corbières."
+    },
+    "en": {
+      "region": "Wild, dry hills in southern Languedoc, between Narbonne and the Pyrenees, with ruined castles on the rocks. Many old Carignan vines give few grapes, and the reds come out full and tasting of garrigue herbs.",
+      "grapes": "Carignan, Grenache, Syrah and Mourvèdre, all from Corbières."
+    }
+  },
+  "Corbières Boutenac": {
+    "pt-BR": {
+      "region": "As melhores colinas de Corbières, em volta da vila de Boutenac, com denominação própria. Aqui as videiras velhas de Carignan dão tintos mais profundos e finos que o normal.",
+      "grapes": "Sobretudo Carignan, com Grenache, Syrah e Mourvèdre, todas de Boutenac."
+    },
+    "en": {
+      "region": "Corbières's best hills, around the village of Boutenac, with an appellation of their own. Here old Carignan vines give deeper, finer reds than usual.",
+      "grapes": "Mostly Carignan, with Grenache, Syrah and Mourvèdre, all from Boutenac."
+    }
+  },
+  "Fitou": {
+    "pt-BR": {
+      "region": "Duas áreas no sul do Languedoc, uma junto ao mar e outra nas colinas, perto da Espanha. Ganhou o selo em 1948, a primeira denominação de tintos do Languedoc. Os tintos saem encorpados e maduros, de Carignan e Grenache.",
+      "grapes": "Carignan, Grenache, Syrah e Mourvèdre, todas de Fitou."
+    },
+    "en": {
+      "region": "Two areas in southern Languedoc, one by the sea and one in the hills, near Spain. It earned its seal in 1948, Languedoc's first red-wine appellation. The reds come out full and ripe, from Carignan and Grenache.",
+      "grapes": "Carignan, Grenache, Syrah and Mourvèdre, all from Fitou."
+    }
+  },
+  "Minervois": {
+    "pt-BR": {
+      "region": "Encostas viradas para o sul no pé da Montanha Negra, no Languedoc, em volta da vila medieval de Minerve. O calor e o chão pobre dão tintos maduros, com sabor de frutas pretas e ervas.",
+      "grapes": "Syrah, Grenache, Mourvèdre e Carignan, todas do Minervois."
+    },
+    "en": {
+      "region": "South-facing slopes at the foot of the Montagne Noire, in Languedoc, around the medieval village of Minerve. Heat and poor soil give ripe reds tasting of black fruit and herbs.",
+      "grapes": "Syrah, Grenache, Mourvèdre and Carignan, all from the Minervois."
+    }
+  },
+  "Minervois La Livinière": {
+    "pt-BR": {
+      "region": "As melhores encostas de calcário do Minervois, protegidas pela Montanha Negra. Em 1999 foi a primeira área do Languedoc a ganhar nome próprio dentro de uma denominação, pela qualidade dos tintos: concentrados, frescos e capazes de envelhecer.",
+      "grapes": "Syrah, Grenache e Mourvèdre, todas de La Livinière."
+    },
+    "en": {
+      "region": "The Minervois's best limestone slopes, sheltered by the Montagne Noire. In 1999 it became the first area in Languedoc to get its own name within an appellation, for the quality of its reds: concentrated, fresh and able to age.",
+      "grapes": "Syrah, Grenache and Mourvèdre, all from La Livinière."
+    }
+  },
+  "Muscat de Saint-Jean de Minervois": {
+    "pt-BR": {
+      "region": "Um planalto de calcário alto e isolado no Minervois, no Languedoc. A altitude guarda o frescor da Muscat, e o vinho é doce e fortificado: o produtor junta aguardente de uva no meio da fermentação, o que para as leveduras e guarda o açúcar. Sai perfumado, com aroma de flores e frutas cítricas, mais fresco que outros Muscats do sul.",
+      "grapes": "Só Muscat à Petits Grains, toda da vila."
+    },
+    "en": {
+      "region": "A high, isolated limestone plateau in the Minervois, in Languedoc. The altitude keeps Muscat fresh, and the wine is sweet and fortified: grape brandy is added halfway through fermentation, which stops the yeasts and keeps the sugar. It comes out fragrant, smelling of flowers and citrus, fresher than other southern Muscats.",
+      "grapes": "Only Muscat à Petits Grains, all from the village."
+    }
+  },
+  "Limoux": {
+    "pt-BR": {
+      "region": "Colinas altas e frescas no sudoeste do Languedoc, ao pé dos Pirineus, onde o ar do Atlântico refresca as vinhas. Diz a história que foi aqui, num mosteiro, em 1531, que se fez o primeiro espumante do mundo, antes da Champagne. O frescor também dá brancos secos de Chardonnay muito finos.",
+      "grapes": "Mauzac, Chardonnay e Chenin Blanc, todas de Limoux."
+    },
+    "en": {
+      "region": "High, cool hills in south-west Languedoc, at the foot of the Pyrenees, where Atlantic air cools the vines. The story goes that it was here, in a monastery in 1531, that the world's first sparkling wine was made, before Champagne. The freshness also gives very fine dry Chardonnay whites.",
+      "grapes": "Mauzac, Chardonnay and Chenin Blanc, all from Limoux."
+    }
+  },
+  "Crémant de Limoux": {
+    "aliases": ["Blanquette de Limoux"],
+    "pt-BR": {
+      "region": "O espumante de Limoux, colinas frescas ao pé dos Pirineus, que diz ser o berço do primeiro espumante do mundo, em 1531. É feito como na Champagne: a segunda fermentação acontece dentro da garrafa. Sai fresco e fino, por um ótimo preço.",
+      "grapes": "Chardonnay, Chenin Blanc, Mauzac e Pinot Noir, todas de Limoux.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "The sparkling wine of Limoux, cool hills at the foot of the Pyrenees that claim to be the birthplace of the world's first sparkling wine, in 1531. It is made as in Champagne: the second fermentation happens inside the bottle. It comes out fresh and fine at a great price.",
+      "grapes": "Chardonnay, Chenin Blanc, Mauzac and Pinot Noir, all from Limoux.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months. The grapes are picked by hand."
+    }
+  },
+  "Pays d'Oc": {
+    "aliases": ["d'Oc IGP", "Vin de Pays d'Oc", "Oc"],
+    "pt-BR": {
+      "from": "do Pays d'Oc",
+      "region": "Todo o sul da França, do Ródano à Espanha, a terra onde se falava a língua de “oc”. O sol é garantido todo ano, e as uvas amadurecem sempre. Muitos vinhos daqui são de uma só uva, como Chardonnay ou Merlot, com o nome dela no rótulo; é um dos vinhos franceses mais exportados.",
+      "grapes": "Mais de 50 uvas são permitidas; as mais comuns são Merlot, Cabernet Sauvignon, Syrah, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "from": "from the Pays d'Oc",
+      "region": "The whole of southern France, from the Rhône to Spain, the land where the language of “oc” was spoken. Sun is guaranteed every year, and the grapes always ripen. Many of its wines are single-grape, such as Chardonnay or Merlot, with the grape on the label; it is one of France's most exported wines.",
+      "grapes": "More than 50 grapes are allowed; the most common are Merlot, Cabernet Sauvignon, Syrah, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Hérault": {
+    "pt-BR": {
+      "from": "do Hérault",
+      "region": "O departamento central do Languedoc, em volta de Montpellier, entre o mar e as montanhas. O sol forte e as colinas cobertas de ervas selvagens dão vinhos maduros, com sabor de frutas e ervas.",
+      "grapes": "Syrah, Grenache, Merlot, Cabernet Sauvignon e Chardonnay."
+    },
+    "en": {
+      "from": "from the Hérault",
+      "region": "The central department of Languedoc, around Montpellier, between the sea and the mountains. Strong sun and hills covered in wild herbs give ripe wines tasting of fruit and herbs.",
+      "grapes": "Syrah, Grenache, Merlot, Cabernet Sauvignon and Chardonnay."
+    }
+  },
+  "Côtes de Thau": {
+    "pt-BR": {
+      "from": "da lagoa de Thau",
+      "region": "As margens da lagoa de Thau, no Languedoc, junto ao mar e cheia de criações de ostras. A brisa do mar refresca as vinhas, e os vinhos brancos saem leves e frescos, bons com as ostras da lagoa.",
+      "grapes": "Picpoul, Sauvignon Blanc, Chardonnay e Terret."
+    },
+    "en": {
+      "from": "from the Thau lagoon",
+      "region": "The shores of the Thau lagoon, in Languedoc, by the sea and full of oyster beds. The sea breeze cools the vines, and the whites come out light and fresh, good with the lagoon's oysters.",
+      "grapes": "Picpoul, Sauvignon Blanc, Chardonnay and Terret."
+    }
+  },
+  "Côtes de Thongue": {
+    "pt-BR": {
+      "from": "do vale do Thongue",
+      "region": "O vale do rio Thongue, no Languedoc, perto de Béziers. O sol do sul e a brisa do mar dão vinhos maduros e frutados.",
+      "grapes": "Syrah, Grenache, Merlot, Cabernet Sauvignon, Viognier e Chardonnay."
+    },
+    "en": {
+      "from": "from the Thongue valley",
+      "region": "The Thongue valley, in Languedoc near Béziers. Southern sun and sea breeze give ripe, fruity wines.",
+      "grapes": "Syrah, Grenache, Merlot, Cabernet Sauvignon, Viognier and Chardonnay."
+    }
+  },
+  "Saint-Guilhem-le-Desert": {
+    "pt-BR": {
+      "from": "de Saint-Guilhem-le-Désert",
+      "region": "Os vales ao norte de Montpellier, em volta de uma abadia medieval, com noites frescas vindas das montanhas. Foi aqui que, nos anos 1970, uma propriedade plantou Cabernet num solo raro e fez um tinto que ficou famoso no mundo.",
+      "grapes": "Cabernet Sauvignon, Syrah, Merlot, Chardonnay e Viognier."
+    },
+    "en": {
+      "from": "from Saint-Guilhem-le-Désert",
+      "region": "The valleys north of Montpellier, around a medieval abbey, with cool nights coming off the mountains. It was here, in the 1970s, that an estate planted Cabernet on a rare soil and made a red that became world famous.",
+      "grapes": "Cabernet Sauvignon, Syrah, Merlot, Chardonnay and Viognier."
+    }
+  },
+  "Côtes du Roussillon": {
+    "pt-BR": {
+      "region": "O Roussillon, a parte catalã da França, entre o Mediterrâneo e os Pirineus, junto à Espanha. É o canto mais ensolarado do país, varrido pela tramontana, um vento seco que mantém as uvas saudáveis. As videiras velhas em chão de xisto dão tintos maduros e intensos.",
+      "grapes": "Grenache, Carignan, Syrah e Mourvèdre, todas do Roussillon."
+    },
+    "en": {
+      "region": "Roussillon, the Catalan part of France, between the Mediterranean and the Pyrenees, next to Spain. It is the sunniest corner of the country, swept by the tramontane, a dry wind that keeps the grapes healthy. Old vines on schist give ripe, intense reds.",
+      "grapes": "Grenache, Carignan, Syrah and Mourvèdre, all from Roussillon."
+    }
+  },
+  "Côtes du Roussillon Villages": {
+    "pt-BR": {
+      "region": "As melhores vilas do norte do Roussillon, com xisto, granito e calcário, onde as videiras velhas dão pouca uva. Os tintos saem mais concentrados que o Côtes du Roussillon simples, com sabor de frutas pretas e ervas.",
+      "grapes": "Grenache, Carignan, Syrah e Mourvèdre, todas das vilas."
+    },
+    "en": {
+      "region": "The best villages of northern Roussillon, on schist, granite and limestone, where old vines give few grapes. The reds come out more concentrated than plain Côtes du Roussillon, tasting of black fruit and herbs.",
+      "grapes": "Grenache, Carignan, Syrah and Mourvèdre, all from the villages."
+    }
+  },
+  "Côtes du Roussillon Villages Tautavel": {
+    "aliases": ["Tautavel"],
+    "pt-BR": {
+      "region": "Uma vila do Roussillon cercada de rochas de calcário, famosa por um crânio humano de 450 mil anos achado numa caverna local. O calcário e o xisto dão tintos concentrados e frescos.",
+      "grapes": "Grenache, Carignan, Syrah e Mourvèdre, todas de Tautavel."
+    },
+    "en": {
+      "region": "A Roussillon village ringed by limestone rocks, famous for a 450,000-year-old human skull found in a local cave. Limestone and schist give concentrated, fresh reds.",
+      "grapes": "Grenache, Carignan, Syrah and Mourvèdre, all from Tautavel."
+    }
+  },
+  "Maury": {
+    "pt-BR": {
+      "region": "Um vale de xisto negro no Roussillon, quente e seco. É famoso pelos vinhos doces de Grenache: o produtor junta aguardente no meio da fermentação, e o vinho às vezes envelhece ao sol, em garrafões de vidro, ganhando sabor de frutas secas e cacau. Ganhou o selo por esses vinhos doces; hoje também faz tintos secos potentes.",
+      "grapes": "Sobretudo Grenache, toda de Maury."
+    },
+    "en": {
+      "region": "A black-schist valley in Roussillon, hot and dry. It is famous for sweet Grenache wines: brandy is added halfway through fermentation, and the wine sometimes ages in the sun in glass demijohns, taking on flavours of dried fruit and cocoa. It earned its seal for those sweet wines; today it also makes powerful dry reds.",
+      "grapes": "Mostly Grenache, all from Maury."
+    }
+  },
+  "Rivesaltes": {
+    "pt-BR": {
+      "region": "O Roussillon, no sul da França, terra dos vinhos doces fortificados: o produtor junta aguardente de uva no meio da fermentação, o que para as leveduras e guarda o açúcar da uva. Muitos envelhecem anos em barris e ganham sabor de nozes, caramelo e frutas secas.",
+      "grapes": "Grenache (branca, cinza e tinta) e Macabeu, todas do Roussillon."
+    },
+    "en": {
+      "region": "Roussillon, in southern France, home of sweet fortified wines: grape brandy is added halfway through fermentation, which stops the yeasts and keeps the grape's sugar. Many age for years in barrels and take on flavours of nuts, caramel and dried fruit.",
+      "grapes": "Grenache (white, grey and red) and Macabeu, all from Roussillon."
+    }
+  },
+  "Muscat de Rivesaltes": {
+    "pt-BR": {
+      "region": "O Muscat doce e fortificado do Roussillon: o produtor junta aguardente de uva no meio da fermentação, o que guarda o açúcar e o aroma da uva. Sai perfumado, com cheiro de flores, laranja e pêssego, para beber jovem e bem gelado.",
+      "grapes": "Muscat à Petits Grains e Muscat d'Alexandrie, todas do Roussillon."
+    },
+    "en": {
+      "region": "Roussillon's sweet, fortified Muscat: grape brandy is added halfway through fermentation, keeping the grape's sugar and aroma. It comes out fragrant, smelling of flowers, orange and peach, to drink young and well chilled.",
+      "grapes": "Muscat à Petits Grains and Muscat d'Alexandrie, all from Roussillon."
+    }
+  },
+  "Côtes Catalanes": {
+    "pt-BR": {
+      "from": "do Roussillon",
+      "region": "O Roussillon, a parte catalã da França, junto aos Pirineus, o canto mais ensolarado do país. As videiras velhas em chão de xisto dão pouca uva e muito concentrada, e muitos produtores novos fazem aqui vinhos ousados.",
+      "grapes": "Grenache, Carignan, Syrah, Macabeu e Muscat."
+    },
+    "en": {
+      "from": "from Roussillon",
+      "region": "Roussillon, the Catalan part of France, by the Pyrenees, the sunniest corner of the country. Old vines on schist give few, very concentrated grapes, and many new producers make bold wines here.",
+      "grapes": "Grenache, Carignan, Syrah, Macabeu and Muscat."
+    }
+  }
+}

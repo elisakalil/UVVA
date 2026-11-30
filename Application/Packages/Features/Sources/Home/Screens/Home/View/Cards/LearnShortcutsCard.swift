@@ -38,13 +38,16 @@ struct LearnShortcutsCard: View {
                 VStack(spacing: 14) {
                     ForEach(others, id: \.lesson.id) { suggestion in
                         Button { onOpen(suggestion) } label: {
-                            ShortcutCard(
-                                eyebrow: suggestion.course.kind == .grape
-                                    ? resources.learnShortcutsCardGrapeEyebrow : resources.learnShortcutsCardLessonEyebrow,
-                                title: suggestion.course.kind == .grape ? suggestion.course.title : suggestion.lesson.title,
-                                subtitle: suggestion.course.kind == .grape ? suggestion.lesson.title : suggestion.lesson.subtitle,
-                                height: smallCardHeight
-                            )
+                            if suggestion.course.kind == .grape {
+                                ShortcutCard(eyebrow: resources.learnShortcutsCardGrapeEyebrow,
+                                             title: suggestion.course.title,
+                                             subtitle: resources.learnShortcutSubtitle(suggestion),
+                                             height: smallCardHeight)
+                            } else {
+                                ShortcutCard(eyebrow: resources.learnShortcutsCardLessonEyebrow,
+                                             title: resources.learnShortcutSubtitle(suggestion),
+                                             height: smallCardHeight)
+                            }
                         }
                         .buttonStyle(.plain)
                     }
@@ -55,4 +58,5 @@ struct LearnShortcutsCard: View {
         }
         .fixedSize(horizontal: false, vertical: true)
     }
+
 }

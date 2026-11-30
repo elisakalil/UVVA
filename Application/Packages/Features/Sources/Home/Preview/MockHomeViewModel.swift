@@ -11,7 +11,7 @@ final class MockHomeViewModel: HomeViewModelProtocol {
     init() {
         uiModel = HomeUIModel(
             content: HomeContentUIModel(cards: HomeCardsBuilder().build(from: .full, now: .now),
-                                         glossary: MockData.glossary, palateMap: HomeContentModel.full.palateMap),
+                                         palateMap: HomeContentModel.full.palateMap),
             isLoading: false,
             notifications: HomeContentModel.full.notifications
         )

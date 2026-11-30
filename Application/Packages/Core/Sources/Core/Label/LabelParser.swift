@@ -112,14 +112,24 @@ public enum LabelParser {
     // MARK: Type
 
     /// The first type whose word is on the label, grape names left out ("Sauvignon Blanc" says nothing of colour).
+    /// A colour wins over "Porto" or "Madeira" alone: a Douro white's back label says "Branco" beside the
+    /// "Douro e Porto" seal.
     private static func keywordType(in text: LabelText, ignoring grapes: [String]) -> String? {
         var folded = WineText.folded(text.lines.map(\.text).joined(separator: " "))
         for grape in grapes {
             folded = folded.replacingOccurrences(of: WineText.folded(grape), with: " ")
         }
-        return LabelKeywords.types.first { entry in
+        if let type = LabelKeywords.types.first(where: { entry in
             entry.words.contains { folded.contains(" \($0) ") }
-        }?.type
+        })?.type {
+            return type
+        }
+        for phrase in LabelKeywords.notFortified {
+            folded = folded.replacingOccurrences(of: " \(phrase) ", with: "  ")
+        }
+        // "4050-123 Porto": the producer's address.
+        folded = folded.replacing(/\s[0-9]+\s(?:porto|oporto)\s/, with: "  ")
+        return LabelKeywords.fortifiedPlaces.contains { folded.contains(" \($0) ") } ? "Fortified" : nil
     }
 
     // MARK: Wood (CELLAR-R23)
@@ -242,6 +252,7 @@ public enum LabelParser {
                 return tokens.contains { token in
                     Int(token) == nil && !LabelKeywords.generic.contains(token) && !known.contains(token)
                         && !LabelKeywords.types.contains { $0.words.contains(token) }
+                        && !LabelKeywords.fortifiedPlaces.contains(token)
                 }
             }
             .reduce(into: [String]()) { lines, line in

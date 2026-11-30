@@ -7,6 +7,5 @@ struct CatalogStub: CatalogRepository {
 
     func winesClosest(to map: PalateMap, limit: Int) async throws -> [Wine] { Array(wines.prefix(limit)) }
     func recipes() async throws -> [Recipe] { [] }
-    func glossary() async throws -> [GlossaryTerm] { [] }
     func firstPathModule() async throws -> CourseSummary? { nil }
 }

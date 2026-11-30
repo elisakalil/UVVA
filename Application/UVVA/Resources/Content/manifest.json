@@ -1,16 +1,14 @@
 {
-  "version": "ec476478e0942ade",
+  "version": "13c521369b705597",
   "counts": {
     "recipes": 500,
     "modules": 130,
     "lessons": 749,
-    "glossary": 40,
     "quiz": 24
   },
   "files": {
     "recipes.json": "f3d2d5617ea3c4506237c755b1d6099864753b6b0488a2d26dce72430a5f465d",
-    "learn.json": "3e611d06809475e16abf1147a15b996d44f45ccf8c9b7a59cbec681dd8732d9b",
-    "glossary.json": "025aa9711817f08ab33e5ca5f5e69d3df4bb522171810e85bbf15d5cd7b545cc",
+    "learn.json": "2d5d3451e3eb908d144824b4b6b32803d64f606d72d071d044784ed4c4fc02bc",
     "quiz.json": "32289694a2b633b77d20e12375fb9cb8ab50362ca3a804ecde05b92b5cc941c6"
   }
 }

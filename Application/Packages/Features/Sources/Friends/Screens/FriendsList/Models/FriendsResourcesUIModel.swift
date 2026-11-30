@@ -7,9 +7,7 @@ struct FriendsResourcesUIModel {
     var acceptText = String(localized: "Accept", bundle: .module)
     var declineText = String(localized: "Decline", bundle: .module)
     var addText = String(localized: "Add", bundle: .module)
-    var requestedText = String(localized: "Requested", bundle: .module)
     var dismissText = String(localized: "Not now", bundle: .module)
-    var cancelRequestHint = String(localized: "Takes the request back", bundle: .module)
     var emptyBodyText = String(localized: "Add the people you drink with. Once they accept, you will see where your palates meet and what to open together.", bundle: .module)
     var compareTitleText = String(localized: "Find out what your friends like to drink", bundle: .module)
     var addFriendsText = String(localized: "Invite friends", bundle: .module)
@@ -29,6 +27,11 @@ struct FriendsResourcesUIModel {
     var pickAtLeastTwoText = String(localized: "Pick at least two friends", bundle: .module)
     var searchPromptText = String(localized: "Search by name", bundle: .module)
     var noMatchesText = String(localized: "No friend by that name.", bundle: .module)
+
+    /// Over the closest names, when none holds the search as typed.
+    func closest(_ query: String) -> String {
+        String(localized: "Closest to “\(query)”", bundle: .module)
+    }
 
     var sentToYouText = String(localized: "Sent to you", bundle: .module)
     /// FRI-R04b: a request the user sent, not answered yet; a contact invited, not on UVVA yet.

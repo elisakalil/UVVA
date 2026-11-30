@@ -30,7 +30,7 @@ private func flat(_ value: Double) -> PalateMap {
 @MainActor
 struct HomeCellarNoteViewModelTests {
     private func viewModel(loader: HomeLoaderSpy = HomeLoaderSpy(),
-                           onOpenCellarNote: @escaping (Wine, Verdict?, Bool) -> Void = { _, _, _ in }) -> HomeViewModel {
+                           onOpenCellarNote: @escaping (Wine, Verdict?) -> Void = { _, _ in }) -> HomeViewModel {
         HomeViewModel(loadHomeUseCase: loader, loadPalateStateUseCase: PalateStateStub(), rankWinesUseCase: WineRankingSpy(),
                       addWineToCellarUseCase: SavingCellar(),
                       coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in },
@@ -39,27 +39,25 @@ struct HomeCellarNoteViewModelTests {
     }
 
     @Test func HOME_R24_addToCellar_opensTheCellarNote_withTheVerdictTheWineHad() async throws {
-        var opened: [(String, Verdict?, Bool)] = []
-        let model = viewModel(onOpenCellarNote: { opened.append(($0.id, $1, $2)) })
+        var opened: [(String, Verdict?)] = []
+        let model = viewModel(onOpenCellarNote: { opened.append(($0.id, $1)) })
         await model.load()
         let rated = try #require(HomeContentModel.full.catalog.first { $0.id == "pontoforte" })
         let unrated = try #require(HomeContentModel.full.catalog.first { $0.id != "pontoforte" })
 
-        model.openCellarNote(for: rated, fromHero: true)
-        model.openCellarNote(for: unrated, fromHero: false)
+        model.openCellarNote(for: rated)
+        model.openCellarNote(for: unrated)
 
         // Rated before: the note asks "Rate it again?". Not rated: "Have you had this wine?" (CELLAR-R14a).
         #expect(opened.map(\.0) == ["pontoforte", unrated.id])
         #expect(opened.map(\.1) == [.yes, nil])
-        // HOME-R10c: only the Hero's note takes the Home back to its top once saved.
-        #expect(opened.map(\.2) == [true, false])
     }
 
     @Test func HOME_R24_openingTheNote_readsNothing() async throws {
         let loader = HomeLoaderSpy()
         let model = viewModel(loader: loader)
         await model.load()
-        model.openCellarNote(for: try #require(HomeContentModel.full.catalog.first), fromHero: false)
+        model.openCellarNote(for: try #require(HomeContentModel.full.catalog.first))
         #expect(loader.calls == 1)
         #expect(model.uiModel.notice == nil)
     }
@@ -89,7 +87,7 @@ struct WineDetailUIModelTests {
     }
 
     @Test func HOME_R28a_palateRow_showsTitleAndProducer() {
-        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high)
+        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high, match: 80)
         let detail = model(suggestion.wine, .palate(suggestion))
         #expect(detail.eyebrow == "Soalheiro")
         #expect(detail.title == "Alvarinho")
@@ -138,7 +136,7 @@ struct WineDetailUIModelTests {
     }
 
     @Test func theSheet_tellsTheGrapeAndTheRegion_onceTheCellarIsRead() {
-        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high)
+        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high, match: 80)
         var detail = model(suggestion.wine, .palate(suggestion))
         #expect(detail.insights.isEmpty)
         let rated = (0..<3).map { index in

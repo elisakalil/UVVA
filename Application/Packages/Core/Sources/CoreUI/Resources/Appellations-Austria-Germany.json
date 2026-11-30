@@ -1,0 +1,385 @@
+{
+  "Kamptal": {
+    "pt-BR": {
+      "region": "O vale do rio Kamp, perto de Viena. De dia chega o calor das planícies do leste; à noite desce o ar frio das florestas do norte, e a uva amadurece bem sem perder o frescor. Numa das colinas, a Heiligenstein, a rocha tem 270 milhões de anos e dá vinhos famosos no mundo inteiro. Ganhou o selo porque os seus vinhos têm um gosto que só existe aqui, frescos, com fruta e um toque de pimenta-branca; em 2008 a Áustria criou o selo para proteger esse estilo.",
+      "grapes": "Só duas uvas podem usar o nome Kamptal: Grüner Veltliner, a uva típica da Áustria, e Riesling."
+    },
+    "en": {
+      "region": "The Kamp river valley, near Vienna. By day the heat of the eastern plains arrives; at night cold air drains down from the northern forests, and the grapes ripen well without losing freshness. On one of the hills, the Heiligenstein, the rock is 270 million years old and gives wines famous worldwide. It earned its seal because its wines have a taste found only here, fresh, fruity and with a touch of white pepper; in 2008 Austria created the seal to protect that style.",
+      "grapes": "Only two grapes may use the Kamptal name: Grüner Veltliner, Austria's signature grape, and Riesling."
+    }
+  },
+  "Wachau": {
+    "pt-BR": {
+      "region": "Um trecho estreito do rio Danúbio, a oeste de Viena, com vinhas em degraus de pedra nas encostas íngremes, Patrimônio Mundial da UNESCO. O rio guarda o calor do dia, e à noite o ar gelado das florestas do norte desce até as vinhas: a uva amadurece e guarda frescor. Os vinhos saem intensos, minerais e duram décadas. Ganhou o selo como a região mais famosa da Áustria; os produtores daqui criaram uma classificação própria, cujo nível mais alto, o Smaragd, leva o nome de um lagarto verde das vinhas.",
+      "grapes": "Sobretudo Grüner Veltliner e Riesling, todas da Wachau."
+    },
+    "en": {
+      "region": "A narrow stretch of the Danube west of Vienna, with stone-terraced vineyards on steep slopes, a UNESCO World Heritage Site. The river holds the day's heat, and at night icy air from the northern forests flows down to the vines: the grapes ripen and stay fresh. The wines come out intense, mineral and last decades. It earned its seal as Austria's most famous region; its growers created their own ranking, whose top level, Smaragd, is named after a green lizard of the vineyards.",
+      "grapes": "Mostly Grüner Veltliner and Riesling, all from the Wachau."
+    }
+  },
+  "Kremstal": {
+    "pt-BR": {
+      "region": "As colinas em volta da cidade de Krems, junto ao Danúbio, ao lado da Wachau. O chão vai do loess, uma terra fina trazida pelo vento, a rochas duras, e o encontro do calor do leste com o frio do norte dá Grüner Veltliner e Riesling frescos e minerais.",
+      "grapes": "Grüner Veltliner e Riesling, todas do Kremstal."
+    },
+    "en": {
+      "region": "The hills around the town of Krems, by the Danube, next to the Wachau. The soil ranges from loess, a fine wind-blown earth, to hard rock, and the meeting of eastern warmth and northern cold gives fresh, mineral Grüner Veltliner and Riesling.",
+      "grapes": "Grüner Veltliner and Riesling, all from the Kremstal."
+    }
+  },
+  "Traisental": {
+    "pt-BR": {
+      "region": "Um vale pequeno ao sul do Danúbio, na Áustria, com terraços de calcário. O calcário dá Grüner Veltliner e Riesling frescos, finos e muito minerais.",
+      "grapes": "Grüner Veltliner e Riesling, todas do Traisental."
+    },
+    "en": {
+      "region": "A small valley south of the Danube, in Austria, with limestone terraces. The limestone gives fresh, fine, very mineral Grüner Veltliner and Riesling.",
+      "grapes": "Grüner Veltliner and Riesling, all from the Traisental."
+    }
+  },
+  "Wagram": {
+    "aliases": ["Wagram-Donauland", "Donauland"],
+    "pt-BR": {
+      "region": "Um paredão de loess, uma terra fina trazida pelo vento, de dezenas de metros, ao norte do Danúbio, perto de Viena. O loess guarda água e dá Grüner Veltliner encorpado e macio. É também a terra da Roter Veltliner, uma uva rara.",
+      "grapes": "Grüner Veltliner, Roter Veltliner e Riesling, todas do Wagram."
+    },
+    "en": {
+      "region": "A wall of loess, a fine wind-blown earth, tens of metres high, north of the Danube near Vienna. The loess holds water and gives full, soft Grüner Veltliner. It is also the home of Roter Veltliner, a rare grape.",
+      "grapes": "Grüner Veltliner, Roter Veltliner and Riesling, all from the Wagram."
+    }
+  },
+  "Weinviertel": {
+    "pt-BR": {
+      "region": "O “bairro do vinho”, a maior região da Áustria, colinas ao norte de Viena até a fronteira com a República Tcheca. O clima fresco dá à Grüner Veltliner o seu estilo mais clássico: leve, fresco e com aroma de pimenta-branca. Ganhou em 2003 o primeiro selo DAC da Áustria.",
+      "grapes": "Só Grüner Veltliner pode usar o nome Weinviertel."
+    },
+    "en": {
+      "region": "The “wine quarter”, Austria's largest region, hills north of Vienna up to the Czech border. The cool climate gives Grüner Veltliner its most classic style: light, fresh and smelling of white pepper. In 2003 it received Austria's first DAC seal.",
+      "grapes": "Only Grüner Veltliner may use the Weinviertel name."
+    }
+  },
+  "Niederösterreich": {
+    "aliases": ["Lower Austria"],
+    "pt-BR": {
+      "region": "A Baixa Áustria, o estado em volta de Viena e a maior região de vinho do país, onde ficam a Wachau, o Kamptal e o Weinviertel. O encontro do calor do leste com o frio do norte dá brancos frescos e aromáticos.",
+      "grapes": "Grüner Veltliner, Riesling, Zweigelt e Blaufränkisch."
+    },
+    "en": {
+      "region": "Lower Austria, the state around Vienna and the country's largest wine region, home of the Wachau, Kamptal and Weinviertel. The meeting of eastern warmth and northern cold gives fresh, aromatic whites.",
+      "grapes": "Grüner Veltliner, Riesling, Zweigelt and Blaufränkisch."
+    }
+  },
+  "Carnuntum": {
+    "pt-BR": {
+      "region": "Colinas a leste de Viena, perto das ruínas da cidade romana de Carnuntum, entre o Danúbio e o lago Neusiedl. O calor do leste dá tintos frutados e firmes de Zweigelt e Blaufränkisch.",
+      "grapes": "Zweigelt e Blaufränkisch nos vinhos tintos; Grüner Veltliner e Chardonnay nos vinhos brancos."
+    },
+    "en": {
+      "region": "Hills east of Vienna, near the ruins of the Roman city of Carnuntum, between the Danube and Lake Neusiedl. The eastern warmth gives fruity, firm Zweigelt and Blaufränkisch reds.",
+      "grapes": "Zweigelt and Blaufränkisch for reds; Grüner Veltliner and Chardonnay for whites."
+    }
+  },
+  "Thermenregion": {
+    "pt-BR": {
+      "region": "As encostas ao sul de Viena, conhecidas pelas fontes termais, com chão de calcário e clima quente. É a terra de duas uvas brancas raras, Zierfandler e Rotgipfler, que dão brancos encorpados e aromáticos, e de tintos de Pinot Noir.",
+      "grapes": "Zierfandler, Rotgipfler, Pinot Noir e St. Laurent."
+    },
+    "en": {
+      "region": "The slopes south of Vienna, known for their hot springs, with limestone soil and a warm climate. It is the home of two rare white grapes, Zierfandler and Rotgipfler, which give full, aromatic whites, and of Pinot Noir reds.",
+      "grapes": "Zierfandler, Rotgipfler, Pinot Noir and St. Laurent."
+    }
+  },
+  "Wien": {
+    "aliases": ["Vienna"],
+    "pt-BR": {
+      "region": "Viena, a única capital do mundo com centenas de hectares de vinhas dentro da cidade. O vinho é servido nos Heurigen, tabernas onde os produtores vendem o próprio vinho novo. As encostas de calcário dão brancos frescos.",
+      "grapes": "Grüner Veltliner, Riesling e o Gemischter Satz, uma mistura de uvas."
+    },
+    "en": {
+      "region": "Vienna, the only capital in the world with hundreds of hectares of vineyards inside the city. The wine is served in Heurigen, taverns where growers sell their own new wine. The limestone slopes give fresh whites.",
+      "grapes": "Grüner Veltliner, Riesling and Gemischter Satz, a blend of grapes."
+    }
+  },
+  "Wiener Gemischter Satz": {
+    "aliases": ["Gemischter Satz"],
+    "pt-BR": {
+      "region": "Um branco típico de Viena, feito de várias uvas plantadas misturadas na mesma vinha, colhidas e fermentadas juntas, como se fazia antigamente. Sai fresco, aromático e equilibrado. Ganhou o selo DAC em 2013 para proteger essa tradição.",
+      "grapes": "Pelo menos três uvas brancas plantadas juntas em Viena, como Grüner Veltliner, Riesling e Weissburgunder."
+    },
+    "en": {
+      "region": "A typical Viennese white, made from several grapes planted mixed in the same vineyard, picked and fermented together, as was done in the old days. It comes out fresh, aromatic and balanced. It received its DAC seal in 2013 to protect that tradition.",
+      "grapes": "At least three white grapes planted together in Vienna, such as Grüner Veltliner, Riesling and Weissburgunder."
+    }
+  },
+  "Burgenland": {
+    "pt-BR": {
+      "region": "O leste da Áustria, junto à Hungria, com o calor das planícies da Panônia e o grande lago Neusiedl. É a região dos tintos austríacos, sobretudo de Blaufränkisch, e dos grandes vinhos doces de uvas atacadas pela podridão nobre, um fungo que seca a uva junto ao lago.",
+      "grapes": "Blaufränkisch, Zweigelt, St. Laurent e Welschriesling."
+    },
+    "en": {
+      "region": "Eastern Austria, by Hungary, with the warmth of the Pannonian plains and the great Lake Neusiedl. It is the region of Austria's reds, above all Blaufränkisch, and of great sweet wines from grapes touched by noble rot, a fungus that dries the grapes by the lake.",
+      "grapes": "Blaufränkisch, Zweigelt, St. Laurent and Welschriesling."
+    }
+  },
+  "Neusiedlersee": {
+    "pt-BR": {
+      "region": "As margens do lago Neusiedl, um lago raso no leste da Áustria. A névoa do lago no outono faz nascer a podridão nobre, um fungo que seca as uvas e concentra o açúcar, e daí vêm alguns dos melhores vinhos doces do mundo. Também faz tintos macios de Zweigelt.",
+      "grapes": "Zweigelt nos vinhos tintos; Welschriesling e Chardonnay nos vinhos doces."
+    },
+    "en": {
+      "region": "The shores of Lake Neusiedl, a shallow lake in eastern Austria. The lake's autumn mist grows noble rot, a fungus that dries the grapes and concentrates their sugar, giving some of the world's best sweet wines. It also makes soft Zweigelt reds.",
+      "grapes": "Zweigelt for reds; Welschriesling and Chardonnay for sweet wines."
+    }
+  },
+  "Leithaberg": {
+    "pt-BR": {
+      "region": "As encostas das colinas de Leitha, a oeste do lago Neusiedl, com chão de calcário e xisto. O calcário dá brancos e tintos frescos e minerais, mais finos que os do resto do Burgenland.",
+      "grapes": "Blaufränkisch nos vinhos tintos; Weissburgunder, Chardonnay e Grüner Veltliner nos vinhos brancos."
+    },
+    "en": {
+      "region": "The slopes of the Leitha hills, west of Lake Neusiedl, with limestone and schist. The limestone gives fresh, mineral whites and reds, finer than the rest of Burgenland's.",
+      "grapes": "Blaufränkisch for reds; Weissburgunder, Chardonnay and Grüner Veltliner for whites."
+    }
+  },
+  "Mittelburgenland": {
+    "pt-BR": {
+      "region": "O centro do Burgenland, chamado de “terra da Blaufränkisch”, protegido por montanhas e aquecido pelas planícies da Hungria. A Blaufränkisch dá tintos escuros, frescos e apimentados.",
+      "grapes": "Sobretudo Blaufränkisch."
+    },
+    "en": {
+      "region": "Central Burgenland, called “Blaufränkisch land”, sheltered by mountains and warmed by the Hungarian plains. Blaufränkisch gives dark, fresh, peppery reds.",
+      "grapes": "Mostly Blaufränkisch."
+    }
+  },
+  "Eisenberg": {
+    "pt-BR": {
+      "region": "Uma colina no sul do Burgenland, junto à Hungria, cujo nome quer dizer “monte de ferro”, pelo xisto rico em ferro. A Blaufränkisch dá aqui tintos minerais, firmes e frescos.",
+      "grapes": "Sobretudo Blaufränkisch, do Eisenberg."
+    },
+    "en": {
+      "region": "A hill in southern Burgenland, by Hungary, whose name means “iron mountain”, for its iron-rich schist. Blaufränkisch gives mineral, firm, fresh reds here.",
+      "grapes": "Mostly Blaufränkisch, from the Eisenberg."
+    }
+  },
+  "Südburgenland": {
+    "pt-BR": {
+      "region": "O sul do Burgenland, no leste da Áustria, junto à Hungria, com colinas de xisto. A Blaufränkisch dá tintos minerais e frescos.",
+      "grapes": "Blaufränkisch, Welschriesling e Weissburgunder."
+    },
+    "en": {
+      "region": "Southern Burgenland, eastern Austria, by Hungary, with schist hills. Blaufränkisch gives mineral, fresh reds.",
+      "grapes": "Blaufränkisch, Welschriesling and Weissburgunder."
+    }
+  },
+  "Steiermark": {
+    "aliases": ["Styria"],
+    "pt-BR": {
+      "region": "A Estíria, no sul da Áustria, junto à Eslovênia, com colinas verdes e íngremes. O sol do sul e a chuva das montanhas dão brancos aromáticos e vivos, sobretudo Sauvignon Blanc.",
+      "grapes": "Sauvignon Blanc, Morillon (Chardonnay), Weissburgunder e Muskateller."
+    },
+    "en": {
+      "region": "Styria, in southern Austria by Slovenia, with steep green hills. Southern sun and mountain rain give lively, aromatic whites, above all Sauvignon Blanc.",
+      "grapes": "Sauvignon Blanc, Morillon (Chardonnay), Weissburgunder and Muskateller."
+    }
+  },
+  "Südsteiermark": {
+    "pt-BR": {
+      "region": "O sul da Estíria, na Áustria, com colinas tão íngremes junto à fronteira com a Eslovênia que muitas vinhas são trabalhadas à mão. O sol e a chuva dão alguns dos Sauvignon Blancs mais aromáticos e frescos da Europa.",
+      "grapes": "Sauvignon Blanc, Morillon (Chardonnay), Weissburgunder e Muskateller."
+    },
+    "en": {
+      "region": "Southern Styria, in Austria, with hills so steep by the Slovenian border that many vineyards are worked by hand. Sun and rain give some of Europe's most aromatic, fresh Sauvignon Blancs.",
+      "grapes": "Sauvignon Blanc, Morillon (Chardonnay), Weissburgunder and Muskateller."
+    }
+  },
+  "Südoststeiermark": {
+    "aliases": ["Vulkanland Steiermark"],
+    "pt-BR": {
+      "region": "O sudeste da Estíria, na Áustria, com colinas de vulcões extintos. O chão vulcânico dá brancos minerais e aromáticos, e a região mudou o nome para “terra dos vulcões” da Estíria.",
+      "grapes": "Sauvignon Blanc, Traminer, Morillon (Chardonnay) e Weissburgunder."
+    },
+    "en": {
+      "region": "South-eastern Styria, in Austria, with hills of extinct volcanoes. The volcanic soil gives mineral, aromatic whites, and the region renamed itself Styria's “volcano land”.",
+      "grapes": "Sauvignon Blanc, Traminer, Morillon (Chardonnay) and Weissburgunder."
+    }
+  },
+  "Austria": {
+    "aliases": ["Österreich"],
+    "pt-BR": {
+      "region": "Um vinho que mistura uvas de várias regiões da Áustria, das margens do Danúbio às planícies do leste. Sai fresco e frutado, no estilo austríaco."
+    },
+    "en": {
+      "region": "A wine blending grapes from several Austrian regions, from the banks of the Danube to the eastern plains. It comes out fresh and fruity, in the Austrian style."
+    }
+  },
+  "Mosel": {
+    "aliases": ["Mosel-Saar-Ruwer", "Saar", "Ruwer"],
+    "pt-BR": {
+      "region": "Encostas à beira do rio Mosel, no oeste da Alemanha, entre as mais íngremes do mundo, onde a vinha é trabalhada à mão. A região fica tão ao norte que, em terreno plano, a uva não amadureceria. Ela amadurece porque as encostas ficam viradas para o sol e para o rio, que reflete a luz de volta para as plantas, e a pedra escura do chão, o xisto, guarda o calor do dia para a noite. Ganhou o selo porque faz vinho desde os romanos, e o seu Riesling é considerado um dos melhores brancos do mundo: leve, às vezes com só 8% de álcool, aromático e capaz de durar décadas.",
+      "grapes": "Todas as uvas vêm do Mosel, e mais da metade é Riesling."
+    },
+    "en": {
+      "region": "Slopes along the Mosel river, in western Germany, among the steepest in the world, where the vines are worked by hand. The region is so far north that on flat ground the grapes would not ripen. They ripen because the slopes face the sun and the river, which reflects light back onto the plants, and the dark stone of the ground, slate, holds the day's heat into the night. It earned its seal because it has made wine since the Romans, and its Riesling is thought one of the world's best whites: light, sometimes only 8% alcohol, aromatic and able to last decades.",
+      "grapes": "Every grape comes from the Mosel, and more than half is Riesling."
+    }
+  },
+  "Graach": {
+    "aliases": ["Graacher"],
+    "pt-BR": {
+      "region": "Uma vila do Mosel, na Alemanha, com encostas íngremes de xisto viradas para o sul sobre o rio, entre as vinhas mais famosas da região. O Riesling sai fino, mineral e com aroma de pêssego.",
+      "grapes": "Riesling, de Graach."
+    },
+    "en": {
+      "region": "A Mosel village, in Germany, with steep south-facing slate slopes above the river, among the region's most famous vineyards. The Riesling comes out fine, mineral and smelling of peach.",
+      "grapes": "Riesling, from Graach."
+    }
+  },
+  "Wehlen": {
+    "aliases": ["Wehlener"],
+    "pt-BR": {
+      "region": "Uma vila do Mosel, na Alemanha, famosa por uma encosta de xisto com um relógio de sol pintado no meio das vinhas, a Sonnenuhr. Pega sol o dia inteiro e dá um dos Rieslings mais delicados e perfumados do mundo.",
+      "grapes": "Riesling, de Wehlen."
+    },
+    "en": {
+      "region": "A Mosel village, in Germany, famous for a slate slope with a sundial painted among the vines, the Sonnenuhr. It gets sun all day and gives one of the world's most delicate, fragrant Rieslings.",
+      "grapes": "Riesling, from Wehlen."
+    }
+  },
+  "Brauneberg": {
+    "aliases": ["Brauneberger"],
+    "pt-BR": {
+      "region": "Uma vila do Mosel, na Alemanha, com uma encosta íngreme de xisto virada para o sul, a Juffer, sobre o rio. O Riesling sai encorpado e mineral, entre os mais respeitados do Mosel.",
+      "grapes": "Riesling, de Brauneberg."
+    },
+    "en": {
+      "region": "A Mosel village, in Germany, with a steep south-facing slate slope above the river, the Juffer. The Riesling comes out full and mineral, among the Mosel's most respected.",
+      "grapes": "Riesling, from Brauneberg."
+    }
+  },
+  "Wiltingen": {
+    "aliases": ["Wiltinger"],
+    "pt-BR": {
+      "region": "Uma vila do vale do Saar, afluente do Mosel, mais frio que o rio principal. Aqui fica o Scharzhofberg, uma das encostas de Riesling mais famosas do mundo. O frio dá Rieslings muito ácidos, finos e longevos.",
+      "grapes": "Riesling, de Wiltingen."
+    },
+    "en": {
+      "region": "A village in the Saar valley, a Mosel tributary, colder than the main river. Here lies the Scharzhofberg, one of the world's most famous Riesling slopes. The cold gives very sharp, fine, long-lived Rieslings.",
+      "grapes": "Riesling, from Wiltingen."
+    }
+  },
+  "Leiwen": {
+    "aliases": ["Leiwener"],
+    "pt-BR": {
+      "region": "Uma vila do Mosel, na Alemanha, com encostas de xisto sobre o rio. Nos anos 1980, um grupo de jovens produtores daqui ajudou a recuperar a fama do Riesling seco do Mosel.",
+      "grapes": "Riesling, de Leiwen."
+    },
+    "en": {
+      "region": "A Mosel village, in Germany, with slate slopes above the river. In the 1980s a group of young growers here helped restore the reputation of dry Mosel Riesling.",
+      "grapes": "Riesling, from Leiwen."
+    }
+  },
+  "Rheingau": {
+    "pt-BR": {
+      "region": "Um trecho em que o rio Reno corre de leste para oeste por cerca de 30 quilômetros, e por isso as encostas da margem norte ficam viradas para o sul, recebendo sol o dia todo. As montanhas atrás protegem do frio, e o Riesling sai encorpado e elegante. Ganhou o selo pela história: foi aqui, em 1775, que um mensageiro atrasado fez descobrir a colheita tardia, e os monges da abadia de Eberbach fizeram vinho durante séculos.",
+      "grapes": "Sobretudo Riesling, com Pinot Noir (Spätburgunder), todas do Rheingau."
+    },
+    "en": {
+      "region": "A stretch where the Rhine flows east to west for about 30 kilometres, so the slopes on its north bank face south and get sun all day. The mountains behind keep the cold off, and the Riesling comes out full and elegant. It earned its seal for its history: it was here, in 1775, that a late messenger led to the discovery of late harvest, and the monks of Eberbach abbey made wine for centuries.",
+      "grapes": "Mostly Riesling, with Pinot Noir (Spätburgunder), all from the Rheingau."
+    }
+  },
+  "Rheinhessen": {
+    "pt-BR": {
+      "region": "A maior região de vinho da Alemanha, colinas suaves dentro de uma curva do rio Reno, protegidas da chuva por montanhas. Por muito tempo fez vinho barato em quantidade; desde os anos 2000, uma geração de jovens produtores transformou a região numa das mais procuradas do país. Junto ao rio, em Nierstein, uma encosta de terra vermelha dá Rieslings famosos.",
+      "grapes": "Riesling, Silvaner, Müller-Thurgau, Pinot Gris e Pinot Noir."
+    },
+    "en": {
+      "region": "Germany's largest wine region, gentle hills inside a bend of the Rhine, sheltered from rain by mountains. For a long time it made cheap wine in bulk; since the 2000s a generation of young growers has turned it into one of the country's most sought-after regions. By the river, at Nierstein, a slope of red earth gives famous Rieslings.",
+      "grapes": "Riesling, Silvaner, Müller-Thurgau, Pinot Gris and Pinot Noir."
+    }
+  },
+  "Pfalz": {
+    "aliases": ["Palatinate"],
+    "pt-BR": {
+      "region": "A continuação da Alsácia na Alemanha, ao pé das montanhas da Haardt, que barram a chuva e as nuvens. É uma das regiões mais quentes e secas da Alemanha, onde crescem até figos e amêndoas. O Riesling sai mais maduro e encorpado, muitas vezes seco.",
+      "grapes": "Riesling, Pinot Noir (Spätburgunder), Pinot Gris e Dornfelder."
+    },
+    "en": {
+      "region": "The continuation of Alsace into Germany, at the foot of the Haardt mountains, which block rain and clouds. It is one of Germany's warmest, driest regions, where even figs and almonds grow. The Riesling comes out riper and fuller, often dry.",
+      "grapes": "Riesling, Pinot Noir (Spätburgunder), Pinot Gris and Dornfelder."
+    }
+  },
+  "Deidesheim": {
+    "aliases": ["Deidesheimer"],
+    "pt-BR": {
+      "region": "Uma vila do Pfalz, na Alemanha, ao pé das montanhas da Haardt, com algumas das vinhas mais famosas da região. O clima quente e seco dá Rieslings maduros e encorpados, muitas vezes secos.",
+      "grapes": "Riesling, de Deidesheim."
+    },
+    "en": {
+      "region": "A Pfalz village, in Germany, at the foot of the Haardt mountains, with some of the region's most famous vineyards. The warm, dry climate gives ripe, full Rieslings, often dry.",
+      "grapes": "Riesling, from Deidesheim."
+    }
+  },
+  "Nahe": {
+    "pt-BR": {
+      "region": "O vale do rio Nahe, na Alemanha, com uma mistura rara de chãos num espaço pequeno: rocha vulcânica, xisto, arenito. Cada um dá um estilo, e os Rieslings saem finos e minerais, entre o Mosel e o Rheingau.",
+      "grapes": "Riesling, Müller-Thurgau e Silvaner, todas do Nahe."
+    },
+    "en": {
+      "region": "The Nahe valley, in Germany, with a rare mix of soils in a small space: volcanic rock, slate, sandstone. Each gives its own style, and the Rieslings come out fine and mineral, between Mosel and Rheingau.",
+      "grapes": "Riesling, Müller-Thurgau and Silvaner, all from the Nahe."
+    }
+  },
+  "Mittelrhein": {
+    "pt-BR": {
+      "region": "O desfiladeiro do Reno, com castelos e a rocha de Loreley, Patrimônio Mundial da UNESCO. As vinhas ficam em encostas de xisto tão íngremes que tudo é feito à mão, e dão Rieslings ácidos e minerais.",
+      "grapes": "Sobretudo Riesling, todas do Mittelrhein."
+    },
+    "en": {
+      "region": "The Rhine gorge, with castles and the Lorelei rock, a UNESCO World Heritage Site. The vineyards sit on slate slopes so steep that everything is done by hand, and give sharp, mineral Rieslings.",
+      "grapes": "Mostly Riesling, all from the Mittelrhein."
+    }
+  },
+  "Baden": {
+    "pt-BR": {
+      "region": "A região mais ao sul e mais quente da Alemanha, do outro lado do Reno em frente à Alsácia. Aqui fica o Kaiserstuhl, um vulcão extinto que é um dos lugares mais quentes do país. É a terra do Pinot Noir alemão, que dá tintos elegantes.",
+      "grapes": "Pinot Noir (Spätburgunder), Pinot Gris, Pinot Blanc e Müller-Thurgau."
+    },
+    "en": {
+      "region": "Germany's southernmost, warmest region, across the Rhine from Alsace. Here lies the Kaiserstuhl, an extinct volcano that is one of the country's hottest spots. It is the home of German Pinot Noir, which makes elegant reds.",
+      "grapes": "Pinot Noir (Spätburgunder), Pinot Gris, Pinot Blanc and Müller-Thurgau."
+    }
+  },
+  "Franken": {
+    "aliases": ["Franconia"],
+    "pt-BR": {
+      "region": "As encostas do rio Meno, no norte da Baviera, com chão de calcário cheio de conchas fósseis. É a terra da Silvaner, que dá brancos secos, firmes e minerais, vendidos numa garrafa achatada e redonda, a Bocksbeutel, que só a Francônia pode usar.",
+      "grapes": "Silvaner, Müller-Thurgau e Riesling, todas da Francônia."
+    },
+    "en": {
+      "region": "The slopes of the Main river, in northern Bavaria, on limestone full of fossil shells. It is the home of Silvaner, which makes dry, firm, mineral whites, sold in a flat, round bottle, the Bocksbeutel, which only Franconia may use.",
+      "grapes": "Silvaner, Müller-Thurgau and Riesling, all from Franconia."
+    }
+  },
+  "Württemberg": {
+    "pt-BR": {
+      "region": "As colinas em volta de Stuttgart, no sul da Alemanha, a única região alemã que faz mais tinto que branco. Os tintos leves de Trollinger e Lemberger são o vinho do dia a dia da região.",
+      "grapes": "Trollinger, Lemberger (Blaufränkisch), Riesling e Pinot Noir."
+    },
+    "en": {
+      "region": "The hills around Stuttgart, in southern Germany, the only German region making more red than white. Light Trollinger and Lemberger reds are the region's everyday wine.",
+      "grapes": "Trollinger, Lemberger (Blaufränkisch), Riesling and Pinot Noir."
+    }
+  },
+  "Germany": {
+    "aliases": ["Deutschland", "Deutscher Wein"],
+    "pt-BR": {
+      "region": "Um vinho que mistura uvas de várias regiões da Alemanha, o país de vinho mais ao norte da Europa, onde as uvas amadurecem devagar e guardam muita acidez. Sai leve e fresco."
+    },
+    "en": {
+      "region": "A wine blending grapes from several German regions, Europe's northernmost wine country, where grapes ripen slowly and keep a lot of acidity. It comes out light and fresh."
+    }
+  }
+}

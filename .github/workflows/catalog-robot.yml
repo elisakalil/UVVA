@@ -13,6 +13,11 @@ on:
     - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
+      environment:
+        description: "CloudKit environment for this manual run"
+        type: choice
+        options: [development, production]
+        default: development
       dry_run:
         description: "Count and print what would be written, without writing"
         type: boolean
@@ -23,6 +28,7 @@ on:
       - "Application/Data/UVVAWines.json"
       - "Application/Data/Localizations/pt-BR/catalog.json"
       - "Application/Robot/**"
+      - ".github/workflows/catalog-robot.yml"
       - "Application/Packages/Core/Sources/Core/**"
       - "Application/Packages/Core/Sources/Match/**"
       - "Application/Scripts/pack_content.py"
@@ -56,6 +62,7 @@ jobs:
         run: swift test
 
       - name: Run the robot
+        if: github.event_name != 'workflow_dispatch' || matrix.environment == inputs.environment
         working-directory: Application/Robot
         env:
           CLOUDKIT_ENVIRONMENT: ${{ matrix.environment }}
@@ -66,6 +73,7 @@ jobs:
           PRODUCTION_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
           PRODUCTION_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRODUCTION_PRIVATE_KEY }}
           CATALOG_SEED: ${{ runner.temp }}/seed.json
+          DEVELOPMENT_TRANSLATION_KEY: ${{ secrets.CATALOG_TRANSLATION_API_KEY }}
           ENABLE_CATALOG_PT_BR_PILOT: ${{ vars.ENABLE_CATALOG_PT_BR_PILOT }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
@@ -80,6 +88,8 @@ jobs:
             exit 0
           fi
           if [ "$CLOUDKIT_ENVIRONMENT" = development ] && [ "$ENABLE_CATALOG_PT_BR_PILOT" = true ]; then
+            export CATALOG_TRANSLATION_API_KEY="$DEVELOPMENT_TRANSLATION_KEY"
             export CATALOG_TEXTS_PT_BR="$GITHUB_WORKSPACE/Application/Data/Localizations/pt-BR/catalog.json"
           fi
+          unset DEVELOPMENT_TRANSLATION_KEY
           swift run -c release catalog-robot $DRY_RUN

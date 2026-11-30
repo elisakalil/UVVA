@@ -14,6 +14,8 @@ public final class ModuleEntity {
     public var title: String
     /// The module's one-line description.
     public var about: String
+    /// Path only: "Learn x and y", at most two things the module teaches (HOME-R18b).
+    public var summary: String?
     public var complexity: String
     public var lessonCount: Int
     public var xp: Int

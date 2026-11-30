@@ -74,6 +74,29 @@ struct LabelParserTests {
         #expect(parse([LabelLine("Rosé Brut")]).type == "Sparkling")
     }
 
+    @Test func CELLAR_R17_type_douroSealAndWood_doNotMakeItFortified() {
+        // The Retrato Branco: the IVDP seal and "madeira" beside the colour on the back label.
+        let facts = parse([
+            LabelLine("Retrato", height: 0.12), LabelLine("Douro"), LabelLine("Reserva 2025"),
+            LabelLine("Branco / White / Blanc", side: .back),
+            LabelLine("Estagiou 6 meses em madeira", side: .back),
+            LabelLine("Instituto dos Vinhos do Douro e do Porto", side: .back),
+            LabelLine("Rua das Flores 12, 4050-262 Porto, Portugal", side: .back)
+        ])
+        #expect(facts.type == "White")
+        // Without a colour, the seal and the wood say nothing: the appellation does.
+        #expect(parse([LabelLine("Douro"), LabelLine("Selo IVDP Douro e Porto"),
+                       LabelLine("Estágio de 12 meses em barricas de madeira")]).type == "Red")
+    }
+
+    @Test(arguments: [
+        ["Porto", "Reserve"], ["Madeira", "Medium Dry"], ["Vinho do Porto", "Branco"], ["Porto Branco", "Lágrima"],
+        ["White Port", "Extra Dry"], ["10 Years Old Tawny"]
+    ])
+    func CELLAR_R17_type_portAndMadeira_stayFortified(lines: [String]) {
+        #expect(parse(lines.map { LabelLine($0) }).type == "Fortified")
+    }
+
     @Test func CELLAR_R17_type_grapeNameIsNotAColour() {
         // "Blanc" here is the grape's, so the type comes from the grape itself.
         #expect(parse([LabelLine("Sauvignon Blanc")]).type == "White")

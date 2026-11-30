@@ -6,18 +6,15 @@ import Match
 /// it reads the whole catalog and is run off the main actor.
 struct HomeCardsBuilder: Sendable {
     var calendar: Calendar = .current
-    /// Picks an index in 0..<count for the word of the day; injected so tests can fix it (HOME-R19).
-    var pickWordIndex: @Sendable (Int) -> Int = { Int.random(in: 0..<$0) }
 
     func build(from model: HomeContentModel, now: Date) -> [HomeCardModel] {
         var cards: [HomeCardModel] = [header(model)]
-        if let wine = topMatch(model) { cards.append(.topMatch(wine)) }
+        cards.append(.glassMap(glassMap(model)))
         cards += friendsCardStates(model.friends, map: model.palateMap).map(HomeCardModel.friends)
         if let course = continueLesson(model.courses) { cards.append(.continueLesson(course)) }
         if let changed = axisChanged(model.lastRating) { cards.append(.changedMapCard(axis: changed.axis, delta: changed.delta)) }
         let lessons = dailyLessons(model, now: now)
         if !lessons.isEmpty { cards.append(.learnShortcuts(lessons)) }
-        if !model.glossary.isEmpty { cards.append(.wordOfTheDay(model.glossary[pickWordIndex(model.glossary.count)])) }
         let wines = winesForPalate(model)
         if !wines.isEmpty { cards.append(.winesForPalate(wines)) }
         // The catalog holds only new wines already (HOME-R08a): "Choose yourself" takes it as it is.
@@ -31,20 +28,21 @@ struct HomeCardsBuilder: Sendable {
                 hasUnread: model.notifications.contains { !$0.isRead })
     }
 
-    // HOME-R06, R07, R08, R08a, R10: the top of the match list, the new wine with a dish closest to the map. It
-    // follows the map and not the day, so it only changes when the map or the Cellar does; wines equally close keep
-    // the catalog's order.
-    func topMatch(_ model: HomeContentModel) -> Wine? {
-        var best: (wine: Wine, similarity: Double)?
-        for wine in model.catalog where wine.dish != nil && !model.cellarWineKeys.contains(wine.id) {
-            let similarity = Similarity.between(wine.profile, model.palateMap)
-            if similarity > (best?.similarity ?? -.infinity) { best = (wine, similarity) }
+    // HOME-R06: the map of the tasted wines and finished regions, and how many regions and countries the tasted
+    // wines came from.
+    func glassMap(_ model: HomeContentModel) -> GlassMapCardModel {
+        let courses = Dictionary(model.lessonCatalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        func distinct(_ name: (CellarEntry) -> String?) -> Int {
+            Set(model.tasted.compactMap { name($0).flatMap { $0.isEmpty ? nil : $0.lowercased() } }).count
         }
-        return best?.wine
+        return GlassMapCardModel(map: GlassMapBuilder().build(certificates: model.certificates, courses: courses,
+                                                              tasted: model.tasted),
+                                 wines: model.tasted.count, regions: distinct(\.region), countries: distinct(\.country))
     }
 
     /// Daily deterministic shuffle of unfinished lessons, one per Learn category.
     func dailyLessons(_ model: HomeContentModel, now: Date) -> [HomeLessonSuggestion] {
+        let regions = model.lessonCatalog.filter { $0.kind == .region }
         let day = calendar.ordinality(of: .day, in: .era, for: now) ?? 0
         return [CourseKind.region, .grape, .path].compactMap { kind in
             let candidates = model.lessonCatalog.filter { $0.kind == kind }.flatMap { course -> [HomeLessonSuggestion] in
@@ -52,7 +50,8 @@ struct HomeCardsBuilder: Sendable {
                 guard CourseRules.state(of: course, module: module) != .done,
                       let entry = CourseRules.entry(for: course, module: module, progress: model.lessonProgress),
                       let lesson = course.lessons.first(where: { $0.id == entry.lessonID }), !lesson.isReview else { return [] }
-                return [HomeLessonSuggestion(course: course, lesson: lesson)]
+                let origin = kind == .grape ? GrapeOrigin(grape: course, regions: regions) : nil
+                return [HomeLessonSuggestion(course: course, lesson: lesson, grapeOrigin: origin)]
             }
             return candidates.min { lhs, rhs in
                 let a = dailyRank("\(day):\(lhs.course.id)")
@@ -114,7 +113,10 @@ struct HomeCardsBuilder: Sendable {
                 let rightSimilarity = Similarity.between(rhs.profile, model.palateMap)
                 return leftSimilarity == rightSimilarity ? lhs.id < rhs.id : leftSimilarity > rightSimilarity
             }
-            return wine.map { PalateWineSuggestion(wine: $0, axis: axis, level: level) }
+            return wine.map {
+                PalateWineSuggestion(wine: $0, axis: axis, level: level,
+                                     match: Similarity.percent($0.profile, model.palateMap))
+            }
         }
     }
 }

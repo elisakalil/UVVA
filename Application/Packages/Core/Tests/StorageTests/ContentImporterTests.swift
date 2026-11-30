@@ -31,7 +31,6 @@ struct ContentImporterTests {
         #expect(try count(RecipeEntity.self) == 2)
         #expect(try count(ModuleEntity.self) == 1)
         #expect(try count(LessonEntity.self) == 2)
-        #expect(try count(GlossaryTermEntity.self) == 1)
         #expect(try count(QuizQuestionEntity.self) == 24)
     }
 
@@ -72,7 +71,7 @@ struct ContentImporterTests {
         #expect(try count(RecipeEntity.self) == 2)
     }
 
-    @Test func newVersion_replacesRecipesLessonsGlossaryAndQuiz_withoutDuplicates() async throws {
+    @Test func newVersion_replacesRecipesLessonsAndQuiz_withoutDuplicates() async throws {
         _ = try await importer.importIfNeeded(from: source(ContentFixture()), currentVersion: nil)
         var next = ContentFixture()
         next.version = "v2"
@@ -84,7 +83,6 @@ struct ContentImporterTests {
         #expect(try count(ModuleEntity.self) == 1)
         #expect(try count(LessonEntity.self) == 3)
         #expect(try count(QuizQuestionEntity.self) == 24)
-        #expect(try count(GlossaryTermEntity.self) == 1)
     }
 
     @Test func changingLanguage_reimportsContentUsingTheSameIDsAndKeepsPersonalProgress() async throws {
@@ -94,10 +92,9 @@ struct ContentImporterTests {
         var portuguese = english
         portuguese.version = "pt-BR-v1"
         portuguese.modules[0]["title"] = "O que é vinho"
-        portuguese.terms[0]["term"] = "Acidez"
         let translation = try portuguese.write()
         defer { try? FileManager.default.removeItem(at: translation) }
-        for name in ["manifest", "learn", "glossary", "recipes"] {
+        for name in ["manifest", "learn", "recipes"] {
             try FileManager.default.copyItem(at: translation.appending(path: "\(name).json"),
                                              to: directory.appending(path: "\(name)-pt-BR.json"))
         }
@@ -119,7 +116,6 @@ struct ContentImporterTests {
         let modules = try context.fetch(FetchDescriptor<ModuleEntity>())
         #expect(modules.first?.title == "O que é vinho")
         #expect(modules.first?.lessons.contains { $0.id == progress.lessonID } == true)
-        #expect(try context.fetch(FetchDescriptor<GlossaryTermEntity>()).first?.term == "Acidez")
         #expect(try await learning.progress()[progress.lessonID] == progress)
         #expect(try await learning.certificates().map(\.courseID) == [certificate.courseID])
 

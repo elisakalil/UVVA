@@ -25,6 +25,10 @@ struct LearnResourcesUIModel {
     func noResults(_ query: String) -> String {
         String(localized: "Nothing matches “\(query.trimmingCharacters(in: .whitespaces))”. Try a region, a grape or a country.", bundle: .module)
     }
+    /// Over the closest courses and lessons, when none holds the search as typed.
+    func closest(_ query: String) -> String {
+        String(localized: "Closest to “\(query.trimmingCharacters(in: .whitespaces))”", bundle: .module)
+    }
     static func countryLabel(_ country: String) -> String {
         String(localized: String.LocalizationValue(country), bundle: .module)
     }

@@ -200,6 +200,16 @@
         }
       }
     },
+    "Closest to “%@”" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais próximos de “%@”"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "pt-BR" : {

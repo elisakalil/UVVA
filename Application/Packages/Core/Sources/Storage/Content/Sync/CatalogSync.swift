@@ -15,14 +15,16 @@ public final class CatalogSync: Sendable {
     private let cloud: any CatalogCloudService
     private let writer: CatalogWriter
     private let texts: CatalogTextCache?
+    private let englishTexts: Bool
     private let cap: Int
     private let interval: TimeInterval
 
     public init(cloud: any CatalogCloudService, writer: CatalogWriter, cap: Int = CatalogSchema.deviceCap,
-                interval: TimeInterval = 24 * 3600, texts: CatalogTextCache? = nil) {
+                interval: TimeInterval = 24 * 3600, texts: CatalogTextCache? = nil, englishTexts: Bool = false) {
         self.cloud = cloud
         self.writer = writer
         self.texts = texts
+        self.englishTexts = englishTexts
         self.cap = cap
         self.interval = interval
     }
@@ -81,7 +83,7 @@ public final class CatalogSync: Sendable {
     private func syncTexts(version: String) async {
         guard let texts, texts.version != version else { return }
         do {
-            let translations = try await cloud.portugueseTexts()
+            let translations = try await (englishTexts ? cloud.englishTexts() : cloud.portugueseTexts())
             try Task.checkCancellation()
             try texts.save(translations, version: version)
         } catch is CancellationError {

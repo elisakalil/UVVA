@@ -10,7 +10,7 @@ struct CellarLoaderStub: LoadCellarUseCaseProtocol {
 @MainActor
 final class PreferencesStub: CellarPreferencesProtocol {
     var viewMode: CellarViewMode = .grid
-    var bannerViews = 0
+    var isBannerDismissed = false
 }
 
 enum Entries {

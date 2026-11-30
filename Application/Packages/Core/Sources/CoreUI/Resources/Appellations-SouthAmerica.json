@@ -1,0 +1,666 @@
+{
+  "Central Valley": {
+    "aliases": ["Valle Central"],
+    "pt-BR": {
+      "region": "O grande vale do centro do Chile, entre os Andes e a cordilheira da costa, onde fica a maior parte das vinhas do país. O verão é seco e ensolarado, a água vem do degelo dos Andes, e a uva amadurece sem doenças. O Chile é um dos poucos lugares do mundo onde a filoxera, a praga que destruiu as vinhas da Europa, nunca chegou, e por isso as videiras crescem no próprio pé. Os vinhos saem maduros e frutados, por um ótimo preço.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot, Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "Chile's great central valley, between the Andes and the coastal range, home to most of the country's vineyards. Summers are dry and sunny, water comes from Andean snowmelt, and grapes ripen free of disease. Chile is one of the few places in the world that phylloxera, the pest that destroyed Europe's vineyards, never reached, so the vines grow on their own roots. The wines come out ripe and fruity at a great price.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot, Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Maipo Valley": {
+    "aliases": ["Maipo", "Valle del Maipo"],
+    "pt-BR": {
+      "region": "O vale em volta de Santiago, ao pé dos Andes, o berço do vinho chileno. De dia o sol é forte; de noite, o ar frio desce das montanhas, e a Cabernet Sauvignon amadurece guardando frescor, com sabor de cassis e um toque de menta. Ganhou o selo porque as vinícolas mais antigas do Chile nasceram aqui no século 19, e os seus Cabernets estão entre os melhores tintos da América do Sul.",
+      "grapes": "Pelo menos 85% das uvas são do Maipo, sobretudo Cabernet Sauvignon, com Carmenère e Merlot."
+    },
+    "en": {
+      "region": "The valley around Santiago, at the foot of the Andes, the cradle of Chilean wine. By day the sun is strong; at night cold air drains down from the mountains, and Cabernet Sauvignon ripens while keeping its freshness, tasting of blackcurrant with a hint of mint. It earned its seal because Chile's oldest wineries were born here in the 19th century, and its Cabernets are among South America's best reds.",
+      "grapes": "At least 85% of the grapes are from the Maipo, mostly Cabernet Sauvignon, with Carmenère and Merlot."
+    }
+  },
+  "Puente Alto": {
+    "pt-BR": {
+      "region": "Uma área do Maipo, junto ao rio e ao pé dos Andes, com chão de pedras e cascalho. A brisa fria da montanha e o chão pobre dão à Cabernet Sauvignon tintos elegantes, entre os mais famosos e caros do Chile.",
+      "grapes": "Sobretudo Cabernet Sauvignon, de Puente Alto."
+    },
+    "en": {
+      "region": "An area of the Maipo, by the river at the foot of the Andes, with stony, gravelly soil. Cool mountain breeze and poor soil give Cabernet Sauvignon elegant reds, among Chile's most famous and expensive.",
+      "grapes": "Mostly Cabernet Sauvignon, from Puente Alto."
+    }
+  },
+  "Pirque": {
+    "pt-BR": {
+      "region": "Uma área do Maipo, ao pé dos Andes, ao sul de Santiago, refrescada à noite pelo ar da montanha. A Cabernet dá tintos frescos e elegantes.",
+      "grapes": "Cabernet Sauvignon e Carmenère, de Pirque."
+    },
+    "en": {
+      "region": "An area of the Maipo, at the foot of the Andes south of Santiago, cooled at night by mountain air. Cabernet gives fresh, elegant reds.",
+      "grapes": "Cabernet Sauvignon and Carmenère, from Pirque."
+    }
+  },
+  "Buin": {
+    "pt-BR": {
+      "region": "Uma área do Maipo, ao sul de Santiago, com terras férteis junto ao rio. Faz tintos maduros e frutados de Cabernet e Carmenère.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Merlot, de Buin."
+    },
+    "en": {
+      "region": "An area of the Maipo, south of Santiago, with fertile land by the river. It makes ripe, fruity Cabernet and Carmenère reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Merlot, from Buin."
+    }
+  },
+  "Santiago": {
+    "pt-BR": {
+      "region": "As vinhas em volta de Santiago, a capital do Chile, ao pé dos Andes, dentro do vale do Maipo. Os dias de sol e as noites frescas dão tintos maduros e frescos.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Merlot."
+    },
+    "en": {
+      "region": "The vineyards around Santiago, Chile's capital, at the foot of the Andes within the Maipo valley. Sunny days and cool nights give ripe, fresh reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Merlot."
+    }
+  },
+  "Rapel Valley": {
+    "aliases": ["Rapel", "Valle del Rapel"],
+    "pt-BR": {
+      "region": "Um grande vale no centro do Chile, formado pelos vales de Cachapoal e Colchagua. O clima quente e seco e a água dos Andes dão tintos maduros e encorpados.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot e Syrah."
+    },
+    "en": {
+      "region": "A large valley in central Chile, made up of the Cachapoal and Colchagua valleys. The warm, dry climate and Andean water give ripe, full reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot and Syrah."
+    }
+  },
+  "Colchagua Valley": {
+    "aliases": ["Colchagua", "Valle de Colchagua"],
+    "pt-BR": {
+      "region": "Um vale no centro do Chile, mais quente e protegido do frio do mar por colinas. As uvas amadurecem por completo e dão tintos encorpados e maduros. É aqui que a Carmenère, uva de Bordeaux que desapareceu na Europa e foi redescoberta no Chile em 1994, dá os seus melhores vinhos. Ganhou o selo como a região dos grandes tintos chilenos, com encostas famosas como Apalta.",
+      "grapes": "Pelo menos 85% das uvas são de Colchagua: Cabernet Sauvignon, Carmenère, Syrah e Malbec."
+    },
+    "en": {
+      "region": "A valley in central Chile, warmer and sheltered from the sea's cold by hills. The grapes ripen fully and give full, ripe reds. It is here that Carmenère, a Bordeaux grape that vanished from Europe and was rediscovered in Chile in 1994, makes its best wines. It earned its seal as the region of Chile's great reds, with famous slopes such as Apalta.",
+      "grapes": "At least 85% of the grapes are from Colchagua: Cabernet Sauvignon, Carmenère, Syrah and Malbec."
+    }
+  },
+  "Apalta": {
+    "pt-BR": {
+      "region": "Uma encosta em forma de ferradura no vale de Colchagua, virada para o sol e protegida do vento. O sol forte e o chão pobre de granito dão alguns dos tintos mais famosos e concentrados do Chile.",
+      "grapes": "Carmenère, Cabernet Sauvignon, Syrah e Merlot, de Apalta."
+    },
+    "en": {
+      "region": "A horseshoe-shaped slope in the Colchagua valley, facing the sun and sheltered from the wind. Strong sun and poor granite soil give some of Chile's most famous, concentrated reds.",
+      "grapes": "Carmenère, Cabernet Sauvignon, Syrah and Merlot, from Apalta."
+    }
+  },
+  "Santa Cruz": {
+    "pt-BR": {
+      "region": "A cidade no coração do vale de Colchagua, no Chile, quente e ensolarada. Faz tintos maduros e encorpados.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Syrah."
+    },
+    "en": {
+      "region": "The town at the heart of the Colchagua valley, in Chile, warm and sunny. It makes ripe, full reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Syrah."
+    }
+  },
+  "Lolol Valley": {
+    "aliases": ["Lolol"],
+    "pt-BR": {
+      "region": "A parte oeste do vale de Colchagua, mais perto do mar e mais fresca. As noites frias dão tintos frescos de Syrah e brancos vivos.",
+      "grapes": "Syrah, Cabernet Sauvignon, Carmenère e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The western part of the Colchagua valley, closer to the sea and cooler. Cold nights give fresh Syrah reds and lively whites.",
+      "grapes": "Syrah, Cabernet Sauvignon, Carmenère and Sauvignon Blanc."
+    }
+  },
+  "Marchigue": {
+    "pt-BR": {
+      "region": "A parte oeste e seca do vale de Colchagua, no Chile, com colinas que recebem a brisa do Pacífico. Faz tintos maduros de Cabernet e Syrah.",
+      "grapes": "Cabernet Sauvignon, Syrah e Carmenère."
+    },
+    "en": {
+      "region": "The dry western part of the Colchagua valley, in Chile, with hills that catch the Pacific breeze. It makes ripe Cabernet and Syrah reds.",
+      "grapes": "Cabernet Sauvignon, Syrah and Carmenère."
+    }
+  },
+  "Cachapoal Valley": {
+    "aliases": ["Cachapoal", "Valle del Cachapoal"],
+    "pt-BR": {
+      "region": "Um vale no centro do Chile, ao pé dos Andes, ao norte de Colchagua. A brisa fria da montanha à noite dá tintos frescos e encorpados. É a terra de Peumo, famosa pela Carmenère.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot e Syrah."
+    },
+    "en": {
+      "region": "A valley in central Chile, at the foot of the Andes, north of Colchagua. Cold mountain breeze at night gives fresh, full reds. It is the home of Peumo, famous for Carmenère.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Merlot and Syrah."
+    }
+  },
+  "Peumo": {
+    "pt-BR": {
+      "region": "Uma curva do rio Cachapoal, no centro do Chile, com chão fundo e úmido. A Carmenère, que precisa de um verão longo e de água, encontra aqui o lugar ideal e dá os tintos mais famosos dessa uva no Chile, com sabor de frutas pretas e pimentão.",
+      "grapes": "Sobretudo Carmenère, de Peumo."
+    },
+    "en": {
+      "region": "A bend of the Cachapoal river, in central Chile, with deep, moist soil. Carmenère, which needs a long summer and water, finds its ideal spot here and makes Chile's most famous reds from that grape, tasting of black fruit and bell pepper.",
+      "grapes": "Mostly Carmenère, from Peumo."
+    }
+  },
+  "Curicó Valley": {
+    "aliases": ["Curicó", "Valle de Curicó"],
+    "pt-BR": {
+      "region": "Um vale no centro do Chile, ao sul de Colchagua, com água abundante dos Andes. Faz tintos e brancos frutados, por um ótimo preço. Nos anos 1970, uma família espanhola instalou aqui uma das primeiras vinícolas modernas do Chile.",
+      "grapes": "Cabernet Sauvignon, Merlot, Carmenère, Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "A valley in central Chile, south of Colchagua, with plenty of Andean water. It makes fruity reds and whites at a great price. In the 1970s a Spanish family set up one of Chile's first modern wineries here.",
+      "grapes": "Cabernet Sauvignon, Merlot, Carmenère, Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Lontué Valley": {
+    "aliases": ["Lontué"],
+    "pt-BR": {
+      "region": "Uma parte do vale de Curicó, no centro do Chile, com água do rio Lontué. Faz tintos e brancos frutados.",
+      "grapes": "Cabernet Sauvignon, Merlot, Carmenère e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "Part of the Curicó valley, in central Chile, watered by the Lontué river. It makes fruity reds and whites.",
+      "grapes": "Cabernet Sauvignon, Merlot, Carmenère and Sauvignon Blanc."
+    }
+  },
+  "Molina": {
+    "pt-BR": {
+      "region": "Uma área do vale de Curicó, no centro do Chile, com algumas das maiores vinhas do país. Faz vinhos frutados e fáceis.",
+      "grapes": "Cabernet Sauvignon, Merlot e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "An area of the Curicó valley, in central Chile, with some of the country's largest vineyards. It makes fruity, easy wines.",
+      "grapes": "Cabernet Sauvignon, Merlot and Sauvignon Blanc."
+    }
+  },
+  "Maule Valley": {
+    "aliases": ["Maule", "Valle del Maule"],
+    "pt-BR": {
+      "region": "O maior e mais antigo vale de vinho do Chile, no sul do Vale Central. Aqui ficam vinhas centenárias de País e Carignan, plantadas pelos espanhóis e cultivadas sem irrigação, só com a chuva. Dão vinhos concentrados e cheios de caráter. Ganhou o selo por essas vinhas velhas, que hoje produtores recuperam.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Carignan, País e Merlot, do Maule."
+    },
+    "en": {
+      "region": "Chile's largest and oldest wine valley, in the south of the Central Valley. Here stand century-old País and Carignan vineyards, planted by the Spanish and farmed without irrigation, on rain alone. They give concentrated wines full of character. It earned its seal for those old vineyards, now being revived by producers.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Carignan, País and Merlot, from the Maule."
+    }
+  },
+  "Loncomilla Valley": {
+    "aliases": ["Loncomilla"],
+    "pt-BR": {
+      "region": "Uma parte do vale do Maule, no centro-sul do Chile, junto ao rio Loncomilla. Faz tintos maduros e frutados.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Merlot."
+    },
+    "en": {
+      "region": "Part of the Maule valley, in south-central Chile, by the Loncomilla river. It makes ripe, fruity reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Merlot."
+    }
+  },
+  "San Clemente": {
+    "pt-BR": {
+      "region": "Uma área do vale do Maule, no Chile, ao pé dos Andes, perto de Talca. Faz tintos maduros e frescos.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Merlot."
+    },
+    "en": {
+      "region": "An area of the Maule valley, in Chile, at the foot of the Andes near Talca. It makes ripe, fresh reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Merlot."
+    }
+  },
+  "Rio Claro": {
+    "pt-BR": {
+      "region": "Uma área do vale do Maule, no Chile, junto ao rio Claro. Faz tintos frutados.",
+      "grapes": "Cabernet Sauvignon, Carmenère e Merlot."
+    },
+    "en": {
+      "region": "An area of the Maule valley, in Chile, by the Claro river. It makes fruity reds.",
+      "grapes": "Cabernet Sauvignon, Carmenère and Merlot."
+    }
+  },
+  "Cauquenes Valley": {
+    "aliases": ["Cauquenes"],
+    "pt-BR": {
+      "region": "Colinas de granito no sul do Maule, no Chile, com vinhas velhas cultivadas sem irrigação. A Carignan e a País dão aqui tintos concentrados e frescos.",
+      "grapes": "Carignan, País e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "Granite hills in the southern Maule, in Chile, with old vineyards farmed without irrigation. Carignan and País give concentrated, fresh reds here.",
+      "grapes": "Carignan, País and Cabernet Sauvignon."
+    }
+  },
+  "Itata Valley": {
+    "aliases": ["Itata"],
+    "pt-BR": {
+      "region": "Colinas de granito no sul do Chile, mais chuvosas e frescas, com algumas das vinhas mais antigas das Américas, plantadas pelos espanhóis no século 16. As videiras velhas de País e Moscatel, cultivadas sem irrigação, dão vinhos leves e cheios de caráter.",
+      "grapes": "País, Cinsault e Moscatel de Alejandría."
+    },
+    "en": {
+      "region": "Granite hills in southern Chile, wetter and cooler, with some of the oldest vineyards in the Americas, planted by the Spanish in the 16th century. Old País and Muscat vines, farmed without irrigation, give light wines full of character.",
+      "grapes": "País, Cinsault and Moscatel de Alejandría."
+    }
+  },
+  "Bío Bío Valley": {
+    "aliases": ["Bío Bío"],
+    "pt-BR": {
+      "region": "Um vale no sul do Chile, mais frio e chuvoso que o centro. As uvas amadurecem devagar e guardam acidez, e os vinhos saem frescos e leves.",
+      "grapes": "Pinot Noir, Chardonnay, Riesling e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "A valley in southern Chile, colder and wetter than the centre. The grapes ripen slowly and keep their acidity, and the wines come out fresh and light.",
+      "grapes": "Pinot Noir, Chardonnay, Riesling and Sauvignon Blanc."
+    }
+  },
+  "Patagonia (Chile)": {
+    "pt-BR": {
+      "region": "O extremo sul do Chile, frio e ventoso. As uvas amadurecem no limite e dão vinhos leves e muito frescos.",
+      "grapes": "Pinot Noir, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "Chile's far south, cold and windy. The grapes ripen at their limit and give light, very fresh wines.",
+      "grapes": "Pinot Noir, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Casablanca Valley": {
+    "aliases": ["Casablanca", "Valle de Casablanca"],
+    "pt-BR": {
+      "region": "Um vale entre Santiago e o porto de Valparaíso, perto do Pacífico. Uma corrente marinha gelada, vinda da Antártida, cria neblina nas manhãs e deixa o vale fresco, e as uvas amadurecem devagar, guardando acidez e aroma. Ganhou o selo porque, nos anos 1980, foi o primeiro vale frio do Chile a ser plantado, e mostrou que o país podia fazer grandes brancos.",
+      "grapes": "Pelo menos 85% das uvas são de Casablanca: Sauvignon Blanc, Chardonnay e Pinot Noir."
+    },
+    "en": {
+      "region": "A valley between Santiago and the port of Valparaíso, near the Pacific. A freezing current from Antarctica brings morning fog and keeps the valley cool, so the grapes ripen slowly, keeping acidity and aroma. It earned its seal because in the 1980s it was the first cool valley planted in Chile, proving the country could make great whites.",
+      "grapes": "At least 85% of the grapes are from Casablanca: Sauvignon Blanc, Chardonnay and Pinot Noir."
+    }
+  },
+  "San Antonio": {
+    "aliases": ["San Antonio Valley", "San Antonio Valley (CL)"],
+    "pt-BR": {
+      "region": "Colinas junto ao Pacífico, ao sul de Casablanca, as vinhas mais perto do mar do Chile. A corrente gelada do oceano e a neblina dão uvas que amadurecem devagar, e os brancos saem vivos, aromáticos e com um toque salgado.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir e Syrah."
+    },
+    "en": {
+      "region": "Hills by the Pacific, south of Casablanca, Chile's vineyards closest to the sea. The ocean's cold current and fog make the grapes ripen slowly, and the whites come out lively, aromatic and slightly salty.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir and Syrah."
+    }
+  },
+  "Leyda Valley": {
+    "aliases": ["Leyda", "Valle de Leyda"],
+    "pt-BR": {
+      "region": "Colinas a poucos quilômetros do Pacífico, dentro de San Antonio, no Chile. O vento frio do mar e a neblina dão uvas muito frescas, e a Sauvignon Blanc sai viva e aromática, com sabor de limão e ervas. Foi plantado só nos anos 1990, e hoje é um dos melhores lugares do Chile para brancos e Pinot Noir.",
+      "grapes": "Sauvignon Blanc, Chardonnay e Pinot Noir, de Leyda."
+    },
+    "en": {
+      "region": "Hills a few kilometres from the Pacific, within San Antonio, in Chile. Cold sea wind and fog give very fresh grapes, and Sauvignon Blanc comes out lively and aromatic, tasting of lemon and herbs. It was only planted in the 1990s and is now one of Chile's best places for whites and Pinot Noir.",
+      "grapes": "Sauvignon Blanc, Chardonnay and Pinot Noir, from Leyda."
+    }
+  },
+  "Leyda Valley-Maipo Valley": {
+    "pt-BR": {
+      "region": "Um vinho que mistura uvas de dois vales chilenos: as frescas de Leyda, junto ao Pacífico, e as mais maduras do Maipo, ao pé dos Andes. A mistura junta frescor e corpo.",
+      "grapes": "Uvas de Leyda e do Maipo."
+    },
+    "en": {
+      "region": "A wine blending grapes from two Chilean valleys: the fresh ones of Leyda, by the Pacific, and the riper ones of the Maipo, at the foot of the Andes. The blend brings together freshness and body.",
+      "grapes": "Grapes from Leyda and the Maipo."
+    }
+  },
+  "Casablanca & Leyda Valleys": {
+    "aliases": ["Casablanca and Leyda Valleys"],
+    "pt-BR": {
+      "region": "Um vinho que mistura uvas de dois vales frios do Chile junto ao Pacífico, Casablanca e Leyda, onde a neblina do oceano faz as uvas amadurecerem devagar. Sai fresco e aromático.",
+      "grapes": "Uvas de Casablanca e Leyda, sobretudo Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "A wine blending grapes from two cool Chilean valleys by the Pacific, Casablanca and Leyda, where ocean fog makes the grapes ripen slowly. It comes out fresh and aromatic.",
+      "grapes": "Grapes from Casablanca and Leyda, mostly Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Aconcagua Valley": {
+    "aliases": ["Valle del Aconcagua"],
+    "pt-BR": {
+      "region": "O vale do rio Aconcagua, ao norte de Santiago, que leva o nome da montanha mais alta das Américas. O interior do vale é quente e dá tintos maduros e encorpados; perto do mar é mais fresco. Ganhou o selo como um dos vales históricos do Chile.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Syrah e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "The Aconcagua river valley, north of Santiago, named after the highest mountain in the Americas. Inland the valley is warm and gives ripe, full reds; near the sea it is cooler. It earned its seal as one of Chile's historic valleys.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Syrah and Sauvignon Blanc."
+    }
+  },
+  "Aconcagua": {
+    "pt-BR": {
+      "region": "A região do vale do Aconcagua, ao norte de Santiago, que inclui Casablanca e San Antonio. Vai do interior quente, com tintos maduros, à costa fria, com brancos frescos.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Syrah, Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "The Aconcagua region, north of Santiago, which includes Casablanca and San Antonio. It runs from the warm interior, with ripe reds, to the cold coast, with fresh whites.",
+      "grapes": "Cabernet Sauvignon, Carmenère, Syrah, Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Aconcagua Costa": {
+    "pt-BR": {
+      "region": "A parte do vale do Aconcagua mais perto do Pacífico, a poucos quilômetros do mar, fria e com neblina. Dá brancos frescos e minerais e Pinot Noir leve.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir e Syrah."
+    },
+    "en": {
+      "region": "The part of the Aconcagua valley closest to the Pacific, a few kilometres from the sea, cold and foggy. It gives fresh, mineral whites and light Pinot Noir.",
+      "grapes": "Sauvignon Blanc, Chardonnay, Pinot Noir and Syrah."
+    }
+  },
+  "Limarí Valley": {
+    "aliases": ["Limarí", "Valle del Limarí"],
+    "pt-BR": {
+      "region": "Um vale semidesértico no norte do Chile, onde quase não chove. Todas as manhãs a neblina do Pacífico refresca as vinhas, e o chão tem calcário, raro no Chile. A Chardonnay dá aqui brancos frescos e minerais, entre os melhores da América do Sul.",
+      "grapes": "Chardonnay, Sauvignon Blanc, Pinot Noir e Syrah, do Limarí."
+    },
+    "en": {
+      "region": "A semi-desert valley in northern Chile, where it almost never rains. Every morning Pacific fog cools the vines, and the soil has limestone, rare in Chile. Chardonnay makes fresh, mineral whites here, among South America's best.",
+      "grapes": "Chardonnay, Sauvignon Blanc, Pinot Noir and Syrah, from the Limarí."
+    }
+  },
+  "Elqui Valley": {
+    "aliases": ["Elqui"],
+    "pt-BR": {
+      "region": "Um vale no deserto do norte do Chile, com vinhas que sobem até mais de 2.000 metros e um céu tão limpo que tem observatórios astronômicos. O sol forte e as noites frias dão tintos de Syrah intensos e frescos. É também a terra do pisco.",
+      "grapes": "Syrah, Sauvignon Blanc e Carmenère, do Elqui."
+    },
+    "en": {
+      "region": "A valley in the desert of northern Chile, with vineyards climbing above 2,000 metres and skies so clear it has astronomical observatories. Strong sun and cold nights give intense, fresh Syrah reds. It is also pisco country.",
+      "grapes": "Syrah, Sauvignon Blanc and Carmenère, from the Elqui."
+    }
+  },
+  "Chile": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar do Chile, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Chile, with no rules on grapes or production."
+    }
+  },
+  "Mendoza": {
+    "pt-BR": {
+      "region": "Um deserto aos pés dos Andes, no oeste da Argentina, transformado em vinha com a água do degelo das montanhas, levada por canais desde o tempo dos povos nativos. As vinhas ficam entre 600 e 1.500 metros: o sol é fortíssimo de dia e as noites são frias, e o ar seco quase não deixa as uvas adoecerem. Foi aqui que a Malbec, uva francesa quase esquecida, encontrou a sua casa e virou a uva da Argentina, com tintos escuros, macios e frutados. Ganhou o selo porque produz a maior parte do vinho argentino.",
+      "grapes": "Sobretudo Malbec, com Cabernet Sauvignon, Bonarda, Chardonnay e Torrontés."
+    },
+    "en": {
+      "region": "A desert at the foot of the Andes, in western Argentina, turned into vineyards with mountain snowmelt carried by channels dating back to native peoples. The vineyards lie between 600 and 1,500 metres: the sun is fierce by day and nights are cold, and the dry air keeps the grapes almost free of disease. It was here that Malbec, a nearly forgotten French grape, found its home and became Argentina's grape, with dark, soft, fruity reds. It earned its seal because it makes most of Argentina's wine.",
+      "grapes": "Mostly Malbec, with Cabernet Sauvignon, Bonarda, Chardonnay and Torrontés."
+    }
+  },
+  "Luján de Cuyo": {
+    "pt-BR": {
+      "region": "A zona histórica de Mendoza, ao sul da cidade, junto ao rio Mendoza, entre 900 e 1.100 metros. Aqui ficam muitas das vinhas mais antigas de Malbec, que dão tintos macios e profundos. Ganhou o selo porque, em 1993, foi a primeira denominação de origem da Argentina.",
+      "grapes": "Sobretudo Malbec, com Cabernet Sauvignon, de Luján de Cuyo."
+    },
+    "en": {
+      "region": "Mendoza's historic zone, south of the city, by the Mendoza river, 900 to 1,100 metres up. Many of the oldest Malbec vineyards stand here, giving soft, deep reds. It earned its seal because in 1993 it became Argentina's first appellation of origin.",
+      "grapes": "Mostly Malbec, with Cabernet Sauvignon, from Luján de Cuyo."
+    }
+  },
+  "Agrelo": {
+    "pt-BR": {
+      "region": "Uma área de Luján de Cuyo, em Mendoza, um pouco mais alta e fresca, com chão de argila. A Malbec dá tintos encorpados e macios.",
+      "grapes": "Malbec, Cabernet Sauvignon e Chardonnay, de Agrelo."
+    },
+    "en": {
+      "region": "An area of Luján de Cuyo, in Mendoza, a little higher and cooler, on clay soil. Malbec gives full, soft reds.",
+      "grapes": "Malbec, Cabernet Sauvignon and Chardonnay, from Agrelo."
+    }
+  },
+  "Perdriel": {
+    "pt-BR": {
+      "region": "Uma área de Luján de Cuyo, em Mendoza, junto ao rio, com chão de pedras. A Malbec e a Cabernet dão tintos maduros e elegantes.",
+      "grapes": "Malbec e Cabernet Sauvignon, de Perdriel."
+    },
+    "en": {
+      "region": "An area of Luján de Cuyo, in Mendoza, by the river, with stony soil. Malbec and Cabernet give ripe, elegant reds.",
+      "grapes": "Malbec and Cabernet Sauvignon, from Perdriel."
+    }
+  },
+  "Maipú": {
+    "pt-BR": {
+      "region": "Uma área perto da cidade de Mendoza, com algumas das vinícolas mais antigas da Argentina. É mais quente e mais baixa, e dá tintos maduros e macios.",
+      "grapes": "Malbec, Cabernet Sauvignon, Bonarda e Syrah."
+    },
+    "en": {
+      "region": "An area near the city of Mendoza, with some of Argentina's oldest wineries. It is lower and warmer, and gives ripe, soft reds.",
+      "grapes": "Malbec, Cabernet Sauvignon, Bonarda and Syrah."
+    }
+  },
+  "Uco Valley": {
+    "aliases": ["Valle de Uco"],
+    "pt-BR": {
+      "region": "Um vale alto ao sul de Mendoza, entre 900 e 1.500 metros, colado aos Andes. A altitude dá sol intenso e noites geladas, e a uva amadurece guardando frescor e cor. Os tintos de Malbec saem escuros, frescos e perfumados, e os brancos, vivos. Ganhou fama nos anos 1990 como a região dos melhores vinhos de altitude da Argentina.",
+      "grapes": "Malbec, Cabernet Franc, Cabernet Sauvignon, Chardonnay e Sauvignon Blanc."
+    },
+    "en": {
+      "region": "A high valley south of Mendoza, 900 to 1,500 metres up, right against the Andes. Altitude brings intense sun and freezing nights, and the grapes ripen while keeping freshness and colour. Malbec reds come out dark, fresh and fragrant, and the whites lively. It became famous in the 1990s as the region of Argentina's best high-altitude wines.",
+      "grapes": "Malbec, Cabernet Franc, Cabernet Sauvignon, Chardonnay and Sauvignon Blanc."
+    }
+  },
+  "Tupungato": {
+    "pt-BR": {
+      "region": "A parte norte e mais alta do Vale de Uco, em Mendoza, aos pés do vulcão Tupungato. As vinhas chegam perto de 1.500 metros, e o frio da altitude dá tintos frescos e brancos vivos.",
+      "grapes": "Malbec, Chardonnay, Pinot Noir e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The northern, highest part of the Uco Valley, in Mendoza, at the foot of the Tupungato volcano. The vineyards approach 1,500 metres, and the altitude's cold gives fresh reds and lively whites.",
+      "grapes": "Malbec, Chardonnay, Pinot Noir and Cabernet Sauvignon."
+    }
+  },
+  "Gualtallary": {
+    "pt-BR": {
+      "region": "Uma área de Tupungato, no Vale de Uco, com vinhas entre as mais altas de Mendoza, perto de 1.500 metros, e chão de pedras com calcário. Dá alguns dos Malbecs e Chardonnays mais frescos e minerais da Argentina.",
+      "grapes": "Malbec, Chardonnay e Cabernet Franc, de Gualtallary."
+    },
+    "en": {
+      "region": "An area of Tupungato, in the Uco Valley, with some of Mendoza's highest vineyards, near 1,500 metres, on stony soil with limestone. It gives some of Argentina's freshest, most mineral Malbecs and Chardonnays.",
+      "grapes": "Malbec, Chardonnay and Cabernet Franc, from Gualtallary."
+    }
+  },
+  "Tunuyán": {
+    "pt-BR": {
+      "region": "O centro do Vale de Uco, em Mendoza, ao pé dos Andes, a mais de 1.000 metros. As noites frias dão tintos de Malbec frescos e perfumados.",
+      "grapes": "Malbec, Cabernet Franc e Chardonnay."
+    },
+    "en": {
+      "region": "The heart of the Uco Valley, in Mendoza, at the foot of the Andes, over 1,000 metres up. Cold nights give fresh, fragrant Malbec reds.",
+      "grapes": "Malbec, Cabernet Franc and Chardonnay."
+    }
+  },
+  "Vista Flores": {
+    "pt-BR": {
+      "region": "Uma área de Tunuyán, no Vale de Uco, em Mendoza, com chão de pedras e vista para os Andes. A Malbec dá tintos frescos e frutados.",
+      "grapes": "Malbec, Cabernet Sauvignon e Merlot, de Vista Flores."
+    },
+    "en": {
+      "region": "An area of Tunuyán, in the Uco Valley, Mendoza, with stony soil and views of the Andes. Malbec gives fresh, fruity reds.",
+      "grapes": "Malbec, Cabernet Sauvignon and Merlot, from Vista Flores."
+    }
+  },
+  "San Carlos": {
+    "pt-BR": {
+      "region": "A parte sul do Vale de Uco, em Mendoza, onde ficam Paraje Altamira e La Consulta. A altitude e o chão de pedras dão tintos frescos e concentrados.",
+      "grapes": "Malbec, Cabernet Franc e Chardonnay."
+    },
+    "en": {
+      "region": "The southern part of the Uco Valley, in Mendoza, home of Paraje Altamira and La Consulta. Altitude and stony soil give fresh, concentrated reds.",
+      "grapes": "Malbec, Cabernet Franc and Chardonnay."
+    }
+  },
+  "Paraje Altamira": {
+    "pt-BR": {
+      "region": "Um leque de pedras e calcário deixado por um rio antigo em San Carlos, no Vale de Uco. O chão pobre, cheio de pedras cobertas de calcário, dá Malbecs concentrados, minerais e frescos. Ganhou o selo de indicação geográfica em 2013, um dos primeiros dentro do Vale de Uco.",
+      "grapes": "Sobretudo Malbec, de Paraje Altamira."
+    },
+    "en": {
+      "region": "A fan of stones and limestone left by an ancient river in San Carlos, in the Uco Valley. The poor, stony soil, the stones coated in limestone, gives concentrated, mineral, fresh Malbecs. It received its geographical indication in 2013, one of the first within the Uco Valley.",
+      "grapes": "Mostly Malbec, from Paraje Altamira."
+    }
+  },
+  "La Consulta": {
+    "pt-BR": {
+      "region": "Uma área de San Carlos, no Vale de Uco, com algumas das vinhas mais velhas de Malbec de Mendoza. As videiras antigas e as noites frias dão tintos concentrados e frescos.",
+      "grapes": "Sobretudo Malbec, de La Consulta."
+    },
+    "en": {
+      "region": "An area of San Carlos, in the Uco Valley, with some of Mendoza's oldest Malbec vineyards. The old vines and cold nights give concentrated, fresh reds.",
+      "grapes": "Mostly Malbec, from La Consulta."
+    }
+  },
+  "San Rafael": {
+    "pt-BR": {
+      "region": "O sul de Mendoza, um oásis no deserto regado pelos rios Atuel e Diamante, entre 500 e 800 metros. Faz tintos maduros e frutados, por um ótimo preço. Tem denominação de origem própria desde os anos 1990.",
+      "grapes": "Malbec, Cabernet Sauvignon, Bonarda e Chenin Blanc."
+    },
+    "en": {
+      "region": "Southern Mendoza, a desert oasis watered by the Atuel and Diamante rivers, 500 to 800 metres up. It makes ripe, fruity reds at a great price. It has had its own appellation of origin since the 1990s.",
+      "grapes": "Malbec, Cabernet Sauvignon, Bonarda and Chenin Blanc."
+    }
+  },
+  "San Juan": {
+    "pt-BR": {
+      "region": "A província ao norte de Mendoza, mais quente e ensolarada, com vales no deserto regados pelos Andes. É a segunda região de vinho da Argentina e a terra da Syrah no país, que dá tintos maduros e apimentados.",
+      "grapes": "Syrah, Malbec, Bonarda e Torrontés."
+    },
+    "en": {
+      "region": "The province north of Mendoza, hotter and sunnier, with desert valleys watered by the Andes. It is Argentina's second wine region and the country's home of Syrah, which gives ripe, peppery reds.",
+      "grapes": "Syrah, Malbec, Bonarda and Torrontés."
+    }
+  },
+  "Tulum Valley": {
+    "aliases": ["Tulum"],
+    "pt-BR": {
+      "region": "O principal vale de vinho de San Juan, na Argentina, um oásis quente no deserto. Faz tintos maduros de Syrah e Malbec.",
+      "grapes": "Syrah, Malbec e Bonarda."
+    },
+    "en": {
+      "region": "San Juan's main wine valley, in Argentina, a hot desert oasis. It makes ripe Syrah and Malbec reds.",
+      "grapes": "Syrah, Malbec and Bonarda."
+    }
+  },
+  "Zonda Valley": {
+    "aliases": ["Zonda"],
+    "pt-BR": {
+      "region": "Um vale de San Juan, na Argentina, que dá nome ao zonda, o vento quente e seco que desce dos Andes. Faz tintos maduros e concentrados.",
+      "grapes": "Syrah, Malbec e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A valley in San Juan, Argentina, that gives its name to the zonda, the hot, dry wind coming down from the Andes. It makes ripe, concentrated reds.",
+      "grapes": "Syrah, Malbec and Cabernet Sauvignon."
+    }
+  },
+  "Pedernal Valley": {
+    "aliases": ["Pedernal"],
+    "pt-BR": {
+      "region": "Um vale alto de San Juan, na Argentina, a cerca de 1.350 metros, com chão de calcário. A altitude e o calcário dão tintos frescos e minerais, muito diferentes do resto da província.",
+      "grapes": "Malbec, Cabernet Sauvignon e Chardonnay."
+    },
+    "en": {
+      "region": "A high valley in San Juan, Argentina, about 1,350 metres up, with limestone soil. Altitude and limestone give fresh, mineral reds, very different from the rest of the province.",
+      "grapes": "Malbec, Cabernet Sauvignon and Chardonnay."
+    }
+  },
+  "Salta": {
+    "pt-BR": {
+      "region": "O noroeste da Argentina, com algumas das vinhas mais altas do mundo, entre 1.700 e mais de 3.000 metros, nos vales dos Andes. O sol é intensíssimo e as noites geladas: a uva cria casca grossa e o vinho sai escuro, concentrado e fresco. É a terra da Torrontés, uma uva branca argentina muito perfumada.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon e Tannat."
+    },
+    "en": {
+      "region": "North-west Argentina, with some of the world's highest vineyards, from 1,700 to over 3,000 metres, in Andean valleys. The sun is fierce and the nights freezing: the grape grows a thick skin and the wine comes out dark, concentrated and fresh. It is the home of Torrontés, a very fragrant Argentine white grape.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon and Tannat."
+    }
+  },
+  "Calchaquí Valley": {
+    "aliases": ["Valles Calchaquíes", "Calchaquí Valleys"],
+    "pt-BR": {
+      "region": "Os vales altos dos Andes no noroeste da Argentina, em Salta, com vinhas entre as mais altas do mundo, acima de 1.700 metros. O sol forte e o frio da noite dão tintos concentrados e o Torrontés perfumado.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon e Tannat."
+    },
+    "en": {
+      "region": "The high Andean valleys of north-west Argentina, in Salta, with vineyards among the world's highest, above 1,700 metres. Strong sun and cold nights give concentrated reds and fragrant Torrontés.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon and Tannat."
+    }
+  },
+  "Cafayate": {
+    "aliases": ["Cafayate Valley"],
+    "pt-BR": {
+      "region": "Uma cidade num vale alto dos Andes, em Salta, a cerca de 1.700 metros, cercada de montanhas vermelhas. O sol forte e as noites frias fazem da Torrontés um branco muito perfumado, com aroma de flores e pêssego, e dão tintos concentrados. É a capital da Torrontés.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon e Tannat, de Cafayate."
+    },
+    "en": {
+      "region": "A town in a high Andean valley in Salta, about 1,700 metres up, ringed by red mountains. Strong sun and cold nights make Torrontés a very fragrant white, smelling of flowers and peach, and give concentrated reds. It is the capital of Torrontés.",
+      "grapes": "Torrontés, Malbec, Cabernet Sauvignon and Tannat, from Cafayate."
+    }
+  },
+  "Jujuy": {
+    "pt-BR": {
+      "region": "O extremo norte da Argentina, nos vales dos Andes, com algumas das vinhas mais altas do mundo, acima de 2.500 metros. O sol fortíssimo e o frio dão vinhos raros, concentrados e frescos.",
+      "grapes": "Malbec, Syrah e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "Argentina's far north, in the Andean valleys, with some of the world's highest vineyards, above 2,500 metres. Fierce sun and cold give rare, concentrated, fresh wines.",
+      "grapes": "Malbec, Syrah and Cabernet Sauvignon."
+    }
+  },
+  "La Rioja": {
+    "pt-BR": {
+      "region": "Uma província do noroeste da Argentina (não a Rioja espanhola), com vales quentes e secos entre montanhas. É a terra da Torrontés Riojano, a variedade mais plantada dessa uva branca perfumada.",
+      "grapes": "Torrontés Riojano, Malbec, Bonarda e Syrah."
+    },
+    "en": {
+      "region": "A province of north-west Argentina (not Spain's Rioja), with hot, dry valleys between mountains. It is the home of Torrontés Riojano, the most planted form of that fragrant white grape.",
+      "grapes": "Torrontés Riojano, Malbec, Bonarda and Syrah."
+    }
+  },
+  "Famatina Valley": {
+    "aliases": ["Famatina"],
+    "pt-BR": {
+      "region": "O principal vale de vinho da província de La Rioja, na Argentina, ao pé da serra de Famatina. O sol e o calor dão Torrontés perfumado e tintos maduros.",
+      "grapes": "Torrontés Riojano, Malbec e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "The main wine valley of La Rioja province, in Argentina, at the foot of the Famatina range. Sun and heat give fragrant Torrontés and ripe reds.",
+      "grapes": "Torrontés Riojano, Malbec and Cabernet Sauvignon."
+    }
+  },
+  "Patagonia": {
+    "pt-BR": {
+      "region": "O sul da Argentina, um deserto ventoso onde as vinhas crescem em vales regados pelos rios Negro e Neuquén. O vento constante e as noites frias dão uvas sadias e frescas, e os vinhos saem elegantes: é a região do Pinot Noir na Argentina.",
+      "grapes": "Malbec, Pinot Noir, Merlot, Sauvignon Blanc e Chardonnay."
+    },
+    "en": {
+      "region": "Southern Argentina, a windy desert where vines grow in valleys watered by the Negro and Neuquén rivers. Constant wind and cold nights give healthy, fresh grapes, and the wines come out elegant: it is Argentina's Pinot Noir country.",
+      "grapes": "Malbec, Pinot Noir, Merlot, Sauvignon Blanc and Chardonnay."
+    }
+  },
+  "Neuquén": {
+    "pt-BR": {
+      "region": "Uma província da Patagônia argentina, onde as vinhas foram plantadas no deserto só nos anos 2000, com irrigação. O vento e as noites frias dão tintos frescos e elegantes.",
+      "grapes": "Malbec, Pinot Noir, Merlot e Cabernet Sauvignon."
+    },
+    "en": {
+      "region": "A province of Argentine Patagonia, where vineyards were planted in the desert only in the 2000s, with irrigation. Wind and cold nights give fresh, elegant reds.",
+      "grapes": "Malbec, Pinot Noir, Merlot and Cabernet Sauvignon."
+    }
+  },
+  "Rio Negro": {
+    "aliases": ["Río Negro Valley", "Alto Valle del Río Negro"],
+    "pt-BR": {
+      "region": "O vale do rio Negro, na Patagônia argentina, um oásis verde no deserto. Tem algumas das vinhas mais antigas da Patagônia, de Malbec e Pinot Noir plantadas há quase cem anos, que dão vinhos finos e frescos.",
+      "grapes": "Malbec, Pinot Noir, Merlot e Sémillon."
+    },
+    "en": {
+      "region": "The Negro river valley, in Argentine Patagonia, a green oasis in the desert. It has some of Patagonia's oldest vineyards, Malbec and Pinot Noir planted nearly a hundred years ago, which give fine, fresh wines.",
+      "grapes": "Malbec, Pinot Noir, Merlot and Sémillon."
+    }
+  },
+  "Argentina": {
+    "pt-BR": {
+      "method": "O rótulo só diz o país: as uvas podem vir de qualquer lugar da Argentina, sem regras de uvas ou de produção."
+    },
+    "en": {
+      "method": "The label only names the country: the grapes may come from anywhere in Argentina, with no rules on grapes or production."
+    }
+  }
+}

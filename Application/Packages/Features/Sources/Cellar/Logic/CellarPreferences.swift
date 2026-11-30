@@ -4,7 +4,7 @@ import Foundation
 @MainActor
 public final class CellarPreferences: CellarPreferencesProtocol {
     static let viewModeKey = "cellar.viewMode"
-    static let bannerViewsKey = "cellar.bannerViews"
+    static let bannerDismissedKey = "cellar.bannerDismissed"
     private let defaults: UserDefaults
 
     public init(defaults: UserDefaults = .standard) {
@@ -17,8 +17,8 @@ public final class CellarPreferences: CellarPreferencesProtocol {
         set { defaults.set(newValue.rawValue, forKey: Self.viewModeKey) }
     }
 
-    public var bannerViews: Int {
-        get { defaults.integer(forKey: Self.bannerViewsKey) }
-        set { defaults.set(newValue, forKey: Self.bannerViewsKey) }
+    public var isBannerDismissed: Bool {
+        get { defaults.bool(forKey: Self.bannerDismissedKey) }
+        set { defaults.set(newValue, forKey: Self.bannerDismissedKey) }
     }
 }

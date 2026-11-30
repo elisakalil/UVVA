@@ -133,7 +133,6 @@ struct CatalogStub: CatalogRepository {
     ]
     func winesClosest(to map: PalateMap, limit: Int) async throws -> [Wine] { Self.wines }
     func recipes() async throws -> [Recipe] { Self.recipes }
-    func glossary() async throws -> [GlossaryTerm] { [] }
     func firstPathModule() async throws -> CourseSummary? { nil }
 }
 

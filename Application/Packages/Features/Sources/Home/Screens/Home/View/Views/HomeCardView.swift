@@ -11,19 +11,16 @@ struct HomeCardView: View {
     var isRefreshingMatches = false
     /// The whole Home is being read again (after a new note): every card shows its curtain.
     var isReloading = false
-    /// The Home is going back to its top after a note from the Hero: the Hero folds once it is there.
-    var heroHoldsOpen = false
     var onInvite: () -> Void = {}
     var onOpenFriends: () -> Void = {}
     var onOpenFriendTable: (String) -> Void = { _ in }
     var onOpenMapHistory: () -> Void = {}
     var onOpenLesson: (HomeLessonSuggestion) -> Void = { _ in }
     var onOpenCourse: (String) -> Void = { _ in }
-    var onOpenGlossary: (GlossaryTerm) -> Void = { _ in }
     var onOpenLearn: (CourseKind) -> Void = { _ in }
-    var onShowLess: (_ then: @escaping () -> Void) -> Void = { $0() }
     var onOpenWine: (WineSheetModel) -> Void = { _ in }
-    var onSaveToCellar: (Wine) -> Void = { _ in }
+    var onOpenGlassMap: () -> Void = {}
+    var onScan: () -> Void = {}
 
     var body: some View {
         cardView
@@ -38,10 +35,8 @@ struct HomeCardView: View {
     @ViewBuilder private var cardView: some View {
         switch card {
         case .header: EmptyView() // drawn by HomeHeader, pinned above the scroll
-        case let .topMatch(wine):
-            HeroCard(resources: resources, wine: wine, palateMap: palateMap, isInCellar: cellarWineKeys.contains(wine.id), isLoading: followsMapLoading,
-                    holdsOpen: heroHoldsOpen,
-                    onShowLess: onShowLess, onSaveToCellar: { onSaveToCellar(wine) })
+        case let .glassMap(model):
+            GlassMapCard(resources: resources, model: model, onOpen: onOpenGlassMap, onScan: onScan)
         case let .friends(state):
             // HOME-R11: no friend, the invite; the match, a table with that friend; the table, the Friends tab.
             FriendsCard(resources: resources, state: state)
@@ -64,14 +59,6 @@ struct HomeCardView: View {
                 .onTapGesture(perform: onOpenMapHistory)
                 .accessibilityAddTraits(.isButton)
         case let .learnShortcuts(suggestions): LearnShortcutsCard(resources: resources, suggestions: suggestions, onOpen: onOpenLesson)
-        case let .wordOfTheDay(term):
-            Button { onOpenGlossary(term) } label: {
-                WordOfTheDayCard(resources: resources, term: term)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint(Text("Open glossary", bundle: .module))
         case let .winesForPalate(suggestions):
             WinesForPalateCard(resources: resources, suggestions: suggestions, isLoading: followsMapLoading) { onOpenWine(.palate($0)) }
         case let .chooseYourWine(catalog):

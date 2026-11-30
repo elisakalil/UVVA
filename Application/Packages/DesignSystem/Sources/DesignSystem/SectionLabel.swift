@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Title of a group of cards, sitting on the photo above them (APRENDER, PALAVRA DO DIA).
+/// Title of a group of cards, sitting on the photo above them (APRENDER).
 public struct SectionLabel: View {
     var text: String
 

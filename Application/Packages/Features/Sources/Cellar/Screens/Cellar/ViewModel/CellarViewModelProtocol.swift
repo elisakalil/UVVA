@@ -24,6 +24,8 @@ public protocol CellarViewModelProtocol: ObservableObject {
     func clearOpenFilter()
     func clearFilters()
     func updateQuery(_ query: String)
+    /// The `×` on the banner.
+    func dismissBanner()
 }
 
 extension CellarViewModelProtocol {

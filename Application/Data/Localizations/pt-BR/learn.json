@@ -3,151 +3,181 @@
     {
       "id": "path-01",
       "title": "O que é vinho",
-      "description": "Descubra o que é vinho, como ele é feito, de onde vem e como apreciá-lo com moderação."
+      "description": "Descubra o que é vinho, como ele é feito, de onde vem e como apreciá-lo com moderação.",
+      "summary": "Aprenda o que é vinho e como ele é feito"
     },
     {
       "id": "path-02",
       "title": "Tipos e estilos",
-      "description": "Vinhos tranquilos, espumantes e fortificados. Descubra também como a cor, a doçura e o corpo definem o estilo de um vinho."
+      "description": "Vinhos tranquilos, espumantes e fortificados. Descubra também como a cor, a doçura e o corpo definem o estilo de um vinho.",
+      "summary": "Aprenda os tipos e os estilos de vinho"
     },
     {
       "id": "path-03",
       "description": "Conheça as oito uvas que estão por trás da maioria dos vinhos que você vai encontrar e aprenda a reconhecer o perfil de cada uma.",
+      "summary": "Aprenda as principais uvas e seus sabores",
       "title": "As principais castas"
     },
     {
       "id": "path-04",
       "description": "Observe a cor, sinta os aromas e prove o vinho. Essa sequência ajuda a descrever o que você percebe e a comparar vinhos.",
+      "summary": "Aprenda a provar e a descrever um vinho",
       "title": "Fundamentos da degustação"
     },
     {
       "id": "path-05",
       "description": "Aprenda a guardar o vinho, servi-lo na temperatura certa e conservar o que sobrou na garrafa.",
+      "summary": "Aprenda a guardar e a servir vinho",
       "title": "Como guardar e servir vinhos"
     },
     {
       "id": "path-06",
       "description": "Entenda como a comida altera a percepção do vinho e aprenda algumas regras para harmonizar os dois.",
+      "summary": "Aprenda como a comida muda o vinho e a harmonizar os dois",
       "title": "Comida e vinho"
     },
     {
       "id": "path-07",
       "description": "Clima, condições do tempo, solo e decisões de cultivo influenciam as uvas antes mesmo da colheita.",
+      "summary": "Aprenda como o clima e o solo moldam a uva",
       "title": "O vinhedo"
     },
     {
       "id": "path-08",
       "description": "Fermentação, extração, carvalho e tempo. Entenda como essas etapas transformam a mesma uva em vinhos bem diferentes.",
+      "summary": "Aprenda como a uva vira vinho e o papel do carvalho",
       "title": "A vinícola"
     },
     {
       "id": "path-09",
       "description": "As principais uvas brancas, as regiões que as tornaram famosas e como o lugar muda o vinho.",
+      "summary": "Aprenda sobre as uvas brancas e onde elas crescem",
       "title": "Castas brancas e suas regiões"
     },
     {
       "id": "path-10",
       "description": "Conheça as principais uvas tintas, as regiões que as tornaram famosas e a influência de cada lugar no vinho.",
+      "summary": "Aprenda sobre as uvas tintas e onde elas crescem",
       "title": "Castas tintas e suas regiões"
     },
     {
       "id": "path-11",
       "description": "Aprenda a distinguir o que o rótulo deve informar do que ele apenas sugere e veja como os sistemas de classificação variam pelo mundo.",
+      "summary": "Aprenda a ler o rótulo e seus selos de qualidade",
       "title": "Como ler um rótulo"
     },
     {
       "id": "path-12",
       "description": "Descubra de onde vêm as bolhas e como cada método de produção dá origem a um estilo de espumante.",
+      "summary": "Aprenda de onde vêm as bolhas dos espumantes e cada método de produção",
       "title": "Espumantes"
     },
     {
       "id": "path-13",
       "description": "Conheça quatro maneiras de preservar o açúcar no vinho e descubra por que os melhores vinhos doces são equilibrados.",
+      "summary": "Aprenda como se faz vinho doce e por que é equilibrado",
       "title": "Vinhos doces"
     },
     {
       "id": "path-14",
       "description": "Veja como a adição de destilado, antes do fim da fermentação ou depois dele, dá origem a diferentes estilos de vinho fortificado.",
+      "summary": "Aprenda o que é vinho fortificado e seus estilos",
       "title": "Vinhos fortificados"
     },
     {
       "id": "path-15",
       "description": "Aprenda um método de degustação que você pode repetir para avaliar a qualidade do vinho e decidir se já é hora de bebê-lo.",
+      "summary": "Aprenda um método de prova e a avaliar a qualidade",
       "title": "Degustação sistemática"
     },
     {
       "id": "path-16",
       "description": "Estude o ciclo da videira, o local de cultivo, o solo, as ameaças e as práticas agrícolas com o nível de detalhe exigido de um profissional.",
+      "summary": "Aprenda o ciclo da videira e as formas de cultivo",
       "title": "Viticultura em profundidade"
     },
     {
       "id": "path-17",
       "description": "Conheça as decisões tomadas na vinícola, do uso de dióxido de enxofre e da escolha das leveduras à extração, ao carvalho e à estabilização.",
+      "summary": "Aprenda a fundo a fermentação e o carvalho",
       "title": "Vinificação em profundidade"
     },
     {
       "id": "path-18",
       "description": "Conheça as regiões francesas que serviram de referência para outros países e um sistema de denominações baseado na origem.",
+      "summary": "Aprenda as regiões da França e seus rótulos",
       "title": "França"
     },
     {
       "id": "path-19",
       "description": "Explore as vinte regiões da Itália e suas centenas de uvas nativas a partir dos lugares que ajudam a entender a diversidade do país.",
+      "summary": "Aprenda as regiões da Itália e suas uvas nativas",
       "title": "Itália"
     },
     {
       "id": "path-20",
       "description": "Explore as regras espanholas de envelhecimento, os planaltos, a costa verde do Atlântico e as uvas nativas de Portugal.",
+      "summary": "Aprenda os vinhos da Espanha e de Portugal",
       "title": "Espanha e Portugal"
     },
     {
       "id": "path-21",
       "description": "Encostas íngremes, rios frios, rótulos que indicam a maturação das uvas e o vinho doce classificado mais antigo do mundo.",
+      "summary": "Aprenda o Riesling alemão e o Tokaji húngaro",
       "title": "Alemanha, Áustria e Hungria"
     },
     {
       "id": "path-22",
       "description": "Veja como Califórnia, Oregon, Washington e Canadá desenvolveram suas próprias tradições vinícolas em menos de um século.",
+      "summary": "Aprenda os vinhos dos Estados Unidos e do Canadá",
       "title": "América do Norte"
     },
     {
       "id": "path-23",
       "description": "Irrigação, altitude e Andes: Chile, Argentina e seus vizinhos.",
+      "summary": "Aprenda os vinhos do Chile e da Argentina",
       "title": "América do Sul"
     },
     {
       "id": "path-24",
       "description": "Três países do hemisfério sul, três histórias muito diferentes de clima e estilo.",
+      "summary": "Aprenda os vinhos da Oceania e da África do Sul",
       "title": "Austrália, Nova Zelândia e África do Sul"
     },
     {
       "id": "path-25",
       "description": "Do vinho-base à dosagem, conheça as decisões que definem um espumante e as regiões que dominam essas técnicas.",
+      "summary": "Aprenda como se faz espumante e onde",
       "title": "Espumantes em profundidade"
     },
     {
       "id": "path-26",
       "description": "Aprenda como Jerez, Porto e Madeira são produzidos e envelhecidos, e como identificar seus estilos pelos rótulos.",
+      "summary": "Aprenda como os fortificados são feitos e envelhecem",
       "title": "Vinhos fortificados em profundidade"
     },
     {
       "id": "path-27",
       "description": "Conheça os grandes vinhos doces, saiba como cada um é feito e entenda por que eles podem durar décadas.",
+      "summary": "Aprenda os grandes vinhos doces e por que duram",
       "title": "Vinhos doces do mundo"
     },
     {
       "id": "path-28",
       "description": "Aprenda a distinguir um defeito de uma preferência pessoal e a avaliar a qualidade com critérios consistentes.",
+      "summary": "Aprenda a reconhecer defeitos e a avaliar a qualidade",
       "title": "Defeitos e qualidade"
     },
     {
       "id": "path-29",
       "description": "Veja como os vinhos chegam ao mercado, ganham preço e entram em coleções, e como as mudanças climáticas afetam cada etapa.",
+      "summary": "Aprenda como o vinho ganha preço e é vendido",
       "title": "O mercado do vinho"
     },
     {
       "id": "path-30",
       "description": "Retome o que aprendeu nos 29 módulos anteriores com degustação às cegas, leitura de rótulos e harmonização.",
+      "summary": "Aprenda a provar às cegas e a reconhecer uvas",
       "title": "Revisão final"
     },
     {

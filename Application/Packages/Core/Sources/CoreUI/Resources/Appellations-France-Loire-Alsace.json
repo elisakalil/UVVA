@@ -1,0 +1,295 @@
+{
+  "Alsace": {
+    "pt-BR": {
+      "region": "Uma faixa de encostas no nordeste da França, entre as montanhas dos Vosges e o rio Reno, na fronteira com a Alemanha. As montanhas seguram as nuvens que vêm do oeste, e por isso a Alsácia é um dos lugares mais secos e ensolarados da França, mesmo tão ao norte. As uvas amadurecem devagar no outono seco e dão brancos aromáticos e intensos. Ganhou o selo porque é diferente do resto da França: passou séculos entre a França e a Alemanha, o rótulo diz o nome da uva, e a lei obriga a usar a garrafa alta e fina típica da região.",
+      "grapes": "Todas as uvas vêm da Alsácia. As principais são Riesling, Gewürztraminer, Pinot Gris e Muscat, com Pinot Blanc, Sylvaner e Pinot Noir nos vinhos tintos."
+    },
+    "en": {
+      "region": "A strip of slopes in north-east France, between the Vosges mountains and the Rhine, on the German border. The mountains catch the clouds coming from the west, so Alsace is one of the driest, sunniest places in France despite being so far north. The grapes ripen slowly in the dry autumn and give aromatic, intense whites. It earned its seal because it is unlike the rest of France: it spent centuries between France and Germany, its labels name the grape, and the law requires the region's tall, slender bottle.",
+      "grapes": "Every grape comes from Alsace. The main ones are Riesling, Gewürztraminer, Pinot Gris and Muscat, with Pinot Blanc, Sylvaner and Pinot Noir for reds."
+    }
+  },
+  "Crémant d'Alsace": {
+    "pt-BR": {
+      "region": "O espumante da Alsácia, feito como na Champagne: a segunda fermentação acontece dentro da garrafa, criando bolhas finas. As uvas frescas da região dão um espumante elegante, e é o espumante francês mais vendido na França depois do Champagne.",
+      "grapes": "Sobretudo Pinot Blanc, com Riesling, Pinot Gris, Chardonnay e Pinot Noir, todas da Alsácia.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 9 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "Alsace's sparkling wine, made as in Champagne: the second fermentation happens inside the bottle, making fine bubbles. The region's fresh grapes give an elegant sparkling wine, and it is France's best-selling sparkling wine at home after Champagne.",
+      "grapes": "Mostly Pinot Blanc, with Riesling, Pinot Gris, Chardonnay and Pinot Noir, all from Alsace.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 9 months. The grapes are picked by hand."
+    }
+  },
+  "Loire Valley": {
+    "aliases": ["Loire", "Val de Loire"],
+    "pt-BR": {
+      "region": "O vale do rio Loire, o mais longo da França, que corta o país de leste a oeste até o Atlântico, passando pelos castelos dos reis franceses. O clima fresco dá vinhos leves, frescos e com muita acidez, de brancos secos a doces e espumantes. Ganhou o selo pela variedade e pela história: o vale é Patrimônio Mundial da UNESCO desde 2000.",
+      "grapes": "Sauvignon Blanc, Chenin Blanc e Melon de Bourgogne nos vinhos brancos; Cabernet Franc e Gamay nos vinhos tintos."
+    },
+    "en": {
+      "region": "The valley of the Loire, France's longest river, which crosses the country from east to west to the Atlantic, past the châteaux of the French kings. The cool climate gives light, fresh, high-acid wines, from dry whites to sweet and sparkling ones. It earned its seal for that variety and history: the valley has been a UNESCO World Heritage Site since 2000.",
+      "grapes": "Sauvignon Blanc, Chenin Blanc and Melon de Bourgogne for whites; Cabernet Franc and Gamay for reds."
+    }
+  },
+  "Sancerre": {
+    "pt-BR": {
+      "region": "Uma vila no alto de uma colina sobre o rio Loire, no centro da França. Tem três tipos de chão, argila com conchas, calcário e sílex, e cada um dá um estilo de vinho. O clima fresco faz a Sauvignon Blanc guardar muita acidez, e o vinho sai seco, vibrante, com aroma de limão, ervas e pedra. Ganhou o selo porque é a referência mundial da Sauvignon Blanc; ficou famoso nos bistrôs de Paris nos anos 1950.",
+      "grapes": "Sauvignon Blanc nos vinhos brancos e Pinot Noir nos vinhos tintos e rosados, todas de Sancerre."
+    },
+    "en": {
+      "region": "A hilltop village above the Loire, in central France. It has three kinds of soil, clay with shells, limestone and flint, each giving its own style. The cool climate makes Sauvignon Blanc keep a lot of acidity, and the wine comes out dry and vibrant, smelling of lemon, herbs and stone. It earned its seal as the world's benchmark for Sauvignon Blanc; it became famous in the Paris bistros of the 1950s.",
+      "grapes": "Sauvignon Blanc for whites and Pinot Noir for reds and rosés, all from Sancerre."
+    }
+  },
+  "Pouilly-Fumé": {
+    "aliases": ["Blanc Fumé de Pouilly"],
+    "pt-BR": {
+      "region": "Encostas na outra margem do rio Loire, de frente para Sancerre. O chão de sílex, uma pedra que solta faísca, dá à Sauvignon Blanc um aroma que lembra pedra riscada e fumaça, daí o nome “fumé”. O vinho sai seco, mineral e mais encorpado que o de Sancerre. Ganhou o selo por esse aroma único da Sauvignon Blanc.",
+      "grapes": "Só Sauvignon Blanc, toda de Pouilly."
+    },
+    "en": {
+      "region": "Slopes on the far bank of the Loire, facing Sancerre. Flint soil, a stone that throws sparks, gives Sauvignon Blanc an aroma of struck stone and smoke, hence the name “fumé”. The wine comes out dry, mineral and fuller than Sancerre. It earned its seal for that unique Sauvignon Blanc aroma.",
+      "grapes": "Only Sauvignon Blanc, all from Pouilly."
+    }
+  },
+  "Menetou-Salon": {
+    "pt-BR": {
+      "region": "Colinas vizinhas de Sancerre, no centro da França, com o mesmo calcário. A Sauvignon Blanc dá brancos frescos e aromáticos, no estilo de Sancerre, por um preço menor.",
+      "grapes": "Sauvignon Blanc nos vinhos brancos e Pinot Noir nos vinhos tintos, todas de Menetou-Salon."
+    },
+    "en": {
+      "region": "Hills next to Sancerre, in central France, on the same limestone. Sauvignon Blanc gives fresh, aromatic whites in the Sancerre style for less.",
+      "grapes": "Sauvignon Blanc for whites and Pinot Noir for reds, all from Menetou-Salon."
+    }
+  },
+  "Quincy": {
+    "pt-BR": {
+      "region": "Terraços de areia e cascalho junto ao rio Cher, no centro da França. A Sauvignon Blanc dá brancos leves, secos e cítricos. Foi uma das primeiras denominações da França, em 1936.",
+      "grapes": "Só Sauvignon Blanc, toda de Quincy."
+    },
+    "en": {
+      "region": "Sand and gravel terraces by the Cher river, in central France. Sauvignon Blanc gives light, dry, citrusy whites. It was one of France's first appellations, in 1936.",
+      "grapes": "Only Sauvignon Blanc, all from Quincy."
+    }
+  },
+  "Reuilly": {
+    "pt-BR": {
+      "region": "Colinas de calcário e areia no centro da França, perto de Quincy. Faz brancos frescos de Sauvignon Blanc e é conhecida por um rosado delicado de Pinot Gris.",
+      "grapes": "Sauvignon Blanc nos vinhos brancos; Pinot Noir e Pinot Gris nos vinhos tintos e rosados."
+    },
+    "en": {
+      "region": "Limestone and sand hills in central France, near Quincy. It makes fresh Sauvignon Blanc whites and is known for a delicate Pinot Gris rosé.",
+      "grapes": "Sauvignon Blanc for whites; Pinot Noir and Pinot Gris for reds and rosés."
+    }
+  },
+  "Coteaux du Giennois": {
+    "pt-BR": {
+      "region": "Encostas junto ao rio Loire, ao norte de Sancerre e Pouilly, com sílex e calcário. Faz brancos frescos de Sauvignon Blanc no estilo dos vizinhos, por menos.",
+      "grapes": "Sauvignon Blanc nos vinhos brancos; Pinot Noir e Gamay nos vinhos tintos."
+    },
+    "en": {
+      "region": "Slopes by the Loire, north of Sancerre and Pouilly, on flint and limestone. It makes fresh Sauvignon Blanc whites in its neighbours' style for less.",
+      "grapes": "Sauvignon Blanc for whites; Pinot Noir and Gamay for reds."
+    }
+  },
+  "Muscadet Sèvre et Maine": {
+    "aliases": ["Muscadet"],
+    "pt-BR": {
+      "region": "As colinas em volta de Nantes, perto da foz do rio Loire no Atlântico. O clima úmido e fresco do mar dá um branco leve, seco e salgado, perfeito com ostras. O vinho costuma passar o inverno em contato com as leveduras mortas (“sur lie”), o que dá a ele mais corpo e um leve formigamento. Ganhou o selo como o branco do litoral do Loire, feito de uma uva que quase só existe aqui.",
+      "grapes": "Só Melon de Bourgogne, toda da região."
+    },
+    "en": {
+      "region": "The hills around Nantes, near the mouth of the Loire on the Atlantic. The damp, cool sea climate gives a light, dry, salty white, perfect with oysters. The wine usually spends the winter on its dead yeasts (“sur lie”), which gives more body and a faint tingle. It earned its seal as the white of the Loire coast, made from a grape found almost only here.",
+      "grapes": "Only Melon de Bourgogne, all from the region."
+    }
+  },
+  "Muscadet Sèvre et Maine Clisson": {
+    "aliases": ["Clisson"],
+    "pt-BR": {
+      "region": "Uma vila do Muscadet, perto de Nantes, com chão de granito, uma das primeiras a ganhar nome próprio dentro da região. O vinho descansa pelo menos dois anos sobre as leveduras e sai muito mais profundo e mineral que o Muscadet comum, capaz de envelhecer.",
+      "grapes": "Só Melon de Bourgogne, toda de Clisson."
+    },
+    "en": {
+      "region": "A Muscadet village near Nantes, on granite, one of the first to get its own name within the region. The wine rests at least two years on its yeasts and comes out far deeper and more mineral than ordinary Muscadet, able to age.",
+      "grapes": "Only Melon de Bourgogne, all from Clisson."
+    }
+  },
+  "Muscadet Côtes de Grandlieu": {
+    "pt-BR": {
+      "region": "As margens do lago de Grand-Lieu, ao sul de Nantes, com chão de xisto e areia. O lago e o mar refrescam as vinhas, e o branco sai leve, seco e mineral.",
+      "grapes": "Só Melon de Bourgogne, toda da região."
+    },
+    "en": {
+      "region": "The shores of Lake Grand-Lieu, south of Nantes, on schist and sand. The lake and the sea cool the vines, and the white comes out light, dry and mineral.",
+      "grapes": "Only Melon de Bourgogne, all from the area."
+    }
+  },
+  "Vouvray": {
+    "pt-BR": {
+      "region": "Encostas de tufo, um calcário macio e branco, sobre o rio Loire, perto de Tours. As adegas são cavadas na própria rocha, que mantém o vinho fresco o ano todo. A Chenin Blanc, de muita acidez, dá aqui de tudo: brancos secos, meio-doces, doces e espumantes, que duram décadas. Ganhou o selo por ser a terra da Chenin Blanc.",
+      "grapes": "Só Chenin Blanc, toda de Vouvray."
+    },
+    "en": {
+      "region": "Slopes of tuffeau, a soft white limestone, above the Loire near Tours. The cellars are dug into the rock itself, which keeps the wine cool all year. High-acid Chenin Blanc makes everything here: dry, off-dry, sweet and sparkling whites that last decades. It earned its seal as the home of Chenin Blanc.",
+      "grapes": "Only Chenin Blanc, all from Vouvray."
+    }
+  },
+  "Touraine": {
+    "pt-BR": {
+      "region": "A região em volta de Tours, no vale do Loire, chamada de “jardim da França” pelos castelos e pela terra fértil. O clima fresco dá brancos de Sauvignon Blanc vivos e tintos leves, com ótimo preço.",
+      "grapes": "Sauvignon Blanc e Chenin Blanc nos vinhos brancos; Gamay, Cabernet Franc e Côt nos vinhos tintos. Todas da Touraine."
+    },
+    "en": {
+      "region": "The region around Tours, in the Loire valley, called “the garden of France” for its châteaux and fertile land. The cool climate gives lively Sauvignon Blanc whites and light reds, at a great price.",
+      "grapes": "Sauvignon Blanc and Chenin Blanc for whites; Gamay, Cabernet Franc and Côt for reds. All from Touraine."
+    }
+  },
+  "Chinon": {
+    "pt-BR": {
+      "region": "Uma cidade com castelo sobre o rio Vienne, no vale do Loire, terra natal do escritor Rabelais. Cascalho perto do rio e tufo nas encostas dão à Cabernet Franc tintos frescos, com aroma de framboesa e lápis. Ganhou o selo porque é a referência mundial dos tintos de Cabernet Franc.",
+      "grapes": "Sobretudo Cabernet Franc, toda de Chinon."
+    },
+    "en": {
+      "region": "A castle town on the Vienne river, in the Loire valley, birthplace of the writer Rabelais. Gravel by the river and tuffeau on the slopes give Cabernet Franc fresh reds smelling of raspberry and pencil shavings. It earned its seal as the world's benchmark for Cabernet Franc reds.",
+      "grapes": "Mostly Cabernet Franc, all from Chinon."
+    }
+  },
+  "Bourgueil": {
+    "pt-BR": {
+      "region": "Encostas de tufo e cascalho junto ao rio Loire, vizinhas de Chinon. A Cabernet Franc dá tintos frescos e firmes, com sabor de frutas vermelhas, que melhoram alguns anos na garrafa.",
+      "grapes": "Sobretudo Cabernet Franc, toda de Bourgueil."
+    },
+    "en": {
+      "region": "Tuffeau and gravel slopes by the Loire, next to Chinon. Cabernet Franc gives fresh, firm reds tasting of red fruit that improve for a few years in bottle.",
+      "grapes": "Mostly Cabernet Franc, all from Bourgueil."
+    }
+  },
+  "Saint-Nicolas-de-Bourgueil": {
+    "pt-BR": {
+      "region": "Uma vila vizinha de Bourgueil, no vale do Loire, com mais areia e cascalho. A Cabernet Franc dá tintos mais leves e frutados, para beber mais cedo.",
+      "grapes": "Sobretudo Cabernet Franc, toda da vila."
+    },
+    "en": {
+      "region": "A village next to Bourgueil, in the Loire valley, with more sand and gravel. Cabernet Franc gives lighter, fruitier reds, to drink earlier.",
+      "grapes": "Mostly Cabernet Franc, all from the village."
+    }
+  },
+  "Saumur": {
+    "pt-BR": {
+      "region": "Encostas de tufo, um calcário macio e branco, sobre o rio Loire, com quilômetros de adegas cavadas na rocha. O frescor dá brancos secos de Chenin, tintos leves de Cabernet Franc e muito espumante, que aqui se faz desde o século 19.",
+      "grapes": "Chenin Blanc nos vinhos brancos e Cabernet Franc nos vinhos tintos, todas de Saumur."
+    },
+    "en": {
+      "region": "Slopes of tuffeau, a soft white limestone, above the Loire, with kilometres of cellars dug into the rock. The freshness gives dry Chenin whites, light Cabernet Franc reds and plenty of sparkling wine, made here since the 19th century.",
+      "grapes": "Chenin Blanc for whites and Cabernet Franc for reds, all from Saumur."
+    }
+  },
+  "Crémant de Loire": {
+    "pt-BR": {
+      "region": "O espumante do vale do Loire, sobretudo de Saumur, onde as adegas cavadas no calcário mantêm as garrafas frescas. É feito como na Champagne: a segunda fermentação acontece dentro da garrafa. A Chenin dá um espumante fresco e com ótimo preço.",
+      "grapes": "Chenin Blanc, Chardonnay e Cabernet Franc, todas do Loire.",
+      "method": "A segunda fermentação acontece na garrafa, e o vinho descansa sobre as leveduras pelo menos 12 meses. As uvas são colhidas à mão."
+    },
+    "en": {
+      "region": "The Loire valley's sparkling wine, mostly from Saumur, where cellars dug into the limestone keep the bottles cool. It is made as in Champagne: the second fermentation happens inside the bottle. Chenin gives a fresh, great-value sparkling wine.",
+      "grapes": "Chenin Blanc, Chardonnay and Cabernet Franc, all from the Loire.",
+      "method": "The second fermentation happens in the bottle, and the wine rests on its yeasts for at least 12 months. The grapes are picked by hand."
+    }
+  },
+  "Anjou": {
+    "pt-BR": {
+      "region": "A região em volta de Angers, no vale do Loire, onde o chão muda de xisto escuro a calcário. Faz de tudo: brancos de Chenin, tintos leves de Cabernet e rosados.",
+      "grapes": "Chenin Blanc nos vinhos brancos; Cabernet Franc, Cabernet Sauvignon e Grolleau nos vinhos tintos e rosados."
+    },
+    "en": {
+      "region": "The region around Angers, in the Loire valley, where the ground shifts from dark schist to limestone. It makes everything: Chenin whites, light Cabernet reds and rosés.",
+      "grapes": "Chenin Blanc for whites; Cabernet Franc, Cabernet Sauvignon and Grolleau for reds and rosés."
+    }
+  },
+  "Anjou Villages Brissac": {
+    "pt-BR": {
+      "region": "As melhores encostas de tintos de Anjou, em volta do castelo de Brissac, com xisto escuro que guarda o calor. A Cabernet dá aqui tintos mais encorpados que o normal no Loire.",
+      "grapes": "Cabernet Franc e Cabernet Sauvignon, todas de Brissac."
+    },
+    "en": {
+      "region": "Anjou's best red-wine slopes, around the château of Brissac, with dark schist that holds the heat. Cabernet makes fuller reds here than usual in the Loire.",
+      "grapes": "Cabernet Franc and Cabernet Sauvignon, all from Brissac."
+    }
+  },
+  "Rosé d'Anjou": {
+    "pt-BR": {
+      "region": "O rosado tradicional de Anjou, no vale do Loire: leve, frutado e meio-doce, com aroma de morango. É um dos rosados mais antigos e mais bebidos da França.",
+      "grapes": "Sobretudo Grolleau, com Cabernet Franc e Gamay, todas de Anjou."
+    },
+    "en": {
+      "region": "Anjou's traditional rosé, from the Loire valley: light, fruity and off-dry, smelling of strawberry. It is one of France's oldest and most drunk rosés.",
+      "grapes": "Mostly Grolleau, with Cabernet Franc and Gamay, all from Anjou."
+    }
+  },
+  "Savennières": {
+    "pt-BR": {
+      "region": "Encostas íngremes de xisto sobre o rio Loire, perto de Angers, viradas para o sol. A Chenin dá aqui brancos secos, intensos e minerais, que precisam de anos na garrafa para se abrir. Ganhou o selo porque são considerados os melhores brancos secos de Chenin do mundo; o Coulée de Serrant, daqui, foi pioneiro da agricultura biodinâmica.",
+      "grapes": "Só Chenin Blanc, toda de Savennières."
+    },
+    "en": {
+      "region": "Steep schist slopes above the Loire near Angers, facing the sun. Chenin makes intense, mineral dry whites here that need years in bottle to open up. It earned its seal because they are thought to be the world's best dry Chenins; Coulée de Serrant, from here, pioneered biodynamic farming.",
+      "grapes": "Only Chenin Blanc, all from Savennières."
+    }
+  },
+  "Savennières-Roche-aux-Moines": {
+    "pt-BR": {
+      "region": "Uma encosta de xisto dentro de Savennières, sobre o rio Loire, plantada por monges na Idade Média e com denominação própria. A Chenin dá brancos secos ainda mais concentrados e minerais, que duram décadas.",
+      "grapes": "Só Chenin Blanc, toda da Roche-aux-Moines."
+    },
+    "en": {
+      "region": "A schist slope within Savennières, above the Loire, planted by monks in the Middle Ages and with an appellation of its own. Chenin gives even more concentrated, mineral dry whites that last decades.",
+      "grapes": "Only Chenin Blanc, all from the Roche-aux-Moines."
+    }
+  },
+  "Coteaux du Layon": {
+    "pt-BR": {
+      "region": "As encostas do rio Layon, em Anjou, no vale do Loire. Nas manhãs de outono a neblina do rio faz nascer nas uvas a podridão nobre, um fungo que as seca e concentra o açúcar. A Chenin dá vinhos doces, com aroma de mel, marmelo e damasco, e acidez viva. Ganhou o selo por esses vinhos doces.",
+      "grapes": "Só Chenin Blanc, toda do Layon."
+    },
+    "en": {
+      "region": "The slopes of the Layon river, in Anjou, in the Loire valley. On autumn mornings the river mist grows noble rot on the grapes, a fungus that dries them and concentrates their sugar. Chenin makes sweet wines smelling of honey, quince and apricot, with lively acidity. It earned its seal for those sweet wines.",
+      "grapes": "Only Chenin Blanc, all from the Layon."
+    }
+  },
+  "Coteaux du Layon Beaulieu": {
+    "aliases": ["Coteaux du Layon Beaulieu-sur-Layon"],
+    "pt-BR": {
+      "region": "Uma vila do vale do Layon, em Anjou, com encostas de xisto escuro. A neblina do rio traz a podridão nobre, um fungo que seca as uvas, e a Chenin dá vinhos doces e equilibrados.",
+      "grapes": "Só Chenin Blanc, toda de Beaulieu."
+    },
+    "en": {
+      "region": "A village in the Layon valley, in Anjou, with dark schist slopes. The river mist brings noble rot, a fungus that dries the grapes, and Chenin makes sweet, balanced wines.",
+      "grapes": "Only Chenin Blanc, all from Beaulieu."
+    }
+  },
+  "Cour-Cheverny": {
+    "pt-BR": {
+      "region": "Uma área pequena perto de Blois, no vale do Loire, com denominação para uma só uva rara, a Romorantin, que diz a história ter sido trazida pelo rei Francisco I. O branco sai seco, ácido e com aroma de mel, e envelhece bem.",
+      "grapes": "Só Romorantin, toda de Cour-Cheverny."
+    },
+    "en": {
+      "region": "A small area near Blois, in the Loire valley, with an appellation for a single rare grape, Romorantin, said to have been brought by King François I. The white comes out dry, sharp and honeyed, and ages well.",
+      "grapes": "Only Romorantin, all from Cour-Cheverny."
+    }
+  },
+  "Coteaux du Vendômois": {
+    "pt-BR": {
+      "from": "do Vendômois",
+      "region": "Encostas de calcário junto ao rio Loir, ao norte do vale do Loire. É a terra da Pineau d'Aunis, uma uva rara que dá rosados claros e vinhos tintos leves, com aroma de pimenta.",
+      "grapes": "Pineau d'Aunis, com Chenin Blanc nos vinhos brancos.",
+      "method": "É uma denominação de origem francesa: a lei define as uvas, quanto cada vinha pode produzir e o quanto a uva precisa amadurecer."
+    },
+    "en": {
+      "from": "from the Vendômois",
+      "region": "Limestone slopes by the Loir river, north of the Loire valley. It is the home of Pineau d'Aunis, a rare grape that makes pale rosés and light reds smelling of pepper.",
+      "grapes": "Pineau d'Aunis, with Chenin Blanc for whites.",
+      "method": "A French origin appellation: the law sets the grapes, how much each vineyard may produce and how ripe the grapes must be."
+    }
+  }
+}

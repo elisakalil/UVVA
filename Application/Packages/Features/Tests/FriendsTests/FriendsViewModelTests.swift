@@ -50,6 +50,17 @@ struct FriendsViewModelTests {
         #expect(!viewModel.uiModel.isSearching)
     }
 
+    @Test func search_aTypo_findsTheFriend_andSaysItIsTheClosest() async {
+        for name in ["Marina", "Mário", "Rui"] { friends(of: "elisa", name) }
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.updateQuery("Marnia")
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
+        #expect(viewModel.uiModel.closestText == "Closest to “Marnia”")
+        viewModel.updateQuery("mar")
+        #expect(viewModel.uiModel.closestText == nil)
+    }
+
     @Test func search_endsWhenChoosingWhoComes() async {
         for name in ["Marina", "Bia"] { friends(of: "elisa", name) }
         let viewModel = makeViewModel()
@@ -200,7 +211,6 @@ struct FriendsViewModelTests {
         await viewModel.load()
         guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { Issue.record("no suggestions"); return }
         #expect(rows.map(\.name) == ["Sofia Reis"])
-        #expect(rows.first?.isRequested == false)
     }
 
     @Test func FRI_R01_contactWithoutAMap_isNotSuggested() async {
@@ -220,41 +230,59 @@ struct FriendsViewModelTests {
         #expect(viewModel.uiModel.requests.map(\.id) == ["sofia"])
     }
 
-    @Test func FRI_R08_add_isRequested_andNotAFriend() async {
-        let viewModel = makeViewModel(contacts: sofiaContact())
+    /// Sofia and João, both on UVVA and in the address book.
+    private func sofiaAndJoaoContacts() -> ContactsFake {
+        social.profile("sofia", "Sofia", map: marinaMap, phone: "+351912345678")
+        social.profile("joao", "João", map: marinaMap, phone: "+351913456789")
+        return ContactsFake(contacts: [
+            DeviceContact(id: "c1", givenName: "Sofia", familyName: "Reis", phones: ["912 345 678"]),
+            DeviceContact(id: "c2", givenName: "João", familyName: "Lima", phones: ["913 456 789"])
+        ])
+    }
+
+    private func quickAddNames(_ viewModel: FriendsViewModel) -> [String] {
+        guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { return [] }
+        return rows.map(\.name)
+    }
+
+    @Test func FRI_R08_add_leavesTheStrip_andWaitsAtTheEndOfTheList() async {
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel(contacts: sofiaAndJoaoContacts())
         await viewModel.load()
+        #expect(quickAddNames(viewModel) == ["João Lima", "Sofia Reis"])
         await viewModel.add("sofia")
-        guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { Issue.record("no suggestions"); return }
-        #expect(rows.first?.isRequested == true)
-        #expect(viewModel.uiModel.friends.isEmpty)
+        #expect(quickAddNames(viewModel) == ["João Lima"])
+        #expect(viewModel.uiModel.pending.map(\.name) == ["Sofia Reis"])
+        #expect(viewModel.uiModel.pending.map(\.statusText) == ["ADDED"])
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
         #expect(social.requests.contains { $0.from == "elisa" && $0.to == "sofia" })
     }
 
-    @Test func FRI_R08_requested_staysAfterARefresh() async {
-        let contacts = sofiaContact()
+    @Test func FRI_R08_requested_staysOutOfTheStripAfterARefresh() async {
+        let contacts = sofiaAndJoaoContacts()
         social.request("elisa", "sofia")
         let viewModel = makeViewModel(contacts: contacts)
         await viewModel.load()
-        guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { Issue.record("no suggestions"); return }
-        #expect(rows.first?.isRequested == true)
+        #expect(quickAddNames(viewModel) == ["João Lima"])
+        #expect(viewModel.uiModel.pending.map(\.name) == ["Sofia Reis"])
     }
 
-    @Test func FRI_R08_add_failing_goesBackToAdd() async {
+    @Test func FRI_R08_add_failing_goesBackToTheStrip() async {
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
         social.failWrites()
         await viewModel.add("sofia")
-        guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { Issue.record("no suggestions"); return }
-        #expect(rows.first?.isRequested == false)
+        #expect(quickAddNames(viewModel) == ["Sofia Reis"])
+        #expect(viewModel.uiModel.pending.isEmpty)
     }
 
-    @Test func D11_tappingRequested_takesTheRequestBack() async {
+    @Test func D11_takingTheRequestBack_returnsToTheStrip() async {
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
         await viewModel.add("sofia")
         await viewModel.cancelRequest("sofia")
-        guard case let .suggestions(rows) = viewModel.uiModel.quickAdd else { Issue.record("no suggestions"); return }
-        #expect(rows.first?.isRequested == false)
+        #expect(quickAddNames(viewModel) == ["Sofia Reis"])
+        #expect(viewModel.uiModel.pending.isEmpty)
         #expect(social.requests.isEmpty)
     }
 
@@ -300,6 +328,49 @@ struct FriendsViewModelTests {
         #expect(viewModel.uiModel.quickAdd == .noSuggestions)
         await viewModel.addFriends()
         #expect(opened == 1)
+    }
+
+    @Test func FRI_R07b_withSuggestions_theStripShows_notTheCard() async {
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel(contacts: sofiaContact())
+        await viewModel.load()
+        #expect(quickAddNames(viewModel) == ["Sofia Reis"])
+        #expect(!viewModel.uiModel.showsInviteCard)
+    }
+
+    @Test func FRI_R07b_addingTheLastSuggestion_theCardTakesTheStripsPlace() async {
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel(contacts: sofiaAndJoaoContacts())
+        await viewModel.load()
+        await viewModel.add("sofia")
+        #expect(!viewModel.uiModel.showsInviteCard)
+        await viewModel.add("joao")
+        #expect(viewModel.uiModel.quickAdd == .noSuggestions)
+        #expect(viewModel.uiModel.showsInviteCard)
+        #expect(viewModel.uiModel.pending.map(\.name) == ["João Lima", "Sofia Reis"])
+    }
+
+    @Test func FRI_R07b_friends_butNobodyToAdd_showsTheCard() async {
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel(contacts: ContactsFake(access: .granted))
+        await viewModel.load()
+        #expect(viewModel.uiModel.showsInviteCard)
+    }
+
+    @Test func FRI_R07b_noFriends_noCard_theEmptyInviteShowsInstead() async {
+        let viewModel = makeViewModel(contacts: sofiaContact())
+        await viewModel.load()
+        await viewModel.add("sofia")
+        #expect(viewModel.uiModel.isEmpty)
+        #expect(!viewModel.uiModel.showsInviteCard)
+    }
+
+    @Test func FRI_R07b_noAccess_noCard() async {
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel(contacts: ContactsFake(access: .notDetermined))
+        await viewModel.load()
+        #expect(viewModel.uiModel.quickAdd == .askAccess)
+        #expect(!viewModel.uiModel.showsInviteCard)
     }
 
     @Test func FRI_R06_addFriends_neverAsked_asksFirst_thenOpens() async {

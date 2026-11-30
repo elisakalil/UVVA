@@ -10,9 +10,6 @@ public final class CellarViewModel: CellarViewModelProtocol {
     @Published public private(set) var uiModel = CellarUIModel()
     @Published public private(set) var note: NoteViewModel?
 
-    /// The banner shows on the first visits only, for a few seconds each.
-    static let bannerVisits = 2
-
     private var entries: [CellarEntry] = [] { didSet { refresh() } }
     private var initialRead: Task<Void, Never>?
     private var mutations: Task<Void, Never>?
@@ -25,8 +22,6 @@ public final class CellarViewModel: CellarViewModelProtocol {
     private var filters: [CellarFacet: String] = [:] { didSet { refresh() } }
     private var openFacet: CellarFacet? { didSet { refresh() } }
     private var query = "" { didSet { refresh() } }
-    private var isBannerVisible = false { didSet { refresh() } }
-    private var bannerTask: Task<Void, Never>?
     private var isNoteSavedVisible = false { didSet { refresh() } }
     /// The user's map, for the match of each wine and the Match filter.
     private var palate: PalateMap? { didSet { if palate != oldValue { refresh() } } }
@@ -36,7 +31,7 @@ public final class CellarViewModel: CellarViewModelProtocol {
     private let maps: (any PalateMapRepository)?
     private let preferences: any CellarPreferencesProtocol
     private let makeNote: (CellarEntry, _ owner: CellarViewModel) -> NoteViewModel
-    private let bannerDuration: Duration
+    private let noteSavedDuration: Duration
     /// The `+` (CELLAR-R14): the app opens the new note, the same as from the Home.
     private let onAdd: () -> Void
     /// A note was saved or deleted: its verdict may have moved the map (CELLAR-R29), which the Home follows.
@@ -49,7 +44,7 @@ public final class CellarViewModel: CellarViewModelProtocol {
 
     init(loadCellar: any LoadCellarUseCaseProtocol, preferences: any CellarPreferencesProtocol,
          maps: (any PalateMapRepository)? = nil,
-         bannerDuration: Duration = .seconds(5), onAdd: @escaping () -> Void = {},
+         noteSavedDuration: Duration = .seconds(3), onAdd: @escaping () -> Void = {},
          onNoteChange: @escaping () -> Void = {},
          onEditNote: @escaping (CellarEntry, Wine) -> Void = { _, _ in },
          makeNote: @escaping (CellarEntry, CellarViewModel) -> NoteViewModel) {
@@ -60,12 +55,12 @@ public final class CellarViewModel: CellarViewModelProtocol {
         self.maps = maps
         self.preferences = preferences
         self.makeNote = makeNote
-        self.bannerDuration = bannerDuration
+        self.noteSavedDuration = noteSavedDuration
         refresh()
     }
 
     /// Reads the entries ahead of the first visit, when the tabs open, so the Cellar shows them at once.
-    /// No banner: that is for when the user is looking.
+    /// The banner is ready too, so it is already there when the Cellar opens.
     public func prefetch() async {
         await readIfNeeded()
         guard !Task.isCancelled, !didOpen else { return }
@@ -89,7 +84,6 @@ public final class CellarViewModel: CellarViewModelProtocol {
             await refreshSummaries()
         }
         didOpen = isLoaded
-        showBannerIfDue()
     }
 
     // Keep CloudKit changes visible on return visits while the existing collection remains available.
@@ -188,8 +182,8 @@ public final class CellarViewModel: CellarViewModelProtocol {
         refreshEntry(wineKey)
         isNoteSavedVisible = true
         noteSavedTask?.cancel()
-        noteSavedTask = Task { [weak self, bannerDuration] in
-            try? await Task.sleep(for: min(bannerDuration, .seconds(3)))
+        noteSavedTask = Task { [weak self, noteSavedDuration] in
+            try? await Task.sleep(for: noteSavedDuration)
             guard !Task.isCancelled else { return }
             self?.isNoteSavedVisible = false
         }
@@ -298,15 +292,10 @@ public final class CellarViewModel: CellarViewModelProtocol {
 
     public func updateQuery(_ query: String) { self.query = query }
 
-    private func showBannerIfDue() {
-        guard !entries.isEmpty, preferences.bannerViews < Self.bannerVisits, bannerTask == nil else { return }
-        preferences.bannerViews += 1
-        isBannerVisible = true
-        bannerTask = Task { [weak self, bannerDuration] in
-            try? await Task.sleep(for: bannerDuration)
-            self?.isBannerVisible = false
-            self?.bannerTask = nil
-        }
+    /// The `×` on the banner: it goes, and does not come back.
+    public func dismissBanner() {
+        preferences.isBannerDismissed = true
+        refresh()
     }
 
     private func refresh() {
@@ -321,14 +310,17 @@ public final class CellarViewModel: CellarViewModelProtocol {
         model.areFiltersEnabled = !entries.isEmpty
         model.isFiltered = !filters.isEmpty
         model.filterSheet = builder.filterSheet
-        model.isBannerVisible = isBannerVisible
+        // The banner stays on a Cellar with wines until the user closes it.
+        model.isBannerVisible = !entries.isEmpty && !preferences.isBannerDismissed
         model.isNoteSavedVisible = isNoteSavedVisible
         model.query = query
         model.isSearching = builder.isSearching
-        let results = builder.searchResults
-        model.searchResults = results
-        model.searchCount = model.resources.notesCount(results.count)
-        model.noResultsText = model.resources.noNotes(query.trimmingCharacters(in: .whitespacesAndNewlines))
+        let search = builder.search
+        let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        model.searchResults = search.results
+        model.searchCount = search.isApproximate ? model.resources.closest(typed)
+            : model.resources.notesCount(search.results.count)
+        model.noResultsText = model.resources.noNotes(typed)
         uiModel = model
     }
 }

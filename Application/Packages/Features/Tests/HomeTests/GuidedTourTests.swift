@@ -72,11 +72,11 @@ struct GuidedTourTests {
     }
 
     @MainActor
-    @Test func HOME_R31_fiveSteps_heroFirst_scanSecond_andTheTabsComeLast() {
+    @Test func HOME_R31_fiveSteps_theMapFirst_scanSecond_andTheTabsComeLast() {
         let viewModel = GuidedTourViewModel(firstName: "Elisa") {}
         #expect(GuidedTour.stepCount == 5)
         viewModel.pick(1)
-        #expect(viewModel.uiModel.current?.target == HomeSpotlightID.today)
+        #expect(viewModel.uiModel.current?.target == HomeSpotlightID.glassMap)
         viewModel.pick(2)
         #expect(viewModel.uiModel.current?.target == HomeSpotlightID.scan)
         viewModel.pick(5)

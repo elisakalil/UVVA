@@ -227,8 +227,14 @@ struct OnboardingModuleTests {
         #expect(module.contacts.uiModel.toInvite.map(\.name) == ["José Neves"])
         #expect(module.contacts.uiModel.title == "Contacts")
 
+        module.contacts.updateQuery("jsoe")
+        #expect(module.contacts.uiModel.toInvite.map(\.name) == ["José Neves"])
+        #expect(module.contacts.uiModel.isApproximate)
+
         module.contacts.updateQuery("zz")
-        #expect(module.contacts.uiModel.noResults)
+        #expect(!module.contacts.uiModel.noResults)
+        #expect(module.contacts.uiModel.isApproximate)
+        #expect(module.contacts.uiModel.onUVVA.count + module.contacts.uiModel.toInvite.count == 3)
 
         module.contacts.updateQuery("")
         #expect(module.contacts.uiModel.onUVVA.count == 1)

@@ -93,7 +93,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .scrollIndicators(.hidden)
         .scrollEdgeFade(12, throughBottomInset: true)
         .scrollPosition($position)
-        .refreshable { await viewModel.reload() }
+        .dotsRefreshable { await viewModel.reload() }
         .onChange(of: model.isSearching) { _, isSearching in
             if isSearching { position.scrollTo(edge: .top) }
         }
@@ -203,7 +203,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                     .padding(.bottom, 26)
                     .transition(.opacity)
             // FRI-R07b: nobody to quick add, so an invite in a card in its place, close to the list.
-            } else if showsInviteCard {
+            } else if model.showsInviteCard {
                 FriendsInviteCard(text: resources.inviteFriendsText) {
                     Task { await viewModel.addFriends() }
                 }
@@ -214,7 +214,6 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             } else if !model.isEmpty || hasSuggestions {
                 QuickAddSection(resources: resources, state: model.quickAdd,
                                 onAdd: { id in Task { await viewModel.add(id) } },
-                                onCancel: { id in Task { await viewModel.cancelRequest(id) } },
                                 onDismiss: { id in perform { await viewModel.dismissSuggestion(id) } },
                                 onAskAccess: { Task { await viewModel.askForContacts() } },
                                 onOpenSettings: openSettings)
@@ -259,9 +258,6 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     }
 
-    /// FRI-R07b: with friends and nobody to quick add.
-    private var showsInviteCard: Bool { !model.isEmpty && model.quickAdd == .noSuggestions }
-
     private var hasSuggestions: Bool {
         if case .suggestions = model.quickAdd { return true }
         return false
@@ -274,6 +270,13 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                 .opacity(0.76)
                 .padding(.top, 8)
         } else {
+            if let closest = model.closestText {
+                Text(closest)
+                    .font(UVVAFont.sans(12.5))
+                    .opacity(0.76)
+                    .padding(.top, 8)
+                    .padding(.bottom, 4)
+            }
             friends
         }
     }

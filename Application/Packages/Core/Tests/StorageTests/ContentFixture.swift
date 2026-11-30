@@ -11,8 +11,6 @@ struct ContentFixture {
                                   Self.wine("b-wine", name: "B Wine", vintage: nil)]
     var recipes: [[String: Any]] = [Self.recipe("salad"), Self.recipe("stew")]
     var modules: [[String: Any]] = [Self.module("path-01", lessons: 2)]
-    var terms: [[String: Any]] = [["id": "acidity", "term": "Acidity", "lesson": 6, "definition": "Freshness.",
-                                   "pronunciation": NSNull(), "aka": NSNull()]]
     var questions: [[String: Any]] = Self.questions()
     /// Leaves learn.json out, to break the import half way.
     var skipLearn = false
@@ -74,7 +72,6 @@ struct ContentFixture {
         try save(["version": version, "counts": [String: Int](), "files": [String: String]()], "manifest.json")
         try save(["recipes": recipes], "recipes.json")
         if !skipLearn { try save(["modules": modules], "learn.json") }
-        try save(["terms": terms], "glossary.json")
         try save(["questions": questions], "quiz.json")
         return folder
     }

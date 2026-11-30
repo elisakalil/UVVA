@@ -116,10 +116,21 @@ struct CellarPresentationBuilderTests {
 
     // MARK: CELLAR-R12 · Sem resultados
 
-    @Test func CELLAR_R12_noResults_isEmpty() {
+    @Test func CELLAR_R12_aTypo_findsTheWine() {
+        let search = builder(mixed, query: "Rabigatto").search
+        #expect(search.results.map(\.id) == ["redoma-branco"])
+        #expect(search.isApproximate)
+    }
+
+    @Test func CELLAR_R12_nothingClose_offersTheClosestInsteadOfNothing() {
         let search = builder(mixed, query: "Rioja")
         #expect(search.isSearching)
-        #expect(search.searchResults.isEmpty)
+        #expect(!search.searchResults.isEmpty)
+        #expect(search.search.isApproximate)
+    }
+
+    @Test func CELLAR_R11_asTyped_isNotApproximate() {
+        #expect(!builder(mixed, query: "douro").search.isApproximate)
     }
 
     @Test func blankQuery_isNotASearch() {

@@ -1,16 +1,12 @@
 import DesignSystem
 import SwiftUI
 
-/// Progress (YOU-R04 to R07a): the counts, Specialist in, a course, and the world map last. The level (D5) waits
-/// for its rules.
+/// Progress (YOU-R04 to R07): the counts, Specialist in and a course. The level (D5) waits for its rules. The world
+/// map of tasted wines lives on the Home (HOME-R06).
 struct ProgressTabView<ViewModel: ProgressViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
 
     @Binding var selectedStat: ProgressStat?
-    /// The map full screen, opened by one tap on it.
-    @State private var showsMap = false
-    /// The wine picked from a place of the full-screen map: its note opens once the map has gone.
-    @State private var pickedWine: String?
 
     var body: some View {
         let model = viewModel.uiModel
@@ -68,41 +64,7 @@ struct ProgressTabView<ViewModel: ProgressViewModelProtocol>: View {
                         .font(UVVAFont.sans(12.5)).opacity(0.84)
                         .padding(.top, 16)
                 }
-
-                // Last, the world: where the glass has been and the regions learned (YOU-R07a).
-                VStack(alignment: .leading, spacing: 18) {
-                    SectionTitle(text: model.mapTitle)
-                    ProgressWorldMap(model: model.map, focus: selectedStat?.mapKind, onExpand: expandMap)
-                }
-                .padding(.top, 56)
             }
         }
-        .fullScreenCover(isPresented: $showsMap, onDismiss: openPickedWine) {
-            ProgressMapScreen(title: model.mapTitle, model: model.map,
-                              onPickWine: { wine in
-                                  pickedWine = wine
-                                  showsMap = false
-                              },
-                              onClose: { showsMap = false })
-        }
-    }
-
-    /// One screen at a time: an open Regions or Bottles sheet leaves first.
-    private func expandMap() {
-        guard selectedStat != nil else {
-            showsMap = true
-            return
-        }
-        selectedStat = nil
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
-            showsMap = true
-        }
-    }
-
-    private func openPickedWine() {
-        guard let id = pickedWine else { return }
-        pickedWine = nil
-        viewModel.openWine(id)
     }
 }

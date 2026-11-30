@@ -18,14 +18,21 @@ struct WineListState: Equatable {
     var recipes: [Recipe] = []
 
     var dishes: Set<MenuDish> = []
+    /// The kind of wine wanted ("Red", "White"…), one at most; nil is any.
+    var type: String?
     /// Nil is no limit.
     var budget: Double?
     var people: Set<String> = []
     var picks: [WineListPick] = []
-    var askedID: String?
-    var language = WineListLanguage.initial
+
+    /// The kinds of wine on the list, in the catalog's order.
+    var listTypes: [String] {
+        let present = Set(wines.map(\.wine.type))
+        return NewNoteResourcesUIModel.types.filter(present.contains)
+    }
 
     var budgetOptions: [Double] { WineListBudget.options(prices: wines.compactMap(\.entry.price)) }
+    var budgetRange: ClosedRange<Double>? { WineListBudget.range(prices: wines.compactMap(\.entry.price)) }
 
     /// The maps at the table: the user's and the chosen friends'.
     var palates: [PalateMap] {
@@ -37,6 +44,4 @@ struct WineListState: Equatable {
         let known = Set(wines.map { WineText.tokens($0.entry.name) })
         wines += page.filter { !known.contains(WineText.tokens($0.entry.name)) }
     }
-
-    var asked: WineListPick? { picks.first { $0.id == askedID } ?? picks.first }
 }

@@ -57,7 +57,7 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
 }
 
 public extension View {
-    /// With `wineList`, the Home's scan: the label or the wine list, chosen at the top (WINELIST-R01).
+    /// With `wineList`, the Home's scan: the label or the wine list, chosen over the shutter (WINELIST-R01).
     func newNoteSheet(_ note: Binding<NewNoteViewModel?>, wineList: WineListViewModel? = nil) -> some View {
         sheet(item: note) { viewModel in
             Group {

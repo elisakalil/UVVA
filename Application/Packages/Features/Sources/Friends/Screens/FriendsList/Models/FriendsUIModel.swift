@@ -14,6 +14,8 @@ public struct FriendsUIModel {
     var quickAdd: QuickAddState = .noSuggestions
     /// No friend and no request (FRI-R06): the invite takes the place of the list.
     var isEmpty = false
+    /// FRI-R07b: nobody left to quick add, so the beige invite card shows where the strip was.
+    var showsInviteCard = false
     /// The friends kept on the device show while the public database is read.
     var isLoading = true
     /// False until there is something real to show: the list and Quick add stay hidden, without a spinner.
@@ -23,6 +25,8 @@ public struct FriendsUIModel {
     /// "Search by name": the friends whose name holds it.
     var query = ""
     var isSearching = false
+    /// "Closest to …", over the names nearest the search when none holds it.
+    var closestText: String?
     /// FRI-R18: the table button turns the list into a choice of who comes.
     var canSelect = false
     var isSelecting = false

@@ -19,7 +19,7 @@ Não há servidor próprio nem equipa a operar. O catálogo de vinhos vive na ba
 | Loja | Conteúdo | Sincroniza |
 | --- | --- | --- |
 | **Pessoal** | Perfil, mapa, avaliações, Cellar, progresso, certificados, amigos, lembrete | Sozinha, com a base privada (SwiftData + CloudKit) |
-| **Conteúdo** | vinhos, receitas, lições, glossário, perguntas do Quiz, leituras por enviar | Vinhos: pela app, a partir da base pública (4.1). O resto: do bundle |
+| **Conteúdo** | vinhos, receitas, lições, perguntas do Quiz, leituras por enviar | Vinhos: pela app, a partir da base pública (4.1). O resto: do bundle |
 
 As duas lojas ficam no mesmo `ModelContainer` (`AppStore.makeContainer`, package `Storage`), com duas `ModelConfiguration`: `Application Support/Content/Content.store` e `Application Support/Personal/Personal.store`. Os modelos SwiftData levam o sufixo `Entity` (`PalateMapEntity`, `WineEntity`) para não colidirem com os tipos de domínio do `Core`. Não há relações entre elas: o Pessoal aponta para um vinho pela `wineKey`.
 
@@ -83,14 +83,13 @@ O "antes" de uma mudança é a entrada anterior; a variação de cada eixo é a 
 | `CatalogState` | — | Onde está a cópia do catálogo: última mudança recebida, último pedido, versão e `prevalence` do snapshot |
 | `Recipe` | id | Bundle |
 | `Module`, `Lesson` | id | Bundle |
-| `GlossaryTerm` | id | Bundle |
 | `QuizQuestion` | axis + version | Bundle |
 
-Receitas, lições, glossário e perguntas vêm no bundle e só mudam com uma versão nova da app. **Os vinhos não vêm no bundle**: vêm da base pública, para nunca ficarem desatualizados.
+Receitas, lições e perguntas vêm no bundle e só mudam com uma versão nova da app. **Os vinhos não vêm no bundle**: vêm da base pública, para nunca ficarem desatualizados.
 
-- **De onde vem o bundle.** `Application/Data` é a fonte editável. O script `Application/Scripts/pack_content.py` valida-a e escreve `UVVA/Resources/Content/` (`recipes`, `learn`, `glossary`, `quiz` e `manifest.json`), que vai para dentro da app. Os vinhos (`Data/UVVAWines.json`) são a semente do catálogo público: o script valida-os e, com `--seed`, entrega-os ao robô (4.6).
+- **De onde vem o bundle.** `Application/Data` é a fonte editável. O script `Application/Scripts/pack_content.py` valida-a e escreve `UVVA/Resources/Content/` (`recipes`, `learn`, `quiz` e `manifest.json`), que vai para dentro da app. Os vinhos (`Data/UVVAWines.json`) são a semente do catálogo público: o script valida-os e, com `--seed`, entrega-os ao robô (4.6).
 - **Quando importa.** O `manifest.version` é um hash do conteúdo. A app importa quando ele é diferente do `content.version` guardado no `UserDefaults`, e só grava a versão nova no fim do import.
-- **Como importa.** Um `ContentImporter` (package `Storage`) corre fora da main thread, pela ordem perguntas e glossário, receitas, lições, e substitui-os. Os vinhos escreve-os o `CatalogWriter` (4.1).
+- **Como importa.** Um `ContentImporter` (package `Storage`) corre fora da main thread, pela ordem perguntas, receitas, lições, e substitui-os. Os vinhos escreve-os o `CatalogWriter` (4.1).
 - **Onde fica.** `Application Support/Content/Content.store`, fora do backup do iPhone (a loja reconstrói-se a partir do bundle e da base pública; as leituras ainda por enviar perdem-se com ela).
 
 **`wineKey`:** o identificador único de um vinho, igual ao campo `id` do `UVVAWines.json` e ao `recordName` do `CatalogWine`. É um slug de produtor, nome e ano, nesta ordem: minúsculas, sem acentos, e cada sequência de caracteres que não seja letra ou número vira um `-` (`isole-e-olena-chianti-classico-2010`). Sem limite de tamanho.
@@ -109,7 +108,7 @@ As tabelas da Loja Pessoal (2.1), criadas e sincronizadas pelo SwiftData. Ficam 
 | Tabela | recordName | Campos | Quem escreve |
 | --- | --- | --- | --- |
 | `CatalogWine` | wineKey | `data` (o vinho em JSON, `CatalogWineData`), `status` (`active` ou `removed`), `tokens` (palavras do nome e do produtor) | Só o robô |
-| `CatalogSnapshot` | `current` | `version`, `builtAt`, `wineCount`, `prevalence` (Top X%), `wines` (asset: o catálogo inteiro, JSON zlib), `state` (asset: o estado do robô), `textsPtBR` (asset opcional com traduções) | Só o robô |
+| `CatalogSnapshot` | `current` | `version`, `builtAt`, `wineCount`, `prevalence` (Top X%), `wines` (asset: o catálogo inteiro, JSON zlib), `state` (asset: o estado do robô), `textsPtBR` e `textsEn` (assets opcionais com traduções) | Só o robô |
 | `WineContribution` | SHA-256(wineKey + id do usuário) | `wineKey`, `contributor` (id do usuário), `data` (o vinho como o rótulo o mostrou) | O usuário que leu; só ele e o robô a leem |
 | `PublicProfile` | id do usuário | firstName, avatar, values (vazio se o mapa não é público) | O dono |
 | `ContactKey` | SHA-256(telefone E.164 + sal) | userID | O dono |
@@ -195,7 +194,7 @@ Cada corrida:
 2. **Segredos no GitHub** (Settings › Secrets and variables › Actions): `CLOUDKIT_DEVELOPMENT_KEY_ID`, `CLOUDKIT_DEVELOPMENT_PRIVATE_KEY` (o conteúdo de `eckey.pem`) e os dois `CLOUDKIT_PRODUCTION_…`. Um ambiente sem segredos é saltado.
 3. **Tabelas** (Schema › Record Types, em Development). Uma chave de servidor não cria tabelas, então o robô precisa delas antes da primeira corrida:
    - `CatalogWine`: `data` (String), `status` (String), `tokens` (String List).
-   - `CatalogSnapshot`: `version` (String), `builtAt` (Date/Time), `wineCount` (Int(64)), `prevalence` (String), `wines` (Asset), `state` (Asset), `textsPtBR` (Asset opcional com as traduções em pt-BR).
+   - `CatalogSnapshot`: `version` (String), `builtAt` (Date/Time), `wineCount` (Int(64)), `prevalence` (String), `wines` (Asset), `state` (Asset), `textsPtBR` e `textsEn` (Assets opcionais com as traduções).
    - A `WineContribution` nasce com a primeira nota guardada num build de Debug com iCloud.
    - `SharedWine` (enviar um vinho a um amigo, FRIENDS FRI-R11b): `from`, `fromName`, `to`, `wineID`, `wineName`, `snapshot` (String), `sentAt` (Date/Time). Ainda por fazer: ver a nota "Falta no CloudKit" no FRIENDS.md.
 4. **Índices** (Schema › Indexes), *queryable*: `recordName` e `modificationDate` em `CatalogWine` e `WineContribution`; `CatalogWine.status`, `CatalogWine.tokens`; `WineContribution.wineKey`, `WineContribution.contributor`. Sem o de `modificationDate`, o robô para com «Field '___modTime' is not marked queryable». Depois disso, *Run workflow* publica os 10 000 vinhos em Development.
@@ -203,9 +202,11 @@ Cada corrida:
 5. **Permissões** (Schema › Security Roles): em `CatalogWine` e `CatalogSnapshot`, `_icloud` só lê (sem *create*); um papel `Robot` com *create* e *write* nas duas, dado ao usuário dono da chave. Em `WineContribution`, `_world` sem nada, `_icloud` *create*, `_creator` *read* e *write*, e `Robot` *read*. Em `SharedWine`, `_icloud` *create* e *read* (quem recebe lê o registo de quem enviou), `_creator` *write*.
 6. **Deploy Schema Changes** para Production, e correr o workflow outra vez para publicar em Production. Só então um build de TestFlight ou da App Store tem catálogo.
 
-### Tradução do catálogo em pt-BR
+### Tradução do catálogo
 
-Em Development, adicione o campo `textsPtBR` do tipo Asset em `CatalogSnapshot` e configure a variável de repositório `ENABLE_CATALOG_PT_BR_PILOT=true` no GitHub Actions. O workflow publica nesse ambiente as traduções de `Application/Data/Localizations/pt-BR/catalog.json` cujos textos de origem ainda aparecem no catálogo. O arquivo cobre as notas de prova, harmonizações, instruções de serviço e textos de origem e denominação do catálogo inicial. O robô registra a cobertura por texto distinto.
+Em Development, configure os campos `textsPtBR` e `textsEn` do tipo Asset em `CatalogSnapshot` e a variável de repositório `ENABLE_CATALOG_PT_BR_PILOT=true` no GitHub Actions. Para traduzir textos inéditos, configure o secret de repositório `CATALOG_TRANSLATION_API_KEY` com uma chave da API da OpenAI. Em uma execução manual do workflow, selecione `development`. O workflow publica nesse ambiente as traduções de `Application/Data/Localizations/pt-BR/catalog.json` cujos textos de origem ainda aparecem no catálogo. O arquivo cobre as notas de prova, harmonizações, instruções de serviço e textos de origem e denominação do catálogo inicial. O robô registra a cobertura por texto distinto.
+
+Depois de consolidar as contribuições, o robô envia à API somente as notas de prova, harmonizações e descrições públicas que ainda precisam de tradução. O estado do snapshot guarda as traduções por texto original e idioma. Traduções editoriais têm prioridade. Se uma tradução falhar, o app mostra o original e o robô tenta novamente em outra execução. O arquivo inglês contém apenas variantes diferentes do original. O robô mantém nomes próprios e campos estruturados como recebidos. Quando há temperatura de serviço confirmada e falta uma instrução, preenche um modelo bilíngue com essa temperatura. Pode reutilizar uma descrição regional do catálogo inicial quando a combinação de país e região tem uma única descrição.
 
 Com o app em pt-BR no iOS, sincronize o catálogo e abra uma ficha com textos do catálogo traduzido. Confirme que os textos aparecem em português e continuam disponíveis offline ao reabrir o app. Valide também a exibição dos textos originais em inglês e dos textos sem tradução.
 

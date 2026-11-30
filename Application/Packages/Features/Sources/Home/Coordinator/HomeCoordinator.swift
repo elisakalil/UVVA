@@ -7,7 +7,8 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
     private let onOpenCourse: (String) -> Void
     private let onOpenLearn: (CourseKind) -> Void
     private let onScan: () -> Void
-    private let onOpenCellarNote: (Wine, Verdict?, _ fromHero: Bool) -> Void
+    private let onOpenCellarNote: (Wine, Verdict?) -> Void
+    private let onOpenCellarEntry: (String) -> Void
     private let onOpenFriends: () -> Void
     private let onOpenFriendTable: (String) -> Void
     private let onOpenFriend: (String) -> Void
@@ -20,7 +21,8 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
                 onOpenLearn: @escaping (CourseKind) -> Void,
                 onOpenLesson: ((HomeLessonSuggestion) -> Void)? = nil,
                 onScan: @escaping () -> Void = {},
-                onOpenCellarNote: @escaping (Wine, Verdict?, _ fromHero: Bool) -> Void = { _, _, _ in },
+                onOpenCellarNote: @escaping (Wine, Verdict?) -> Void = { _, _ in },
+                onOpenCellarEntry: @escaping (String) -> Void = { _ in },
                 onOpenFriends: @escaping () -> Void = {},
                 onOpenFriendTable: @escaping (String) -> Void = { _ in },
                 onOpenFriend: @escaping (String) -> Void = { _ in },
@@ -36,6 +38,7 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
         self.onOpenMapHistory = onOpenMapHistory
         self.onScan = onScan
         self.onOpenCellarNote = onOpenCellarNote
+        self.onOpenCellarEntry = onOpenCellarEntry
         self.onOpenFriends = onOpenFriends
         self.onOpenLesson = onOpenLesson
         self.onOpenCourse = onOpenCourse
@@ -49,9 +52,10 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
     public func openCourse(_ id: String) { onOpenCourse(id) }
     public func openLearn(_ kind: CourseKind) { onOpenLearn(kind) }
     public func scan() { onScan() }
-    public func openCellarNote(for wine: Wine, ratedVerdict: Verdict?, fromHero: Bool) {
-        onOpenCellarNote(wine, ratedVerdict, fromHero)
+    public func openCellarNote(for wine: Wine, ratedVerdict: Verdict?) {
+        onOpenCellarNote(wine, ratedVerdict)
     }
+    public func openCellarEntry(_ wineKey: String) { onOpenCellarEntry(wineKey) }
     public func openFriends() { onOpenFriends() }
     public func openFriendTable(_ id: String) { onOpenFriendTable(id) }
     public func openFriend(_ id: String) { onOpenFriend(id) }

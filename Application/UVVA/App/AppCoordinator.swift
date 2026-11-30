@@ -29,8 +29,6 @@ final class AppCoordinator {
     private(set) var newNote: (origin: AppTab, model: NewNoteViewModel)?
     /// WINELIST-R01: the Home's scan reads a label or a restaurant's wine list; the list's side of the sheet.
     private(set) var wineList: WineListViewModel?
-    /// The open note came from the Hero's "Add to cellar": once saved, the Home goes back to its top (HOME-R10c).
-    private var newNoteReturnsHomeToTop = false
     private(set) var profile: Profile?
     private var isOpeningCourse = false
     private var navigationTask: Task<Void, Never>?
@@ -209,9 +207,10 @@ final class AppCoordinator {
                 self?.openCourse(suggestion.courseID, lessonID: suggestion.lessonID)
             },
             onScan: { [weak self] in self?.openNewNote(from: .home, readsWineList: true) },
-            onOpenCellarNote: { [weak self] wine, ratedVerdict, fromHero in
-                self?.openNewNote(from: .home, for: wine, ratedVerdict: ratedVerdict, returnsHomeToTop: fromHero)
+            onOpenCellarNote: { [weak self] wine, ratedVerdict in
+                self?.openNewNote(from: .home, for: wine, ratedVerdict: ratedVerdict)
             },
+            onOpenCellarEntry: { [weak self] wineKey in self?.openCellarNote(wineKey) },
             onOpenFriends: { [weak self] in self?.openFriendsSelection() },
             onOpenFriendTable: { [weak self] id in self?.openFriendTable(id) },
             onOpenFriend: { [weak self] id in self?.openFriendProfile(id) },
@@ -364,15 +363,12 @@ final class AppCoordinator {
         CellarFactory(cellar: cellar, maps: maps, rewriter: maps, wines: catalog, labelCatalog: catalog)
     }
 
-    /// CELLAR-R14: the same new note from the Home and the Cellar. With a wine, from the Home's Hero or wine sheet, it
-    /// opens on paper with that wine, asking about it; "Rate it again?" when it was rated before (CELLAR-R14a).
-    /// `returnsHomeToTop`: the note comes from the Hero, and the Home goes back to its top once it is saved.
+    /// CELLAR-R14: the same new note from the Home and the Cellar. With a wine, from the Home's wine sheet, it opens
+    /// on paper with that wine, asking about it; "Rate it again?" when it was rated before (CELLAR-R14a).
     /// `readsWineList`: the Home's `+`, where the camera also reads a restaurant's wine list (WINELIST-R01).
     private func openNewNote(from origin: AppTab, for wine: Wine? = nil, ratedVerdict: Verdict? = nil,
-                             editing: CellarEntry? = nil, returnsHomeToTop: Bool = false,
-                             readsWineList: Bool = false) {
+                             editing: CellarEntry? = nil, readsWineList: Bool = false) {
         guard newNote == nil else { return }
-        newNoteReturnsHomeToTop = returnsHomeToTop
         wineList = readsWineList ? makeWineList() : nil
         let model = NewNoteViewModel(
             wine: wine, ratedVerdict: ratedVerdict, editing: editing,
@@ -436,11 +432,9 @@ final class AppCoordinator {
     private func newNoteSaved(_ wineKey: String) {
         newNote = nil
         cellarTab?.newNoteSaved(wineKey)
-        // The match of every wine and "A wine for each strong trait" follow the new rating: the whole Home is read
-        // again, under the curtain of every card. A note from the Hero also takes the Home back to its top.
-        let returnsToTop = newNoteReturnsHomeToTop
-        newNoteReturnsHomeToTop = false
-        Task { await home?.reload(returningToTop: returnsToTop) }
+        // The match of every wine, "A wine for each strong trait" and the map of tasted wines follow the new note: the
+        // whole Home is read again, under the curtain of every card.
+        Task { await home?.reload() }
         publishPublicProfile()
         sendContributions()
     }
@@ -525,11 +519,10 @@ final class AppCoordinator {
                          Task { await learn.showCertificate(courseID: id) }
                      },
                      onSignOut: { [weak self] in self?.signOut() },
-                     onAccountDeleted: { [weak self] in self?.accountDeleted() },
-                     onOpenWine: { [weak self] id in self?.openCellarNote(id) }))
+                     onAccountDeleted: { [weak self] in self?.accountDeleted() }))
     }
 
-    /// YOU-R07a: a wine picked from a place of the Progress map opens its note in the Cellar.
+    /// HOME-R06a: a wine picked from a place of "Where your glass has been" opens its note in the Cellar.
     private func openCellarNote(_ wineKey: String) {
         selectedTab = .cellar
         cellarTab?.openNote(wineKey)
@@ -570,7 +563,7 @@ final class AppCoordinator {
     }
 
     /// HOME-R10c: a note edited or deleted in the Cellar may have moved the map. The Home is not read now: it reads
-    /// its Hero and "Wines for your palate" again, under their curtain, the next time it is shown.
+    /// "Wines for your palate" and the map of tasted wines again the next time it is shown.
     private func noteChanged() {
         guard let home else { return }
         home.palateChanged()

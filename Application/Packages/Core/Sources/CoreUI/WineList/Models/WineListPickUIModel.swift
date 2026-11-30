@@ -1,21 +1,22 @@
 import Foundation
 
-/// A wine to order, as "Order this" shows it (WINELIST-R07): the first one large, the others below it.
+/// A wine on the list, as the suggestions show it (WINELIST-R07): its name, what it is, its price, its match, why it
+/// sits where it does, a word when it stands out, and what the reading found of it.
 struct WineListPickUIModel: Identifiable, Equatable {
     var id: String
-    /// "Close second", "Same feel, less money"; the first one has none.
-    var role: String?
-    /// The grape and the place, "Alvarinho · Vinho Verde"; what the wine is, before its name.
-    var title: String
     /// The wine as the list prints it.
     var name: String
-    /// "42 € · 1st in Brancos".
-    var meta: String
-    var match: Int
+    /// The grape and the place, "Alvarinho · Vinho Verde"; under the name while the wine is not in focus.
+    var detail: String
     var price: String?
-    /// Why it is the one, in a sentence or two.
-    var why: String
+    /// "87% match": at the top right of the card, in place of the price.
+    var match: String
     var isOverBudget: Bool
-    /// The catalog does not have it: its map is estimated from what the list says.
-    var isEstimated: Bool
+    /// "Order this" on the first, "Similar, cheaper" or "Different style" against it; nil for the others.
+    var label: String?
+    /// Why it is here, in a sentence or two: "Alvarinho is usually fruity and fresh, the way you like it."
+    var reason: String
+    /// What the reading found of it, each in a pill at the foot of the card: its type, grapes, region, country,
+    /// vintage and price.
+    var facts: [String] = []
 }

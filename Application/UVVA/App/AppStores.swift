@@ -42,10 +42,13 @@ struct AppStores: Sendable {
     static func make(container: ModelContainer) async -> AppStores {
         await Task.detached(priority: .userInitiated) {
             let catalogCloud = CloudKitCatalogService()
-            let textCache = Bundle.main.preferredLocalizations.first == "pt-BR"
-                ? CatalogTextCache(url: ContentStore.defaultURL.deletingLastPathComponent()
-                    .appending(path: "CatalogTexts-pt-BR.json"))
-                : nil
+            let language = Bundle.main.preferredLocalizations.first
+            let textCache = language.flatMap { language in
+                ["en", "pt-BR"].contains(language)
+                    ? CatalogTextCache(url: ContentStore.defaultURL.deletingLastPathComponent()
+                        .appending(path: "CatalogTexts-\(language).json"))
+                    : nil
+            }
             WineCatalogText.usePublishedTranslations { textCache?.translation(for: $0) }
             return AppStores(maps: PalateMapStore(modelContainer: container),
                       questions: QuizQuestionStore(modelContainer: container),
@@ -59,7 +62,7 @@ struct AppStores: Sendable {
                       notifications: NotificationStore(modelContainer: container),
                       social: makeSocial(),
                       catalogSync: CatalogSync(cloud: catalogCloud, writer: CatalogWriter(modelContainer: container),
-                                               texts: textCache))
+                                               texts: textCache, englishTexts: language == "en"))
         }.value
     }
 }

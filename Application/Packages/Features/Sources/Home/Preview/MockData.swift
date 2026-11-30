@@ -62,15 +62,6 @@ enum MockData {
              note: "Firm red with rose, tar and cherry.")
     ]
 
-    static let glossary: [GlossaryTerm] = [
-        GlossaryTerm(term: "Acidity", pronunciation: "a-SID-i-tee",
-                     definition: "The freshness that makes your mouth water. Your palate map reads it as your highest axis."),
-        GlossaryTerm(term: "Tannin", pronunciation: "TAN-in",
-                     definition: "The drying grip from grape skins and oak that holds a red upright."),
-        GlossaryTerm(term: "Terroir", pronunciation: "ter-WAHR",
-                     definition: "Soil, climate and place: everything about where a wine grows.")
-    ]
-
     static let foundations = CourseProgress(
         id: "module-01", title: "Foundations", totalLessons: 6, completedLessons: 2, hasStarted: true,
         lastOpenedAt: Date().addingTimeInterval(-3_600),
@@ -85,5 +76,18 @@ enum MockData {
         marina,
         Friend(id: "bia", name: "Bia Damas", map: PalateMap([.tannin: 7, .oak: 6, .body: 6]), addedAt: .now),
         Friend(id: "rui", name: "Rui das Neves", map: PalateMap([.spice: 7, .fruit: 6, .sweetness: 3]), addedAt: .now)
+    ]
+
+    /// The wines of "Where your glass has been": two from the Douro, one from Mendoza, the last one tasted.
+    static let tasted: [CellarEntry] = [
+        CellarEntry(id: "quinta-vale", name: "Quinta do Vale", producer: "Quinta do Vale", vintage: 2019, type: "Red",
+                    region: "Douro", country: "Portugal", status: .tasted, verdict: .yes,
+                    createdAt: Date(timeIntervalSince1970: 1_790_000_000)),
+        CellarEntry(id: "pontoforte", name: "Ponto Forte", producer: "Casa Ferreira", vintage: 2020, type: "Red",
+                    region: "Douro", country: "Portugal", status: .tasted, verdict: .maybe,
+                    createdAt: Date(timeIntervalSince1970: 1_791_000_000)),
+        CellarEntry(id: "altos", name: "Altos del Valle", producer: "Bodega Altos", vintage: 2021, type: "Red",
+                    region: "Mendoza", country: "Argentina", status: .tasted, verdict: .yes,
+                    createdAt: Date(timeIntervalSince1970: 1_792_000_000))
     ]
 }

@@ -168,9 +168,12 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
     private var collection: some View {
         VStack(spacing: 0) {
             if model.isBannerVisible {
-                CellarBanner(resources: resources)
-                    .padding(.bottom, 26)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                CellarBanner(resources: resources) {
+                    // Only the `×` animates: on opening the Cellar, the banner is already there.
+                    withAnimation(.easeInOut(duration: 0.35)) { viewModel.dismissBanner() }
+                }
+                .padding(.bottom, 26)
+                .transition(.opacity)
             }
             CellarFilterBar(resources: resources, viewMode: model.viewMode, chips: model.chips,
                             isEnabled: model.areFiltersEnabled, isFiltered: model.isFiltered,
@@ -181,7 +184,6 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
             list
                 .animation(.easeOut(duration: 0.25), value: model.state)
         }
-        .animation(.easeInOut(duration: 0.6), value: model.isBannerVisible)
     }
 
     @ViewBuilder private var list: some View {
