@@ -8,11 +8,12 @@ struct GroupTablePresentationBuilder {
     var userName = ""
     var friends: [Friend]
     var bottles: [TableBottle]?
+    /// Why each bottle goes with its dish, as the model on the phone wrote it (FRI-R15a), by `TableBottlesBuilder.key`.
+    var written: [String: String] = [:]
     var resources: GroupTableResourcesUIModel
 
     private var maps: [PalateMap] { [userMap] + friends.map(\.map) }
     private var count: Int { maps.count }
-    private var shared: [PalateAxis] { TableMatch.sharedAxes(maps) }
 
     func build(into model: inout GroupTableUIModel) {
         let compatibility = TableMatch.tableCompatibility(maps)
@@ -31,7 +32,7 @@ struct GroupTablePresentationBuilder {
         model.footerText = resources.footer(count)
         model.share = bottles.flatMap { $0.isEmpty ? nil : TableShareBuilder(friendNames: friends.map(\.name), userName: userName,
                                                                               bottles: $0, resources: resources.table).build() }
-        model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, shared: shared) }
+        model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, maps: maps, written: written) }
         model.togetherWines = bottles.map { $0.map { dinnerBuilder.wineRow($0.wine, axis: $0.axis) } }
         model.recipes = bottles.map { $0.map(dinnerBuilder.recipe) }
     }
@@ -59,10 +60,13 @@ struct GroupTablePresentationBuilder {
         return resources.table.joined(names.dropLast().joined(separator: ", "), names[names.count - 1])
     }
 
-    /// FRI-R19: "You all want …", or "Nothing lines up across all [n] …".
+    /// FRI-R19: what every map at the table agrees on, by band, and where the table is furthest apart; or
+    /// "Nothing lines up across all [n] …".
     var phrase: String {
-        shared.isEmpty ? resources.nothingLinesUp(count)
-                       : resources.allWant(TableBottlesBuilder.list(shared, resources: resources.table))
+        let agreements = TableMatch.agreements(maps).prefix(TableMatch.agreementLimit)
+        guard !agreements.isEmpty else { return resources.nothingLinesUp(count) }
+        let liked = resources.allLike(agreements.map { AxisLikes.clause($0.axis, $0.band) })
+        return TableMatch.widestAxis(maps).map { liked + " " + resources.table.difference($0) } ?? liked
     }
 
     /// FRI-R19 "Reading by reading": every axis, its label, a line, and the range at the table.

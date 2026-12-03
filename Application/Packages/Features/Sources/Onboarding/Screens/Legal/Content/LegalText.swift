@@ -13,14 +13,14 @@ enum LegalText {
                 LegalSection(title: String(localized: "Your account", bundle: .module),
                              body: String(localized: "One account per person, signed in with Apple or Google. Anything done from your account is your responsibility.", bundle: .module)),
                 LegalSection(title: String(localized: "Content", bundle: .module),
-                             body: String(localized: "Lessons, illustrations and texts belong to UVVA. Your tasting notes belong to you. Do not redistribute the lessons.", bundle: .module)),
+                             body: String(localized: "Lessons, illustrations and texts belong to UVVA. Do not redistribute the lessons.", bundle: .module)),
                 LegalSection(title: String(localized: "Changes", bundle: .module),
                              body: String(localized: "We may update these terms. If a change is material, we tell you in the app before it takes effect.", bundle: .module))
             ]
         case .privacy:
             [
                 LegalSection(title: String(localized: "What we collect", bundle: .module),
-                             body: String(localized: "Your first name, your phone number, your palate map, the lessons you open and the tasting notes you write. Nothing else.", bundle: .module)),
+                             body: String(localized: "Your first name, your phone number, your palate map, the lessons you open and what you write about your wines. Nothing else.", bundle: .module)),
                 // TODO: say where the data lives once storage for Google accounts is decided (and recheck "no servers of our own").
                 LegalSection(title: String(localized: "Where it lives", bundle: .module),
                              body: String(localized: "Stored with your account. Your name and, if you choose, your map are public to the people you add as friends.", bundle: .module)),

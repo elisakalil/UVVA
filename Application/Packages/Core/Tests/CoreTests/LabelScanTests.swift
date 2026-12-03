@@ -26,6 +26,58 @@ struct LabelScanTests {
         #expect(lines.allSatisfy { $0.side == .back })
     }
 
+    @Test func CELLAR_R17_theWordsSureOf_growWithNewText_andStopOnceTheLabelHasPassed() {
+        var scan = LabelScan()
+        scan.add([line("Castas: Touriga Nacional, Syrah"), line("Trophy SENTENA COM.")])
+        scan.add([line("Castas: Touriga Nacional, Syrah"), line("POLON US II@")])
+        #expect(scan.confirmedWords == 0)
+        scan.add([line("Castas: Touriga Nacionai, Syrah"), line("CANTA SYY")])
+        // Castas, Touriga, Nacional, Syrah: the noise, read once each, adds nothing.
+        #expect(scan.confirmedWords == 4)
+        #expect(scan.confirmedLines().map(\.text) == ["Castas: Touriga Nacional, Syrah"])
+
+        // The same text again: nothing new.
+        scan.add([line("Castas: Touriga Nacional, Syrah")])
+        scan.add([line("Castas: Touriga Nacional, Syrah")])
+        #expect(scan.confirmedWords == 4)
+        // A new line, once a second frame has read it.
+        scan.add([line("Castas: Touriga Nacional, Syrah"), line("Vinho Regional Lisboa")])
+        #expect(scan.confirmedWords == 4)
+        scan.add([line("Castas: Touriga Nacional, Syrah"), line("Vinho Regional Lisboa")])
+        #expect(scan.confirmedWords == 7)
+        #expect(scan.confirmedLines().map(\.text) == ["Castas: Touriga Nacional, Syrah", "Vinho Regional Lisboa"])
+    }
+
+    @Test func CELLAR_R17_theFrontLabelsWords_areNotNewTextOfTheBack() {
+        var scan = LabelScan()
+        scan.ignoredWords = LabelScan.words(of: [LabelLine("PONTO FORTE", height: 0.12), LabelLine("2024")])
+        #expect(scan.ignoredWords == ["ponto", "forte", "2024"])
+        for _ in 0..<3 { scan.add([line("Castas: Syrah")]) }
+        #expect(scan.confirmedWords == 2)
+        // The bottle has turned past the back label: the front's name comes into the frame.
+        for _ in 0..<2 { scan.add([line("Castas: Syrah"), line("Ponto Forte")]) }
+        #expect(scan.confirmedWords == 2)
+        #expect(scan.confirmedCount == 2)
+    }
+
+    @Test func CELLAR_R17_aLineReadInPiecesThatNeverJoined_isTheSameWords() {
+        var scan = LabelScan()
+        for _ in 0..<3 { scan.add([line("Touriga Nacional")]) }
+        let words = scan.confirmedWords
+        // Two words: a piece of two words joins only a line of exactly those, so this one stays apart.
+        for _ in 0..<2 { scan.add([line("Touriga Nacional Syrah")]) }
+        #expect(scan.confirmedCount == 2)
+        #expect(scan.confirmedWords == words + 1)
+    }
+
+    @Test func CELLAR_R17_aLabelThatGaveItsAlcohol_andItsGrapesOrPlace_hasSaidEnough() {
+        #expect(LabelCoverage.isCovered(LabelFacts(grapes: ["Syrah"], alcohol: 14)))
+        #expect(LabelCoverage.isCovered(LabelFacts(appellation: "Douro", alcohol: 13.5)))
+        #expect(LabelCoverage.isCovered(LabelFacts(region: "Alentejo", alcohol: 13)))
+        #expect(!LabelCoverage.isCovered(LabelFacts(region: "Alentejo", grapes: ["Syrah"])))
+        #expect(!LabelCoverage.isCovered(LabelFacts(name: "Ponto Forte", alcohol: 14)))
+    }
+
     @Test func CELLAR_R17_aPhotoAlone_keepsTheRecognizersConfidence() {
         var scan = LabelScan()
         scan.add([line("Produzido e engarrafado por Casa Santos Lima", 0.9)])

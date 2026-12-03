@@ -12,8 +12,8 @@ public protocol HomeViewModelProtocol: ObservableObject {
     func scan()
     /// The friends card with friends (HOME-R11).
     func openFriends()
-    /// The match card (HOME-R11): a table with that friend.
-    func openFriendTable(_ id: String)
+    /// The match card (HOME-R11): that friend's profile; going back returns to the Home.
+    func openFriendMatch(_ id: String)
     /// The "axis that changed" card (HOME-R17).
     func openMapHistory()
     /// Saves a wine to the Cellar as Not yet.

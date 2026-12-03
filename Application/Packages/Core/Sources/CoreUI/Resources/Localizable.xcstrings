@@ -509,6 +509,36 @@
         }
       }
     },
+    "No, it’s %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, é de %@"
+          }
+        }
+      }
+    },
+    "Your cellar already has %@. Is it the same wine?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua adega já tem %@. É o mesmo vinho?"
+          }
+        }
+      }
+    },
+    "Add to cellar" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar na adega"
+          }
+        }
+      }
+    },
     "Aged in wood, it has hints of vanilla and toast." : {
       "localizations" : {
         "pt-BR" : {
@@ -2448,16 +2478,6 @@
         }
       }
     },
-    "Pairing dishes" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pratos para harmonizar"
-          }
-        }
-      }
-    },
     "Pairings" : {
       "localizations" : {
         "pt-BR" : {
@@ -2810,12 +2830,12 @@
         }
       }
     },
-    "Save note" : {
+    "Save to cellar" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvar nota"
+            "value" : "Salvar na adega"
           }
         }
       }
@@ -3285,12 +3305,12 @@
         }
       }
     },
-    "The note wasn’t saved. Try again." : {
+    "The wine wasn’t saved to your cellar. Try again." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível salvar a nota. Tente novamente."
+            "value" : "Não foi possível salvar na adega. Tente novamente."
           }
         }
       }
@@ -3964,7 +3984,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você conhece **%@**, mas já provou poucos vinhos de lá"
+            "value" : "Você conhece **%@**, mas provou poucos vinhos de lá"
           }
         }
       }
@@ -3974,7 +3994,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você conhece **%@**, mas já provou poucos vinhos dessa casta"
+            "value" : "Você conhece **%@**, mas provou poucos vinhos dessa casta"
           }
         }
       }
@@ -4051,12 +4071,12 @@
         }
       }
     },
-    "Your note" : {
+    "Your thoughts" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua nota"
+            "value" : "Suas impressões"
           }
         }
       }

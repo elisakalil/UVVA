@@ -298,7 +298,7 @@ public final class HomeViewModel: HomeViewModelProtocol {
 
     public func scan() { coordinator.scan() }
     public func openFriends() { coordinator.openFriends() }
-    public func openFriendTable(_ id: String) { coordinator.openFriendTable(id) }
+    public func openFriendMatch(_ id: String) { coordinator.openFriendMatch(id) }
     public func openMapHistory() { coordinator.openMapHistory() }
 
     public func addToCellar(_ wine: Wine) async {

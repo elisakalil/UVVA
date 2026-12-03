@@ -32,6 +32,13 @@ struct FriendsStoreTests {
         #expect(try await store.friends() == [moved])
     }
 
+    @Test func FRI_R11_friend_keepsTheGrapesAndRegionsTheyLike() async throws {
+        var liking = marina
+        liking.liked = LikedOrigins(grapes: ["Touriga Nacional", "Riesling"], regions: ["Douro"])
+        try await store.replaceFriends([liking])
+        #expect(try await store.friends() == [liking])
+    }
+
     @Test func replace_withTheSameFriendTwice_keepsOne() async throws {
         try await store.replaceFriends([marina, marina])
         #expect(try await store.friends().count == 1)
@@ -59,5 +66,32 @@ struct FriendsStoreTests {
         try await store.saveLastTable(["marina"])
         try await store.saveLastTable(["bia", "rui"])
         #expect(try await store.lastTable() == ["bia", "rui"])
+    }
+
+    // MARK: FRI-R15b · Save for later
+
+    @Test func FRI_R15b_savedTables_newestFirst_asTheyWereShown() async throws {
+        #expect(try await store.savedTables().isEmpty)
+        let course = SavedTable.Course(wineID: "white", courseText: "Entrada", wineName: "Alvarinho",
+                                       producer: "Soalheiro", why: "A acidez equilibra o sal das sardinhas.",
+                                       grapes: ["Alvarinho"], region: "Vinho Verde", dish: "Sardinhas grelhadas",
+                                       dishWhy: "", servesText: "Serve 4", ingredients: ["8 sardinhas"],
+                                       steps: ["Grelhe."])
+        let older = SavedTable(id: "a", friendIDs: ["marina"], savedAt: Date(timeIntervalSince1970: 10),
+                               guests: "Você e Marina", friendNames: ["Marina"], footer: "", courses: [course])
+        let newer = SavedTable(id: "b", friendIDs: ["bia", "rui"], savedAt: Date(timeIntervalSince1970: 20),
+                               guests: "Vocês 3", friendNames: ["Bia", "Rui"], footer: "", courses: [])
+        try await store.saveTable(older)
+        try await store.saveTable(newer)
+        #expect(try await store.savedTables() == [newer, older])
+    }
+
+    @Test func FRI_R15b_savingTheSameTableAgain_replacesIt() async throws {
+        var table = SavedTable(id: "a", friendIDs: ["marina"], guests: "Você e Marina", friendNames: ["Marina"],
+                               footer: "", courses: [])
+        try await store.saveTable(table)
+        table.footer = "Lido dos dois mapas"
+        try await store.saveTable(table)
+        #expect(try await store.savedTables() == [table])
     }
 }

@@ -13,14 +13,36 @@ final class PrepareCameraStub: PrepareCameraUseCaseProtocol {
 @MainActor
 final class ReadLabelStub: ReadLabelUseCaseProtocol {
     var result: LabelReadResult
+    /// The front's lines, read as soon as it is taken.
+    var front: [LabelLine]? = [LabelLine("Ponto Forte", height: 0.12)]
+    /// The back label's lines from which the label has said enough.
+    var coveredFrom = Int.max
+    var dishes: [String] = []
     private(set) var reads: [(Data, Data)] = []
+    private(set) var frontReads: [Data] = []
+    private(set) var frontLines: [[LabelLine]?] = []
     private(set) var scans: [LabelScan?] = []
+    private(set) var checked: [(front: [LabelLine], back: [LabelLine])] = []
+    private(set) var suggested: [Wine] = []
     init(_ result: LabelReadResult) { self.result = result }
-    func execute(front: Data, back: Data, backScan: LabelScan?,
+    func readFront(_ photo: Data) async -> [LabelLine]? {
+        frontReads.append(photo)
+        return front
+    }
+    func covers(front: [LabelLine], back: [LabelLine]) async -> Bool {
+        checked.append((front, back))
+        return back.count >= coveredFrom
+    }
+    func execute(front: Data, frontLines: [LabelLine]?, back: Data, backScan: LabelScan?,
                  onStage: @MainActor (LabelReadStage) -> Void) async -> LabelReadResult {
         reads.append((front, back))
+        self.frontLines.append(frontLines)
         scans.append(backScan)
         return result
+    }
+    func suggestPairings(for wine: Wine) async -> [String] {
+        suggested.append(wine)
+        return dishes
     }
 }
 
@@ -130,6 +152,84 @@ struct NewNoteViewModelTests {
         #expect(viewModel.uiModel.wine?.grapes.contains("Syrah") == true)
         #expect(viewModel.uiModel.wine?.profile.values.count == PalateAxis.allCases.count)
         #expect(viewModel.uiModel.findURL != nil)
+    }
+
+    @Test func CELLAR_R17_theFront_isReadWhileTheBackIsScanned_andNotReadAgain() async {
+        let viewModel = make()
+        await viewModel.start()
+        await viewModel.capture(Data([1]), reading: Data([9]))
+        #expect(viewModel.uiModel.step == .back)
+        await viewModel.capture(Data([2]))
+        // The full-size copy, read once, as soon as it was taken.
+        #expect(read.frontReads == [Data([9])])
+        #expect(read.frontLines.map { $0?.map(\.text) } == [["Ponto Forte"]])
+    }
+
+    @Test func CELLAR_R17_theScan_canStopOnceTheLabelHasSaidEnough_andANewScanStartsOver() async {
+        read.coveredFrom = 2
+        let viewModel = make()
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        viewModel.scanned([])
+        viewModel.scanned([LabelLine("Syrah", side: .back)])
+        await settle()
+        #expect(!viewModel.uiModel.isScanCovered)
+        viewModel.scanned([LabelLine("Syrah", side: .back), LabelLine("14% vol", side: .back)])
+        await settle()
+        #expect(viewModel.uiModel.isScanCovered)
+        // Checked with the front as it was read.
+        #expect(read.checked.last?.front.map(\.text) == ["Ponto Forte"])
+        viewModel.scanned([])
+        #expect(!viewModel.uiModel.isScanCovered)
+    }
+
+    @Test func CELLAR_R17_theNoteOpens_beforeTheModelsDishes_whichJoinThePairingsAfter() async throws {
+        var wine = Labels.pontoForte
+        wine.pairings = ["Grilled lamb"]
+        read.result = .read(wine)
+        read.dishes = ["Roast lamb", "grilled lamb"]
+        let viewModel = make()
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        await viewModel.capture(Data([2]))
+        #expect(viewModel.uiModel.step == .note)
+        await viewModel.pairingSuggestion?.value
+        #expect(read.suggested.map(\.id) == [wine.id])
+        #expect(viewModel.uiModel.wine?.pairings == ["Grilled lamb", "Roast lamb"])
+        // Part of what was read: the catalog keeps them too, not as a change the person made.
+        viewModel.answer(hasTasted: false)
+        await viewModel.save()
+        let draft = try #require(save.saved.first)
+        #expect(draft.wine.pairings == ["Grilled lamb", "Roast lamb"])
+        #expect(draft.originalWine == nil)
+    }
+
+    @Test func CELLAR_R17_aDishTypedMeanwhile_isNotRepeated() async {
+        read.dishes = ["Roast lamb", "Mushroom risotto"]
+        let viewModel = make()
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        await viewModel.capture(Data([2]))
+        viewModel.addChip("roast lamb", to: .pairings)
+        await viewModel.pairingSuggestion?.value
+        #expect(viewModel.uiModel.wine?.pairings.suffix(2) == ["roast lamb", "Mushroom risotto"])
+    }
+
+    @Test func CELLAR_R17_aScanOnly_doesNotAskForDishes() async {
+        read.dishes = ["Roast lamb"]
+        let viewModel = NewNoteViewModel(prepareCamera: PrepareCameraStub(.authorized), readLabel: read,
+                                         readManual: manual, saveNewNote: save, onScanned: { _ in },
+                                         onSaved: { _ in })
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        await viewModel.capture(Data([2]))
+        #expect(viewModel.pairingSuggestion == nil)
+        #expect(read.suggested.isEmpty)
+    }
+
+    /// Lets the checks started by `scanned` run to their end.
+    private func settle() async {
+        for _ in 0..<20 { await Task.yield() }
     }
 
     @Test func CELLAR_R21_failedReading_showsTheMessage_tryAgainOpensTheFront() async {

@@ -20,6 +20,4 @@ struct HomeContentModel: Sendable {
     var lessonProgress: [String: LessonProgress] = [:]
     /// HOME-R06: the wines of the Cellar with a verdict, painted on "Where your glass has been".
     var tasted: [CellarEntry] = []
-    /// HOME-R06: the courses finished; the regions among them are dots on the map.
-    var certificates: [Certificate] = []
 }

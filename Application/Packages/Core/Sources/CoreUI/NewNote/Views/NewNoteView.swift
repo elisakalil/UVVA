@@ -28,7 +28,7 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
         case .front, .back, .reading:
             NewNoteCaptureView(model: model, onCapture: { photo, scan in
                 Task { await viewModel.capture(photo.kept, reading: photo.reading, scan: scan) }
-            })
+            }, onScanLines: viewModel.scanned)
                 .transition(.opacity)
         case .readFailed, .notWine, .cameraDenied:
             NewNoteMessageView(model: model, onPrimary: viewModel.tryAgain, onFillInByHand: viewModel.fillInByHand)
@@ -50,6 +50,7 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
                              loadChipOptions: viewModel.chipOptions, validateChip: viewModel.validateChip(_:for:),
                              onIntensity: viewModel.setIntensity,
                              onReplacePhoto: viewModel.replacePhoto(_:side:),
+                             onSameWine: { isSame in Task { await viewModel.answerSameWine(isSame) } },
                              onSave: { Task { await viewModel.save() } })
                 .transition(.opacity)
         }

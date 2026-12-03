@@ -19,7 +19,7 @@ struct QuickAddSection: View {
             case .openSettings:
                 message(resources.deniedAccessText, action: resources.openSettingsText, perform: onOpenSettings)
             case .noSuggestions:
-                // The tab shows `FriendsInviteCard` instead of this section (FRI-R07b).
+                // The tab leaves Quick add out with nobody to suggest (FRI-R07b).
                 EmptyView()
             case let .suggestions(rows):
                 ScrollView(.horizontal) {

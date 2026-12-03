@@ -13,6 +13,9 @@ final class LabelReadingLog {
         var backConfidence: [Double] = []
         /// The video frames the back label was scanned in; nil for a photo alone.
         var backScanFrames: Int?
+        /// How long the scan ran, and the frames it left out as blurred: with the frames, how many it read a second.
+        var backScanSeconds: Double?
+        var backScanBlurred = 0
         /// The lines left out as saying nothing of the wine: allergens, nutrition, codes, repeats.
         var droppedLines = 0
         /// What the camera gave, frame by frame, to replay the reading in a test.
@@ -29,6 +32,8 @@ final class LabelReadingLog {
         var pairingsFound: [String] = []
         /// What the model added to them; nil when it was not asked.
         var pairingSuggestion: PairingSuggestionResult?
+        /// The model is asked once the note shows the wine: until then, there is no answer to give.
+        var pairingsAsked = false
         /// Nothing read said wine (CELLAR-R21a): the reading stopped after the parser.
         var notWine = false
     }
@@ -37,11 +42,17 @@ final class LabelReadingLog {
 
     func record(_ entry: Entry) { last = entry }
 
+    /// What the model added to the last reading's pairings, asked once the note showed the wine.
+    func recordPairings(_ suggestion: PairingSuggestionResult?) {
+        last?.pairingSuggestion = suggestion
+        last?.pairingsAsked = true
+    }
+
     /// The entry as plain text, one part under another.
     static func text(_ entry: Entry) -> String {
         var parts: [String] = []
         parts.append("FRONT · \(entry.front.count) lines\n" + lines(entry.front))
-        let scan = (entry.backScanFrames.map { " · scanned in \($0) frames" } ?? "")
+        let scan = (entry.backScanFrames.map { " · scanned in \($0) frames" + scanPace(entry, frames: $0) } ?? "")
             + (entry.droppedLines > 0 ? " · \(entry.droppedLines) left out" : "")
         let back = entry.back.enumerated().map { index, line in
             entry.backConfidence.indices.contains(index)
@@ -56,16 +67,27 @@ final class LabelReadingLog {
         let model = entry.structured.map(facts) ?? "No answer: \(entry.modelFailure ?? "no reason given.")"
         parts.append("ON-DEVICE MODEL\n" + [entry.modelContext, model].compactMap { $0 }.joined(separator: "\n"))
         parts.append("CATALOG\n" + (entry.match.map { "Taken for \($0)" } ?? "No confident match: the wine is made from what was read."))
-        if entry.match != nil || !entry.pairingsFound.isEmpty || entry.pairingSuggestion != nil {
-            parts.append("PAIRINGS\n" + pairings(found: entry.pairingsFound, suggestion: entry.pairingSuggestion))
+        if entry.match != nil || !entry.pairingsFound.isEmpty || entry.pairingsAsked {
+            parts.append("PAIRINGS\n" + pairings(found: entry.pairingsFound, suggestion: entry.pairingSuggestion,
+                                                  asked: entry.pairingsAsked))
         }
         return parts.joined(separator: "\n\n")
     }
 
+    /// " in 3.2 s (4.1 a second, 2 blurred)": whether the camera read frames fast enough for the scan to stop soon.
+    private static func scanPace(_ entry: Entry, frames: Int) -> String {
+        guard let seconds = entry.backScanSeconds, seconds > 0 else { return "" }
+        let read = Double(frames + entry.backScanBlurred) / seconds
+        let blurred = entry.backScanBlurred > 0 ? ", \(entry.backScanBlurred) blurred" : ""
+        return String(format: " in %.1f s (%.1f a second", seconds, read) + blurred + ")"
+    }
+
     /// "Found: …", then what the model added or why it added nothing.
-    private static func pairings(found: [String], suggestion: PairingSuggestionResult?) -> String {
+    private static func pairings(found: [String], suggestion: PairingSuggestionResult?, asked: Bool) -> String {
         let model: String
-        if let suggestion, !suggestion.pairings.isEmpty {
+        if !asked {
+            model = "Model not asked yet."
+        } else if let suggestion, !suggestion.pairings.isEmpty {
             model = "Added by the model: " + suggestion.pairings.joined(separator: ", ")
         } else if let suggestion {
             model = "Model added nothing: \(suggestion.failure ?? "no reason given.")"

@@ -51,6 +51,20 @@ private struct FoundationPairingSuggester {
 
     /// Everything known of the wine, one fact a line, and the pairings it already has.
     static func prompt(for wine: Wine) -> String {
+        let given = wine.pairings.isEmpty ? "none" : wine.pairings.joined(separator: ", ")
+        let language = Bundle.main.preferredLocalizations.first == "pt-BR" ? "Brazilian Portuguese" : "English"
+        return """
+            \(WinePromptFacts.lines(for: wine))
+            Pairings already given: \(given)
+
+            Suggest three more dishes for this wine. Write the dish names in \(language).
+            """
+    }
+}
+
+/// A wine as the model on the phone is told it: everything known of it, one fact a line (CELLAR-R17, FRI-R15a).
+enum WinePromptFacts {
+    static func lines(for wine: Wine) -> String {
         let year = Calendar(identifier: .gregorian).component(.year, from: .now)
         let place = [wine.appellation, wine.region, wine.country].compactMap(\.nonEmpty)
             .reduce(into: [String]()) { places, place in if !places.contains(place) { places.append(place) } }
@@ -64,19 +78,11 @@ private struct FoundationPairingSuggester {
             ("Aromas and flavours", wine.noteItems.isEmpty ? nil : wine.noteItems.joined(separator: ", ")),
             ("Structure (0 to 9)", structure(wine.profile))
         ]
-        let facts = rows.compactMap { label, value in value.map { "\(label): \($0)" } }.joined(separator: "\n")
-        let given = wine.pairings.isEmpty ? "none" : wine.pairings.joined(separator: ", ")
-        let language = Bundle.main.preferredLocalizations.first == "pt-BR" ? "Brazilian Portuguese" : "English"
-        return """
-            \(facts)
-            Pairings already given: \(given)
-
-            Suggest three more dishes for this wine. Write the dish names in \(language).
-            """
+        return rows.compactMap { label, value in value.map { "\(label): \($0)" } }.joined(separator: "\n")
     }
 
     /// "body 7 (high), tannin 6 (high), acidity 5 (medium)…"; nothing for a wine with no map.
-    private static func structure(_ profile: PalateMap) -> String? {
+    static func structure(_ profile: PalateMap) -> String? {
         guard PalateAxis.allCases.contains(where: { profile[$0] > 0 }) else { return nil }
         let axes: [PalateAxis] = [.body, .tannin, .acidity, .sweetness, .oak, .fruit, .spice, .floral]
         return axes.map { axis in

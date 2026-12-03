@@ -67,6 +67,11 @@ public struct LabelScan: Equatable, Sendable {
     public private(set) var skippedFrames = 0
     /// Every frame's lines as the recognizer gave them, to export a scan and replay it in a test.
     public private(set) var readings: [[LabelLine]] = []
+    /// The front label's words, folded (`words(of:)`): once the bottle has turned past the back label, the front comes
+    /// into the frame, and its words are not new text of the back label.
+    public var ignoredWords: Set<String> = []
+    /// How long the scan ran, for the frames it read each second; nil until it ends.
+    public var seconds: Double?
 
     public init() {}
 
@@ -112,6 +117,34 @@ public struct LabelScan: Equatable, Sendable {
     /// The lines read in enough frames to be sure of.
     public var confirmedCount: Int {
         frames >= Self.scanFrames ? groups.filter { $0.frames.count >= Self.confirmingVotes }.count : 0
+    }
+
+    /// The different words read in enough frames to be sure of, of three letters or more, the front label's left
+    /// out (`ignoredWords`). They grow while new text of the back label passes the camera and stop once it has
+    /// passed. Unlike the lines, a line read in pieces that never joined does not count twice: its words are the
+    /// same words.
+    public var confirmedWords: Int {
+        guard frames >= Self.scanFrames else { return 0 }
+        var words = Set<String>()
+        for group in groups where group.frames.count >= Self.confirmingVotes {
+            for slot in group.slots where slot.votes >= Self.confirmingVotes && slot.key.count >= 3 {
+                words.insert(slot.key)
+            }
+        }
+        return words.subtracting(ignoredWords).count
+    }
+
+    /// The words of some lines as `confirmedWords` counts them: folded, of three letters or more.
+    public static func words(of lines: [LabelLine]) -> Set<String> {
+        Set(lines.flatMap { $0.text.split(whereSeparator: \.isWhitespace).map { fold(String($0)) } }
+            .filter { $0.count >= 3 })
+    }
+
+    /// The lines read in enough frames to be sure of, as `lines` gives them: what the scan has surely seen so far.
+    public func confirmedLines(side: LabelSide = .back) -> [LabelLine] {
+        guard frames >= Self.scanFrames else { return [] }
+        // A confirmed line has 0.7 or more; a doubted one, 40% of the recognizer's word at most.
+        return lines(side: side).filter { $0.confidence > Self.doubt }
     }
 
     /// Every line, in the order first read, each word in its commonest spelling. A line confirmed by the scan is at

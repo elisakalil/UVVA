@@ -30,7 +30,9 @@ final class DemoSocial: SocialService {
 
     private let demoProfiles: [String: PublicProfile] = [
         "demo-marina": PublicProfile(id: "demo-marina", firstName: "Marina",
-                                     map: PalateMap([.acidity: 7, .fruit: 6.5, .body: 5, .floral: 4]), hasMap: true),
+                                     map: PalateMap([.acidity: 7, .fruit: 6.5, .body: 5, .floral: 4]), hasMap: true,
+                                     liked: LikedOrigins(grapes: ["Touriga Nacional", "Riesling"],
+                                                         regions: ["Douro", "Mosel"])),
         "demo-bia": PublicProfile(id: "demo-bia", firstName: "Bia",
                                   map: PalateMap([.tannin: 7, .oak: 6, .body: 6, .fruit: 5]), hasMap: true),
         "demo-rui": PublicProfile(id: "demo-rui", firstName: "Rui",

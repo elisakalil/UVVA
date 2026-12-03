@@ -3,14 +3,12 @@ import SwiftUI
 import UIKit
 
 /// "Where your glass has been" (HOME-R06), drawn like the maps of By region: the plain shape of the coasts filled in
-/// white, without the poles, the regions of finished courses as solid dots with a ring, and the places of tasted wines
-/// as wine painted on the land: a wash of burgundy fading out from each place, faint for one bottle, deeper and wider
+/// white, without the poles, and the places of tasted wines as wine painted on the land: a wash of burgundy fading out from each place, faint for one bottle, deeper and wider
 /// as the bottles from there add up, washes that meet deepening too. A tap on a place opens the sheet of its wines.
 ///
 /// The map opens as far out as it goes, the whole world in its frame, and Reset brings it back there. A pinch zooms in
 /// where the fingers are; zoomed in, a drag moves the map any way and it glides on when the finger lets go. Each
-/// double tap zooms in a step, and at the deepest goes back home. The pins keep their size, and close in their names
-/// show beside them. Zoomed in, a drag up or down past the map's edge scrolls the page.
+/// double tap zooms in a step, and at the deepest goes back home. Close in, the names of the places show beside them. Zoomed in, a drag up or down past the map's edge scrolls the page.
 ///
 /// While a finger moves, the coastline already drawn is only scaled and moved, a cheap transform; it is drawn again,
 /// sharp, when the gesture ends, or sooner when the drawing has been stretched too far.
@@ -26,6 +24,9 @@ struct GlassWorldMap: View {
     var palette = GlassMapPalette.fullScreen
     /// Full screen: the map takes the whole frame it is given and fills it, the legend over its foot.
     var fillsScreen = false
+    /// The preview's still image of the land is drawn for what shows now (true) or still on its way (false); the Home
+    /// card keeps its grape curtain until then.
+    var onStillReady: (Bool) -> Void = { _ in }
 
     /// What shows.
     @State private var zoom = MapZoom()
@@ -39,9 +40,16 @@ struct GlassWorldMap: View {
     /// How far the drag had gone at its last step: the map moves by each step, so a pinch in the middle of a drag
     /// does not make it jump.
     @State private var lastDrag: CGSize?
+    /// The preview's land and wine, drawn once into an image, and what it was drawn for.
+    @State private var stillLand: (key: StillLandKey, image: UIImage)?
+    /// The still image could not be drawn for this: the live drawing stays, and counts as ready.
+    @State private var unrenderedKey: StillLandKey?
+    @Environment(\.displayScale) private var displayScale
+    /// The palette's colours are resolved for it before the still image is drawn away from the main thread.
+    @Environment(\.colorScheme) private var colorScheme
 
     private let atlas = WorldAtlas.shared
-    /// The land, coasts, pins and names: the palette's ink.
+    /// The land, coasts and names: the palette's ink.
     private var ink: Color { palette.ink }
 
     /// Width over height of the map's frame: the world's own, so at its farthest the whole world fills the frame.
@@ -59,7 +67,6 @@ struct GlassWorldMap: View {
                         legend
                             .padding(.horizontal, 26)
                             .padding(.vertical, 4)
-                            .background(.ultraThinMaterial.opacity(0.6), in: Capsule())
                             .environment(\.colorScheme, .dark)
                             .padding(.horizontal, 16)
                             .padding(.bottom, 8)
@@ -103,13 +110,10 @@ struct GlassWorldMap: View {
             // The preview: the world as it is, still, and a tap opens it full screen.
             return AnyView(Color.clear
                 .frame(width: frame.width, height: frame.height)
-                .background(alignment: .topLeading) { coastline(frame: frame, content: content) }
+                .background(alignment: .topLeading) { stillCoastline(frame: frame, content: content) }
                 .overlay(alignment: .topLeading) {
-                    ZStack(alignment: .topLeading) {
-                        pins(.bottle, projection: projection)
-                        pins(.region, projection: projection)
-                    }
-                    .frame(width: frame.width, height: frame.height)
+                    names(projection: projection)
+                        .frame(width: frame.width, height: frame.height)
                     .allowsHitTesting(false)
                 }
                 .contentShape(Rectangle())
@@ -123,11 +127,8 @@ struct GlassWorldMap: View {
             .frame(width: frame.width, height: frame.height)
             .background(alignment: .topLeading) { coastline(frame: frame, content: content) }
             .overlay(alignment: .topLeading) {
-                ZStack(alignment: .topLeading) {
-                    pins(.bottle, projection: projection)
-                    pins(.region, projection: projection)
-                }
-                .frame(width: frame.width, height: frame.height)
+                names(projection: projection)
+                    .frame(width: frame.width, height: frame.height)
                 .allowsHitTesting(false)
             }
             .contentShape(Rectangle())
@@ -161,7 +162,7 @@ struct GlassWorldMap: View {
     /// fingertip.
     private func place(at location: CGPoint, projection: WorldProjection) -> GlassMapPin? {
         let reach = pow(zoom.scale, 0.6)
-        return model.pins(.bottle)
+        return model.pins
             .map { pin -> (pin: GlassMapPin, distance: CGFloat, limit: CGFloat) in
                 let at = zoom.apply(projection.point(lon: pin.lon, lat: pin.lat))
                 let limit = max(22, Self.paintRadius(Self.heat(pin.count)) * reach * 0.6)
@@ -267,7 +268,7 @@ struct GlassWorldMap: View {
         return ZStack {
             WorldCoastline(frame: frame, contentWidth: content.width, zoom: drawnZoom, palette: palette)
                 .equatable()
-            WorldHeat(frame: frame, contentWidth: content.width, zoom: drawnZoom, places: model.pins(.bottle),
+            WorldHeat(frame: frame, contentWidth: content.width, zoom: drawnZoom, places: model.pins,
                       palette: palette)
                 .equatable()
         }
@@ -278,57 +279,99 @@ struct GlassWorldMap: View {
             .accessibilityHidden(true)
     }
 
-    // MARK: Pins
+    /// The preview's land and wine as a still image the size of the map, painted as the canvases of the moving map
+    /// paint them (`StillLandPainter`).
+    ///
+    /// Live, each canvas drew into a layer of its own, three times the map's width and height for the moves of the
+    /// full screen. Every time the card crossed the top edge of the Home's scroll, SwiftUI drew both again on the main
+    /// thread and gave them a new texture, and the scroll stuttered. An image is drawn once and only moves.
+    ///
+    /// The image is painted away from the main thread: the card waits under its grape curtain, whose frames come from
+    /// the main thread, so painting the world there froze the curtain. Until the image is in, the last one stays (the
+    /// card is under its curtain meanwhile); only if it cannot be painted do the canvases draw the land live.
+    private func stillCoastline(frame: CGSize, content: CGSize) -> some View {
+        let key = StillLandKey(frame: Self.settled(frame), zoom: drawnZoom, places: model.pins,
+                               palette: palette, scale: displayScale)
+        let isReady = stillLand?.key == key || unrenderedKey == key
+        return Group {
+            if unrenderedKey == key {
+                landDrawing(frame: frame, content: content, key: key)
+            } else if let stillLand {
+                Image(uiImage: stillLand.image)
+            }
+        }
+        .frame(width: frame.width, height: frame.height, alignment: .topLeading)
+        .task(id: key) {
+            var environment = EnvironmentValues()
+            environment.colorScheme = colorScheme
+            let painter = StillLandPainter(key: key, contentWidth: content.width,
+                                           offset: Self.stillOffset(frame: frame, scale: key.scale),
+                                           ink: key.palette.ink.resolve(in: environment),
+                                           heat: key.palette.heat.resolve(in: environment))
+            let image = await Task.detached(priority: .userInitiated) { painter.image() }.value
+            guard !Task.isCancelled else { return }
+            if let image { stillLand = (key, image) } else { unrenderedKey = key }
+        }
+        .onChange(of: isReady, initial: true) { _, ready in onStillReady(ready) }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
 
-    private func pins(_ kind: GlassMapPin.Kind, projection: WorldProjection) -> some View {
+    /// The land and wine of the preview at the map's size, with no land drawn around it.
+    private func landDrawing(frame: CGSize, content: CGSize, key: StillLandKey) -> some View {
+        let offset = Self.stillOffset(frame: frame, scale: key.scale)
+        return ZStack {
+            WorldCoastline(frame: frame, contentWidth: content.width, zoom: key.zoom, palette: key.palette,
+                           stillOffset: offset)
+            WorldHeat(frame: frame, contentWidth: content.width, zoom: key.zoom, places: key.places,
+                      palette: key.palette, stillOffset: offset)
+        }
+        .frame(width: frame.width, height: frame.height)
+    }
+
+    /// Where the land sat in the live preview, to the device pixel. Its canvas was placed a whole map up and to the
+    /// left, a point that seldom falls on a pixel (the map is 136.43 pt high), and the canvas was snapped to the
+    /// nearest one, moving the land by the rest: 0.29 px down on a 402 pt screen. The still image keeps it there.
+    static func stillOffset(frame: CGSize, scale: CGFloat) -> CGSize {
+        func rest(_ length: CGFloat) -> CGFloat { length - (length * scale).rounded() / scale }
+        return CGSize(width: rest(frame.width), height: rest(frame.height))
+    }
+
+    // MARK: Names
+
+    /// The places are painted on the land (`WorldHeat`); here only their names, beside them.
+    private func names(projection: WorldProjection) -> some View {
         ZStack(alignment: .topLeading) {
-            ForEach(model.pins(kind)) { pin in
-                pinView(pin)
+            ForEach(model.pins) { pin in
+                Color.clear
+                    .frame(width: 1, height: 1)
+                    .overlay(alignment: .leading) {
+                        label(pin.count > 1 ? "\(pin.name) · \(pin.count)" : pin.name)
+                            .offset(x: 6)
+                    }
                     .position(zoom.apply(projection.point(lon: pin.lon, lat: pin.lat)))
             }
         }
         .accessibilityHidden(true)
     }
 
-    @ViewBuilder
-    private func pinView(_ pin: GlassMapPin) -> some View {
-        switch pin.kind {
-        case .region:
-            // A finished region: a solid dot inside a thin ring, the dot of the open region in By region.
-            ZStack {
-                Circle().stroke(ink.opacity(0.5), lineWidth: 0.6)
-                Circle().fill(ink).frame(width: 5, height: 5)
-            }
-            .frame(width: 12, height: 12)
-            .overlay(alignment: .leading) { label(pin.name).offset(x: 15) }
-        case .bottle:
-            // The place is painted on the land (`WorldHeat`); here only its name, beside it.
-            Color.clear
-                .frame(width: 1, height: 1)
-                .overlay(alignment: .leading) {
-                    label(pin.count > 1 ? "\(pin.name) · \(pin.count)" : pin.name)
-                        .offset(x: 6)
-                }
-        }
-    }
-
     // MARK: Heat
 
     /// From this many bottles a place is at its hottest.
-    static let hottest = 8
+    nonisolated static let hottest = 8
 
     /// 0 for one bottle, 1 from `hottest`, rising fast at first: the second bottle from a place shows.
-    static func heat(_ count: Int) -> Double {
+    nonisolated static func heat(_ count: Int) -> Double {
         guard count > 1 else { return 0 }
         return min(log2(Double(count)) / log2(Double(hottest)), 1)
     }
 
     /// How strong the wine is at the place itself: faint for one bottle, deep from `hottest`.
-    static func heatOpacity(_ heat: Double, floor: Double = 0.68) -> Double { floor + (1 - floor) * heat }
+    nonisolated static func heatOpacity(_ heat: Double, floor: Double = 0.68) -> Double { floor + (1 - floor) * heat }
 
     /// How far a place's paint reaches on the land, at home: wider as it heats up, from about a country to about
     /// a region of countries.
-    static func paintRadius(_ heat: Double) -> CGFloat { 22 + 24 * heat }
+    nonisolated static func paintRadius(_ heat: Double) -> CGFloat { 22 + 24 * heat }
 
     /// The pin's name to its right, fading in as the map closes in.
     private func label(_ name: String) -> some View {
@@ -422,9 +465,8 @@ struct GlassWorldMap: View {
     }
 
     private var accessibilityText: String {
-        let regions = model.pins(.region).count
-        let bottles = model.pins(.bottle).reduce(0) { $0 + $1.count }
-        return String(localized: "World map: \(regions) regions and \(bottles) tasted wines", bundle: .module)
+        let bottles = model.pins.reduce(0) { $0 + $1.count }
+        return String(localized: "World map: \(bottles) tasted wines", bundle: .module)
     }
 }
 
@@ -547,11 +589,14 @@ private struct WorldCoastline: View, Equatable {
     var contentWidth: CGFloat
     var zoom: MapZoom
     var palette: GlassMapPalette
+    /// The Home card's still image: the map's size alone, no frame of land around it, moved by this
+    /// (`GlassWorldMap.stillOffset`). Nil draws live, with the frame of land for the moves of the full screen.
+    var stillOffset: CGSize?
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, _ in
-            let place = WorldLand.placement(frame: frame, contentWidth: contentWidth, zoom: zoom)
-            let path = Path(WorldLand.unitPath).applying(place)
+            let place = WorldLand.placement(frame: frame, contentWidth: contentWidth, zoom: zoom, still: stillOffset)
+            let path = WorldLand.unitPath.applying(place)
             let ink = palette.ink
             context.fill(path, with: .color(ink.opacity(palette.land)), style: FillStyle(eoFill: true))
             context.stroke(path, with: .color(ink.opacity(palette.coast)), lineWidth: palette.coastWidth)
@@ -560,7 +605,7 @@ private struct WorldCoastline: View, Equatable {
 }
 
 /// The land on a map 1 point wide, projected once, and where it goes in the drawing of a coastline or of the heat.
-@MainActor
+/// Free of the main thread: the Home card's still image is painted away from it, and the first to ask projects it.
 private enum WorldLand {
     static let unitProjection: WorldProjection = {
         let atlas = WorldAtlas.shared
@@ -568,13 +613,15 @@ private enum WorldLand {
         return WorldProjection(box: atlas.box, size: CGSize(width: 1, height: 1 / aspect))
     }()
 
-    static let unitPath: CGPath = unitProjection.path(WorldAtlas.shared.land)
+    static let unitPath = Path(unitProjection.path(WorldAtlas.shared.land))
 
-    /// The world at `contentWidth`, shown at `zoom`, inside a drawing with a frame of land around the map.
-    static func placement(frame: CGSize, contentWidth: CGFloat, zoom: MapZoom) -> CGAffineTransform {
-        CGAffineTransform(scaleX: contentWidth, y: contentWidth)
+    /// The world at `contentWidth`, shown at `zoom`, inside a drawing with a frame of land around the map, or, for a
+    /// still image, the map's size alone moved by `still`.
+    static func placement(frame: CGSize, contentWidth: CGFloat, zoom: MapZoom, still: CGSize? = nil) -> CGAffineTransform {
+        let origin = still ?? frame
+        return CGAffineTransform(scaleX: contentWidth, y: contentWidth)
             .concatenating(zoom.transform)
-            .concatenating(CGAffineTransform(translationX: frame.width, y: frame.height))
+            .concatenating(CGAffineTransform(translationX: origin.width, y: origin.height))
     }
 }
 
@@ -587,11 +634,13 @@ private struct WorldHeat: View, Equatable {
     var zoom: MapZoom
     var places: [GlassMapPin]
     var palette: GlassMapPalette
+    /// As `WorldCoastline.stillOffset`.
+    var stillOffset: CGSize?
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, _ in
-            let place = WorldLand.placement(frame: frame, contentWidth: contentWidth, zoom: zoom)
-            context.clip(to: Path(WorldLand.unitPath).applying(place), style: FillStyle(eoFill: true))
+            let place = WorldLand.placement(frame: frame, contentWidth: contentWidth, zoom: zoom, still: stillOffset)
+            context.clip(to: WorldLand.unitPath.applying(place), style: FillStyle(eoFill: true))
             // Closer in, the paint covers more of the map, though less of the land.
             let reach = pow(zoom.scale, 0.6)
             let tone = palette.heat
@@ -618,6 +667,88 @@ private struct WorldHeat: View, Equatable {
     }
 }
 
+/// What the Home card's still image of the land was drawn for: drawn again only when one of these changes.
+private struct StillLandKey: Equatable, Sendable {
+    var frame: CGSize
+    var zoom: MapZoom
+    var places: [GlassMapPin]
+    var palette: GlassMapPalette
+    var scale: CGFloat
+}
+
+/// The Home card's still image of the land and wine, painted with Core Graphics so it can be painted away from the
+/// main thread: the same land, coast and washes as `WorldCoastline` and `WorldHeat` with a `stillOffset`.
+private struct StillLandPainter: Sendable {
+    var key: StillLandKey
+    var contentWidth: CGFloat
+    /// As `GlassWorldMap.stillOffset`.
+    var offset: CGSize
+    /// The palette's ink and heat, resolved on the main thread.
+    var ink: Color.Resolved
+    var heat: Color.Resolved
+
+    func image() -> UIImage? {
+        let frame = key.frame
+        guard frame.width > 0, frame.height > 0, key.scale > 0 else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = key.scale
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: frame, format: format).image { renderer in
+            paint(in: renderer.cgContext)
+        }
+    }
+
+    private func paint(in context: CGContext) {
+        let palette = key.palette
+        let place = WorldLand.placement(frame: key.frame, contentWidth: contentWidth, zoom: key.zoom, still: offset)
+        let land = WorldLand.unitPath.applying(place).cgPath
+
+        context.addPath(land)
+        context.setFillColor(color(ink, opacity: palette.land))
+        context.fillPath(using: .evenOdd)
+        context.addPath(land)
+        context.setStrokeColor(color(ink, opacity: palette.coast))
+        context.setLineWidth(palette.coastWidth)
+        context.strokePath()
+
+        context.saveGState()
+        context.addPath(land)
+        context.clip(using: .evenOdd)
+        let reach = pow(key.zoom.scale, 0.6)
+        let space = CGColorSpace(name: CGColorSpace.extendedSRGB) ?? CGColorSpaceCreateDeviceRGB()
+        for wine in key.places {
+            let center = WorldLand.unitProjection.point(lon: wine.lon, lat: wine.lat).applying(place)
+            let heat = GlassWorldMap.heat(wine.count)
+            let strength = GlassWorldMap.heatOpacity(heat, floor: palette.heatFloor)
+            let radius = GlassWorldMap.paintRadius(heat) * reach * palette.heatReach
+            let fades = zip(palette.heatFade, [0, 0.25, 0.52, 0.8] as [CGFloat])
+            let colors = fades.map { color(self.heat, opacity: strength * $0.0) } + [color(self.heat, opacity: 0)]
+            let locations = fades.map(\.1) + [1]
+            guard let wash = CGGradient(colorsSpace: space, colors: colors as CFArray, locations: locations) else {
+                continue
+            }
+            context.saveGState()
+            // On the Home card the paint never leaves the place's continent: wine from Portugal stays in Europe.
+            if palette.keepsToContinent {
+                let area = WorldContinents.area(lon: wine.lon, lat: wine.lat)
+                context.addPath(Path(WorldLand.unitProjection.path(area.rings)).applying(place).cgPath)
+                context.clip(using: area.evenOdd ? .evenOdd : .winding)
+            }
+            context.drawRadialGradient(wash, startCenter: center, startRadius: 0, endCenter: center,
+                                       endRadius: radius, options: [])
+            context.restoreGState()
+        }
+        context.restoreGState()
+    }
+
+    /// The colour at `opacity` of its own, as SwiftUI's `opacity(_:)` gives it.
+    private func color(_ resolved: Color.Resolved, opacity: Double) -> CGColor {
+        var resolved = resolved
+        resolved.opacity *= Float(opacity)
+        return resolved.cgColor
+    }
+}
+
 /// How the map paints the land and the places of tasted wines.
 struct GlassMapPalette: Equatable {
     /// The tone of the places of tasted wines, and how strong one bottle paints its place.
@@ -629,7 +760,7 @@ struct GlassMapPalette: Equatable {
     var heatFade: [Double] = [1, 0.8, 0.45, 0.15]
     /// The paint of a place stays on its continent (`WorldContinents`).
     var keepsToContinent = false
-    /// The colour of the land, the coasts, the pins and the names.
+    /// The colour of the land, the coasts and the names.
     var ink: Color = UVVAColor.creamFill
     /// How opaque the land is filled, and its coastline drawn, in the ink.
     var land: Double

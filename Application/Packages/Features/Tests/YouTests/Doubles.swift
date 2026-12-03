@@ -106,3 +106,21 @@ struct CellarStub: CellarRepository {
     func update(_ wineKey: String, verdict: Verdict?, score: Int?, note: String?) async throws {}
     func delete(_ wineKey: String) async throws {}
 }
+
+/// The tables kept with "Save for later" (FRI-R15b); nothing else of the friends is read on You.
+struct SavedTablesStub: FriendsRepository {
+    var saved: [SavedTable] = []
+    func friends() async throws -> [Friend] { [] }
+    func replaceFriends(_ friends: [Friend]) async throws {}
+    func declinedRequests() async throws -> Set<String> { [] }
+    func decline(_ userID: String) async throws {}
+    func dismissedSuggestions() async throws -> Set<String> { [] }
+    func dismissSuggestion(_ userID: String) async throws {}
+    func lastTable() async throws -> [String]? { nil }
+    func saveLastTable(_ friendIDs: [String]) async throws {}
+    func invitedContacts() async throws -> [InvitedContact] { [] }
+    func saveInvite(_ invite: InvitedContact) async throws {}
+    func removeInvites(_ contactIDs: Set<String>) async throws {}
+    func savedTables() async throws -> [SavedTable] { saved }
+    func saveTable(_ table: SavedTable) async throws {}
+}

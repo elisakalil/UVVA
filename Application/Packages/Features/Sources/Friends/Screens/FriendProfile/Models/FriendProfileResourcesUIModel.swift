@@ -11,7 +11,7 @@ struct FriendProfileResourcesUIModel {
 
     var removeText = String(localized: "Remove friend", bundle: .module)
     var cancelText = String(localized: "Cancel", bundle: .module)
-    var noOverlapText = String(localized: "You barely overlap — you like different things.", bundle: .module)
+    var noAgreementText = String(localized: "No axis lines up between you.", bundle: .module)
     var menuFooterText = String(localized: "Read from both palate maps · UVVA", bundle: .module)
     var table = TableResourcesUIModel()
 
@@ -25,16 +25,22 @@ struct FriendProfileResourcesUIModel {
     /// FRI-R11, over the first card of Map: "Beatriz Map".
     func mapTitle(_ name: String) -> String { String(localized: "\(name) Map", bundle: .module) }
 
+    /// FRI-R11, under the readings of the first card of Map: the grapes of the wines the friend rated Yes.
+    func likedGrapesTitle(_ name: String) -> String { String(localized: "Grapes \(name) likes", bundle: .module) }
+
+    /// FRI-R11, under the grapes: the regions of the wines the friend rated Yes.
+    func likedRegionsTitle(_ name: String) -> String { String(localized: "Regions \(name) likes", bundle: .module) }
+
     /// FRI-R11, over the second card of Map.
     func giftTitle(_ name: String) -> String { String(localized: "Picks for \(name)", bundle: .module) }
 
     func matches(_ value: Int, _ name: String) -> String {
-        String(localized: "\(value)% of your palate map matches \(name)", bundle: .module)
+        String(localized: "\(value)% match with \(name)", bundle: .module)
     }
 
-    /// "of your palate map matches Marina", beside the large percentage.
+    /// "match with Marina" (pt-BR "de match com Marina"), beside the large percentage.
     func matchCaption(_ name: String) -> String {
-        String(localized: "of your palate map matches \(name)", bundle: .module)
+        String(localized: "match with \(name)", bundle: .module)
     }
 
     /// "You & Marina", on the menu card.
@@ -50,8 +56,24 @@ struct FriendProfileResourcesUIModel {
         }
     }
 
-    func bothWant(_ list: String) -> String {
-        String(localized: "You both want \(list) in a glass.", bundle: .module)
+    /// FRI-R12: "You both like tannin in measure and dry wines."
+    func bothLike(_ clauses: [String]) -> String {
+        clauses.count > 1 ? String(localized: "You both like \(clauses[0]) and \(clauses[1]).", bundle: .module)
+                          : String(localized: "You both like \(clauses[0]).", bundle: .module)
+    }
+
+    /// FRI-R12, nothing shared: "You split on oak: Gabriel likes pronounced oak…, and you like little oak."
+    func split(_ axis: PalateAxis, name: String, theirs: String, mine: String) -> String {
+        switch axis {
+        case .acidity: String(localized: "You split on acidity: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .fruit: String(localized: "You split on fruit: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .body: String(localized: "You split on body: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .tannin: String(localized: "You split on tannin: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .sweetness: String(localized: "You split on sweetness: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .oak: String(localized: "You split on oak: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .spice: String(localized: "You split on spice: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        case .floral: String(localized: "You split on floral: \(name) likes \(theirs), and you like \(mine).", bundle: .module)
+        }
     }
 
     func dinnerTitle(_ name: String) -> String {

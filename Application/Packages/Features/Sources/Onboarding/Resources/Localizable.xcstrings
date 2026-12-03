@@ -292,12 +292,12 @@
         }
       }
     },
-    "Lessons, illustrations and texts belong to UVVA. Your tasting notes belong to you. Do not redistribute the lessons." : {
+    "Lessons, illustrations and texts belong to UVVA. Do not redistribute the lessons." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As lições, ilustrações e textos pertencem à UVVA. Suas notas de degustação pertencem a você. Não redistribua as lições."
+            "value" : "As lições, ilustrações e textos pertencem à UVVA. Não redistribua as lições."
           }
         }
       }
@@ -662,12 +662,12 @@
         }
       }
     },
-    "Your first name, your phone number, your palate map, the lessons you open and the tasting notes you write. Nothing else." : {
+    "Your first name, your phone number, your palate map, the lessons you open and what you write about your wines. Nothing else." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu primeiro nome, seu número de telefone, seu mapa do paladar, as lições que você abre e as notas de degustação que escreve. Nada além disso."
+            "value" : "Seu primeiro nome, seu número de telefone, seu mapa do paladar, as lições que você abre e o que você escreve sobre seus vinhos. Nada além disso."
           }
         }
       }

@@ -8,7 +8,6 @@ struct FriendsResourcesUIModel {
     var declineText = String(localized: "Decline", bundle: .module)
     var addText = String(localized: "Add", bundle: .module)
     var dismissText = String(localized: "Not now", bundle: .module)
-    var emptyBodyText = String(localized: "Add the people you drink with. Once they accept, you will see where your palates meet and what to open together.", bundle: .module)
     var compareTitleText = String(localized: "Find out what your friends like to drink", bundle: .module)
     var addFriendsText = String(localized: "Invite friends", bundle: .module)
     var needTwoFriendsText = String(localized: "Add at least two friends to set a table.", bundle: .module)
@@ -18,7 +17,6 @@ struct FriendsResourcesUIModel {
     var allowContactsText = String(localized: "Allow contacts", bundle: .module)
     var deniedAccessText = String(localized: "UVVA can't see your contacts. Allow it in Settings to find friends who are already here.", bundle: .module)
     var openSettingsText = String(localized: "Open Settings", bundle: .module)
-    var inviteFriendsText = String(localized: "Invite your friends and find out what they like to drink.", bundle: .module)
     var dismissIcon = "xmark"
     var searchIcon = "magnifyingglass"
     var pickPromptText = String(localized: "Pick who’s coming. We’ll set the perfect table: the bottles and the dinner everyone will love.", bundle: .module)
@@ -26,6 +24,8 @@ struct FriendsResourcesUIModel {
     var cancelText = String(localized: "Cancel", bundle: .module)
     var pickAtLeastTwoText = String(localized: "Pick at least two friends", bundle: .module)
     var searchPromptText = String(localized: "Search by name", bundle: .module)
+    var addFromContactsText = String(localized: "Add from contacts", bundle: .module)
+    var addFromContactsIcon = "person.crop.square"
     var noMatchesText = String(localized: "No friend by that name.", bundle: .module)
 
     /// Over the closest names, when none holds the search as typed.

@@ -141,7 +141,7 @@ struct CaptureScanSweep: View {
     }
 }
 
-/// The four steps of the reading as icons on a line (CELLAR-R17): each lights up as it starts and takes a tick as it
+/// The three steps of the reading as icons on a line (CELLAR-R17): each lights up as it starts and takes a tick as it
 /// ends, with what it is doing underneath.
 struct CaptureReadingStages: View {
     var stage: LabelReadStage?

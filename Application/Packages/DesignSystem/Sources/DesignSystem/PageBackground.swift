@@ -33,3 +33,35 @@ public struct PageBackground: View {
             .ignoresSafeArea()
     }
 }
+
+/// The part of a page's background that sits behind this view: the same photo and veil, laid out over the whole
+/// page (`pageFrame`, in global coordinates) and shifted so it lines up with the page around it. A clear control
+/// filled with it looks see-through, yet hides what scrolls under it.
+public struct PageBackgroundPiece: View {
+    var photo: Image
+    var veiled: Bool
+    var pageFrame: CGRect
+
+    public init(photo: Image = UVVAPhoto.background, veiled: Bool = false, pageFrame: CGRect) {
+        self.photo = photo
+        self.veiled = veiled
+        self.pageFrame = pageFrame
+    }
+
+    public var body: some View {
+        Color.clear.overlay(alignment: .topLeading) {
+            Color.clear
+                .overlay { photo.resizable().scaledToFill() }
+                .overlay { if veiled { PageBackground.veil } }
+                .frame(width: pageFrame.width, height: pageFrame.height)
+                .clipped()
+                // Shifted at render time, as the glass does, so a moving sheet doesn't lay it out again.
+                .visualEffect { content, proxy in
+                    let frame = proxy.frame(in: .global)
+                    return content.offset(x: pageFrame.minX - frame.minX, y: pageFrame.minY - frame.minY)
+                }
+        }
+        .clipped()
+        .allowsHitTesting(false)
+    }
+}

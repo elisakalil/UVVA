@@ -11,12 +11,13 @@ struct FriendsViewModelTests {
     let marinaMap = PalateMap([.acidity: 8, .fruit: 7, .body: 6])
 
     func makeViewModel(contacts: ContactsFake? = nil, onFriendsChange: @escaping () -> Void = {},
-                       onAddFriends: @escaping () -> Void = {}) -> FriendsViewModel {
+                       onAddFriends: @escaping () -> Void = {},
+                       onBackToHome: @escaping () -> Void = {}) -> FriendsViewModel {
         FriendsFactory(profiles: ProfilesStub(), maps: MapStub(), friends: repository, catalog: CatalogStub(),
                        social: social,
                        contacts: contacts ?? self.contacts,
                        homeCountry: PhoneCountries.country(region: "PT")!)
-            .makeViewModel(onFriendsChange: onFriendsChange, onAddFriends: onAddFriends)
+            .makeViewModel(onFriendsChange: onFriendsChange, onAddFriends: onAddFriends, onBackToHome: onBackToHome)
     }
 
     func friends(of me: String, _ name: String, map: PalateMap? = nil) {
@@ -69,6 +70,52 @@ struct FriendsViewModelTests {
         viewModel.startSelecting()
         #expect(viewModel.uiModel.query.isEmpty)
         #expect(viewModel.uiModel.friends.count == 2)
+    }
+
+    // MARK: FRI-R18, R20 · Sair da escolha
+
+    @Test func FRI_R18_cancel_endsTheChoice_andStaysInFriends() async {
+        for name in ["Marina", "Bia"] { friends(of: "elisa", name) }
+        var wentHome = 0
+        let viewModel = makeViewModel(onBackToHome: { wentHome += 1 })
+        await viewModel.load()
+        viewModel.startSelecting()
+        viewModel.toggle("bia")
+        viewModel.cancelSelecting()
+        #expect(!viewModel.uiModel.isSelecting)
+        #expect(viewModel.uiModel.selectedIDs.isEmpty)
+        #expect(wentHome == 0)
+    }
+
+    @Test func FRI_R20_choiceFromTheHome_cancel_goesBackToTheHome() async {
+        for name in ["Marina", "Bia"] { friends(of: "elisa", name) }
+        var wentHome = 0
+        let viewModel = makeViewModel(onBackToHome: { wentHome += 1 })
+        await viewModel.load()
+        viewModel.startSelectingFromHome()
+        #expect(viewModel.uiModel.isSelecting)
+        viewModel.cancelSelecting()
+        #expect(!viewModel.uiModel.isSelecting)
+        #expect(wentHome == 1)
+        // A later choice started in Friends stays in Friends.
+        viewModel.startSelecting()
+        viewModel.cancelSelecting()
+        #expect(wentHome == 1)
+    }
+
+    @Test func FRI_R20_choiceFromTheHome_settingTheTable_doesNotGoBackToTheHome() async {
+        for name in ["Marina", "Bia"] { friends(of: "elisa", name) }
+        var wentHome = 0
+        let viewModel = makeViewModel(onBackToHome: { wentHome += 1 })
+        await viewModel.load()
+        viewModel.startSelectingFromHome()
+        viewModel.toggle("marina")
+        viewModel.toggle("bia")
+        viewModel.findBottle()
+        viewModel.closeGroupTable()
+        viewModel.startSelecting()
+        viewModel.cancelSelecting()
+        #expect(wentHome == 0)
     }
 
     @Test func FRI_R04_row_showsSignatureAndCompatibility() async {
@@ -319,58 +366,60 @@ struct FriendsViewModelTests {
         #expect(opened == 1)
     }
 
-    @Test func FRI_R07b_friends_butNobodyToAdd_invite_opensTheContacts() async {
+    @Test func FRI_R04a_addFromContacts_withFriends_opensTheContacts() async {
         friends(of: "elisa", "Marina")
         var opened = 0
         let viewModel = makeViewModel(contacts: ContactsFake(access: .granted), onAddFriends: { opened += 1 })
         await viewModel.load()
-        #expect(!viewModel.uiModel.isEmpty)
-        #expect(viewModel.uiModel.quickAdd == .noSuggestions)
         await viewModel.addFriends()
         #expect(opened == 1)
     }
 
-    @Test func FRI_R07b_withSuggestions_theStripShows_notTheCard() async {
+    @Test func FRI_R07b_withSuggestions_quickAddShows() async {
         friends(of: "elisa", "Marina")
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
         #expect(quickAddNames(viewModel) == ["Sofia Reis"])
-        #expect(!viewModel.uiModel.showsInviteCard)
+        #expect(viewModel.uiModel.showsQuickAdd)
     }
 
-    @Test func FRI_R07b_addingTheLastSuggestion_theCardTakesTheStripsPlace() async {
+    @Test func FRI_R07b_addingTheLastSuggestion_quickAddGoes() async {
         friends(of: "elisa", "Marina")
         let viewModel = makeViewModel(contacts: sofiaAndJoaoContacts())
         await viewModel.load()
         await viewModel.add("sofia")
-        #expect(!viewModel.uiModel.showsInviteCard)
+        #expect(viewModel.uiModel.showsQuickAdd)
         await viewModel.add("joao")
         #expect(viewModel.uiModel.quickAdd == .noSuggestions)
-        #expect(viewModel.uiModel.showsInviteCard)
+        #expect(!viewModel.uiModel.showsQuickAdd)
         #expect(viewModel.uiModel.pending.map(\.name) == ["João Lima", "Sofia Reis"])
     }
 
-    @Test func FRI_R07b_friends_butNobodyToAdd_showsTheCard() async {
+    @Test func FRI_R07b_friends_butNobodyToAdd_noQuickAdd() async {
         friends(of: "elisa", "Marina")
         let viewModel = makeViewModel(contacts: ContactsFake(access: .granted))
         await viewModel.load()
-        #expect(viewModel.uiModel.showsInviteCard)
+        #expect(!viewModel.uiModel.showsQuickAdd)
     }
 
-    @Test func FRI_R07b_noFriends_noCard_theEmptyInviteShowsInstead() async {
+    @Test func FRI_R06_noFriends_quickAddOnlyWithSuggestions() async {
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
-        await viewModel.add("sofia")
         #expect(viewModel.uiModel.isEmpty)
-        #expect(!viewModel.uiModel.showsInviteCard)
+        #expect(viewModel.uiModel.showsQuickAdd)
+        await viewModel.add("sofia")
+        #expect(!viewModel.uiModel.showsQuickAdd)
     }
 
-    @Test func FRI_R07b_noAccess_noCard() async {
+    @Test func FRI_R07a_noAccess_withFriends_quickAddAsks_withoutFriends_nothing() async {
+        let empty = makeViewModel(contacts: ContactsFake(access: .notDetermined))
+        await empty.load()
+        #expect(!empty.uiModel.showsQuickAdd)
         friends(of: "elisa", "Marina")
         let viewModel = makeViewModel(contacts: ContactsFake(access: .notDetermined))
         await viewModel.load()
         #expect(viewModel.uiModel.quickAdd == .askAccess)
-        #expect(!viewModel.uiModel.showsInviteCard)
+        #expect(viewModel.uiModel.showsQuickAdd)
     }
 
     @Test func FRI_R06_addFriends_neverAsked_asksFirst_thenOpens() async {

@@ -13,6 +13,10 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     @Published public private(set) var uiModel = GroupTableUIModel()
 
     private var bottles: [TableBottle]? { didSet { refresh() } }
+    /// FRI-R15a: why each bottle goes with its dish, as the model on the phone wrote it.
+    private var written: [String: String] = [:] { didSet { refresh() } }
+    /// FRI-R15b: the table shown, once kept with "Save for later".
+    private var savedTable: SavedTable? { didSet { refresh() } }
     private var isReadingsExpanded = false { didSet { refresh() } }
     private var isSharing = false { didSet { refresh() } }
     /// FRI-R13: "Set the perfect dinner" was tapped at least once.
@@ -45,6 +49,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private let friends: [Friend]
     private let user: FriendsUser
     private let buildTable: any BuildTableUseCaseProtocol
+    private let explainer: (any PairingExplaining)?
+    private let savedTables: (any SavedTablesUseCaseProtocol)?
     private let lastTable: any LastTableUseCaseProtocol
     private let shareWine: any ShareWineUseCaseProtocol
     private let makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)?
@@ -55,6 +61,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private let logger = Logger(subsystem: "app.uvva", category: "friends")
 
     init(friends: [Friend], user: FriendsUser, buildTable: any BuildTableUseCaseProtocol,
+         explainer: (any PairingExplaining)? = nil,
+         savedTables: (any SavedTablesUseCaseProtocol)? = nil,
          lastTable: any LastTableUseCaseProtocol,
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
@@ -65,6 +73,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
         self.friends = friends
         self.user = user
         self.buildTable = buildTable
+        self.explainer = explainer
+        self.savedTables = savedTables
         self.lastTable = lastTable
         self.shareWine = shareWine
         self.makeWineScan = makeWineScan
@@ -113,6 +123,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private func buildBottles() async {
         let choice = preferences
         bottles = nil
+        written = [:]
+        savedTable = nil
         do {
             bottles = try await buildTable.execute(maps: [user.map] + friends.map(\.map), preferences: choice)
         } catch {
@@ -120,7 +132,52 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
             bottles = []
         }
         builtFor = choice
+        await explain(bottles, maps: [user.map] + friends.map(\.map))
     }
+
+    /// FRI-R15a: the model on the phone puts why each wine was picked in words of its own. The app's own sentence
+    /// shows until it has, and stays where it can't.
+    private func explain(_ built: [TableBottle]?, maps: [PalateMap]) async {
+        guard let explainer, let built, !built.isEmpty else { return }
+        let briefs = TableBottlesBuilder(resources: uiModel.resources.table).briefs(built, maps: maps)
+        let sentences = await explainer.explain(briefs)
+        // The table was built again while the model wrote: these sentences are for the one before.
+        guard bottles == built else { return }
+        var written = self.written
+        for (bottle, sentence) in zip(built, sentences) {
+            if let sentence { written[TableBottlesBuilder.key(bottle)] = sentence }
+        }
+        self.written = written
+        await saveAgainIfKept()
+    }
+
+    // MARK: FRI-R15b · Save for later
+
+    /// Keeps the table as it is shown: its bottles with why each was picked, and how to make each dish.
+    public func saveTable() async {
+        guard let savedTables, let table = tableToSave(id: savedTable?.id, savedAt: savedTable?.savedAt) else { return }
+        guard await savedTables.save(table) else { return }
+        savedTable = table
+        afterSaving()
+    }
+
+    /// The model on the phone wrote why the bottles were picked after the table was kept: the kept one says it too.
+    private func saveAgainIfKept() async {
+        guard let savedTables, let kept = savedTable,
+              let table = tableToSave(id: kept.id, savedAt: kept.savedAt), table != kept else { return }
+        if await savedTables.save(table) { savedTable = table; afterSaving() }
+    }
+
+    private func tableToSave(id: String?, savedAt: Date?) -> SavedTable? {
+        guard let bottles = uiModel.bottles, let recipes = uiModel.recipes, !bottles.isEmpty else { return nil }
+        var table = SavedTableBuilder.table(friends: friends, guests: uiModel.guestsText, footer: uiModel.footerText,
+                                            bottles: bottles, recipes: recipes)
+        if let id { table.id = id }
+        if let savedAt { table.savedAt = savedAt }
+        return table
+    }
+
+    private func afterSaving() {}
 
     // MARK: Friend Wine
 
@@ -204,7 +261,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private func refresh() {
         var model = uiModel
         let builder = GroupTablePresentationBuilder(userMap: user.map, userName: user.firstName, friends: friends,
-                                                    bottles: bottles, resources: model.resources)
+                                                    bottles: bottles, written: written, resources: model.resources)
         builder.build(into: &model)
         model.friendWine = openedWine.flatMap(wine).map {
             builder.friendWine($0, sending: sending[$0.id] ?? .idle, isInCellar: cellarWineKeys.contains($0.id))
@@ -213,6 +270,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
         model.canScan = makeWineScan != nil
         model.isReadingsExpanded = isReadingsExpanded
         model.isTableOpen = isTableOpen
+        model.isTableSaved = savedTable != nil
         model.dinner = builder.dinner(preferences, now: Date(), isStale: isTableSet && preferences != builtFor)
         model.isSharing = isSharing && model.share != nil
         uiModel = model

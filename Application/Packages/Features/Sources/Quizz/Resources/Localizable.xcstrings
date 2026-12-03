@@ -107,12 +107,12 @@
         }
       }
     },
-    "Every time you save a note on a wine you liked, UVVA recalculates your eight readings. The map you see here is your taste today, not a verdict." : {
+    "Every time you save a wine you liked to your cellar, UVVA recalculates your eight readings. The map you see here is your taste today, not a verdict." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sempre que você salva uma nota sobre um vinho de que gostou, a UVVA recalcula os oito eixos. O mapa mostra seu paladar de hoje, que pode mudar com o tempo."
+            "value" : "Sempre que você salva na adega um vinho de que gostou, a UVVA recalcula os oito eixos. O mapa mostra seu paladar de hoje, que pode mudar com o tempo."
           }
         }
       }

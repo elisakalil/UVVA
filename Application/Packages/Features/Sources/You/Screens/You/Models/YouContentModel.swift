@@ -16,4 +16,6 @@ struct YouContentModel {
     var certificateCourses: [String: Course] = [:]
     /// The Cellar's wines with a verdict, Yes, Maybe or No (SHARED-R08).
     var tasted: [CellarEntry] = []
+    /// FRI-R15b: the tables kept with "Save for later", newest first.
+    var savedTables: [SavedTable] = []
 }

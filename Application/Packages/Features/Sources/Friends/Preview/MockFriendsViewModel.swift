@@ -77,6 +77,7 @@ final class MockFriendsViewModel: FriendsViewModelProtocol {
     func closeInvite() {}
     func openReceived(_ id: String) async {}
     func closeReceived() {}
+    func closeSavedTable() {}
     func addReceivedToCellar() {}
     func receivedDismissed() {}
 }

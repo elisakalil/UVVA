@@ -12,6 +12,11 @@ struct DinnerResourcesUIModel {
     var howToMakeText = String(localized: "How to make it", bundle: .module)
     var ingredientsText = String(localized: "You'll need", bundle: .module)
     var methodText = String(localized: "Method", bundle: .module)
+    var selectedWinesText = String(localized: "Selected wines", bundle: .module)
+    /// The pill beside "How to make it" and "Selected wines" (FRI-R15a), as on "Reading by reading" of the group
+    /// table.
+    var expandText = String(localized: "Expand", bundle: .module)
+    var collapseText = String(localized: "Collapse", bundle: .module)
     /// The sheet of the info button beside "Set the perfect dinner".
     var info = DinnerInfoResources()
 

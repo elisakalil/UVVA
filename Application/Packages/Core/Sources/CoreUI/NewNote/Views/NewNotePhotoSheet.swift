@@ -11,7 +11,8 @@ struct NewNotePhotoSheet: View {
     var onPhoto: (Data) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var camera = LabelCamera()
+    @State private var cameraHolder = LabelCameraHolder()
+    private var camera: LabelCamera { cameraHolder.camera }
     @State private var isTaking = false
     @State private var picked: PhotosPickerItem?
 

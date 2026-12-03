@@ -89,4 +89,20 @@ public actor FriendsStore: StoreActor, FriendsRepository {
         modelContext.insert(LastTableEntity(friendIDs: friendIDs, openedAt: .now))
         try modelContext.save()
     }
+
+    /// One per table: a copy that came back by sync is left out.
+    public func savedTables() throws -> [SavedTable] {
+        var seen = Set<String>()
+        return try modelContext.fetch(FetchDescriptor<SavedTableEntity>(sortBy: [SortDescriptor(\.savedAt, order: .reverse)]))
+            .filter { seen.insert($0.tableID).inserted }
+            .compactMap(\.table)
+    }
+
+    public func saveTable(_ table: SavedTable) throws {
+        for old in try modelContext.fetch(FetchDescriptor<SavedTableEntity>()) where old.tableID == table.id {
+            modelContext.delete(old)
+        }
+        modelContext.insert(try SavedTableEntity(table))
+        try modelContext.save()
+    }
 }

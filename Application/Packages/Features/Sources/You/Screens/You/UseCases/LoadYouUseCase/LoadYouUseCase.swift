@@ -10,6 +10,7 @@ struct LoadYouUseCase: LoadYouUseCaseProtocol {
     let learning: any LearningRepository
     let reminders: any ReminderRepository
     let cellar: any CellarRepository
+    var friends: (any FriendsRepository)?
 
     func execute(previous: YouContentModel) async -> YouContentModel {
         async let profile = try? profiles.currentProfile()
@@ -18,6 +19,7 @@ struct LoadYouUseCase: LoadYouUseCaseProtocol {
         async let reminder = try? reminders.reminder()
         async let cellarRead = try? cellar.entrySummaries()
         async let learningContent = loadLearning(previous: previous)
+        async let saved = try? friends?.savedTables()
 
         var content = await learningContent
         content.profile = await profile
@@ -26,6 +28,7 @@ struct LoadYouUseCase: LoadYouUseCaseProtocol {
         content.reminder = await reminder
         // A failed read keeps the bottles already shown.
         if let entries = await cellarRead { content.tasted = entries.filter { $0.verdict != nil } }
+        if let tables = await saved { content.savedTables = tables }
         return content
     }
 

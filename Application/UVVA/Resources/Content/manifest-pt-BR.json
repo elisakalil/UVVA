@@ -1,5 +1,5 @@
 {
-  "version": "pt-BR-f4d1b1801ccac209",
+  "version": "pt-BR-73c9ab48ecfa8dda",
   "counts": {
     "recipes": 500,
     "modules": 130,
@@ -7,7 +7,7 @@
     "quiz": 24
   },
   "files": {
-    "recipes.json": "b64aff94f361f3c24c4e3959bf5be3316e59fb77fd324147aa953bda05ed4637",
+    "recipes.json": "41c6659875c317b85a281c86fe8133427f09922404a6dacf0fa60f551ad99c6d",
     "learn.json": "1abb1ae80c7c36a1f126e81b020790fcac79612a90fa8f8f042fb4b8d76578f4",
     "quiz.json": "32289694a2b633b77d20e12375fb9cb8ab50362ca3a804ecde05b92b5cc941c6"
   }

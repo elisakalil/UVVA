@@ -4,7 +4,7 @@ struct QuizResourcesUIModel {
     var changeQuestionText = String(localized: "Change question", bundle: .module)
     var positionText = String(localized: "Position", bundle: .module)
     var thisMapKeepsMovingText = String(localized: "This map keeps moving", bundle: .module)
-    var everyTimeYouSaveAText = String(localized: "Every time you save a note on a wine you liked, UVVA recalculates your eight readings. The map you see here is your taste today, not a verdict.", bundle: .module)
+    var everyTimeYouSaveAText = String(localized: "Every time you save a wine you liked to your cellar, UVVA recalculates your eight readings. The map you see here is your taste today, not a verdict.", bundle: .module)
     var palateMapText = String(localized: "Palate map", bundle: .module)
     var yourTasteIsText = String(localized: "Your taste is", bundle: .module)
     var yourReadingsText = String(localized: "Your readings", bundle: .module)

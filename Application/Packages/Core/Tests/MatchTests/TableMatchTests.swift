@@ -19,6 +19,36 @@ struct TableMatchTests {
         Recipe(id: id, title: id, why: "", course: course.rawValue, wineTypes: types, profile: map(values))
     }
 
+    // MARK: FRI-R12, R19 · Eixos em comum
+
+    @Test func FRI_R12_band_fromTheDisplayedLevel() {
+        #expect([0, 3, 4, 6, 7, 9].map { AxisBand(level: $0) } == [.low, .low, .middle, .middle, .high, .high])
+    }
+
+    @Test func FRI_R12_agreements_closeAxes_onTheBandOfTheAverage_markedFirst() {
+        let a = map([.fruit: 8, .tannin: 5, .oak: 3.5], rest: 0), b = map([.fruit: 7.5, .tannin: 5, .oak: 4.5], rest: 3)
+        let found = TableMatch.agreements([a, b])
+        // Sweetness reads 0 to 3 as one dry position: both are dry, the furthest apart of the four.
+        #expect(found.map(\.axis) == [.fruit, .tannin, .oak, .sweetness])
+        #expect(found.map(\.band) == [.high, .middle, .middle, .low])
+    }
+
+    @Test func FRI_R12_agreements_everyMapAtTheTableCounts() {
+        let a = map([.fruit: 8]), b = map([.fruit: 8]), c = map([.fruit: 4])
+        #expect(!TableMatch.agreements([a, b, c]).contains { $0.axis == .fruit })
+    }
+
+    @Test func FRI_R12_widestAxis_onlyBeyondTheSharedGap_tiesInCanonicalOrder() {
+        #expect(TableMatch.widestAxis([map([.acidity: 4]), map([.acidity: 5])]) == nil)
+        #expect(TableMatch.widestAxis([map([.acidity: 8, .tannin: 8]), map([:])]) == .tannin)
+        #expect(TableMatch.widestAxis([map([.acidity: 8, .tannin: 6]), map([:])]) == .acidity)
+    }
+
+    @Test func FRI_R12_everyBand_ofEveryAxis_hasAClause() {
+        let clauses = PalateAxis.allCases.flatMap { axis in [AxisBand.low, .middle, .high].map { AxisLikes.clause(axis, $0) } }
+        #expect(Set(clauses).count == 24)
+    }
+
     // MARK: Compatibilidade
 
     @Test func compatibility_isTheWineDistance_andSymmetric() {

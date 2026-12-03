@@ -10,7 +10,7 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
     private let onOpenCellarNote: (Wine, Verdict?) -> Void
     private let onOpenCellarEntry: (String) -> Void
     private let onOpenFriends: () -> Void
-    private let onOpenFriendTable: (String) -> Void
+    private let onOpenFriendMatch: (String) -> Void
     private let onOpenFriend: (String) -> Void
     private let onWineAddedToCellar: (String) -> Void
     private let onOpenMapHistory: () -> Void
@@ -24,7 +24,7 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
                 onOpenCellarNote: @escaping (Wine, Verdict?) -> Void = { _, _ in },
                 onOpenCellarEntry: @escaping (String) -> Void = { _ in },
                 onOpenFriends: @escaping () -> Void = {},
-                onOpenFriendTable: @escaping (String) -> Void = { _ in },
+                onOpenFriendMatch: @escaping (String) -> Void = { _ in },
                 onOpenFriend: @escaping (String) -> Void = { _ in },
                 onOpenMapHistory: @escaping () -> Void = {},
                 onOpenFriendRequests: @escaping () -> Void = {},
@@ -32,7 +32,7 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
                 onWineAddedToCellar: @escaping (String) -> Void = { _ in }) {
         self.onOpenFriendRequests = onOpenFriendRequests
         self.onOpenReceivedWine = onOpenReceivedWine
-        self.onOpenFriendTable = onOpenFriendTable
+        self.onOpenFriendMatch = onOpenFriendMatch
         self.onOpenFriend = onOpenFriend
         self.onWineAddedToCellar = onWineAddedToCellar
         self.onOpenMapHistory = onOpenMapHistory
@@ -57,7 +57,7 @@ public struct HomeCoordinator: HomeCoordinatorProtocol {
     }
     public func openCellarEntry(_ wineKey: String) { onOpenCellarEntry(wineKey) }
     public func openFriends() { onOpenFriends() }
-    public func openFriendTable(_ id: String) { onOpenFriendTable(id) }
+    public func openFriendMatch(_ id: String) { onOpenFriendMatch(id) }
     public func openFriend(_ id: String) { onOpenFriend(id) }
     public func wineAddedToCellar(_ wineKey: String) { onWineAddedToCellar(wineKey) }
     public func openMapHistory() { onOpenMapHistory() }

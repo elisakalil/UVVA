@@ -31,8 +31,10 @@ struct GroupTableResourcesUIModel {
 
     func guests(_ count: Int) -> String { String(localized: "The \(count) of you", bundle: .module) }
 
-    func allWant(_ list: String) -> String {
-        String(localized: "You all want \(list) in a glass.", bundle: .module)
+    /// FRI-R19: "Everyone at the table likes tannin in measure and dry wines."
+    func allLike(_ clauses: [String]) -> String {
+        clauses.count > 1 ? String(localized: "Everyone at the table likes \(clauses[0]) and \(clauses[1]).", bundle: .module)
+                          : String(localized: "Everyone at the table likes \(clauses[0]).", bundle: .module)
     }
 
     func nothingLinesUp(_ count: Int) -> String {

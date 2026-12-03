@@ -10,6 +10,7 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
     @State private var editingPhoto = false
     @State private var editingReminder = false
     @State private var showingCertificates = false
+    @State private var showingTables = false
     @State private var confirming: ConfirmKind?
 
     var body: some View {
@@ -37,7 +38,8 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
                         .padding(.top, 8)
                     VStack(spacing: 0) {
                         SettingsRow(viewModel.uiModel.myMapText, value: model.mapVisibility, isFirst: true)
-                        SettingsRow(viewModel.uiModel.tablesText, value: model.tables)
+                        SettingsRow(viewModel.uiModel.tablesText, value: model.tables,
+                                    action: model.canOpenTables ? { showingTables = true } : nil)
                         SettingsRow(viewModel.uiModel.certificatesText, value: model.certificates,
                                     action: model.canOpenCertificates ? { showingCertificates = true } : nil)
                     }
@@ -78,6 +80,10 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
         }
         .fullScreenCover(isPresented: $showingCertificates) {
             CertificatesView(viewModel: viewModel.certificates, onClose: { showingCertificates = false })
+        }
+        // FRI-R15b: the tables kept with "Save for later".
+        .fullScreenCover(isPresented: $showingTables) {
+            TablesView(viewModel: viewModel.tables, onClose: { showingTables = false })
         }
         .sheet(item: $confirming) { kind in
             ConfirmSheet(kind: kind, isWorking: viewModel.uiModel.isWorking) {

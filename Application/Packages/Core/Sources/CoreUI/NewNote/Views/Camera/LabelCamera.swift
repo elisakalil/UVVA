@@ -82,6 +82,12 @@ final class LabelCamera: NSObject, @unchecked Sendable {
         return LabelPhoto(kept: kept, reading: reading)
     }
 
+    /// A photo ready to draw, decoded off the main thread. Drawn from its data in a view's body, it was decoded again
+    /// on the main thread each time the body ran: on the back label, with every frame the scan read.
+    static func decoded(_ data: Data) async -> UIImage? {
+        await Task.detached(priority: .userInitiated) { UIImage(data: data)?.preparingForDisplay() }.value
+    }
+
     static func shrink(_ data: Data, maxSide: CGFloat = maxSide, quality: CGFloat = 0.72) -> Data? {
         guard let image = UIImage(data: data) else { return nil }
         let scale = min(1, maxSide / max(image.size.width, image.size.height))
@@ -93,6 +99,15 @@ final class LabelCamera: NSObject, @unchecked Sendable {
         }
         return resized.jpegData(compressionQuality: quality)
     }
+}
+
+/// A screen's camera, made the first time it is asked for. A view's `@State` default is built again every time the
+/// view is, with each change of its parent, and only the first is kept: with `@State var camera = LabelCamera()`,
+/// an `AVCaptureSession` was made and thrown away on the main thread each time, and the camera stuttered as it
+/// opened. This holder costs nothing to throw away.
+@MainActor
+final class LabelCameraHolder {
+    private(set) lazy var camera = LabelCamera()
 }
 
 /// A label photo in its two copies (CELLAR-R17).

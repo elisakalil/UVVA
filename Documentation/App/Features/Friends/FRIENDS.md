@@ -24,6 +24,13 @@ struct Table { members: [Friend] /* + o usuário */; bottles: [TableBottle]; men
 - Dado um contato que criou conta mas ainda não concluiu o Quiz, então ele não aparece no Quick add.
 - Quando esse contato conclui o Quiz, então ele passa a aparecer no Quick add.
 
+**FRI-R01a · O mapa publicado acompanha o aparelho.** Cada celular lê a compatibilidade com o próprio mapa, lido no aparelho, e o do amigo como está publicado no perfil público. Para que os dois vejam a mesma %, o perfil público é publicado de novo a cada mudança do mapa: ao concluir o Quiz, ao salvar uma nota e ao avaliar, editar ou apagar uma nota na Adega (CELLAR-R29). Ao abrir o app, o perfil público é lido e, se for diferente do aparelho (uma publicação que falhou, sem rede ou sem iCloud), é publicado de novo. Com o mapa privado, publica-se só o nome. (2026-12-02: avaliar ou apagar pela Adega não publicava, e o mesmo par via 57 % num celular e 61 % no outro.)
+
+**Critérios**
+- Dado que o usuário avalia, edita ou apaga uma nota na Adega e o mapa muda, então o perfil público passa a ter o mapa novo.
+- Dado um perfil público com um mapa diferente do aparelho, quando o app abre, então ele é publicado de novo; igual, nada é escrito.
+- Dados dois amigos com os perfis públicos em dia, então os dois veem a mesma compatibilidade.
+
 ## 3. Compatibilidade e mesas: `match.md`
 
 Os cálculos de compatibilidade e das mesas ficam num arquivo próprio, `match.md` (a escrever). O Friends só usa o que ele devolve:
@@ -32,7 +39,8 @@ Os cálculos de compatibilidade e das mesas ficam num arquivo próprio, `match.m
 | --- | --- |
 | `compatibility(mapaA, mapaB) -> Int` (0 a 100 %) | Lista (FRI-R04), Compatibility (FRI-R12), card da Home (HOME-R11) |
 | `tableCompatibility(mapas) -> Int` | Mesa de grupo (FRI-R19) |
-| `sharedAxes(mapas) -> [Axis]` (até 3) | Frases de Compatibility e da mesa de grupo |
+| `sharedAxes(mapas) -> [Axis]` (até 3) | O eixo de cada garrafa de Open this together (FRI-R14) |
+| `agreements(mapas) -> [AxisAgreement]` e `widestAxis(mapas) -> Axis?` | Frases de Compatibility (FRI-R12) e da mesa de grupo (FRI-R19) |
 | `axisSpread(mapas, eixo) -> Etiqueta` (Same, Closest, Some give, Widest) | Reading by reading (FRI-R19) |
 | `tableBottles(mapas) -> [TableBottle]` e o menu | Open this together, The perfect table (FRI-R14, R15) |
 
@@ -42,7 +50,7 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 
 **FRI-R04 · Lista.** O topo mostra "Your Friends" e o botão da mesa (FRI-R18), sem subtítulo. Por baixo vêm o Quick add (uma faixa horizontal), os pedidos recebidos e os amigos. Os amigos aparecem por ordem alfabética. Cada um mostra o nome, o avatar, a assinatura do paladar (a frase dominante da QUIZ-R15 em caixa alta, por exemplo "ACIDITY · FRUIT · BODY"), a compatibilidade em % e `›`. "[n] friends" fica só para o VoiceOver.
 
-**FRI-R04a · Search by name.** Ao rolar a lista aparece "Search by name", como no Cellar; a lupa à esquerda do botão da mesa abre a busca já com o teclado (2026-11-25). A busca mostra só os amigos cujo nome contém o texto, sem diferença de maiúsculas nem acentos; sem nenhum, "No friend by that name." Entrar no modo de escolha (FRI-R18) limpa a busca.
+**FRI-R04a · Search by name.** Ao rolar a lista aparece "Search by name", como no Cellar; a lupa à esquerda do botão da mesa abre a busca já com o teclado (2026-11-25). Com a busca aberta (o teclado aberto ou algo digitado), ela toma o lugar da lista: a primeira linha é "Add from contacts", com o ícone de um contato no lugar do avatar, e abre a lista de contatos do Onboarding, como o "Invite friends" da FRI-R06 (com o acesso aos contatos recusado, abre os Ajustes). Por baixo vêm os amigos: todos, até algo ser digitado; depois, só os amigos cujo nome contém o texto, sem diferença de maiúsculas nem acentos; sem nenhum, "No friend by that name." Entrar no modo de escolha (FRI-R18) limpa a busca.
 
 **FRI-R04b · Adicionados e convidados.** No fim da lista, por baixo dos amigos, aparecem esbatidos quem o usuário adicionou e quem convidou, ainda sem amizade. Cada linha mostra o avatar, o nome e, no lugar da assinatura, "ADDED" (pedido enviado, ainda sem resposta, FRI-R08) ou "INVITED" (contato convidado pela lista de contatos, ONB-R37a, que ainda não está na UVVA). Primeiro os adicionados, depois os convidados, cada grupo por ordem alfabética. Um adicionado usa o nome da agenda quando o Quick add o conhece; senão, o primeiro nome da conta. As linhas não abrem nada (ainda não há paladar para ver), não entram na busca nem na escolha de quem vem (FRI-R18). Um adicionado sai quando o pedido é aceite ou retirado; um convidado sai quando entra na UVVA (reconhecido pela chave de contato, como no Quick add) e passa a ser sugestão, pedido ou amigo. Os convites ficam guardados no aparelho. Sem amigos (FRI-R06), as linhas aparecem acima de "Find out what your friends like to drink".
 
@@ -51,7 +59,7 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 - Dado que o usuário convidou Carla pela lista de contatos, então "Carla Souza · INVITED" aparece depois dos adicionados; quando Carla cria conta, a linha some.
 
 **FRI-R06 · Vazio.** Sem amigos nem pedidos:
-- O topo é o mesmo ("Your Friends" e o botão da mesa, esbatido e inativo, FRI-R06a), mas o subtítulo passa a "Add the people you drink with. Once they accept, you will see where your palates meet and what to open together." em vez de "Hosting tonight?…".
+- O topo é o mesmo ("Your Friends" e o botão da mesa, esbatido e inativo, FRI-R06a), sem subtítulo, como com amigos.
 - **Quick add** aparece só se há contatos que já usam a UVVA: só o título e a faixa de cartões, sem subtítulo. Sem sugestões (ou sem acesso aos contatos), a secção não aparece.
 - Por baixo, as uvas gravadas, "Find out what your friends like to drink" em RedGrapes e o botão principal "Invite friends". Ele abre a lista de contatos do Onboarding (ONB-R37: quem está na UVVA, com Add, e quem convidar, com Invite), que fecha com `‹` ou "Done"; ao fechar, a aba lê os amigos de novo.
 - Se o iOS ainda não perguntou pelos contatos, o botão pergunta primeiro e só abre a lista com o acesso dado. Recusado, o botão passa a "Open Settings", com a frase de acesso recusado por baixo.
@@ -68,7 +76,7 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 
 **FRI-R07a · Acesso aos contatos.** O acesso é pedido em Find friends, no Onboarding (ONB-R36a). Se foi recusado, o Quick add mostra o pedido de novo; se o iOS já não deixa pedir, mostra um botão para os Ajustes. O link e o QR de convite funcionam sem acesso.
 
-**FRI-R07b · Ninguém para adicionar.** Com amigos e com o acesso dado, mas sem nenhum contato para sugerir (inclusive depois de adicionar o último), o Quick add dá lugar ao card bege padrão da app (como o banner do Cellar), perto da lista, com "Invite your friends and find out what they like to drink." na fonte normal, escura. Tocar no card abre a lista de contatos do Onboarding, como o "Invite friends" da FRI-R06. Durante a escolha de quem vem, o card dá lugar ao pedido da mesa (FRI-R18).
+**FRI-R07b · Ninguém para adicionar.** Com acesso aos contatos, mas sem nenhum contato para sugerir (inclusive depois de adicionar o último), o Quick add some, e a lista de amigos sobe para o lugar dele. Para adicionar contatos fica o "Add from contacts" da busca (FRI-R04a). (2026-11-30: o card bege de convite que ocupava esse lugar saiu.)
 
 **FRI-R08 · Add envia um pedido.** Tocar no cartão envia um pedido de amizade ao contato. O cartão sai do Quick add (com um fade) e o contato passa a aparecer só no fim da lista, esmaecido, como "ADDED" (FRI-R04b), até o pedido ser respondido. Se o pedido não for enviado, o cartão volta. Enquanto o pedido não for aceito, o contato não aparece entre os amigos, e nenhum dos dois vê o paladar do outro.
 
@@ -91,7 +99,7 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 
 ## 5. Um amigo
 
-**FRI-R10 · Duas tabs.** Tocar num amigo abre o perfil, na tab Map. No topo, "Back" numa cápsula com contorno fino (o mesmo desenho do "Expand" da mesa de grupo) e, à direita, `+` para escanear um vinho (FRI-R12a), como o `+` da Cellar; por baixo, ao centro, o avatar, o nome e a assinatura, e as tabs Map e Compatibility. Tudo isso fica fixo, como no You: só a página da tab rola, e cada tab abre no seu topo. "Remove friend" fica no fim da tab Map (D4), a meio entre o último cartão e o fundo do ecrã.
+**FRI-R10 · Duas tabs.** Tocar num amigo abre o perfil, na tab Compatibility. No topo, "Back" numa cápsula com contorno fino (o mesmo desenho do "Expand" da mesa de grupo) e, à direita, `+` para escanear um vinho (FRI-R12a), como o `+` da Cellar; por baixo, ao centro, o avatar, o nome e a assinatura, e as tabs Compatibility e Map, nessa ordem. Tudo isso fica fixo, como no You: só a página da tab rola, e cada tab abre no seu topo. "Remove friend" fica no fim da tab Map (D4), a meio entre o último cartão e o fundo do ecrã.
 
 **FRI-R11 · Map.** Dois cartões de vidro fosco, os mesmos da Home, com o título em RedGrapes:
 - **"[Nome] Map"** (o primeiro nome, por exemplo "Beatriz Map"): o mapa do paladar do amigo em pequeno, a frase curta e as leituras (como na QUIZ-R16).
@@ -112,7 +120,10 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 **FRI-R12 · Compatibility.**
 Por esta ordem, com bastante espaço entre as partes e o título de cada uma em RedGrapes:
 - "[X]%" em grande e fino e, alinhados à direita dele, "of your palate map matches [nome]" e a frase:
-- **Frase**, a partir de `sharedAxes`: com eixos, "You both want [a], [b] and [c] in a glass." (ou "[a] and [b]", ou só "[a]"); sem eixos, "You barely overlap — you like different things."
+- **Frase**, a partir de `agreements` e `widestAxis` (`match.md`). Cada eixo de cada mapa cai numa faixa pelo nível mostrado (0 a 9): pouco (0–3), na medida (4–6) ou bem marcado (7–9). Um eixo é **em comum** quando os dois mapas estão a no máximo 1,5 na régua (o "Same"/"Close" de "Reading by reading"); a faixa é a da média dos dois. Entram no máximo 2: primeiro os bem marcados, depois os mais próximos, empates na ordem canônica dos eixos. Cada eixo e faixa tem um trecho para leigos (`AxisLikes`: "tanino na medida", "fruta bem marcada no copo", "vinhos secos"…).
+  - Com eixos em comum: "You both like [a] and [b]." (ou só "[a]"), seguido, quando algum eixo está a mais de 1,5, de "The biggest difference is in [eixo]." (o eixo mais distante).
+  - Sem eixos em comum: "You split on [eixo]: [nome] likes [trecho dele], and you like [trecho seu]." no eixo mais distante; se os dois caírem na mesma faixa nesse eixo, "No axis lines up between you. The biggest difference is in [eixo]."
+  - Em pt-BR, "Vocês gostam de…", sem "Vocês dois", neutro para qualquer par. (2026-12-02: a frase antiga só via eixos altos e dizia "pouco em comum" com 85 % de match.)
 - **Reading by reading**, num cartão de vidro com o título em RedGrapes: primeiro os dois mapas sobrepostos (o do usuário a cheio, o do amigo tracejado, e o que os dois têm em comum preenchido); depois, para cada eixo, o nome e a distância entre os dois (Same, Close, Apart ou Opposed, `axisSpread` dos dois mapas), e por baixo as duas leituras em dez pontos, como no Map: "YOU" e o primeiro nome do amigo, o dele um pouco mais esbatido.
 - **Open this together:** o mesmo cartão de "Picks for [nome]" (FRI-R11): 3 garrafas, cada uma com o nome e o produtor e, por baixo, só o eixo (FRI-R14) e a intensidade do vinho nele, e `›`. Tocar numa garrafa abre o Friend Wine lido nos dois mapas, como um vinho escaneado (FRI-R12a), com "Send to [nome]" ao pé.
 - **Set the perfect dinner** (FRI-R13a), cujo botão abre a mesa numa sheet (FRI-R13, R15a).
@@ -132,9 +143,10 @@ Por esta ordem, com bastante espaço entre as partes e o título de cada uma em 
 - O botão "Set the perfect dinner" monta a mesa com essas escolhas: os pratos vêm só das receitas que cabem, e as garrafas continuam a vir dos dois mapas (FRI-R14). Se a estação ou o tempo deixarem um prato sem receita, esse prato esquece primeiro a estação, depois o tempo; o que vai à mesa nunca se perde. Mudar as escolhas depois de posta a mesa troca o botão para "Set it again". "Open this together" mostra as garrafas da última mesa montada.
 
 **Critérios**
-- Dado `sharedAxes` = [Acidity, Fruit], então a frase é "You both want acidity and fruit in a glass."
-- Dado `sharedAxes` = [Acidity, Fruit, Spice], então a frase é "You both want acidity, fruit and spice in a glass."
-- Dado `sharedAxes` vazio, então a frase é "You barely overlap — you like different things."
+- Dados fruta em 8 e 7,5, tanino em 5 e 5 e o resto a mais de 1,5, com carvalho o mais distante, então a frase é "You both like fruit that stands out in the glass and tannin in measure. The biggest difference is in oak."
+- Dados mapas sem nenhum eixo a menos de 1,5, com Marina em carvalho 8 e o usuário em 0, então a frase é "You split on oak: Marina likes pronounced oak, with vanilla and toast, and you like little oak."
+- Dados três ou mais eixos em comum, então só os dois primeiros entram na frase.
+- Dados todos os eixos a no máximo 1,5, então não há frase de diferença.
 
 ## 6. Mesas
 
@@ -144,13 +156,30 @@ Por esta ordem, com bastante espaço entre as partes e o título de cada uma em 
 
 ### 6.2 Mesa para dois
 
-**FRI-R15 · Menu.** "The perfect dinner for You & [nome]": uma garrafa por prato escolhido (FRI-R13a), por ordem de serviço, cada uma com o prato que a acompanha. Rodapé: "Read from both palate maps · UVVA".
+**FRI-R15 · Menu.** "The perfect dinner for You & [nome]": uma linha por prato escolhido (FRI-R13a), por ordem de serviço: o curso à esquerda, numa coluna da largura do nome mais longo, sem quebrar linha ("PRATO PRINCIPAL"); à direita, o prato em destaque e, por baixo, menor, o vinho que o acompanha (2026-12-02). Rodapé: "Read from both palate maps · UVVA".
 
-**FRI-R15a · Sheet da mesa.** A mesa para dois abre numa sheet a 70% do ecrã (puxada, vai até cima), com o fundo das colinas do amigo. Por ordem:
+**FRI-R15a · Sheet da mesa.** A mesa para dois abre numa sheet a 82% do ecrã (puxada, vai até cima), com o fundo das colinas do amigo. Por ordem:
 - **The perfect table:** o título, sem subtítulo, e o cartão do menu (FRI-R15).
-- **Share this table:** um botão logo abaixo do cartão do menu. Abre o ecrã de partilha por cima da sheet, no convite de WhatsApp, com a Story e Save image (FRI-R21).
-- **How to make it:** sem cartão, os pratos separados por uma linha fina. Cada um com o prato e a garrafa ("MAIN · CHIANTI CLASSICO, ISOLE E OLENA"), o nome da receita, porque funciona, "Serves 4 · 40 min", "You'll need" (os ingredientes com quantidade) e "Method" (os passos numerados). É a receita como a Home a escreve (HOME-R09, `Pairing.dish`).
+- **Share** e, abaixo, **Save for later** (FRI-R15b): fixos no pé da sheet, sobre um fundo esmaecido do tom da sheet, com o conteúdo rolando por baixo. Share abre o ecrã de partilha por cima da sheet, no convite de WhatsApp, com a Story e Save image (FRI-R21) (2026-12-03).
+- **How to make it:** o título com a cápsula "Expand" ao lado, como em "Reading by reading" da mesa de grupo. Os pratos ficam escondidos até tocar em "Expand" (que vira "Collapse"); a sheet abre sempre com eles escondidos (2026-12-02). Abertos, sem cartão, os pratos separados por uma linha fina. Cada um com o prato e a garrafa ("MAIN · CHIANTI CLASSICO, ISOLE E OLENA"), o nome da receita, porque funciona, "Serves 4 · 40 min", "You'll need" (os ingredientes com quantidade) e "Method" (os passos numerados). É a receita como a Home a escreve (HOME-R09, `Pairing.dish`).
+- **Selected wines:** logo abaixo, igual a "How to make it": o título com a cápsula "Expand", fechado ao abrir a sheet. Aberto, sem cartão, as garrafas separadas por uma linha fina. Cada uma com o prato e o curso ("MAIN · RISOTTO…"), o vinho e o produtor, o eixo que a garrafa representa e a intensidade do vinho nele ("TANNIN · MEDIUM GRIP", QUIZ-R05) e o porquê, nas palavras de `AxisLikes` (FRI-R12): se a mesa tem o eixo em comum e o vinho está na mesma faixa, "You both like tannin in measure, and this wine brings it." (na mesa de grupo, "Everyone at the table likes…"); senão, "This wine leans toward firm tannin that dries the mouth, one of the table's strongest pulls." (2026-12-02)
 Fechar a sheet volta à Compatibility com as escolhas como estavam; tocar outra vez no botão reabre a mesma mesa, ou monta outra se as escolhas mudaram.
+
+**Ordem da sheet (2026-12-03).** Depois do cartão do menu vem primeiro **Selected wines**, fechado ao abrir a sheet e sem linhas entre os vinhos (só espaço). Em seguida vem **How to make it**, já aberto. Atrás dos botões do pé há um fundo bem esmaecido, do mesmo tom da sheet, para o conteúdo que rola por baixo sumir aos poucos (2026-12-03). Cada receita segue o estilo dos vinhos, sem linhas entre elas: a etapa ("ENTRADA") acima do nome da receita, depois "You'll need", com os ingredientes em chips (quantidade e ingrediente, sem o modo de cortar, que já está nos passos), e "Method".
+
+**Carregando o cartão do menu (2026-12-03).** Enquanto a mesa é lida, o cartão do menu fica vazio, com o espaço de uns três pratos, e a cortina de uvas da Home (HOME-R10c, `GrapeCurtain`) desce por ele. Quando a mesa chega, a cortina some devagar e o menu aparece. Até lá, Share e Save for later ficam apagados; eles acendem no mesmo ritmo em que a cortina sai. O VoiceOver lê "Reading the maps at the table…".
+
+**Selected wines, o porquê (2026-12-03).** Uma frase única por vinho, para quem está começando no vinho, a partir dos mesmos critérios que escolheram a mesa (`TableMatch.tableBottles`: a receita mais próxima do paladar da mesa, e o vinho mais próximo dos dois). A frase diz três coisas:
+- **O jeito do vinho que o paladar da mesa pede**, como "fresco", "encorpado" ou "macio": uma leitura em que a mesa concorda e o vinho está na mesma faixa (primeiro o que a mesa procura, depois o que ela só aceita). Cada leitura aparece uma vez por mesa.
+- **O que no vinho conversa com o prato**: a leitura em que vinho e receita são mais fortes juntos, fora a já dita.
+- **Dois ou três ingredientes do prato**: os principais, o de destaque e o que o tempera, sem o que toda cozinha tem (azeite, manteiga, farinha, sal, ovos, arroz, batata).
+
+O app escreve a frase num de três moldes, um por curso, para os cursos não começarem iguais. Onde há Apple Intelligence (iOS 26), o modelo do aparelho escreve a frase no idioma do aparelho, com esses mesmos dados e exemplos de tom (`PairingExplaining`). A frase do modelo só é usada se for uma frase única, citar o vinho e pelo menos dois dos ingredientes. Se não for, fica a do molde.
+
+**FRI-R15b · Salvar para depois.** "Save for later" guarda a mesa como foi mostrada: o menu, por que cada vinho foi escolhido e as receitas, no idioma em que estava (`SavedTable`, no Personal store). Depois de salva, o botão some e "Saved" aparece do lado oposto do título "The perfect dinner", até a mesa ser montada de novo (2026-12-03). Se o modelo do aparelho terminar a frase depois de a mesa ter sido salva, a mesa salva é atualizada. As mesas salvas aparecem:
+- na Compatibility do amigo, em "Saved dinners", como miniaturas (as mesas para dois com esse amigo), antes de "Set the perfect dinner";
+- em You › Settings › Tables, que conta as mesas e abre a galeria em miniaturas, como os certificados (YOU-R23).
+Tocar numa miniatura reabre a mesa na sheet, só para leitura, sem os botões do pé. Pela galeria de You, ela abre por cima da aba Friends.
 
 **FRI-R16 · Sempre aberta.** A mesa para dois existe para qualquer amigo, sem limite.
 
@@ -158,7 +187,7 @@ Fechar a sheet volta à Compatibility com as escolhas como estavam; tocar outra 
 
 ### 6.3 Mesa de grupo
 
-**FRI-R18 · Escolher quem vem.** O botão da mesa (as três figuras, ao lado de "Your Friends") entra em modo de escolha, e tocar nele outra vez sai. Durante a escolha, o botão da mesa fica azul (ícone e contorno) e "Pick who’s coming. We’ll set the perfect table: the bottles and the dinner everyone will love." (em RedGrapes, no mesmo azul) aparece com um fade no lugar do Quick add ou do card de convite da FRI-R07b, que somem. Os pedidos somem; a barra de abas dá lugar ao botão da mesa, e cada amigo mostra um círculo à esquerda em vez da compatibilidade:
+**FRI-R18 · Escolher quem vem.** O botão da mesa (as três figuras, ao lado de "Your Friends") entra em modo de escolha. Durante a escolha, as três figuras dão lugar a "Cancel", em azul e com o mesmo contorno azul, que sai da escolha (2026-11-30: o ícone azul sozinho não deixava claro como sair); e "Pick who’s coming. We’ll set the perfect table: the bottles and the dinner everyone will love." (em RedGrapes, no mesmo azul) aparece com um fade no lugar do Quick add, que some, com a mesma altura e centrado nela, para a lista por baixo não se mexer; sem Quick add, aparece por cima da lista. Os pedidos somem; a barra de abas dá lugar ao botão da mesa, e cada amigo mostra um círculo à esquerda em vez da compatibilidade:
 - Tocar num amigo escolhe-o ou desfaz a escolha.
 - Com menos de 2 escolhidos, o botão diz "Pick at least two friends" e está inativo.
 - Com 2 ou mais, diz "Find a bottle for these [n]" e abre a mesa.
@@ -166,19 +195,19 @@ Fechar a sheet volta à Compatibility com as escolhas como estavam; tocar outra 
 
 **FRI-R19 · Resultado.** A mesa de grupo mostra:
 - **Compatibilidade da mesa** (`tableCompatibility`): "[X]% match across all [n] palate maps at the table".
-- **Frase**, a partir de `sharedAxes` da mesa: com eixos, "You all want [a], [b] and [c] in a glass."; sem eixos, "Nothing lines up across all [n] — the menu is built on compromise."
+- **Frase**, como na FRI-R12, a partir de `agreements` e `widestAxis` de todos os mapas da mesa: "Everyone at the table likes [a] and [b]." (pt-BR: "Todos à mesa gostam de…"), seguido de "The biggest difference is in [eixo]." quando houver; sem eixos em comum, "Nothing lines up across all [n] — the menu is built on compromise."
 - **"Where the table lands":** o radar com a média de cada eixo, preenchido e em linha cheia, e "The boldest reading" (o valor mais alto de cada eixo) a tracejado.
 - **"Reading by reading":** começa recolhida e "Expand"/"Collapse" abre e fecha. Cada eixo tem a etiqueta de `axisSpread` (Same, Closest, Some give ou Widest), uma frase e o intervalo à mesa (do menor ao maior valor).
 - "Open this together" (FRI-R14) e "The perfect table" (o menu, como na FRI-R15), com o título "The perfect dinner for The [n] of you".
 
-**FRI-R20 · Entrada pela Home.** "Set a table with your friends", na Home, abre esta escolha (HOME-R11).
+**FRI-R20 · Entrada pela Home.** "Set a table with your friends", na Home, abre esta escolha (HOME-R11). Aberta assim, "Cancel" sai da escolha e volta para a Home; aberta pelo botão da mesa na própria Friends, "Cancel" só sai da escolha. Montar a mesa ("Find a bottle for these [n]") fica na Friends: fechar a mesa volta para a lista.
 
 **Critérios**
 - Dado o modo de escolha com 1 amigo escolhido, então o botão diz "Pick at least two friends" e está inativo.
 - Dados 3 amigos escolhidos, então o botão diz "Find a bottle for these 3".
 - Dado um amigo escolhido, quando o usuário toca nele de novo, então ele deixa de estar escolhido.
 - Dados 4 mapas com Acidity 6, 7, 7 e 8, então o intervalo de Acidity mostrado vai de 6 a 8.
-- Dada uma mesa de 4 com `sharedAxes` vazio, então a frase é "Nothing lines up across all 4 — the menu is built on compromise."
+- Dada uma mesa de 4 sem nenhum eixo em que todos estejam a no máximo 1,5, então a frase é "Nothing lines up across all 4 — the menu is built on compromise."
 
 ## 7. Partilhar uma mesa
 

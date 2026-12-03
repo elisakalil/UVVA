@@ -15,4 +15,6 @@ struct FriendsRepositoryStub: FriendsRepository {
     func invitedContacts() async throws -> [InvitedContact] { [] }
     func saveInvite(_ invite: InvitedContact) async throws {}
     func removeInvites(_ contactIDs: Set<String>) async throws {}
+    func savedTables() async throws -> [SavedTable] { [] }
+    func saveTable(_ table: SavedTable) async throws {}
 }

@@ -29,7 +29,6 @@ struct NewNoteResourcesUIModel {
         case .text, nil: String(localized: "Reading the text", bundle: .module)
         case .wine: String(localized: "Understanding it", bundle: .module)
         case .catalog: String(localized: "Finding the wine", bundle: .module)
-        case .pairings: String(localized: "Pairing dishes", bundle: .module)
         }
     }
     var readingDoneText = String(localized: "Got it", bundle: .module)
@@ -38,7 +37,6 @@ struct NewNoteResourcesUIModel {
         case .text: "text.viewfinder"
         case .wine: "sparkles"
         case .catalog: "magnifyingglass"
-        case .pairings: "fork.knife"
         }
     }
     var frontStepText = String(localized: "Front", bundle: .module)
@@ -186,8 +184,19 @@ struct NewNoteResourcesUIModel {
     var photoTitleText = String(localized: "Photograph the wine", bundle: .module)
     var photoBodyText = String(localized: "The label, or the bottle as you remember it.", bundle: .module)
     var verdictRequiredText = String(localized: "Choose whether you would drink it again.", bundle: .module)
-    var saveNoteText = String(localized: "Save note", bundle: .module)
-    var saveErrorText = String(localized: "The note wasn’t saved. Try again.", bundle: .module)
+    var saveToCellarText = String(localized: "Save to cellar", bundle: .module)
+    var addToCellarText = String(localized: "Add to cellar", bundle: .module)
+
+    /// CELLAR-R13d: "Your cellar already has Ponto Forte 2022. Is it the same wine?"
+    func vintageQuestionText(_ wine: String) -> String {
+        String(localized: "Your cellar already has \(wine). Is it the same wine?", bundle: .module)
+    }
+
+    /// "No, it’s 2024": the vintage read.
+    func otherVintageText(_ year: String) -> String {
+        String(localized: "No, it’s \(year)", bundle: .module)
+    }
+    var saveErrorText = String(localized: "The wine wasn’t saved to your cellar. Try again.", bundle: .module)
 
     var libraryIcon = "photo.on.rectangle"
     var addPhotoIcon = "plus"

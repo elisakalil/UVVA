@@ -87,6 +87,7 @@ struct NewNotePresentationBuilder {
         model.currentScore = flow.draft?.score
         model.draftNote = flow.note
         model.canSave = flow.canSave
+        model.isEditing = flow.isEditing
         model.photoFront = flow.photoFront
         model.photoBack = flow.photoBack
         guard let wine = flow.wine else { return }

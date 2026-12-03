@@ -13,7 +13,7 @@ struct HomeCardView: View {
     var isReloading = false
     var onInvite: () -> Void = {}
     var onOpenFriends: () -> Void = {}
-    var onOpenFriendTable: (String) -> Void = { _ in }
+    var onOpenFriendMatch: (String) -> Void = { _ in }
     var onOpenMapHistory: () -> Void = {}
     var onOpenLesson: (HomeLessonSuggestion) -> Void = { _ in }
     var onOpenCourse: (String) -> Void = { _ in }
@@ -38,13 +38,13 @@ struct HomeCardView: View {
         case let .glassMap(model):
             GlassMapCard(resources: resources, model: model, onOpen: onOpenGlassMap, onScan: onScan)
         case let .friends(state):
-            // HOME-R11: no friend, the invite; the match, a table with that friend; the table, the Friends tab.
+            // HOME-R11: no friend, the invite; the match, that friend's profile; the table, the Friends tab.
             FriendsCard(resources: resources, state: state)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     switch state {
                     case .noFriends: onInvite()
-                    case let .hasMatch(id, _, _): onOpenFriendTable(id)
+                    case let .hasMatch(id, _, _): onOpenFriendMatch(id)
                     case .hasFriends: onOpenFriends()
                     }
                 }

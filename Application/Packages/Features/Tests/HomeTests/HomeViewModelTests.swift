@@ -124,9 +124,9 @@ struct HomeViewModelTests {
         #expect(cards?.first == .header(greeting: "Welcome back, Elisa", hasUnread: false))
     }
 
-    /// HOME-R06: the first card paints the Cellar's wines with a verdict, not the ones only wanted, and dots the
-    /// finished regions.
-    @Test func HOME_R06_theFirstCard_isTheMapOfTastedWinesAndFinishedRegions() async throws {
+    /// HOME-R06: the first card paints the Cellar's wines with a verdict, not the ones only wanted; a finished region
+    /// is not on it.
+    @Test func HOME_R06_theFirstCard_isTheMapOfTastedWinesOnly() async throws {
         let douro = CellarEntry(id: "douro", name: "Douro red", region: "Douro", country: "Portugal",
                                 status: .tasted, verdict: .yes, createdAt: day)
         let wanted = CellarEntry(id: "rioja", name: "Rioja red", region: "Rioja", country: "Spain",
@@ -140,8 +140,9 @@ struct HomeViewModelTests {
         }
         #expect(card.wines == 1)
         #expect(card.regions == 1 && card.countries == 1)
-        #expect(card.map.pins(.bottle).flatMap(\.wines).map(\.id) == ["douro"])
-        #expect(card.map.pins(.region).map(\.id) == ["region-pt-douro"])
+        #expect(card.map.pins.flatMap(\.wines).map(\.id) == ["douro"])
+        // One place, the Douro wine's: the finished Douro course adds none.
+        #expect(card.map.pins.count == 1)
     }
 
     @Test func HOME_R07_aNoteThatMovesTheMap_theListFollows() async throws {

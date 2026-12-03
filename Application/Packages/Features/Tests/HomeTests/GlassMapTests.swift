@@ -13,20 +13,13 @@ struct GlassMapTests {
                     status: verdict == nil ? .wantToTry : .tasted, verdict: verdict, createdAt: .now)
     }
 
-    @Test func HOME_R06_pinsFinishedRegionsAndTastedWines() {
-        let douro = Course(id: "region-pt-douro", kind: .region, order: 1, title: "Douro", about: "", countries: ["Portugal"], lessons: [])
-        let grape = Course(id: "grape-tannat", kind: .grape, order: 1, title: "Tannat", about: "", lessons: [])
-        let certificates = [douro, grape].map { Certificate(courseID: $0.id, date: .now) }
+    @Test func HOME_R06_pinsOnlyTheTastedWines() {
         let wines = [tasted("a", region: "Douro", country: "Portugal", verdict: .yes),
                           tasted("b", region: "Douro", country: "Portugal", verdict: .maybe),
                           tasted("c", region: "Somewhere new", country: "Italy", verdict: .no),
                           tasted("d", region: nil, country: nil, verdict: .yes)]
-        let map = GlassMapBuilder().build(certificates: certificates, courses: [douro.id: douro, grape.id: grape], tasted: wines)
-        let regions = map.pins(.region)
-        #expect(regions.map(\.id) == ["region-pt-douro"])
-        #expect(regions.first.map { abs($0.lon - -7.55) < 0.01 && abs($0.lat - 41.15) < 0.01 } == true)
         // Two Douro wines share a pin; an unknown region falls back to its country; no place, no pin.
-        let bottles = map.pins(.bottle)
+        let bottles = GlassMapBuilder().build(tasted: wines).pins
         #expect(bottles.map(\.count).sorted() == [1, 2])
         let italy = bottles.first { $0.count == 1 }
         #expect(italy.map { abs($0.lon - 12.22) < 0.01 && abs($0.lat - 43.47) < 0.01 } == true)
@@ -36,7 +29,7 @@ struct GlassMapTests {
     @Test func HOME_R06a_placeListsItsWines() {
         let wines = [tasted("z-douro", region: "Douro", country: "Portugal", verdict: .yes),
                           tasted("a-douro", region: "Douro", country: "Portugal", verdict: .maybe)]
-        let place = GlassMapBuilder().build(certificates: [], courses: [:], tasted: wines).pins(.bottle).first
+        let place = GlassMapBuilder().build(tasted: wines).pins.first
         #expect(place?.wines.map(\.id) == ["a-douro", "z-douro"])
         #expect(place?.wines.first?.detail == "Quinta · 2019")
     }
@@ -63,7 +56,7 @@ struct GlassMapTests {
 
     @Test func HOME_R06_bottlePinAtTheMiddleOfItsCountry_isNamedByTheCountry() {
         let wines = [tasted("c", region: "Somewhere new", country: "Italy", verdict: .no)]
-        #expect(GlassMapBuilder().build(certificates: [], courses: [:], tasted: wines).pins(.bottle).map(\.name) == ["Italy"])
+        #expect(GlassMapBuilder().build(tasted: wines).pins.map(\.name) == ["Italy"])
     }
 
     /// HOME-R06: on the Home card a place paints only its own continent; Africa, Europe and Asia are one piece of land

@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// "The perfect table" (FRI-R15): what it is, the menu on its glass card, and the three ways to share it (FRI-R21).
+/// "The perfect dinner" (FRI-R15): what it is, the menu on its glass card, and the three ways to share it (FRI-R21).
 struct TableMenuSection: View {
     var resources: TableResourcesUIModel
     /// Nil: the title alone, as in the table sheet of a friend (FRI-R15a).
@@ -17,14 +17,27 @@ struct TableMenuSection: View {
     var brushTitle = false
     /// The shares under the card; the table sheet puts them at its foot instead, after the recipes (FRI-R15a).
     var showsShares = true
+    /// FRI-R15b: "Saved", across from the title, once the table was kept with "Save for later".
+    var savedText: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if brushTitle {
-                FriendsCardTitle(text: resources.perfectTableText)
-            } else {
-                FriendsSectionLabel(text: resources.perfectTableText)
+            HStack(alignment: .center, spacing: 12) {
+                if brushTitle {
+                    FriendsCardTitle(text: resources.perfectDinnerText)
+                } else {
+                    FriendsSectionLabel(text: resources.perfectDinnerText)
+                }
+                Spacer(minLength: 0)
+                if let savedText {
+                    Text(savedText.uppercased())
+                        .font(UVVAFont.sans(9, .medium))
+                        .tracking(2)
+                        .opacity(0.7)
+                        .transition(.opacity)
+                }
             }
+            .animation(.easeOut(duration: 0.25), value: savedText)
             if let intro {
                 Text(intro)
                     .font(UVVAFont.sans(12.5))
@@ -40,54 +53,57 @@ struct TableMenuSection: View {
         }
     }
 
-    /// The menu: "The perfect dinner for", the guests in the brush lettering, the three courses and the footer.
+    /// The menu: the guests in the brush lettering ("You & Marina"), the three courses and the footer. While the
+    /// bottles are read, the card is empty under the grape curtain, as the Home's cards (HOME-R10c).
     private var card: some View {
-        VStack(spacing: 0) {
-            VStack(spacing: 12) {
-                Text(resources.dinnerForText.uppercased())
-                    .font(UVVAFont.sans(9.5, .regular))
-                    .tracking(1.9)
-                Text(guests)
-                    .font(UVVAFont.whiteGrape(26))
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
+        let isLoading = bottles == nil
+        return VStack(spacing: 0) {
+            Text(guests)
+                .font(UVVAFont.whiteGrape(26))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+                .cardContentHidden(isLoading)
             TableBottlesState(resources: resources, bottles: bottles) { bottles in
-                VStack(spacing: 0) {
-                    ForEach(Array(bottles.enumerated()), id: \.element.id) { index, bottle in
-                        course(bottle).padding(.top, index == 0 ? 0 : 12).padding(.bottom, 12)
-                    }
+                // A grid, so the courses' column is as wide as its longest name, on one line ("PRATO PRINCIPAL").
+                Grid(alignment: .topLeading, horizontalSpacing: 14, verticalSpacing: 34) {
+                    ForEach(bottles) { bottle in course(bottle) }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 16)
             }
-            .padding(.top, 28)
+            .padding(.top, 40)
             Text(footer.uppercased())
                 .font(UVVAFont.sans(9, .regular))
                 .tracking(2)
                 .opacity(0.8)
                 .multilineTextAlignment(.center)
-                .padding(.top, 8)
+                .padding(.top, 24)
+                .cardContentHidden(isLoading)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 26)
-        .padding(.bottom, 20)
+        .padding(.horizontal, 24)
+        .padding(.top, 36)
+        .padding(.bottom, 30)
         .background { FrostedGlass(radius: 0) }
+        .cardCurtain(isLoading, radius: 0)
     }
 
+    /// FRI-R15: the course, then the dish, what the menu is about, and under it the bottle poured with it.
     private func course(_ bottle: TableBottleUIModel) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        GridRow {
             Text(bottle.courseText.uppercased())
                 .font(UVVAFont.sans(7.5, .regular))
                 .tracking(1.8)
                 .opacity(0.8)
-                .frame(width: 50, alignment: .leading)
-                .padding(.top, 3)
-            VStack(alignment: .leading, spacing: 5) {
-                Text(bottle.producer.isEmpty ? bottle.wineName : "\(bottle.wineName), \(bottle.producer)")
-                    .font(UVVAFont.sans(15, .regular))
-                    .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.top, 4)
+            VStack(alignment: .leading, spacing: 8) {
                 Text(bottle.dishTitle)
+                    .font(UVVAFont.sans(15, .regular))
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(bottle.producer.isEmpty ? bottle.wineName : "\(bottle.wineName), \(bottle.producer)")
                     .font(UVVAFont.sans(11.5, .regular))
                     .lineSpacing(2)
                     .opacity(0.82)

@@ -27,12 +27,12 @@
         }
       }
     },
-    "%lld notes" : {
+    "%lld wines" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld notas"
+            "value" : "%lld vinhos"
           }
         }
       }
@@ -47,12 +47,12 @@
         }
       }
     },
-    "1 note" : {
+    "1 wine" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 nota"
+            "value" : "1 vinho"
           }
         }
       }
@@ -197,9 +197,6 @@
         }
       }
     },
-    "Bottles marked Not yet wait in your cellar until you taste them." : {
-
-    },
     "Cancel" : {
       "localizations" : {
         "pt-BR" : {
@@ -260,12 +257,12 @@
         }
       }
     },
-    "Delete this note?" : {
+    "Delete this wine from your cellar?" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Excluir esta nota?"
+            "value" : "Excluir este vinho da adega?"
           }
         }
       }
@@ -380,12 +377,12 @@
         }
       }
     },
-    "No notes for “%@”" : {
+    "No wines for “%@”" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma nota para “%@”"
+            "value" : "Nenhum vinho para “%@”"
           }
         }
       }
@@ -400,12 +397,12 @@
         }
       }
     },
-    "Note saved" : {
+    "Saved to cellar" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nota salva"
+            "value" : "Salvo na adega"
           }
         }
       }
@@ -500,12 +497,12 @@
         }
       }
     },
-    "The note wasn’t deleted. Try again." : {
+    "The wine wasn’t deleted from your cellar. Try again." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível excluir a nota. Tente novamente."
+            "value" : "Não foi possível excluir o vinho da adega. Tente novamente."
           }
         }
       }

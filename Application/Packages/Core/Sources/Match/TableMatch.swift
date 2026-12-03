@@ -12,6 +12,8 @@ public enum TableMatch {
     public static let sharedLimit = 3
     /// The upper gap in position of each `AxisSpread`; above `someGive` it is `widest`.
     public static let spreadLimits: [(AxisSpread, Double)] = [(.same, 0.5), (.closest, 1.5), (.someGive, 3)]
+    /// At most this many agreements are named in a phrase (FRI-R12, R19).
+    public static let agreementLimit = 2
 
     /// FRI-R04, R12, HOME-R11: the same distance as user × wine (QUIZ-R21), 0...100.
     public static func compatibility(_ a: PalateMap, _ b: PalateMap) -> Int {
@@ -60,6 +62,37 @@ public enum TableMatch {
             }
             .prefix(sharedLimit)
             .map { $0 }
+    }
+
+    /// FRI-R12, R19: the axes where every map is at most `sharedMaxGap` apart, each on the band (`AxisBand`) of the
+    /// table's average. The clearly marked first, what everyone reaches for; then the closest; ties in the canonical
+    /// order.
+    public static func agreements(_ maps: [PalateMap]) -> [AxisAgreement] {
+        guard !maps.isEmpty else { return [] }
+        let found = PalateAxis.allCases.compactMap { axis -> AxisAgreement? in
+            let positions = maps.map { WineRuler.position(of: $0[axis], on: axis) }
+            let gap = (positions.max() ?? 0) - (positions.min() ?? 0)
+            guard gap <= sharedMaxGap + 1e-9 else { return nil }
+            let average = positions.reduce(0, +) / Double(positions.count)
+            return AxisAgreement(axis: axis, band: AxisBand(level: MapReading.level(average)), gap: gap)
+        }
+        return found.enumerated().sorted { lhs, rhs in
+            let (a, b) = (lhs.element, rhs.element)
+            if (a.band == .high) != (b.band == .high) { return a.band == .high }
+            if abs(a.gap - b.gap) > 1e-9 { return a.gap < b.gap }
+            return lhs.offset < rhs.offset
+        }.map(\.element)
+    }
+
+    /// FRI-R12, R19: the axis the table is furthest apart on, when it is further than `sharedMaxGap`; ties in the
+    /// canonical order.
+    public static func widestAxis(_ maps: [PalateMap]) -> PalateAxis? {
+        let gaps = PalateAxis.allCases.map { axis -> (PalateAxis, Double) in
+            let range = range(maps, axis)
+            return (axis, range.upperBound - range.lowerBound)
+        }
+        guard let top = gaps.map(\.1).max(), top > sharedMaxGap + 1e-9 else { return nil }
+        return gaps.first { abs($0.1 - top) <= 1e-9 }?.0
     }
 
     /// FRI-R19: Same, Closest, Some give or Widest, from the gap on the axis.

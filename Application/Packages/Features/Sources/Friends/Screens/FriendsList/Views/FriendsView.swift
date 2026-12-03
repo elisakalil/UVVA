@@ -13,6 +13,10 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     @FocusState private var isSearchFocused: Bool
     @State private var scrolled: CGFloat = 0
     @State private var headerHeight: CGFloat = 0
+    /// The height the page is seen in: the empty call sits in its middle (FRI-R06).
+    @State private var pageHeight: CGFloat = 0
+    /// FRI-R18: where Quick add sat, so the choice's prompt takes exactly its place.
+    @State private var promptSlot = PromptSlot()
     @State private var position = ScrollPosition()
     /// The Cellar's new note, from "Add to cellar" on a wine a friend sent (FRI-R11c), or on a wine for the user and
     /// the friend(s), opened over the friend or the group table.
@@ -41,7 +45,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             if model.isSelecting { selectionBar.transition(.move(edge: .bottom).combined(with: .opacity)) }
         }
         .animation(.easeOut(duration: 0.25), value: model.isSelecting)
-        .animation(.easeOut(duration: 0.2), value: model.isSearching)
+        .animation(.easeOut(duration: 0.2), value: isInSearch)
         .tabBarHidden(model.isSelecting)
         .foregroundStyle(UVVAColor.creamFill)
         // The glass shows the hills it scrolls over.
@@ -63,6 +67,12 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                          onDismiss: viewModel.receivedDismissed) { wine in
             FriendWineView(model: wine, onPrimary: viewModel.addReceivedToCellar, onClose: viewModel.closeReceived)
         }
+        // FRI-R15b: a kept table opened from You › Settings › Tables, read only.
+        .sheet(item: Binding(get: { model.openedSavedTable }, set: { if $0 == nil { viewModel.closeSavedTable() } })) { saved in
+            TableSheet(guests: saved.guests, footer: saved.footer, bottles: saved.bottles, recipes: saved.recipes,
+                       canShare: false, table: TableResourcesUIModel(), dinner: DinnerResourcesUIModel(),
+                       onShare: { _ in })
+        }
         // Over a friend or a group table, the new note opens over them instead.
         .newNoteSheet(Binding(get: { isCovered ? nil : newNote }, set: { newNote = $0 }))
         .fullScreenCover(isPresented: Binding(get: { model.isInviting }, set: { if !$0 { viewModel.closeInvite() } })) {
@@ -76,16 +86,20 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                 header
                 if model.isReady {
                     Group {
-                        if model.isSearching { searchResults } else { list }
+                        if isInSearch { searchContent } else { list }
                     }
-                    .padding(.top, 34)
+                    // The search bar covers the hidden header: the search starts right under it.
+                    .padding(.top, isInSearch ? 0 : 34)
                     .transition(.opacity)
                 }
             }
+            // With no friend yet, the page fills the screen, so the call can sit in its middle (FRI-R06).
+            .frame(minHeight: model.isEmpty && !isInSearch ? max(0, pageHeight - 32) : nil, alignment: .top)
             .padding(.horizontal, 30)
             .padding(.bottom, 32)
             .animation(.easeOut(duration: 0.25), value: model.isReady)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, offset in
             scrolled = offset
         }
@@ -94,40 +108,28 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .scrollEdgeFade(12, throughBottomInset: true)
         .scrollPosition($position)
         .dotsRefreshable { await viewModel.reload() }
-        .onChange(of: model.isSearching) { _, isSearching in
-            if isSearching { position.scrollTo(edge: .top) }
+        .onChange(of: isInSearch) { _, isInSearch in
+            if isInSearch { position.scrollTo(edge: .top) }
         }
     }
 
-    /// "Your Friends" and the table button; with no friend yet, what friends are for (FRI-R06).
+    /// "Your Friends" and the table button, with no line under them, with friends or without (FRI-R04, R06).
     private var header: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top, spacing: 16) {
-                Text(resources.titleText)
-                    .font(UVVAFont.sans(31, .ultraLight))
-                    .tracking(-0.47)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityValue(model.friends.isEmpty ? "" : model.countText)
-                Spacer()
-                searchButton
-                tableButton
-            }
-            if model.isEmpty {
-                Text(resources.emptyBodyText)
-                    .font(UVVAFont.sans(12.5))
-                    .lineSpacing(3)
-                    .opacity(0.76)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: 288, alignment: .leading)
-                    .padding(.horizontal, 4)
-                    .padding(.top, 10)
-            }
+        HStack(alignment: .top, spacing: 16) {
+            Text(resources.titleText)
+                .font(UVVAFont.sans(31, .ultraLight))
+                .tracking(-0.47)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityValue(model.friends.isEmpty ? "" : model.countText)
+            Spacer()
+            searchButton
+            tableButton
         }
         .padding(.top, 36)
         .padding(.bottom, 6)
         // The search bar comes down over the header: the title and its buttons step aside while it is open.
-        .opacity(isSearchFocused || model.isSearching ? 0 : 1)
-        .allowsHitTesting(!(isSearchFocused || model.isSearching))
+        .opacity(isInSearch ? 0 : 1)
+        .allowsHitTesting(!isInSearch)
         .animation(.easeOut(duration: 0.2), value: isSearchFocused)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
     }
@@ -147,25 +149,36 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .padding(.trailing, -10)
     }
 
-    /// The three figures at a table: starts the choice of who comes (FRI-R18), and ends it.
+    /// The three figures at a table: starts the choice of who comes (FRI-R18). While choosing, the figures give way to
+    /// "Cancel", so the way out is plain to see; from the Home, it goes back there (FRI-R20).
     /// Always there, so the tab looks the same from the first friend on; faded and inactive below two friends.
     private var tableButton: some View {
         Button(action: model.isSelecting ? viewModel.cancelSelecting : viewModel.startSelecting) {
             // FRI-R18: sky blue while choosing, like "Pick who’s coming…".
-            UVVAIllustration.table
-                .resizable()
-                .scaledToFit()
-                .frame(height: 20)
-                .padding(.horizontal, 10)
-                .frame(height: 34)
-                .foregroundStyle(model.isSelecting ? UVVAColor.sky : UVVAColor.creamFill)
-                .overlay(RoundedRectangle(cornerRadius: 4)
-                    .strokeBorder(model.isSelecting ? UVVAColor.sky.opacity(0.85) : UVVAColor.creamFill.opacity(0.24),
-                                  lineWidth: 0.5))
-                .opacity(model.isSelecting ? 1 : 0.92)
-                .animation(.easeOut(duration: 0.25), value: model.isSelecting)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+            Group {
+                if model.isSelecting {
+                    Text(resources.cancelText.uppercased())
+                        .font(UVVAFont.sans(10, .semibold))
+                        .tracking(1.5)
+                        .padding(.horizontal, 12)
+                } else {
+                    UVVAIllustration.table
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 20)
+                        .padding(.horizontal, 10)
+                }
+            }
+            .transition(.opacity)
+            .frame(height: 34)
+            .foregroundStyle(model.isSelecting ? UVVAColor.sky : UVVAColor.creamFill)
+            .overlay(RoundedRectangle(cornerRadius: 4)
+                .strokeBorder(model.isSelecting ? UVVAColor.sky.opacity(0.85) : UVVAColor.creamFill.opacity(0.24),
+                              lineWidth: 0.5))
+            .opacity(model.isSelecting ? 1 : 0.92)
+            .animation(.easeOut(duration: 0.25), value: model.isSelecting)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!canUseTable)
@@ -188,35 +201,37 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             .padding(.vertical, 8)
     }
 
+    /// The search is open (FRI-R04a): typing in it, or with something typed.
+    private var isInSearch: Bool { isSearchFocused || model.isSearching }
+
     /// Search fades in after the header scrolls out of view and stays visible while in use.
     private var searchOpacity: Double {
-        if isSearchFocused || model.isSearching { return 1 }
+        if isInSearch { return 1 }
         return min(1, max(0, (scrolled - headerHeight) / 44))
     }
 
     /// Quick add, the requests and the friends (or the invite): shown once there is something real to show.
     private var list: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // FRI-R18: while choosing, what the choice is for, fading in where Quick add or the invite card was.
+            // FRI-R18: while choosing, what the choice is for, fading in where Quick add was.
+            // It is as tall as what it replaces and sits in its middle, so nothing under it moves.
             if model.isSelecting {
+                let slot = model.showsQuickAdd ? promptSlot : PromptSlot()
                 pickPrompt
-                    .padding(.bottom, 26)
+                    .frame(maxWidth: .infinity, minHeight: slot.height, alignment: .leading)
+                    .padding(.top, slot.top)
+                    .padding(.bottom, slot.bottom)
                     .transition(.opacity)
-            // FRI-R07b: nobody to quick add, so an invite in a card in its place, close to the list.
-            } else if model.showsInviteCard {
-                FriendsInviteCard(text: resources.inviteFriendsText) {
-                    Task { await viewModel.addFriends() }
-                }
-                .padding(.top, 20)
-                .padding(.bottom, 14)
-                .transition(.opacity)
-            // FRI-R06: with no friend yet, Quick add shows only when a contact is already on UVVA.
-            } else if !model.isEmpty || hasSuggestions {
+            // FRI-R06, R07b: Quick add shows only with someone to suggest, or to ask for the contacts.
+            } else if model.showsQuickAdd {
                 QuickAddSection(resources: resources, state: model.quickAdd,
                                 onAdd: { id in Task { await viewModel.add(id) } },
                                 onDismiss: { id in perform { await viewModel.dismissSuggestion(id) } },
                                 onAskAccess: { Task { await viewModel.askForContacts() } },
                                 onOpenSettings: openSettings)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                        promptSlot = PromptSlot(height: $0, top: 0, bottom: 34)
+                    }
                     .padding(.bottom, 34)
                     .transition(.opacity)
             }
@@ -230,10 +245,14 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             }
             if model.isEmpty {
                 if !model.isSelecting && !model.pending.isEmpty { pendingFriends }
+                Spacer(minLength: 40)
                 FriendsCompareCall(resources: resources, isDenied: model.quickAdd == .openSettings,
                                    onAdd: { Task { await viewModel.addFriends() } },
                                    onOpenSettings: openSettings)
-                    .padding(.top, 70)
+                Spacer(minLength: 40)
+                // As tall as the header and the space under it, so the call sits in the middle of the screen,
+                // not of what is left under the title.
+                Color.clear.frame(height: headerHeight + 34)
             } else {
                 friends
                 if !model.isSelecting && !model.pending.isEmpty { pendingFriends }
@@ -258,9 +277,25 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     }
 
-    private var hasSuggestions: Bool {
-        if case .suggestions = model.quickAdd { return true }
-        return false
+
+    /// FRI-R04a: the search takes the place of the list. "Add from contacts" comes first, then the friends: all of
+    /// them until something is typed, then those whose name holds it.
+    private var searchContent: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            AddFromContactsRow(text: resources.addFromContactsText, icon: resources.addFromContactsIcon,
+                               action: addFromContacts)
+            if model.isSearching { searchResults } else { friends }
+        }
+    }
+
+    /// The contacts list, as "Invite friends" opens it; with the contacts refused, the Settings instead (FRI-R07a).
+    private func addFromContacts() {
+        isSearchFocused = false
+        if model.quickAdd == .openSettings {
+            openSettings()
+        } else {
+            Task { await viewModel.addFriends() }
+        }
     }
 
     @ViewBuilder private var searchResults: some View {
@@ -413,3 +448,11 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     FriendsView(viewModel: MockFriendsViewModel(empty: true))
 }
 #endif
+
+/// FRI-R18: the place the choice's prompt takes, Quick add's: its height and the space under it. Without Quick add,
+/// the prompt keeps its own height and a gap under it.
+private struct PromptSlot: Equatable {
+    var height: CGFloat = 0
+    var top: CGFloat = 0
+    var bottom: CGFloat = 26
+}

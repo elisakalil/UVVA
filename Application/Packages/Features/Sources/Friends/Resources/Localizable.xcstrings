@@ -17,6 +17,38 @@
         }
       }
     },
+    "%@ call for a wine with %@, and %@, %@ just as you like it, has plenty." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ call for a wine with %2$@, and %3$@, %4$@ just as you like it, has plenty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pedem um vinho com %2$@, e o %3$@, %4$@ como vocês gostam, tem de sobra."
+          }
+        }
+      }
+    },
+    "%@ is %@, just the way you like it, with %@ to go with %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is %2$@, just the way you like it, with %3$@ to go with %4$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %1$@ é %2$@, do jeito que vocês gostam, e tem %3$@ para acompanhar %4$@."
+          }
+        }
+      }
+    },
     "%@ is now your friend." : {
       "localizations" : {
         "pt-BR" : {
@@ -73,6 +105,32 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ não receberá um aviso. Vocês podem se adicionar novamente mais tarde."
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, just as your palates ask, %@ goes beautifully with %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, just as your palates ask, %2$@ goes beautifully with %3$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ como o paladar de vocês pede, o %2$@ combina perfeitamente com %3$@."
           }
         }
       }
@@ -155,18 +213,18 @@
         }
       }
     },
-    "%lld%% of your palate map matches %@" : {
+    "%lld%% match with %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$lld%% of your palate map matches %2$@"
+            "value" : "%1$lld%% match with %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld%% de match entre seu mapa e o de %2$@"
+            "value" : "%1$lld%% de match com %2$@"
           }
         }
       }
@@ -181,12 +239,32 @@
         }
       }
     },
+    "a floral aroma" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um aroma floral"
+          }
+        }
+      }
+    },
     "A table seats you and %lld friends" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma mesa para você e %lld amigos"
+          }
+        }
+      }
+    },
+    "a touch of sweetness" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um toque doce"
           }
         }
       }
@@ -221,12 +299,12 @@
         }
       }
     },
-    "Add the people you drink with. Once they accept, you will see where your palates meet and what to open together." : {
+    "Add from contacts" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione as pessoas com quem você costuma beber. Quando aceitarem, vocês vão descobrir o que têm em comum e qual vinho abrir juntos."
+            "value" : "Adicionar dos contatos"
           }
         }
       }
@@ -307,6 +385,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar"
+          }
+        }
+      }
+    },
+    "balanced" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "equilibrado"
+          }
+        }
+      }
+    },
+    "body" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "corpo"
           }
         }
       }
@@ -501,6 +599,36 @@
         }
       }
     },
+    "dry" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seco"
+          }
+        }
+      }
+    },
+    "Everyone at the table likes %@ and %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos à mesa gostam de %1$@ e de %2$@."
+          }
+        }
+      }
+    },
+    "Everyone at the table likes %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos à mesa gostam de %@."
+          }
+        }
+      }
+    },
     "Everyone reads it the same way." : {
       "localizations" : {
         "pt-BR" : {
@@ -551,12 +679,62 @@
         }
       }
     },
+    "firm" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "firme"
+          }
+        }
+      }
+    },
     "Fish" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peixe"
+          }
+        }
+      }
+    },
+    "floral" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "floral"
+          }
+        }
+      }
+    },
+    "fresh" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fresco"
+          }
+        }
+      }
+    },
+    "fresh acidity" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acidez fresca"
+          }
+        }
+      }
+    },
+    "fruity" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "frutado"
           }
         }
       }
@@ -571,12 +749,32 @@
         }
       }
     },
+    "full-bodied" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "encorpado"
+          }
+        }
+      }
+    },
     "Got it" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entendi"
+          }
+        }
+      }
+    },
+    "Grapes %@ likes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvas que %@ gosta"
           }
         }
       }
@@ -713,16 +911,6 @@
         }
       }
     },
-    "Invite your friends and find out what they like to drink." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Convide seus amigos e descubra o que eles gostam de beber."
-          }
-        }
-      }
-    },
     "Invited" : {
       "localizations" : {
         "pt-BR" : {
@@ -743,16 +931,6 @@
         }
       }
     },
-    "Leans on %@, the strongest reading at the table." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destaca %@, o eixo mais intenso da mesa."
-          }
-        }
-      }
-    },
     "Less %@ than %@." : {
       "localizations" : {
         "en" : {
@@ -765,6 +943,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menos %1$@ do que %2$@."
+          }
+        }
+      }
+    },
+    "light" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leve"
           }
         }
       }
@@ -895,6 +1083,16 @@
         }
       }
     },
+    "No axis lines up between you." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum eixo coincide entre vocês."
+          }
+        }
+      }
+    },
     "No bottle on your phone fits this table yet." : {
       "localizations" : {
         "pt-BR" : {
@@ -951,6 +1149,16 @@
         }
       }
     },
+    "notes of oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notas de madeira"
+          }
+        }
+      }
+    },
     "Nothing lines up across all %lld — the menu is built on compromise." : {
       "localizations" : {
         "pt-BR" : {
@@ -961,12 +1169,22 @@
         }
       }
     },
-    "of your palate map matches %@" : {
+    "oaky" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "de match do seu mapa do paladar com %@"
+            "value" : "amadeirado"
+          }
+        }
+      }
+    },
+    "off-dry" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "levemente doce"
           }
         }
       }
@@ -1171,6 +1389,16 @@
         }
       }
     },
+    "Regions %@ likes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regiões que %@ gosta"
+          }
+        }
+      }
+    },
     "Remove %@?" : {
       "localizations" : {
         "pt-BR" : {
@@ -1201,12 +1429,32 @@
         }
       }
     },
+    "ripe fruit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fruta madura"
+          }
+        }
+      }
+    },
     "Risotto" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Risoto"
+          }
+        }
+      }
+    },
+    "rounded" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "redondo"
           }
         }
       }
@@ -1221,12 +1469,42 @@
         }
       }
     },
+    "Save for later" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar para depois"
+          }
+        }
+      }
+    },
     "Save image" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar imagem"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvo"
+          }
+        }
+      }
+    },
+    "Saved dinners" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jantares salvos"
           }
         }
       }
@@ -1267,6 +1545,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veja quais contatos já usam a UVVA. Os números deles ficam no seu aparelho."
+          }
+        }
+      }
+    },
+    "Selected wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinhos selecionados"
           }
         }
       }
@@ -1351,6 +1639,16 @@
         }
       }
     },
+    "Share" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar"
+          }
+        }
+      }
+    },
     "Share this table" : {
       "localizations" : {
         "pt-BR" : {
@@ -1371,6 +1669,26 @@
         }
       }
     },
+    "smooth" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macio"
+          }
+        }
+      }
+    },
+    "soft" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "suave"
+          }
+        }
+      }
+    },
     "Some give" : {
       "localizations" : {
         "pt-BR" : {
@@ -1387,6 +1705,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aqui, alguém cede um pouco."
+          }
+        }
+      }
+    },
+    "spice" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "especiarias"
+          }
+        }
+      }
+    },
+    "spicy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "especiado"
           }
         }
       }
@@ -1421,6 +1759,26 @@
         }
       }
     },
+    "sweet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doce"
+          }
+        }
+      }
+    },
+    "tannin" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "taninos"
+          }
+        }
+      }
+    },
     "the %lld of you" : {
       "localizations" : {
         "pt-BR" : {
@@ -1447,6 +1805,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vocês %lld costumam beber"
+          }
+        }
+      }
+    },
+    "The biggest difference is in acidity." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está na acidez."
+          }
+        }
+      }
+    },
+    "The biggest difference is in body." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está no corpo."
+          }
+        }
+      }
+    },
+    "The biggest difference is in floral." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está no floral."
+          }
+        }
+      }
+    },
+    "The biggest difference is in fruit." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está na fruta."
+          }
+        }
+      }
+    },
+    "The biggest difference is in oak." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está no carvalho."
+          }
+        }
+      }
+    },
+    "The biggest difference is in spice." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está nas especiarias."
+          }
+        }
+      }
+    },
+    "The biggest difference is in sweetness." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está na doçura."
+          }
+        }
+      }
+    },
+    "The biggest difference is in tannin." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maior diferença está no tanino."
           }
         }
       }
@@ -1501,12 +1939,12 @@
         }
       }
     },
-    "The perfect dinner for" : {
+    "The perfect dinner" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O jantar perfeito para"
+            "value" : "O jantar perfeito"
           }
         }
       }
@@ -1527,16 +1965,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O jantar perfeito para você e %@"
-          }
-        }
-      }
-    },
-    "The perfect table" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A mesa perfeita"
           }
         }
       }
@@ -1701,16 +2129,6 @@
         }
       }
     },
-    "Where your maps meet: %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Onde seus mapas se encontram: %@."
-          }
-        }
-      }
-    },
     "Widest" : {
       "localizations" : {
         "pt-BR" : {
@@ -1751,32 +2169,102 @@
         }
       }
     },
-    "You all want %@ in a glass." : {
+    "You both like %@ and %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todo mundo à mesa aprecia %@ em um vinho."
+            "value" : "Vocês gostam de %1$@ e de %2$@."
           }
         }
       }
     },
-    "You barely overlap — you like different things." : {
+    "You both like %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seus paladares têm pouco em comum e vocês apreciam características diferentes."
+            "value" : "Vocês gostam de %@."
           }
         }
       }
     },
-    "You both want %@ in a glass." : {
+    "You split on acidity: %@ likes %@, and you like %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vocês dois apreciam %@ em um vinho."
+            "value" : "Vocês se dividem na acidez: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on body: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem no corpo: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on floral: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem no floral: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on fruit: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem na fruta: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on oak: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem no carvalho: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on spice: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem nas especiarias: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on sweetness: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem na doçura: %1$@ gosta de %2$@, e você de %3$@."
+          }
+        }
+      }
+    },
+    "You split on tannin: %@ likes %@, and you like %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocês se dividem no tanino: %1$@ gosta de %2$@, e você de %3$@."
           }
         }
       }

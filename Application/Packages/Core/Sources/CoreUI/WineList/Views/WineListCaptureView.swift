@@ -12,7 +12,10 @@ struct WineListCaptureView: View {
     var onCapture: (Data) -> Void
 
     @Environment(\.reservesScanModes) private var reservesScanModes
-    @State private var camera = LabelCamera()
+    @State private var cameraHolder = LabelCameraHolder()
+    private var camera: LabelCamera { cameraHolder.camera }
+    /// The page being read, decoded once.
+    @State private var readingImage: UIImage?
     @State private var isTaking = false
     @State private var picked: PhotosPickerItem?
     @State private var flash = 0.0
@@ -62,6 +65,9 @@ struct WineListCaptureView: View {
         .sensoryFeedback(.success, trigger: model.wineCount) { old, new in new > old }
         .onAppear { camera.start() }
         .onDisappear { camera.stop() }
+        .task(id: model.readingPhoto) {
+            readingImage = if let data = model.readingPhoto { await LabelCamera.decoded(data) } else { nil }
+        }
         .onChange(of: model.isReading) { _, reading in
             guard reading else { return }
             // No stages to follow here: it moves on, slower as it gets close, and the end fills it.
@@ -119,7 +125,7 @@ struct WineListCaptureView: View {
     private var background: some View {
         Color.clear
             .overlay {
-                if let data = model.readingPhoto, let image = UIImage(data: data) {
+                if model.readingPhoto != nil, let image = readingImage {
                     Image(uiImage: image).resizable().scaledToFill()
                 } else if camera.isAvailable {
                     LabelCameraPreview(session: camera.session)

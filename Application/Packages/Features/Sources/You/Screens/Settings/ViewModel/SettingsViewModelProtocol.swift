@@ -15,6 +15,8 @@ public protocol SettingsViewModelProtocol: ObservableObject {
     var reminder: ReminderModel { get }
     associatedtype CertificatesModel: CertificatesViewModelProtocol
     var certificates: CertificatesModel { get }
+    associatedtype TablesModel: TablesViewModelProtocol
+    var tables: TablesModel { get }
     func setMapPublic(_ isPublic: Bool) async
     func signOut() async
     func deleteAccount() async

@@ -18,6 +18,8 @@ public struct FriendsFactory: FriendsFactoryProtocol {
     private let wines: (any WineLookup)?
     /// FRI-R12a: the app's label scanner, which hands over the wine it reads.
     private let makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)?
+    /// FRI-R15a: the model on the phone, which says why each wine of a table goes with its dish.
+    private let explainer: (any PairingExplaining)?
     private let homeCountry: PhoneCountry
     private let now: () -> Date
 
@@ -26,6 +28,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                 social: any SocialService, contacts: any ContactsProviding, cellar: (any CellarRepository)? = nil,
                 sharing: (any WineSharingService)? = nil, wines: (any WineLookup)? = nil,
                 makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
+                explainer: (any PairingExplaining)? = nil,
                 homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), now: @escaping () -> Date = Date.init) {
         self.profiles = profiles
         self.maps = maps
@@ -37,6 +40,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
         self.sharing = sharing
         self.wines = wines
         self.makeWineScan = makeWineScan
+        self.explainer = explainer
         self.homeCountry = homeCountry
         self.now = now
     }
@@ -47,11 +51,13 @@ public struct FriendsFactory: FriendsFactoryProtocol {
     public func makeViewModel(onFriendsChange: @escaping () -> Void = {},
                               onAddFriends: @escaping () -> Void = {},
                               onAddToCellar: @escaping (Wine) -> Void = { _ in },
-                              onHasFriends: @escaping () -> Void = {}) -> FriendsViewModel {
+                              onHasFriends: @escaping () -> Void = {},
+                              onBackToHome: @escaping () -> Void = {}) -> FriendsViewModel {
         let cellarWines = CellarWinesUseCase(cellar: cellar)
         let shareWine = ShareWineUseCase(sharing: sharing, wines: wines)
         let buildTable = BuildTableUseCase(catalog: catalog, now: now)
         let lastTable = LastTableUseCase(friends: friends)
+        let savedTables = SavedTablesUseCase(friends: friends)
         let remove = RemoveFriendUseCase(social: social, friends: friends)
         return FriendsViewModel(
             loadUser: LoadUserUseCase(profiles: profiles, maps: maps),
@@ -66,8 +72,10 @@ public struct FriendsFactory: FriendsFactoryProtocol {
             shareWine: shareWine,
             cellarWines: cellarWines,
             pendingInvites: PendingInvitesUseCase(friends: friends, social: social, homeCountry: homeCountry),
+            savedTables: savedTables,
             makeProfile: { friend, user, setsTable, owner in
                 FriendProfileViewModel(friend: friend, user: user, setsTable: setsTable, buildTable: buildTable,
+                                       explainer: explainer, savedTables: savedTables,
                                        lastTable: lastTable, removeFriend: remove, shareWine: shareWine,
                                        makeWineScan: makeWineScan, cellarWines: cellarWines,
                                        onAddToCellar: onAddToCellar,
@@ -75,7 +83,9 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                                        onClose: { [weak owner] in owner?.closeFriend() })
             },
             makeGroupTable: { members, user, owner in
-                GroupTableViewModel(friends: members, user: user, buildTable: buildTable, lastTable: lastTable,
+                GroupTableViewModel(friends: members, user: user, buildTable: buildTable, explainer: explainer,
+                                    savedTables: savedTables,
+                                    lastTable: lastTable,
                                     shareWine: shareWine, makeWineScan: makeWineScan, cellarWines: cellarWines,
                                     onAddToCellar: onAddToCellar,
                                     onClose: { [weak owner] in owner?.closeGroupTable() })
@@ -84,6 +94,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
             onFriendsChange: onFriendsChange,
             onAddFriends: onAddFriends,
             onAddToCellar: onAddToCellar,
-            onHasFriends: onHasFriends)
+            onHasFriends: onHasFriends,
+            onBackToHome: onBackToHome)
     }
 }

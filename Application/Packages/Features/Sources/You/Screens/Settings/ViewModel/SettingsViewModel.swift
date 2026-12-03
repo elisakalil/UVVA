@@ -11,6 +11,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
     public let editPhoto: EditPhotoViewModel
     public let reminder: ReminderViewModel
     public let certificates: CertificatesViewModel
+    public let tables: TablesViewModel
 
     private let onProfileSaved: (Profile) -> Void
     private let readModel: () -> YouContentModel
@@ -26,7 +27,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
          setMapPublicUseCase: any SetMapPublicUseCaseProtocol,
          signOutUseCase: any SignOutUseCaseProtocol, deleteAccountUseCase: any DeleteAccountUseCaseProtocol,
          editName: EditNameViewModel, editPhone: EditPhoneViewModel, editPhoto: EditPhotoViewModel,
-         reminder: ReminderViewModel, certificates: CertificatesViewModel) {
+         reminder: ReminderViewModel, certificates: CertificatesViewModel, tables: TablesViewModel) {
         self.readModel = readModel
         self.onProfileSaved = onProfileSaved
         self.coordinator = coordinator
@@ -38,6 +39,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
         self.editPhoto = editPhoto
         self.reminder = reminder
         self.certificates = certificates
+        self.tables = tables
         uiModel = SettingsPresentationBuilder().build(from: readModel())
 
     }
@@ -50,6 +52,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
         presentation.deleteFailed = uiModel.deleteFailed
         uiModel = presentation
         certificates.present(model)
+        tables.present(model)
     }
 
     public func setMapPublic(_ isPublic: Bool) async {

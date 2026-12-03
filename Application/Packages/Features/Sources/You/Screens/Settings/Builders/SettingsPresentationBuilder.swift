@@ -14,9 +14,10 @@ struct SettingsPresentationBuilder {
             photo: profile?.photo,
             reminder: reminder?.time ?? String(localized: "Set a time", bundle: .module),
             mapVisibility: isPublic ? String(localized: "Public", bundle: .module) : String(localized: "Friends", bundle: .module),
-            tables: "0",
+            tables: "\(content.savedTables.count)",
             certificates: "\(certificates.count)",
             canOpenCertificates: !certificates.isEmpty,
+            canOpenTables: !content.savedTables.isEmpty,
             mapIsPublic: isPublic,
             mapPublicNote: isPublic
                 ? String(localized: "Anyone with your link can see your palate map.", bundle: .module)

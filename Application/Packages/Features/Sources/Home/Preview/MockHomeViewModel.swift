@@ -22,7 +22,7 @@ final class MockHomeViewModel: HomeViewModelProtocol {
     func openLearn(_ kind: CourseKind) {}
     func scan() {}
     func openFriends() {}
-    func openFriendTable(_ id: String) {}
+    func openFriendMatch(_ id: String) {}
     func openMapHistory() {}
     func addToCellar(_ wine: Wine) async {
         uiModel.cellarWineKeys.insert(wine.id)

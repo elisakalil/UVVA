@@ -29,7 +29,15 @@ struct RootTabView: View {
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: coordinator.selectedTab)
-        .onPreferenceChange(TabBarHiddenKey.self) { isTabBarHidden = $0 }
+        .onPreferenceChange(TabBarHiddenKey.self) { hidden in
+            // Friends slides the bar out and back while choosing who comes. When the bar comes back because another
+            // tab took the screen (Cancel on a choice opened from the Home, FRI-R20), it is simply there: animated,
+            // it would drag the incoming tab's cards in from the side.
+            let staysInTab = coordinator.selectedTab == .friends
+            var transaction = Transaction(animation: staysInTab ? .easeOut(duration: 0.25) : nil)
+            transaction.disablesAnimations = !staysInTab
+            withTransaction(transaction) { isTabBarHidden = hidden }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !isKeyboardUp && !isTabBarHidden {
                 withUnreadNotifications { unread in
@@ -40,7 +48,6 @@ struct RootTabView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .animation(.easeOut(duration: 0.25), value: isTabBarHidden)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
             isKeyboardUp = true
         }

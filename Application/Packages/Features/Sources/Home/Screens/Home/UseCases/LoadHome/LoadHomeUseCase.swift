@@ -25,8 +25,6 @@ struct LoadHomeUseCase: LoadHomeUseCaseProtocol {
             lessonCatalog += try await courses.courses(kind)
         }
         let snapshot = try await learning.snapshot(for: lessonCatalog)
-        // HOME-R06: a failed read leaves the regions off the map rather than the whole Home unread.
-        let certificates = (try? await learning.activity())?.certificates ?? []
         let progress = snapshot.lessons
         let startedCourses = lessonCatalog.filter { course in
             let module = snapshot.modules[course.id]
@@ -41,7 +39,7 @@ struct LoadHomeUseCase: LoadHomeUseCaseProtocol {
                 courses: startedCourses, lastRating: palate.lastRating, ratedVerdicts: palate.ratedVerdicts,
                 cellarWineKeys: palate.cellarWineKeys, catalog: wines,
                 notifications: [], lessonCatalog: lessonCatalog, modules: snapshot.modules, lessonProgress: progress,
-                tasted: palate.tasted, certificates: certificates
+                tasted: palate.tasted
             ),
             inviteLink: profile?.inviteLink
         )

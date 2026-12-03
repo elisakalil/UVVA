@@ -9,6 +9,8 @@ public struct ActionButton: View {
     var style: Style
     var isEnabled: Bool
     var action: () -> Void
+    /// How the button lights up or dims when it is enabled or disabled.
+    var enablingAnimation = Animation.easeOut(duration: 0.2)
 
     @Environment(\.isEnabled) private var environmentEnabled
 
@@ -43,7 +45,14 @@ public struct ActionButton: View {
         .buttonStyle(.plain)
         .disabled(!isEnabled)
         .opacity(style == .outline && !enabled ? 0.4 : 1)
-        .animation(.easeOut(duration: 0.2), value: enabled)
+        .animation(enablingAnimation, value: enabled)
+    }
+
+    /// The button lighting up or dimming with `animation`, as with what enables it (the grape curtain leaving).
+    public func enablingAnimation(_ animation: Animation) -> ActionButton {
+        var button = self
+        button.enablingAnimation = animation
+        return button
     }
 
     private var foreground: Color {

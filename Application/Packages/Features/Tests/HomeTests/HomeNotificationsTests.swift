@@ -151,7 +151,7 @@ struct HomeNotificationsViewModelTests {
             rankWinesUseCase: WineRankingSpy(), addWineToCellarUseCase: NoCellarAction(),
             loadNotificationsUseCase: spy,
             coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in },
-                                         onOpenFriendTable: { opened("table-\($0)") },
+                                         onOpenFriendMatch: { opened("match-\($0)") },
                                          onOpenFriend: { opened("friend-\($0)") },
                                          onOpenFriendRequests: { opened("requests") }),
             now: { [now] in now }, calendar: .current)

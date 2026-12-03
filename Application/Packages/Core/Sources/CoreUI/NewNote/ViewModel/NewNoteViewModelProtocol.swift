@@ -11,6 +11,9 @@ public protocol NewNoteViewModelProtocol: ObservableObject {
     /// `reading`, the same photo at full size, is what the label is read from, when there is one. `scan` is the back
     /// label as the camera read it while moving over it, when it did.
     func capture(_ photo: Data, reading: Data?, scan: LabelScan?) async
+    /// The back label's lines the scan is sure of so far, as the camera reads them (CELLAR-R17); an empty list starts
+    /// a new scan. Once the label says what the reading needs, `uiModel.isScanCovered`.
+    func scanned(_ lines: [LabelLine])
     func tryAgain()
     func fillInByHand()
     func updateManual(_ field: NewNoteField, text: String)
@@ -39,7 +42,9 @@ public protocol NewNoteViewModelProtocol: ObservableObject {
     func validateChip(_ typed: String, for field: NewNoteChipField) async -> ChipWordResult
     func addChip(_ value: String, to field: NewNoteChipField)
     func setIntensity(_ value: Double, for axis: PalateAxis)
-    /// "Save note".
+    /// "Is it the same wine?" on a wine the Cellar has in another vintage (CELLAR-R13d): yes opens the saved note.
+    func answerSameWine(_ isSame: Bool) async
+    /// "Add to cellar", or "Save to cellar" on a saved note being edited.
     func save() async
 }
 

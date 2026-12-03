@@ -22,14 +22,16 @@ struct YouViewModelTests {
     private func make(profiles: ProfilesSpy? = nil, social: SocialSpy = SocialSpy(), reminders: RemindersSpy = RemindersSpy(),
                       history: [MapChange]? = nil, learning: LearningStub = LearningStub(),
                       actions: Actions = Actions(), courses: CoursesStub = CoursesStub(),
-                      cellar: CellarStub = CellarStub()) async -> YouViewModel {
+                      cellar: CellarStub = CellarStub(), saved: [SavedTable] = []) async -> YouViewModel {
         let viewModel = YouFactory(profiles: profiles ?? ProfilesSpy(elisa), maps: MapsStub(history: history ?? [quiz]),
                                      catalog: CatalogStub(), courses: courses, learning: learning, social: social,
-                                     reminders: reminders, scheduler: reminders, cellar: cellar)
+                                     reminders: reminders, scheduler: reminders, cellar: cellar,
+                                     friends: SavedTablesStub(saved: saved))
             .makeViewModel(coordinator: YouCoordinator(
                                      onRedoMap: { actions.log.append("redo") }, onOpenLearn: { actions.log.append("learn") },
                                      onOpenCourse: { actions.log.append("course \($0)") },
                                      onOpenCertificate: { actions.log.append("certificate \($0)") },
+                                     onOpenTable: { actions.log.append("table \($0)") },
                                      onSignOut: { actions.log.append("signOut") },
                                      onAccountDeleted: { actions.log.append("deleted") }))
         await viewModel.load()
@@ -112,6 +114,31 @@ struct YouViewModelTests {
         let viewModel = await make(learning: LearningStub(earned: [Certificate(courseID: "grape-tannat", date: day)]))
         #expect(viewModel.settings.uiModel.certificates == "1")
         #expect(viewModel.settings.uiModel.canOpenCertificates)
+    }
+
+    // MARK: FRI-R15b · Tables
+
+    @Test func FRI_R15b_noTableSaved_theRowOpensNothing() async {
+        let settings = await make().settings.uiModel
+        #expect(settings.tables == "0")
+        #expect(!settings.canOpenTables)
+    }
+
+    @Test func FRI_R15b_tablesSaved_theRowCountsThem_andEachOpensOverFriends() async {
+        let course = SavedTable.Course(wineID: "white", courseText: "Starter", wineName: "Alvarinho",
+                                       producer: "Soalheiro", why: "", grapes: [], region: "", dish: "Grilled sardines",
+                                       dishWhy: "", servesText: "", ingredients: [], steps: [])
+        let saved = [SavedTable(id: "t1", friendIDs: ["marina"], guests: "You & Marina", friendNames: ["Marina"],
+                                footer: "", courses: [course])]
+        let actions = Actions()
+        let viewModel = await make(actions: actions, saved: saved)
+        #expect(viewModel.settings.uiModel.tables == "1")
+        #expect(viewModel.settings.uiModel.canOpenTables)
+        let row = viewModel.settings.tables.uiModel.rows.first
+        #expect(row?.card.guests == "You & Marina")
+        #expect(row?.card.courses.map(\.wineText) == ["Alvarinho"])
+        viewModel.settings.tables.open("t1")
+        #expect(actions.log == ["table t1"])
     }
 
     @Test func YOU_R25_aCertificate_opensItsShare() async {

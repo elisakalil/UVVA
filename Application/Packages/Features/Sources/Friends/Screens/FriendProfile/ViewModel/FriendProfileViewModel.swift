@@ -4,7 +4,7 @@ import CoreUI
 import Foundation
 import OSLog
 
-/// A friend (FRIENDS.md §5): Map and Compatibility, with the table for two set from the foot of Compatibility, in its
+/// A friend (FRIENDS.md §5): Compatibility and Map, with the table for two set from the foot of Compatibility, in its
 /// own sheet (FRI-R15a). Setting it keeps it as the last table (FRI-R17).
 @MainActor
 public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
@@ -20,6 +20,13 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private var preferences = DinnerPreferences() { didSet { refresh() } }
     private var builtFor = DinnerPreferences() { didSet { refresh() } }
     private var bottles: [TableBottle]? { didSet { refresh() } }
+    /// FRI-R15a: why each bottle goes with its dish, as the model on the phone wrote it.
+    private var written: [String: String] = [:] { didSet { refresh() } }
+    /// FRI-R15b: the table shown, once kept with "Save for later".
+    private var savedTable: SavedTable? { didSet { refresh() } }
+    /// FRI-R15b: every kept table, and the one open read only.
+    private var kept: [SavedTable] = [] { didSet { refresh() } }
+    private var openedSavedID: String? { didSet { refresh() } }
     private var giftWines: [Wine]? { didSet { refresh() } }
     private var isConfirmingRemoval = false { didSet { refresh() } }
     private var isSharing = false { didSet { refresh() } }
@@ -46,6 +53,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private let friend: Friend
     private let user: FriendsUser
     private let buildTable: any BuildTableUseCaseProtocol
+    private let explainer: (any PairingExplaining)?
+    private let savedTables: (any SavedTablesUseCaseProtocol)?
     private let lastTable: any LastTableUseCaseProtocol
     private let removeFriend: any RemoveFriendUseCaseProtocol
     private let shareWine: any ShareWineUseCaseProtocol
@@ -58,8 +67,10 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private let logger = Logger(subsystem: "app.uvva", category: "friends")
 
     /// `setsTable`: opened as the last table (HOME-R11), on Compatibility with the dinner already set.
-    init(friend: Friend, user: FriendsUser, tab: FriendProfileTab = .map, setsTable: Bool = false,
-         buildTable: any BuildTableUseCaseProtocol, lastTable: any LastTableUseCaseProtocol,
+    init(friend: Friend, user: FriendsUser, tab: FriendProfileTab = .compatibility, setsTable: Bool = false,
+         buildTable: any BuildTableUseCaseProtocol,
+         explainer: (any PairingExplaining)? = nil,
+         savedTables: (any SavedTablesUseCaseProtocol)? = nil, lastTable: any LastTableUseCaseProtocol,
          removeFriend: any RemoveFriendUseCaseProtocol,
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
@@ -74,6 +85,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         // Opened as the last table: its sheet opens over Compatibility.
         isTableOpen = setsTable
         self.buildTable = buildTable
+        self.explainer = explainer
+        self.savedTables = savedTables
         self.lastTable = lastTable
         self.removeFriend = removeFriend
         self.shareWine = shareWine
@@ -90,6 +103,7 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
 
     public func load() async {
         if isTableSet { await lastTable.save([friend.id]) }
+        if let savedTables { kept = await savedTables.load() }
         if giftWines == nil {
             do {
                 giftWines = try await buildTable.wines(for: friend.map, limit: Self.giftLimit)
@@ -135,6 +149,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private func buildBottles() async {
         let choice = preferences
         bottles = nil
+        written = [:]
+        savedTable = nil
         do {
             bottles = try await buildTable.execute(maps: [user.map, friend.map], preferences: choice)
         } catch {
@@ -142,7 +158,59 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
             bottles = []
         }
         builtFor = choice
+        await explain(bottles, maps: [user.map, friend.map])
     }
+
+    /// FRI-R15a: the model on the phone puts why each wine was picked in words of its own. The app's own sentence
+    /// shows until it has, and stays where it can't.
+    private func explain(_ built: [TableBottle]?, maps: [PalateMap]) async {
+        guard let explainer, let built, !built.isEmpty else { return }
+        let briefs = TableBottlesBuilder(resources: uiModel.resources.table).briefs(built, maps: maps)
+        let sentences = await explainer.explain(briefs)
+        // The table was built again while the model wrote: these sentences are for the one before.
+        guard bottles == built else { return }
+        var written = self.written
+        for (bottle, sentence) in zip(built, sentences) {
+            if let sentence { written[TableBottlesBuilder.key(bottle)] = sentence }
+        }
+        self.written = written
+        await saveAgainIfKept()
+    }
+
+    // MARK: FRI-R15b · Save for later
+
+    /// Keeps the table as it is shown: its bottles with why each was picked, and how to make each dish.
+    public func saveTable() async {
+        guard let savedTables, let table = tableToSave(id: savedTable?.id, savedAt: savedTable?.savedAt) else { return }
+        guard await savedTables.save(table) else { return }
+        savedTable = table
+        afterSaving()
+    }
+
+    /// The model on the phone wrote why the bottles were picked after the table was kept: the kept one says it too.
+    private func saveAgainIfKept() async {
+        guard let savedTables, let kept = savedTable,
+              let table = tableToSave(id: kept.id, savedAt: kept.savedAt), table != kept else { return }
+        if await savedTables.save(table) { savedTable = table; afterSaving() }
+    }
+
+    private func tableToSave(id: String?, savedAt: Date?) -> SavedTable? {
+        guard let bottles = uiModel.bottles, let recipes = uiModel.recipes, !bottles.isEmpty else { return nil }
+        var table = SavedTableBuilder.table(friends: [friend], guests: uiModel.guestsText,
+                                            footer: uiModel.resources.menuFooterText, bottles: bottles, recipes: recipes)
+        if let id { table.id = id }
+        if let savedAt { table.savedAt = savedAt }
+        return table
+    }
+
+    private func afterSaving() {
+        guard let savedTable else { return }
+        kept = [savedTable] + kept.filter { $0.id != savedTable.id }
+    }
+
+    public func openSavedTable(_ id: String) { openedSavedID = id }
+
+    public func closeSavedTable() { openedSavedID = nil }
 
     // MARK: FRI-R11a · Friend Wine
 
@@ -244,7 +312,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private func refresh() {
         var model = uiModel
         let builder = FriendProfilePresentationBuilder(friend: friend, userMap: user.map, userName: user.firstName,
-                                                       bottles: bottles, giftWines: giftWines, resources: model.resources)
+                                                       bottles: bottles, written: written, giftWines: giftWines,
+                                                       resources: model.resources)
         builder.build(into: &model)
         model.friendWine = openedWine.flatMap { opened in
             wine(opened).map { wine in
@@ -257,6 +326,10 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         model.canScan = makeWineScan != nil
         model.tab = tab
         model.isTableOpen = isTableOpen
+        model.isTableSaved = savedTable != nil
+        model.savedTables = kept.filter { $0.friendIDs == [friend.id] }
+            .map { SavedTableRowUIModel(id: $0.id, card: SavedTableBuilder.card($0)) }
+        model.openedSavedTable = openedSavedID.flatMap { id in kept.first { $0.id == id } }.map(SavedTableBuilder.sheet)
         model.dinner = builder.dinner(preferences, now: Date(), isStale: isTableSet && preferences != builtFor)
         model.isConfirmingRemoval = isConfirmingRemoval
         model.isSharing = isSharing && model.share != nil

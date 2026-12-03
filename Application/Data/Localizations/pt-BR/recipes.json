@@ -17,7 +17,7 @@
         },
         {
           "name": "cebola roxa",
-          "note": "cortada em fatias bem finas"
+          "note": "em fatias bem finas"
         },
         {
           "name": "limão-taiti",
@@ -49,26 +49,26 @@
     {
       "id": "beetroot-tartare-with-hazelnuts-and-sour-cherries",
       "title": "Tartare de beterraba com avelãs e cerejas ácidas",
-      "why": "As cerejas ácidas puxam-o para uma beterraba suculenta, vermelha brilhante; terrosa e avelã torrada sentam-se bem com tanino leve.",
+      "why": "As cerejas ácidas combinam com um tinto suculento e fresco. O sabor terroso da beterraba e as avelãs torradas vão bem com taninos leves.",
       "twist": {
         "ingredient": "cerejas ácidas secas"
       },
       "ingredients": [
         {
           "name": "beterraba",
-          "note": "cerca de 4 médios, despeled"
+          "note": "cerca de 4 beterrabas médias, com casca"
         },
         {
           "name": "cerejas ácidas secas",
-          "note": "picado finamente"
+          "note": "bem picadas"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "alcaparras",
-          "note": "picado"
+          "note": "picadas"
         },
         {
           "name": "vinagre de Jerez"
@@ -81,23 +81,23 @@
         },
         {
           "name": "tomilho",
-          "note": "deixa apenas"
+          "note": "só as folhas"
         },
         {
           "name": "avelãs",
-          "note": "tostado e grosso modo picado"
+          "note": "torradas e picadas grosseiramente"
         },
         {
           "name": "pão de fermentação natural",
-          "note": "tostado"
+          "note": "torrado"
         }
       ],
       "steps": [
-        "Enrole a beterraba em folha e assado a 200 °C durante cerca de 1 hora, até que uma faca deslize facilmente.",
+        "Embrulhe as beterrabas em papel-alumínio e asse a 200 °C por cerca de 1 hora, até que uma faca entre com facilidade.",
         "Deixe a beterraba esfriar, retire a casca esfregando e corte em cubos de 5 mm.",
-        "Bata o vinagre de Jerez, mostarda de Dijon e azeite, depois dobrar na beterraba, echalota, alcaparras, cerejas ácidas e tomilho. Sazonar com sal.",
-        "Descanse por 10 minutos para que as cerejas caiam no molho.",
-        "Pressione em anéis em placas, top com as avelãs e sirva com o azedo tostado."
+        "Bata o vinagre de Jerez, a mostarda de Dijon e o azeite. Misture com a beterraba, a chalota, as alcaparras, as cerejas ácidas secas e o tomilho. Tempere com sal.",
+        "Deixe descansar por 10 minutos para que as cerejas absorvam o molho.",
+        "Molde o tartare nos pratos com a ajuda de aros. Cubra com as avelãs e sirva com o pão de fermentação natural torrado."
       ]
     },
     {
@@ -110,7 +110,7 @@
       "ingredients": [
         {
           "name": "cenouras",
-          "note": "raladas grosso"
+          "note": "no ralo grosso"
         },
         {
           "name": "laranja",
@@ -157,14 +157,14 @@
       "ingredients": [
         {
           "name": "aspargos verdes",
-          "note": "pontas lenhosas rasgadas"
+          "note": "sem as pontas fibrosas"
         },
         {
           "name": "ovos"
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "salsa",
@@ -176,7 +176,7 @@
         },
         {
           "name": "pimenta branca",
-          "note": "recém molhado"
+          "note": "moída na hora"
         },
         {
           "name": "azeite de oliva"
@@ -204,7 +204,7 @@
       "ingredients": [
         {
           "name": "alhos-porós",
-          "note": "esbelto, cortado e lavado"
+          "note": "finos, limpos e lavados"
         },
         {
           "name": "verjus"
@@ -213,15 +213,15 @@
           "name": "mostarda de Dijon"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "azeite de oliva"
         },
         {
           "name": "ovos",
-          "note": "Hard-boiled"
+          "note": "cozidos com a gema firme"
         },
         {
           "name": "alcaparras"
@@ -234,7 +234,7 @@
       "steps": [
         "Cozinhe os alhos-porós inteiros em água salgada por 12–15 minutos, até que uma faca não encontre resistência.",
         "Escorra os alhos-porós e pressione suavemente em uma toalha limpa para remover a água.",
-        "Whisk the verjus, Dijon mostarda e echalota, em seguida, bate no azeite. Sazonação.",
+        "Bata o verjus com a mostarda de Dijon e a chalota. Incorpore o azeite aos poucos, sem parar de bater. Tempere a gosto.",
         "Dividir os alhos-porós no comprimento e colher o molho sobre eles enquanto ainda quente.",
         "Rale os ovos sobre a parte superior e termine com os alcaparras e cebola."
       ]
@@ -249,11 +249,11 @@
       "ingredients": [
         {
           "name": "vieiras",
-          "note": "ovo removido, seco patted"
+          "note": "sem as ovas, secas com papel-toalha"
         },
         {
           "name": "aipo-rábano",
-          "note": "descascado e dados"
+          "note": "sem casca, em cubos"
         },
         {
           "name": "leite"
@@ -263,11 +263,11 @@
         },
         {
           "name": "maçã verde",
-          "note": "corte em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "lúcia-lima"
@@ -279,8 +279,8 @@
       "steps": [
         "Aqueça o azeite com as folhas de verbena de limão a 60 °C, em seguida, deixe o calor fora por 20 minutos e estire.",
         "Cozinhe o aipo-rábano no leite com uma pizca de sal por cerca de 20 minutos, até que seja macio, depois misturar com a manteiga até que seja suave.",
-        "Jogue a maçã verde com metade do suco de limão-taiti.",
-        "Seque as vieiras em uma panela muito quente com um pouco de óleo, 90 segundos por lado, e termine com o resto do suco de limão-taiti.",
+        "Misture a maçã verde com metade do suco de limão-taiti.",
+        "Sele as vieiras em uma frigideira bem quente com um pouco de óleo por 90 segundos de cada lado. Finalize com o restante do suco de limão-taiti.",
         "Coloque a purê em placas, adicionar as vieiras e maçã e lixar com o óleo de verbena."
       ]
     },
@@ -294,11 +294,11 @@
       "ingredients": [
         {
           "name": "lombo de bacalhau",
-          "note": "4 porções, pele ligada"
+          "note": "em 4 porções, com pele"
         },
         {
           "name": "couve-flor",
-          "note": "cortado em flores"
+          "note": "em floretes"
         },
         {
           "name": "manteiga"
@@ -312,14 +312,14 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "azeite de oliva"
         }
       ],
       "steps": [
-        "Jogue a couve-flor no azeite e sal e assado a 220 °C por 20 a 25 minutos, até que esteja bem colorido.",
+        "Tempere a couve-flor com azeite e sal e asse a 220 °C por 20–25 minutos, até dourar bem.",
         "Estacione o bacalhau e assado lado da pele para cima ao lado durante os últimos 10–12 minutos.",
         "Cozinhe a manteiga em uma panela pequena até que espume e cheire a noz, adicione o sarraço torrado por 1 minuto, depois tire o fogo e bata no missô branco e suco de limão.",
         "Coloque a couve-flor e o bacalhau e colher sobre a manteiga dourada miso com o seu sarrazão crocante."
@@ -335,19 +335,19 @@
       "ingredients": [
         {
           "name": "tamboril",
-          "note": "recortado, em 4 peças"
+          "note": "limpo e cortado em 4 pedaços"
         },
         {
           "name": "funcho",
-          "note": "cortado em cunhas, frondes mantidos"
+          "note": "em gomos, com as folhas reservadas"
         },
         {
           "name": "laranja",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "açafrão",
-          "note": "embebido em água morna de 2 cbsp"
+          "note": "de molho em 2 colheres de sopa de água morna"
         },
         {
           "name": "vinho branco seco"
@@ -361,10 +361,10 @@
         }
       ],
       "steps": [
-        "Jogue o funcho com alho, azeite e sal e assado a 200 °C durante 15 minutos.",
+        "Misture o funcho com o alho, o azeite e o sal e asse a 200 °C por 15 minutos.",
         "Despeje o vinho branco, suco de laranja e água de açafrão sobre o funcho.",
-        "Sazonar o tamboril, adicione-o ao prato e assado por 12–15 minutos mais, até que apenas firme.",
-        "Coloque o suco da panela sobre o peixe e termine com o zest laranja e frondas de funcho."
+        "Tempere o tamboril, coloque-o na assadeira e asse por mais 12–15 minutos, até ficar firme.",
+        "Regue o peixe com o caldo da assadeira e finalize com as raspas de laranja e as folhas de funcho."
       ]
     },
     {
@@ -377,11 +377,11 @@
       "ingredients": [
         {
           "name": "robalo",
-          "note": "muito fresca, esfolada, em dados de 1,5 cm"
+          "note": "bem fresco, sem pele, em cubos de 1,5 cm"
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "maracujá",
@@ -389,11 +389,11 @@
         },
         {
           "name": "pimenta vermelha",
-          "note": "semeada, finamente picada"
+          "note": "sem sementes e bem picada"
         },
         {
           "name": "cebola roxa",
-          "note": "muito finamente cortado"
+          "note": "em fatias bem finas"
         },
         {
           "name": "folhas de coentro"
@@ -404,9 +404,9 @@
         }
       ],
       "steps": [
-        "Esfrie o baixo-mar e uma tigela por 10 minutos.",
+        "Leve o robalo e uma tigela à geladeira por 10 minutos.",
         "Misture o suco de limão-taiti, polpa de maracujá e pimenta vermelha com uma boa pitada de sal.",
-        "Despeje sobre o peixe, jogue e saia por 4–5 minutos, até que as bordas fiquem opacas.",
+        "Despeje sobre o peixe, misture e deixe descansar por 4–5 minutos, até as bordas ficarem opacas.",
         "Coloque em tigelas refrigeradas com o suco e topo com a cebola roxa, folhas de coentro e pimenta-rosa em grãos."
       ]
     },
@@ -446,7 +446,7 @@
           "note": "ralado"
         },
         {
-          "name": "mostarda Dijon"
+          "name": "mostarda de Dijon"
         },
         {
           "name": "pimenta-do-reino"
@@ -477,7 +477,7 @@
         },
         {
           "name": "tutano",
-          "note": "Ossos cortados em canoa"
+          "note": "ossos cortados ao meio no sentido do comprimento"
         },
         {
           "name": "manteiga",
@@ -488,8 +488,8 @@
           "note": "triturado"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "salsa",
@@ -497,7 +497,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "rachadura grossa"
+          "note": "quebrada grosseiramente"
         },
         {
           "name": "sal em flocos"
@@ -505,9 +505,9 @@
       ],
       "steps": [
         "Asse a tutano a 220 °C durante 15 minutos, depois tirar a medula e deixá-la esfriar.",
-        "Master a medula com a manteiga, bagas de zimbro, echalota e salsa e esfriar.",
-        "Sazonar os bifes com pimenta-do-reino e grelha em fogo alto, 4–5 minutos por lado para médio-raro.",
-        "Descanse por 8 minutos, em seguida, corte e top com colheres de manteiga de medula e sal em flocos."
+        "Master a medula com a manteiga, bagas de zimbro, chalota e salsa e esfriar.",
+        "Tempere os bifes com pimenta-do-reino e grelhe em fogo alto por 4–5 minutos de cada lado para deixá-los ao ponto para malpassados.",
+        "Deixe a carne descansar por 8 minutos. Fatie e finalize com colheradas de manteiga de tutano e sal em flocos."
       ]
     },
     {
@@ -524,7 +524,7 @@
         },
         {
           "name": "pastinacas",
-          "note": "triturado longitudinalmente"
+          "note": "em quatro partes no sentido do comprimento"
         },
         {
           "name": "amoras"
@@ -539,8 +539,8 @@
           "name": "anis-estrelado"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "manteiga"
@@ -551,9 +551,9 @@
       ],
       "steps": [
         "Asse os pastinacas com o azeite de oliva e sal a 200 °C durante 30 minutos.",
-        "Refogue a echalota em metade da manteiga, junte o vinho tinto e o anis-estrelado e reduza à metade.",
+        "Refogue a chalota em metade da manteiga, junte o vinho tinto e o anis-estrelado e reduza à metade.",
         "Adicione o caldo de carne e reduza até xarope, em seguida, remova o anis-estrelado e adicione os moras por 1 minuto.",
-        "Sazonar o veado e a seca no resto da manteiga por 3 minutos por lado, depois assar por 6 minutos.",
+        "Tempere o lombo de veado e sele no restante da manteiga por 3 minutos de cada lado. Depois, asse por 6 minutos.",
         "Descanse por 5 minutos, corte e sirva com os pastinacas e o molho de morango."
       ]
     },
@@ -567,15 +567,15 @@
       "ingredients": [
         {
           "name": "coxas de frango",
-          "note": "osso dentro, pele ligada"
+          "note": "com osso e pele"
         },
         {
           "name": "uvas tintas",
-          "note": "em pequenos grupos"
+          "note": "em cachinhos"
         },
         {
           "name": "cebola",
-          "note": "vermelho, em cunhas"
+          "note": "roxa, em gomos"
         },
         {
           "name": "mel"
@@ -589,7 +589,7 @@
         },
         {
           "name": "alho",
-          "note": "despelado, esmagado"
+          "note": "com casca, levemente amassado"
         },
         {
           "name": "tomilho"
@@ -600,9 +600,9 @@
       ],
       "steps": [
         "Aqueça o mel com a lavanda seca, depois mexa o vinagre de vinho tinto.",
-        "Sazonar as coxas de frango e colocá-las no lado da pele numa bandeja com a cebola, o alho e o tomilho. Drizzle com o azeite.",
+        "Tempere as coxas de frango e coloque-as com a pele para cima em uma assadeira com a cebola, o alho e o tomilho. Regue com azeite.",
         "Asse a 210 °C durante 20 minutos.",
-        "Adicione as uvas vermelhas, escove tudo com o mel de lavanda e assado por mais 15 a 20 minutos, até que a pele esteja frita.",
+        "Acrescente as uvas vermelhas, pincele tudo com o mel de lavanda e asse por mais 15–20 minutos, até a pele ficar crocante.",
         "Cubra os sucos da panela antes de servir."
       ]
     },
@@ -616,15 +616,15 @@
       "ingredients": [
         {
           "name": "peitos de pato",
-          "note": "grande, pontuação da pele"
+          "note": "grandes, com cortes superficiais na pele"
         },
         {
           "name": "chicória roxa",
-          "note": "triturado"
+          "note": "em quatro partes"
         },
         {
           "name": "cerejas ácidas",
-          "note": "picados, frescos ou congelados"
+          "note": "sem caroço, frescas ou congeladas"
         },
         {
           "name": "vinho tinto"
@@ -634,21 +634,21 @@
         },
         {
           "name": "pimenta-de-Sichuan em grãos",
-          "note": "tostado e molhado"
+          "note": "tostados e moídos"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "manteiga"
         }
       ],
       "steps": [
-        "Sazonar os peitos de pato e colocar o lado da pele em uma panela fria. Cozinhar em fogo médio por 10–12 minutos para tornar a gordura.",
+        "Tempere os peitos de pato e coloque-os em uma frigideira fria com a pele para baixo. Cozinhe em fogo médio por 10–12 minutos para derreter a gordura.",
         "Vire e cozinhe por mais 3 minutos, depois descanse por 8 minutos.",
         "Secar a chicória roxa cortada em um pouco de gordura de pato até que seja caramelizada.",
-        "Na mesma panela, amolecer o echalota, adicionar o vinho tinto, as cerejas ácidas e o mel e ferver por 5 minutos. Mexer a manteiga e as pimentas Sichuan.",
+        "Na mesma panela, amolecer o chalota, adicionar o vinho tinto, as cerejas ácidas e o mel e ferver por 5 minutos. Mexer a manteiga e as pimentas Sichuan.",
         "Corte o pato e sirva com a chicória e o molho de cereja."
       ]
     },
@@ -666,11 +666,11 @@
         },
         {
           "name": "figos secos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "azeitonas pretas",
-          "note": "pitted"
+          "note": "sem caroço"
         },
         {
           "name": "cebola",
@@ -740,8 +740,8 @@
         }
       ],
       "steps": [
-        "Salte as beringelas por 20 minutos, seque e frite em lotes no azeite até dourado em ambos os lados.",
-        "Cozinhe a passata com o alho, orégano seco e metade do manjericão por 15 minutos. Sazonação.",
+        "Salgue as berinjelas e deixe descansar por 20 minutos. Seque-as e frite em porções no azeite até dourar dos dois lados.",
+        "Cozinhe a passata com o alho, o orégano seco e metade do manjericão em fogo baixo por 15 minutos. Tempere a gosto.",
         "Molho de camada, melgueiras, scamorza e parmesão defumados em um prato de cozimento, terminando com molho e parmesão.",
         "Cozinhe a 190 °C durante 30–35 minutos, até que borbulhe e dorme.",
         "Descanse por 15 minutos e sirva com o resto do manjericão."
@@ -769,15 +769,15 @@
         },
         {
           "name": "cebola",
-          "note": "finamente dados"
+          "note": "em cubos pequenos"
         },
         {
           "name": "cenouras",
-          "note": "finamente dados"
+          "note": "em cubos pequenos"
         },
         {
           "name": "aipo",
-          "note": "finamente dados"
+          "note": "em cubos pequenos"
         },
         {
           "name": "extrato de tomate"
@@ -800,7 +800,7 @@
         },
         {
           "name": "polenta",
-          "note": "culinária rápida"
+          "note": "de cozimento rápido"
         }
       ],
       "steps": [
@@ -808,7 +808,7 @@
         "Adicione os cogumelos de castanha e cozinhe até dourado, em seguida, mexa a extrato de tomate por 1 minuto.",
         "Junte o vinho tinto, os porcini picados e a água em que ficaram de molho, deixando o sedimento para trás. Acrescente as lentilhas, os cravos e as folhas de louro.",
         "Cozinhe durante 30–35 minutos, adicionando água conforme necessário, até que as lentilhas estejam tenras. Remova os dentes e a baía.",
-        "Cozinhe a polenta de acordo com o pacote, colher o ragù no topo e terminar com o raspas laranja."
+        "Prepare a polenta conforme as instruções da embalagem, sirva com o ragu por cima e finalize com raspas de laranja."
       ]
     },
     {
@@ -821,7 +821,7 @@
       "ingredients": [
         {
           "name": "polenta",
-          "note": "culinária rápida"
+          "note": "de cozimento rápido"
         },
         {
           "name": "água"
@@ -835,7 +835,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "só zest"
+          "note": "só as raspas da casca"
         },
         {
           "name": "sal em flocos"
@@ -851,9 +851,9 @@
       "steps": [
         "Traga a água para ferver com sal, bata na polenta e cozinhe por 5 minutos, agitando.",
         "Bata no parmesano e manteiga, espalhe 2 cm de espessura em uma bandeja forrada e esfrie até firme, pelo menos 1 hora.",
-        "Esfregue o zest de limão no pólen de sal e funcho escamosos.",
+        "Esfregue as raspas de limão no sal em flocos e no pólen de funcho.",
         "Corte a polenta em fichas grossas e frite no óleo de girassol a 180 °C até que seja crocante e dourado.",
-        "Escorra e jogue de uma vez com o sal de limão."
+        "Escorra e misture imediatamente com o sal de limão."
       ]
     },
     {
@@ -866,7 +866,7 @@
       "ingredients": [
         {
           "name": "truta defumada",
-          "note": "pele removida, em flocos"
+          "note": "sem pele, desfiada em lascas"
         },
         {
           "name": "creme fraiche"
@@ -881,7 +881,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "endro",
@@ -901,7 +901,7 @@
       ],
       "steps": [
         "Bata a manteiga e creme fresca até que seja suave.",
-        "Dobre a truta defumada, raiz-forte, raspas de limão e suco, e metade do endume. Estacione com pimenta-do-reino.",
+        "Incorpore delicadamente a truta defumada, a raiz-forte, as raspas e o suco de limão e metade do endro. Tempere com pimenta-do-reino.",
         "Acalme-se por 30 minutos para ficar firme.",
         "Espalhe espessamente sobre o pão de centeio e topo com os alcaparras, cebola e o resto do engelo."
       ]
@@ -962,7 +962,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "rachadura grossa"
+          "note": "quebrada grosseiramente"
         }
       ],
       "steps": [
@@ -981,25 +981,25 @@
       "ingredients": [
         {
           "name": "damascos",
-          "note": "metade e pedrado"
+          "note": "cortados ao meio e sem caroço"
         },
         {
           "name": "massa folhada",
-          "note": "manteiga completa, laminado 3 mm de espessura"
+          "note": "feita com manteiga, aberta com 3 mm de espessura"
         },
         {
           "name": "açúcar refinado"
         },
         {
           "name": "manteiga",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "açafrão"
         },
         {
           "name": "fava de baunilha",
-          "note": "sementes raspadas"
+          "note": "use as sementes raspadas da fava"
         },
         {
           "name": "creme fraiche",
@@ -1009,7 +1009,7 @@
       "steps": [
         "Derreta o açúcar da rosca em uma panela à prova de forno de 24 cm para um caramelo âmbar profundo, depois bate na manteiga, açafrão e baunilha.",
         "Embalar os damascos cortados bem no caramelo e cozinhar por 5 minutos.",
-        "Coloque o bolo sobre a parte superior, enfie nas bordas e pique algumas vezes.",
+        "Cubra com a massa folhada, dobre as bordas para dentro e fure a massa em alguns pontos.",
         "Cozinhe a 200 °C durante 25–30 minutos, até que o pastel esteja dourado.",
         "Descanse por 5 minutos, vire para fora em um prato e sirva quente com a crema fresca."
       ]
@@ -1040,11 +1040,11 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "moída fina"
+          "note": "moagem fina"
         },
         {
           "name": "figos frescos",
-          "note": "cortados em quatro"
+          "note": "em quatro partes"
         },
         {
           "name": "sal marinho"
@@ -1081,7 +1081,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "amêndoas moídas"
@@ -1091,14 +1091,14 @@
         },
         {
           "name": "manteiga",
-          "note": "frio, dados"
+          "note": "gelada, em cubos"
         },
         {
           "name": "iogurte grego"
         }
       ],
       "steps": [
-        "Esfregue a manteiga na farinha de trigo, amêndoas moídas e 1 cbsp do açúcar, espalhe em uma bandeja e assine a 180 °C durante 12–15 minutos, até dourado.",
+        "Misture a manteiga com a farinha de trigo, as amêndoas moídas e 1 colher de sopa do açúcar, esfregando com as pontas dos dedos. Espalhe em uma assadeira e asse a 180 °C por 12–15 minutos, até dourar.",
         "Traga a água, o resto do açúcar refinado, o cordial da flor de sabugueiro e suco de limão para um cozinheiro suave.",
         "Cozinhe os pêssegos brancos em fogo baixo por 8–10 minutos, virando-os até ficarem macios. Retire a pele.",
         "Reduza o líquido de caça furtiva pela metade e deixá-lo esfriar.",
@@ -1115,7 +1115,7 @@
       "ingredients": [
         {
           "name": "abacaxi",
-          "note": "descascado, coreado, em cunhas espessas"
+          "note": "sem casca e sem miolo, em fatias grossas"
         },
         {
           "name": "açúcar mascavo claro"
@@ -1126,7 +1126,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "gengibre fresco",
@@ -1157,18 +1157,18 @@
       "ingredients": [
         {
           "name": "filés de cavala",
-          "note": "ossos de pin"
+          "note": "sem espinhas"
         },
         {
           "name": "ruibarbo",
-          "note": "em batons de 3 cm"
+          "note": "em palitos de 3 cm"
         },
         {
           "name": "açúcar refinado"
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "pimenta-rosa em grãos",
@@ -1183,7 +1183,7 @@
         }
       ],
       "steps": [
-        "Jogue a ruibarba com o açúcar de caster e suco de limão e assado a 200 °C durante 8 minutos, até que fique macio.",
+        "Misture o ruibarbo com o açúcar refinado e o suco de limão. Asse a 200 °C por 8 minutos, até ficar macio.",
         "Escova os filés de cavala com azeite, sazona e grelha o lado da pele por 4–5 minutos, até que a pele se blisters.",
         "Sirva a saca com o ruibarbe e seus sucos, espalhados com as pimentas rosas e aneto."
       ]
@@ -1198,11 +1198,11 @@
       "ingredients": [
         {
           "name": "carne de caranguejo",
-          "note": "carne branca, colhida"
+          "note": "carne branca, sem pedaços de casca"
         },
         {
           "name": "toranja",
-          "note": "segmentado"
+          "note": "em gomos sem membrana"
         },
         {
           "name": "estragão",
@@ -1213,7 +1213,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "minialface-romana",
@@ -1225,7 +1225,7 @@
         }
       ],
       "steps": [
-        "Dobre a carne de caranguejo com a mayonesa, suco de limão e metade do estragão. Temporada.",
+        "Misture delicadamente a carne de caranguejo com a maionese, o suco de limão e metade do estragão. Tempere a gosto.",
         "Arranje as pequenas folhas de alface em pratos e colher o caranguejo neles.",
         "Adicione os segmentos de toranja e termine com o estragão e a cebolinha restantes."
       ]
@@ -1240,19 +1240,19 @@
       "ingredients": [
         {
           "name": "dourada",
-          "note": "cerca de 600 g, escalado e eviscerado"
+          "note": "cerca de 600 g, sem escamas e eviscerado"
         },
         {
           "name": "gengibre fresco",
-          "note": "cortado em fósforos finos"
+          "note": "em palitos bem finos"
         },
         {
           "name": "folhas de lima makrut",
-          "note": "triturado finamente"
+          "note": "em tiras finas"
         },
         {
           "name": "cebolinhas",
-          "note": "triturado finamente"
+          "note": "em tiras finas"
         },
         {
           "name": "shoyu claro"
@@ -1262,7 +1262,7 @@
         }
       ],
       "steps": [
-        "Marcar o bream marinho, coisas com metade do gengibre e as folhas de lima de kaffir e vapor por 10–12 minutos.",
+        "Faça cortes superficiais na dourada, recheie com metade do gengibre e as folhas de lima makrut e cozinhe no vapor por 10–12 minutos.",
         "Transferir para um prato, derramar sobre o shoyu claro e topo com o resto do gengibre e as cebolas da primavera.",
         "Aqueça o óleo de girassol até fumar e ponha-o sobre os peixes para que os aromáticos deslumbrem."
       ]
@@ -1277,11 +1277,11 @@
       "ingredients": [
         {
           "name": "camarões grandes",
-          "note": "descascado e desventurado"
+          "note": "sem casca e sem a tripa dorsal"
         },
         {
           "name": "manga verde",
-          "note": "cortado em fósforos finos"
+          "note": "em palitos bem finos"
         },
         {
           "name": "pimenta vermelha",
@@ -1292,7 +1292,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "açúcar de palma",
@@ -1300,7 +1300,7 @@
         },
         {
           "name": "hortelã",
-          "note": "folhas colhidas"
+          "note": "só as folhas"
         },
         {
           "name": "folhas de coentro"
@@ -1313,7 +1313,7 @@
       "steps": [
         "Cozinhe em fogo baixo os camarões reis em água salgada fria por 2 minutos e esfrie.",
         "Dissolver o açúcar de palma no suco de limão-taiti e molho de peixe, em seguida, mexer no pimenta vermelha.",
-        "Jogue os camarões e o manga verde com as folhas de molho, hortelã e coentro.",
+        "Misture os camarões e a manga verde com o molho e as folhas de hortelã e de coentro.",
         "Pile em placas e disperse com os amendoins assados."
       ]
     },
@@ -1327,7 +1327,7 @@
       "ingredients": [
         {
           "name": "salmão defumado a quente",
-          "note": "descamados"
+          "note": "em lascas"
         },
         {
           "name": "pepino",
@@ -1354,14 +1354,14 @@
         }
       ],
       "steps": [
-        "Jogue o pepino com o vinagre de arroz, açúcar de caster e uma pitada de sal e deixe por 15 minutos.",
+        "Misture o pepino com o vinagre de arroz, o açúcar refinado e uma pitada de sal. Deixe descansar por 15 minutos.",
         "Mexa o yuzu kosho na crema fraiche.",
         "Espalhe o pão de centeio com o creme kosho do yuzu, tope com o pepino drenado e salmão defumado a quente e termine com aneto."
       ]
     },
     {
       "id": "grilled-sardines-with-tomato-oregano-and-lemon",
-      "title": "Sardinhas grelhadas com tomate, origano e limão",
+      "title": "Sardinhas grelhadas com tomate, orégano e limão",
       "why": "As sardinhas oleosas e o tomate precisam de um branco fresco e suculento com muita acidez.",
       "twist": {
         "ingredient": "orégano seco"
@@ -1369,7 +1369,7 @@
       "ingredients": [
         {
           "name": "sardinhas",
-          "note": "eviscerado e escalado"
+          "note": "sem escamas e eviscerado"
         },
         {
           "name": "tomates",
@@ -1384,7 +1384,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "azeite de oliva"
@@ -1395,13 +1395,13 @@
       ],
       "steps": [
         "Esfregue as sardinhas com azeite de oliva e sal em flocos e grelha em fogo alto por 2–3 minutos por lado.",
-        "Jogue os tomates e a cebola roxa com o resto do azeite e o origano seco.",
+        "Misture os tomates e a cebola roxa com o restante do azeite e o orégano seco.",
         "Sirva as sardinhas na salada de tomate com cunhas de limão."
       ]
     },
     {
       "id": "hake-with-clams-green-sauce-and-espelette-pepper",
-      "title": "Merluza com amêijoas, molho verde e pimenta de Espelette",
+      "title": "Merluza com vôngoles, molho verde e pimenta de Espelette",
       "why": "Salsa, alho e moluscos salgados combinam com um branco fresco e frutado da costa atlântica.",
       "twist": {
         "ingredient": "pimenta de Espelette"
@@ -1409,10 +1409,10 @@
       "ingredients": [
         {
           "name": "merluza",
-          "note": "4 filés de espessura"
+          "note": "4 filés grossos"
         },
         {
-          "name": "amêijoas",
+          "name": "vôngoles",
           "note": "limpos"
         },
         {
@@ -1437,7 +1437,7 @@
         }
       ],
       "steps": [
-        "Frite suavemente o alho no azeite em uma panela larga sem colorir, depois mexa a farinha lisa.",
+        "Frite suavemente o alho no azeite em uma panela larga sem colorir, depois mexa a farinha de trigo.",
         "Adicione o vinho branco seco e sazona a merluça, depois coloque-o no lado da pele da panela e cozinhe por 4 minutos, agitando a panela.",
         "Adicione os moluscos, cubra e cozinhe por 3–4 minutos até que eles abram.",
         "Vire a merluça, mexa o salsa e agite até que o molho fique verde e sedoso. Poeira com a pimenta."
@@ -1464,14 +1464,14 @@
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "azeite de oliva"
         },
         {
           "name": "folhas de shiso",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "sal em flocos"
@@ -1501,7 +1501,7 @@
         },
         {
           "name": "abobrinha",
-          "note": "cortado em bastões"
+          "note": "em palitos"
         },
         {
           "name": "farinha de trigo"
@@ -1515,7 +1515,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "sal em flocos"
@@ -1523,14 +1523,14 @@
       ],
       "steps": [
         "Aqueça o óleo de girassol para 180 °C.",
-        "Jogue os calamares, camarãos-reis, abobrinha e folhas de salvia na farinha sazonada e sacudir o excesso.",
+        "Passe a lula, os camarões grandes, a abobrinha e as folhas de sálvia na farinha de trigo temperada. Sacuda para retirar o excesso.",
         "Fritar em pequenos lotes por 1–2 minutos, até que o ouro nítido e pálido.",
         "Escorra, pulverize com sal em flocos e sirva de uma vez com cunhas de limão."
       ]
     },
     {
       "id": "oysters-with-shallot-and-champagne-vinegar-mignonette",
-      "title": "Ostras com mignonette de echalota e vinagre de Champagne",
+      "title": "Ostras com mignonette de chalota e vinagre de Champagne",
       "why": "Ostras de brinquedo e vinagre afiado querem um espumante seco com muita acidez.",
       "twist": {
         "ingredient": "vinagre de champanhe"
@@ -1538,26 +1538,26 @@
       "ingredients": [
         {
           "name": "ostras",
-          "note": "Fresamente encoberto"
+          "note": "abertas na hora"
         },
         {
-          "name": "echalota",
-          "note": "muito finamente dados"
+          "name": "chalota",
+          "note": "em cubos bem pequenos"
         },
         {
           "name": "vinagre de champanhe"
         },
         {
           "name": "pimenta-do-reino",
-          "note": "quebrado"
+          "note": "em grãos quebrados"
         },
         {
           "name": "limão-siciliano",
-          "note": "em cunhas"
+          "note": "em gomos"
         }
       ],
       "steps": [
-        "Misture o echalota, vinagre de champanhe e pimenta-do-reino e deixe por 10 minutos.",
+        "Misture o chalota, vinagre de champanhe e pimenta-do-reino e deixe por 10 minutos.",
         "Defina as ostras no gelo esmagado.",
         "Coloque um pouco de mignonette sobre cada ostras e sirva com cunhas de limão."
       ]
@@ -1572,7 +1572,7 @@
       "ingredients": [
         {
           "name": "camarões grandes",
-          "note": "descascado, caudas em"
+          "note": "sem casca, com a cauda"
         },
         {
           "name": "farinha de trigo"
@@ -1593,7 +1593,7 @@
         }
       ],
       "steps": [
-        "Esfregue o zest de yuzu no sal em flocos.",
+        "Esfregue o raspas de yuzu no sal em flocos.",
         "Bata a farinha de trigo e a água espumosa brevemente em uma massa grumosa.",
         "Mergulhe os camarões reis e frite no óleo de girassol a 180 °C durante 2 minutos.",
         "Escorra e sirva com o sal de yuzu."
@@ -1609,7 +1609,7 @@
       "ingredients": [
         {
           "name": "lagosta",
-          "note": "cozido, metade do comprimento"
+          "note": "cozida e cortada ao meio no sentido do comprimento"
         },
         {
           "name": "manteiga",
@@ -1621,11 +1621,11 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "batatas",
-          "note": "batatas novas"
+          "note": "batatas pequenas"
         },
         {
           "name": "alho",
@@ -1653,18 +1653,18 @@
         },
         {
           "name": "alhos-porós",
-          "note": "metade do comprimento"
+          "note": "ao meio no sentido do comprimento"
         },
         {
           "name": "sal defumado"
         },
         {
           "name": "manteiga",
-          "note": "frio, dados"
+          "note": "gelada, em cubos"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "vinho branco seco"
@@ -1675,7 +1675,7 @@
       ],
       "steps": [
         "Carregue os alhos-porós cortados em uma grelha quente, em seguida, espreme-os com um toque de água até que estejam macios e sazonados com o sal defumado.",
-        "Reduza o echalota, vinho branco seco e vinagre de vinho branco para 2 colheres de sopa, em seguida, bate na manteiga pedaço por pedaço.",
+        "Reduza o chalota, vinho branco seco e vinagre de vinho branco para 2 colheres de sopa, em seguida, bate na manteiga pedaço por pedaço.",
         "Cozinhe em fogo baixo o rolo em água salgada mal cozida por 6–7 minutos.",
         "Sirva o turbote nos alhos-porós com o berre blanc."
       ]
@@ -1749,14 +1749,14 @@
           "name": "tomilho"
         },
         {
-          "name": "echalota",
-          "note": "dados"
+          "name": "chalota",
+          "note": "em cubos"
         }
       ],
       "steps": [
-        "Fritar os cogumelos de castanha na metade da manteiga com o echalota e tomilho até dourado.",
+        "Fritar os cogumelos de castanha na metade da manteiga com o chalota e tomilho até dourado.",
         "Adicione o estoque de galinha reduzido e cozinhe leve por 3 minutos.",
-        "Seque o brilho no resto da manteiga por 2–3 minutos por lado.",
+        "Sele o rodovalho no restante da manteiga por 2–3 minutos de cada lado.",
         "Sirva o peixe nos cogumelos e colher sobre o jus."
       ]
     },
@@ -1770,7 +1770,7 @@
       "ingredients": [
         {
           "name": "haddock defumado",
-          "note": "não teñido"
+          "note": "sem corante"
         },
         {
           "name": "alhos-porós",
@@ -1835,13 +1835,13 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         }
       ],
       "steps": [
         "Cozinhe as lentilhas de puy por 20 minutos até terno e temporada.",
         "Blitz o salsa, alcaparras, anchovas, suco de limão e azeite de oliva em uma salsa verde.",
-        "Enrole cada porção de bacalhau em pick e assado a 200 °C durante 12 minutos.",
+        "Envolva cada porção de bacalhau em uma fatia de speck e asse a 200 °C por 12 minutos.",
         "Sirva nas lentilhas com a salsa verde."
       ]
     },
@@ -1875,12 +1875,12 @@
           "name": "creme de leite fresco"
         },
         {
-          "name": "echalota",
-          "note": "dados"
+          "name": "chalota",
+          "note": "em cubos"
         }
       ],
       "steps": [
-        "Suave o echalota e o funcho, adicione o vinho branco seco e os mexilhões, cubra e cozinhe até que abram. Coloque e mantenha o licor.",
+        "Suave o chalota e o funcho, adicione o vinho branco seco e os mexilhões, cubra e cozinhe até que abram. Coloque e mantenha o licor.",
         "Adicione o açafrão e creme de leite fresco ao licor e reduza um pouco.",
         "Poche o alabote no molho por 6–7 minutos.",
         "Volte os mexilhões para aquecer e servir."
@@ -1896,18 +1896,18 @@
       "ingredients": [
         {
           "name": "filés de salmão",
-          "note": "pele ligada"
+          "note": "com pele"
         },
         {
           "name": "azedinha",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "creme de leite fresco"
         },
         {
-          "name": "echalota",
-          "note": "dados"
+          "name": "chalota",
+          "note": "em cubos"
         },
         {
           "name": "vinho branco seco"
@@ -1917,9 +1917,9 @@
         }
       ],
       "steps": [
-        "Mantenha o echalota na manteiga, adicione o vinho branco seco e reduza a metade.",
+        "Mantenha o chalota na manteiga, adicione o vinho branco seco e reduza a metade.",
         "Adicione o creme de leite fresco, acalme por 2 minutos e mexa no soro até que ele murcha.",
-        "Seque os filés de salmão para baixo por 5 minutos, em seguida, vire por 1 minuto.",
+        "Sele os filés de salmão com a pele para baixo por 5 minutos. Vire e sele por mais 1 minuto.",
         "Coloque o molho de azedinha em pratos e coloque o salmão no topo."
       ]
     },
@@ -1940,7 +1940,7 @@
         },
         {
           "name": "capim-limão",
-          "note": "hematomas"
+          "note": "levemente amassado"
         },
         {
           "name": "gengibre fresco",
@@ -1951,7 +1951,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "folhas de coentro"
@@ -1987,7 +1987,7 @@
         },
         {
           "name": "limão em conserva",
-          "note": "Corda cortada finamente"
+          "note": "só a casca, bem picada"
         },
         {
           "name": "alho",
@@ -2032,14 +2032,14 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "salsa"
         }
       ],
       "steps": [
-        "Sazonar a solda e fritar em metade da manteiga por 2 minutos por lado. Mantenha-se aquecido.",
+        "Tempere a solha e frite na metade da manteiga por 2 minutos de cada lado. Mantenha o peixe aquecido.",
         "Adicione o resto da manteiga à panela e deixe-a espumar, em seguida, adicione os camarões marrons, alcaparras e maça molhada.",
         "Adicione o suco de limão e salsa e colher sobre o peixe."
       ]
@@ -2060,8 +2060,8 @@
           "name": "vinho branco seco"
         },
         {
-          "name": "echalota",
-          "note": "dados"
+          "name": "chalota",
+          "note": "em cubos"
         },
         {
           "name": "alho",
@@ -2079,7 +2079,7 @@
         }
       ],
       "steps": [
-        "Mantenha o echalota e o alho na manteiga em uma panela grande.",
+        "Mantenha o chalota e o alho na manteiga em uma panela grande.",
         "Adicione os mexilhões e o vinho branco seco, cubra e cozinhe por 4–5 minutos, tremendo, até abrir.",
         "Adicione as folhas de aipo e sirva com o pão de fermentação natural para os sucos."
       ]
@@ -2094,7 +2094,7 @@
       "ingredients": [
         {
           "name": "linguado",
-          "note": "descascado"
+          "note": "sem pele"
         },
         {
           "name": "farinha de trigo"
@@ -2104,14 +2104,14 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "beldroega-do-mar"
         },
         {
           "name": "tomilho-limão",
-          "note": "folhas colhidas"
+          "note": "só as folhas"
         },
         {
           "name": "salsa"
@@ -2154,7 +2154,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "em cunhas"
+          "note": "em gomos"
         }
       ],
       "steps": [
@@ -2173,7 +2173,7 @@
       "ingredients": [
         {
           "name": "filés de truta",
-          "note": "pele ligada"
+          "note": "com pele"
         },
         {
           "name": "amêndoas laminadas"
@@ -2187,7 +2187,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "batatas",
@@ -2220,7 +2220,7 @@
         },
         {
           "name": "cenouras",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "endro",
@@ -2243,7 +2243,7 @@
       "steps": [
         "Cozinhe em fogo baixo as lentilhas de Puy, a cenoura e as sementes de alcarávia por 20 minutos. Escorra e tempere com o vinagre de vinho branco.",
         "Adicione a enseta na creme fraîche.",
-        "Frite o lado da pele do pique-percha na manteiga até fritar.",
+        "Frite o lúcio-perca na manteiga com a pele para baixo até ficar crocante.",
         "Sirva nas lentilhas com uma colher cheia de creme de engelo."
       ]
     },
@@ -2267,7 +2267,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "manjericão tailandês"
@@ -2293,15 +2293,15 @@
       "ingredients": [
         {
           "name": "lombo de bacalhau",
-          "note": "escalonado e descamado"
+          "note": "cozido em fogo baixo e separado em lascas"
         },
         {
           "name": "batatas",
-          "note": "fervido e purê"
+          "note": "cozidas e amassadas"
         },
         {
           "name": "aipo-rábano",
-          "note": "corte em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "maionese"
@@ -2322,7 +2322,7 @@
       "steps": [
         "Misture o bacalhau, batatas e salsa, sazona e forma em 8 bolos. Revestimento no pano.",
         "Fritar no óleo de girassol por 3 minutos por lado, até dourado.",
-        "Jogue o aipo-rábano com a maionese e o pó de curry e sirva ao lado."
+        "Misture o aipo-rábano com a maionese e o curry em pó. Sirva como acompanhamento."
       ]
     },
     {
@@ -2335,7 +2335,7 @@
       "ingredients": [
         {
           "name": "camarões grandes",
-          "note": "shell activado"
+          "note": "com casca"
         },
         {
           "name": "pimentões vermelhos assados"
@@ -2427,7 +2427,7 @@
       "ingredients": [
         {
           "name": "filés de salmão",
-          "note": "grau sashimi, finamente dados"
+          "note": "próprio para sashimi, em cubos pequenos"
         },
         {
           "name": "rabanete-melancia",
@@ -2435,14 +2435,14 @@
         },
         {
           "name": "folhas de shiso",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "shoyu claro"
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "óleo de gergelim"
@@ -2463,7 +2463,7 @@
       "ingredients": [
         {
           "name": "lulas",
-          "note": "limpos, marcados"
+          "note": "limpas, com cortes superficiais"
         },
         {
           "name": "azeitonas pretas",
@@ -2471,11 +2471,11 @@
         },
         {
           "name": "laranja",
-          "note": "segmentado"
+          "note": "em gomos sem membrana"
         },
         {
           "name": "funcho",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "azeite de oliva"
@@ -2485,7 +2485,7 @@
         }
       ],
       "steps": [
-        "Jogue o funcho com os segmentos de laranja, azeitonas pretas e metade do azeite.",
+        "Misture o funcho com os gomos de laranja, as azeitonas pretas e metade do azeite.",
         "Repare o calamar em uma plancha muito quente por 1–2 minutos por lado.",
         "Corte e sirva na salada com salsa."
       ]
@@ -2504,7 +2504,7 @@
         },
         {
           "name": "tomates-cereja",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "levístico",
@@ -2521,8 +2521,8 @@
         }
       ],
       "steps": [
-        "Jogue os tomates de cereja com os alcaparras, vinagre de vinho tinto, metade do azeite e o amor.",
-        "Esfregue os bifes de atum com óleo e sear por 1 minuto por lado para que o centro permaneça rosado.",
+        "Misture os tomates-cereja com as alcaparras, o vinagre de vinho tinto, metade do azeite e o levístico.",
+        "Unte os bifes de atum com óleo e sele por 1 minuto de cada lado para manter o centro rosado.",
         "Corte e servir nos tomates."
       ]
     },
@@ -2539,7 +2539,7 @@
         },
         {
           "name": "beterraba",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "raiz-forte"
@@ -2619,21 +2619,21 @@
           "name": "vinho tinto"
         },
         {
-          "name": "echalota",
-          "note": "dados"
+          "name": "chalota",
+          "note": "em cubos"
         },
         {
           "name": "manteiga",
-          "note": "frio, dados"
+          "note": "gelada, em cubos"
         },
         {
           "name": "tomilho"
         }
       ],
       "steps": [
-        "Reduza o vinho tinto com o echalota e tomilho para cerca de 3 colheres de sopa, em seguida, bate em dois terços da manteiga.",
+        "Reduza o vinho tinto com o chalota e tomilho para cerca de 3 colheres de sopa, em seguida, bate em dois terços da manteiga.",
         "Frite os cogumelos de castanha no resto da manteiga.",
-        "Seque os filés de salmão no lado da pele por 5 minutos, vire por 1 minuto e sirva com os cogumelos e molho."
+        "Sele os filés de salmão com a pele para baixo por 5 minutos. Vire, sele por mais 1 minuto e sirva com os cogumelos e o molho."
       ]
     },
     {
@@ -2702,7 +2702,7 @@
       ],
       "steps": [
         "Cozinhe as lentilhas verdes de Puy por 20 minutos, adicione o vinho tinto e reduza até absorver.",
-        "Coloque a savia e bagas de zimbro no tamboril, envolva o prosciutto e sear no azeite de oliva.",
+        "Disponha a sálvia e as bagas de zimbro sobre o tamboril, envolva o peixe no presunto cru e sele no azeite.",
         "Asse a 200 °C durante 12–15 minutos, descansar e cortar. Servir nas lentilhas."
       ]
     },
@@ -2719,11 +2719,11 @@
         },
         {
           "name": "berinjelas",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "aipo",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "tomates",
@@ -2747,8 +2747,8 @@
       ],
       "steps": [
         "Frite as beringelas no azeite de oliva até dourado. Adicione o aipo, tomates, passas e alcaparras e cozinhe a leve durante 15 minutos.",
-        "Mexa o vinagre de vinho tinto e o açúcar de caster e cozinhe por mais 2 minutos.",
-        "Sear os bifes de atum por 1 minuto por lado e servir no caponata."
+        "Mexa o vinagre de vinho tinto e o açúcar refinado e cozinhe por mais 2 minutos.",
+        "Sele os bifes de atum por 1 minuto de cada lado e sirva sobre a caponata."
       ]
     },
     {
@@ -2761,19 +2761,19 @@
       "ingredients": [
         {
           "name": "lagosta",
-          "note": "cozido, carne removida"
+          "note": "cozida, com a carne retirada da casca"
         },
         {
           "name": "manga",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "abacate",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "folhas de coentro"
@@ -2784,7 +2784,7 @@
       ],
       "steps": [
         "Corte a carne de lagosta.",
-        "Jogue o manga, abacate, suco de limão-taiti e azeite e sazonação.",
+        "Misture a manga, o abacate, o suco de limão-taiti e o azeite. Tempere a gosto.",
         "Topo com as folhas de lagosta e coriandre."
       ]
     },
@@ -2801,7 +2801,7 @@
         },
         {
           "name": "couve-flor",
-          "note": "em flores"
+          "note": "em floretes"
         },
         {
           "name": "leite"
@@ -2883,7 +2883,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "folhas de coentro"
@@ -2911,7 +2911,7 @@
       "ingredients": [
         {
           "name": "lagostins",
-          "note": "metade do comprimento"
+          "note": "ao meio no sentido do comprimento"
         },
         {
           "name": "manteiga"
@@ -2939,7 +2939,7 @@
       "ingredients": [
         {
           "name": "filés de truta",
-          "note": "descascado"
+          "note": "sem pele"
         },
         {
           "name": "açúcar refinado"
@@ -2949,11 +2949,11 @@
         },
         {
           "name": "maçã verde",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "pepino",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "xarope de flor de sabugueiro"
@@ -2964,7 +2964,7 @@
       ],
       "steps": [
         "Cubra os filés de truta no açúcar e sal marinho por 2 horas, em seguida, enxague e seque.",
-        "Jogue a maçã verde e o pepino com a flor de sabugueiro cordial.",
+        "Misture a maçã verde e o pepino com o xarope de flor de sabugueiro.",
         "Corte a truta finamente e servir com a maçã e pepino e enaneto."
       ]
     },
@@ -2996,19 +2996,19 @@
       "steps": [
         "Cozinhe o polvo durante 50–60 minutos, até que seja macio. Cozinhe as batatas na mesma água.",
         "Corte o polvo e as batatas em uma prancha de madeira.",
-        "Drizzle com o azeite de oliva e pulverize com páprica defumada e sal em flocos."
+        "Regue com o azeite de oliva e pulverize com páprica defumada e sal em flocos."
       ]
     },
     {
       "id": "clams-with-white-beans-and-chorizo",
-      "title": "Amêijoas com feijão branco e chorizo",
+      "title": "Vôngoles com feijão branco e chorizo",
       "why": "Os moluscos Briny e o chorizo defumado querem um branco fresco com frutas.",
       "twist": {
         "ingredient": "chorizo"
       },
       "ingredients": [
         {
-          "name": "amêijoas",
+          "name": "vôngoles",
           "note": "limpos"
         },
         {
@@ -3017,7 +3017,7 @@
         },
         {
           "name": "chorizo",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "vinho branco seco"
@@ -3062,7 +3062,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "sementes de erva-doce",
@@ -3078,7 +3078,7 @@
       "steps": [
         "Cozinhe a linguina até al dente.",
         "Aqueça o alho, pimenta vermelha e sementes de erva-doce no azeite, depois adicione a carne de caranguejo e o raspas de limão e suco.",
-        "Jogue com o linguine e um toque de água de cozimento e termine com salsa."
+        "Misture com o linguine e um pouco da água do cozimento. Finalize com salsa."
       ]
     },
     {
@@ -3150,7 +3150,7 @@
     {
       "id": "prawn-risotto-with-lemongrass",
       "title": "Risoto de camarão com capim-limão",
-      "why": "Um risotto cremoso precisa de um branco redondo, envelhecido.",
+      "why": "Um risoto cremoso precisa de um branco redondo, envelhecido.",
       "twist": {
         "ingredient": "capim-limão"
       },
@@ -3167,7 +3167,7 @@
           "note": "quente"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "vinho branco seco"
@@ -3180,11 +3180,11 @@
         },
         {
           "name": "capim-limão",
-          "note": "hematomas"
+          "note": "levemente amassado"
         }
       ],
       "steps": [
-        "Mantenha o echalota em metade da manteiga, adicione o arroz arbóreo e capim-limão e torrada por 1 minuto. Adicione o vinho branco seco.",
+        "Mantenha o chalota em metade da manteiga, adicione o arroz arbóreo e capim-limão e torrada por 1 minuto. Adicione o vinho branco seco.",
         "Adicione o estoque de galinhas de uma vez, mexendo, por 18 minutos.",
         "Adicione os camarões reis durante os últimos 3 minutos, em seguida remova o capim-limão e bata no resto da manteiga e do parmesano."
       ]
@@ -3203,7 +3203,7 @@
         },
         {
           "name": "beterraba",
-          "note": "cozido, em cunhas"
+          "note": "cozida, em gomos"
         },
         {
           "name": "raiz-forte"
@@ -3264,7 +3264,7 @@
         },
         {
           "name": "repolho roxo",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "limão-taiti"
@@ -3283,21 +3283,21 @@
         }
       ],
       "steps": [
-        "Jogue o repolho roxo com o suco de um limão-taiti e sal.",
+        "Tempere o repolho roxo com o suco de um limão-taiti e sal.",
         "Ponha o bacalhau na farinha de trigo e frite no óleo de girassol até que fique crocante.",
         "Adicione o chipotle em adobo no creme azedo e preencha as tortillas de milho quente com peixe, sarjeta e creme de chipotle."
       ]
     },
     {
       "id": "steamed-clams-with-sake-butter-and-shiso",
-      "title": "Amêijoas no vapor com saquê, manteiga e shiso",
+      "title": "Vôngoles no vapor com saquê, manteiga e shiso",
       "why": "Os moluscos limpos e espumosos combinam um branco leve com acidez mineral.",
       "twist": {
         "ingredient": "folhas de shiso"
       },
       "ingredients": [
         {
-          "name": "amêijoas",
+          "name": "vôngoles",
           "note": "limpos"
         },
         {
@@ -3311,7 +3311,7 @@
         },
         {
           "name": "folhas de shiso",
-          "note": "triturado"
+          "note": "em tiras finas"
         }
       ],
       "steps": [
@@ -3384,11 +3384,11 @@
         },
         {
           "name": "açafrão",
-          "note": "embebido em 1 tsp de água quente"
+          "note": "de molho em 1 colher de chá de água morna"
         }
       ],
       "steps": [
-        "Cozinhe a manteiga e a farinha lisa por 2 minutos, depois bate no leite para um bêchamel grosso. Dobre a carne de caranguejo e esfrie.",
+        "Cozinhe a manteiga com a farinha de trigo por 2 minutos. Junte o leite aos poucos, batendo até obter um molho branco espesso. Incorpore a carne de caranguejo e leve à geladeira.",
         "Formar em pequenos troncos, mergulhar nos ovos e rolar no pano.",
         "Fritar no óleo de girassol a 180 °C até dourado. Misture o açafrão na maionese para servir."
       ]
@@ -3410,7 +3410,7 @@
         },
         {
           "name": "tomates-cereja",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "sementes de erva-doce",
@@ -3422,7 +3422,7 @@
       ],
       "steps": [
         "Repare o lado vermelho da pele do múltiplo por 3–4 minutos.",
-        "Jogue os tomates-cereja com o azeite de oliva e sementes de erva-doce.",
+        "Misture os tomates-cereja com o azeite e as sementes de funcho.",
         "Sirva o peixe com os tomates e uma colher de tapenada."
       ]
     },
@@ -3448,7 +3448,7 @@
         },
         {
           "name": "pak choi",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "sementes de gergelim tostadas"
@@ -3462,7 +3462,7 @@
     },
     {
       "id": "roast-cod-with-red-wine-lentils-and-smoked-paprika",
-      "title": "Bacalhau assado com lentilhas de vinho tinto e páprica defumada",
+      "title": "Bacalhau assado com lentilhas ao vinho tinto e páprica defumada",
       "why": "Vinho tinto e pancetta fazem do bacalhau uma combinação para um vermelho leve, altamente ácido.",
       "twist": {
         "ingredient": "páprica defumada"
@@ -3479,21 +3479,21 @@
         },
         {
           "name": "pancetta",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "páprica defumada"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "tomilho"
         }
       ],
       "steps": [
-        "Fritar a pancetta e o echalota até dourado, adicionar as lentilhas verdes de Puy, vinho tinto e tomilho e cozer com água até terno.",
-        "Ponha o bacalhau com o páprica defumada e assado a 200 °C durante 10–12 minutos.",
+        "Fritar a pancetta e o chalota até dourado, adicionar as lentilhas verdes de Puy, vinho tinto e tomilho e cozer com água até terno.",
+        "Polvilhe o bacalhau com a páprica defumada e asse a 200 °C por 10–12 minutos.",
         "Sirva o bacalhau nas lentilhas."
       ]
     },
@@ -3516,7 +3516,7 @@
         },
         {
           "name": "capim-limão",
-          "note": "core tender finamente picado"
+          "note": "use o miolo macio, bem picado"
         },
         {
           "name": "molho agridoce de pimenta"
@@ -3537,7 +3537,7 @@
     {
       "id": "scallops-with-pork-belly-and-apple-puree",
       "title": "Vieiras com barriga de porco e purê de maçã",
-      "why": "Maçã doce, porco rico e vieiras roupa um branco fora-seco.",
+      "why": "A doçura da maçã e a riqueza da barriga de porco e das vieiras combinam com um branco meio seco.",
       "twist": {
         "ingredient": "maçãs"
       },
@@ -3547,7 +3547,7 @@
         },
         {
           "name": "barriga de porco",
-          "note": "pele marcada"
+          "note": "com cortes superficiais na pele"
         },
         {
           "name": "maçãs",
@@ -3557,13 +3557,13 @@
           "name": "manteiga"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         }
       ],
       "steps": [
         "Asse a barriga de porco a 160 °C durante 2 horas, em seguida, a 220 °C durante 20 minutos para craquear. Corte em 8 pedaços.",
-        "Cozinhe as maçãs com a manteiga e o vinagre de sidra até que seja macio e misturado.",
-        "Seque as vieiras e sirva com a barriga de porco e a purê de maçã."
+        "Cozinhe as maçãs com a manteiga e o vinagre de maçã até que seja macio e misturado.",
+        "Sele as vieiras e sirva com a barriga de porco e o purê de maçã."
       ]
     },
     {
@@ -3580,11 +3580,11 @@
         },
         {
           "name": "pomelo",
-          "note": "segmentado"
+          "note": "em gomos sem membrana"
         },
         {
           "name": "folhas de lima makrut",
-          "note": "muito finamente triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "molho de peixe"
@@ -3602,7 +3602,7 @@
       "steps": [
         "Cozinhe em fogo baixo os camarões reis por 2 minutos e esfrie.",
         "Misture o molho de peixe, suco de limão-taiti e açúcar de palma.",
-        "Jogue com as folhas pomelo e kaffir limão-taiti e termine com o coco tostado."
+        "Misture com o pomelo e as folhas de lima makrut. Finalize com coco torrado."
       ]
     },
     {
@@ -3635,7 +3635,7 @@
       "steps": [
         "Cozinhe os ovos por 6½ minutos e descasque. Branqueie os aspargos verdes por 2 minutos.",
         "Arranje os aspargos com trutas defumadas em flocos e ovos metade.",
-        "Drizzle com azeite, terminar com pimenta branca e cebolinha."
+        "Regue com azeite, terminar com pimenta branca e cebolinha."
       ]
     },
     {
@@ -3658,7 +3658,7 @@
         },
         {
           "name": "funcho",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "vinho branco seco"
@@ -3701,7 +3701,7 @@
         }
       ],
       "steps": [
-        "Toque o suco de limão, azeite, alho, origano seco e salsa.",
+        "Toque o suco de limão, azeite, alho, orégano seco e salsa.",
         "Grelhe os bifes de peixe-espada por 3 minutos por lado.",
         "Coloque o salmoriglio sobre o peixe quente."
       ]
@@ -3720,7 +3720,7 @@
         },
         {
           "name": "cebola",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "caldo de legumes"
@@ -3752,11 +3752,11 @@
       "ingredients": [
         {
           "name": "queijo de cabra",
-          "note": "4 rodadas"
+          "note": "4 rodelas"
         },
         {
           "name": "beterraba",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "sementes de alcarávia",
@@ -3799,12 +3799,12 @@
         },
         {
           "name": "laranja sanguínea",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         }
       ],
       "steps": [
         "Reduza o suco de laranja para 2 colheres de sopa de sangue.",
-        "Toque as gemas de ovo com o suco reduzido em uma panela de água mal cozida até espessa, depois bate lentamente na manteiga. Adicione o zest.",
+        "Bata as gemas com o suco reduzido em banho-maria, com a água quase fervendo, até engrossar. Incorpore a manteiga aos poucos, sem parar de bater. Adicione as raspas.",
         "Cozinhe os espárragos brancos por 8–10 minutos até terno e sirva com o molho."
       ]
     },
@@ -3860,7 +3860,7 @@
           "name": "manteiga"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "brandy"
@@ -3878,7 +3878,7 @@
         }
       ],
       "steps": [
-        "Mantenha o echalota em um pouco de manteiga, adicione os fígados de frango e frite por 2–3 minutos para que permaneçam rosados dentro.",
+        "Mantenha o chalota em um pouco de manteiga, adicione os fígados de frango e frite por 2–3 minutos para que permaneçam rosados dentro.",
         "Adicione o brandy e pimenta-da-jamaica, em seguida, misturar com o resto da manteiga até que seja suave. Esfrie num prato por 4 horas.",
         "Sirva com as cerejas ácidas e o pão de fermentação natural tostado."
       ]
@@ -3893,14 +3893,14 @@
       "ingredients": [
         {
           "name": "tomates",
-          "note": "maduro, dados"
+          "note": "maduros, em cubos"
         },
         {
           "name": "pão de fermentação natural"
         },
         {
           "name": "alho",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "sementes de erva-doce",
@@ -3915,7 +3915,7 @@
       ],
       "steps": [
         "Grelhe o pão de fermentação natural e esfregue com o alho.",
-        "Jogue os tomates com o azeite, sementes de erva-doce e sal.",
+        "Misture os tomates com o azeite, as sementes de funcho e o sal.",
         "Pile no brinde e termine com manjericão."
       ]
     },
@@ -3966,7 +3966,7 @@
       "ingredients": [
         {
           "name": "melão cantalupo",
-          "note": "em cunhas finas"
+          "note": "em fatias finas"
         },
         {
           "name": "jamón",
@@ -3984,7 +3984,7 @@
       ],
       "steps": [
         "Arranje o melão e o jamón de cantaloupe em um prato.",
-        "Drizzle com azeite de oliva e terminar com hortelã e pimenta."
+        "Regue com azeite de oliva e terminar com hortelã e pimenta."
       ]
     },
     {
@@ -4001,7 +4001,7 @@
         },
         {
           "name": "batatas",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "caldo de legumes"
@@ -4024,7 +4024,7 @@
     },
     {
       "id": "comte-gougeres-with-nutmeg",
-      "title": "Comté gougères com noz moscada",
+      "title": "Comté gougères com noz-moscada",
       "why": "Os queijos quentes são um clássico com vinho espumoso; a noz-moscada adiciona uma especiaria suave.",
       "twist": {
         "ingredient": "noz-moscada"
@@ -4052,9 +4052,9 @@
         }
       ],
       "steps": [
-        "Traga a água e a manteiga para ferver, adicione a farinha lisa e bata até que a massa saia da panela.",
+        "Traga a água e a manteiga para ferver, adicione a farinha de trigo e bata até que a massa saia da panela.",
         "Fora do fogo, bata nos ovos um de cada vez, em seguida, o Comté e noz-moscada.",
-        "Encaixe pequenos montões em uma bandeja forrada e assine a 200 °C por 20 a 25 minutos, até que esteja inchado e dourado."
+        "Com um saco de confeitar, faça pequenas porções de massa em uma assadeira forrada. Asse a 200 °C por 20–25 minutos, até crescerem e dourarem."
       ]
     },
     {
@@ -4087,7 +4087,7 @@
         }
       ],
       "steps": [
-        "Jogue o melão cantalupo e pepino com o suco de limão-taiti e água de rosas.",
+        "Misture o melão cantalupo e o pepino com o suco de limão-taiti e a água de rosas.",
         "Dispersão com feta desmoronada e hortelã."
       ]
     },
@@ -4138,7 +4138,7 @@
         },
         {
           "name": "camarões grandes",
-          "note": "cozido, metade"
+          "note": "cozidos e cortados ao meio"
         },
         {
           "name": "macarrão de arroz",
@@ -4176,7 +4176,7 @@
       "ingredients": [
         {
           "name": "abobrinha",
-          "note": "raspado em fitas"
+          "note": "em fitas finas"
         },
         {
           "name": "limão-siciliano"
@@ -4186,7 +4186,7 @@
         },
         {
           "name": "pecorino",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "melissa"
@@ -4207,11 +4207,11 @@
       "ingredients": [
         {
           "name": "aipo-rábano",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "maçãs",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "cebola"
@@ -4302,7 +4302,7 @@
     },
     {
       "id": "mushroom-pate-with-smoked-garlic",
-      "title": "Paté de cogumelo com alho defumado",
+      "title": "Patê de cogumelo com alho defumado",
       "why": "O alho defumado adiciona a profundidade torrida que um vermelho carvalhado gosta.",
       "twist": {
         "ingredient": "alho defumado"
@@ -4348,14 +4348,14 @@
         },
         {
           "name": "morangos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "vinagre balsâmico"
         },
         {
           "name": "pimenta-do-reino",
-          "note": "rachadura grossa"
+          "note": "quebrada grosseiramente"
         },
         {
           "name": "manjericão"
@@ -4384,7 +4384,7 @@
         },
         {
           "name": "pêssegos",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "zaatar"
@@ -4401,7 +4401,7 @@
       ],
       "steps": [
         "Grelhe o halloumi e os pêssegos até queimados.",
-        "Drizzle com mel, suco de limão e azeite de oliva e pulverize com o zaatar."
+        "Regue com mel, suco de limão e azeite de oliva e pulverize com o zaatar."
       ]
     },
     {
@@ -4443,7 +4443,7 @@
       "ingredients": [
         {
           "name": "couve-flor",
-          "note": "em flores"
+          "note": "em floretes"
         },
         {
           "name": "cebola"
@@ -4477,7 +4477,7 @@
       "ingredients": [
         {
           "name": "aipo-rábano",
-          "note": "corte em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "maionese"
@@ -4497,7 +4497,7 @@
         }
       ],
       "steps": [
-        "Jogue o aipo-rábano com a maionese, mostarda de Dijon e sumo de limão.",
+        "Misture o aipo-rábano com a maionese, a mostarda de Dijon e o suco de limão.",
         "Sirva com o presunto e salsa defumados."
       ]
     },
@@ -4514,7 +4514,7 @@
         },
         {
           "name": "favas",
-          "note": "duplo-poded"
+          "note": "sem a vagem e sem a pele dos grãos"
         },
         {
           "name": "aspargos verdes"
@@ -4552,7 +4552,7 @@
         },
         {
           "name": "couve-toscana",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "cebola"
@@ -4635,7 +4635,7 @@
         },
         {
           "name": "parmesão",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "limão-siciliano"
@@ -4650,7 +4650,7 @@
       "steps": [
         "Corte o filé-mignon bovino do papel-fino e colocar em placas.",
         "Topo com rúcula e parmesano.",
-        "Drizzle com suco de limão e azeite de oliva e pulverize com o sal defumado."
+        "Regue com suco de limão e azeite de oliva e pulverize com o sal defumado."
       ]
     },
     {
@@ -4688,7 +4688,7 @@
     },
     {
       "id": "pork-rillettes-with-cornichons-and-quatre-epices",
-      "title": "Rilettes de porco com cornichons e quatro épices",
+      "title": "Rillettes de porco com pepininhos em conserva e quatro especiarias",
       "why": "Tempero quente e rico terno de porco um vermelho flexível com boa acidez.",
       "twist": {
         "ingredient": "mistura quatre-épices"
@@ -4716,7 +4716,7 @@
       ],
       "steps": [
         "Cozinhe a barriga de porco com os épicos quatro, alho, folhas de louro e 200 ml de água, cobertos, a 140 °C durante 4 horas.",
-        "Cortado com dois garfos, misturando na gordura, sazonar e empacotar em frascos.",
+        "Desfie a carne com dois garfos, misture com a gordura, tempere e coloque em potes.",
         "Sirva com cornichons e pão de fermentação natural."
       ]
     },
@@ -4746,7 +4746,7 @@
         }
       ],
       "steps": [
-        "Coloque o bolo em uma bandeja e pique por todo o lado.",
+        "Coloque a massa folhada em uma assadeira e fure toda a superfície.",
         "Cubra com os tomates, adicionar as anchovas, lixar com azeite e pulverizar com as ervas da Provença.",
         "Cozinhe a 200 °C durante 25 minutos."
       ]
@@ -4781,8 +4781,8 @@
         }
       ],
       "steps": [
-        "Cozinhe a manteiga e a farinha lisa, bata no leite para um molho grosso, depois bata nas gemas dos ovos, o Comté e a maça molhada.",
-        "Bata as claras de ovo para picos macios e dobre-se.",
+        "Cozinhe a manteiga e a farinha de trigo, bata no leite para um molho grosso, depois bata nas gemas dos ovos, o Comté e a maça molhada.",
+        "Bata as claras em neve até formarem picos moles e incorpore-as delicadamente à mistura.",
         "Coloque em ramekins manteigados e assar a 200 °C durante 12–14 minutos."
       ]
     },
@@ -4796,7 +4796,7 @@
       "ingredients": [
         {
           "name": "pêssegos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "muçarela"
@@ -4830,11 +4830,11 @@
         },
         {
           "name": "repolho branco",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "cenouras",
-          "note": "triturado"
+          "note": "raladas"
         },
         {
           "name": "molho de peixe"
@@ -4850,7 +4850,7 @@
         },
         {
           "name": "folhas de lima makrut",
-          "note": "triturado finamente"
+          "note": "em tiras finas"
         },
         {
           "name": "amendoins assados"
@@ -4859,7 +4859,7 @@
       "steps": [
         "Cozinhe em fogo baixo o peito de frango por 12 minutos, esfriar e triturar.",
         "Dissolver o açúcar de palma no suco de limão-taiti e molho de peixe, adicionar o pimenta vermelha.",
-        "Jogue com o repolho branco, a cenoura, o frango e as folhas de lima de kaffir. Termine com amendoins assados."
+        "Misture com o repolho branco, a cenoura, o frango e as folhas de lima makrut. Finalize com amendoim torrado."
       ]
     },
     {
@@ -4872,7 +4872,7 @@
       "ingredients": [
         {
           "name": "coxas de pato",
-          "note": "assados e triturados"
+          "note": "assadas e desfiadas"
         },
         {
           "name": "massa para rolinho primavera"
@@ -4909,7 +4909,7 @@
         },
         {
           "name": "toranja",
-          "note": "segmentado"
+          "note": "em gomos sem membrana"
         },
         {
           "name": "sementes de coentro",
@@ -4944,7 +4944,7 @@
         },
         {
           "name": "rabanetes",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "sementes de nigela"
@@ -4960,8 +4960,8 @@
         }
       ],
       "steps": [
-        "Espalhe o queijo de cabra em um prato e top com os rabanetes.",
-        "Drizzle com azeite de oliva, espolvore com sementes de nigela e sal em flocos e sirva com pão de fermentação natural."
+        "Espalhe o queijo de cabra em um prato e cubra com os rabanetes.",
+        "Regue com azeite de oliva, salpique com sementes de nigela e sal em flocos e sirva com pão de fermentação natural."
       ]
     },
     {
@@ -4974,7 +4974,7 @@
       "ingredients": [
         {
           "name": "milho-verde",
-          "note": "kernels"
+          "note": "só os grãos"
         },
         {
           "name": "cebola"
@@ -5040,11 +5040,11 @@
       "ingredients": [
         {
           "name": "tomates",
-          "note": "herança, cortada"
+          "note": "de variedade tradicional, em fatias"
         },
         {
           "name": "morangos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "vinagre de framboesa"
@@ -5124,7 +5124,7 @@
         },
         {
           "name": "batatas",
-          "note": "batatas novas"
+          "note": "batatas pequenas"
         }
       ],
       "steps": [
@@ -5143,11 +5143,11 @@
       "ingredients": [
         {
           "name": "abobrinha",
-          "note": "ralado e apertado"
+          "note": "ralada e espremida para tirar o excesso de água"
         },
         {
           "name": "feta",
-          "note": "desmoronado"
+          "note": "esfarelado"
         },
         {
           "name": "ovos"
@@ -5184,15 +5184,15 @@
       "ingredients": [
         {
           "name": "couve-rábano",
-          "note": "corte em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "maçã verde",
-          "note": "corte em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "capim-limão",
-          "note": "core tender finamente picado"
+          "note": "use o miolo macio, bem picado"
         },
         {
           "name": "limão-taiti"
@@ -5206,7 +5206,7 @@
       ],
       "steps": [
         "Bata o suco de limão-taiti, mel, azeite e capim-limão.",
-        "Jogue com o couve-rábano e a maçã verde."
+        "Misture o molho com a couve-rábano e a maçã verde."
       ]
     },
     {
@@ -5257,14 +5257,14 @@
         },
         {
           "name": "pão de fermentação natural",
-          "note": "estancado, rasgado"
+          "note": "amanhecido, em pedaços"
         },
         {
           "name": "alho"
         },
         {
           "name": "pimenta-do-reino",
-          "note": "grosseiramente terra"
+          "note": "moagem grossa"
         },
         {
           "name": "pecorino"
@@ -5296,7 +5296,7 @@
         },
         {
           "name": "funcho",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "xarope de flor de sabugueiro"
@@ -5309,7 +5309,7 @@
         },
         {
           "name": "pecorino",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "rúcula"
@@ -5317,7 +5317,7 @@
       ],
       "steps": [
         "Bate a flor de sabugueiro cordial, suco de limão e azeite de oliva.",
-        "Jogue com a pera, o funcho e o rúcula e top com o pecorino."
+        "Misture o molho com a pera, o funcho e a rúcula. Finalize com o pecorino."
       ]
     },
     {
@@ -5330,7 +5330,7 @@
       "ingredients": [
         {
           "name": "pêssegos",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "burrata"
@@ -5350,7 +5350,7 @@
         }
       ],
       "steps": [
-        "Jogue os pêssegos com a água de rosa e mel.",
+        "Misture os pêssegos com a água de rosas e o mel.",
         "Arrume a burrata rasgada, lixine com azeite e disperse com pistaches."
       ]
     },
@@ -5364,11 +5364,11 @@
       "ingredients": [
         {
           "name": "coxas de frango",
-          "note": "picado e triturado"
+          "note": "cozidas em fogo baixo e desfiadas"
         },
         {
           "name": "cebola",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "amêndoas laminadas",
@@ -5392,8 +5392,8 @@
         }
       ],
       "steps": [
-        "Mantenha a cebola, adicione o frango, amêndoas laminadas, canela e água de flores de laranja e sazonação.",
-        "Corte o pastel filo em tiras, escove com manteiga, preencha e dobre em triângulos.",
+        "Refogue a cebola até amaciar. Acrescente o frango, as amêndoas laminadas, a canela e a água de flor de laranjeira. Tempere a gosto.",
+        "Corte a massa filo em tiras, pincele com manteiga, coloque o recheio e dobre em triângulos.",
         "Cozinhe a 190 °C por 20 minutos e poeira com o açúcar refinado e um pouco mais de canela."
       ]
     },
@@ -5411,7 +5411,7 @@
         },
         {
           "name": "laranja",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "cebola"
@@ -5431,7 +5431,7 @@
       ],
       "steps": [
         "Mantenha a cebola e as sementes de coentro no azeite, adicione as cenouras e o estoque vegetal e afete durante 25 minutos.",
-        "Misture com o zest e suco de laranja, em seguida, mexer na água da flor de laranja."
+        "Bata com as raspas e o suco de laranja. Em seguida, misture a água de flor de laranjeira."
       ]
     },
     {
@@ -5452,7 +5452,7 @@
         },
         {
           "name": "chá de jasmim",
-          "note": "cerveja forte, refrigerado"
+          "note": "preparado forte e deixado esfriar"
         },
         {
           "name": "limão-taiti"
@@ -5483,14 +5483,14 @@
       "ingredients": [
         {
           "name": "abóbora",
-          "note": "dados e assados"
+          "note": "em cubos e assada"
         },
         {
           "name": "ervilhas"
         },
         {
           "name": "cardamomo",
-          "note": "sementes molhadas"
+          "note": "só as sementes, moídas"
         },
         {
           "name": "sementes de cominho"
@@ -5510,7 +5510,7 @@
       ],
       "steps": [
         "Master a abóbora com as ervilhas, cardamomo, sementes de cominho e gengibre fresco.",
-        "Preencha as tiras de pastagem de filo e dobre em triângulos.",
+        "Recheie as tiras de massa filo e dobre-as em triângulos.",
         "Fritar no óleo de girassol a 180 °C até crocante e servir com o chutney de manga."
       ]
     },
@@ -5598,11 +5598,11 @@
         },
         {
           "name": "lichias",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "anis-estrelado",
-          "note": "terra"
+          "note": "em pó"
         },
         {
           "name": "shoyu claro"
@@ -5620,7 +5620,7 @@
       "steps": [
         "Esfregue a mama do pato com o anis-estrelado do solo e cozinhe o lado da pele por 10 minutos, depois 3 minutos do outro lado. Descanse e corte.",
         "Misture o shoyu claro e o mel.",
-        "Jogue a pequena alface com os líquees e o molho e top com o pato e a cebolinha."
+        "Misture as folhas de alface com as lichias e o molho. Acrescente o pato e a cebolinha por cima."
       ]
     },
     {
@@ -5633,11 +5633,11 @@
       "ingredients": [
         {
           "name": "mamão verde",
-          "note": "triturado"
+          "note": "ralado"
         },
         {
           "name": "tomates-cereja",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "pasta de tamarindo"
@@ -5660,7 +5660,7 @@
       ],
       "steps": [
         "Bata o pimenta vermelha com o açúcar de palma, depois misturar com a pasta de tamarindo, molho de peixe e suco de limão-taiti.",
-        "Jogue com a papaia verde e tomates-cereja e top com amendoins assados."
+        "Misture o molho com o mamão verde e os tomates-cereja. Finalize com amendoim torrado."
       ]
     },
     {
@@ -5719,7 +5719,7 @@
           "name": "anis-estrelado"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         },
         {
           "name": "açúcar refinado"
@@ -5735,7 +5735,7 @@
         }
       ],
       "steps": [
-        "Aqueça o vinagre de sidra com o açúcar refinado e anis de estrela, verter sobre a pera e sair por 20 minutos.",
+        "Aqueça o vinagre de maçã com o açúcar refinado e o anis-estrelado. Despeje sobre a pera e deixe descansar por 20 minutos.",
         "Misture o rábano de cavalo na crema fraiche.",
         "Sirva a truta defumada com a pera, o creme e o aneldo em conserva."
       ]
@@ -5762,7 +5762,7 @@
         },
         {
           "name": "capim-limão",
-          "note": "cor tier picado"
+          "note": "use o miolo macio, picado"
         },
         {
           "name": "limão-taiti"
@@ -5823,7 +5823,7 @@
       "ingredients": [
         {
           "name": "codorna",
-          "note": "Aparelhado"
+          "note": "aberta pelas costas e achatada"
         },
         {
           "name": "melaço de romã"
@@ -5894,7 +5894,7 @@
       "ingredients": [
         {
           "name": "linguiças suínas",
-          "note": "descascado"
+          "note": "sem a tripa"
         },
         {
           "name": "sementes de erva-doce"
@@ -5925,7 +5925,7 @@
       "ingredients": [
         {
           "name": "radicchio",
-          "note": "triturado"
+          "note": "em quatro partes"
         },
         {
           "name": "anchovas"
@@ -5987,7 +5987,7 @@
     },
     {
       "id": "oeufs-mayonnaise-with-tarragon-and-pickled-shallots",
-      "title": "Ovos com maionese, estragão e echalotas em conserva",
+      "title": "Ovos com maionese, estragão e chalotas em conserva",
       "why": "Ovo e maionese ácida precisam de um branco leve e altamente ácido.",
       "twist": {
         "ingredient": "estragão"
@@ -6004,7 +6004,7 @@
           "note": "picado"
         },
         {
-          "name": "echalota",
+          "name": "chalota",
           "note": "fatiado"
         },
         {
@@ -6012,9 +6012,9 @@
         }
       ],
       "steps": [
-        "Pegar o echalota no vinagre de vinho branco por 15 minutos.",
+        "Pegar o chalota no vinagre de vinho branco por 15 minutos.",
         "Ferva os ovos por 9 minutos, fria e metade.",
-        "Coloque sobre a mayonesa misturada com estragão e superior com o echalota picled."
+        "Coloque sobre a mayonesa misturada com estragão e superior com o chalota picled."
       ]
     },
     {
@@ -6033,8 +6033,8 @@
           "name": "mostarda violeta"
         },
         {
-          "name": "echalota",
-          "note": "finamente dados"
+          "name": "chalota",
+          "note": "em cubos pequenos"
         },
         {
           "name": "alcaparras"
@@ -6048,7 +6048,7 @@
         }
       ],
       "steps": [
-        "Misture o filé-mignon bovino com a mostarda violeta, echalota e alcaparras e sazona.",
+        "Misture o filé-mignon bovino com a mostarda violeta, chalota e alcaparras e sazona.",
         "Formar em pratos com uma gema de ovo no topo e servir com pão torrado."
       ]
     },
@@ -6105,7 +6105,7 @@
         },
         {
           "name": "pétalas de rosa secas",
-          "note": "desmoronado"
+          "note": "esfarelado"
         },
         {
           "name": "parmesão"
@@ -6116,7 +6116,7 @@
         }
       ],
       "steps": [
-        "Misture o filé-mignon bovino com o suco de limão, azeite e alho e sazonação.",
+        "Misture o filé-mignon com o suco de limão, o azeite e o alho. Tempere a gosto.",
         "Formar em placas e terminar com as pétalas de rosas secas e parmesanas."
       ]
     },
@@ -6153,7 +6153,7 @@
       "steps": [
         "Misture o mandril de carne com o porcini secos e o parmesano.",
         "Abra a massa bem fina, distribua pequenas porções de recheio e aperte as bordas para fechar os agnolotti.",
-        "Cozinhe por 3 minutos e jogue com a manteiga espumada com as folhas de salvia."
+        "Cozinhe por 3 minutos e misture com a manteiga aquecida com as folhas de sálvia, até espumar."
       ]
     },
     {
@@ -6181,7 +6181,7 @@
         },
         {
           "name": "ovos",
-          "note": "duro cozido, picado"
+          "note": "cozidos com a gema firme e picados"
         },
         {
           "name": "massa quebrada"
@@ -6189,7 +6189,7 @@
       ],
       "steps": [
         "Fritar a cebola e carne bovina moída com as sementes de cominho e o páprica defumada, depois adicionar as passas e os ovos.",
-        "Corte o pastel de crosta curta em rodadas, preencha, dobre e crimp.",
+        "Corte a massa quebrada em discos, recheie, dobre ao meio e aperte as bordas para fechar.",
         "Cozinhe a 200 °C por 20–25 minutos."
       ]
     },
@@ -6240,7 +6240,7 @@
         },
         {
           "name": "tâmaras Medjool",
-          "note": "pitted"
+          "note": "sem caroço"
         },
         {
           "name": "páprica defumada"
@@ -6334,7 +6334,7 @@
         },
         {
           "name": "ameixas",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "páprica defumada"
@@ -6347,7 +6347,7 @@
         }
       ],
       "steps": [
-        "Jogue a pernil de cordeiro com o páprica defumada, alho e azeite de oliva.",
+        "Tempere a carne do pernil de cordeiro com a páprica defumada, o alho e o azeite.",
         "Rosto sobre as ameixas e grelha durante 8–10 minutos."
       ]
     },
@@ -6382,12 +6382,12 @@
       ],
       "steps": [
         "Corte o lombo do veneno fino de papel e coloque em placas.",
-        "Drizzle com azeite de oliva e disperse com bagas de junípero, pinces de cacau, amoras e foguetes."
+        "Regue com azeite de oliva e disperse com bagas de junípero, pinces de cacau, amoras e foguetes."
       ]
     },
     {
       "id": "bresaola-with-smoked-almonds-and-aged-balsamic",
-      "title": "Bresaola com amêndoas defumadas e balsámica envelhecida",
+      "title": "Bresaola com amêndoas defumadas e vinagre balsâmico envelhecido",
       "why": "Carne curada e amêndoas defumadas se colocam em cima de um grande vermelho tânnico, carvalho.",
       "twist": {
         "ingredient": "amêndoas defumadas"
@@ -6401,7 +6401,7 @@
         },
         {
           "name": "vinagre balsâmico",
-          "note": "idade"
+          "note": "envelhecido"
         },
         {
           "name": "rúcula"
@@ -6428,7 +6428,7 @@
         },
         {
           "name": "pão de fermentação natural",
-          "note": "estancado, rasgado"
+          "note": "amanhecido, em pedaços"
         },
         {
           "name": "cebola roxa"
@@ -6448,7 +6448,7 @@
       ],
       "steps": [
         "Corte os tomates e salá-los por 10 minutos.",
-        "Jogar com o pão de fermentação natural, cebola roxa, vinagre de vinho tinto e azeite de oliva e sair por 15 minutos.",
+        "Misture com o pão de fermentação natural, a cebola roxa, o vinagre de vinho tinto e o azeite. Deixe descansar por 15 minutos.",
         "Termine com folhas de aipo e manjericão."
       ]
     },
@@ -6478,14 +6478,14 @@
       ],
       "steps": [
         "Espalhe o pastel com a crema fraiche e disperse com o gruyère.",
-        "Coloque os aspargos verdes no topo e espolvore com o tomilho-limão.",
+        "Coloque os aspargos verdes no topo e salpique com o tomilho-limão.",
         "Cozinhe a 200 °C durante 25 minutos."
       ]
     },
     {
       "id": "roast-beetroot-with-orange-and-tarragon",
       "title": "Beterraba assada com laranja e estragão",
-      "why": "Beterraba terrena e roupa laranja um vermelho claro, suculento; o estragão adiciona elevação.",
+      "why": "A beterraba, com seu sabor terroso, e a laranja combinam com um tinto leve e frutado. O estragão traz frescor.",
       "twist": {
         "ingredient": "estragão"
       },
@@ -6495,7 +6495,7 @@
         },
         {
           "name": "laranja",
-          "note": "segmentado"
+          "note": "em gomos sem membrana"
         },
         {
           "name": "estragão"
@@ -6512,7 +6512,7 @@
       ],
       "steps": [
         "Asse a beterraba a 200 °C durante 45 minutos, descascar e cortar em cunhas.",
-        "Jogue com a laranja, estragão, azeite de oliva e vinagre de vinho tinto.",
+        "Misture com a laranja, o estragão, o azeite e o vinagre de vinho tinto.",
         "Rompe o queijo da cabra em cima."
       ]
     },
@@ -6549,7 +6549,7 @@
         }
       ],
       "steps": [
-        "Misture a carne de porco, fígados de frango, pistaches, poeiras, brandy e tomilho e sazonar bem.",
+        "Misture a carne suína moída, os fígados de frango, os pistaches, as ameixas secas, o conhaque e o tomilho. Tempere bem.",
         "Line uma terrina com o pancetta, preencha e cobre.",
         "Cozinhe num banho de água a 160 °C por 90 minutos, em seguida, pressione e esfrie durante a noite."
       ]
@@ -6614,12 +6614,12 @@
         },
         {
           "name": "uvas brancas",
-          "note": "metade"
+          "note": "ao meio"
         }
       ],
       "steps": [
         "Ponha o pão de fermentação natural na água, espreme e mistura com as amêndoas, alho, vinagre de Jerez, azeite de oliva e 500 ml de água fria.",
-        "Sazonar e acalmar, em seguida, servir com as uvas brancas."
+        "Tempere, leve à geladeira e sirva com as uvas brancas."
       ]
     },
     {
@@ -6643,15 +6643,15 @@
           "name": "xarope de flor de sabugueiro"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         },
         {
           "name": "azeite de oliva"
         }
       ],
       "steps": [
-        "Bata a flor de sabugueiro cordial, vinagre de sidra e azeite de oliva.",
-        "Jogue com as folhas endives e corte de pera e disperse com nozes."
+        "Bata a flor de sabugueiro cordial, vinagre de maçã e azeite de oliva.",
+        "Misture o molho com as folhas de endívia e a pera fatiada. Distribua as nozes por cima."
       ]
     },
     {
@@ -6707,7 +6707,7 @@
         },
         {
           "name": "batatas",
-          "note": "batatas novas"
+          "note": "batatas pequenas"
         },
         {
           "name": "ovos"
@@ -6731,13 +6731,13 @@
       "steps": [
         "Ferva as batatas, feijões verdes e ovos.",
         "Bata o azeite, vinagre de vinho tinto e ervas da Provença.",
-        "Arranje tudo com o atum em azeite, azeitonas pretas e anchovas e vestido."
+        "Disponha tudo em uma travessa com o atum em azeite, as azeitonas pretas e as anchovas. Regue com o molho."
       ]
     },
     {
       "id": "egg-and-chive-salad-with-radish-and-white-pepper",
       "title": "Salada de ovo e cebolinha com rabanete e pimenta branca",
-      "why": "Ovo, rabanete e pimenta branca roupa um pimentão, branco fresco.",
+      "why": "O ovo, o rabanete e a pimenta-branca combinam com um branco fresco, com um toque apimentado.",
       "twist": {
         "ingredient": "pimenta branca"
       },
@@ -6815,7 +6815,7 @@
       "ingredients": [
         {
           "name": "figos frescos",
-          "note": "triturado"
+          "note": "em quatro partes"
         },
         {
           "name": "queijo de cabra"
@@ -6916,7 +6916,7 @@
       ],
       "steps": [
         "Doure a carne picada com a cebola na manteiga, adicione o vinho tinto, tomates e mostarda violeta e cozinhe a leve durante 2 horas.",
-        "Cozinhe a tagliatelle por 2 minutos e jogue com o ragù.",
+        "Cozinhe a massa por 2 minutos e misture com o ragu.",
         "Sirva com parmesano."
       ]
     },
@@ -6930,7 +6930,7 @@
       "ingredients": [
         {
           "name": "pernil de cordeiro",
-          "note": "osso em"
+          "note": "com osso"
         },
         {
           "name": "anchovas"
@@ -6943,7 +6943,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "batatas"
@@ -6972,7 +6972,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "triturado grossosamente"
+          "note": "triturada grosseiramente"
         },
         {
           "name": "manteiga"
@@ -7006,7 +7006,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "grueso"
+          "note": "moída grosseiramente"
         },
         {
           "name": "café moído"
@@ -7037,7 +7037,7 @@
       "ingredients": [
         {
           "name": "acém bovino",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "feijão-vermelho"
@@ -7165,7 +7165,7 @@
       ],
       "steps": [
         "Reduza o vinho tinto com a cápsula de baunilha, adicionar o caldo de carne e reduzir novamente, em seguida, adicionar as moras.",
-        "Seque o filé-mignon bovino na manteiga e assado a 200 °C durante 15–18 minutos. Descanse.",
+        "Sele o filé-mignon na manteiga e asse a 200 °C por 15–18 minutos. Deixe a carne descansar.",
         "Sirva cortado com batatas assadas e jus."
       ]
     },
@@ -7179,7 +7179,7 @@
       "ingredients": [
         {
           "name": "paleta de cordeiro",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "ameixas secas"
@@ -7240,7 +7240,7 @@
         }
       ],
       "steps": [
-        "Corte o salsa e misturar com o origano seco, alho, vinagre de vinho tinto, flocos de pimenta e azeite.",
+        "Corte o salsa e misturar com o orégano seco, alho, vinagre de vinho tinto, flocos de pimenta e azeite.",
         "Grelhe o fraldinha por 4–5 minutos por lado e descanse.",
         "Corte contra o grão e colher sobre o chimichurri."
       ]
@@ -7255,7 +7255,7 @@
       "ingredients": [
         {
           "name": "costela bovina",
-          "note": "corte cruzado"
+          "note": "cortado transversalmente"
         },
         {
           "name": "sal em flocos"
@@ -7295,7 +7295,7 @@
         },
         {
           "name": "ameixas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "anis-estrelado"
@@ -7339,13 +7339,13 @@
           "name": "páprica defumada"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         }
       ],
       "steps": [
         "Embrulhe a costela bovina em papel-alumínio e asse a 150 °C por 3½ horas.",
-        "Cozinhe em fogo baixo o melaço, o bourbon, o extrato de tomate, a páprica defumada e o vinagre de sidra até formar uma calda espessa.",
-        "Escove sobre as costelas e a grelha até que seja pegajoso."
+        "Cozinhe em fogo baixo o melaço, o bourbon, o extrato de tomate, a páprica defumada e o vinagre de maçã até formar uma calda espessa.",
+        "Pincele o molho sobre as costelas e grelhe até ficar aderente."
       ]
     },
     {
@@ -7547,7 +7547,7 @@
       ],
       "steps": [
         "Asse a tutano e o purê com a manteiga, alecrim e sal defumado.",
-        "Grelhe o bife tomahawk sobre o calor indireto, e depois seque com força, até 54 °C dentro.",
+        "Grelhe o tomahawk em calor indireto. Depois, sele em fogo alto até a temperatura interna atingir 54 °C.",
         "Descanse e sirva com a manteiga de medula e pimenta-do-reino."
       ]
     },
@@ -7587,7 +7587,7 @@
     },
     {
       "id": "rib-of-beef-with-juniper-and-red-wine-shallots",
-      "title": "Costela bovina com zimbro e echalotas ao vinho tinto",
+      "title": "Costela bovina com zimbro e chalotas ao vinho tinto",
       "why": "Juniper e rico terno de carne um poderoso, vermelho tânnico.",
       "twist": {
         "ingredient": "bagas de zimbro"
@@ -7601,7 +7601,7 @@
           "note": "triturado"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "vinho tinto"
@@ -7614,8 +7614,8 @@
         }
       ],
       "steps": [
-        "Esfregue a costela de carne com as bagas de zimbro e pimenta-do-reino e assado a 200 °C durante 20 minutos, em seguida 160 °C durante 1 hora.",
-        "Endureça o echalota na manteiga e no vinho tinto até que seja macio e brilhante.",
+        "Esfregue as bagas de zimbro e a pimenta-do-reino na costela bovina. Asse a 200 °C por 20 minutos, depois reduza para 160 °C e asse por mais 1 hora.",
+        "Endureça o chalota na manteiga e no vinho tinto até que seja macio e brilhante.",
         "Descanse a carne e esculpir."
       ]
     },
@@ -7646,7 +7646,7 @@
       "steps": [
         "Grelhe o T-bone sobre as brasas por 6–7 minutos de cada lado. No final, deixe-o em pé, apoiado sobre o osso.",
         "Descanse no alecrim e fatia.",
-        "Drizzle com azeite de oliva e limão e pulverize com sal em flocos."
+        "Regue com azeite de oliva e limão e pulverize com sal em flocos."
       ]
     },
     {
@@ -7831,7 +7831,7 @@
       ],
       "steps": [
         "Doure a espiga de carne, adicione a cebola, o vinho tinto, os tomates e os cravos-da-índia e o brasa durante 4 horas até que ela desapareça.",
-        "Ponha a carne no molho e jogue com a papardelle cozida.",
+        "Desfie a carne no molho e misture com o pappardelle cozido.",
         "Sirva com parmesano."
       ]
     },
@@ -7863,7 +7863,7 @@
         },
         {
           "name": "batatas",
-          "note": "mashed"
+          "note": "amassadas"
         }
       ],
       "steps": [
@@ -7908,7 +7908,7 @@
       ],
       "steps": [
         "Mantenha o cordeiro picado com a canela e adicione os tomates. Cozinhe suavemente por 20 minutos.",
-        "Faça um béchamel com a manteiga, farinha lisa e leite.",
+        "Faça um béchamel com a manteiga, farinha de trigo e leite.",
         "Camada de melgueiras e cordeiro, topo com béchamel e kefalotyri e assar a 180 °C durante 45 minutos."
       ]
     },
@@ -7922,7 +7922,7 @@
       "ingredients": [
         {
           "name": "lebre",
-          "note": "articulado"
+          "note": "cortada pelas juntas"
         },
         {
           "name": "vinho tinto"
@@ -7943,7 +7943,7 @@
       "steps": [
         "Marine a lebre no vinho tinto e bagas de zimbro durante a noite.",
         "Marrom, adicione a cebola e marinada e brasa por 3 horas. Corte a carne.",
-        "Mexa o chocolate amargo e jogue com a párdela."
+        "Incorpore o chocolate amargo ao molho e misture com o pappardelle."
       ]
     },
     {
@@ -7959,7 +7959,7 @@
         },
         {
           "name": "batatas",
-          "note": "cortado em batatas fritas"
+          "note": "em palitos para fritar"
         },
         {
           "name": "óleo de girassol"
@@ -7980,7 +7980,7 @@
       "steps": [
         "Fritar as batatas duas vezes no óleo de girassol, primeiro a 150 °C e depois a 190 °C.",
         "Toque as gemas de ovo com o vinagre de vinho branco reduzido, depois a manteiga derretida e adicione o estragão.",
-        "Sear o bife de lombo e servir com as batatas fritas e béarnaise."
+        "Sele o bife de contrafilé e sirva com as batatas fritas e o molho béarnaise."
       ]
     },
     {
@@ -8005,7 +8005,7 @@
           "name": "cogumelos cremini"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "raspas de laranja"
@@ -8016,8 +8016,8 @@
       ],
       "steps": [
         "Doure o acém e a pancetta, acrescente o vinho tinto e o tomilho e cozinhe em fogo baixo por 2½ horas.",
-        "Adicione os cogumelos de echalota e castanha e cozinhe por mais 30 minutos.",
-        "Termine com o zest laranja."
+        "Adicione os cogumelos de chalota e castanha e cozinhe por mais 30 minutos.",
+        "Finalize com as raspas de laranja."
       ]
     },
     {
@@ -8051,7 +8051,7 @@
       ],
       "steps": [
         "Cozinhe lentamente a cebola em metade da manteiga durante 25 minutos e adicione o vinagre de vinho branco.",
-        "Frite a salvia no resto da manteiga, e depois seque o fígado do bezerro por 1 minuto por lado.",
+        "Frite a sálvia no restante da manteiga e sele o fígado de vitela por 1 minuto de cada lado.",
         "Sirva com cebolas e polenta macia."
       ]
     },
@@ -8071,7 +8071,7 @@
           "note": "Bordeaux"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "tutano"
@@ -8087,7 +8087,7 @@
         }
       ],
       "steps": [
-        "Reduza o vinho tinto com a echalota e o tomilho. Junte o caldo de carne e deixe reduzir novamente. Por fim, incorpore a manteiga e o tutano em cubos com um batedor.",
+        "Reduza o vinho tinto com a chalota e o tomilho. Junte o caldo de carne e deixe reduzir novamente. Por fim, incorpore a manteiga e o tutano em cubos com um batedor.",
         "Grelhe o entrecôte para médio-raro.",
         "Sirva com o molho."
       ]
@@ -8163,7 +8163,7 @@
       "steps": [
         "Secar o filé-mignon bovino e escovar com a mostarda de dijono.",
         "Cozinhe os cogumelos de castanha com o tomilho e o alho defumado até secar, espalhe no prosciutto e enrole a carne.",
-        "Envolva em pastelaria, escove com os ovos e assine a 200 °C durante 35 a 40 minutos."
+        "Envolva na massa folhada, pincele com os ovos e asse a 200 °C por 35–40 minutos."
       ]
     },
     {
@@ -8195,7 +8195,7 @@
       ],
       "steps": [
         "Meta a berinjela, marcar e escovar com o missô branco, mel e óleo de gergelim, depois assar a 200 °C durante 30 minutos.",
-        "Sazonar o rabo do cordeiro com o sal defumado e a grelha por 12 minutos, virando.",
+        "Tempere a alcatra de cordeiro com sal defumado e grelhe por 12 minutos, virando durante o preparo.",
         "Descanse, corte e sirva com a aubergina."
       ]
     },
@@ -8209,7 +8209,7 @@
       "ingredients": [
         {
           "name": "paleta de veado",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "castanhas",
@@ -8261,8 +8261,8 @@
         }
       ],
       "steps": [
-        "Esfregue o ombro do cordeiro com o origano seco, alho, suco de limão e azeite de oliva.",
-        "Envolva as batatas em papel para assar e folha e assine a 160 °C durante 4 horas."
+        "Esfregue o ombro do cordeiro com o orégano seco, alho, suco de limão e azeite de oliva.",
+        "Embrulhe a carne e as batatas em papel-manteiga e papel-alumínio. Asse a 160 °C por 4 horas."
       ]
     },
     {
@@ -8300,7 +8300,7 @@
       ],
       "steps": [
         "Mantenha a carne bovina moída e cozinhe com a passata por 1 hora.",
-        "Faça um béchamel com a manteiga, farinha lisa, leite e noz-moscada.",
+        "Faça um béchamel com a manteiga, farinha de trigo, leite e noz-moscada.",
         "Camada com as folhas de lasanha, topo com parmesano e assar a 180 °C por 40 minutos."
       ]
     },
@@ -8314,7 +8314,7 @@
       "ingredients": [
         {
           "name": "paleta de cordeiro",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "damascos secos"
@@ -8370,7 +8370,7 @@
         }
       ],
       "steps": [
-        "Jogue a pernil de cordeiro com o apiz, sementes de cominho e alho e assado a 220 °C durante 20 minutos.",
+        "Tempere a carne do pernil de cordeiro com a pimenta-da-jamaica, as sementes de cominho e o alho. Asse a 220 °C por 20 minutos.",
         "Sirva no pão achatado com tahini e nabos em conserva."
       ]
     },
@@ -8473,7 +8473,7 @@
         }
       ],
       "steps": [
-        "Jogue as linguiças suínas, uvas vermelhas e cebola roxa com as sementes de erva-doce e azeite.",
+        "Misture as linguiças, as uvas vermelhas e a cebola roxa com as sementes de funcho e o azeite.",
         "Asse a 200 °C durante 30 minutos e terminar com o vinagre balsâmico."
       ]
     },
@@ -8519,7 +8519,7 @@
       "ingredients": [
         {
           "name": "costela bovina",
-          "note": "corte de flanken"
+          "note": "cortada transversalmente aos ossos"
         },
         {
           "name": "shoyu claro"
@@ -8607,7 +8607,7 @@
         }
       ],
       "steps": [
-        "Seque o pombo na manteiga e assado a 220 °C durante 8 minutos. Descanse.",
+        "Sele o pombo na manteiga e asse a 220 °C por 8 minutos. Deixe a carne descansar.",
         "Deglaze com o vinho tinto, adicione as moras e reduza.",
         "Esculpir e servir com o molho e o cacau pibs."
       ]
@@ -8622,7 +8622,7 @@
       "ingredients": [
         {
           "name": "coelho",
-          "note": "articulado"
+          "note": "cortado pelas juntas"
         },
         {
           "name": "mostarda de Dijon"
@@ -8637,11 +8637,11 @@
           "name": "vinho branco seco"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         }
       ],
       "steps": [
-        "Doure o coelho, adicione o echalota e o vinho branco seco e brasa por 50 minutos.",
+        "Doure o coelho, adicione o chalota e o vinho branco seco e brasa por 50 minutos.",
         "Mexa na mostarda de Dijon, creme de leite fresco e estragão."
       ]
     },
@@ -8667,7 +8667,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest"
+          "note": "raspas da casca"
         },
         {
           "name": "salsa"
@@ -8698,7 +8698,7 @@
       "ingredients": [
         {
           "name": "javali",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "tomates"
@@ -8778,14 +8778,14 @@
           "name": "vinho branco seco"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "manteiga"
         }
       ],
       "steps": [
-        "Doure as coxas de frango na manteiga, adicione o echalota e o vinho branco seco e ferva por 30 minutos.",
+        "Doure as coxas de frango na manteiga, adicione o chalota e o vinho branco seco e ferva por 30 minutos.",
         "Adicione os morles secos com um pouco do seu líquido embebido e o creme de leite fresco e cozinhe a leve durante 10 minutos."
       ]
     },
@@ -8819,7 +8819,7 @@
       ],
       "steps": [
         "Ponha as coxas de frango no leitelho durante a noite.",
-        "Dradge na farinha lisa temperada e fritar no óleo de girassol a 170 °C durante 8–10 minutos.",
+        "Dradge na farinha de trigo temperada e fritar no óleo de girassol a 170 °C durante 8–10 minutos.",
         "Escovar com o pólen de funcho misturado com sal em flocos."
       ]
     },
@@ -8836,7 +8836,7 @@
         },
         {
           "name": "limão em conserva",
-          "note": "corda cortada"
+          "note": "só a casca, em tiras"
         },
         {
           "name": "azeitonas verdes"
@@ -8897,7 +8897,7 @@
     {
       "id": "thai-green-chicken-curry-with-lime-leaf",
       "title": "Curry verde tailandês de frango com folha de lima makrut",
-      "why": "Ervas verdes de curry e terno de coco um aromático, branco fora-seco.",
+      "why": "As ervas do curry verde e o coco combinam com um branco aromático e meio seco.",
       "twist": {
         "ingredient": "folhas de lima makrut"
       },
@@ -8927,7 +8927,7 @@
       ],
       "steps": [
         "Fritar a pasta de curry verde, adicionar o leite de coco e as folhas de limão-taiti de kaffir e ferver.",
-        "Adicione as coxas de frango e cozinhe por 10 minutos. Sazonar com o molho de peixe e o açúcar de palma.",
+        "Adicione as coxas de frango e cozinhe por 10 minutos. Tempere com o molho de peixe e o açúcar de palma.",
         "Sirva com arroz de jasmin."
       ]
     },
@@ -9065,7 +9065,7 @@
         },
         {
           "name": "batatas",
-          "note": "batatas novas"
+          "note": "batatas pequenas"
         }
       ],
       "steps": [
@@ -9084,7 +9084,7 @@
       "ingredients": [
         {
           "name": "peito de frango",
-          "note": "aplacado"
+          "note": "achatado"
         },
         {
           "name": "verjus"
@@ -9236,7 +9236,7 @@
           "name": "cogumelos cremini"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "alho defumado"
@@ -9246,7 +9246,7 @@
         }
       ],
       "steps": [
-        "Doure as coxas de frango e pancetta, adicione o echalota, alho defumado, tomilho e vinho tinto e brasa por 1 hora.",
+        "Doure as coxas de frango e pancetta, adicione o chalota, alho defumado, tomilho e vinho tinto e brasa por 1 hora.",
         "Adicione os cogumelos de castanha e cozinhe por mais 20 minutos."
       ]
     },
@@ -9278,7 +9278,7 @@
         }
       ],
       "steps": [
-        "Imerja as poeiras no armagnac.",
+        "Deixe as ameixas secas de molho no armagnac.",
         "Mantenha a pintada na manteiga e assada a 190 °C durante 50 minutos com o tomilho.",
         "Adicione as ameixas secas, armagnac e estoque de galinha à bandeja durante os últimos 15 minutos."
       ]
@@ -9296,7 +9296,7 @@
         },
         {
           "name": "figos frescos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "vinagre balsâmico"
@@ -9369,7 +9369,7 @@
         },
         {
           "name": "laranja",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "cravos-da-índia"
@@ -9431,7 +9431,7 @@
       "ingredients": [
         {
           "name": "galeto",
-          "note": "Aparelhado"
+          "note": "aberto pelas costas e achatado"
         },
         {
           "name": "pimenta calabresa em flocos"
@@ -9468,7 +9468,7 @@
         },
         {
           "name": "ameixas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "pimenta-da-jamaica"
@@ -9577,14 +9577,14 @@
           "name": "creme de leite fresco"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "manteiga"
         }
       ],
       "steps": [
-        "Doure as coxas de frango na manteiga, adicione o echalota e o vinho branco seco e ferva por 30 minutos.",
+        "Doure as coxas de frango na manteiga, adicione o chalota e o vinho branco seco e ferva por 30 minutos.",
         "Adicione as uvas brancas, creme de leite fresco e estragão e cozinhe por 10 minutos."
       ]
     },
@@ -9634,7 +9634,7 @@
       "ingredients": [
         {
           "name": "peito de frango",
-          "note": "aplacado"
+          "note": "achatado"
         },
         {
           "name": "farinha de rosca"
@@ -9674,7 +9674,7 @@
       "ingredients": [
         {
           "name": "coxas de frango",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "alhos-porós"
@@ -9713,7 +9713,7 @@
         },
         {
           "name": "milho-verde",
-          "note": "abelhas"
+          "note": "em espigas"
         },
         {
           "name": "manteiga"
@@ -9729,7 +9729,7 @@
         }
       ],
       "steps": [
-        "Sazonar as coxas de frango com sal defumado e grelha.",
+        "Tempere as coxas de frango com sal defumado e grelhe.",
         "Grelhe os peitos de milho-verde.",
         "Master a manteiga com o chipotle em adobo e limão-taiti e derreter sobre tudo."
       ]
@@ -9780,7 +9780,7 @@
       "ingredients": [
         {
           "name": "coxas de frango",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "pimenta-de-Sichuan em grãos"
@@ -9806,7 +9806,7 @@
       ],
       "steps": [
         "Agitar-fritar as coxas de frango até dourar, adicionar os pimentões secos e pimenta-de-Sichuan em grãos.",
-        "Adicione o shoyu claro, vinagre de arroz e açúcar de caster e jogue com os amendoins assados.",
+        "Acrescente o shoyu claro, o vinagre de arroz e o açúcar refinado. Misture com o amendoim torrado.",
         "Sirva com arroz de jasmin."
       ]
     },
@@ -9823,7 +9823,7 @@
         },
         {
           "name": "nozes",
-          "note": "terra"
+          "note": "trituradas"
         },
         {
           "name": "melaço de romã"
@@ -9902,7 +9902,7 @@
         }
       ],
       "steps": [
-        "Escove a codorniz com o mel, shoyu claro e gengibre fresco e assado a 220 °C durante 15 minutos.",
+        "Pincele a codorna com a mistura de mel, shoyu claro e gengibre fresco. Asse a 220 °C por 15 minutos.",
         "Adicione os lichias para os últimos 5 minutos."
       ]
     },
@@ -9934,7 +9934,7 @@
         },
         {
           "name": "cebola",
-          "note": "frito frito"
+          "note": "frito até ficar crocante"
         }
       ],
       "steps": [
@@ -9982,7 +9982,7 @@
     {
       "id": "guinea-fowl-with-savoy-cabbage-and-juniper",
       "title": "Galinha-d’angola com couve-lombarda e zimbro",
-      "why": "Juniper e roupa de repolho um vermelho flexível com acidez fresca.",
+      "why": "O zimbro e o repolho combinam com um tinto macio e de acidez fresca.",
       "twist": {
         "ingredient": "bagas de zimbro"
       },
@@ -10012,7 +10012,7 @@
     {
       "id": "duck-legs-with-figs-and-red-wine",
       "title": "Coxas de pato com figos e vinho tinto",
-      "why": "Figos secos e roupa de pato um vermelho maduro e frutado.",
+      "why": "Os figos secos e o pato combinam com um tinto maduro e frutado.",
       "twist": {
         "ingredient": "figos secos"
       },
@@ -10065,7 +10065,7 @@
         }
       ],
       "steps": [
-        "Doure o faisão na manteiga e assado a 200 °C durante 35 minutos.",
+        "Doure o faisão na manteiga e asse a 200 °C por 35 minutos.",
         "Frite a pancetta e castanhas com os dente de garfo e o vinho tinto.",
         "Sirva o faisão esculpido com as castanhas."
       ]
@@ -10143,7 +10143,7 @@
       "ingredients": [
         {
           "name": "galeto",
-          "note": "Aparelhado"
+          "note": "aberto pelas costas e achatado"
         },
         {
           "name": "páprica defumada"
@@ -10177,7 +10177,7 @@
       "ingredients": [
         {
           "name": "barriga de porco",
-          "note": "pele marcada"
+          "note": "com cortes superficiais na pele"
         },
         {
           "name": "maçãs"
@@ -10189,12 +10189,12 @@
           "name": "mel"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         }
       ],
       "steps": [
         "Asse a barriga de porco a 160 °C durante 2 horas, em seguida, a 230 °C durante 20 minutos para craquear.",
-        "Cozinhe as maçãs com o anis-estrelado, mel e vinagre de sidra até que fiquem macios e brilhantes.",
+        "Cozinhe as maçãs com o anis-estrelado, mel e vinagre de maçã até que fiquem macios e brilhantes.",
         "Sirva o porco com as maçãs."
       ]
     },
@@ -10262,7 +10262,7 @@
       ],
       "steps": [
         "Mexa o filé-mignon suíno com o gengibre fresco.",
-        "Adicione os liques e shoyu claro e jogue com as cebolas da primavera.",
+        "Acrescente as lichias e o shoyu claro e misture com a cebolinha.",
         "Sirva com arroz de jasmin."
       ]
     },
@@ -10276,7 +10276,7 @@
       "ingredients": [
         {
           "name": "paleta suína",
-          "note": "pele ligada"
+          "note": "com pele"
         },
         {
           "name": "sementes de alcarávia"
@@ -10306,7 +10306,7 @@
       "ingredients": [
         {
           "name": "lombo de porco",
-          "note": "escalopes finas"
+          "note": "em bifes finos"
         },
         {
           "name": "farinha de rosca"
@@ -10328,7 +10328,7 @@
         }
       ],
       "steps": [
-        "Sazonar o lombo de porco com a pimenta branca, revestir-se de farinha de trigo, ovos e grãos.",
+        "Tempere o lombo suíno com pimenta-branca e passe-o na farinha de trigo, nos ovos batidos e na farinha de rosca, nessa ordem.",
         "Fritar no óleo de girassol até dourado e servir com limão."
       ]
     },
@@ -10360,7 +10360,7 @@
         }
       ],
       "steps": [
-        "Seque o filé-mignon suíno na manteiga com a salvia e assado a 200 °C durante 12 minutos.",
+        "Sele o filé-mignon suíno na manteiga com a sálvia e asse a 200 °C por 12 minutos.",
         "Frite as maçãs na panela, chame com os calvados e adicione o creme de leite fresco.",
         "Corte o porco e sirva com o molho."
       ]
@@ -10368,7 +10368,7 @@
     {
       "id": "pork-chop-with-smoked-butter-and-apple",
       "title": "Bisteca suína com manteiga defumada e maçã",
-      "why": "Manteiga defumada e terno de porco um toasty, branco com passagem por carvalho.",
+      "why": "A manteiga defumada e a carne suína combinam com um branco com notas tostadas de carvalho.",
       "twist": {
         "ingredient": "manteiga defumada"
       },
@@ -10394,18 +10394,19 @@
     },
     {
       "id": "pork-secreto-with-orange-and-thyme",
-      "title": "Secreto de porco com laranja e tomilho",
-      "why": "Suculento porco ibérico e roupa de laranja um rosado frutado.",
+      "title": "Carne suína grelhada com laranja e tomilho",
+      "why": "A suculência da carne ibérica e o frescor da laranja combinam com um rosé frutado.",
       "twist": {
         "ingredient": "laranja"
       },
       "ingredients": [
         {
-          "name": "secreto suíno"
+          "name": "carne suína",
+          "note": "use o corte ibérico conhecido como secreto"
         },
         {
           "name": "laranja",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "tomilho"
@@ -10421,8 +10422,8 @@
         }
       ],
       "steps": [
-        "Marine o segredo de porco com a laranja, tomilho, alho e azeite.",
-        "Grelhe em fogo alto por 3–4 minutos por lado e espolvore com sal em flocos."
+        "Marine a carne com as raspas e o suco da laranja, o tomilho, o alho e o azeite.",
+        "Grelhe em fogo alto por 3–4 minutos de cada lado e finalize com sal em flocos."
       ]
     },
     {
@@ -10435,7 +10436,7 @@
       "ingredients": [
         {
           "name": "barriga de porco",
-          "note": "pele ligada"
+          "note": "com pele"
         },
         {
           "name": "pólen de funcho"
@@ -10451,7 +10452,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest"
+          "note": "raspas da casca"
         }
       ],
       "steps": [
@@ -10512,16 +10513,16 @@
           "name": "creme de leite fresco"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "manteiga"
         }
       ],
       "steps": [
-        "Imerja as poeiras no vinho branco seco.",
+        "Deixe as ameixas secas de molho no vinho branco seco.",
         "Secar o filé-mignon suíno na manteiga e assar durante 12 minutos.",
-        "Suave o echalota, adicione as ameixas secas, vinho e creme de leite fresco e reduza. Sirva com o porco cortado."
+        "Suave o chalota, adicione as ameixas secas, vinho e creme de leite fresco e reduza. Sirva com o porco cortado."
       ]
     },
     {
@@ -10584,7 +10585,7 @@
       "steps": [
         "Asse as costelas de porco cobertas a 160 °C durante 2 horas.",
         "Cozinhe em fogo baixo as ameixas com o anis-estrelado, o shoyu claro, o mel e o gengibre fresco até formar uma calda espessa.",
-        "Escove as costelas e assado descoberto a 220 °C durante 20 minutos."
+        "Pincele as costelas com o molho e asse sem cobrir a 220 °C por 20 minutos."
       ]
     },
     {
@@ -10597,7 +10598,7 @@
       "ingredients": [
         {
           "name": "lombo de porco",
-          "note": "escalopes finas"
+          "note": "em bifes finos"
         },
         {
           "name": "farinha de rosca"
@@ -10641,7 +10642,7 @@
           "name": "açúcar mascavo claro"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         },
         {
           "name": "pães de hambúrguer"
@@ -10650,7 +10651,7 @@
       "steps": [
         "Esfregue o paleta suína com o café moído, açúcar mascavo claro e chipotle em adobo.",
         "Cozinhe coberta a 140 °C durante 6 horas.",
-        "Shred, jogue com o vinagre de sidra e sucos e sirva nos pãezinhos de hambúrguer."
+        "Desfie a carne, misture com o vinagre de maçã e o caldo do assado e sirva nos pães de hambúrguer."
       ]
     },
     {
@@ -10674,7 +10675,7 @@
           "name": "páprica defumada"
         },
         {
-          "name": "vinagre de sidra"
+          "name": "vinagre de maçã"
         },
         {
           "name": "açúcar mascavo claro"
@@ -10682,7 +10683,7 @@
       ],
       "steps": [
         "Esfregue a páprica defumada e o açúcar mascavo claro nas costelinhas e asse a 140 °C por 2½ horas.",
-        "Misture o melaço, o café moído e vinagre de sidra, escove e grelha até que seja pegajoso."
+        "Misture o melaço, o café moído e o vinagre de maçã. Pincele sobre as costelinhas e grelhe até a cobertura aderir."
       ]
     },
     {
@@ -10717,7 +10718,7 @@
     },
     {
       "id": "pork-and-clams-with-coriander-seed",
-      "title": "Carne de porco e amêijoas com sementes de coentro",
+      "title": "Carne de porco e vôngoles com sementes de coentro",
       "why": "Os moluscos porcos e salgados querem um branco leve e crocante.",
       "twist": {
         "ingredient": "sementes de coentro"
@@ -10725,10 +10726,10 @@
       "ingredients": [
         {
           "name": "paleta suína",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
-          "name": "amêijoas"
+          "name": "vôngoles"
         },
         {
           "name": "vinho branco seco"
@@ -10751,7 +10752,7 @@
       "steps": [
         "Marine o paleta suína com o vinho branco seco, alho e sementes de coentro durante 2 horas.",
         "Doure o porco, adicione a marinada e os moluscos e cubra até que os moluscos se abram.",
-        "Jogue com as batatas e folhas de coentro."
+        "Misture com as batatas e as folhas de coentro."
       ]
     },
     {
@@ -10815,7 +10816,7 @@
         },
         {
           "name": "laranja",
-          "note": "em cunhas"
+          "note": "em gomos"
         }
       ],
       "steps": [
@@ -10826,7 +10827,7 @@
     {
       "id": "pork-carnitas-with-orange-and-cumin",
       "title": "Carnitas de porco com laranja e cominho",
-      "why": "Porco apimentado e roupa de laranja um tinto frutado e picante.",
+      "why": "A carne suína crocante e apimentada e a laranja combinam com um tinto frutado e com notas de especiarias.",
       "twist": {
         "ingredient": "sementes de cominho"
       },
@@ -10879,7 +10880,7 @@
         },
         {
           "name": "cenouras",
-          "note": "picled"
+          "note": "em conserva"
         },
         {
           "name": "pepino"
@@ -10915,7 +10916,7 @@
         },
         {
           "name": "repolho branco",
-          "note": "triturado finamente"
+          "note": "em tiras finas"
         },
         {
           "name": "suco de yuzu"
@@ -10960,7 +10961,7 @@
       ],
       "steps": [
         "Mantenha a cebola na manteiga e misture com os damascos secos, grãos e tomilho.",
-        "Coisas e rolo o lombo de porco e assado a 190 °C durante 75 minutos."
+        "Recheie e enrole o lombo suíno. Asse a 190 °C por 75 minutos."
       ]
     },
     {
@@ -10976,7 +10977,7 @@
         },
         {
           "name": "berinjelas",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "tomates"
@@ -11011,7 +11012,7 @@
       "ingredients": [
         {
           "name": "massa de pizza",
-          "note": "bolas"
+          "note": "em porções arredondadas"
         },
         {
           "name": "passata"
@@ -11031,7 +11032,7 @@
         }
       ],
       "steps": [
-        "Estenda a massa da pizza, espalhe com a passata e assine no forno mais alto por 8–10 minutos.",
+        "Abra a massa de pizza, espalhe a passata e asse na temperatura máxima do forno por 8–10 minutos.",
         "Arranque a burrata, disperse com as sementes de erva-doce e manjericão e chore com azeite."
       ]
     },
@@ -11058,7 +11059,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "grueso"
+          "note": "moída grosseiramente"
         },
         {
           "name": "alho"
@@ -11086,11 +11087,11 @@
       "ingredients": [
         {
           "name": "pimentão vermelho",
-          "note": "topos removidos"
+          "note": "sem a parte superior"
         },
         {
           "name": "arroz basmati",
-          "note": "par-cozido"
+          "note": "pré-cozido"
         },
         {
           "name": "pinolis"
@@ -11114,13 +11115,13 @@
       "steps": [
         "Misture o arroz Basmati com os pinolis, as groselhas, o especiarias e metade dos tomates.",
         "Preencha a pimenta vermelha e coloque num prato no resto dos tomates.",
-        "Drizzle com azeite de oliva e cozinhe a 190 °C durante 45 minutos. Termine com anel."
+        "Regue com azeite de oliva e cozinhe a 190 °C durante 45 minutos. Termine com anel."
       ]
     },
     {
       "id": "mushroom-risotto-with-smoked-butter",
-      "title": "Risotto de cogumelos com manteiga defumada",
-      "why": "arroz cremoso e manteiga defumada roupa um toasty, carvalho branco.",
+      "title": "Risoto de cogumelos com manteiga defumada",
+      "why": "O arroz cremoso e a manteiga defumada combinam com um branco com notas tostadas de carvalho.",
       "twist": {
         "ingredient": "manteiga defumada"
       },
@@ -11138,7 +11139,7 @@
           "name": "vinho branco seco"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "parmesão"
@@ -11148,7 +11149,7 @@
         }
       ],
       "steps": [
-        "Frite os cogumelos de castanha e reserve. Mantenha o echalota macio, adicione o arroz arbóreo e o vinho branco seco.",
+        "Frite os cogumelos de castanha e reserve. Mantenha o chalota macio, adicione o arroz arbóreo e o vinho branco seco.",
         "Adicione o estoque de legumes um concheiro por 18 minutos, depois os cogumelos.",
         "Bata na manteiga defumada e no parmesano."
       ]
@@ -11347,7 +11348,7 @@
       "ingredients": [
         {
           "name": "berinjelas",
-          "note": "em bastãos"
+          "note": "em palitos"
         },
         {
           "name": "pimenta-de-Sichuan em grãos"
@@ -11376,8 +11377,8 @@
       ],
       "steps": [
         "Fritar as melgueiras no óleo de girassol até que fiquem macias.",
-        "Adicione o alho, o gengibre fresco e as pimentas de sichuan, em seguida, o vinagre de arroz, o açúcar de caster e o shoyu claro.",
-        "Jogue e sirva com arroz de jasmin."
+        "Adicione o alho, o gengibre fresco e as pimentas de sichuan, em seguida, o vinagre de arroz, o açúcar refinado e o shoyu claro.",
+        "Misture e sirva com arroz-jasmim."
       ]
     },
     {
@@ -11415,7 +11416,7 @@
       ],
       "steps": [
         "Corte a abobrinha, batata-doce e cogumelos shiitake.",
-        "Mergulhe em uma massa de farinha lisa e água espumosa e frite no óleo de girassol a 180 °C.",
+        "Mergulhe em uma massa de farinha de trigo e água espumosa e frite no óleo de girassol a 180 °C.",
         "Sirva com a maionese misturada com o yuzu kosho."
       ]
     },
@@ -11432,7 +11433,7 @@
         },
         {
           "name": "espinafre",
-          "note": "murchado e picado"
+          "note": "murchado no fogo e picado"
         },
         {
           "name": "parmesão"
@@ -11449,7 +11450,7 @@
         }
       ],
       "steps": [
-        "Misture a ricota, espinafre, parmesano e farinha lisa e role em bolas.",
+        "Misture a ricota, espinafre, parmesano e farinha de trigo e role em bolas.",
         "Pochinha por 3–4 minutos até que eles flutuem.",
         "Derrete a manteiga com o acre e a colher."
       ]
@@ -11457,7 +11458,7 @@
     {
       "id": "kasespatzle-with-crispy-onions-and-caraway",
       "title": "Käsespätzle com cebola crocante e alcarávia",
-      "why": "Macarrão chique e roupa de alcarávia um branco austríaco pimenta.",
+      "why": "A massa com queijo e a alcarávia combinam com um branco austríaco com notas apimentadas.",
       "twist": {
         "ingredient": "sementes de alcarávia"
       },
@@ -11647,7 +11648,7 @@
           "name": "cogumelos cremini"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "cenouras"
@@ -11666,11 +11667,11 @@
         },
         {
           "name": "batatas",
-          "note": "mashed"
+          "note": "amassadas"
         }
       ],
       "steps": [
-        "Doure os cogumelos de castanha e echalota, adicione as cenouras, extrato de tomate, vinho tinto, dente de garra e tomilho e ferva por 35 minutos.",
+        "Doure os cogumelos de castanha e chalota, adicione as cenouras, extrato de tomate, vinho tinto, dente de garra e tomilho e ferva por 35 minutos.",
         "Sirva sobre purê de batatas."
       ]
     },
@@ -11689,7 +11690,7 @@
           "name": "castanhas"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "creme de leite fresco"
@@ -11705,7 +11706,7 @@
         }
       ],
       "steps": [
-        "Fritar os cogumelos silvestres com o echalota e tomilho, adicionar as castanhas, creme de leite fresco e sal defumado.",
+        "Fritar os cogumelos silvestres com o chalota e tomilho, adicionar as castanhas, creme de leite fresco e sal defumado.",
         "Coloque em um prato de torta, colar com o pastel e assar a 200 °C durante 30 minutos."
       ]
     },
@@ -11719,7 +11720,7 @@
       "ingredients": [
         {
           "name": "berinjelas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "cebola"
@@ -11756,7 +11757,7 @@
       "ingredients": [
         {
           "name": "abóbora-manteiga",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "melaço de romã"
@@ -11776,7 +11777,7 @@
       ],
       "steps": [
         "Asse a abóbora com o azeite a 200 °C durante 35 minutos.",
-        "Drizzle com o melaço de romã e top com feta, sementes de romã e hortelã."
+        "Regue com o melaço de romã e finalize com queijo feta, sementes de romã e hortelã."
       ]
     },
     {
@@ -11809,7 +11810,7 @@
         }
       ],
       "steps": [
-        "Escove a couve-flor com o azeite e a água de açafrão e assado a 220 °C durante 25 minutos.",
+        "Pincele a couve-flor com o azeite e a água com açafrão. Asse a 220 °C por 25 minutos.",
         "Dispersão com passas douradas, pinolis e alcaparras."
       ]
     },
@@ -11846,7 +11847,7 @@
       "steps": [
         "Cozinhe o orzo, adicionando as ervilhas nos últimos 2 minutos.",
         "Jogar com o suco de limão, azeite de oliva, hortelã e feta desmoronada.",
-        "Espolvore com somac."
+        "Salpique com sumagre."
       ]
     },
     {
@@ -11882,7 +11883,7 @@
       "steps": [
         "Cozinhe os macarrão de soba e enxague em água fria.",
         "Misture o shoyu claro, mirin e vinagre de arroz.",
-        "Jogue com as folhas de pepino e shiso e disperse com sementes de sésamo torradas."
+        "Misture com o pepino e as folhas de shiso. Finalize com gergelim torrado."
       ]
     },
     {
@@ -11930,7 +11931,7 @@
       "ingredients": [
         {
           "name": "batata-doce",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "feijões pretos"
@@ -12009,7 +12010,7 @@
         },
         {
           "name": "azedinha",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "alcaparras"
@@ -12033,11 +12034,11 @@
       "ingredients": [
         {
           "name": "dourada",
-          "note": "Filetado, grau sashimi"
+          "note": "em filés próprios para sashimi"
         },
         {
           "name": "maçã verde",
-          "note": "finamente dados"
+          "note": "em cubos pequenos"
         },
         {
           "name": "sementes de aipo"
@@ -12051,7 +12052,7 @@
       ],
       "steps": [
         "Corte o bream do mar finamente e deitar em placas frias.",
-        "Topar com a maçã verde, suco de limão e azeite de oliva e espremer com sementes de aipo."
+        "Distribua a maçã verde por cima, regue com o suco de limão e o azeite e salpique as sementes de aipo."
       ]
     },
     {
@@ -12067,7 +12068,7 @@
         },
         {
           "name": "gengibre fresco",
-          "note": "em fósforos"
+          "note": "em palitos finos"
         },
         {
           "name": "cebolinhas"
@@ -12103,7 +12104,7 @@
         },
         {
           "name": "batatas",
-          "note": "cortar em chips"
+          "note": "em palitos para fritar"
         },
         {
           "name": "óleo de girassol"
@@ -12113,7 +12114,7 @@
         },
         {
           "name": "ervilhas",
-          "note": "mushy"
+          "note": "amassadas"
         }
       ],
       "steps": [
@@ -12132,11 +12133,11 @@
       "ingredients": [
         {
           "name": "bacalhau salgado",
-          "note": "embebido e em flocos"
+          "note": "dessalgado e separado em lascas"
         },
         {
           "name": "batatas",
-          "note": "mashed"
+          "note": "amassadas"
         },
         {
           "name": "ovos"
@@ -12170,10 +12171,10 @@
         },
         {
           "name": "manteiga",
-          "note": "frio, dados"
+          "note": "gelada, em cubos"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "vinho branco seco"
@@ -12186,7 +12187,7 @@
         }
       ],
       "steps": [
-        "Reduza o vinho branco de echalota e seco, depois bate na manteiga e na flor de sabugueiro cordial.",
+        "Reduza o vinho branco de chalota e seco, depois bate na manteiga e na flor de sabugueiro cordial.",
         "Cozinhe em fogo baixo o alabote por 6–7 minutos e blanqueie os aspargos verdes.",
         "Sirva com o molho."
       ]
@@ -12205,11 +12206,11 @@
         },
         {
           "name": "toranja",
-          "note": "rosa, segmentado"
+          "note": "rosa, em gomos sem membrana"
         },
         {
           "name": "funcho",
-          "note": "barbeado"
+          "note": "em lâminas finas"
         },
         {
           "name": "azeite de oliva"
@@ -12219,7 +12220,7 @@
         }
       ],
       "steps": [
-        "Jogue o funcho com a toranja e metade do azeite.",
+        "Misture o funcho com a toranja e metade do azeite.",
         "Segar o lado da pele do baixo até que seja crocante.",
         "Sirva na salada com aneto."
       ]
@@ -12294,7 +12295,7 @@
       ],
       "steps": [
         "Misture o suco de limão-taiti com a pasta de aji amarillo, a polpa do maracujá e alguns recortes de peixe em leche de tigre.",
-        "Verter sobre o baixo-mar dados e sair por 3 minutos.",
+        "Despeje o molho sobre o robalo em cubos e deixe descansar por 3 minutos.",
         "Sirva com a batata-doce, cebola roxa, pimenta-rosa em grãos e folhas de coentro."
       ]
     },
@@ -12362,7 +12363,7 @@
       ],
       "steps": [
         "Misture o arroz Basmati com dois ovos duros picados, o enndelo, a manteiga e o sal defumado.",
-        "Camada com os filés de salmão no pastel, enrole e escove com o último dos ovos, batido.",
+        "Monte as camadas com os filés de salmão sobre a massa folhada. Enrole e pincele com o último ovo batido.",
         "Cozinhe a 200 °C por 35 a 40 minutos."
       ]
     },
@@ -12458,7 +12459,7 @@
         }
       ],
       "steps": [
-        "Escove os filés de cavala com o harissa rosa e grelha por 4 minutos.",
+        "Pincele os filés de cavala com a harissa de rosas e grelhe por 4 minutos.",
         "Aqueça os grãos com o azeite, suco de limão e salsa.",
         "Sirva juntos."
       ]
@@ -12494,7 +12495,7 @@
         }
       ],
       "steps": [
-        "Coloque o baixo-mar com o capim-limão e vapor por 12–15 minutos.",
+        "Recheie o robalo com o capim-limão e cozinhe no vapor por 12–15 minutos.",
         "Misture o suco de limão-taiti, pimenta vermelha, alho, molho de peixe e açúcar de palma e coloque sobre o peixe."
       ]
     },
@@ -12584,15 +12585,15 @@
           "name": "vinho tinto"
         },
         {
-          "name": "echalota"
+          "name": "chalota"
         },
         {
           "name": "azeite de oliva"
         }
       ],
       "steps": [
-        "Cozinhe as lentilhas de puy com o echalota, o vinho tinto e as bagas de zimbro até que estejam macias.",
-        "Seque os bifes de atum no azeite por 1 minuto por lado.",
+        "Cozinhe as lentilhas de puy com o chalota, o vinho tinto e as bagas de zimbro até que estejam macias.",
+        "Sele os bifes de atum no azeite por 1 minuto de cada lado.",
         "Sirva nas lentilhas."
       ]
     },
@@ -12606,14 +12607,14 @@
       "ingredients": [
         {
           "name": "cavala defumada",
-          "note": "descamados"
+          "note": "em lascas"
         },
         {
           "name": "arroz basmati"
         },
         {
           "name": "ovos",
-          "note": "soft-boiled"
+          "note": "cozidos com a gema mole"
         },
         {
           "name": "cebola"
@@ -12630,7 +12631,7 @@
       ],
       "steps": [
         "Mantenha a cebola na manteiga com o pó de curry, adicione o arroz Basmati e cozinhe em água até que seja sensível.",
-        "Dobre a sacola defumada e top com os ovos e salsa."
+        "Incorpore delicadamente a cavala defumada e finalize com os ovos e a salsa."
       ]
     },
     {
@@ -12649,7 +12650,7 @@
         },
         {
           "name": "funcho",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "caldo de legumes"
@@ -12684,7 +12685,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "grosseiramente terra"
+          "note": "moagem grossa"
         }
       ],
       "steps": [
@@ -12702,7 +12703,7 @@
       "ingredients": [
         {
           "name": "batata chips",
-          "note": "corte espesso"
+          "note": "em fatias grossas"
         },
         {
           "name": "creme fraiche"
@@ -12719,7 +12720,7 @@
       ],
       "steps": [
         "Tope cada uma das batatas fritas com um pequeno creme fraiche e ovos de truta.",
-        "Termine com o zest de yuzu e a cebolinha."
+        "Termine com o raspas de yuzu e a cebolinha."
       ]
     },
     {
@@ -12753,8 +12754,8 @@
         }
       ],
       "steps": [
-        "Faça um bêchamel grosso com manteiga, farinha lisa, leite e noz-moscada.",
-        "Sandwich o pão de fermentação natural com presunto cozido e gruyère, top com béchamel e mais queijo.",
+        "Faça um bêchamel grosso com manteiga, farinha de trigo, leite e noz-moscada.",
+        "Recheie o pão de fermentação natural com presunto cozido e queijo Gruyère. Cubra com molho branco e mais queijo.",
         "Cozinhe a 220 °C por 10 minutos e corte em pequenos quadrados."
       ]
     },
@@ -12785,7 +12786,7 @@
       "steps": [
         "Coloque as pipocas no óleo de girassol em uma panela coberta.",
         "Doure a manteiga com as folhas de sábio até crocante.",
-        "Jogue com pipoca e sal em flocos."
+        "Misture com a pipoca e o sal em flocos."
       ]
     },
     {
@@ -12798,7 +12799,7 @@
       "ingredients": [
         {
           "name": "azeitonas verdes",
-          "note": "grande, picado"
+          "note": "grandes, sem caroço"
         },
         {
           "name": "carne suína moída"
@@ -12854,7 +12855,7 @@
       ],
       "steps": [
         "Cozinhe a cebola lentamente no azeite por 40 minutos.",
-        "Espalhem sobre a massa da pizza, top com anchovas, azeitonas pretas e origano seco.",
+        "Espalhe a cebola sobre a massa de pizza e distribua as anchovas, as azeitonas pretas e o orégano seco por cima.",
         "Cozinhe a 220 °C por 15 minutos."
       ]
     },
@@ -12979,9 +12980,9 @@
         }
       ],
       "steps": [
-        "Esfregue o zest de yuzu no sal em flocos.",
+        "Esfregue o raspas de yuzu no sal em flocos.",
         "Blister os pimentões de Padrón no azeite de oliva em fogo alto.",
-        "Jogue com o sal de yuzu."
+        "Misture com o sal de yuzu."
       ]
     },
     {
@@ -12994,7 +12995,7 @@
       "ingredients": [
         {
           "name": "anchovas frescas",
-          "note": "filetado"
+          "note": "em filés"
         },
         {
           "name": "vinagre de Jerez"
@@ -13028,7 +13029,7 @@
         },
         {
           "name": "manteiga",
-          "note": "culturado"
+          "note": "fermentada"
         },
         {
           "name": "sementes de erva-doce",
@@ -13066,7 +13067,7 @@
       ],
       "steps": [
         "Enrole uma anchova, uma azeitona verde e uma pimenta guindilla em cada broche.",
-        "Drizzle com azeite de oliva."
+        "Regue com azeite de oliva."
       ]
     },
     {
@@ -13164,7 +13165,7 @@
         }
       ],
       "steps": [
-        "Cozinhe a manteiga e a farinha lisa, bata no leite para um bêchamel grosso, adicione o jamón e fume páprica e esfrie.",
+        "Cozinhe a manteiga e a farinha de trigo, bata no leite para um bêchamel grosso, adicione o jamón e fume páprica e esfrie.",
         "Forme, mergulhe nos ovos e em pães e frite no óleo de girassol a 180 °C."
       ]
     },
@@ -13242,7 +13243,7 @@
       "ingredients": [
         {
           "name": "halloumi",
-          "note": "em bastãos"
+          "note": "em palitos"
         },
         {
           "name": "farinha de trigo"
@@ -13261,8 +13262,8 @@
         }
       ],
       "steps": [
-        "Ponha o halloumi na farinha lisa e frite no óleo de girassol até dourado.",
-        "Drizzle com o mel misturado com água de rosas e pulverizar com zaatar."
+        "Ponha o halloumi na farinha de trigo e frite no óleo de girassol até dourado.",
+        "Regue com o mel misturado com água de rosas e pulverizar com zaatar."
       ]
     },
     {
@@ -13301,7 +13302,7 @@
     },
     {
       "id": "vegetable-pakoras-with-tamarind-chutney",
-      "title": "Pakoras vegetais com chutney tamarind",
+      "title": "Pakoras de legumes com chutney de tamarindo",
       "why": "Bateria picada e chutney doce-sor terno um branco perfumado.",
       "twist": {
         "ingredient": "pasta de tamarindo"
@@ -13338,7 +13339,7 @@
     {
       "id": "thai-fish-cakes-with-lime-leaf-and-cucumber-relish",
       "title": "Bolinhos tailandeses de peixe com folha de lima makrut e conserva de pepino",
-      "why": "Folha de limão-taiti e doce-sour savouroso terno um branco fora-seco.",
+      "why": "A folha de lima makrut e a conserva agridoce de pepino combinam com um branco meio seco.",
       "twist": {
         "ingredient": "folhas de lima makrut"
       },
@@ -13351,7 +13352,7 @@
         },
         {
           "name": "folhas de lima makrut",
-          "note": "triturado"
+          "note": "em tiras finas"
         },
         {
           "name": "vagens"
@@ -13372,7 +13373,7 @@
       "steps": [
         "Blitze o lombo de bacalhau com a pasta de curry vermelho e folhas de lima de kaffir, misturar os feijões verdes e formar bolos.",
         "Fritar no óleo de girassol.",
-        "Sirva com o pepino no vinagre de arroz e açúcar de caster."
+        "Sirva com o pepino no vinagre de arroz e açúcar refinado."
       ]
     },
     {
@@ -13408,7 +13409,7 @@
       ],
       "steps": [
         "Misture a carne de porco, o repolho branco e o gengibre fresco e preencha as embrulhas do gyoza.",
-        "Fritar no óleo de girassol até dourado, adicionar um toque de água, cobertura e vapor por 3 minutos.",
+        "Frite no óleo de girassol até dourar. Adicione um pouco de água, tampe e cozinhe no vapor por 3 minutos.",
         "Sirva com o shoyu claro misturado com o suco de yuzu."
       ]
     },
@@ -13442,7 +13443,7 @@
       ],
       "steps": [
         "Misture a beterraba, os grãos chiques, o tahini e o suco de limão até que seja suave.",
-        "Espolvore com dukkah e sirva com pão achatado."
+        "Salpique com dukkah e sirva com pão achatado."
       ]
     },
     {
@@ -13455,7 +13456,7 @@
       "ingredients": [
         {
           "name": "arroz arbóreo",
-          "note": "estilo Risotto cozido, refrigerado"
+          "note": "cozido como risoto e deixado esfriar"
         },
         {
           "name": "cogumelos cremini",
@@ -13463,7 +13464,7 @@
         },
         {
           "name": "scamorza defumada",
-          "note": "dados"
+          "note": "em cubos"
         },
         {
           "name": "farinha de rosca"
@@ -13546,7 +13547,7 @@
       ],
       "steps": [
         "Pressione a massa da pizza em uma lata com óleo e deixe subir.",
-        "Mergulha com os dedos, top com os tomates-cereja, azeite de oliva, orégano seco e sal em flocos.",
+        "Faça pequenas cavidades na massa com as pontas dos dedos. Distribua os tomates-cereja e o orégano seco, regue com azeite e finalize com sal em flocos.",
         "Cozinhe a 220 °C durante 20–25 minutos."
       ]
     },
@@ -13601,7 +13602,7 @@
       ],
       "steps": [
         "Misture a carne de cordeiro com o ras el hanout e role dentro do bolo.",
-        "Escove com ovos, pulverize com sementes de nigela e corte em pedaços.",
+        "Pincele com os ovos, salpique as sementes de nigela e corte em pedaços.",
         "Cozinhe a 200 °C durante 25 minutos."
       ]
     },
@@ -13658,7 +13659,7 @@
         },
         {
           "name": "bacon defumado",
-          "note": "metade"
+          "note": "ao meio"
         }
       ],
       "steps": [
@@ -13680,7 +13681,7 @@
         },
         {
           "name": "pimenta-do-reino",
-          "note": "grueso"
+          "note": "moída grosseiramente"
         },
         {
           "name": "shoyu claro"
@@ -13693,7 +13694,7 @@
         }
       ],
       "steps": [
-        "Jogue o bife de lombo com pimenta-do-reino, shoyu claro, alho e azeite de oliva.",
+        "Tempere o contrafilé com a pimenta-do-reino, o shoyu claro, o alho e o azeite.",
         "Rosca para os broches e grelha por 4–5 minutos."
       ]
     },
@@ -13725,14 +13726,14 @@
         }
       ],
       "steps": [
-        "Misture a carne bovina moída, ovos e páprica defumados em almôndegas pequenas e assado a 200 °C durante 15 minutos.",
+        "Misture a carne moída, a farinha de rosca, os ovos e a páprica defumada. Modele pequenas almôndegas e asse a 200 °C por 15 minutos.",
         "Aqueça a geleia de cereja preta com o vinagre balsâmico e envolva as almôndegas nesse molho."
       ]
     },
     {
       "id": "chorizo-in-red-wine-with-cloves",
       "title": "Chorizo em vinho tinto com cravos",
-      "why": "Chorizo defumado e roupa de vinho um estruturado, vermelho carvalhado.",
+      "why": "O chorizo defumado e o vinho do preparo combinam com um tinto estruturado, com notas de carvalho.",
       "twist": {
         "ingredient": "cravos-da-índia"
       },
@@ -13793,7 +13794,7 @@
       "ingredients": [
         {
           "name": "pele suína",
-          "note": "marcado"
+          "note": "com cortes superficiais"
         },
         {
           "name": "sálvia",
@@ -13804,7 +13805,7 @@
         },
         {
           "name": "maçãs",
-          "note": "cozido para um molho"
+          "note": "cozido até virar molho"
         }
       ],
       "steps": [
@@ -13852,7 +13853,7 @@
       "ingredients": [
         {
           "name": "linguiças de veado",
-          "note": "descascado"
+          "note": "sem a tripa"
         },
         {
           "name": "massa folhada"
@@ -13869,7 +13870,7 @@
       ],
       "steps": [
         "Misture as salsichas de veneno com os mirtilos e o tomilho e role dentro do pastel.",
-        "Escove com ovos, corte em pedaços e cozinhe a 200 °C durante 25 minutos."
+        "Pincele com os ovos, corte em pedaços e asse a 200 °C por 25 minutos."
       ]
     },
     {
@@ -13885,7 +13886,7 @@
         },
         {
           "name": "aipo",
-          "note": "em bastãos"
+          "note": "em palitos"
         },
         {
           "name": "sementes de aipo",
@@ -13913,7 +13914,7 @@
         },
         {
           "name": "damascos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "tomilho"
@@ -13945,7 +13946,7 @@
         },
         {
           "name": "lúcia-lima",
-          "note": "triturado finamente"
+          "note": "em tiras finas"
         },
         {
           "name": "azeite de oliva"
@@ -13953,7 +13954,7 @@
       ],
       "steps": [
         "Espalhe o queijo de cabra em um prato.",
-        "Top com a maçã verde, verbena de limão e azeite de oliva."
+        "Finalize com a maçã verde, a lúcia-lima e o azeite."
       ]
     },
     {
@@ -13966,7 +13967,7 @@
       "ingredients": [
         {
           "name": "Comté",
-          "note": "idade"
+          "note": "maturado"
         },
         {
           "name": "avelãs"
@@ -14052,7 +14053,7 @@
         },
         {
           "name": "batatas",
-          "note": "pequeno, fervido"
+          "note": "pequenas e cozidas"
         },
         {
           "name": "cornichons"
@@ -14115,7 +14116,7 @@
     {
       "id": "taleggio-with-crystallised-ginger-and-walnuts",
       "title": "Taleggio com gengibre cristalizado e nozes",
-      "why": "Ginger e cremosa roupa de queijo lavado com um branco perfumado.",
+      "why": "O gengibre e a cremosidade do queijo de casca lavada combinam com um branco aromático.",
       "twist": {
         "ingredient": "gengibre cristalizado"
       },
@@ -14176,14 +14177,14 @@
       "ingredients": [
         {
           "name": "manchego",
-          "note": "idade"
+          "note": "maturado"
         },
         {
           "name": "marmelada"
         },
         {
           "name": "pimenta-do-reino",
-          "note": "quebrado"
+          "note": "em grãos quebrados"
         },
         {
           "name": "biscoitos salgados de aveia"
@@ -14196,7 +14197,7 @@
     },
     {
       "id": "parmigiano-with-aged-balsamic",
-      "title": "Parmigiano com balsámico envelhecido",
+      "title": "Parmigiano com vinagre balsâmico envelhecido",
       "why": "Crystalline Parmigiano precisa de uma firma, vermelho salgado.",
       "twist": {
         "ingredient": "vinagre balsâmico"
@@ -14204,16 +14205,16 @@
       "ingredients": [
         {
           "name": "parmesão",
-          "note": "idade 24 meses"
+          "note": "maturado por 24 meses"
         },
         {
           "name": "vinagre balsâmico",
-          "note": "idade"
+          "note": "envelhecido"
         }
       ],
       "steps": [
         "Quebre o parmesano em pedaços.",
-        "Drizzle com algumas gotas do vinagre balsâmico."
+        "Regue com algumas gotas do vinagre balsâmico."
       ]
     },
     {
@@ -14251,7 +14252,7 @@
       "ingredients": [
         {
           "name": "mimolette",
-          "note": "idade"
+          "note": "maturado"
         },
         {
           "name": "nozes",
@@ -14265,7 +14266,7 @@
         }
       ],
       "steps": [
-        "Jogue as nozes com o mel e café moído.",
+        "Misture as nozes com o mel e o café moído.",
         "Sirva com o mimolette."
       ]
     },
@@ -14302,7 +14303,7 @@
       "ingredients": [
         {
           "name": "provolone",
-          "note": "idade"
+          "note": "maturado"
         },
         {
           "name": "geleia de cereja preta"
@@ -14329,7 +14330,7 @@
         },
         {
           "name": "figos frescos",
-          "note": "triturado"
+          "note": "em quatro partes"
         },
         {
           "name": "funcho",
@@ -14395,7 +14396,7 @@
       ],
       "steps": [
         "Grelhe o samourza defumado em uma panela quente até dourado em ambos os lados.",
-        "Espolvore com orégano seco, flocos de chilli e azeite e sirva com pão de fermentação natural."
+        "Salpique com orégano seco, flocos de chilli e azeite e sirva com pão de fermentação natural."
       ]
     },
     {
@@ -14444,7 +14445,7 @@
       ],
       "steps": [
         "Desmonte o castelmagno em um prato.",
-        "Drizzle com mel e disperse com pétalas de rosa secas e nozes."
+        "Regue com mel e disperse com pétalas de rosa secas e nozes."
       ]
     },
     {
@@ -14457,7 +14458,7 @@
       "ingredients": [
         {
           "name": "feta",
-          "note": "bloco"
+          "note": "em peça"
         },
         {
           "name": "tomates-cereja"
@@ -14474,7 +14475,7 @@
       ],
       "steps": [
         "Coloque a feta num prato cercado pelos tomates cereza.",
-        "Espolvore com orégano seco e pimenta calabresa em flocos, encharque com azeite e assine a 200 °C durante 20 minutos."
+        "Salpique o orégano seco e a pimenta em flocos, regue com azeite e asse a 200 °C por 20 minutos."
       ]
     },
     {
@@ -14500,7 +14501,7 @@
       ],
       "steps": [
         "Espalhe o labneh em uma placa.",
-        "Drizzle com o azeite de oliva, pulverize com o zaatar e sirva com pão achatado."
+        "Regue com o azeite de oliva, pulverize com o zaatar e sirva com pão achatado."
       ]
     },
     {
@@ -14516,7 +14517,7 @@
         },
         {
           "name": "ameixas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "tomilho"
@@ -14620,7 +14621,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest"
+          "note": "raspas da casca"
         },
         {
           "name": "biscoitos salgados de aveia"
@@ -14650,7 +14651,7 @@
         }
       ],
       "steps": [
-        "Sirva o Valdeón com as tâmaras de medjool, aspergido com raspas laranja."
+        "Sirva o queijo Valdeón com as tâmaras Medjool e finalize com raspas de laranja."
       ]
     },
     {
@@ -14745,7 +14746,7 @@
         },
         {
           "name": "Reblochon",
-          "note": "metade horizontalmente"
+          "note": "cortado ao meio na horizontal"
         },
         {
           "name": "speck"
@@ -14793,7 +14794,7 @@
         },
         {
           "name": "baguette",
-          "note": "cubo"
+          "note": "em cubos"
         }
       ],
       "steps": [
@@ -14912,12 +14913,12 @@
         },
         {
           "name": "anis-estrelado",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
         "Derreta o chocolate amargo e a manteiga com o anis-estrelado.",
-        "Toque os ovos e o açúcar até que fique pálido, dobre no chocolate e farinha lisa.",
+        "Bata os ovos com o açúcar refinado até clarear. Incorpore delicadamente o chocolate e a farinha de trigo.",
         "Cozinhe em moldes manteigados a 200 °C durante 10–12 minutos e sirva com as cerejas ácidas."
       ]
     },
@@ -14943,7 +14944,7 @@
         },
         {
           "name": "café moído",
-          "note": "produzida como expresso"
+          "note": "prepare como café expresso"
         },
         {
           "name": "cacau em pó"
@@ -14951,7 +14952,7 @@
       ],
       "steps": [
         "Derrete o chocolate amargo e a manteiga com o expresso de café moído.",
-        "Bate os ovos e o açúcar de caster até que seja espesso e dobre.",
+        "Bata os ovos com o açúcar refinado até engrossar e incorpore delicadamente à mistura.",
         "Cozinhe a 170 °C por 35 a 40 minutos e poeira com cacau em pó."
       ]
     },
@@ -14977,7 +14978,7 @@
         },
         {
           "name": "cardamomo",
-          "note": "terra"
+          "note": "em pó"
         },
         {
           "name": "chocolate amargo",
@@ -15000,7 +15001,7 @@
       "ingredients": [
         {
           "name": "ameixas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "açúcar refinado"
@@ -15019,7 +15020,7 @@
         }
       ],
       "steps": [
-        "Jogue as ameixas com o açúcar e o gengibre molhado em um prato.",
+        "Em um refratário, misture as ameixas com o açúcar refinado e o gengibre em pó.",
         "Esfregue a manteiga na farinha de trigo e no açúcar mascavo claro e disperse.",
         "Cozinhe a 190 °C durante 40 minutos."
       ]
@@ -15052,12 +15053,12 @@
         },
         {
           "name": "cravos-da-índia",
-          "note": "terra fina"
+          "note": "moagem fina"
         }
       ],
       "steps": [
         "Derrete o chocolate amargo e a manteiga, bata na purê de castanhas, mel de castanheiro, cravos e gemas de ovo.",
-        "Aperte as claras de ovo com o açúcar e dobre.",
+        "Bata as claras com o açúcar refinado e incorpore delicadamente à mistura.",
         "Cozinhe a 170 °C por 35 a 40 minutos."
       ]
     },
@@ -15074,11 +15075,11 @@
         },
         {
           "name": "figos frescos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "nozes",
-          "note": "terra"
+          "note": "trituradas"
         },
         {
           "name": "manteiga"
@@ -15096,8 +15097,8 @@
       ],
       "steps": [
         "Line uma lata com o pastel de crosta curta.",
-        "Bata as nozes, manteiga, açúcar e ovos e espalhe no caso. Top com os figos frescos.",
-        "Cozinhe a 180 °C por 35 a 40 minutos e escove com o xarope de porto."
+        "Bata as nozes, a manteiga, o açúcar e os ovos. Espalhe a mistura sobre a massa e cubra com os figos frescos.",
+        "Asse a 180 °C por 35–40 minutos e pincele com a calda de vinho do Porto."
       ]
     },
     {
@@ -15126,7 +15127,7 @@
       ],
       "steps": [
         "Misture a recheio de frutas secas com especiarias com o espessura de aranha e o espessura de laranja.",
-        "Latas de torta de linha com o pastel de crosta curta, preencha e top com estrelas de pastelaria.",
+        "Forre as forminhas com a massa quebrada, coloque o recheio e cubra com estrelas feitas da própria massa.",
         "Cozinhe a 200 °C por 18–20 minutos e poeira com açúcar de confeiteiro."
       ]
     },
@@ -15157,7 +15158,7 @@
       ],
       "steps": [
         "Derrete o chocolate amargo com o creme de leite fresco e sal defumado, depois bata nas gemas de ovo.",
-        "Aperte as claras de ovo com o açúcar e dobre.",
+        "Bata as claras com o açúcar refinado e incorpore delicadamente à mistura.",
         "Acalme-se por 4 horas."
       ]
     },
@@ -15174,7 +15175,7 @@
         },
         {
           "name": "cerejas ácidas",
-          "note": "pitted"
+          "note": "sem caroço"
         },
         {
           "name": "amêndoas moídas"
@@ -15262,8 +15263,8 @@
         }
       ],
       "steps": [
-        "Derrete o chocolate amargo e a manteiga, bata no açúcar e os ovos de caster, e depois a farinha de trigo.",
-        "Dobre as cerejas ácidas secas e os peitos de cacau.",
+        "Derreta o chocolate amargo com a manteiga. Bata com o açúcar refinado e os ovos, depois acrescente a farinha de trigo.",
+        "Incorpore delicadamente as cerejas ácidas secas e os nibs de cacau.",
         "Cozer a 180 °C durante 22–25 minutos."
       ]
     },
@@ -15277,7 +15278,7 @@
       "ingredients": [
         {
           "name": "ovos",
-          "note": "apenas brancos"
+          "note": "só as claras"
         },
         {
           "name": "açúcar refinado"
@@ -15295,7 +15296,7 @@
       "steps": [
         "Toque as claras de ovo com o açúcar refinado em uma meringue dura e cozinhe a 120 °C durante 90 minutos.",
         "Cozinhe as cassis com um pouco de açúcar e o pó de regaliz.",
-        "Top com creme de leite fresco chicoteado e as cassis."
+        "Cubra com o creme de leite batido e as groselhas-pretas."
       ]
     },
     {
@@ -15311,7 +15312,7 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "ovos"
@@ -15328,7 +15329,7 @@
       ],
       "steps": [
         "Cego-fazer o pastel de crosta curta.",
-        "Infunda o creme de leite fresco com a verbena de limão, estira e bate com o limão, os ovos e o açúcar de caster.",
+        "Faça uma infusão de lúcia-lima no creme de leite fresco. Coe e bata com o limão, os ovos e o açúcar refinado.",
         "Verter no caso e assar a 150 °C durante 30 minutos até que acabe de configurar."
       ]
     },
@@ -15342,7 +15343,7 @@
       "ingredients": [
         {
           "name": "maracujá",
-          "note": "polpa sieved"
+          "note": "polpa passada pela peneira"
         },
         {
           "name": "ovos",
@@ -15360,7 +15361,7 @@
       ],
       "steps": [
         "Cozinhe o suco de maracujá com a flor de milho e metade do açúcar até que seja espessa, depois bata nas gemas de ovo.",
-        "Bata as claras de ovo com o resto do açúcar e dobrar dentro.",
+        "Bata as claras com o restante do açúcar e incorpore-as delicadamente à mistura.",
         "Coloque em ramekins manteigados e assar a 200 °C durante 12 minutos."
       ]
     },
@@ -15383,11 +15384,11 @@
         },
         {
           "name": "limão-taiti",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "capim-limão",
-          "note": "hematomas"
+          "note": "levemente amassado"
         },
         {
           "name": "coco tostado"
@@ -15452,7 +15453,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "gengibre em pó"
@@ -15474,7 +15475,7 @@
       "ingredients": [
         {
           "name": "abacaxi",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "açúcar mascavo claro"
@@ -15490,8 +15491,8 @@
         }
       ],
       "steps": [
-        "Jogue o abacaxi com o açúcar mascavo claro, rum escuro, anis-estrelado e manteiga.",
-        "Assado a 220 °C durante 20–25 minutos, basting."
+        "Misture o abacaxi com o açúcar mascavo claro, o rum escuro, o anis-estrelado e a manteiga.",
+        "Asse a 220 °C por 20–25 minutos, regando o abacaxi com a calda da assadeira durante o preparo."
       ]
     },
     {
@@ -15523,7 +15524,7 @@
       ],
       "steps": [
         "Misture os biscoitos digestivos com a manteiga derretida e pressione em uma lata.",
-        "Bata o cream cheese, açúcar de caster, ovos e suco de yuzu e versa sobre.",
+        "Bata o cream cheese, o açúcar refinado, os ovos e o suco de yuzu. Despeje sobre a base.",
         "Cozinhe a 150 °C durante 50 minutos e esfrie."
       ]
     },
@@ -15563,7 +15564,7 @@
       "ingredients": [
         {
           "name": "laranja sanguínea",
-          "note": "suco"
+          "note": "use o suco"
         },
         {
           "name": "açúcar refinado"
@@ -15605,7 +15606,7 @@
         }
       ],
       "steps": [
-        "Jogue as groselhas com o açúcar refinado e a flor de sabugueiro cordial.",
+        "Misture as groselhas com o açúcar refinado e o xarope de flor de sabugueiro.",
         "Esfregue a manteiga na farinha de trigo, disperse com as amêndoas laminadas.",
         "Cozinhe a 190 °C por 35 minutos."
       ]
@@ -15626,16 +15627,16 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest e suco"
+          "note": "raspas e suco"
         },
         {
           "name": "sementes de erva-doce",
-          "note": "candiado em xarope de açúcar"
+          "note": "cristalizadas em calda de açúcar"
         }
       ],
       "steps": [
         "Ferva o creme de leite fresco e o açúcar refinado por 3 minutos, mexa o limão e esfrie por 3 horas.",
-        "Espolvore com as sementes de erva-doce confinado."
+        "Salpique as sementes caramelizadas de funcho."
       ]
     },
     {
@@ -15648,7 +15649,7 @@
       "ingredients": [
         {
           "name": "ovos",
-          "note": "apenas brancos"
+          "note": "só as claras"
         },
         {
           "name": "açúcar refinado"
@@ -15661,7 +15662,7 @@
         },
         {
           "name": "limão-taiti",
-          "note": "zest"
+          "note": "raspas da casca"
         },
         {
           "name": "sumagre"
@@ -15669,7 +15670,7 @@
       ],
       "steps": [
         "Toque as claras de ovo com o açúcar refinado em uma meringue e cozinhe a 120 °C por 90 minutos.",
-        "Topo com creme de leite fresco chicoteado, framboesas, raspas de limão-taiti e sumagre."
+        "Cubra com creme de leite fresco batido, framboesas, raspas de limão-taiti e sumagre."
       ]
     },
     {
@@ -15697,7 +15698,7 @@
       "steps": [
         "Infundir o creme de leite fresco com o cardamomo, estirar e misturar nas gemas de ovo e metade do açúcar refinado.",
         "Cozinhe em ramequins num banho de água a 150 °C durante 35 a 40 minutos e esfrie.",
-        "Espolvore com o resto do açúcar e caramelize com um maçarico."
+        "Salpique com o resto do açúcar e caramelize com um maçarico."
       ]
     },
     {
@@ -15710,7 +15711,7 @@
       "ingredients": [
         {
           "name": "pera",
-          "note": "descascado, triturado"
+          "note": "sem casca, em quatro partes"
         },
         {
           "name": "massa folhada"
@@ -15742,14 +15743,14 @@
       "ingredients": [
         {
           "name": "damascos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "mel"
         },
         {
           "name": "fava de baunilha",
-          "note": "dividir"
+          "note": "aberta no sentido do comprimento"
         },
         {
           "name": "manteiga"
@@ -15783,7 +15784,7 @@
         },
         {
           "name": "maçãs",
-          "note": "em cunhas"
+          "note": "em gomos"
         },
         {
           "name": "manteiga"
@@ -15796,7 +15797,7 @@
         }
       ],
       "steps": [
-        "Caramelize as maçãs em metade da manteiga e açúcar de caster com a canela.",
+        "Caramelize as maçãs em metade da manteiga e açúcar refinado com a canela.",
         "Ponha o brioche nos ovos e leite e frite no resto da manteiga.",
         "Sirva com as maçãs."
       ]
@@ -15811,7 +15812,7 @@
       "ingredients": [
         {
           "name": "marmelo",
-          "note": "descascado, triturado"
+          "note": "sem casca, em quatro partes"
         },
         {
           "name": "mel"
@@ -15853,14 +15854,14 @@
         },
         {
           "name": "limão-siciliano",
-          "note": "zest"
+          "note": "raspas da casca"
         },
         {
           "name": "alecrim"
         }
       ],
       "steps": [
-        "Infundir o leite com o raspas de limão e alecrim, estirpe.",
+        "Faça uma infusão com o leite, as raspas de limão e o alecrim. Coe.",
         "Bata as gemas de ovo, metade do açúcar e milho, adicionar o leite e cozinhar até espessa.",
         "Esfrie, em seguida, pulverize com o resto do açúcar e caramelise."
       ]
@@ -15893,7 +15894,7 @@
         }
       ],
       "steps": [
-        "Cozinhe o leite, o açúcar de caster, a farinha lisa e as gemas de ovo em uma creme com a noz-moscada.",
+        "Cozinhe o leite, o açúcar refinado, a farinha de trigo, as gemas e a noz-moscada até formar um creme.",
         "Linha de latas de muffins com pastelaria rolada e preencher.",
         "Cozinhe na configuração mais alta do forno por 12–15 minutos até que fique blister."
       ]
@@ -15967,7 +15968,7 @@
       ],
       "steps": [
         "Espalhe o brioche com manteiga e geleia e camada de damasco em um prato.",
-        "Bata o leite, creme de leite fresco, ovos, açúcar de caster e sementes de baunilha e derramar.",
+        "Bata o leite, o creme de leite fresco, os ovos, o açúcar refinado e as sementes da fava de baunilha. Despeje sobre o pão.",
         "Cozinhe a 170 °C por 35 a 40 minutos."
       ]
     },
@@ -15999,7 +16000,7 @@
         }
       ],
       "steps": [
-        "Misture o pudim de arroz, leite, açúcar de caster, passas douradas e canela em um prato, ponto com manteiga.",
+        "Em um refratário, misture o arroz, o leite, o açúcar refinado, as passas douradas e a canela. Distribua pedacinhos de manteiga por cima.",
         "Asse a 150 °C por 1½ hora, mexendo uma vez."
       ]
     },
@@ -16025,7 +16026,7 @@
         },
         {
           "name": "laranja",
-          "note": "zest"
+          "note": "raspas da casca"
         },
         {
           "name": "água de flor de laranjeira"
@@ -16047,7 +16048,7 @@
       "ingredients": [
         {
           "name": "figos frescos",
-          "note": "corte cruzado"
+          "note": "cortado transversalmente"
         },
         {
           "name": "mel de castanheiro"
@@ -16060,7 +16061,7 @@
         }
       ],
       "steps": [
-        "Drizz os figos frescos com o mel de castanheiro e assado a 200 °C durante 12–15 minutos.",
+        "Regue os figos frescos com o mel de castanheiro e asse a 200 °C por 12–15 minutos.",
         "Sirva com mascarpone e nozes."
       ]
     },
@@ -16097,7 +16098,7 @@
     {
       "id": "strawberries-with-lavender-sabayon",
       "title": "Morangos com sabayon de lavanda",
-      "why": "A roupa de lavanda e morango é um vinho espumante floral e doce.",
+      "why": "A lavanda e os morangos combinam com um espumante doce e floral.",
       "twist": {
         "ingredient": "lavanda seca"
       },
@@ -16119,7 +16120,7 @@
         }
       ],
       "steps": [
-        "Toque as gemas de ovo, açúcar de caster, vinho branco seco e lavanda seca sobre água cozida até que seja espessa.",
+        "Em banho-maria, bata as gemas, o açúcar refinado, o vinho branco seco e a lavanda seca até engrossar.",
         "Cubra os morangos."
       ]
     },
@@ -16136,7 +16137,7 @@
         },
         {
           "name": "damascos",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "açúcar refinado"
@@ -16150,7 +16151,7 @@
       ],
       "steps": [
         "Abra o pastel de crosta curta e disperse com as amêndoas moídas.",
-        "Jogue os damascos com o açúcar refinado e a água de flores de laranja, empilhe no centro e dobre as bordas.",
+        "Misture os damascos com o açúcar refinado e a água de flor de laranjeira. Coloque no centro da massa e dobre as bordas sobre o recheio.",
         "Cozinhe a 200 °C durante 30–35 minutos."
       ]
     },
@@ -16213,7 +16214,7 @@
         }
       ],
       "steps": [
-        "Infundir o creme de leite fresco com o chá de jasmin e o açúcar de caster, colar e dissolver a gelatina.",
+        "Faça uma infusão com o creme de leite fresco, o chá de jasmim e o açúcar refinado. Coe e dissolva a gelatina na mistura.",
         "Configure em moldes por 4 horas.",
         "Sirva com pêssegos cortados."
       ]
@@ -16270,7 +16271,7 @@
       ],
       "steps": [
         "Corte o melão cantalupo em fatias.",
-        "Drizzle com o suco de mel e limão e disperse com melissa."
+        "Regue com o suco de mel e limão e disperse com melissa."
       ]
     },
     {
@@ -16304,7 +16305,7 @@
       ],
       "steps": [
         "Infundir o creme de leite fresco com a camomila e estirar.",
-        "Alinhar uma lata com o pastel de crosta curta, colocar na pera e derramar sobre o creme whisked com os ovos e açúcar de caster.",
+        "Forre uma forma com a massa quebrada e distribua a pera. Bata o creme de leite com os ovos e o açúcar refinado e despeje por cima.",
         "Cozinhe a 180 °C por 35 a 40 minutos."
       ]
     },
@@ -16337,7 +16338,7 @@
         }
       ],
       "steps": [
-        "Toque os ovos, açúcar e mel, dobre na farinha de trigo, água de manteiga e flor de laranja e descanse por 1 hora.",
+        "Bata os ovos, o açúcar refinado e o mel. Incorpore a farinha de trigo, a manteiga e a água de flor de laranjeira. Deixe descansar por 1 hora.",
         "Cozinhe em moldes de madeleína a 200 °C por 9 a 10 minutos."
       ]
     },
@@ -16368,7 +16369,7 @@
       ],
       "steps": [
         "Bata o creme de leite fresco com a água da rosa.",
-        "Dobre os suspiros e framboesas.",
+        "Incorpore delicadamente os suspiros e as framboesas.",
         "Dispersão com pistaches."
       ]
     },
@@ -16436,7 +16437,7 @@
     {
       "id": "coffee-and-walnut-cake",
       "title": "Bolo de café e nozes",
-      "why": "Café e roupa de noz um vinho fortificado denso e doce.",
+      "why": "O café e as nozes combinam com um vinho fortificado, doce e encorpado.",
       "twist": {
         "ingredient": "café moído"
       },
@@ -16458,14 +16459,14 @@
         },
         {
           "name": "café moído",
-          "note": "Brewed forte"
+          "note": "prepare um café forte"
         },
         {
           "name": "açúcar de confeiteiro"
         }
       ],
       "steps": [
-        "Bata a manteiga e o açúcar, depois os ovos, farinha lisa, nozes e metade do café.",
+        "Bata a manteiga e o açúcar, depois os ovos, farinha de trigo, nozes e metade do café.",
         "Cozinhe a 180 °C por 25 a 30 minutos.",
         "Gelo com o açúcar de confeiteiro misturado com o resto do café."
       ]
@@ -16568,7 +16569,7 @@
         }
       ],
       "steps": [
-        "Toque as gemas de ovo e o açúcar refinado até que fiquem pálidas, dobre-se no creme de leite fresco chicoteado, turrão e canela.",
+        "Bata as gemas com o açúcar refinado até clarear. Incorpore delicadamente o creme de leite fresco batido, o torrone e a canela.",
         "Congelar em uma lata de pão durante 6 horas."
       ]
     },
@@ -16628,7 +16629,7 @@
         },
         {
           "name": "café moído",
-          "note": "Brewed forte"
+          "note": "prepare um café forte"
         },
         {
           "name": "marsala"
@@ -16638,7 +16639,7 @@
         },
         {
           "name": "cardamomo",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
@@ -16722,7 +16723,7 @@
       "ingredients": [
         {
           "name": "ameixas",
-          "note": "metade"
+          "note": "ao meio"
         },
         {
           "name": "farinha de trigo"
@@ -16738,11 +16739,11 @@
         },
         {
           "name": "cardamomo",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
-        "Bata a manteiga e o açúcar refinado, depois os ovos, farinha lisa e cardamomo.",
+        "Bata a manteiga e o açúcar refinado, depois os ovos, farinha de trigo e cardamomo.",
         "Espalhe em uma lata e pressionar nas ameixas.",
         "Cozinhe a 180 °C por 35 a 40 minutos."
       ]
@@ -16775,7 +16776,7 @@
         }
       ],
       "steps": [
-        "Jogue a ruibarba com o açúcar refinado e o gengibre fresco.",
+        "Misture o ruibarbo com o açúcar refinado e o gengibre fresco.",
         "Esfregue a manteiga na farinha e aveia simples e disperse.",
         "Cozinhe a 190 °C por 35 minutos."
       ]
@@ -16783,7 +16784,7 @@
     {
       "id": "pear-and-elderflower-jelly",
       "title": "Gelatina de pera e flor de sabugueiro",
-      "why": "Pera e flor de sabugueiro ecoam um floral, branco fora-seco.",
+      "why": "A pera e a flor de sabugueiro ressaltam as notas florais de um branco meio seco.",
       "twist": {
         "ingredient": "xarope de flor de sabugueiro"
       },
@@ -16799,7 +16800,7 @@
         },
         {
           "name": "pera",
-          "note": "dados"
+          "note": "em cubos"
         }
       ],
       "steps": [
@@ -16875,7 +16876,7 @@
         }
       ],
       "steps": [
-        "Bata a manteiga e o açúcar de caster, em seguida, os ovos, farinha lisa, raspas de limão e capim-limão.",
+        "Bata a manteiga e o açúcar refinado, em seguida, os ovos, farinha de trigo, raspas de limão e capim-limão.",
         "Cozinhe a 180 °C por 35 a 40 minutos.",
         "Verter sobre o suco de limão misturado com açúcar enquanto quente."
       ]
@@ -16890,7 +16891,7 @@
       "ingredients": [
         {
           "name": "ovos",
-          "note": "apenas brancos"
+          "note": "só as claras"
         },
         {
           "name": "açúcar refinado"
@@ -16906,12 +16907,12 @@
         },
         {
           "name": "folhas de lima makrut",
-          "note": "muito finamente triturado"
+          "note": "em tiras finas"
         }
       ],
       "steps": [
         "Toque as claras de ovo com o açúcar refinado em uma meringue e cozinhe a 120 °C por 90 minutos.",
-        "Topo com duplo creme chicoteado, pêssegos cortados, polpa de maracujá e as folhas de lima kaffir."
+        "Cubra com creme de leite fresco batido, pêssegos fatiados, polpa de maracujá e folhas de lima makrut."
       ]
     },
     {
@@ -16936,7 +16937,7 @@
         },
         {
           "name": "pimenta ancho",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
@@ -16975,7 +16976,7 @@
     {
       "id": "dark-chocolate-truffles-with-rosemary",
       "title": "Trufas de chocolate amargo com alecrim",
-      "why": "Chocolate amargo e roupa de alecrim um vermelho maduro com doce suave.",
+      "why": "O chocolate amargo e o alecrim combinam com um tinto de fruta madura e doçura sutil.",
       "twist": {
         "ingredient": "alecrim"
       },
@@ -17027,7 +17028,7 @@
       ],
       "steps": [
         "Derrete o chocolate amargo e a manteiga, bata no açúcar e ovos.",
-        "Dobre a farinha e canela simples e assine a 180 °C por 30–35 minutos."
+        "Incorpore a farinha de trigo e a canela e asse a 180 °C por 30–35 minutos."
       ]
     },
     {
@@ -17055,7 +17056,7 @@
         }
       ],
       "steps": [
-        "Jogue os morangos com o vinagre balsâmico, açúcar de caster e pimenta-do-reino e deixe por 15 minutos.",
+        "Misture os morangos com o vinagre balsâmico, o açúcar refinado e a pimenta-do-reino. Deixe descansar por 15 minutos.",
         "Sirva com mascarpone."
       ]
     },
@@ -17082,7 +17083,7 @@
       ],
       "steps": [
         "Cozinhe as groselhas com o açúcar e alecrim até que fiquem macias, remova o alecrim e esfrie.",
-        "Dobre no creme de leite fresco chicoteado."
+        "Incorpore delicadamente ao creme de leite fresco batido."
       ]
     },
     {
@@ -17112,7 +17113,7 @@
         }
       ],
       "steps": [
-        "Coloque as maçãs sobre o pastel, escove com manteiga e espreme com açúcar e tomilho-limão.",
+        "Distribua as maçãs sobre a massa folhada, pincele com manteiga e salpique o açúcar refinado e o tomilho-limão.",
         "Cozinhe a 200 °C por 20–25 minutos."
       ]
     },
@@ -17138,12 +17139,12 @@
         },
         {
           "name": "cardamomo",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
-        "Jogue os morangos e o ruibarbe com o açúcar e o cardamomo.",
-        "Pile na pasta rolada de crosta curta e dobre as bordas.",
+        "Misture os morangos e o ruibarbo com o açúcar e o cardamomo.",
+        "Coloque o recheio no centro da massa quebrada aberta e dobre as bordas sobre ele.",
         "Cozinhe a 200 °C durante 30–35 minutos."
       ]
     },
@@ -17170,8 +17171,8 @@
         }
       ],
       "steps": [
-        "Misture os líquias com o açúcar de caster e suco de limão-taiti e churn.",
-        "Dobre no gengibre cristalizado."
+        "Bata as lichias com o açúcar refinado e o suco de limão-taiti e leve à sorveteira.",
+        "Incorpore delicadamente o gengibre cristalizado."
       ]
     },
     {
@@ -17232,7 +17233,7 @@
         },
         {
           "name": "cardamomo",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
@@ -17250,7 +17251,7 @@
       "ingredients": [
         {
           "name": "cerejas ácidas",
-          "note": "pitted"
+          "note": "sem caroço"
         },
         {
           "name": "ovos"
@@ -17266,12 +17267,12 @@
         },
         {
           "name": "anis-estrelado",
-          "note": "terra"
+          "note": "em pó"
         }
       ],
       "steps": [
         "Coloque as cerejas ácidas num prato manteigado.",
-        "Bate os ovos, leite, farinha lisa, açúcar de caster e anis de estrelas e derrama.",
+        "Bata os ovos, o leite, a farinha de trigo, o açúcar refinado e o anis-estrelado. Despeje sobre as cerejas.",
         "Cozinhe a 180 °C por 35 minutos."
       ]
     },
@@ -17294,7 +17295,7 @@
         },
         {
           "name": "pão branco",
-          "note": "crostas removidas"
+          "note": "sem casca"
         }
       ],
       "steps": [
@@ -17331,7 +17332,7 @@
         }
       ],
       "steps": [
-        "Jogue os amoras e as maçãs com o açúcar de caster e todo o especio.",
+        "Misture as amoras e as maçãs com o açúcar refinado e a pimenta-da-jamaica.",
         "Esfregue a manteiga na farinha de trigo e disperse.",
         "Cozinhe a 190 °C por 35 minutos."
       ]

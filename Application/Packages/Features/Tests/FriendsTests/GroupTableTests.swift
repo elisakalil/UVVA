@@ -124,12 +124,20 @@ struct GroupTableTests {
         #expect((acidity?.middle ?? 0) > 6.0 / 9 && (acidity?.middle ?? 1) < 8.0 / 9)
     }
 
-    @Test func FRI_R19_noSharedAxes_tableOfFour() {
+    @Test func FRI_R19_inCommon_tableOfFour() {
         let friends = [friend("a", PalateMap.positions([.tannin: 8])), friend("b", PalateMap.positions([.sweetness: 8])),
                        friend("c", PalateMap.positions([.floral: 8]))]
         let builder = GroupTablePresentationBuilder(userMap: PalateMap.positions([.acidity: 8]), friends: friends, bottles: nil,
                                                     resources: GroupTableResourcesUIModel())
-        #expect(builder.phrase == "Nothing lines up across all 4 — the menu is built on compromise.")
+        #expect(builder.phrase
+                == "Everyone at the table likes light wines and little spice. The biggest difference is in floral.")
+    }
+
+    @Test func FRI_R19_nothingInCommon_tableOfThree() {
+        let all = { (value: Double) in PalateMap.positions(PalateAxis.allCases.reduce(into: [:]) { $0[$1] = value }) }
+        let builder = GroupTablePresentationBuilder(userMap: all(0), friends: [friend("a", all(2)), friend("b", all(4))],
+                                                    bottles: nil, resources: GroupTableResourcesUIModel())
+        #expect(builder.phrase == "Nothing lines up across all 3 — the menu is built on compromise.")
     }
 
     @Test func FRI_R19_titlesCountEveryMapAtTheTable() {
@@ -138,7 +146,8 @@ struct GroupTableTests {
         GroupTablePresentationBuilder(userMap: userMap, friends: friends, bottles: nil, resources: GroupTableResourcesUIModel())
             .build(into: &model)
         #expect(model.matchTitle == "100% match across all 3 palate maps at the table")
-        #expect(model.phrase == "You all want acidity and fruit in a glass.")
+        #expect(model.phrase
+                == "Everyone at the table likes lively acidity that makes your mouth water and fruit that stands out in the glass.")
         #expect(model.dinnerTitle == "The perfect dinner for The 3 of you")
         #expect(model.membersText == "You, Marina and Bia")
         #expect(model.memberNames == ["Marina", "Bia", "You"])

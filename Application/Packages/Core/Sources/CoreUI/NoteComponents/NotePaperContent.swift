@@ -22,7 +22,7 @@ public struct NotePaperResources {
     public var wineText = String(localized: "This wine", bundle: .module)
     public var palateText = String(localized: "Your map", bundle: .module)
     public var overlapText = String(localized: "In common", bundle: .module)
-    public var yourNoteText = String(localized: "Your note", bundle: .module)
+    public var yourNoteText = String(localized: "Your thoughts", bundle: .module)
     public var notYetText = String(localized: "Not yet", bundle: .module)
     public var tastedQuestionText = String(localized: "Have you had this wine?", bundle: .module)
     public var rateAgainQuestionText = String(localized: "Rate it again?", bundle: .module)

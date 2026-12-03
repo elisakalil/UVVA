@@ -10,10 +10,10 @@ struct FriendProfileTests {
     let repository = FriendsRepositoryFake()
     let userMap = PalateMap.positions([.acidity: 7, .fruit: 6])
 
-    func makeList() -> FriendsViewModel {
+    func makeList(explainer: (any PairingExplaining)? = nil, onBackToHome: @escaping () -> Void = {}) -> FriendsViewModel {
         FriendsFactory(profiles: ProfilesStub(), maps: MapStub(map: userMap), friends: repository, catalog: CatalogStub(),
-                       social: social, contacts: ContactsFake(access: .denied))
-            .makeViewModel()
+                       social: social, contacts: ContactsFake(access: .denied), explainer: explainer)
+            .makeViewModel(onBackToHome: onBackToHome)
     }
 
     func befriend(_ id: String, _ name: String, map: PalateMap) {
@@ -34,10 +34,11 @@ struct FriendProfileTests {
         let list = makeList()
         await list.load()
         list.openFriend("marina")
-        #expect(list.profile?.uiModel.tab == .map)
-        #expect(list.profile?.uiModel.name == "Marina")
-        list.profile?.selectTab(.compatibility)
+        #expect(FriendProfileTab.allCases == [.compatibility, .map])
         #expect(list.profile?.uiModel.tab == .compatibility)
+        #expect(list.profile?.uiModel.name == "Marina")
+        list.profile?.selectTab(.map)
+        #expect(list.profile?.uiModel.tab == .map)
         list.profile?.close()
         #expect(list.profile == nil)
     }
@@ -77,6 +78,30 @@ struct FriendProfileTests {
             .build(into: &model)
         #expect(model.mapTitle == "Beatriz Map")
         #expect(model.giftTitle == "Picks for Beatriz")
+    }
+
+    @Test func FRI_R11_map_showsTheGrapesAndRegionsTheFriendLikes() async {
+        social.profile("marina", "Marina", map: userMap,
+                       liked: LikedOrigins(grapes: ["Touriga Nacional", "Riesling"], regions: ["Douro"]))
+        social.request("elisa", "marina")
+        social.request("marina", "elisa")
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        let model = list.profile?.uiModel
+        #expect(model?.likedGrapesTitle == "Grapes Marina likes")
+        #expect(model?.likedGrapes == ["Touriga Nacional", "Riesling"])
+        #expect(model?.likedRegionsTitle == "Regions Marina likes")
+        #expect(model?.likedRegions == ["Douro"])
+    }
+
+    @Test func FRI_R11_map_withoutAnyYes_hasNoLikedSections() async {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        #expect(list.profile?.uiModel.likedGrapes.isEmpty == true)
+        #expect(list.profile?.uiModel.likedRegions.isEmpty == true)
     }
 
     @Test func FRI_R11_friendWine_readsTheMatchOnTheFriendsMap() {
@@ -136,7 +161,7 @@ struct FriendProfileTests {
     @Test func FRI_R12_title_withTheCompatibility() {
         var model = FriendProfileUIModel()
         builder(friend: userMap).build(into: &model)
-        #expect(model.matchTitle == "100% of your palate map matches Marina")
+        #expect(model.matchTitle == "100% match with Marina")
     }
 
     @Test func FRI_R12_readingByReading_bothReadings_andHowFarApart() {
@@ -145,7 +170,7 @@ struct FriendProfileTests {
         #expect(model.compareRows.count == PalateAxis.allCases.count)
         #expect(model.compareRows.allSatisfy { $0.verdict == "Same" && $0.isSame && $0.mineLevel == $0.theirsLevel })
         #expect(model.compatibilityText == "100%")
-        #expect(model.matchCaption == "of your palate map matches Marina")
+        #expect(model.matchCaption == "match with Marina")
         #expect(model.guestsText == "You & Marina")
     }
 
@@ -155,21 +180,48 @@ struct FriendProfileTests {
         #expect(row?.isSame == false)
     }
 
-    @Test func FRI_R12_twoSharedAxes() {
-        #expect(builder(friend: PalateMap.positions([.acidity: 7.5, .fruit: 6.5])).overlapPhrase
-                == "You both want acidity and fruit in a glass.")
+    func builder(user: [PalateAxis: Double], friend: [PalateAxis: Double]) -> FriendProfilePresentationBuilder {
+        FriendProfilePresentationBuilder(friend: Friend(id: "m", name: "Marina", map: .positions(friend), addedAt: .now),
+                                         userMap: .positions(user), bottles: nil, resources: FriendProfileResourcesUIModel())
     }
 
-    @Test func FRI_R12_threeSharedAxes() {
-        let both = PalateMap.positions([.acidity: 8, .fruit: 7, .spice: 6])
-        let builder = FriendProfilePresentationBuilder(friend: Friend(id: "m", name: "M", map: both, addedAt: .now),
-                                                       userMap: both, bottles: nil, resources: FriendProfileResourcesUIModel())
-        #expect(builder.overlapPhrase == "You both want acidity, fruit and spice in a glass.")
+    /// Every axis apart from a map at 0 by more than 1.5, but those named. Sweetness reads 0 to 3 as one dry
+    /// position (1.5), so it goes higher.
+    private let apart: [PalateAxis: Double] = [.floral: 3, .body: 3, .tannin: 3, .spice: 3, .oak: 4, .sweetness: 3.4,
+                                               .acidity: 3, .fruit: 3]
+
+    @Test func FRI_R12_markedFirst_thenInMeasure_andTheBiggestDifference() {
+        let friend = apart.merging([.fruit: 7.5, .tannin: 5]) { $1 }
+        #expect(builder(user: [.fruit: 8, .tannin: 5], friend: friend).overlapPhrase
+                == "You both like fruit that stands out in the glass and tannin in measure. The biggest difference is in oak.")
     }
 
-    @Test func FRI_R12_noSharedAxes() {
-        #expect(builder(friend: PalateMap.positions([.tannin: 8, .oak: 8])).overlapPhrase
-                == "You barely overlap — you like different things.")
+    @Test func FRI_R12_oneAxisInCommon() {
+        #expect(builder(user: [.fruit: 8], friend: apart.merging([.fruit: 8]) { $1 }).overlapPhrase
+                == "You both like fruit that stands out in the glass. The biggest difference is in oak.")
+    }
+
+    @Test func FRI_R12_atMostTwo_closestFirst_noDifferenceWhenAllAreClose() {
+        #expect(builder(user: [.acidity: 7, .fruit: 6], friend: [.acidity: 7.5, .fruit: 6.5]).overlapPhrase
+                == "You both like lively acidity that makes your mouth water and little floral aroma.")
+    }
+
+    @Test func FRI_R12_littleInCommon_counts() {
+        #expect(builder(user: [.acidity: 7, .fruit: 6], friend: [.tannin: 8, .oak: 8]).overlapPhrase
+                == "You both like little floral aroma and light wines. The biggest difference is in tannin.")
+    }
+
+    @Test func FRI_R12_nothingInCommon_saysHowTheySplit() {
+        let friend = PalateAxis.allCases.reduce(into: [PalateAxis: Double]()) { $0[$1] = 2 }
+            .merging([.oak: 8, .sweetness: 3.4]) { $1 }
+        #expect(builder(user: [:], friend: friend).overlapPhrase
+                == "You split on oak: Marina likes pronounced oak, with vanilla and toast, and you like little oak.")
+    }
+
+    @Test func FRI_R12_nothingInCommon_sameBand_namesTheDifference() {
+        let friend = PalateAxis.allCases.reduce(into: [PalateAxis: Double]()) { $0[$1] = 2 }.merging([.sweetness: 3.4]) { $1 }
+        #expect(builder(user: [:], friend: friend).overlapPhrase
+                == "No axis lines up between you. The biggest difference is in floral.")
     }
 
     @Test func FRI_R12_openThisTogether_threeBottles_withAxisAndWhy() async {
@@ -181,6 +233,103 @@ struct FriendProfileTests {
         let bottles = list.profile?.uiModel.bottles ?? []
         #expect(bottles.count == 3)
         #expect(bottles.allSatisfy { !$0.why.isEmpty && !$0.axisText.isEmpty })
+    }
+
+    // MARK: FRI-R15a · Selected wines
+
+    /// The watermelon salad of the catalog: its main ingredients, the one that marks it, and what every kitchen has.
+    private static let salad: [RecipeIngredient] = [
+        RecipeIngredient(name: "watermelon", quantity: 600, unit: "g", note: nil, role: "base"),
+        RecipeIngredient(name: "feta", quantity: 200, unit: "g", note: nil, role: "base"),
+        RecipeIngredient(name: "olive oil", quantity: 2, unit: "tbsp", note: nil, role: "sauce"),
+        RecipeIngredient(name: "Aleppo pepper", quantity: 1, unit: "tsp", note: nil, role: "twist"),
+        RecipeIngredient(name: "mint", quantity: nil, unit: nil, note: nil, role: "garnish"),
+        RecipeIngredient(name: "flaky salt", quantity: nil, unit: nil, note: nil, role: "seasoning")
+    ]
+
+    /// Wines of fresh acidity (position 8) and ripe fruit (position 8), each with its own course, for a dish with
+    /// `ingredients` that is all fruit.
+    private func bottleRows(maps: [PalateMap], count: Int = 1, ingredients: [RecipeIngredient] = salad,
+                            wine edit: (inout Wine) -> Void = { _ in }) -> [TableBottleUIModel] {
+        TableBottlesBuilder(resources: TableResourcesUIModel()).rows(bottles(count: count, ingredients: ingredients, wine: edit),
+                                                                     maps: maps)
+    }
+
+    private func bottles(count: Int = 1, ingredients: [RecipeIngredient] = salad,
+                         wine edit: (inout Wine) -> Void = { _ in }) -> [TableBottle] {
+        let recipe = Recipe(id: "r", title: "Watermelon salad", why: "", course: TableCourse.starter.rawValue,
+                            wineTypes: ["White"], profile: PalateMap.positions([.fruit: 8]), ingredients: ingredients)
+        let courses: [TableCourse] = [.starter, .main, .dessert]
+        return (0..<count).map { index in
+            var wine = Wine(id: "w\(index)", name: "Alvarinho", origin: "",
+                            profile: PalateMap.positions([.acidity: 8, .fruit: 8]))
+            edit(&wine)
+            return TableBottle(course: courses[index % 3], wine: wine, recipe: recipe, axis: .acidity)
+        }
+    }
+
+    private var freshPalates: [PalateMap] { [PalateMap.positions([.acidity: 8]), PalateMap.positions([.acidity: 8])] }
+
+    @Test func FRI_R15a_selectedWine_oneSentence_thePalateAndTheDishsIngredients() {
+        let row = bottleRows(maps: freshPalates).first
+        // Fresh: the acidity both palates ask for, and the wine has. Olive oil and salt are left out.
+        #expect(row?.why == "Fresh, just as your palates ask, Alvarinho goes beautifully with watermelon, feta, and Aleppo pepper.")
+        #expect(row?.courseText == "Starter")
+        #expect(row?.dishTitle == "Watermelon salad")
+    }
+
+    @Test func FRI_R15a_selectedWine_whatInTheWineMeetsTheDish_isWhereBothAreStrongest() {
+        let briefs = TableBottlesBuilder(resources: TableResourcesUIModel()).briefs(bottles(), maps: freshPalates)
+        #expect(briefs.first?.palate == "fresh")
+        // The salad is all fruit, and so is the wine: not the acidity, already said of the palates.
+        #expect(briefs.first?.note == "ripe fruit")
+        #expect(briefs.first?.ingredients == ["watermelon", "feta", "Aleppo pepper"])
+    }
+
+    @Test func FRI_R15a_selectedWine_eachCourseOpensItsOwnWay() {
+        let rows = bottleRows(maps: freshPalates, count: 3)
+        #expect(rows.map(\.why) == [
+            "Fresh, just as your palates ask, Alvarinho goes beautifully with watermelon, feta, and Aleppo pepper.",
+            // Both palates ask for little body and soft tannin too, and the wine has them: each said once.
+            "Alvarinho is light, just the way you like it, with ripe fruit to go with watermelon, feta, and Aleppo pepper.",
+            "Watermelon, feta, and Aleppo pepper call for a wine with ripe fruit, and Alvarinho, smooth just as you like it, has plenty."
+        ])
+    }
+
+    @Test func FRI_R15a_selectedWine_aDishOfPantryOnly_isNamedItself() {
+        let pantry = [RecipeIngredient(name: "puff pastry", quantity: 1, unit: nil, note: nil, role: "base"),
+                      RecipeIngredient(name: "caster sugar", quantity: 50, unit: "g", note: nil, role: "sauce")]
+        #expect(bottleRows(maps: freshPalates, ingredients: pantry).first?.why
+                == "Fresh, just as your palates ask, Alvarinho goes beautifully with watermelon salad.")
+    }
+
+    @Test func FRI_R15a_pantry_byTheFirstOrLastWord() {
+        for name in ["olive oil", "sunflower oil", "caster sugar", "puff pastry", "azeite de oliva", "açúcar refinado",
+                     "farinha de trigo", "sal em flocos", "pimenta-do-reino", "ovos", "arroz jasmim", "batatas"] {
+            #expect(TableBottlesBuilder.isPantry(name), "\(name)")
+        }
+        for name in ["watermelon", "feta", "bife tomahawk", "creme de leite fresco", "pimenta de Alepo"] {
+            #expect(!TableBottlesBuilder.isPantry(name), "\(name)")
+        }
+    }
+
+    @Test func FRI_R15a_selectedWine_grapesThenRegion() {
+        let row = bottleRows(maps: freshPalates) { wine in
+            wine.grapes = ["Touriga Nacional", "Tinta Roriz"]
+            wine.region = "Douro"
+        }.first
+        #expect(row?.grapes == ["Touriga Nacional", "Tinta Roriz"])
+        #expect(row?.region == "Douro")
+    }
+
+    @Test func FRI_R15a_selectedWine_withoutRegion_showsWhereItComesFrom() {
+        #expect(bottleRows(maps: freshPalates) { $0.origin = "Portugal" }.first?.region == "Portugal")
+    }
+
+    @Test func FRI_R15a_dishInASentence_lowercasedUnlessAName() {
+        #expect(TableResourcesUIModel.inSentence("Grilled sardines") == "grilled sardines")
+        #expect(TableResourcesUIModel.inSentence("Thai green curry") == "Thai green curry")
+        #expect(TableResourcesUIModel.inSentence("BBQ ribs") == "BBQ ribs")
     }
 
     // MARK: FRI-R15 · Menu
@@ -230,12 +379,30 @@ struct FriendProfileTests {
         #expect(list.profile?.uiModel.isTableOpen == true)
     }
 
+    @Test func HOME_R11_matchCard_opensTheProfile_withoutATable_andBackReturnsHome() async throws {
+        befriend("marina", "Marina", map: userMap)
+        var wentHome = 0
+        let list = makeList(onBackToHome: { wentHome += 1 })
+        await list.openFriendFromHome("marina")
+        #expect(list.profile?.id == "marina")
+        await list.profile?.load()
+        #expect(list.profile?.uiModel.isTableOpen == false)
+        #expect(try await repository.lastTable() == nil)
+        list.profile?.close()
+        #expect(list.profile == nil)
+        #expect(wentHome == 1)
+        // Opened from the Friends list afterwards, going back stays in Friends.
+        list.openFriend("marina")
+        list.profile?.close()
+        #expect(wentHome == 1)
+    }
+
     @Test func HOME_R04b_newFriendNotification_opensOnlyTheProfile_withoutATable() async throws {
         befriend("marina", "Marina", map: userMap)
         let list = makeList()
         await list.openFriendProfile("marina")
         #expect(list.profile?.id == "marina")
-        #expect(list.profile?.uiModel.tab == .map)
+        #expect(list.profile?.uiModel.tab == .compatibility)
         #expect(list.profile?.uiModel.isTableOpen == false)
         await list.profile?.load()
         #expect(list.profile?.uiModel.isTableOpen == false)
@@ -276,5 +443,100 @@ struct FriendProfileTests {
         list.profile?.cancelRemoval()
         #expect(list.profile?.uiModel.isConfirmingRemoval == false)
         #expect(social.requests.count == 2)
+    }
+
+    // MARK: FRI-R15a · The model on the phone
+
+    @Test func FRI_R15a_theModelOnThePhone_saysWhyEachWineGoesWithItsDish() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList(explainer: ExplainerFake { "Written for \($0.dish), from: \($0.fallback)" })
+        await list.load()
+        list.openFriend("marina")
+        await list.profile?.setTable()
+        let bottles = try #require(list.profile?.uiModel.bottles)
+        #expect(!bottles.isEmpty)
+        for bottle in bottles {
+            // The model is told what the app would say, and its sentence takes the place of the app's.
+            #expect(bottle.why.hasPrefix("Written for \(bottle.dishTitle), from: "))
+            #expect(bottle.why.contains(bottle.wineName))
+        }
+    }
+
+    @Test func FRI_R15a_noModelOnThePhone_theRulesSentenceStays() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList(explainer: ExplainerFake { _ in nil })
+        await list.load()
+        list.openFriend("marina")
+        await list.profile?.setTable()
+        let bottles = try #require(list.profile?.uiModel.bottles)
+        #expect(!bottles.isEmpty)
+        #expect(bottles.allSatisfy { $0.why.contains($0.wineName) && !$0.why.hasPrefix("Written") })
+    }
+
+    // MARK: FRI-R15b · Save for later
+
+    @Test func FRI_R15b_saveForLater_keepsTheTableAsShown_andListsItOnCompatibility() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        let profile = try #require(list.profile)
+        await profile.setTable()
+        #expect(!profile.uiModel.isTableSaved)
+        #expect(profile.uiModel.savedTables.isEmpty)
+
+        await profile.saveTable()
+        #expect(profile.uiModel.isTableSaved)
+        let saved = try await repository.savedTables()
+        #expect(saved.count == 1)
+        #expect(saved.first?.friendIDs == ["marina"])
+        #expect(saved.first?.guests == profile.uiModel.guestsText)
+        #expect(saved.first?.courses.map(\.dish) == profile.uiModel.bottles?.map(\.dishTitle))
+        #expect(saved.first?.courses.map(\.why) == profile.uiModel.bottles?.map(\.why))
+        #expect(saved.first?.courses.first?.steps == profile.uiModel.recipes?.first?.steps)
+        #expect(profile.uiModel.savedTables.map(\.id) == saved.map(\.id))
+
+        // It opens again, read only, as it was.
+        profile.openSavedTable(saved[0].id)
+        #expect(profile.uiModel.openedSavedTable?.bottles.map(\.why) == profile.uiModel.bottles?.map(\.why))
+        #expect(profile.uiModel.openedSavedTable?.recipes.map(\.title) == profile.uiModel.recipes?.map(\.title))
+        profile.closeSavedTable()
+        #expect(profile.uiModel.openedSavedTable == nil)
+    }
+
+    @Test func FRI_R15b_aTableSetAgain_isNotSavedYet() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        let profile = try #require(list.profile)
+        await profile.setTable()
+        await profile.saveTable()
+        profile.toggleInSeason()
+        await profile.setTable()
+        #expect(!profile.uiModel.isTableSaved)
+        #expect(profile.uiModel.savedTables.count == 1)
+    }
+
+    @Test func FRI_R15b_aTableSavedWithAnotherFriend_isNotOnThisOne() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let other = SavedTable(friendIDs: ["rui"], guests: "You & Rui", friendNames: ["Rui"], footer: "", courses: [])
+        try await repository.saveTable(other)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        await list.profile?.load()
+        #expect(list.profile?.uiModel.savedTables.isEmpty == true)
+    }
+
+    @Test func FRI_R15b_aTableOpenedFromYou_opensReadOnlyOverFriends() async throws {
+        let saved = SavedTable(id: "t1", friendIDs: ["rui"], guests: "You & Rui", friendNames: ["Rui"], footer: "",
+                               courses: [])
+        try await repository.saveTable(saved)
+        let list = makeList()
+        await list.openSavedTable("t1")
+        #expect(list.uiModel.openedSavedTable?.guests == "You & Rui")
+        list.closeSavedTable()
+        #expect(list.uiModel.openedSavedTable == nil)
     }
 }

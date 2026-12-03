@@ -1125,18 +1125,18 @@
         }
       }
     },
-    "World map: %lld regions and %lld tasted wines" : {
+    "World map: %lld tasted wines" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "World map: %1$lld regions and %2$lld tasted wines"
+            "value" : "World map: %lld tasted wines"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mapa mundial: %1$lld regiões e %2$lld vinhos degustados"
+            "value" : "Mapa-múndi: %lld vinhos provados"
           }
         }
       }
@@ -3202,7 +3202,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os vinhos que você provou, com a sua nota, e os que quer provar, cada um com o seu match com o seu mapa."
+            "value" : "Os vinhos que você provou, com a sua avaliação, e os que quer provar, cada um com o seu match com o seu mapa."
           }
         }
       }

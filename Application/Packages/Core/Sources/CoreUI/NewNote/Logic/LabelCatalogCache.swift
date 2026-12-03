@@ -14,6 +14,7 @@ final class LabelCatalogCache {
 
     private let catalog: any LabelCatalogRepository
     private var prepared: Prepared?
+    private var loading: Task<Prepared, Error>?
 
     init(catalog: any LabelCatalogRepository) {
         self.catalog = catalog
@@ -21,11 +22,18 @@ final class LabelCatalogCache {
 
     func load() async throws -> Prepared {
         if let prepared { return prepared }
-        let wines = try await catalog.allWines()
-        // 10 000 wines: built off the main actor.
-        let built = await Task.detached(priority: .userInitiated) {
-            Prepared(wines: wines, index: LabelCatalogIndex(wines: wines), vocabulary: LabelVocabulary(wines: wines))
-        }.value
+        // Asked again while it loads (the scan's checks, then the reading): the same load is waited for.
+        if let loading { return try await loading.value }
+        let task = Task { [catalog] in
+            let wines = try await catalog.allWines()
+            // 10 000 wines: built off the main actor.
+            return await Task.detached(priority: .userInitiated) {
+                Prepared(wines: wines, index: LabelCatalogIndex(wines: wines), vocabulary: LabelVocabulary(wines: wines))
+            }.value
+        }
+        loading = task
+        defer { loading = nil }
+        let built = try await task.value
         prepared = built
         return built
     }

@@ -10,6 +10,6 @@ struct GlassMapCardModel: Equatable, Sendable {
     /// The countries they came from.
     var countries: Int
 
-    /// Nothing tasted and no region learned: the card invites the first scan instead.
-    var isEmpty: Bool { wines == 0 && map.pins.isEmpty }
+    /// Nothing tasted: the card invites the first scan instead.
+    var isEmpty: Bool { wines == 0 }
 }

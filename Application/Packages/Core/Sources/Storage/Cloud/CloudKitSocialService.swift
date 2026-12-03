@@ -90,6 +90,9 @@ public final class CloudKitSocialService: SocialService {
             (try? JSONEncoder().encode(map.values)).map { String(decoding: $0, as: UTF8.self) }
         }
         record["values"] = values as CKRecordValue?
+        // FRI-R11: no empty lists: a record without them reads as nothing liked.
+        record["likedGrapes"] = profile.liked.grapes.isEmpty ? nil : profile.liked.grapes as CKRecordValue
+        record["likedRegions"] = profile.liked.regions.isEmpty ? nil : profile.liked.regions as CKRecordValue
         _ = try await database.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
     }
 
@@ -182,6 +185,8 @@ public final class CloudKitSocialService: SocialService {
             try? JSONDecoder().decode([PalateAxis: Double].self, from: Data($0.utf8))
         }
         return PublicProfile(id: record.recordID.recordName, firstName: record["firstName"] as? String ?? "",
-                             map: values.map(PalateMap.init), hasMap: (record["hasMap"] as? Int ?? 0) == 1)
+                             map: values.map(PalateMap.init), hasMap: (record["hasMap"] as? Int ?? 0) == 1,
+                             liked: LikedOrigins(grapes: record["likedGrapes"] as? [String] ?? [],
+                                                 regions: record["likedRegions"] as? [String] ?? []))
     }
 }

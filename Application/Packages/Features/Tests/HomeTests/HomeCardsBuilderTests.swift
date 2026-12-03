@@ -57,7 +57,7 @@ struct HomeCardsBuilderTests {
         // Two Douro wines and one from Mendoza: two regions, two countries.
         #expect(card.regions == 2)
         #expect(card.countries == 2)
-        #expect(card.map.pins(.bottle).map(\.count).sorted() == [1, 2])
+        #expect(card.map.pins.map(\.count).sorted() == [1, 2])
         #expect(!card.isEmpty)
         #expect(HomeResourcesUIModel().glassMapCardSummary(card) == "2 regions · 2 countries")
     }
@@ -78,18 +78,7 @@ struct HomeCardsBuilderTests {
         #expect(card.countries == 3)
     }
 
-    @Test func HOME_R06_finishedRegions_areDotsOnTheMap_gradesAreNot() throws {
-        var model = HomeContentModel.full
-        let douro = Course(id: "region-pt-douro", kind: .region, order: 1, title: "Douro", about: "", countries: ["Portugal"], lessons: [])
-        let tannat = Course(id: "grape-tannat", kind: .grape, order: 1, title: "Tannat", about: "", lessons: [])
-        model.lessonCatalog = [douro, tannat]
-        model.certificates = [douro, tannat].map { Certificate(courseID: $0.id, date: .now) }
-        let regions = try #require(glassMap(model)).map.pins(.region)
-        #expect(regions.map(\.id) == ["region-pt-douro"])
-        #expect(regions.first?.name == "Douro")
-    }
-
-    @Test func HOME_R06_nothingTastedNorLearned_invitesTheFirstScan_andStillComesFirst() throws {
+    @Test func HOME_R06_nothingTasted_invitesTheFirstScan_andStillComesFirst() throws {
         var model = HomeContentModel.full
         model.tasted = []
         let card = try #require(glassMap(model))

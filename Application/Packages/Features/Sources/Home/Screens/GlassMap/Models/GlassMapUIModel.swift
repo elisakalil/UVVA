@@ -1,24 +1,20 @@
 import Foundation
 
-/// "Where your glass has been" (HOME-R06): the regions of finished courses and the places of tasted wines.
+/// "Where your glass has been" (HOME-R06): the places of the tasted wines.
 struct GlassMapUIModel: Equatable, Sendable {
     var pins: [GlassMapPin] = []
-
-    func pins(_ kind: GlassMapPin.Kind) -> [GlassMapPin] { pins.filter { $0.kind == kind } }
 }
 
+/// A place of tasted wines, painted on the land.
 struct GlassMapPin: Equatable, Identifiable, Sendable {
-    enum Kind: Equatable, Sendable { case region, bottle }
-
     var id: String
-    var kind: Kind
     var lon: Double
     var lat: Double
-    /// The region course, or the place of the wines pinned there.
+    /// The region the wines came from, or their country when the region is not on record.
     var name: String
-    /// How many tasted wines share the place; 1 for a region.
+    /// How many tasted wines share the place.
     var count: Int = 1
-    /// The tasted wines of the place, by name; none for a region.
+    /// The tasted wines of the place, by name.
     var wines: [GlassMapWine] = []
 }
 

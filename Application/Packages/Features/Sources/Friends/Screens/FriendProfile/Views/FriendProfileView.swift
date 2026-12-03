@@ -10,6 +10,8 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
     var newNote: Binding<NewNoteViewModel?> = .constant(nil)
     /// The pill that opened the share screen (FRI-R21).
     @State private var shareFormat: ShareFormat = .story
+    /// FRI-R12: "Reading by reading" shows each axis only once its pill is tapped.
+    @State private var isReadingsExpanded = false
 
     private var model: FriendProfileUIModel { viewModel.uiModel }
     private var resources: FriendProfileResourcesUIModel { model.resources }
@@ -62,13 +64,18 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         .sheet(isPresented: Binding(get: { model.isTableOpen }, set: { if !$0 { viewModel.closeTable() } })) {
             TableSheet(guests: model.guestsText, footer: resources.menuFooterText, bottles: model.bottles,
                        recipes: model.recipes, canShare: model.share != nil, table: resources.table,
-                       dinner: resources.dinner) { format in
+                       dinner: resources.dinner, onShare: { format in
                 shareFormat = format
                 viewModel.openShare()
-            }
+            }, onSave: { Task { await viewModel.saveTable() } }, isSaved: model.isTableSaved)
             .fullScreenCover(isPresented: Binding(get: { model.isSharing }, set: { if !$0 { viewModel.closeShare() } })) {
                 if let share = model.share { TableShareView(model: share, format: shareFormat, onFinish: viewModel.closeShare) }
             }
+        }
+        // FRI-R15b: a table kept with this friend, read only.
+        .sheet(item: Binding(get: { model.openedSavedTable }, set: { if $0 == nil { viewModel.closeSavedTable() } })) { saved in
+            TableSheet(guests: saved.guests, footer: saved.footer, bottles: saved.bottles, recipes: saved.recipes,
+                       canShare: false, table: resources.table, dinner: resources.dinner, onShare: { _ in })
         }
         .confirmationDialog(model.removeTitle,
                             isPresented: Binding(get: { model.isConfirmingRemoval }, set: { if !$0 { viewModel.cancelRemoval() } }),
@@ -172,16 +179,38 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                 }
             }
             .padding(.top, 18)
+            likedSection(model.likedGrapesTitle, model.likedGrapes)
+            likedSection(model.likedRegionsTitle, model.likedRegions)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 22)
         .background { FrostedGlass(radius: UVVARadius.card) }
     }
 
+    /// FRI-R11: "Grapes Marina likes" or "Regions Marina likes", with each name in a chip; nothing when the friend
+    /// rated no wine with one Yes.
+    @ViewBuilder
+    private func likedSection(_ title: String, _ names: [String]) -> some View {
+        if !names.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title.uppercased())
+                    .font(UVVAFont.sans(11.5))
+                    .tracking(1.8)
+                    .opacity(0.8)
+                    .accessibilityAddTraits(.isHeader)
+                FlowLayout(spacing: 6, lineSpacing: 8) {
+                    ForEach(names, id: \.self) { Chip(text: $0) }
+                }
+            }
+            .padding(.top, 24)
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     // MARK: FRI-R12 · Compatibility
 
-    /// The match, the two maps, reading by reading, the bottles to open together and, at the foot, the choices of
-    /// the table for two, which opens in its own sheet (FRI-R15a).
+    /// The match, the two maps, reading by reading, the bottles to open together, the dinners kept with this friend
+    /// (FRI-R15b) and, at the foot, the choices of the table for two, which opens in its own sheet (FRI-R15a).
     private var compatibility: some View {
         VStack(alignment: .leading, spacing: 0) {
             match
@@ -191,14 +220,46 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                             loadingText: resources.table.buildingText, emptyText: resources.table.noBottlesText,
                             onOpen: viewModel.openTableWine)
                 .padding(.top, sectionGap)
+            // FRI-R15b: the dinners already kept come before setting a new one.
+            if !model.savedTables.isEmpty {
+                savedTables.padding(.top, sectionGap)
+                    .transition(.opacity)
+            }
             dinner.padding(.top, sectionGap)
+        }
+        .animation(.easeOut(duration: 0.25), value: model.savedTables)
+    }
+
+    /// FRI-R15b: "Saved dinners", the tables kept with this friend as thumbnails, like the certificates; each opens
+    /// again read only.
+    private var savedTables: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            FriendsCardTitle(text: resources.table.savedDinnersText)
+            ScrollView(.horizontal) {
+                HStack(spacing: 12) {
+                    ForEach(model.savedTables) { row in
+                        Button { viewModel.openSavedTable(row.id) } label: {
+                            SavedTableThumbnail(model: row.card, width: 112, cornerRadius: 6)
+                                .overlay(RoundedRectangle(cornerRadius: 6)
+                                    .strokeBorder(UVVAColor.creamFill.opacity(0.65), lineWidth: 0.5))
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(row.card.guests), \(row.card.dateText)")
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            // The thumbnails run to the screen's edges, past the page's padding.
+            .padding(.horizontal, -26)
+            .contentMargins(.horizontal, 26, for: .scrollContent)
         }
     }
 
     /// Between the parts of Compatibility.
     private var sectionGap: CGFloat { 52 }
 
-    /// "82%" large and thin, and on its right "of your palate map matches Marina" and what the two maps share.
+    /// "82%" large and thin, and on its right "match with Marina" and what the two maps share.
     private var match: some View {
         HStack(alignment: .center, spacing: 16) {
             Text(model.compatibilityText)
@@ -225,15 +286,13 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         }
     }
 
-    /// FRI-R12: the two maps over each other, then each axis with the verdict, and both readings as rows of pips,
-    /// the user's over the friend's.
+    /// FRI-R12: the two maps over each other, then "Reading by reading" with the pill that shows, expanded, each
+    /// axis with the verdict, and both readings as rows of pips, the user's over the friend's.
     private var readingByReading: some View {
         VStack(alignment: .leading, spacing: 0) {
-            FriendsCardTitle(text: resources.readingByReadingText)
             // The chart is 330 pt wide: it takes the card's whole width, past the padding of the text.
             FriendsMapChart(style: .overlap(mine: model.userChart, theirs: model.friendChart))
                 .padding(.horizontal, -20)
-                .padding(.top, 18)
             HStack(spacing: 22) {
                 ChartLegendItem(text: resources.youText, weight: .light)
                 ChartLegendItem(text: model.firstName, dash: [3, 4], lineOpacity: 0.55, weight: .light)
@@ -241,20 +300,43 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 6)
             .accessibilityHidden(true)
-            VStack(spacing: 0) {
-                ForEach(model.compareRows) { row in
-                    if row.id != model.compareRows.first?.id {
-                        Rectangle().fill(UVVAColor.creamFill.opacity(0.09)).frame(height: 1)
+            readingsHeader
+                .padding(.top, 18)
+                // The pill's tap area is taller than the pill: the card's foot stays as close as its top.
+                .padding(.bottom, isReadingsExpanded ? 0 : -12)
+            if isReadingsExpanded {
+                VStack(spacing: 0) {
+                    ForEach(model.compareRows) { row in
+                        if row.id != model.compareRows.first?.id {
+                            Rectangle().fill(UVVAColor.creamFill.opacity(0.09)).frame(height: 1)
+                        }
+                        FriendCompareRow(row: row, youText: resources.youText, friendName: model.firstName)
                     }
-                    FriendCompareRow(row: row, youText: resources.youText, friendName: model.firstName)
                 }
+                .padding(.top, 2)
+                .padding(.bottom, -14)
+                .transition(.opacity)
             }
-            .padding(.top, 14)
-            .padding(.bottom, -14)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 22)
         .background { FrostedGlass(radius: UVVARadius.card) }
+    }
+
+    /// "Reading by reading" and, on its right, the pill that shows or hides each axis, as on the group table.
+    private var readingsHeader: some View {
+        HStack(alignment: .center, spacing: 12) {
+            FriendsCardTitle(text: resources.readingByReadingText)
+            Spacer(minLength: 0)
+            Button { withAnimation(.easeOut(duration: 0.25)) { isReadingsExpanded.toggle() } } label: {
+                PillLabel(text: isReadingsExpanded ? resources.dinner.collapseText : resources.dinner.expandText)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(resources.readingByReadingText)
+            .accessibilityValue(isReadingsExpanded ? resources.dinner.collapseText : resources.dinner.expandText)
+        }
     }
 
     // MARK: FRI-R13, R13a, R15 · Set the perfect dinner

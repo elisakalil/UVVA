@@ -25,6 +25,11 @@ public enum UVVAIllustration {
         Image("Wineglass", bundle: .module).renderingMode(.template)
     }
 
+    /// A bunch drawn in loose pencil: the line on what the user knows of a wine's grape.
+    public static var grapeSketch: Image {
+        Image("GrapeSketch", bundle: .module).renderingMode(.template)
+    }
+
     /// A map pin drawn in ink: the line on what the user knows of a wine's region.
     public static var pin: Image {
         Image("Pin", bundle: .module).renderingMode(.template)

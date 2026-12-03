@@ -8,6 +8,8 @@ struct FriendProfilePresentationBuilder {
     var userMap: PalateMap
     var userName = ""
     var bottles: [TableBottle]?
+    /// Why each bottle goes with its dish, as the model on the phone wrote it (FRI-R15a), by `TableBottlesBuilder.key`.
+    var written: [String: String] = [:]
     /// The catalog's bottles closest to the friend's map (FRI-R11); nil while they are looked up.
     var giftWines: [Wine]?
     var resources: FriendProfileResourcesUIModel
@@ -16,7 +18,6 @@ struct FriendProfilePresentationBuilder {
     /// "Beatriz", from "Beatriz Damas": the titles of the Map cards.
     var firstName: String { friend.name.split(separator: " ").first.map(String.init) ?? friend.name }
     private var compatibility: Int { TableMatch.compatibility(userMap, friend.map) }
-    var shared: [PalateAxis] { TableMatch.sharedAxes([userMap, friend.map]) }
 
     func build(into model: inout FriendProfileUIModel) {
         model.name = friend.name
@@ -28,6 +29,10 @@ struct FriendProfilePresentationBuilder {
         model.strongAxes = Set(reading.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) })
         model.caption = reading.shortCaption
         model.readings = readings
+        model.likedGrapesTitle = resources.likedGrapesTitle(firstName)
+        model.likedGrapes = friend.liked.grapes
+        model.likedRegionsTitle = resources.likedRegionsTitle(firstName)
+        model.likedRegions = friend.liked.regions
         model.giftTitle = resources.giftTitle(firstName)
         model.giftWines = giftWines.map(giftRows)
         model.matchTitle = resources.matches(compatibility, friend.name)
@@ -37,7 +42,7 @@ struct FriendProfilePresentationBuilder {
         model.compareRows = compareRows
         model.dinnerTitle = resources.dinnerTitle(friend.name)
         model.guestsText = resources.guests(friend.name)
-        model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, shared: shared) }
+        model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, maps: [userMap, friend.map], written: written) }
         model.togetherWines = bottles.map { $0.map { dinnerBuilder.wineRow($0.wine, axis: $0.axis) } }
         model.recipes = bottles.map { $0.map(dinnerBuilder.recipe) }
         model.share = bottles.flatMap { $0.isEmpty ? nil : TableShareBuilder(friendNames: [friend.name], userName: userName,
@@ -93,9 +98,21 @@ struct FriendProfilePresentationBuilder {
         }
     }
 
-    /// FRI-R12: "You both want acidity, fruit and spice in a glass.", or "You barely overlap…".
+    /// FRI-R12: what the two maps agree on, by band, and where they are furthest apart: "You both like firm tannin…
+    /// and pronounced oak…. The biggest difference is in floral." With nothing shared, how they split on that axis.
     var overlapPhrase: String {
-        shared.isEmpty ? resources.noOverlapText
-                       : resources.bothWant(TableBottlesBuilder.list(shared, resources: resources.table))
+        let maps = [userMap, friend.map]
+        let agreements = TableMatch.agreements(maps).prefix(TableMatch.agreementLimit)
+        let widest = TableMatch.widestAxis(maps)
+        guard agreements.isEmpty else {
+            let liked = resources.bothLike(agreements.map { AxisLikes.clause($0.axis, $0.band) })
+            return widest.map { liked + " " + resources.table.difference($0) } ?? liked
+        }
+        // Nothing within reach on any axis, so there is always a widest one.
+        guard let widest else { return resources.noAgreementText }
+        let (theirs, mine) = (AxisBand(friend.map, widest), AxisBand(userMap, widest))
+        guard theirs != mine else { return resources.noAgreementText + " " + resources.table.difference(widest) }
+        return resources.split(widest, name: firstName, theirs: AxisLikes.clause(widest, theirs),
+                               mine: AxisLikes.clause(widest, mine))
     }
 }

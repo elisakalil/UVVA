@@ -125,7 +125,7 @@ public extension View {
 }
 
 /// Pull to refresh drawn by the app, without the system's refresh control: pulled past `trigger` and let go, the top
-/// stays open by `held` while the dots run, for at least `minimumDuration`.
+/// stays open by `held` while the dots run, for at least `minimumDuration`, then closes smoothly as the dots fade.
 struct DotsRefreshable: ViewModifier {
     var action: @MainActor () async -> Void
     @State private var scroll = ScrollTop()
@@ -135,6 +135,8 @@ struct DotsRefreshable: ViewModifier {
     /// Pulled past `trigger` in this drag: letting go refreshes.
     @State private var isArmed = false
     @State private var isRefreshing = false
+    /// The room held open over the content: `held` while refreshing, easing back to 0 at the end.
+    @State private var margin: CGFloat = 0
 
     /// How far to pull before letting go refreshes.
     static let trigger: CGFloat = 72
@@ -142,13 +144,15 @@ struct DotsRefreshable: ViewModifier {
     static let held: CGFloat = 52
     /// The dots run at least this long, so the refresh is seen to happen.
     static let minimumDuration: Duration = .seconds(4)
+    /// How long the content takes to slide back into place.
+    static let closeDuration = 0.5
 
     /// How far the content sits below where it rests.
     private var gap: CGFloat { max(0, -(scroll.offset + restInset)) }
 
     func body(content: Content) -> some View {
         content
-            .contentMargins(.top, isRefreshing ? Self.held : 0, for: .scrollContent)
+            .contentMargins(.top, margin, for: .scrollContent)
             .onScrollGeometryChange(for: ScrollTop.self) {
                 ScrollTop(offset: $0.contentOffset.y, inset: $0.contentInsets.top)
             } action: { _, top in
@@ -167,9 +171,9 @@ struct DotsRefreshable: ViewModifier {
             .overlay(alignment: .top) {
                 RefreshDots(progress: isRefreshing ? 1 : min(1, gap / Self.trigger), isAnimating: isRefreshing)
                     .frame(maxWidth: .infinity)
-                    .frame(height: isRefreshing ? max(gap, Self.held) : gap)
+                    .frame(height: isRefreshing ? max(gap, margin) : gap)
                     .offset(y: restInset)
-                    .opacity(isRefreshing || gap > 6 ? 1 : 0)
+                    .opacity(isRefreshing ? min(1, margin / Self.held) : gap > 6 ? 1 : 0)
                     .allowsHitTesting(false)
                     .ignoresSafeArea(edges: .top)
             }
@@ -179,13 +183,30 @@ struct DotsRefreshable: ViewModifier {
     }
 
     private func refresh() {
-        withAnimation(.easeOut(duration: 0.3)) { isRefreshing = true }
+        isRefreshing = true
+        // Let go further down than this, the content settles onto it as it would onto the top.
+        margin = Self.held
         Task { @MainActor in
             let started = ContinuousClock.now
             await action()
             let left = Self.minimumDuration - (ContinuousClock.now - started)
             if left > .zero { try? await Task.sleep(for: left) }
-            withAnimation(.easeOut(duration: 0.35)) { isRefreshing = false }
+            await close()
+            isRefreshing = false
+        }
+    }
+
+    /// The content slides back up into place as the dots fade. SwiftUI does not animate a scroll view's margins, so
+    /// the margin is stepped every frame along an ease-in-out.
+    private func close() async {
+        let start = ContinuousClock.now
+        while true {
+            let elapsed = start.duration(to: .now) / .seconds(1)
+            let u = min(1, elapsed / Self.closeDuration)
+            let eased = u < 0.5 ? 4 * u * u * u : 1 - pow(-2 * u + 2, 3) / 2
+            margin = Self.held * CGFloat(1 - eased)
+            if u >= 1 { return }
+            try? await Task.sleep(for: .milliseconds(8))
         }
     }
 }

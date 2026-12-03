@@ -30,7 +30,7 @@ struct RefreshFriendsUseCase: RefreshFriendsUseCaseProtocol {
         // FRI-R01: every friend has a map. A profile without one (gone, or the map made private, N5) is left out.
         let list = friendship.friends.compactMap { id, addedAt -> Friend? in
             guard let profile = profiles[id], let map = profile.map else { return nil }
-            return Friend(id: id, name: profile.firstName, map: map, addedAt: addedAt)
+            return Friend(id: id, name: profile.firstName, map: map, addedAt: addedAt, liked: profile.liked)
         }
         try await friends.replaceFriends(list)
 

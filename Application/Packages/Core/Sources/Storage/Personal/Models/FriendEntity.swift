@@ -11,6 +11,9 @@ public final class FriendEntity {
     /// `[PalateAxis: Double]` as JSON.
     var valuesData = Data()
     public var addedAt = Date.distantPast
+    /// FRI-R11: the grapes and regions they rated Yes, each `[String]` as JSON.
+    var likedGrapesData = Data()
+    var likedRegionsData = Data()
 
     init(_ friend: Friend) {
         friendID = friend.id
@@ -21,11 +24,18 @@ public final class FriendEntity {
         name = friend.name
         valuesData = (try? JSONEncoder().encode(friend.map.values)) ?? Data()
         addedAt = friend.addedAt
+        likedGrapesData = (try? JSONEncoder().encode(friend.liked.grapes)) ?? Data()
+        likedRegionsData = (try? JSONEncoder().encode(friend.liked.regions)) ?? Data()
     }
 
     var friend: Friend {
         Friend(id: friendID, name: name,
                map: PalateMap((try? JSONDecoder().decode([PalateAxis: Double].self, from: valuesData)) ?? [:]),
-               addedAt: addedAt)
+               addedAt: addedAt,
+               liked: LikedOrigins(grapes: Self.names(likedGrapesData), regions: Self.names(likedRegionsData)))
+    }
+
+    private static func names(_ data: Data) -> [String] {
+        (try? JSONDecoder().decode([String].self, from: data)) ?? []
     }
 }

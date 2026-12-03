@@ -10,6 +10,10 @@ public protocol FriendProfileViewModelProtocol: ObservableObject, Identifiable {
     /// table (FRI-R17).
     func setTable() async
     func closeTable()
+    /// FRI-R15b: "Save for later" keeps the table shown; a kept table opens again read only.
+    func saveTable() async
+    func openSavedTable(_ id: String)
+    func closeSavedTable()
     /// FRI-R13a: the choices of the perfect dinner.
     func toggleCourse(_ course: TableCourse)
     func pickFood(_ food: DinnerPreferences.Food)

@@ -22,21 +22,22 @@ public enum Pairing {
     /// The recipe as the Home shows it (HOME-R09).
     public static func dish(from recipe: Recipe) -> Dish {
         Dish(title: recipe.title, why: recipe.why,
-             ingredients: recipe.ingredients.map(Self.line),
+             ingredients: recipe.ingredients.map { line($0) },
              steps: recipe.steps,
              serves: recipe.minutes > 0
                 ? String(localized: "Serves \(recipe.servings) · \(recipe.minutes) min", bundle: .module)
                 : String(localized: "Serves \(recipe.servings)", bundle: .module))
     }
 
-    /// "600 g watermelon, rind removed", "½ red onion", "1 pinch flaky salt".
-    static func line(_ ingredient: RecipeIngredient) -> String {
+    /// "600 g watermelon, rind removed", "½ red onion", "1 pinch flaky salt". Without the note ("600 g watermelon")
+    /// for a chip, where the method already says how to cut it (FRI-R15a).
+    public static func line(_ ingredient: RecipeIngredient, withNote: Bool = true) -> String {
         var parts: [String] = []
         if let quantity = ingredient.quantity { parts.append(amount(quantity)) }
         if let unit = ingredient.unit, unit != "whole" { parts.append(String(localized: String.LocalizationValue(unit), bundle: .module)) }
         parts.append(ingredient.name)
         let line = parts.joined(separator: " ")
-        guard let note = ingredient.note, !note.isEmpty else { return line }
+        guard withNote, let note = ingredient.note, !note.isEmpty else { return line }
         return line + ", " + note
     }
 

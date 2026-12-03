@@ -11,26 +11,34 @@ import SwiftUI
 ///   shutter and the frame turns like the bottle does.
 /// - Back label: the shutter becomes a red dot, to record, and the frame shows the bottle turning. While recording,
 ///   "REC" and its timer, a line sweeping the frame, the ring of the shutter filling with the lines read and a tick
-///   for each; once the count stops growing, the stop square beats and the title says to tap it.
-/// - Reading: the back photo held still under the sweeping line, and the four steps of the reading as they pass.
+///   for each. The scan finishes on its own once the camera reads no new word (`LabelScanSettling`): half a second
+///   later when the label has already said what the reading needs (`isScanCovered`); otherwise the stop square beats
+///   and the title says to tap it, and a moment later it finishes. One that never settles finishes after 8 seconds.
+/// - Reading: the back photo held still under the sweeping line, and the three steps of the reading as they pass.
 struct NewNoteCaptureView: View {
     var model: NewNoteUIModel
     var onCapture: (LabelPhoto, LabelScan?) -> Void
+    /// The back label's lines the scan is sure of, as they grow; empty when a new scan starts.
+    var onScanLines: ([LabelLine]) -> Void = { _ in }
 
     /// Lines that fill the shutter's ring: about a whole back label.
     private static let fullScanLines = 24.0
-    /// Fewer lines than this and the scan is not offered as done, however still the count is.
-    private static let settledMinLines = 6
 
     @Environment(\.reservesScanModes) private var reservesScanModes
-    @State private var camera = LabelCamera()
+    @State private var cameraHolder = LabelCameraHolder()
+    private var camera: LabelCamera { cameraHolder.camera }
+    /// The front photo and the back one being read, decoded once, off the main thread.
+    @State private var frontImage: UIImage?
+    @State private var readingImage: UIImage?
     @State private var isTaking = false
     /// The back label is being recorded: started by the shutter, ended by it.
     @State private var isScanning = false
     @State private var scanStart = Date()
     /// The back label's lines the scan is sure of so far.
     @State private var scannedLines = 0
-    /// The count has stopped growing: time to stop.
+    /// When the scan stops on its own, from what each frame brought.
+    @State private var settling = LabelScanSettling(at: .now)
+    /// No new word for a while: the scan is offered as done.
     @State private var isSettled = false
     @State private var picked: PhotosPickerItem?
     @State private var labelFrame: CGRect = .zero
@@ -99,6 +107,9 @@ struct NewNoteCaptureView: View {
         .sensoryFeedback(.success, trigger: isSettled) { _, settled in settled }
         .sensoryFeedback(.success, trigger: model.isReadingDone) { _, done in done }
         .onAppear { camera.start() }
+        .task(id: model.readingPhoto) {
+            readingImage = if let data = model.readingPhoto { await LabelCamera.decoded(data) } else { nil }
+        }
         .onDisappear {
             _ = endScan()
             camera.stop()
@@ -109,7 +120,10 @@ struct NewNoteCaptureView: View {
             guard done else { return }
             withAnimation(.easeOut(duration: 0.3)) { readingProgress = 1 }
         }
-        .task(id: isScanning ? scannedLines : -1) { await waitForSettle() }
+        .task(id: isScanning) { await watchScan() }
+        .onChange(of: model.frontLines) { _, lines in
+            if camera.isAvailable { camera.scanner.ignore(front: lines) }
+        }
     }
 
     private var title: String {
@@ -235,7 +249,7 @@ struct NewNoteCaptureView: View {
     private var background: some View {
         Color.clear
             .overlay {
-                if let data = model.readingPhoto, let image = UIImage(data: data) {
+                if model.readingPhoto != nil, let image = readingImage {
                     Image(uiImage: image).resizable().scaledToFill()
                 } else if camera.isAvailable {
                     LabelCameraPreview(session: camera.session)
@@ -287,9 +301,11 @@ struct NewNoteCaptureView: View {
     private func stepChanged(from old: NewNoteStep, to new: NewNoteStep) {
         if old == .front, new == .back {
             withAnimation(.spring(duration: 0.8, bounce: 0.2)) { turn += 180 }
-            guard let data = model.photoFront, let image = UIImage(data: data) else { return }
-            flying = FlyingPhoto(image: image)
+            guard let data = model.photoFront else { return }
             Task { @MainActor in
+                guard let image = await LabelCamera.decoded(data) else { return }
+                frontImage = image
+                flying = FlyingPhoto(image: image)
                 // A beat in the frame first, so the photo is seen before it flies.
                 try? await Task.sleep(for: .milliseconds(180))
                 withAnimation(.spring(duration: 0.55, bounce: 0.18)) {
@@ -313,9 +329,8 @@ struct NewNoteCaptureView: View {
         guard isReading, !model.isReadingDone else { return }
         let target: Double = switch stage {
         case .text, nil: 0.35
-        case .wine: 0.62
-        case .catalog: 0.82
-        case .pairings: 0.94
+        case .wine: 0.66
+        case .catalog: 0.92
         }
         withAnimation(.easeOut(duration: 6)) { readingProgress = max(readingProgress, target) }
     }
@@ -363,7 +378,7 @@ struct NewNoteCaptureView: View {
         Color.clear
             .frame(width: 40, height: 54)
             .overlay {
-                if model.step != .front, let data = model.photoFront, let image = UIImage(data: data) {
+                if model.step != .front, let image = frontImage {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
@@ -418,16 +433,28 @@ struct NewNoteCaptureView: View {
         scannedLines = 0
         isSettled = false
         scanStart = .now
+        settling = LabelScanSettling(at: scanStart)
         isScanning = true
+        onScanLines([])
         if camera.isAvailable {
-            camera.scanner.begin(label: labelFrame, preview: previewFrame) { count in scannedLines = count }
+            camera.scanner.ignore(front: model.frontLines)
+            camera.scanner.begin(label: labelFrame, preview: previewFrame) { progress in
+                // The screen changes only with the count: most frames bring no new line.
+                if scannedLines != progress.lines { scannedLines = progress.lines }
+                settling.update(lines: progress.lines, words: progress.words, frames: progress.frames, at: .now)
+                if let text = progress.text { onScanLines(text) }
+            }
         } else {
             #if DEBUG
             sampleScan = Task { @MainActor in
-                for count in [1, 2, 4, 5, 7, 9, 10, 12, 13, 15, 16, 17, 18] {
-                    try? await Task.sleep(for: .milliseconds(420))
+                let counts = [1, 2, 4, 5, 7, 9, 10, 12, 13, 15, 16, 17, 18]
+                // Frames keep coming once the label has passed, with nothing new on them.
+                for frame in 1... {
+                    try? await Task.sleep(for: .milliseconds(250))
                     guard !Task.isCancelled else { return }
+                    let count = counts[min(frame, counts.count) - 1]
                     scannedLines = count
+                    settling.update(lines: count, words: count * 3, frames: frame, at: .now)
                 }
             }
             #endif
@@ -446,13 +473,22 @@ struct NewNoteCaptureView: View {
         return camera.isAvailable ? camera.scanner.finish() : nil
     }
 
-    /// The count has not grown for a while: the label has passed.
-    private func waitForSettle() async {
-        guard isScanning else { return }
-        if isSettled { withAnimation { isSettled = false } }
-        try? await Task.sleep(for: .seconds(2.2))
-        guard !Task.isCancelled, isScanning, scannedLines >= Self.settledMinLines else { return }
-        withAnimation { isSettled = true }
+    /// Looks at the scan ten times a second: offered as done, then finished on its own as the second tap would, once
+    /// the label has passed (`LabelScanSettling`). A new word takes it back to scanning.
+    private func watchScan() async {
+        while isScanning, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(100))
+            guard isScanning, !Task.isCancelled else { return }
+            switch settling.state(at: .now, isCovered: model.isScanCovered) {
+            case .scanning:
+                if isSettled { withAnimation { isSettled = false } }
+            case .settled:
+                if !isSettled { withAnimation { isSettled = true } }
+            case .finished:
+                shoot()
+                return
+            }
+        }
     }
 
     // MARK: Taking
@@ -468,8 +504,11 @@ struct NewNoteCaptureView: View {
         }
     }
 
-    /// On the front, the photo. On the back, the first tap starts recording and the second ends it with the photo.
+    /// On the front, the photo. On the back, the first tap starts recording and the second (or the scan itself, once
+    /// the label has passed) ends it with the photo.
     private func shoot() {
+        // A tap landing as the scan finishes on its own must not start another.
+        guard !isTaking else { return }
         if scansBack, !isScanning {
             beginScan()
             return

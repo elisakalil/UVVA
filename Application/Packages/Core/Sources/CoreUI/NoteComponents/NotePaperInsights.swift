@@ -134,8 +134,7 @@ public struct NotePaperInsights: View {
     private func icon(_ icon: NoteInsightUIModel.Icon) -> some View {
         switch icon {
         case .grape:
-            // The darkest of the engraved bunches.
-            UVVAIllustration.grape(3).resizable().scaledToFit().frame(width: 20, height: 25)
+            UVVAIllustration.grapeSketch.resizable().scaledToFit().frame(width: 20, height: 25)
         case .region:
             UVVAIllustration.pin.resizable().scaledToFit().frame(width: 17, height: 24)
         case .palate:

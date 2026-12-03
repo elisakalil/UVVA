@@ -151,4 +151,31 @@ struct LabelMatchTests {
         #expect(try #require(LabelMatch.best(for: facts, in: index)).wine.classification == "Alentejo · 14% abv")
         #expect(try #require(LabelMatch.best(for: sameplace, in: index)).wine.classification == "Alentejo DOC · 14% abv")
     }
+
+    // MARK: CELLAR-R13a · O mesmo vinho
+
+    /// Esporão by Esporão: the name and producer are one word, which the words alone never make sure of.
+    private var oneWordIndex: LabelCatalogIndex {
+        LabelCatalogIndex(wines: [wine("Esporão", "Esporão", 2020), wine("Esporão", "Reserva", 2019)])
+    }
+
+    @Test func CELLAR_R13a_theVeryNameAndProducer_isSure_whenTheWordsAreNotEnough() throws {
+        let facts = LabelFacts(name: "ESPORAO", producer: "Esporão", vintage: 2020, titleLines: ["ESPORAO"])
+        let result = try #require(LabelMatch.best(for: facts, in: oneWordIndex))
+        #expect(result.wine.id == "esporao-esporao-2020")
+        #expect(result.isConfident)
+    }
+
+    @Test func CELLAR_R13a_theVeryNameAndProducer_inAnotherVintage_isThatVintage() throws {
+        let facts = LabelFacts(name: "Esporão", producer: "Esporão", vintage: 2022, titleLines: ["Esporão"])
+        let result = try #require(LabelMatch.best(for: facts, in: oneWordIndex))
+        #expect(result.wine.id == "esporao-esporao-2022")
+        #expect(result.wine.profile == flat(5))
+        #expect(result.isConfident)
+    }
+
+    @Test func CELLAR_R13a_theVeryNameAndProducer_ofAnotherType_isNotSure() throws {
+        let facts = LabelFacts(name: "Esporão", producer: "Esporão", type: "White", titleLines: ["Esporão"])
+        #expect(LabelMatch.best(for: facts, in: oneWordIndex)?.isConfident != true)
+    }
 }

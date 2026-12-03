@@ -11,7 +11,8 @@ public enum PersonalStore {
                                                               CellarEntryEntity.self, LessonProgressEntity.self, ModuleProgressEntity.self,
                                                               CertificateEntity.self, FriendEntity.self, DeclinedRequestEntity.self,
                                                               DismissedSuggestionEntity.self, LastTableEntity.self, ReadNotificationEntity.self,
-                                                              InvitedContactEntity.self]
+                                                              InvitedContactEntity.self,
+                                                              SavedTableEntity.self]
 
     /// `Application Support/Personal/Personal.store`.
     public static var defaultURL: URL {

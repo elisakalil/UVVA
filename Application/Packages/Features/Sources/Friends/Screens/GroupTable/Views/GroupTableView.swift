@@ -56,10 +56,10 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
         .sheet(isPresented: Binding(get: { model.isTableOpen }, set: { if !$0 { viewModel.closeTable() } })) {
             TableSheet(guests: model.guestsText, footer: model.footerText, bottles: model.bottles,
                        recipes: model.recipes, canShare: model.share != nil, table: resources.table,
-                       dinner: resources.dinner) { format in
+                       dinner: resources.dinner, onShare: { format in
                 shareFormat = format
                 viewModel.openShare()
-            }
+            }, onSave: { Task { await viewModel.saveTable() } }, isSaved: model.isTableSaved)
             .fullScreenCover(isPresented: Binding(get: { model.isSharing }, set: { if !$0 { viewModel.closeShare() } })) {
                 if let share = model.share { TableShareView(model: share, format: shareFormat, onFinish: viewModel.closeShare) }
             }

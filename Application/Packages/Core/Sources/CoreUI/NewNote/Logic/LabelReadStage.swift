@@ -7,10 +7,9 @@ enum LabelReadStage: Int, CaseIterable, Comparable {
     case text
     /// The text sorted into a wine: the parser and the model on the phone.
     case wine
-    /// The wine looked up in the catalog on the phone, then in the public one.
+    /// The wine looked up in the catalog on the phone, then in the public one. The model's dishes come after, once
+    /// the note shows the wine: they are not waited for.
     case catalog
-    /// Dishes added to the pairings.
-    case pairings
 
     static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
 }

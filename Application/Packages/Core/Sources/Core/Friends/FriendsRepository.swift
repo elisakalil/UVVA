@@ -25,4 +25,8 @@ public protocol FriendsRepository: Sendable {
     /// The friends at the last table opened (FRI-R17); the table is worked out again when opened.
     func lastTable() async throws -> [String]?
     func saveLastTable(_ friendIDs: [String]) async throws
+
+    /// The tables kept with "Save for later" (FRI-R15b), the newest first.
+    func savedTables() async throws -> [SavedTable]
+    func saveTable(_ table: SavedTable) async throws
 }

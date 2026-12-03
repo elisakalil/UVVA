@@ -19,7 +19,7 @@ struct HomeContent: View {
     var onOpenGlassMap: () -> Void = {}
     var onScan: () -> Void = {}
     var onOpenFriends: () -> Void = {}
-    var onOpenFriendTable: (String) -> Void = { _ in }
+    var onOpenFriendMatch: (String) -> Void = { _ in }
     var onOpenMapHistory: () -> Void = {}
 
     @State private var scroll = HeaderScrollModel()
@@ -126,7 +126,7 @@ struct HomeContent: View {
     @ViewBuilder private func card(_ card: HomeCardModel) -> some View {
         HomeCardView(resources: resources, card: card, palateMap: model.palateMap, cellarWineKeys: cellarWineKeys, isRefreshingMatches: isRefreshingMatches, isReloading: isReloading,
                      onInvite: onInvite, onOpenFriends: onOpenFriends,
-                     onOpenFriendTable: onOpenFriendTable, onOpenMapHistory: onOpenMapHistory,
+                     onOpenFriendMatch: onOpenFriendMatch, onOpenMapHistory: onOpenMapHistory,
                      onOpenLesson: onOpenLesson, onOpenCourse: onOpenCourse, onOpenLearn: onOpenLearn,
                      onOpenWine: onOpenWine, onOpenGlassMap: onOpenGlassMap, onScan: onScan)
             .foregroundStyle(.white)

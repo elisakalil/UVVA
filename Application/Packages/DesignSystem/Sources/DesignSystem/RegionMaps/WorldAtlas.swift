@@ -76,7 +76,7 @@ public struct WorldAtlas: Sendable {
 }
 
 /// Miller cylindrical fitted to a lon/lat frame inside a size: the whole world without Mercator's swollen north.
-public struct WorldProjection {
+public struct WorldProjection: Sendable {
     private let scale: Double
     private let origin: (x: Double, y: Double)
     private let offset: CGPoint

@@ -24,9 +24,22 @@ struct ReaderStub: LabelReading {
     enum Failure: Error { case offline }
     var text: LabelText?
 
-    func read(front: Data, back: Data) async throws -> LabelText {
+    func lines(in photo: Data, side: LabelSide) async throws -> [LabelLine] {
         guard let text else { throw Failure.offline }
-        return text
+        return side == .front ? text.front : text.back
+    }
+}
+
+/// A reader that keeps which side of the label it was asked to read, in order.
+actor CountingReader: LabelReading {
+    let text: LabelText
+    private(set) var sides: [LabelSide] = []
+
+    init(text: LabelText) { self.text = text }
+
+    func lines(in photo: Data, side: LabelSide) async throws -> [LabelLine] {
+        sides.append(side)
+        return side == .front ? text.front : text.back
     }
 }
 

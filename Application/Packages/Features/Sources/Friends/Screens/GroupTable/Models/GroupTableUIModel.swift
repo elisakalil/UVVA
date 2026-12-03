@@ -31,6 +31,8 @@ public struct GroupTableUIModel {
     var dinner = DinnerUIModel()
     /// FRI-R15a: "Set the perfect dinner" opens the table in a sheet: the menu, how to make it, how to share it.
     var isTableOpen = false
+    /// FRI-R15b: the table shown was kept with "Save for later".
+    var isTableSaved = false
     /// The dish of each course and how to make it; nil while the bottles are worked out.
     var recipes: [TableRecipeUIModel]?
 

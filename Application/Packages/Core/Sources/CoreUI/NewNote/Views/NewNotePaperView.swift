@@ -15,6 +15,8 @@ struct NewNotePaperView: View {
     var validateChip: (String, NewNoteChipField) async -> ChipWordResult
     var onIntensity: (Double, PalateAxis) -> Void
     var onReplacePhoto: (Data, NewNotePhotoSide) -> Void
+    /// CELLAR-R13d: the answer to "Is it the same wine?".
+    var onSameWine: (Bool) -> Void
     var onSave: () -> Void
 
     @State private var chipField: NewNoteChipField?
@@ -55,6 +57,8 @@ struct NewNotePaperView: View {
                             }
                         }
                     }
+                    // The model's dishes join the pairings after the note opens (CELLAR-R17).
+                    .animation(.easeOut(duration: 0.3), value: content.chips(.pairings))
                     NotePaperIntensity(title: resources.paper.intensityText, profile: content.profile,
                                        infoLabel: TastingGuideCopy.title,
                                        onInfo: { isExplainingIntensity = true }, onPick: onIntensity)
@@ -105,9 +109,17 @@ struct NewNotePaperView: View {
         }
     }
 
-    /// The rating, outlined, over "Save note", both always there: unrated, the wine goes in as Not yet.
+    /// The rating, outlined, over "Add to cellar" ("Save to cellar" on a saved note being edited), both always there:
+    /// unrated, the wine goes in as Not yet.
     private var footer: some View {
         VStack(spacing: 10) {
+            if let question = model.vintageQuestion {
+                WineTastingActions(question: .init(text: question.text, choices: [
+                    .init(title: question.sameText) { onSameWine(true) },
+                    .init(title: question.otherText) { onSameWine(false) }
+                ]), primaryTitle: nil)
+                .padding(.bottom, 8)
+            }
             if let error = model.errorText {
                 Text(error).font(UVVAFont.sans(12)).opacity(0.74)
             }
@@ -115,7 +127,7 @@ struct NewNotePaperView: View {
                             style: .choice) {
                 isRating = true
             }
-            WineTastingActions(question: nil, primaryTitle: resources.saveNoteText,
+            WineTastingActions(question: nil, primaryTitle: model.isEditing ? resources.saveToCellarText : resources.addToCellarText,
                                isPrimaryEnabled: !model.isWorking) {
                 onSave()
             }

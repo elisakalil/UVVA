@@ -8,11 +8,14 @@ public struct Friend: Identifiable, Equatable, Sendable {
     public var map: PalateMap
     /// When the second request was made, that is, when the two became friends.
     public var addedAt: Date
+    /// FRI-R11: the grapes and regions of the wines they rated Yes, as published.
+    public var liked: LikedOrigins
 
-    public init(id: String, name: String, map: PalateMap, addedAt: Date) {
+    public init(id: String, name: String, map: PalateMap, addedAt: Date, liked: LikedOrigins = LikedOrigins()) {
         self.id = id
         self.name = name
         self.map = map
         self.addedAt = addedAt
+        self.liked = liked
     }
 }

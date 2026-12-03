@@ -36,6 +36,8 @@ public protocol FriendsViewModelProtocol: ObservableObject {
     /// FRI-R11c: a wine a friend sent opens full screen, from "Sent to you" or its push.
     func openReceived(_ id: String) async
     func closeReceived()
+    /// FRI-R15b: a kept table opened from You › Settings › Tables closes.
+    func closeSavedTable()
     /// "Add to cellar" on a wine received: closes it, then the Cellar's new note opens.
     func addReceivedToCellar()
     func receivedDismissed()

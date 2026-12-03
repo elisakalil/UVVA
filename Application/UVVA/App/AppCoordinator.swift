@@ -31,6 +31,8 @@ final class AppCoordinator {
     private(set) var wineList: WineListViewModel?
     private(set) var profile: Profile?
     private var isOpeningCourse = false
+    /// A lesson opened from a Home card stays over the Home: dismissing it returns there, not to Learn.
+    private var courseOpensOverHome = false
     private var navigationTask: Task<Void, Never>?
     private var prefetchTask: Task<Void, Never>?
     /// The tabs are loading under the Splash: a change of friends is read with the Home there, not after.
@@ -198,13 +200,13 @@ final class AppCoordinator {
             sharing: social as? any WineSharingService
         ).makeViewModel(coordinator: HomeCoordinator(
             onOpenCourse: { [weak self] id in
-                self?.openCourse(id)
+                self?.openCourse(id, overHome: true)
             },
             onOpenLearn: { [weak self] kind in
                 self?.openLearn(kind)
             },
             onOpenLesson: { [weak self] suggestion in
-                self?.openCourse(suggestion.courseID, lessonID: suggestion.lessonID)
+                self?.openCourse(suggestion.courseID, lessonID: suggestion.lessonID, overHome: true)
             },
             onScan: { [weak self] in self?.openNewNote(from: .home, readsWineList: true) },
             onOpenCellarNote: { [weak self] wine, ratedVerdict in
@@ -212,7 +214,7 @@ final class AppCoordinator {
             },
             onOpenCellarEntry: { [weak self] wineKey in self?.openCellarNote(wineKey) },
             onOpenFriends: { [weak self] in self?.openFriendsSelection() },
-            onOpenFriendTable: { [weak self] id in self?.openFriendTable(id) },
+            onOpenFriendMatch: { [weak self] id in self?.openFriendMatch(id) },
             onOpenFriend: { [weak self] id in self?.openFriendProfile(id) },
             onOpenMapHistory: { [weak self] in self?.openMapHistory() },
             onOpenFriendRequests: { [weak self] in self?.openFriendRequests() },
@@ -235,7 +237,9 @@ final class AppCoordinator {
                                                 // FRI-R12a: the new note's camera and reading, scan only.
                                                 Self.makeWineScan(cellar: cellar, maps: maps, catalog: catalog,
                                                                   onScanned: onScanned)
-                                            })
+                                            },
+                                            // FRI-R15a: why each wine of a table goes with its dish.
+                                            explainer: DevicePairingExplainer())
             .makeViewModel(onFriendsChange: { [weak self] in
                 guard let self, let home = self.home else { return }
                 if self.isLoadingTabs {
@@ -246,7 +250,9 @@ final class AppCoordinator {
             }, onAddFriends: { [weak self] in self?.openAddFriends() },
             // FRI-R11c: "Add to cellar" on a wine a friend sent opens the same new note as the Home.
             onAddToCellar: { [weak self] wine in self?.openNewNote(from: .friends, for: wine) },
-            onHasFriends: { [weak self] in self?.friendsFound() })
+            onHasFriends: { [weak self] in self?.friendsFound() },
+            // FRI-R20: "Cancel" on the choice the Home opened goes back to the Home.
+            onBackToHome: { [weak self] in self?.selectedTab = .home })
         // FRI-R11c: a tapped push opens the wine in the Friends tab, now or once it is there.
         SharedWinePushes.shared.onOpen = { [weak self] id in self?.openSharedWine(id) }
 
@@ -340,7 +346,8 @@ final class AppCoordinator {
         async let readFriends: Void = friends?.prefetch() ?? ()
         async let syncCatalog: Void = content.waitForDailySync()
         async let contribute: Void = contributions()
-        _ = await (readCellar, readYou, readFriends, syncCatalog, contribute)
+        async let republish: Void = republishIfStale()
+        _ = await (readCellar, readYou, readFriends, syncCatalog, contribute, republish)
     }
 
     /// Waits for `work` or for `limit`, whichever comes first; the work goes on after.
@@ -484,14 +491,14 @@ final class AppCoordinator {
     /// FRI-R20: "Set a table with your friends" opens the choice of who comes.
     private func openFriendsSelection() {
         selectedTab = .friends
-        friends?.startSelecting()
+        friends?.startSelectingFromHome()
     }
 
-    /// HOME-R11: the match card opens the table with that friend, in the Friends tab (FRI-R13).
-    private func openFriendTable(_ id: String) {
+    /// HOME-R11: the match card opens that friend's profile, in the Friends tab, with no table set. Back returns home.
+    private func openFriendMatch(_ id: String) {
         selectedTab = .friends
         guard let friends else { return }
-        Task { await friends.openFriendTable(id) }
+        Task { await friends.openFriendFromHome(id) }
     }
 
     /// HOME-R04b: a new-friend notification opens only that friend's profile, in the Friends tab, with no table set.
@@ -499,6 +506,14 @@ final class AppCoordinator {
         selectedTab = .friends
         guard let friends else { return }
         Task { await friends.openFriendProfile(id) }
+    }
+
+    /// FRI-R15b: a table kept with "Save for later", from You › Settings › Tables, opens read only over the Friends
+    /// tab.
+    private func openSavedTable(_ id: String) {
+        selectedTab = .friends
+        guard let friends else { return }
+        Task { await friends.openSavedTable(id) }
     }
 
     /// HOME-R17: the "axis that changed" card opens You › Map, at "Over time" (YOU-R03).
@@ -509,7 +524,7 @@ final class AppCoordinator {
 
     private func makeYou() -> YouViewModel {
         YouFactory(profiles: profiles, maps: maps, catalog: catalog, courses: courses, learning: learning, social: social,
-                     reminders: reminders, scheduler: scheduler, cellar: cellar)
+                     reminders: reminders, scheduler: scheduler, cellar: cellar, friends: friendsStore)
             .makeViewModel(coordinator: YouCoordinator(
                      onRedoMap: { [weak self] in self?.openQuiz(.redo) },
                      onOpenLearn: { [weak self] in self?.selectedTab = .learn },
@@ -518,6 +533,7 @@ final class AppCoordinator {
                          guard let learn = self?.learn else { return }
                          Task { await learn.showCertificate(courseID: id) }
                      },
+                     onOpenTable: { [weak self] id in self?.openSavedTable(id) },
                      onSignOut: { [weak self] in self?.signOut() },
                      onAccountDeleted: { [weak self] in self?.accountDeleted() }))
     }
@@ -547,9 +563,10 @@ final class AppCoordinator {
         selectedTab = .learn
     }
 
-    private func openCourse(_ id: String, lessonID: String? = nil) {
+    private func openCourse(_ id: String, lessonID: String? = nil, overHome: Bool = false) {
         guard let learn, !isOpeningCourse else { return }
         isOpeningCourse = true
+        courseOpensOverHome = overHome
         Task {
             await learn.openCourse(id: id, lessonID: lessonID)
             if learn.player == nil { isOpeningCourse = false }
@@ -559,12 +576,20 @@ final class AppCoordinator {
     func lessonDidPresent() {
         guard isOpeningCourse else { return }
         isOpeningCourse = false
-        selectedTab = .learn
+        // From the Home the lesson closes onto the Home; from elsewhere, onto Learn under it.
+        if courseOpensOverHome {
+            courseOpensOverHome = false
+        } else {
+            selectedTab = .learn
+        }
     }
 
     /// HOME-R10c: a note edited or deleted in the Cellar may have moved the map. The Home is not read now: it reads
     /// "Wines for your palate" and the map of tasted wines again the next time it is shown.
+    /// A note rated, edited or deleted in the Cellar moved the map (CELLAR-R29): friends read it from the public
+    /// profile, so it goes there too (FRI-R01a).
     private func noteChanged() {
+        publishPublicProfile()
         guard let home else { return }
         home.palateChanged()
         if selectedTab == .home { Task { await home.loadIfNeeded() } }
@@ -584,6 +609,7 @@ final class AppCoordinator {
         friendsChangedWhileLoading = false
         pushesAwaitReveal = false
         isOpeningCourse = false
+        courseOpensOverHome = false
         profile = nil
         home = nil
         you = nil
@@ -610,20 +636,44 @@ final class AppCoordinator {
         Task { try? await profiles.markTourSeen(GuidedTour.tourID) }
     }
 
+    /// FRI-R01a: friends read the match against the public profile, so it follows every change to the map.
     private func publishPublicProfile() {
         guard let profile else { return }
         let maps = maps
-        let social = social
+        let cellar = cellar
+        let sync = PublicProfileSync(social: social)
         let logger = logger
         Task.detached {
-            let map = try? await maps.currentMap()
+            guard let map = try? await maps.currentMap() else { return }
+            // FRI-R11: friends see the grapes and regions of the wines rated Yes.
+            let liked = LikedOrigins(entries: (try? await cellar.entrySummaries()) ?? [])
             do {
-                try await social.publish(PublicProfile(id: profile.id, firstName: profile.firstName,
-                                                       map: profile.mapIsPublic ? map : nil, hasMap: map != nil))
+                try await sync.publish(profile, map: map, liked: liked)
             } catch {
                 logger.info("Public profile not published: \(error.localizedDescription)")
             }
         }
+    }
+
+    /// FRI-R01a: at launch, the public profile is written again when it differs from the device: a change that did
+    /// not publish, or a publish that failed offline. Without a network it waits for the next launch or change.
+    private func republishIfStale() async {
+        guard let profile else { return }
+        let maps = maps
+        let cellar = cellar
+        let sync = PublicProfileSync(social: social)
+        let logger = logger
+        await Task.detached(priority: .utility) {
+            guard let map = try? await maps.currentMap() else { return }
+            let liked = LikedOrigins(entries: (try? await cellar.entrySummaries()) ?? [])
+            do {
+                if try await sync.publishIfStale(profile, map: map, liked: liked) {
+                    logger.info("Public profile was stale: published again")
+                }
+            } catch {
+                logger.info("Public profile not checked: \(error.localizedDescription, privacy: .public)")
+            }
+        }.value
     }
     
     private func navigate(

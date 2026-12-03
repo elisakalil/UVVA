@@ -37,6 +37,8 @@ struct TableDinnerBuilder {
         let dish = Pairing.dish(from: bottle.recipe)
         return TableRecipeUIModel(id: bottle.wine.id, courseText: table.course(bottle.course),
                                   wineText: TableShareBuilder.wine(bottle.wine), title: dish.title, why: dish.why,
-                                  servesText: dish.serves ?? "", ingredients: dish.ingredients, steps: dish.steps)
+                                  servesText: dish.serves ?? "",
+                                  ingredients: bottle.recipe.ingredients.map { Pairing.line($0, withNote: false) },
+                                  steps: dish.steps)
     }
 }

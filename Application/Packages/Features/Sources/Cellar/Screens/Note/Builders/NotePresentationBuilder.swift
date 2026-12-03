@@ -22,24 +22,7 @@ struct NotePresentationBuilder {
     var coverTag: String? { entry.verdict == nil ? nil : again }
 
     /// The entry's own copy of the wine first, the catalog's behind it: how to serve it lives only there.
-    var paperWine: Wine {
-        Wine(id: entry.id, name: entry.name, producer: entry.producer, vintage: entry.vintage, type: entry.type,
-             origin: entry.origin, region: entry.region, country: entry.country,
-             grapes: entry.grapes.isEmpty ? wine?.grapes ?? [] : entry.grapes, alcohol: entry.alcohol ?? wine?.alcohol,
-             classification: entry.classification, profile: entry.wineProfile ?? wine?.profile ?? PalateMap([:]),
-             note: entry.wineNotes ?? wine?.note, serving: wine?.serving,
-             appellationInsight: wine?.appellationInsight,
-             hasNotableAppellation: wine?.hasNotableAppellation ?? false, howToServe: wine?.howToServe,
-             pairings: entry.pairings ?? wine?.pairings ?? [],
-             // The certification as the note was saved (CELLAR-R30): only an entry saved before it was kept falls
-             // back on the catalog's.
-             designation: isCertified ? entry.designation : wine?.designation,
-             awards: entry.awards ?? wine?.awards ?? [], oakAging: entry.oakAging ?? wine?.oakAging,
-             oakWoods: entry.oakWoods.isEmpty ? wine?.oakWoods ?? [] : entry.oakWoods)
-    }
-
-    /// The entry was saved with its certification: what it kept is the note's, even when it kept nothing.
-    private var isCertified: Bool { entry.awards != nil }
+    var paperWine: Wine { entry.wine(over: wine) }
 
     /// The match with the user's map, as a number; nil before the Quiz.
     var match: Int? { palate.map { Similarity.percent(paperWine.profile, $0) } }

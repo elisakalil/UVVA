@@ -116,7 +116,7 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
             onOpenGlassMap: { showsGlassMap = true },
             onScan: viewModel.scan,
             onOpenFriends: viewModel.openFriends,
-            onOpenFriendTable: viewModel.openFriendTable,
+            onOpenFriendMatch: viewModel.openFriendMatch,
             onOpenMapHistory: viewModel.openMapHistory)
     }
 

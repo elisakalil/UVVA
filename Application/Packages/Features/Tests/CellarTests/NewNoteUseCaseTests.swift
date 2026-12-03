@@ -202,13 +202,18 @@ struct NewNoteUseCaseTests {
         #expect(wine.note == "Plum")
     }
 
-    @Test func CELLAR_R17_theModel_getsEverythingFound_andAddsItsDishes() async throws {
+    @Test func CELLAR_R17_theModel_getsEverythingFound_andAddsItsDishes_onceTheWineIsRead() async throws {
         let pairer = PairerStub(["Roast lamb", "grilled lamb"])
         let log = LabelReadingLog()
-        let result = await readLabel(Labels.pontoForteLabel, structured: richReading, pairer: pairer, log: log)
-            .execute(front: Data(), back: Data(), backScan: nil)
+        let read = readLabel(Labels.pontoForteLabel, structured: richReading, pairer: pairer, log: log)
+        let result = await read.execute(front: Data(), back: Data(), backScan: nil)
         guard case let .read(wine) = result else { Issue.record("\(result)"); return }
-        #expect(wine.pairings == ["Grilled lamb", "Roast lamb"])
+        // The reading does not wait for the model's dishes.
+        #expect(wine.pairings == ["Grilled lamb"])
+        #expect(await pairer.asked.isEmpty)
+        #expect(LabelReadingLog.text(try #require(log.last)).contains("PAIRINGS\nFound: Grilled lamb\nModel not asked yet."))
+        // Asked once the note shows the wine: only the dishes it did not have.
+        #expect(await read.suggestPairings(for: wine) == ["Roast lamb"])
         let asked = try #require(await pairer.asked.first)
         #expect(asked.pairings == ["Grilled lamb"])
         #expect(asked.note == "Plum, Black pepper")
@@ -219,9 +224,10 @@ struct NewNoteUseCaseTests {
 
     @Test func CELLAR_R17_withoutTheModel_theFoundPairingsStay_andTheLogSaysWhy() async throws {
         let log = LabelReadingLog()
-        let result = await readLabel(Labels.pontoForteLabel, structured: richReading, log: log)
-            .execute(front: Data(), back: Data(), backScan: nil)
+        let read = readLabel(Labels.pontoForteLabel, structured: richReading, log: log)
+        let result = await read.execute(front: Data(), back: Data(), backScan: nil)
         guard case let .read(wine) = result else { Issue.record("\(result)"); return }
+        #expect(await read.suggestPairings(for: wine).isEmpty)
         #expect(wine.pairings == ["Grilled lamb"])
         let text = LabelReadingLog.text(try #require(log.last))
         #expect(text.contains("Model added nothing: Apple Intelligence is off in Settings (appleIntelligenceNotEnabled)."))
@@ -232,12 +238,59 @@ struct NewNoteUseCaseTests {
         known.pairings = (1...10).map { "Dish \($0)" }
         let pairer = PairerStub(["Roast lamb"])
         let log = LabelReadingLog()
-        let result = await readLabel(Labels.pontoForteLabel, catalog: LabelCatalogStub([known, Labels.alentejoSyrah]),
-                                     pairer: pairer, log: log).execute(front: Data(), back: Data(), backScan: nil)
+        let read = readLabel(Labels.pontoForteLabel, catalog: LabelCatalogStub([known, Labels.alentejoSyrah]),
+                             pairer: pairer, log: log)
+        let result = await read.execute(front: Data(), back: Data(), backScan: nil)
         guard case let .read(wine) = result else { Issue.record("\(result)"); return }
         #expect(wine.pairings == known.pairings)
+        #expect(await read.suggestPairings(for: wine).isEmpty)
         #expect(await pairer.asked.isEmpty)
-        #expect(LabelReadingLog.text(try #require(log.last)).contains("Model not asked"))
+        #expect(LabelReadingLog.text(try #require(log.last)).contains("Model not asked: the wine has enough pairings."))
+    }
+
+    // MARK: CELLAR-R17 · A frente lida durante o scan, e quando o scan pode parar
+
+    @Test func CELLAR_R17_theFront_isReadOnItsOwn_andNotReadAgain() async throws {
+        let reader = CountingReader(text: Labels.pontoForteLabel)
+        let read = ReadLabelUseCase(reader: reader, structurer: StructurerStub(), pairer: PairerStub(),
+                                    catalog: LabelCatalogCache(catalog: LabelCatalogStub(Labels.catalog)),
+                                    now: { [now] in now })
+        let front = try #require(await read.readFront(Data([1])))
+        #expect(front.map(\.text) == ["Ponto Forte", "RAVASQUEIRA", "2024"])
+        let result = await read.execute(front: Data([1]), frontLines: front, back: Data([2]), backScan: nil,
+                                        onStage: { _ in })
+        #expect(result == .read(pontoForteAsRead))
+        #expect(await reader.sides == [.front, .back])
+    }
+
+    @Test func CELLAR_R17_theLog_saysHowFastTheScanReadFrames() async throws {
+        var scan = LabelScan()
+        for _ in 0..<3 { scan.add([LabelLine("Syrah", side: .back, confidence: 0.9)]) }
+        _ = scan.addFrame([LabelLine("x", side: .back, confidence: 0.1), LabelLine("y", side: .back, confidence: 0.1),
+                           LabelLine("z", side: .back, confidence: 0.1)])
+        scan.seconds = 2
+        let log = LabelReadingLog()
+        let read = readLabel(Labels.pontoForteLabel, log: log)
+        _ = await read.execute(front: Data(), back: Data(), backScan: scan)
+        let text = LabelReadingLog.text(try #require(log.last))
+        #expect(text.contains("scanned in 3 frames in 2.0 s (2.0 a second, 1 blurred)"))
+    }
+
+    @Test func CELLAR_R17_aFrontThatCouldNotBeRead_givesNoLines_forTheReadingToTryAgain() async {
+        let read = readLabel(nil)
+        #expect(await read.readFront(Data()) == nil)
+    }
+
+    @Test func CELLAR_R17_theScanCanStop_onceTheLabelGaveItsAlcohol_andItsGrapesOrPlace() async {
+        let read = readLabel(Labels.pontoForteLabel)
+        let front = Labels.pontoForteLabel.front
+        #expect(await read.covers(front: front, back: [LabelLine("Syrah", side: .back),
+                                                       LabelLine("14% vol", side: .back)]))
+        #expect(await read.covers(front: [], back: [LabelLine("Alentejo", side: .back),
+                                                    LabelLine("Alc. 13,5% vol.", side: .back)]))
+        // Not yet the alcohol; nothing of the back label yet.
+        #expect(await !read.covers(front: front, back: [LabelLine("Syrah", side: .back)]))
+        #expect(await !read.covers(front: front, back: []))
     }
 
     @Test func CELLAR_R23_typedWine_alsoGetsTheModelsDishes() async throws {

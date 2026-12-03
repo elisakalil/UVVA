@@ -15,6 +15,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private var errorText: String? { didSet { refresh() } }
 
     private var palate: PalateMap? { didSet { refresh() } }
+    /// CELLAR-R13d: the Cellar's entry for the wine read in another vintage, asked about until answered.
+    private var otherVintage: CellarEntry? { didSet { refresh() } }
     private var history: TasteHistory? { didSet { refresh() } }
     private let cellar: (any CellarRepository)?
     private let catalog: LabelCatalogCache?
@@ -33,6 +35,18 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private var readingBack: Data?
     /// The back label as the camera read it, moving over it (CELLAR-R17).
     private var backScan: LabelScan?
+    /// The front photo's lines, read as soon as it is taken, while the back label is scanned (CELLAR-R17).
+    private var frontReading: Task<[LabelLine]?, Never>?
+    /// Its lines once read, for the scan to leave the front's words out of the back label's new text.
+    private var frontLines: [LabelLine] = [] { didSet { refresh() } }
+    /// The label as read so far says what the reading needs: the scan stops as soon as the label has passed.
+    private var isScanCovered = false { didSet { refresh() } }
+    /// The scan's latest lines, waiting for the check in progress to end; the scan they belong to.
+    private var pendingScanLines: [LabelLine]?
+    private var isCheckingScan = false
+    private var scanNumber = 0
+    /// The model's dishes for the wine read, asked once the note shows it (CELLAR-R17).
+    private(set) var pairingSuggestion: Task<Void, Never>?
     /// The step "Reading your label" is at, and whether it has come to an end (CELLAR-R17).
     private var readingStage: LabelReadStage? { didSet { refresh() } }
     private var isReadingDone = false { didSet { refresh() } }
@@ -113,6 +127,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         if flow.step == .checkingCamera {
             flow.cameraChecked(await prepareCamera.execute())
         }
+        // A wine given (from the Home, a friend or a wine list) that is already in the Cellar (CELLAR-R13b).
+        if flow.step == .note { show(await lookUp(flow.wine)) }
         palate = try? await maps?.currentMap()
         if let entries = try? await cellar?.entrySummaries() {
             history = TasteHistory(entries: entries)
@@ -121,7 +137,17 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
 
     public func capture(_ photo: Data, reading: Data?, scan: LabelScan?) async {
         switch flow.step {
-        case .front: readingFront = reading
+        case .front:
+            readingFront = reading
+            // Read while the back label is scanned, and the catalog made ready for the scan's checks and the reading.
+            frontReading?.cancel()
+            frontLines = []
+            frontReading = Task { [weak self, readLabel] in
+                let lines = await readLabel.readFront(reading ?? photo)
+                if !Task.isCancelled { self?.frontLines = lines ?? [] }
+                return lines
+            }
+            Task { [catalog] in _ = try? await catalog?.load() }
         case .back:
             readingBack = reading
             backScan = scan
@@ -132,8 +158,12 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         // The full-size copies are read when there are; the kept photos otherwise.
         readingStage = nil
         isReadingDone = false
-        let result = await readLabel.execute(front: readingFront ?? front, back: readingBack ?? back,
-                                             backScan: backScan) { [weak self] stage in self?.readingStage = stage }
+        let frontLines = await frontReading?.value
+        frontReading = nil
+        let result = await readLabel.execute(front: readingFront ?? front, frontLines: frontLines,
+                                             back: readingBack ?? back, backScan: backScan) { [weak self] stage in
+            self?.readingStage = stage
+        }
         readingFront = nil
         readingBack = nil
         backScan = nil
@@ -143,13 +173,60 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
             isReadingDone = true
             try? await Task.sleep(for: readingSettle)
         }
+        var found = CellarMatch()
+        if case let .read(wine) = result { found = await lookUp(wine) }
         flow.labelRead(result)
+        show(found)
         readingStage = nil
         isReadingDone = false
         handOverIfScanned()
+        if case let .read(wine) = result { suggestPairings(for: wine) }
     }
 
-    public func tryAgain() { flow.tryAgain() }
+    public func scanned(_ lines: [LabelLine]) {
+        guard !lines.isEmpty else {
+            scanNumber += 1
+            pendingScanLines = nil
+            isScanCovered = false
+            return
+        }
+        guard !isScanCovered else { return }
+        pendingScanLines = lines
+        guard !isCheckingScan else { return }
+        isCheckingScan = true
+        Task { await checkScan() }
+    }
+
+    /// One check at a time, each on the scan's latest lines: those that came during a check wait for it to end.
+    private func checkScan() async {
+        defer { isCheckingScan = false }
+        while let lines = pendingScanLines, !isScanCovered {
+            pendingScanLines = nil
+            let scan = scanNumber
+            let front = await frontReading?.value ?? []
+            let covered = await readLabel.covers(front: front, back: lines)
+            if covered, scan == scanNumber { isScanCovered = true }
+        }
+    }
+
+    /// The note shows the wine at once; the model's dishes join its pairings when they come. Not for a scan only,
+    /// which keeps nothing.
+    private func suggestPairings(for wine: Wine) {
+        guard onScanned == nil, flow.step == .note else { return }
+        pairingSuggestion = Task { [weak self, readLabel] in
+            let dishes = await readLabel.suggestPairings(for: wine)
+            guard let self else { return }
+            flow.addSuggestedPairings(dishes, to: wine.id)
+            refreshDiagnostics()
+        }
+    }
+
+    public func tryAgain() {
+        frontReading?.cancel()
+        frontReading = nil
+        frontLines = []
+        flow.tryAgain()
+    }
 
     public func fillInByHand() {
         errorText = nil
@@ -199,7 +276,9 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         do {
             let wine = try await readManual.execute(flow.manual.facts)
             errorText = nil
+            let found = await lookUp(wine)
             flow.manualRead(wine)
+            show(found)
             handOverIfScanned()
         } catch ReadManualUseCase.Failure.noMapBasis {
             // CELLAR-R23a: what was chosen matches no wine of that type in the catalog.
@@ -276,6 +355,54 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         }
     }
 
+    /// What the Cellar has of a wine read, typed or given (CELLAR-R13a).
+    private struct CellarMatch {
+        /// The wine itself: by its wineKey, or by its name and producer.
+        var saved: CellarEntry?
+        /// The same name and producer in another vintage, when the wine itself is not there (CELLAR-R13d).
+        var otherVintage: CellarEntry?
+    }
+
+    /// Nothing for a note being edited, and for a scan only, which keeps nothing.
+    private func lookUp(_ wine: Wine?) async -> CellarMatch {
+        guard onScanned == nil, !flow.isEditing, let wine, let cellar else { return CellarMatch() }
+        if let entry = try? await cellar.entry(wine.id) { return CellarMatch(saved: entry) }
+        guard let summaries = try? await cellar.entrySummaries() else { return CellarMatch() }
+        if let summary = summaries.first(where: { $0.isSameWine(as: wine) }) {
+            return CellarMatch(saved: try? await cellar.entry(summary.id))
+        }
+        // Of several vintages, the one kept last.
+        let other = summaries.filter { $0.isAnotherVintage(of: wine) }.max { $0.updatedAt < $1.updatedAt }
+        return CellarMatch(otherVintage: other)
+    }
+
+    /// The saved note opens (CELLAR-R13b); without it, another vintage is asked about (CELLAR-R13d).
+    private func show(_ found: CellarMatch) {
+        if let saved = found.saved {
+            reopen(saved)
+        } else if flow.step == .note {
+            otherVintage = found.otherVintage
+        }
+    }
+
+    /// CELLAR-R13b: a wine already in the Cellar opens as its saved note, to be edited (CELLAR-R27): its verdict,
+    /// score and note, its own copy of the wine with what was just read behind it, and the photos just taken in
+    /// place of the old ones. Saving updates that entry, never a second one.
+    private func reopen(_ entry: CellarEntry?) {
+        guard let entry, flow.step == .note, let wine = flow.wine else { return }
+        flow = NewNoteFlow(editing: entry.wine(over: wine), verdict: entry.verdict, score: entry.score,
+                           note: entry.note, photoFront: flow.photoFront ?? entry.photoFront,
+                           photoBack: flow.photoBack ?? entry.photoBack)
+    }
+
+    public func answerSameWine(_ isSame: Bool) async {
+        guard let entry = otherVintage else { return }
+        otherVintage = nil
+        // Yes: the label's year was read wrong, and the note is the saved one (CELLAR-R13b). No: another vintage.
+        guard isSame, let saved = try? await cellar?.entry(entry.id) else { return }
+        reopen(saved)
+    }
+
     /// Scan only: once the label (or the form) gives a wine, it goes to whoever asked, once.
     private func handOverIfScanned() {
         guard let onScanned, !hasScanned, flow.step == .note, let wine = flow.wine else { return }
@@ -289,6 +416,15 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         readingExportText = readingLog?.last?.export?.json
     }
 
+    /// CELLAR-R13d: "Your cellar already has Ponto Forte 2022. Is it the same wine?", on the note of the wine read.
+    private func vintageQuestion(_ resources: NewNoteResourcesUIModel) -> NewNoteVintageQuestionUIModel? {
+        guard let entry = otherVintage, let saved = entry.vintage, flow.step == .note, !flow.isEditing,
+              let read = flow.wine?.vintage else { return nil }
+        return NewNoteVintageQuestionUIModel(text: resources.vintageQuestionText("\(entry.name) \(String(saved))"),
+                                             sameText: resources.yesText,
+                                             otherText: resources.otherVintageText(String(read)))
+    }
+
     private func refresh() {
         var model = uiModel
         NewNotePresentationBuilder(flow: flow, palate: palate, history: history, resources: model.resources)
@@ -296,7 +432,10 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         model.isWorking = isWorking
         model.readingStage = readingStage
         model.isReadingDone = isReadingDone
+        model.isScanCovered = isScanCovered
+        model.frontLines = frontLines
         model.isScanOnly = onScanned != nil
+        model.vintageQuestion = vintageQuestion(model.resources)
         model.readingDebugText = readingDebugText
         model.readingExportText = readingExportText
         model.errorText = errorText

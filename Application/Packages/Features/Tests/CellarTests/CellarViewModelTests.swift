@@ -134,7 +134,7 @@ struct CellarViewModelTests {
         let model = await make(douro)
         model.updateQuery("douro")
         #expect(model.uiModel.isSearching)
-        #expect(model.uiModel.searchCount == "2 notes")
+        #expect(model.uiModel.searchCount == "2 wines")
         #expect(model.uiModel.searchResults.count == 2)
     }
 

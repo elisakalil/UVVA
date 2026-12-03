@@ -11,11 +11,13 @@ public struct FriendsUIModel {
     var received: [ReceivedWineRowUIModel] = []
     /// A wine received, open full screen.
     var receivedWine: FriendWineUIModel?
+    /// FRI-R15b: a kept table opened from You › Settings › Tables, read only.
+    var openedSavedTable: SavedTableSheetUIModel?
     var quickAdd: QuickAddState = .noSuggestions
     /// No friend and no request (FRI-R06): the invite takes the place of the list.
     var isEmpty = false
-    /// FRI-R07b: nobody left to quick add, so the beige invite card shows where the strip was.
-    var showsInviteCard = false
+    /// FRI-R06, R07b: Quick add has something to show: suggestions, or the ask for the contacts.
+    var showsQuickAdd = false
     /// The friends kept on the device show while the public database is read.
     var isLoading = true
     /// False until there is something real to show: the list and Quick add stay hidden, without a spinner.

@@ -14,8 +14,8 @@ public protocol HomeCoordinatorProtocol {
     func openCellarEntry(_ wineKey: String)
     /// The friends card with two or more friends (HOME-R11, FRI-R20): the Friends tab, choosing who comes.
     func openFriends()
-    /// The match card (HOME-R11): a table with the closest friend (FRI-R13).
-    func openFriendTable(_ id: String)
+    /// The match card (HOME-R11): the closest friend's profile, with no table set; going back returns to the Home.
+    func openFriendMatch(_ id: String)
     /// A new-friend notification (HOME-R04b): only that friend's profile, with no table set (FRI-R10).
     func openFriend(_ id: String)
     /// The Home added a wine directly to the Cellar.
@@ -36,7 +36,7 @@ extension HomeCoordinatorProtocol {
     public func openCellarNote(for wine: Wine, ratedVerdict: Verdict?) {}
     public func openCellarEntry(_ wineKey: String) {}
     public func openFriends() {}
-    public func openFriendTable(_ id: String) {}
+    public func openFriendMatch(_ id: String) {}
     public func openFriend(_ id: String) {}
     public func wineAddedToCellar(_ wineKey: String) {}
     public func openMapHistory() {}

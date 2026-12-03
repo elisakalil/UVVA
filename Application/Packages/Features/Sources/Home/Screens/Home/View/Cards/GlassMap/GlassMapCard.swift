@@ -4,11 +4,19 @@ import SwiftUI
 /// "Where your glass has been" at the top of the Home (HOME-R06): the title, the regions and countries, and the
 /// world, still.
 /// A tap opens the map full screen (HOME-R06a); with nothing on it yet, the card invites the first scan instead.
+/// The card stays under its grape curtain until the map is drawn in full, so it never shows half drawn.
 struct GlassMapCard: View {
     var resources = HomeResourcesUIModel()
     var model: GlassMapCardModel
     var onOpen: () -> Void = {}
     var onScan: () -> Void = {}
+
+    /// The whole Home is being read again.
+    @Environment(\.cardIsLoading) private var isReloading
+    /// The map's still image is drawn for what the card shows now.
+    @State private var isMapReady = false
+
+    private var isLoading: Bool { isReloading || !isMapReady }
 
     var body: some View {
         FrostedCard(radius: UVVARadius.hero, padding: 26, cachesRim: true) {
@@ -29,7 +37,7 @@ struct GlassMapCard: View {
 
                 // Drawn once and still: the map only moves full screen, so the Home scrolls as light as before.
                 GlassWorldMap(model: model.map, onExpand: model.isEmpty ? onScan : onOpen, showsLegend: false,
-                              palette: .homeCard)
+                              palette: .homeCard, onStillReady: { isMapReady = $0 })
                     .padding(.top, 28)
 
                 if model.isEmpty {
@@ -38,8 +46,10 @@ struct GlassMapCard: View {
                 }
             }
         }
+        .environment(\.cardIsLoading, isLoading)
         .contentShape(Rectangle())
         .onTapGesture(perform: tap)
+        .allowsHitTesting(!isLoading)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(.default, tap)

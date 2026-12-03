@@ -144,7 +144,7 @@ public extension NotePaperResources {
 
     /// "High in body and fruit", nil when they share no high axis.
     private func sharedPhrase(_ axes: [PalateAxis]) -> String? {
-        let names = axes.map { $0.label.lowercased() }
+        let names = axes.map { $0.localizedLabel.lowercased() }
         switch names.count {
         case 0: return nil
         case 1: return String(localized: "High in \(names[0])", bundle: .module)
@@ -154,7 +154,7 @@ public extension NotePaperResources {
 
     /// "More tannin" or "Less acidity".
     private func apartPhrase(_ axis: PalateAxis, more: Bool) -> String {
-        let name = axis.label.lowercased()
+        let name = axis.localizedLabel.lowercased()
         return more ? String(localized: "More \(name)", bundle: .module) : String(localized: "Less \(name)", bundle: .module)
     }
 }

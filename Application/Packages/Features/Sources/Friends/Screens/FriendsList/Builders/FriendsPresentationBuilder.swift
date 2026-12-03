@@ -81,8 +81,15 @@ struct FriendsPresentationBuilder {
     /// FRI-R06: nothing to list, so the invite shows.
     var isEmpty: Bool { content.snapshot.friends.isEmpty && content.snapshot.incoming.isEmpty }
 
-    /// FRI-R07b: with friends, access given and nobody left to quick add, the invite card takes the strip's place.
-    var showsInviteCard: Bool { !isEmpty && quickAdd == .noSuggestions }
+    /// FRI-R06, R07b: Quick add shows with someone to suggest, or, with friends, to ask for the contacts. With nobody
+    /// left to suggest it goes: contacts are added from the search ("Add from contacts", FRI-R04a).
+    var showsQuickAdd: Bool {
+        switch quickAdd {
+        case .suggestions: true
+        case .noSuggestions: false
+        case .askAccess, .openSettings: !isEmpty
+        }
+    }
 
     var toastText: String? { content.newFriendName.map(resources.newFriend) }
 

@@ -152,6 +152,24 @@ struct NewNoteFlow: Equatable {
         self.wine = wine
     }
 
+    /// The model's dishes for the wine read, arriving once the note shows it (CELLAR-R17): after the pairings it has,
+    /// those added meanwhile included, without repeating any. They are part of what was read, not a change the
+    /// person made. Nothing changes on another wine, or on a saved note opened again.
+    mutating func addSuggestedPairings(_ dishes: [String], to wineID: String) {
+        guard step == .note, !isEditing, var wine, wine.id == wineID else { return }
+        let new = dishes.filter { dish in
+            !wine.pairings.contains { $0.caseInsensitiveCompare(dish) == .orderedSame }
+        }
+        guard !new.isEmpty else { return }
+        wine.pairings += new
+        self.wine = wine
+        guard var original = originalWine else { return }
+        original.pairings += new.filter { dish in
+            !original.pairings.contains { $0.caseInsensitiveCompare(dish) == .orderedSame }
+        }
+        originalWine = original
+    }
+
     mutating func setIntensity(_ value: Double, for axis: PalateAxis) {
         guard step == .note, var wine else { return }
         var values = wine.profile.values

@@ -19,9 +19,13 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
         model.userChart = [0.3, 0.5, 0.4, 0.3, 0.4, 0.1, 0.75, 0.65]
         model.strongAxes = [6, 7]
         model.caption = "Bright and juicy, with acidity in front."
-        model.matchTitle = "82% of your palate map matches Marina Alves"
-        model.matchCaption = "of your palate map matches Marina Alves"
-        model.overlapPhrase = "You both want acidity and fruit in a glass."
+        model.likedGrapesTitle = "Grapes Marina likes"
+        model.likedGrapes = ["Touriga Nacional", "Sangiovese", "Riesling"]
+        model.likedRegionsTitle = "Regions Marina likes"
+        model.likedRegions = ["Douro", "Chianti Classico", "Mosel"]
+        model.matchTitle = "82% match with Marina Alves"
+        model.matchCaption = "match with Marina Alves"
+        model.overlapPhrase = "You both like fruit that stands out in the glass and tannin in measure. The biggest difference is in oak."
         model.compareRows = [
             FriendCompareRowUIModel(name: "Acidity", verdict: "Close", mineLevel: 7, theirsLevel: 8, isSame: false),
             FriendCompareRowUIModel(name: "Fruit", verdict: "Same", mineLevel: 6, theirsLevel: 6, isSame: true),
@@ -31,12 +35,17 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
         model.guestsText = "You & Marina Alves"
         model.bottles = [
             TableBottleUIModel(id: "1", courseText: "Starter", wineName: "Alvarinho", producer: "Soalheiro",
-                               axisText: "Acidity", why: "Where your maps meet: acidity.", dishTitle: "Grilled sardines"),
+                               axisText: "Acidity",
+                               why: "With grilled sardines, the wine's acidity balances the salt in the dish. Just how you both like it: lively acidity that makes your mouth water.",
+                               dishTitle: "Grilled sardines", grapes: ["Alvarinho"], region: "Vinho Verde"),
             TableBottleUIModel(id: "2", courseText: "Main", wineName: "Chianti Classico", producer: "Isole e Olena",
-                               axisText: "Fruit", why: "Where your maps meet: fruit.", dishTitle: "Mushroom risotto"),
+                               axisText: "Fruit",
+                               why: "With mushroom risotto, the deep, savoury flavour of the dish would make a firm wine bitter, and this one is soft.",
+                               dishTitle: "Mushroom risotto", grapes: ["Sangiovese", "Canaiolo"], region: "Chianti Classico"),
             TableBottleUIModel(id: "3", courseText: "Dessert", wineName: "10 Year Tawny", producer: "Graham's",
-                               axisText: "Fruit", why: "Leans on fruit, the strongest reading at the table.",
-                               dishTitle: "Pastel de nata")
+                               axisText: "Fruit",
+                               why: "With pastel de nata, the wine is as sweet as the dish, so neither turns bitter.",
+                               dishTitle: "Pastel de nata", grapes: ["Touriga Nacional", "Tinta Roriz"], region: "Douro")
         ]
         model.recipes = [
             TableRecipeUIModel(id: "1", courseText: "Starter", wineText: "Alvarinho, Soalheiro", title: "Grilled sardines",
@@ -52,6 +61,9 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
     func selectTab(_ tab: FriendProfileTab) {}
     func setTable() async { uiModel.isTableOpen = true }
     func closeTable() { uiModel.isTableOpen = false }
+    func saveTable() async { uiModel.isTableSaved = true }
+    func openSavedTable(_ id: String) {}
+    func closeSavedTable() {}
     func toggleCourse(_ course: TableCourse) {}
     func pickFood(_ food: DinnerPreferences.Food) {}
     func toggleInSeason() {}

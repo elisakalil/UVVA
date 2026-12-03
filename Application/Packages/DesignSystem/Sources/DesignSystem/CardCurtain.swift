@@ -11,7 +11,7 @@ struct CardCurtain: ViewModifier {
 
     /// The curtain comes in gently and leaves slower still.
     static let fadeIn = Animation.easeOut(duration: 0.6)
-    static let fadeOut = Animation.easeInOut(duration: 1.4)
+    static let fadeOut = Animation.cardCurtainFadeOut
 
     /// The height the curtain keeps while the card folds under it (the Hero, after a note saved from it). The curtain
     /// is laid out from its height, so following the card it was drawn again at every height the card passed, a new
@@ -45,6 +45,12 @@ struct CardCurtain: ViewModifier {
     }
 }
 
+extension Animation {
+    /// How the grape curtain leaves a card once its content is in; what comes alive with the content (the buttons
+    /// it enables) follows it at the same pace.
+    public static var cardCurtainFadeOut: Animation { .easeInOut(duration: 1.4) }
+}
+
 extension EnvironmentValues {
     /// The cards below are being read again: each `FrostedCard` hides its content under the grape curtain.
     @Entry public var cardIsLoading = false
@@ -52,12 +58,12 @@ extension EnvironmentValues {
 
 extension View {
     /// The grape curtain over a card of the given radius; its content is hidden with `cardContentOpacity`.
-    func cardCurtain(_ isLoading: Bool, radius: CGFloat) -> some View {
+    public func cardCurtain(_ isLoading: Bool, radius: CGFloat) -> some View {
         modifier(CardCurtain(isLoading: isLoading, radius: radius))
     }
 
     /// The content of a card under the curtain steps back entirely, and is not read out.
-    func cardContentHidden(_ isLoading: Bool) -> some View {
+    public func cardContentHidden(_ isLoading: Bool) -> some View {
         opacity(isLoading ? 0 : 1).accessibilityHidden(isLoading)
     }
 }

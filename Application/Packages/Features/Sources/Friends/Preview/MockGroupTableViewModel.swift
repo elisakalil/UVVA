@@ -16,7 +16,7 @@ final class MockGroupTableViewModel: GroupTableViewModelProtocol {
         model.matchTitle = "71% match across all 4 palate maps at the table"
         model.matchValueText = "71%"
         model.matchCaption = "match across all 4 palate maps at the table"
-        model.phrase = "You all want fruit in a glass."
+        model.phrase = "Everyone at the table likes fruit that stands out in the glass."
         model.averageChart = [0.3, 0.6, 0.4, 0.4, 0.3, 0.2, 0.7, 0.75]
         model.boldestChart = [0.5, 0.8, 0.8, 0.8, 0.7, 0.4, 0.9, 0.85]
         model.isReadingsExpanded = true
@@ -45,6 +45,7 @@ final class MockGroupTableViewModel: GroupTableViewModelProtocol {
     func toggleReadings() {}
     func setTable() async {}
     func closeTable() {}
+    func saveTable() async {}
     func toggleCourse(_ course: TableCourse) {}
     func pickFood(_ food: DinnerPreferences.Food) {}
     func toggleInSeason() {}

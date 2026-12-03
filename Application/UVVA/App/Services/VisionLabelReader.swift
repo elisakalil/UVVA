@@ -2,18 +2,12 @@ import Core
 import Foundation
 import Vision
 
-/// Reads the text of the label photos on the phone with Vision (CELLAR-R17): no network, no cost.
+/// Reads the text of each label photo on the phone with Vision (CELLAR-R17): no network, no cost.
 struct VisionLabelReader: LabelReading {
     /// The languages of the labels UVVA expects, as Vision names them.
     static let languages = ["pt-PT", "pt-BR", "en-US", "fr-FR", "it-IT", "es-ES", "de-DE"]
 
-    func read(front: Data, back: Data) async throws -> LabelText {
-        async let frontLines = lines(in: front, side: .front)
-        async let backLines = lines(in: back, side: .back)
-        return LabelText(try await frontLines + backLines)
-    }
-
-    private func lines(in photo: Data, side: LabelSide) async throws -> [LabelLine] {
+    func lines(in photo: Data, side: LabelSide) async throws -> [LabelLine] {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true

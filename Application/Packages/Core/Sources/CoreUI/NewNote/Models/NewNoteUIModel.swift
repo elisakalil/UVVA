@@ -14,6 +14,11 @@ public struct NewNoteUIModel {
     /// The step the reading is at, nil before it starts; done once it has an answer (CELLAR-R17).
     var readingStage: LabelReadStage?
     var isReadingDone = false
+    /// The label as read so far (the front, and the back label's lines the scan is sure of) says what the reading
+    /// needs: the scan stops as soon as the label has passed (CELLAR-R17).
+    var isScanCovered = false
+    /// The front label's lines, once read: their words in the scan's frame are not new text of the back label.
+    var frontLines: [LabelLine] = []
 
     // MARK: By hand
     var manualFields: [NewNoteManualFieldUIModel] = []
@@ -45,6 +50,10 @@ public struct NewNoteUIModel {
     var verdicts: [NoteVerdictUIModel] = []
     var draftNote = ""
     var canSave = false
+    /// A saved note opened to be edited (CELLAR-R27): its button is "Save to cellar"; a new note's is "Add to cellar".
+    var isEditing = false
+    /// CELLAR-R13d: the Cellar has the wine in another vintage; nil once answered.
+    var vintageQuestion: NewNoteVintageQuestionUIModel?
     var photoFront: Data?
     var photoBack: Data?
     var findURL: URL?

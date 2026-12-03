@@ -10,6 +10,8 @@ public protocol GroupTableViewModelProtocol: ObservableObject, Identifiable {
     /// FRI-R13: builds the dinner chosen and opens it in its sheet (FRI-R15a).
     func setTable() async
     func closeTable()
+    /// FRI-R15b: "Save for later" keeps the table shown.
+    func saveTable() async
     /// FRI-R13a: the choices of the dinner.
     func toggleCourse(_ course: TableCourse)
     func pickFood(_ food: DinnerPreferences.Food)

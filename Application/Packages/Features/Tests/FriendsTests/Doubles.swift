@@ -29,9 +29,10 @@ final class SocialFake: SocialService {
     }
     let state = Mutex(State())
 
-    func profile(_ id: String, _ name: String, map: PalateMap? = PalateMap([.acidity: 7, .fruit: 6]), phone: String? = nil) {
+    func profile(_ id: String, _ name: String, map: PalateMap? = PalateMap([.acidity: 7, .fruit: 6]), phone: String? = nil,
+                 liked: LikedOrigins = LikedOrigins()) {
         state.withLock {
-            $0.profiles[id] = PublicProfile(id: id, firstName: name, map: map, hasMap: map != nil)
+            $0.profiles[id] = PublicProfile(id: id, firstName: name, map: map, hasMap: map != nil, liked: liked)
             if let phone { $0.phones[phone] = id }
         }
     }
@@ -82,6 +83,7 @@ final class FriendsRepositoryFake: FriendsRepository {
         var dismissed: Set<String> = []
         var lastTable: [String]?
         var invites: [InvitedContact] = []
+        var saved: [SavedTable] = []
     }
     let state = Mutex(State())
 
@@ -99,6 +101,10 @@ final class FriendsRepositoryFake: FriendsRepository {
     }
     func removeInvites(_ contactIDs: Set<String>) async throws {
         state.withLock { $0.invites.removeAll { contactIDs.contains($0.id) } }
+    }
+    func savedTables() async throws -> [SavedTable] { state.withLock { $0.saved.sorted { $0.savedAt > $1.savedAt } } }
+    func saveTable(_ table: SavedTable) async throws {
+        state.withLock { $0.saved.removeAll { $0.id == table.id }; $0.saved.append(table) }
     }
 }
 
@@ -181,4 +187,10 @@ struct WineLookupStub: WineLookup {
     func wines(keys: Set<String>) async throws -> [String: Wine] {
         Dictionary(uniqueKeysWithValues: known.filter { keys.contains($0.id) }.map { ($0.id, $0) })
     }
+}
+
+/// The model on the phone (FRI-R15a): writes what `write` says for each course, nil where it can't.
+struct ExplainerFake: PairingExplaining {
+    var write: @Sendable (PairingBrief) -> String?
+    func explain(_ pairings: [PairingBrief]) async -> [String?] { pairings.map(write) }
 }

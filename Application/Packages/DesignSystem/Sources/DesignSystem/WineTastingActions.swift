@@ -88,7 +88,7 @@ public struct WineTastingActions: View {
                                                      .init(title: "No") {}],
                                            isLocked: true),
                            primaryTitle: "Add to cellar") {}
-        WineTastingActions(question: nil, primaryTitle: "Save note") {}
+        WineTastingActions(question: nil, primaryTitle: "Save to cellar") {}
     }
     .padding(26)
     .foregroundStyle(UVVAColor.mossDeep)

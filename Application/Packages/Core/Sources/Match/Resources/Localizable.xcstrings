@@ -89,6 +89,16 @@
         }
       }
     },
+    "a floral touch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um toque floral"
+          }
+        }
+      }
+    },
     "A hint of flowers" : {
       "localizations" : {
         "pt-BR" : {
@@ -129,12 +139,52 @@
         }
       }
     },
+    "a medium body" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "corpo médio"
+          }
+        }
+      }
+    },
+    "a touch of oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um toque de madeira"
+          }
+        }
+      }
+    },
     "A touch of pepper" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque de pimenta"
+          }
+        }
+      }
+    },
+    "a touch of spice" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um toque de especiaria"
+          }
+        }
+      }
+    },
+    "a touch of sweetness" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um toque de doçura"
           }
         }
       }
@@ -165,6 +215,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acidez"
+          }
+        }
+      }
+    },
+    "acidity in measure" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acidez na medida"
           }
         }
       }
@@ -339,6 +399,16 @@
         }
       }
     },
+    "dry wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos secos"
+          }
+        }
+      }
+    },
     "Dry, a touch of sugar" : {
       "localizations" : {
         "pt-BR" : {
@@ -399,6 +469,16 @@
         }
       }
     },
+    "firm tannin that dries the mouth" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tanino firme, que seca a boca"
+          }
+        }
+      }
+    },
     "Flat, very soft" : {
       "localizations" : {
         "pt-BR" : {
@@ -439,6 +519,26 @@
         }
       }
     },
+    "fruit in measure" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fruta na medida"
+          }
+        }
+      }
+    },
+    "fruit that stands out in the glass" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fruta bem marcada no copo"
+          }
+        }
+      }
+    },
     "Fruity" : {
       "localizations" : {
         "pt-BR" : {
@@ -465,6 +565,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encorpado, amplo"
+          }
+        }
+      }
+    },
+    "full-bodied wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos encorpados"
           }
         }
       }
@@ -639,6 +749,16 @@
         }
       }
     },
+    "light wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos leves"
+          }
+        }
+      }
+    },
     "Lightly floral" : {
       "localizations" : {
         "pt-BR" : {
@@ -655,6 +775,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leve especiaria"
+          }
+        }
+      }
+    },
+    "little floral aroma" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pouco aroma de flores"
+          }
+        }
+      }
+    },
+    "little oak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pouca madeira"
+          }
+        }
+      }
+    },
+    "little spice" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pouca especiaria"
+          }
+        }
+      }
+    },
+    "lively acidity that makes your mouth water" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acidez viva, que dá água na boca"
           }
         }
       }
@@ -939,6 +1099,16 @@
         }
       }
     },
+    "pronounced oak, with vanilla and toast" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "madeira marcada, com baunilha e tostado"
+          }
+        }
+      }
+    },
     "Quiet on all eight axes." : {
       "localizations" : {
         "pt-BR" : {
@@ -1019,6 +1189,16 @@
         }
       }
     },
+    "soft wines, low in acidity" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos macios, de pouca acidez"
+          }
+        }
+      }
+    },
     "Soft, like a light red" : {
       "localizations" : {
         "pt-BR" : {
@@ -1089,6 +1269,16 @@
         }
       }
     },
+    "spicy wines, with pepper" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos picantes, com pimenta"
+          }
+        }
+      }
+    },
     "Strongest on %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -1109,12 +1299,32 @@
         }
       }
     },
+    "subtle fruit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fruta discreta"
+          }
+        }
+      }
+    },
     "Sweet" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doce"
+          }
+        }
+      }
+    },
+    "sweet wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos doces"
           }
         }
       }
@@ -1135,6 +1345,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taninos"
+          }
+        }
+      }
+    },
+    "tannin in measure" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tanino na medida"
           }
         }
       }
@@ -1169,6 +1389,16 @@
         }
       }
     },
+    "very floral wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos bem florais"
+          }
+        }
+      }
+    },
     "Very much" : {
       "localizations" : {
         "pt-BR" : {
@@ -1195,6 +1425,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Muito especiado"
+          }
+        }
+      }
+    },
+    "wines that barely grip the mouth" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos que quase não amarram a boca"
           }
         }
       }

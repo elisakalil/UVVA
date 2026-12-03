@@ -6,8 +6,9 @@ import OSLog
 /// CELLAR-R17: the text of the photos (Vision), sorted by the model on the phone when there is one, filled in by the
 /// parser, then looked up in the catalog on the phone, and in the public catalog when the phone does not have it
 /// (the only step that needs a network, and one the reading does without). A catalog wine gains what the label adds to it; a wine
-/// the catalog does not have is made from what was read, once there is a name and something to draw its map from. Either way the model then adds
-/// dishes to the pairings found.
+/// the catalog does not have is made from what was read, once there is a name and something to draw its map from. The
+/// front is read as soon as it is taken, while the back label is scanned; the model adds its dishes once the note shows
+/// the wine, not before.
 @MainActor
 struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
     let reader: any LabelReading
@@ -29,11 +30,35 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
         self.log = log
     }
 
-    func execute(front: Data, back: Data, backScan: LabelScan?,
+    func readFront(_ photo: Data) async -> [LabelLine]? {
+        do {
+            return try await reader.lines(in: photo, side: .front)
+        } catch {
+            logger.error("Front label not read: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+    }
+
+    func covers(front: [LabelLine], back: [LabelLine]) async -> Bool {
+        guard !back.isEmpty, let prepared = try? await catalog.load() else { return false }
+        let vocabulary = prepared.vocabulary
+        let year = Calendar(identifier: .gregorian).component(.year, from: now())
+        // The parser goes through the catalog's every grape and place: off the main actor, as the camera keeps going.
+        return await Task.detached(priority: .userInitiated) {
+            let text = LabelTextCleaner.clean(LabelText(front + back))
+            return LabelCoverage.isCovered(LabelParser.parse(text, vocabulary: vocabulary, currentYear: year))
+        }.value
+    }
+
+    func execute(front: Data, frontLines: [LabelLine]?, back: Data, backScan: LabelScan?,
                  onStage: @MainActor (LabelReadStage) -> Void) async -> LabelReadResult {
         do {
             onStage(.text)
-            let photos = try await reader.read(front: front, back: back)
+            let photos = if let frontLines {
+                LabelText(frontLines + (try await reader.lines(in: back, side: .back)))
+            } else {
+                try await reader.read(front: front, back: back)
+            }
             let read = Self.merging(photos, backScan: backScan)
             // Allergens in every language, the nutrition table, codes and repeats say nothing of the wine.
             let text = LabelTextCleaner.clean(read)
@@ -41,6 +66,7 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
                 front: text.front.map(\.text),
                 back: text.back.map(\.text), backConfidence: text.back.map(\.confidence),
                 backScanFrames: backScan.flatMap { $0.frames > 0 ? $0.frames : nil },
+                backScanSeconds: backScan?.seconds, backScanBlurred: backScan?.skippedFrames ?? 0,
                 droppedLines: read.lines.count - text.lines.count,
                 export: LabelScanExport(front: photos.front, backPhoto: photos.back,
                                         frames: backScan?.readings ?? []))
@@ -85,15 +111,18 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
                 return .incomplete(facts)
             }
             entry.pairingsFound = wine.pairings
-            onStage(.pairings)
             // What the catalog says of the appellation read, for the certificate (CELLAR-R30).
-            let enriched = await pairer.enriching(prepared.vocabulary.describingAppellation(of: wine))
-            entry.pairingSuggestion = enriched.suggestion
-            return .read(enriched.wine)
+            return .read(prepared.vocabulary.describingAppellation(of: wine))
         } catch {
             logger.error("Label reading failed: \(error.localizedDescription, privacy: .public)")
             return .failed
         }
+    }
+
+    func suggestPairings(for wine: Wine) async -> [String] {
+        let enriched = await pairer.enriching(wine)
+        log?.recordPairings(enriched.suggestion)
+        return enriched.suggestion?.pairings ?? []
     }
 
     /// The back label as the scan read it, with the back photo as one frame more: its sharp still often reads the

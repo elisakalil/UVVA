@@ -28,15 +28,12 @@ struct HomeCardsBuilder: Sendable {
                 hasUnread: model.notifications.contains { !$0.isRead })
     }
 
-    // HOME-R06: the map of the tasted wines and finished regions, and how many regions and countries the tasted
-    // wines came from.
+    // HOME-R06: the map of the tasted wines, and how many regions and countries they came from.
     func glassMap(_ model: HomeContentModel) -> GlassMapCardModel {
-        let courses = Dictionary(model.lessonCatalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         func distinct(_ name: (CellarEntry) -> String?) -> Int {
             Set(model.tasted.compactMap { name($0).flatMap { $0.isEmpty ? nil : $0.lowercased() } }).count
         }
-        return GlassMapCardModel(map: GlassMapBuilder().build(certificates: model.certificates, courses: courses,
-                                                              tasted: model.tasted),
+        return GlassMapCardModel(map: GlassMapBuilder().build(tasted: model.tasted),
                                  wines: model.tasted.count, regions: distinct(\.region), countries: distinct(\.country))
     }
 

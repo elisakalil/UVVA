@@ -46,6 +46,7 @@ final class MockNewNoteViewModel: NewNoteViewModelProtocol {
         try? await Task.sleep(for: .milliseconds(450))
         flow.labelRead(.read(Self.wine))
     }
+    func scanned(_ lines: [LabelLine]) {}
     func tryAgain() { flow.tryAgain() }
     func fillInByHand() { flow.fillInByHand() }
     func updateManual(_ field: NewNoteField, text: String) { flow.manual[field] = text }
@@ -88,6 +89,7 @@ final class MockNewNoteViewModel: NewNoteViewModelProtocol {
     }
     func addChip(_ value: String, to field: NewNoteChipField) { flow.addChip(value, to: field) }
     func setIntensity(_ value: Double, for axis: PalateAxis) { flow.setIntensity(value, for: axis) }
+    func answerSameWine(_ isSame: Bool) async {}
     func save() async {}
 
     private func refresh() {

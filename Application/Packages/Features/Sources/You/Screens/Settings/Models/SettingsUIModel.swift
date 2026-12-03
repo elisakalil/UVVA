@@ -16,6 +16,8 @@ public struct SettingsUIModel: Equatable {
     var certificates: String
     /// No certificate yet: the row shows 0 and opens nothing, like My Map and Tables (YOU-R24).
     var canOpenCertificates: Bool
+    /// FRI-R15b: no table kept yet: the row shows 0 and opens nothing.
+    var canOpenTables = false
     var mapIsPublic: Bool
     var mapPublicNote: String
     var nameText = String(localized: "Name", bundle: .module)

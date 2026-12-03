@@ -2,7 +2,7 @@ import CoreUI
 import Foundation
 
 public struct FriendProfileUIModel {
-    var tab: FriendProfileTab = .map
+    var tab: FriendProfileTab = .compatibility
     var name = ""
     /// "Marina": the legend and "Reading by reading" name her by her first name.
     var firstName = ""
@@ -15,6 +15,12 @@ public struct FriendProfileUIModel {
     var strongAxes: Set<Int> = []
     var caption = ""
     var readings: [FriendReadingUIModel] = []
+    /// "Grapes Marina likes" and "Regions Marina likes", under the readings: from the wines she rated Yes, each
+    /// shown only when there is one.
+    var likedGrapesTitle = ""
+    var likedGrapes: [String] = []
+    var likedRegionsTitle = ""
+    var likedRegions: [String] = []
     /// "Picks for Marina", over the second panel.
     var giftTitle = ""
     /// Nil while they are looked up; empty when the catalog has none.
@@ -27,7 +33,7 @@ public struct FriendProfileUIModel {
 
     // FRI-R12 · Compatibility
     var matchTitle = ""
-    /// "of your palate map matches Marina", beside `compatibilityText` in large.
+    /// "match with Marina", beside `compatibilityText` in large.
     var matchCaption = ""
     var userChart: [Double] = []
     var overlapPhrase = ""
@@ -36,6 +42,8 @@ public struct FriendProfileUIModel {
     // FRI-R13, R15 · Set a table
     /// FRI-R15a: "Set the perfect dinner" opens the table in a sheet: the menu, how to make it, how to share it.
     var isTableOpen = false
+    /// FRI-R15b: the table shown was kept with "Save for later".
+    var isTableSaved = false
     /// FRI-R13a: the choices of the dinner.
     var dinner = DinnerUIModel()
     var dinnerTitle = ""
@@ -50,6 +58,9 @@ public struct FriendProfileUIModel {
     /// Nil until the bottles are there (FRI-R21).
     var share: TableShareUIModel?
     var isSharing = false
+    /// FRI-R15b: the tables kept with this friend, the newest first, and the one open read only.
+    var savedTables: [SavedTableRowUIModel] = []
+    var openedSavedTable: SavedTableSheetUIModel?
 
     var isConfirmingRemoval = false
     var removeTitle = ""

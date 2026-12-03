@@ -19,6 +19,10 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private var content = FriendsContentModel() { didSet { refresh() } }
     private var isInviting = false { didSet { refresh() } }
     private var isSelecting = false { didSet { refresh() } }
+    /// FRI-R20: the choice was opened from the Home, so "Cancel" takes the user back there.
+    private var selectionReturnsHome = false
+    /// HOME-R11: the profile was opened from the Home's match card, so going back takes the user back there.
+    private var profileReturnsHome = false
     /// In the order they were picked.
     private var selected: [String] = [] { didSet { refresh() } }
     private var query = "" { didSet { refresh() } }
@@ -30,6 +34,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private var wineForCellar: Wine?
     private var toldHasFriends = false
     private var toastTask: Task<Void, Never>?
+    /// FRI-R15b: a kept table opened from You.
+    private var openedSavedTable: SavedTable? { didSet { refresh() } }
 
     private let loadUser: any LoadUserUseCaseProtocol
     private let refreshFriends: any RefreshFriendsUseCaseProtocol
@@ -43,6 +49,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private let shareWine: any ShareWineUseCaseProtocol
     private let cellarWines: any CellarWinesUseCaseProtocol
     private let pendingInvites: (any PendingInvitesUseCaseProtocol)?
+    private let savedTables: (any SavedTablesUseCaseProtocol)?
     /// The friend, the user, and whether the profile opens with the table set (HOME-R11).
     private let makeProfile: (Friend, FriendsUser, _ setsTable: Bool, _ owner: FriendsViewModel) -> FriendProfileViewModel
     private let makeGroupTable: ([Friend], FriendsUser, _ owner: FriendsViewModel) -> GroupTableViewModel
@@ -56,6 +63,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private let onAddToCellar: (Wine) -> Void
     /// FRI-R11c: the user has a friend, so the app asks to send pushes for the wines they will send. Once per session.
     private let onHasFriends: () -> Void
+    /// FRI-R20: "Cancel" on a choice opened from the Home: the app goes back to the Home tab.
+    private let onBackToHome: () -> Void
     private let logger = Logger(subsystem: "app.uvva", category: "friends")
 
     init(loadUser: any LoadUserUseCaseProtocol, refreshFriends: any RefreshFriendsUseCaseProtocol,
@@ -66,11 +75,13 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          cellarWines: any CellarWinesUseCaseProtocol = CellarWinesUseCase(cellar: nil),
          pendingInvites: (any PendingInvitesUseCaseProtocol)? = nil,
+         savedTables: (any SavedTablesUseCaseProtocol)? = nil,
          makeProfile: @escaping (Friend, FriendsUser, Bool, FriendsViewModel) -> FriendProfileViewModel,
          makeGroupTable: @escaping ([Friend], FriendsUser, FriendsViewModel) -> GroupTableViewModel,
          toastDuration: Duration = .seconds(3), now: @escaping () -> Date = Date.init,
          onFriendsChange: @escaping () -> Void = {}, onAddFriends: @escaping () -> Void = {},
-         onAddToCellar: @escaping (Wine) -> Void = { _ in }, onHasFriends: @escaping () -> Void = {}) {
+         onAddToCellar: @escaping (Wine) -> Void = { _ in }, onHasFriends: @escaping () -> Void = {},
+         onBackToHome: @escaping () -> Void = {}) {
         self.loadUser = loadUser
         self.refreshFriends = refreshFriends
         self.findQuickAdd = findQuickAdd
@@ -83,8 +94,10 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         self.shareWine = shareWine
         self.cellarWines = cellarWines
         self.pendingInvites = pendingInvites
+        self.savedTables = savedTables
         self.onAddToCellar = onAddToCellar
         self.onHasFriends = onHasFriends
+        self.onBackToHome = onBackToHome
         self.makeProfile = makeProfile
         self.makeGroupTable = makeGroupTable
         self.toastDuration = toastDuration
@@ -165,6 +178,15 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     }
 
     public func closeReceived() { openedReceived = nil }
+
+    // MARK: FRI-R15b · Saved tables
+
+    /// A table kept with "Save for later", opened from You › Settings › Tables: read only, over the tab.
+    public func openSavedTable(_ id: String) async {
+        openedSavedTable = await savedTables?.load().first { $0.id == id }
+    }
+
+    public func closeSavedTable() { openedSavedTable = nil }
 
     public func addReceivedToCellar() {
         wineForCellar = openedReceived?.wine
@@ -269,7 +291,14 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         open(id)
     }
 
-    public func closeFriend() { profile = nil }
+    /// Closing a profile opened from the Home's match card goes back to the Home (HOME-R11).
+    public func closeFriend() {
+        profile = nil
+        if profileReturnsHome {
+            profileReturnsHome = false
+            onBackToHome()
+        }
+    }
 
     /// HOME-R04b: a new-friend notification opens only that friend's profile, on its Map, with no table set. The
     /// friend may have just come in, so the public database is read again when they are not in the list yet.
@@ -279,10 +308,11 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         open(id)
     }
 
-    /// HOME-R11: the Home's match card opens the table with that friend (FRI-R13).
-    public func openFriendTable(_ id: String) async {
+    /// HOME-R11: the Home's match card opens that friend's profile, with no table set; going back returns to the Home.
+    public func openFriendFromHome(_ id: String) async {
         await load()
-        open(id, setsTable: true)
+        open(id)
+        profileReturnsHome = profile != nil
     }
 
     /// HOME-R11, FRI-R17: the Home's match card opens the last table; before any, the table with the only friend.
@@ -306,12 +336,14 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
 
     private func open(_ id: String, setsTable: Bool = false) {
         guard let user = content.user, let friend = content.snapshot.friends.first(where: { $0.id == id }) else { return }
+        profileReturnsHome = false
         profile = makeProfile(friend, user, setsTable, self)
     }
 
     /// D4: the friend leaves the list, and the profile closes.
     func friendRemoved(_ id: String) {
         profile = nil
+        profileReturnsHome = false
         content.snapshot.friends.removeAll { $0.id == id }
         onFriendsChange()
     }
@@ -325,14 +357,26 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     // MARK: FRI-R18 · Mesa de grupo
 
     public func startSelecting() {
+        selectionReturnsHome = false
         selected = []
         query = ""
         isSelecting = true
     }
 
+    /// FRI-R20: "Set a table with your friends" on the Home. "Cancel" then goes back to the Home.
+    public func startSelectingFromHome() {
+        startSelecting()
+        selectionReturnsHome = true
+    }
+
+    /// FRI-R18: "Cancel" ends the choice; opened from the Home, it also goes back there (FRI-R20).
     public func cancelSelecting() {
         isSelecting = false
         selected = []
+        if selectionReturnsHome {
+            selectionReturnsHome = false
+            onBackToHome()
+        }
     }
 
     /// Picks a friend, or un-picks one already picked. Past the size of the table (D6) nothing is added.
@@ -349,6 +393,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     public func findBottle() {
         let members = selected.compactMap { id in content.snapshot.friends.first { $0.id == id } }
         guard members.count >= 2 else { return }
+        // The table is set: closing it comes back to Friends, not to the Home.
+        selectionReturnsHome = false
         isSelecting = false
         selected = []
         openGroupTable(members)
@@ -390,6 +436,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         model.isSearching = !query.trimmingCharacters(in: .whitespaces).isEmpty
         model.requests = builder.requests
         model.received = builder.received
+        model.openedSavedTable = openedSavedTable.map(SavedTableBuilder.sheet)
         model.receivedWine = openedReceived.flatMap { received in
             content.user.map { user in
                 FriendWinePresentationBuilder(wine: received.wine, reader: .you(senderName: received.fromName, map: user.map),
@@ -398,7 +445,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         }
         model.quickAdd = builder.quickAdd
         model.isEmpty = builder.isEmpty
-        model.showsInviteCard = builder.showsInviteCard
+        model.showsQuickAdd = builder.showsQuickAdd
         model.isLoading = content.isLoading
         model.isReady = content.isReady
         model.toastText = builder.toastText
