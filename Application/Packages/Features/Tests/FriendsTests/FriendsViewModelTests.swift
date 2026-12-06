@@ -127,6 +127,22 @@ struct FriendsViewModelTests {
         #expect(row?.compatibilityText == "100%")
     }
 
+    /// The photo each one published: the friend's row and the request's row show it, and it is kept for the next
+    /// opening without network.
+    @Test func FRI_R04_rows_showThePublishedPhoto() async throws {
+        let photo = Data([0xFF, 0xD8, 0x01])
+        social.profile("marina", "Marina", map: marinaMap, photo: photo)
+        social.request("elisa", "marina")
+        social.request("marina", "elisa")
+        social.profile("rui", "Rui", photo: photo)
+        social.request("rui", "elisa")
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        #expect(viewModel.uiModel.friends.first?.photo == photo)
+        #expect(viewModel.uiModel.requests.first?.photo == photo)
+        #expect(try await repository.friends().first?.photo == photo)
+    }
+
     @Test func FRI_R01_friendWithoutAMap_isLeftOut() async {
         friends(of: "elisa", "Marina")
         social.profile("rui", "Rui", map: nil)
@@ -305,6 +321,66 @@ struct FriendsViewModelTests {
         #expect(social.requests.contains { $0.from == "elisa" && $0.to == "sofia" })
     }
 
+    // MARK: FRI-R07c · Busca por handle
+
+    /// Waits for the handle lookup, which starts once the typing stops.
+    private func waitForHandleSearch(_ viewModel: FriendsViewModel) async {
+        for _ in 0..<40 where viewModel.uiModel.handleSearchText?.hasPrefix("Looking") ?? false {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+    }
+
+    @Test func FRI_R07c_handle_findsThePerson_andAddsThem() async {
+        social.profile("sofia", "Sofia", map: marinaMap)
+        _ = social.handles.claim("sofia", userID: "sofia")
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.updateQuery("@Sofia")
+        #expect(viewModel.uiModel.handleSearchText == "Looking for @sofia…")
+        await waitForHandleSearch(viewModel)
+        let result = viewModel.uiModel.handleResult
+        #expect(result?.name == "Sofia")
+        #expect(result?.handleText == "@sofia")
+        #expect(result?.isRequested == false)
+
+        await viewModel.add("sofia")
+        #expect(viewModel.uiModel.handleResult?.isRequested == true)
+        #expect(social.requests.contains { $0.from == "elisa" && $0.to == "sofia" })
+        viewModel.updateQuery("")
+        #expect(viewModel.uiModel.pending.map(\.name) == ["Sofia"])
+    }
+
+    @Test func FRI_R07c_unknownHandle_saysNoOneGoesByIt() async {
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.updateQuery("@nobody")
+        await waitForHandleSearch(viewModel)
+        #expect(viewModel.uiModel.handleResult == nil)
+        #expect(viewModel.uiModel.handleSearchText == "No one goes by @nobody on UVVA.")
+    }
+
+    @Test func FRI_R07c_withoutTheAt_onlyNamesAreSearched() async {
+        social.profile("sofia", "Sofia", map: marinaMap)
+        _ = social.handles.claim("sofia", userID: "sofia")
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.updateQuery("sofia")
+        #expect(viewModel.uiModel.handleSearchText == nil)
+        #expect(viewModel.uiModel.handleResult == nil)
+    }
+
+    @Test func FRI_R07c_friend_isFoundByTheirHandle_amongTheFriends() async {
+        friends(of: "elisa", "Marina")
+        social.state.withLock { $0.profiles["marina"]?.handle = "nina" }
+        _ = social.handles.claim("nina", userID: "marina")
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.updateQuery("@nina")
+        await waitForHandleSearch(viewModel)
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
+        #expect(viewModel.uiModel.handleResult == nil)
+    }
+
     @Test func FRI_R08_requested_staysOutOfTheStripAfterARefresh() async {
         let contacts = sofiaAndJoaoContacts()
         social.request("elisa", "sofia")
@@ -405,10 +481,22 @@ struct FriendsViewModelTests {
     @Test func FRI_R06_noFriends_quickAddOnlyWithSuggestions() async {
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
-        #expect(viewModel.uiModel.isEmpty)
         #expect(viewModel.uiModel.showsQuickAdd)
+        // Someone to add: the tab is not empty, so the invite does not show.
+        #expect(!viewModel.uiModel.isEmpty)
         await viewModel.add("sofia")
         #expect(!viewModel.uiModel.showsQuickAdd)
+        // Someone added, waiting at the end of the list: still not empty.
+        #expect(!viewModel.uiModel.isEmpty)
+    }
+
+    @Test func FRI_R06_someoneAddedOrInvited_isNotEmpty() async {
+        social.profile("rui", "Rui")
+        social.request("elisa", "rui")
+        let added = makeViewModel()
+        await added.load()
+        #expect(added.uiModel.friends.isEmpty)
+        #expect(!added.uiModel.isEmpty)
     }
 
     @Test func FRI_R07a_noAccess_withFriends_quickAddAsks_withoutFriends_nothing() async {
@@ -430,6 +518,73 @@ struct FriendsViewModelTests {
         await viewModel.addFriends()
         #expect(contacts.access() == .granted)
         #expect(opened == 1)
+    }
+
+    // MARK: FRI-R07 · A busca nos contatos não segura a aba
+
+    @Test func FRI_R07_contactsLookup_doesNotHoldTheTab() async {
+        friends(of: "elisa", "Marina")
+        social.profile("sofia", "Sofia", map: marinaMap, phone: "+351912345678")
+        let gate = ContactsGate()
+        let contacts = ContactsFake(contacts: [DeviceContact(id: "c1", givenName: "Sofia", familyName: "Reis",
+                                                             phones: ["912 345 678"])], gate: gate)
+        let viewModel = makeViewModel(contacts: contacts)
+        let loading = Task { await viewModel.load() }
+        #expect(await eventually { viewModel.uiModel.isReady })
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
+        // Nothing shows while the contacts are looked up: no placeholder to go away with nobody to suggest.
+        #expect(!viewModel.uiModel.showsQuickAdd)
+        gate.open()
+        await loading.value
+        #expect(quickAddNames(viewModel) == ["Sofia Reis"])
+    }
+
+    @Test func FRI_R07_noFriends_contactsLookup_showsTheInviteMeanwhile_andNothingElse() async {
+        let gate = ContactsGate()
+        let viewModel = makeViewModel(contacts: ContactsFake(gate: gate))
+        let loading = Task { await viewModel.load() }
+        #expect(await eventually { viewModel.uiModel.isReady })
+        #expect(viewModel.uiModel.isEmpty)
+        #expect(!viewModel.uiModel.showsQuickAdd)
+        gate.open()
+        await loading.value
+        #expect(viewModel.uiModel.quickAdd == .noSuggestions)
+        #expect(!viewModel.uiModel.showsQuickAdd)
+    }
+
+    @Test func FRI_R06_addFriends_opensTheContacts_withoutWaitingForQuickAdd() async {
+        var opened = 0
+        let gate = ContactsGate()
+        let viewModel = makeViewModel(contacts: ContactsFake(access: .notDetermined, gate: gate),
+                                      onAddFriends: { opened += 1 })
+        await viewModel.load()
+        await viewModel.addFriends()
+        #expect(opened == 1)
+        gate.open()
+    }
+
+    @Test func FRI_R07_accessGivenInTheSettings_looksUpAtTheNextVisit() async {
+        friends(of: "elisa", "Marina")
+        social.profile("sofia", "Sofia", map: marinaMap, phone: "+351912345678")
+        let contacts = ContactsFake(access: .denied,
+                                    contacts: [DeviceContact(id: "c1", givenName: "Sofia", familyName: "Reis",
+                                                             phones: ["912 345 678"])])
+        let viewModel = makeViewModel(contacts: contacts)
+        await viewModel.load()
+        #expect(viewModel.uiModel.quickAdd == .openSettings)
+        contacts.state.withLock { $0.access = .granted }
+        // Within the refresh interval: the friends are not read again, but the contacts are.
+        await viewModel.load()
+        #expect(await eventually { quickAddNames(viewModel) == ["Sofia Reis"] })
+    }
+
+    /// Lets the tasks under way run until the condition holds.
+    private func eventually(_ condition: () -> Bool) async -> Bool {
+        for _ in 0..<1_000 {
+            if condition() { return true }
+            await Task.yield()
+        }
+        return condition()
     }
 
     @Test func FRI_R06_addFriends_refused_opensNothing() async {

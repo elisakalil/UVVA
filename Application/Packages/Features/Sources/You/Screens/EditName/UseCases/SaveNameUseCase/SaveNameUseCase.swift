@@ -10,7 +10,6 @@ struct SaveNameUseCase: SaveNameUseCaseProtocol {
         guard trimmed.count >= 2 else { throw ProfileEditError.invalidName }
         var updated = profile
         updated.firstName = trimmed
-        try await saveProfile.execute(updated, map: map, publish: true)
-        return updated
+        return try await saveProfile.execute(updated, map: map, publish: true)
     }
 }

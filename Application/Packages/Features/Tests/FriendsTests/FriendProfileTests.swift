@@ -27,6 +27,33 @@ struct FriendProfileTests {
                                          userMap: userMap, bottles: nil, resources: FriendProfileResourcesUIModel())
     }
 
+    @Test func savingATogetherWine_replacesItsRow_andMatchesTheNewWineSheet() async throws {
+        let friendMap = PalateMap.positions([.acidity: 6, .fruit: 7])
+        befriend("marina", "Marina", map: friendMap)
+        let alternative = Wine(id: "other-white", name: "Other White", producer: "Producer", type: "White",
+                               origin: "", profile: PalateMap([.acidity: 2, .fruit: 3]))
+        let list = FriendsFactory(profiles: ProfilesStub(), maps: MapStub(map: userMap), friends: repository,
+                                  catalog: CatalogStub(extraWines: [alternative]), social: social,
+                                  contacts: ContactsFake(access: .denied)).makeViewModel()
+        await list.load()
+        list.openFriend("marina")
+        let profile = try #require(list.profile)
+        await profile.load()
+        let original = try #require(profile.uiModel.togetherWines)
+        #expect(original.first?.id == "white")
+        profile.openTableWine("white")
+        profile.addWineToCellar()
+        #expect(profile.uiModel.friendWine == nil)
+
+        await list.cellarWineSaved("white")
+        let updated = try #require(profile.uiModel.togetherWines)
+        #expect(updated.map(\.id) == [alternative.id] + original.dropFirst().map(\.id))
+        profile.openTableWine(alternative.id)
+        let percent = Similarity.percent(alternative.profile, TableMatch.crossed([userMap, friendMap]))
+        #expect(updated.first?.match?.percent == percent)
+        #expect(profile.uiModel.friendWine?.content.percentage == "\(percent)%")
+    }
+
     // MARK: FRI-R10 · Três tabs
 
     @Test func FRI_R10_tappingAFriend_opensTheirPalate() async {
@@ -76,11 +103,12 @@ struct FriendProfileTests {
         FriendProfilePresentationBuilder(friend: Friend(id: "b", name: "Beatriz Damas", map: userMap, addedAt: .now),
                                          userMap: userMap, resources: FriendProfileResourcesUIModel())
             .build(into: &model)
-        #expect(model.mapTitle == "Beatriz Map")
+        #expect(model.likedGrapesTitle == "Grapes Beatriz likes")
+        #expect(model.likedRegionsTitle == "Beatriz likes wines from this region")
         #expect(model.giftTitle == "Picks for Beatriz")
     }
 
-    @Test func FRI_R11_map_showsTheGrapesAndRegionsTheFriendLikes() async {
+    @Test func FRI_R11d_map_showsTheGrapesAndRegionsTheFriendLikes() async {
         social.profile("marina", "Marina", map: userMap,
                        liked: LikedOrigins(grapes: ["Touriga Nacional", "Riesling"], regions: ["Douro"]))
         social.request("elisa", "marina")
@@ -91,11 +119,11 @@ struct FriendProfileTests {
         let model = list.profile?.uiModel
         #expect(model?.likedGrapesTitle == "Grapes Marina likes")
         #expect(model?.likedGrapes == ["Touriga Nacional", "Riesling"])
-        #expect(model?.likedRegionsTitle == "Regions Marina likes")
+        #expect(model?.likedRegionsTitle == "Marina likes wines from this region")
         #expect(model?.likedRegions == ["Douro"])
     }
 
-    @Test func FRI_R11_map_withoutAnyYes_hasNoLikedSections() async {
+    @Test func FRI_R11d_map_withoutAnyYesOrMaybe_hasNoGrapesNorRegions() async {
         befriend("marina", "Marina", map: userMap)
         let list = makeList()
         await list.load()
@@ -115,7 +143,7 @@ struct FriendProfileTests {
         #expect(model.content.sharedLine?.hasSuffix("Marina's map.") == true)
         #expect(model.strings.comparison == "This wine and Marina")
         #expect(model.strings.palateLegend == "Marina's map")
-        #expect(model.footer == .send(title: "Sent to Marina", isEnabled: false, failed: nil))
+        #expect(model.footer == .hidden)
         #expect(model.content.findURL != nil)
     }
 
@@ -410,6 +438,69 @@ struct FriendProfileTests {
         #expect(list.groupTable == nil)
     }
 
+    // MARK: FRI-R10a · Fixar no Início
+
+    @Test func FRI_R10a_pin_keepsOneFriendOnTheHome_andTheToastSaysWhoLeft() async throws {
+        befriend("marina", "Marina", map: userMap)
+        befriend("pedro", "Pedro", map: userMap)
+        var changes = 0
+        let list = FriendsFactory(profiles: ProfilesStub(), maps: MapStub(map: userMap), friends: repository,
+                                  catalog: CatalogStub(), social: social, contacts: ContactsFake(access: .denied))
+            .makeViewModel(onFriendsChange: { changes += 1 })
+        await list.load()
+        changes = 0
+
+        list.openFriend("pedro")
+        await list.profile?.load()
+        #expect(list.profile?.uiModel.canPin == true)
+        #expect(list.profile?.uiModel.isPinned == false)
+        await list.profile?.togglePin()
+        #expect(list.profile?.uiModel.isPinned == true)
+        #expect(list.profile?.uiModel.notice == "Pedro now stays pinned to the Home")
+        #expect(try await repository.pinnedFriend() == "pedro")
+        #expect(changes == 1)
+        list.profile?.close()
+
+        // Pinning Marina unpins Pedro, and the toast says so.
+        list.openFriend("marina")
+        await list.profile?.load()
+        #expect(list.profile?.uiModel.isPinned == false)
+        await list.profile?.togglePin()
+        #expect(list.profile?.uiModel.notice == "Marina now stays pinned to the Home, in place of Pedro")
+        #expect(try await repository.pinnedFriend() == "marina")
+        #expect(changes == 2)
+        list.profile?.close()
+
+        list.openFriend("pedro")
+        await list.profile?.load()
+        #expect(list.profile?.uiModel.isPinned == false)
+    }
+
+    @Test func FRI_R10a_unpin_leavesTheHomeToTheBestMatch() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        await list.profile?.load()
+        await list.profile?.togglePin()
+        await list.profile?.togglePin()
+        #expect(list.profile?.uiModel.isPinned == false)
+        #expect(list.profile?.uiModel.notice == "Unpinned. Your Home shows your best match again.")
+        #expect(try await repository.pinnedFriend() == nil)
+    }
+
+    @Test func FRI_R10a_removingThePinnedFriend_unpinsThem() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        await list.profile?.load()
+        await list.profile?.togglePin()
+        list.profile?.askToRemove()
+        await list.profile?.confirmRemoval()
+        #expect(try await repository.pinnedFriend() == nil)
+    }
+
     // MARK: D4 · Remover
 
     @Test func D4_remove_takesTheRequestBack_withoutTellingThem() async throws {
@@ -502,6 +593,25 @@ struct FriendProfileTests {
         #expect(profile.uiModel.openedSavedTable?.recipes.map(\.title) == profile.uiModel.recipes?.map(\.title))
         profile.closeSavedTable()
         #expect(profile.uiModel.openedSavedTable == nil)
+    }
+
+    @Test func FRI_R15b_deletingAKeptTable_takesItAway_andClosesItsSheet() async throws {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        await list.load()
+        list.openFriend("marina")
+        let profile = try #require(list.profile)
+        await profile.setTable()
+        await profile.saveTable()
+        let saved = try await repository.savedTables()
+        profile.openSavedTable(saved[0].id)
+
+        await profile.deleteSavedTable()
+        #expect(try await repository.savedTables().isEmpty)
+        #expect(profile.uiModel.savedTables.isEmpty)
+        #expect(profile.uiModel.openedSavedTable == nil)
+        // It was the table shown: "Save for later" comes back.
+        #expect(!profile.uiModel.isTableSaved)
     }
 
     @Test func FRI_R15b_aTableSetAgain_isNotSavedYet() async throws {

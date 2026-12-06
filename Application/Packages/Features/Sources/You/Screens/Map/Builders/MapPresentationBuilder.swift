@@ -33,7 +33,8 @@ struct MapPresentationBuilder {
             },
             snapshots: recent,
             lastChange: recent.last.flatMap { lastChange(from: $0.deltas) },
-            narrative: reading.narrative
+            narrative: reading.narrative,
+            likedGrapes: LikedOrigins(entries: content.tasted, includeAllGrapes: true).grapes
         )
     }
 

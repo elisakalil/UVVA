@@ -32,8 +32,20 @@ final class WelcomeViewModel: WelcomeViewModelProtocol {
         do {
             guard let identity = try await signInUseCase.execute() else { return }
             coordinator?.signedIn(identity)
-            let account = await findAccountUseCase.execute(userID: identity.userID)
-            coordinator?.accountLookedUp(account)
+            let lookUp = await findAccountUseCase.execute(userID: identity.userID) { uiModel.isRestoring = true }
+            uiModel.isRestoring = false
+            switch lookUp {
+            case let .found(account):
+                coordinator?.accountLookedUp(account)
+            case .notFound:
+                coordinator?.accountLookedUp(nil)
+            case .unreachable:
+                uiModel.notice = uiModel.iCloudUnreachableText
+                coordinator?.accountLookUpFailed()
+            case .stillArriving:
+                uiModel.notice = uiModel.stillArrivingText
+                coordinator?.accountLookUpFailed()
+            }
         } catch {
             uiModel.notice = uiModel.signInError
         }

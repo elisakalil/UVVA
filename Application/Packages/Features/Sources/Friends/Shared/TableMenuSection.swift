@@ -19,6 +19,8 @@ struct TableMenuSection: View {
     var showsShares = true
     /// FRI-R15b: "Saved", across from the title, once the table was kept with "Save for later".
     var savedText: String?
+    /// FRI-R15b: a kept table shows a trash across from the title, which takes it away; nil shows none.
+    var onDelete: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -36,6 +38,7 @@ struct TableMenuSection: View {
                         .opacity(0.7)
                         .transition(.opacity)
                 }
+                if let onDelete { deleteButton(onDelete) }
             }
             .animation(.easeOut(duration: 0.25), value: savedText)
             if let intro {
@@ -51,6 +54,21 @@ struct TableMenuSection: View {
                 TableSharePills(resources: resources, canShare: canShare, onShare: onShare).padding(.top, 10)
             }
         }
+    }
+
+    /// A round outlined button with only the trash, in the line of the share pills.
+    private func deleteButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: "trash")
+                .font(.system(size: 14, weight: .regular))
+                .opacity(0.85)
+                .frame(width: 38, height: 38)
+                .overlay { Circle().strokeBorder(UVVAColor.creamFill.opacity(0.35), lineWidth: 0.5) }
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(resources.deleteDinnerText)
     }
 
     /// The menu: the guests in the brush lettering ("You & Marina"), the three courses and the footer. While the

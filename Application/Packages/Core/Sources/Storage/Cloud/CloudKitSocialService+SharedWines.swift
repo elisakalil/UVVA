@@ -9,9 +9,9 @@ import Foundation
 /// production with the other public types).
 extension CloudKitSocialService: WineSharingService {
     public func sendWine(_ wine: Wine, from userID: String, fromName: String, to friendID: String) async throws {
-        let id = CKRecord.ID(recordName: "\(userID)-\(friendID)-\(wine.id)")
-        // Sending again moves the wine to the top, and pushes again.
-        let record = try await existing(id) ?? CKRecord(recordType: RecordType.sharedWine, recordID: id)
+        let id = CKRecord.ID(recordName: SharedWineRecord.recordID(from: userID, to: friendID, wineID: wine.id))
+        guard try await existing(id) == nil else { return }
+        let record = CKRecord(recordType: RecordType.sharedWine, recordID: id)
         record["from"] = userID
         record["fromName"] = fromName
         record["to"] = friendID
@@ -19,7 +19,13 @@ extension CloudKitSocialService: WineSharingService {
         record["wineName"] = wine.name
         record["sentAt"] = Date()
         record["snapshot"] = (try? JSONEncoder().encode(SharedWineSnapshot(wine))).flatMap { String(data: $0, encoding: .utf8) }
-        _ = try await database.modifyRecords(saving: [record], deleting: [], savePolicy: .changedKeys)
+        do {
+            _ = try await database.save(record)
+        } catch let error as CKError where error.code == .serverRecordChanged {
+            // Another device may already have created this share.
+            guard let saved = try await existing(id), saved["from"] as? String == userID,
+                  saved["to"] as? String == friendID, saved["wineID"] as? String == wine.id else { throw error }
+        }
     }
 
     public func sharedWines(to userID: String) async throws -> [SharedWineRecord] {

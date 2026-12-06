@@ -9,4 +9,6 @@ struct FriendsSnapshot: Equatable, Sendable {
     var requested: Set<String> = []
     /// The first names of the accounts in `requested`, for the faded rows at the end of the list (FRI-R04b).
     var requestedNames: [String: String] = [:]
+    /// Their profile photos, by id; an account without one is left out.
+    var requestedPhotos: [String: Data] = [:]
 }

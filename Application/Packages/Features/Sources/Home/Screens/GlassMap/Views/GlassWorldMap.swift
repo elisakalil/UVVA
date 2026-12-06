@@ -40,8 +40,8 @@ struct GlassWorldMap: View {
     /// How far the drag had gone at its last step: the map moves by each step, so a pinch in the middle of a drag
     /// does not make it jump.
     @State private var lastDrag: CGSize?
-    /// The preview's land and wine, drawn once into an image, and what it was drawn for.
-    @State private var stillLand: (key: StillLandKey, image: UIImage)?
+    /// The preview's land and wine, drawn into images kept apart from this view, so a Home made again finds them.
+    private let stillLands = StillLandCache.shared
     /// The still image could not be drawn for this: the live drawing stays, and counts as ready.
     @State private var unrenderedKey: StillLandKey?
     @Environment(\.displayScale) private var displayScale
@@ -289,19 +289,28 @@ struct GlassWorldMap: View {
     /// The image is painted away from the main thread: the card waits under its grape curtain, whose frames come from
     /// the main thread, so painting the world there froze the curtain. Until the image is in, the last one stays (the
     /// card is under its curtain meanwhile); only if it cannot be painted do the canvases draw the land live.
+    ///
+    /// The images are kept in `StillLandCache`, not in the view: the map is painted again only when its places change
+    /// (a wine rated goes on the map), not each time the card is made.
     private func stillCoastline(frame: CGSize, content: CGSize) -> some View {
         let key = StillLandKey(frame: Self.settled(frame), zoom: drawnZoom, places: model.pins,
                                palette: palette, scale: displayScale)
-        let isReady = stillLand?.key == key || unrenderedKey == key
+        let image = stillLands.image(for: key)
+        let isReady = image != nil || unrenderedKey == key
         return Group {
             if unrenderedKey == key {
                 landDrawing(frame: frame, content: content, key: key)
-            } else if let stillLand {
-                Image(uiImage: stillLand.image)
+            } else if let shown = image ?? stillLands.latest(palette: palette) {
+                Image(uiImage: shown)
             }
         }
         .frame(width: frame.width, height: frame.height, alignment: .topLeading)
         .task(id: key) {
+            guard stillLands.image(for: key) == nil else { return }
+            // The card's first layout measures it a point narrower than the next: a moment's wait, and a frame that
+            // changes at once is painted once.
+            try? await Task.sleep(for: .milliseconds(100))
+            guard !Task.isCancelled else { return }
             var environment = EnvironmentValues()
             environment.colorScheme = colorScheme
             let painter = StillLandPainter(key: key, contentWidth: content.width,
@@ -310,11 +319,17 @@ struct GlassWorldMap: View {
                                            heat: key.palette.heat.resolve(in: environment))
             let image = await Task.detached(priority: .userInitiated) { painter.image() }.value
             guard !Task.isCancelled else { return }
-            if let image { stillLand = (key, image) } else { unrenderedKey = key }
+            if let image { stillLands.store(image, for: key) } else { unrenderedKey = key }
         }
         .onChange(of: isReady, initial: true) { _, ready in onStillReady(ready) }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+
+    /// The Home card's still image of this map is already painted: a card made again (a Home made anew) can start
+    /// without its curtain. Its frame and scale are checked when it lays out (`onStillReady`).
+    static func hasStillImage(of model: GlassMapUIModel, palette: GlassMapPalette) -> Bool {
+        StillLandCache.shared.hasImage(places: model.pins, palette: palette)
     }
 
     /// The land and wine of the preview at the map's size, with no land drawn around it.
@@ -674,6 +689,46 @@ private struct StillLandKey: Equatable, Sendable {
     var places: [GlassMapPin]
     var palette: GlassMapPalette
     var scale: CGFloat
+
+    /// The same map in a frame a point apart at most: too little to see, so its image serves.
+    func isClose(to other: StillLandKey) -> Bool {
+        zoom == other.zoom && places == other.places && palette == other.palette && scale == other.scale
+            && abs(frame.width - other.frame.width) <= 1 && abs(frame.height - other.frame.height) <= 1
+    }
+}
+
+/// The Home card's still images of the land and wine, kept apart from the view so a Home made again shows the map at
+/// once instead of painting it again under the curtain.
+///
+/// Two are kept, newest first: the one showing and the one before, which stays under the curtain while the map with a
+/// new place is painted. Each is the card's size at the screen's scale, about 1.5 MB.
+@MainActor @Observable
+private final class StillLandCache {
+    static let shared = StillLandCache()
+    static let limit = 2
+
+    private var entries: [(key: StillLandKey, image: UIImage)] = []
+
+    /// The image painted for this, or for the same map in a frame a point apart.
+    func image(for key: StillLandKey) -> UIImage? {
+        entries.first { $0.key == key }?.image ?? entries.first { $0.key.isClose(to: key) }?.image
+    }
+
+    /// An image is painted for these places, at whatever size: the map checks its frame and scale as it lays out.
+    func hasImage(places: [GlassMapPin], palette: GlassMapPalette) -> Bool {
+        entries.contains { $0.key.places == places && $0.key.palette == palette }
+    }
+
+    /// The last image painted in this palette, shown under the curtain while the next is painted.
+    func latest(palette: GlassMapPalette) -> UIImage? {
+        entries.first { $0.key.palette == palette }?.image
+    }
+
+    func store(_ image: UIImage, for key: StillLandKey) {
+        entries.removeAll { $0.key == key }
+        entries.insert((key, image), at: 0)
+        if entries.count > Self.limit { entries.removeLast(entries.count - Self.limit) }
+    }
 }
 
 /// The Home card's still image of the land and wine, painted with Core Graphics so it can be painted away from the

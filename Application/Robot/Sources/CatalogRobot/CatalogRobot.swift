@@ -49,6 +49,25 @@ public struct CatalogRobot: Sendable {
         self.log = log
     }
 
+    public func publishGrapeCatalog(_ data: Data) async throws {
+        typealias Grapes = CatalogSchema.Grapes
+        let catalog = try JSONDecoder().decode(GrapeCatalog.self, from: data)
+        let version = Self.hash(data)
+        guard !dryRun else {
+            log("Dry run: grape catalog validated (\(catalog.grapes.count) grapes)")
+            return
+        }
+        let current = try await cloud.lookup([Grapes.recordName], desiredKeys: [Grapes.version]).first
+        guard current?.fields[Grapes.version]?.string != version else { return }
+        let asset = try await cloud.uploadAsset(data, recordType: Grapes.type, recordName: Grapes.recordName,
+                                                field: Grapes.profiles)
+        try await cloud.replace(Grapes.type, [(Grapes.recordName, [
+            Grapes.version: .field(.string(version)),
+            Grapes.profiles: .field(asset)
+        ])])
+        log("Grape catalog published: \(catalog.grapes.count) grapes")
+    }
+
     private typealias Snapshot = CatalogSchema.Snapshot
     private typealias Fields = CatalogSchema.Contribution
 

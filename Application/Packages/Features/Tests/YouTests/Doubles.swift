@@ -15,8 +15,14 @@ final class ProfilesSpy: ProfileRepository {
     func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { profile }
     func save(_ profile: Profile) async throws {
         if failsSaving { throw URLError(.cannotWriteToFile) }
-        state.withLock { $0.profile = profile }
+        // As the store: the handle is left as it is (only `saveHandle` writes it).
+        state.withLock { state in
+            var saved = profile
+            saved.handle = state.profile?.handle
+            state.profile = saved
+        }
     }
+    func saveHandle(_ handle: String?) async throws { state.withLock { $0.profile?.handle = handle } }
     func markTourSeen(_ tour: String) async throws {}
     func deleteAccount() async throws { state.withLock { $0 = (nil, true) } }
 }
@@ -49,8 +55,20 @@ final class SocialSpy: SocialService {
     func friendRequests(from userID: String) async throws -> [FriendRequestRecord] { [] }
     func deleteFriendRequest(from: String, to: String) async throws {}
     func profiles(ids: [String]) async throws -> [String: PublicProfile] { [:] }
-    func publish(_ profile: PublicProfile) async throws { log.withLock { $0.append("publish map:\(profile.map != nil)") } }
+    func publish(_ profile: PublicProfile) async throws {
+        log.withLock { $0.append("publish map:\(profile.map != nil)") }
+        published.withLock { $0.append(profile) }
+    }
+    private let published = Mutex<[PublicProfile]>([])
+    var lastPublished: PublicProfile? { published.withLock { $0.last } }
     func removeContactKey(phone: String) async throws { log.withLock { $0.append("key-\(phone)") } }
+    let handles = HandleBook()
+    func claimHandle(_ handle: String, userID: String) async throws -> Bool { handles.claim(handle, userID: userID) }
+    func releaseHandle(_ handle: String, userID: String) async throws { handles.release(handle, userID: userID) }
+    func account(forHandle handle: String) async throws -> PublicProfile? { nil }
+    func removeHandles(of userID: String, releasedBefore date: Date) async throws {
+        handles.remove(of: userID, releasedBefore: date)
+    }
     func deleteAccount(userID: String, phone: String?) async throws {
         if failsDeleting { throw URLError(.notConnectedToInternet) }
         log.withLock { $0.append("delete \(userID)") }
@@ -110,6 +128,7 @@ struct CellarStub: CellarRepository {
 /// The tables kept with "Save for later" (FRI-R15b); nothing else of the friends is read on You.
 struct SavedTablesStub: FriendsRepository {
     var saved: [SavedTable] = []
+    var pinned: String?
     func friends() async throws -> [Friend] { [] }
     func replaceFriends(_ friends: [Friend]) async throws {}
     func declinedRequests() async throws -> Set<String> { [] }
@@ -118,9 +137,40 @@ struct SavedTablesStub: FriendsRepository {
     func dismissSuggestion(_ userID: String) async throws {}
     func lastTable() async throws -> [String]? { nil }
     func saveLastTable(_ friendIDs: [String]) async throws {}
+    func pinnedFriend() async throws -> String? { pinned }
+    func pinFriend(_ friendID: String?) async throws {}
     func invitedContacts() async throws -> [InvitedContact] { [] }
     func saveInvite(_ invite: InvitedContact) async throws {}
     func removeInvites(_ contactIDs: Set<String>) async throws {}
     func savedTables() async throws -> [SavedTable] { saved }
     func saveTable(_ table: SavedTable) async throws {}
+    func deleteTable(_ id: String) async throws {}
+}
+
+/// Handles in memory, as `CloudKitSocialService` keeps them: the first account to claim one holds it; one let go
+/// stays with its owner, unlisted, until removed.
+final class HandleBook: Sendable {
+    struct Entry: Equatable { var userID: String; var releasedAt: Date? }
+    let entries = Mutex<[String: Entry]>([:])
+
+    func claim(_ handle: String, userID: String) -> Bool {
+        entries.withLock { entries in
+            if let entry = entries[handle] {
+                guard entry.userID == userID else { return false }
+                entries[handle]?.releasedAt = nil
+                return true
+            }
+            entries[handle] = Entry(userID: userID)
+            return true
+        }
+    }
+    func release(_ handle: String, userID: String, at date: Date = .now) {
+        entries.withLock { if $0[handle]?.userID == userID, $0[handle]?.releasedAt == nil { $0[handle]?.releasedAt = date } }
+    }
+    func holder(of handle: String) -> String? {
+        entries.withLock { entry in entry[handle].flatMap { $0.releasedAt == nil ? $0.userID : nil } }
+    }
+    func remove(of userID: String, releasedBefore date: Date) {
+        entries.withLock { $0 = $0.filter { !($0.value.userID == userID && ($0.value.releasedAt.map { $0 < date } ?? false)) } }
+    }
 }

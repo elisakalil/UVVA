@@ -5,6 +5,8 @@ struct HomeContentModel: Sendable {
     var firstName: String
     var palateMap: PalateMap
     var friends: [Friend]
+    /// FRI-R10a: the friend pinned to the match card, in place of the closest one.
+    var pinnedFriendID: String?
     var courses: [CourseProgress]
     var lastRating: Rating?
     /// HOME-R24: the verdict of each wine rated since the Quiz.

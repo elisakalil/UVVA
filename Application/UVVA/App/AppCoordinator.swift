@@ -57,6 +57,7 @@ final class AppCoordinator {
     private let scheduler = LocalReminderScheduler()
     private let auth: any Authenticating
     private let cloud: any CloudAccountStatus
+    private let accountLookup: any AccountCloudLookup
     private let social: any SocialService
     private let catalogSync: CatalogSync
     private let logger = Logger(subsystem: "app.uvva", category: "app")
@@ -84,6 +85,7 @@ final class AppCoordinator {
 
         auth = AppleAuthProvider()
         cloud = ICloudAccountStatus()
+        accountLookup = CloudKitAccountLookup()
         social = stores.social
         catalogSync = stores.catalogSync
     }
@@ -129,7 +131,8 @@ final class AppCoordinator {
 
     private func openOnboarding() {
         onboarding = OnboardingFactory(auth: auth, profiles: profiles, maps: maps, social: social, cloud: cloud,
-                                         contacts: DeviceContacts(), friends: friendsStore).makeModule { [weak self] result in
+                                       accountLookup: accountLookup, contacts: DeviceContacts(),
+                                       friends: friendsStore).makeModule { [weak self] result in
             self?.finishOnboarding(result)
         }
         route = .onboarding
@@ -442,6 +445,7 @@ final class AppCoordinator {
         // The match of every wine, "A wine for each strong trait" and the map of tasted wines follow the new note: the
         // whole Home is read again, under the curtain of every card.
         Task { await home?.reload() }
+        Task { await friends?.cellarWineSaved(wineKey) }
         publishPublicProfile()
         sendContributions()
     }
@@ -469,7 +473,7 @@ final class AppCoordinator {
     private func openAddFriends() {
         guard let profile else { return }
         addFriends = OnboardingFactory(auth: auth, profiles: profiles, maps: maps, social: social, cloud: cloud,
-                                       contacts: DeviceContacts(), friends: friendsStore)
+                                       accountLookup: accountLookup, contacts: DeviceContacts(), friends: friendsStore)
             .makeAddFriends(profile: profile) { [weak self] in self?.closeAddFriends() }
     }
 
@@ -638,14 +642,16 @@ final class AppCoordinator {
 
     /// FRI-R01a: friends read the match against the public profile, so it follows every change to the map.
     private func publishPublicProfile() {
-        guard let profile else { return }
+        guard profile != nil else { return }
+        let profiles = profiles
         let maps = maps
         let cellar = cellar
         let sync = PublicProfileSync(social: social)
         let logger = logger
         Task.detached {
-            guard let map = try? await maps.currentMap() else { return }
-            // FRI-R11: friends see the grapes and regions of the wines rated Yes.
+            // As stored, not the copy read at launch: the name, the photo and the handle may have changed since.
+            guard let profile = try? await profiles.currentProfile(), let map = try? await maps.currentMap() else { return }
+            // FRI-R11d: friends see the grapes and regions of the wines rated Yes or Maybe.
             let liked = LikedOrigins(entries: (try? await cellar.entrySummaries()) ?? [])
             do {
                 try await sync.publish(profile, map: map, liked: liked)
@@ -658,13 +664,24 @@ final class AppCoordinator {
     /// FRI-R01a: at launch, the public profile is written again when it differs from the device: a change that did
     /// not publish, or a publish that failed offline. Without a network it waits for the next launch or change.
     private func republishIfStale() async {
-        guard let profile else { return }
+        guard profile != nil else { return }
+        let profiles = profiles
         let maps = maps
         let cellar = cellar
         let sync = PublicProfileSync(social: social)
+        let handles = HandleRegistry(social: social, profiles: profiles)
         let logger = logger
         await Task.detached(priority: .utility) {
-            guard let map = try? await maps.currentMap() else { return }
+            // YOU-R14b: an account without a handle reserves one from its name, before the profile is published.
+            // Offline, it waits for the next launch.
+            do {
+                try await handles.ensureHandle()
+            } catch {
+                logger.info("Handle not reserved: \(error.localizedDescription, privacy: .public)")
+            }
+            // The handles let go 30 days ago are freed for others, without holding the Splash.
+            Task.detached(priority: .background) { try? await handles.freeExpiredHandles() }
+            guard let profile = try? await profiles.currentProfile(), let map = try? await maps.currentMap() else { return }
             let liked = LikedOrigins(entries: (try? await cellar.entrySummaries()) ?? [])
             do {
                 if try await sync.publishIfStale(profile, map: map, liked: liked) {

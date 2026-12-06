@@ -15,7 +15,9 @@ struct QuickAddSection: View {
             FriendsSectionLabel(text: resources.quickAddText)
             switch state {
             case .askAccess:
-                message(resources.askAccessText, action: resources.allowContactsText, perform: onAskAccess)
+                // Only the title and the button: the iOS prompt says what the contacts are for.
+                FriendsPillButton(title: resources.allowContactsText, isSolid: false, action: onAskAccess)
+                    .padding(.top, 12)
             case .openSettings:
                 message(resources.deniedAccessText, action: resources.openSettingsText, perform: onOpenSettings)
             case .noSuggestions:

@@ -14,14 +14,13 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
         model.name = "Marina Alves"
         model.signature = "ACIDITY · FRUIT · BODY"
         model.compatibilityText = "82%"
-        model.mapTitle = "Marina Map"
         model.friendChart = [0.4, 0.6, 0.3, 0.3, 0.2, 0.2, 0.85, 0.75]
         model.userChart = [0.3, 0.5, 0.4, 0.3, 0.4, 0.1, 0.75, 0.65]
         model.strongAxes = [6, 7]
-        model.caption = "Bright and juicy, with acidity in front."
+        model.caption = "Strongest on floral and spice, quietest on oak."
         model.likedGrapesTitle = "Grapes Marina likes"
-        model.likedGrapes = ["Touriga Nacional", "Sangiovese", "Riesling"]
-        model.likedRegionsTitle = "Regions Marina likes"
+        model.likedGrapes = ["Touriga Nacional", "Sangiovese", "Riesling", "Alvarinho"]
+        model.likedRegionsTitle = "Marina likes wines from this region"
         model.likedRegions = ["Douro", "Chianti Classico", "Mosel"]
         model.matchTitle = "82% match with Marina Alves"
         model.matchCaption = "match with Marina Alves"
@@ -54,16 +53,22 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
                                steps: ["Salt the sardines for 10 minutes.", "Grill over high heat, 3 minutes a side."])
         ]
         model.isTableOpen = isTableOpen
+        model.canPin = true
         uiModel = model
     }
 
     func load() async {}
+    func togglePin() async {
+        uiModel.isPinned.toggle()
+        uiModel.notice = uiModel.isPinned ? "Marina Alves now stays pinned to the Home" : nil
+    }
     func selectTab(_ tab: FriendProfileTab) {}
     func setTable() async { uiModel.isTableOpen = true }
     func closeTable() { uiModel.isTableOpen = false }
     func saveTable() async { uiModel.isTableSaved = true }
     func openSavedTable(_ id: String) {}
     func closeSavedTable() {}
+    func deleteSavedTable() async {}
     func toggleCourse(_ course: TableCourse) {}
     func pickFood(_ food: DinnerPreferences.Food) {}
     func toggleInSeason() {}
@@ -74,6 +79,7 @@ final class MockFriendProfileViewModel: FriendProfileViewModelProtocol {
     func openWine(_ id: String) {}
     func openTableWine(_ id: String) {}
     func closeWine() {}
+    func loadWineSendStatus(_ wineID: String) async {}
     func sendWine() async {}
     func addWineToCellar() {}
     func wineDismissed() {}

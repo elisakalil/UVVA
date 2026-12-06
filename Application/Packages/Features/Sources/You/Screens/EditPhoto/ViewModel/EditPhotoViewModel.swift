@@ -57,7 +57,7 @@ public final class EditPhotoViewModel: EditPhotoViewModelProtocol {
         uiModel.notice = nil
         defer { uiModel.isSaving = false }
         do {
-            onProfileSaved(try await savePhotoUseCase.execute(photo, profile: profile))
+            onProfileSaved(try await savePhotoUseCase.execute(photo, profile: profile, map: readModel().map))
             return true
         } catch {
             uiModel.notice = uiModel.yourChangesCouldNotBeText

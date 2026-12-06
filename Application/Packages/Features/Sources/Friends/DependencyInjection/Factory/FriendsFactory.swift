@@ -59,6 +59,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
         let lastTable = LastTableUseCase(friends: friends)
         let savedTables = SavedTablesUseCase(friends: friends)
         let remove = RemoveFriendUseCase(social: social, friends: friends)
+        let pinnedFriend = PinnedFriendUseCase(friends: friends)
         return FriendsViewModel(
             loadUser: LoadUserUseCase(profiles: profiles, maps: maps),
             refreshFriends: RefreshFriendsUseCase(social: social, friends: friends),
@@ -73,11 +74,14 @@ public struct FriendsFactory: FriendsFactoryProtocol {
             cellarWines: cellarWines,
             pendingInvites: PendingInvitesUseCase(friends: friends, social: social, homeCountry: homeCountry),
             savedTables: savedTables,
+            findByHandle: FindByHandleUseCase(social: social),
             makeProfile: { friend, user, setsTable, owner in
                 FriendProfileViewModel(friend: friend, user: user, setsTable: setsTable, buildTable: buildTable,
                                        explainer: explainer, savedTables: savedTables,
                                        lastTable: lastTable, removeFriend: remove, shareWine: shareWine,
                                        makeWineScan: makeWineScan, cellarWines: cellarWines,
+                                       // FRI-R10a: the Home's match card follows the pin.
+                                       pinnedFriend: pinnedFriend, onPinChange: onFriendsChange,
                                        onAddToCellar: onAddToCellar,
                                        onRemoved: { [weak owner] id in owner?.friendRemoved(id) },
                                        onClose: { [weak owner] in owner?.closeFriend() })

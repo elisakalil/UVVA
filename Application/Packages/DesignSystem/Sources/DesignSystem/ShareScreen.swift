@@ -12,6 +12,8 @@ public struct ShareScreen<Card: View>: View {
     var card: (ShareFormat) -> Card
     /// What "Save image" keeps, when it is not the Story picture (the shopping guide of a table, FRI-R21).
     var savedCard: (() -> AnyView)?
+    /// Replaces the photo ground: the certificate sits on the lessons' burgundy page.
+    var background: (() -> AnyView)?
     var dismissAfterAction: Bool
     var showsMessage: Bool
     var isCertificate: Bool
@@ -24,10 +26,11 @@ public struct ShareScreen<Card: View>: View {
     /// `format` is the shape the screen opens on: a table's WhatsApp pill opens it on WhatsApp (FRI-R21).
     public init(title: String, message: String, format: ShareFormat = .story, showsMessage: Bool = false,
                 isCertificate: Bool = false, dismissAfterAction: Bool = true,
-                savedCard: (() -> AnyView)? = nil, @ViewBuilder card: @escaping (ShareFormat) -> Card,
+                savedCard: (() -> AnyView)? = nil, background: (() -> AnyView)? = nil, @ViewBuilder card: @escaping (ShareFormat) -> Card,
                 onFinish: @escaping () -> Void) {
         _format = State(initialValue: format)
         self.savedCard = savedCard
+        self.background = background
         self.isCertificate = isCertificate
         self.dismissAfterAction = dismissAfterAction
         self.showsMessage = showsMessage
@@ -39,11 +42,15 @@ public struct ShareScreen<Card: View>: View {
 
     public var body: some View {
         ZStack {
-            PageBackground(photoOpacity: 0.5, blur: 7)
-            LinearGradient(colors: [Color(hex: 0x181E12).opacity(0.55), Color(hex: 0x181E12).opacity(0.82)],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-            if isCertificate { CertificateBackground(dimmed: true).ignoresSafeArea() }
+            if let background {
+                background()
+            } else {
+                PageBackground(photoOpacity: 0.5, blur: 7)
+                LinearGradient(colors: [Color(hex: 0x181E12).opacity(0.55), Color(hex: 0x181E12).opacity(0.82)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                if isCertificate { CertificateBackground(dimmed: true).ignoresSafeArea() }
+            }
             VStack(spacing: 0) {
                 Text(title.uppercased())
                     .overlay(alignment: .leading) {

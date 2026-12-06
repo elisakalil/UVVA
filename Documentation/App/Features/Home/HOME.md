@@ -189,6 +189,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - Dados 0 amigos, então aparece `.friends(.invite)`.
 - Dado 1 amigo, Marina, com 82% de compatibilidade, então aparece `.friends(.match)` com "82% match with Marina".
 - Dados 2 amigos, então aparece `.friends(.setTable)`.
+- Dado um amigo fixado (FRI-R10a), então o match é com ele, mesmo que outro amigo tenha mais compatibilidade; sem amigo fixado, ou se ele já não é amigo, o match é com o amigo de maior compatibilidade.
 - Dados 0 amigos, quando o usuário toca no card, então abre a folha de convite com o link `uvva.app/invite/[id do usuário]`.
 
 ### 4.4 Continuar lição

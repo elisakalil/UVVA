@@ -22,6 +22,12 @@ struct OnboardingFlow: Equatable, Sendable {
         step = exists ? .done : .name
     }
 
+    /// ONB-R27b: iCloud could not say whether the account exists, or its data did not arrive. Back to the Welcome.
+    mutating func lookUpFailed() {
+        guard step == .lookingUpAccount else { return }
+        step = .welcome
+    }
+
     /// Name → Phone → (session starts) → Find friends.
     mutating func next() {
         switch step {

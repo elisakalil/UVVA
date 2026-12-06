@@ -12,7 +12,7 @@ public enum PersonalStore {
                                                               CertificateEntity.self, FriendEntity.self, DeclinedRequestEntity.self,
                                                               DismissedSuggestionEntity.self, LastTableEntity.self, ReadNotificationEntity.self,
                                                               InvitedContactEntity.self,
-                                                              SavedTableEntity.self]
+                                                              SavedTableEntity.self, PinnedFriendEntity.self]
 
     /// `Application Support/Personal/Personal.store`.
     public static var defaultURL: URL {

@@ -20,7 +20,7 @@ struct FriendWinePresentationBuilder {
 
     /// Where the wine is, and so what its foot does.
     enum Sending: Equatable {
-        case idle, sending, sent, failed
+        case checking, idle, sending, sent, failed
     }
 
     var wine: Wine
@@ -113,9 +113,9 @@ struct FriendWinePresentationBuilder {
         switch reader {
         case .you: return .addToCellar(isInCellar: isInCellar)
         case let .friend(name, _), let .both(name, _, _):
-            return send(to: resources.sendTo(name), sent: resources.sentTo(name))
+            return send(to: resources.sendTo(name))
         case .table:
-            return send(to: resources.sendToTableText, sent: resources.sentToTableText)
+            return send(to: resources.sendToTableText)
         }
     }
 
@@ -127,11 +127,10 @@ struct FriendWinePresentationBuilder {
         }
     }
 
-    private func send(to sendTitle: String, sent sentTitle: String) -> FriendWineUIModel.Footer {
+    private func send(to sendTitle: String) -> FriendWineUIModel.Footer {
         switch sending {
         case .idle: .send(title: sendTitle, isEnabled: true, failed: nil)
-        case .sending: .send(title: resources.sendingText, isEnabled: false, failed: nil)
-        case .sent: .send(title: sentTitle, isEnabled: false, failed: nil)
+        case .checking, .sending, .sent: .hidden
         case .failed: .send(title: sendTitle, isEnabled: true, failed: resources.sendFailedText)
         }
     }

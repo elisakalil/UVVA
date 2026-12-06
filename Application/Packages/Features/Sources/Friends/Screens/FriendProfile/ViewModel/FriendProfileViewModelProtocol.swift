@@ -14,11 +14,15 @@ public protocol FriendProfileViewModelProtocol: ObservableObject, Identifiable {
     func saveTable() async
     func openSavedTable(_ id: String)
     func closeSavedTable()
+    /// FRI-R15b: the trash beside the title of a kept table takes it away from "Saved dinners" and closes its sheet.
+    func deleteSavedTable() async
     /// FRI-R13a: the choices of the perfect dinner.
     func toggleCourse(_ course: TableCourse)
     func pickFood(_ food: DinnerPreferences.Food)
     func toggleInSeason()
     func pickTime(_ time: DinnerPreferences.Time)
+    /// FRI-R10a: the pin beside `+` pins the friend to the Home's match card, in place of any other, or unpins them.
+    func togglePin() async
     func askToRemove()
     func cancelRemoval()
     func confirmRemoval() async
@@ -28,6 +32,7 @@ public protocol FriendProfileViewModelProtocol: ObservableObject, Identifiable {
     func openTableWine(_ id: String)
     func closeWine()
     /// FRI-R11b: "Send to [name]" sends the open wine to the friend, who is told by a push.
+    func loadWineSendStatus(_ wineID: String) async
     func sendWine() async
     /// "Add to cellar" on a wine for the two: Friend Wine closes, and once it is gone the Cellar's new note opens.
     func addWineToCellar()

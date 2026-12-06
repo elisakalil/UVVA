@@ -6,7 +6,9 @@ import Foundation
 public struct FriendWineUIModel: Identifiable {
     /// What the button at the foot does.
     enum Footer: Equatable {
-        /// FRI-R11b: "Send to Marina", "Sending…", "Sent to Marina"; `failed` says so over it.
+        /// The send button is absent while checking, during sending and after success.
+        case hidden
+        /// FRI-R11b: "Send to Marina"; `failed` says if a previous attempt failed.
         case send(title: String, isEnabled: Bool, failed: String?)
         /// FRI-R11c: a wine received, kept with "Add to cellar" ("In your cellar" once there).
         case addToCellar(isInCellar: Bool)

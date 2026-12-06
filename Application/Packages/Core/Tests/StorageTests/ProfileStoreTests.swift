@@ -33,6 +33,19 @@ struct ProfileStoreTests {
 
     // MARK: ONB-R27 · Conta existente
 
+    /// YOU-R14b: a copy of the profile read before the handle was reserved, saved later, does not take it away.
+    @Test func handle_isOnlyWrittenBySaveHandle() async throws {
+        try await store.save(profile)
+        try await store.saveHandle("elisa")
+        var stale = profile
+        stale.firstName = "Elisa K"
+        try await store.save(stale)
+        #expect(try await store.currentProfile()?.handle == "elisa")
+        #expect(try await store.currentProfile()?.firstName == "Elisa K")
+        try await store.saveHandle(nil)
+        #expect(try await store.currentProfile()?.handle == nil)
+    }
+
     @Test func ONB_R27_findsTheProfileOfTheSignedInAccount() async throws {
         try await store.save(profile)
         #expect(try await store.profile(authUserID: "apple-1", waitingUpTo: .zero) == profile)

@@ -52,6 +52,7 @@ final class MockGroupTableViewModel: GroupTableViewModelProtocol {
     func pickTime(_ time: DinnerPreferences.Time) {}
     func openTableWine(_ id: String) {}
     func closeWine() {}
+    func loadWineSendStatus(_ wineID: String) async {}
     func sendWine() async {}
     func addWineToCellar() {}
     func wineDismissed() {}

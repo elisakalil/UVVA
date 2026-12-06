@@ -153,8 +153,12 @@ struct DotsRefreshable: ViewModifier {
     func body(content: Content) -> some View {
         content
             .contentMargins(.top, margin, for: .scrollContent)
+            // A glass backdrop on the scroll view keeps its panes on the content, which the margin moves down.
+            .environment(\.refreshTopMargin, margin)
+            // Only a pull past the top matters: further down every offset reads as the resting one, so scrolling the
+            // page reports nothing and redraws nothing.
             .onScrollGeometryChange(for: ScrollTop.self) {
-                ScrollTop(offset: $0.contentOffset.y, inset: $0.contentInsets.top)
+                ScrollTop(offset: min($0.contentOffset.y, -$0.contentInsets.top), inset: $0.contentInsets.top)
             } action: { _, top in
                 scroll = top
                 if !isRefreshing { restInset = top.inset }

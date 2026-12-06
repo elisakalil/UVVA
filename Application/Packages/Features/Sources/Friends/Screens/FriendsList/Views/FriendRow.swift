@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// A friend (FRI-R04): who, their palate in a line, the compatibility and the way into their profile.
+/// A friend (FRI-R04): who, their @handle under the name, the compatibility and the way into their profile.
 /// While choosing who comes (FRI-R18), a circle on the left takes the place of the compatibility and the chevron.
 struct FriendRow: View {
     var row: FriendRowUIModel
@@ -18,7 +18,16 @@ struct FriendRow: View {
                     .animation(.easeOut(duration: 0.18), value: isSelected)
                     .transition(.move(edge: .leading).combined(with: .opacity))
             }
-            FriendsPersonLabel(name: row.name, signature: row.signature)
+            HStack(spacing: 14) {
+                FriendsAvatar(photo: row.photo, size: 38)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(row.name).font(UVVAFont.sans(15)).opacity(0.94).lineLimit(1)
+                    if let handle = row.handleText {
+                        Text(handle).font(UVVAFont.sans(12)).opacity(0.5).lineLimit(1)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             if isSelected == nil {
                 Text(row.compatibilityText)
                     .font(UVVAFont.sans(9))

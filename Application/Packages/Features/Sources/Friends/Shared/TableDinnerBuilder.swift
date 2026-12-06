@@ -32,6 +32,18 @@ struct TableDinnerBuilder {
                            axisText: resources.wineAxis(axis, score: wine.profile[axis]))
     }
 
+    func togetherWines(_ bottles: [TableBottle], maps: [PalateMap]) -> [WineCardRowUIModel] {
+        let palate = TableMatch.crossed(maps)
+        let strings = FriendWineResourcesUIModel()
+        let caption = strings.matchCaption(maps.count == 2 ? strings.yourTwoMapsText : strings.yourMaps(maps.count))
+        return bottles.map { bottle in
+            var row = wineRow(bottle.wine, axis: bottle.axis)
+            let percent = Similarity.percent(bottle.wine.profile, palate)
+            row.match = .init(percent: percent, accessibilityLabel: "\(percent)% \(caption)")
+            return row
+        }
+    }
+
     /// FRI-R15a: a course of the table and how to make its dish, as the Home writes a recipe (HOME-R09).
     func recipe(_ bottle: TableBottle) -> TableRecipeUIModel {
         let dish = Pairing.dish(from: bottle.recipe)

@@ -106,6 +106,18 @@ struct HomeCardsBuilderTests {
                                                                        .hasFriends(count: 2)])
     }
 
+    @Test func FRI_R10a_pinnedFriend_takesTheMatchCard_overTheClosest() {
+        let map = PalateMap([.acidity: 7, .fruit: 6])
+        let far = Friend(id: "a", name: "A", map: PalateMap([.acidity: 1, .fruit: 1]), addedAt: .now)
+        let close = Friend(id: "b", name: "B", map: map, addedAt: .now)
+        let farMatch = TableMatch.compatibility(map, far.map)
+        #expect(builder.friendsCardStates([far, close], map: map, pinned: "a")
+            == [.hasMatch(friendID: "a", name: "A", compatibility: farMatch), .hasFriends(count: 2)])
+        // A pin left by someone no longer a friend: the closest friend again.
+        #expect(builder.friendsCardStates([far, close], map: map, pinned: "gone").first
+            == .hasMatch(friendID: "b", name: "B", compatibility: 100))
+    }
+
     @Test func HOME_R11_matchAndTable_shareARow() {
         #expect(HomeCardModel.friends(.hasMatch(friendID: "b", name: "B", compatibility: 90)).isHalfWidth)
         #expect(HomeCardModel.friends(.hasFriends(count: 2)).isHalfWidth)

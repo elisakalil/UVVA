@@ -6,4 +6,6 @@ protocol SavedTablesUseCaseProtocol {
     func load() async -> [SavedTable]
     /// False when the table could not be kept.
     func save(_ table: SavedTable) async -> Bool
+    /// False when the table could not be taken away.
+    func delete(_ id: String) async -> Bool
 }

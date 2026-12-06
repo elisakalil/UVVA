@@ -5,4 +5,5 @@ struct QuickAddRowUIModel: Identifiable, Equatable {
     var id: String
     var name: String
     var signature: String
+    var photo: Data?
 }

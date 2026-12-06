@@ -58,6 +58,10 @@ public struct YouFactory: YouFactoryProtocol {
             deleteAccountUseCase: DeleteAccountUseCase(social: social, profiles: profiles, scheduler: scheduler),
             editName: EditNameViewModel(readModel: readModel, onProfileSaved: onProfileSaved,
                                          saveNameUseCase: SaveNameUseCase(saveProfile: saveProfile)),
+            editHandle: EditHandleViewModel(readModel: readModel, onProfileSaved: onProfileSaved,
+                                             saveHandleUseCase: SaveHandleUseCase(
+                                                registry: HandleRegistry(social: social, profiles: profiles),
+                                                profiles: profiles, saveProfile: saveProfile)),
             editPhone: EditPhoneViewModel(readModel: readModel, onProfileSaved: onProfileSaved,
                                            savePhoneUseCase: SavePhoneUseCase(saveProfile: saveProfile, social: social)),
             editPhoto: EditPhotoViewModel(readModel: readModel, onProfileSaved: onProfileSaved,

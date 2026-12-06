@@ -26,8 +26,14 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     /// In the order they were picked.
     private var selected: [String] = [] { didSet { refresh() } }
     private var query = "" { didSet { refresh() } }
+    /// FRI-R07c: the handle lookup under way, replaced by each new letter.
+    private var handleTask: Task<Void, Never>?
+    /// FRI-R07: the contacts lookup under way, beside the rest of the tab, replaced by each new one.
+    private var suggestionsTask: Task<Void, Never>?
+    /// How long the search waits for the typing to stop before it asks the public database.
+    static let handleSearchDelay = Duration.milliseconds(450)
     private var lastRefresh: Date?
-    /// FRI-R11c: the wine received open full screen, the wines the Cellar held when it opened, and the one handed to
+    /// FRI-R11c: the wine received open in its sheet, the wines the Cellar held when it opened, and the one handed to
     /// the new note once it is gone.
     private var openedReceived: ReceivedWine? { didSet { refresh() } }
     private var cellarWineKeys: Set<String> = []
@@ -50,6 +56,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private let cellarWines: any CellarWinesUseCaseProtocol
     private let pendingInvites: (any PendingInvitesUseCaseProtocol)?
     private let savedTables: (any SavedTablesUseCaseProtocol)?
+    private let findByHandle: (any FindByHandleUseCaseProtocol)?
     /// The friend, the user, and whether the profile opens with the table set (HOME-R11).
     private let makeProfile: (Friend, FriendsUser, _ setsTable: Bool, _ owner: FriendsViewModel) -> FriendProfileViewModel
     private let makeGroupTable: ([Friend], FriendsUser, _ owner: FriendsViewModel) -> GroupTableViewModel
@@ -76,6 +83,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
          cellarWines: any CellarWinesUseCaseProtocol = CellarWinesUseCase(cellar: nil),
          pendingInvites: (any PendingInvitesUseCaseProtocol)? = nil,
          savedTables: (any SavedTablesUseCaseProtocol)? = nil,
+         findByHandle: (any FindByHandleUseCaseProtocol)? = nil,
          makeProfile: @escaping (Friend, FriendsUser, Bool, FriendsViewModel) -> FriendProfileViewModel,
          makeGroupTable: @escaping ([Friend], FriendsUser, FriendsViewModel) -> GroupTableViewModel,
          toastDuration: Duration = .seconds(3), now: @escaping () -> Date = Date.init,
@@ -95,6 +103,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         self.cellarWines = cellarWines
         self.pendingInvites = pendingInvites
         self.savedTables = savedTables
+        self.findByHandle = findByHandle
         self.onAddToCellar = onAddToCellar
         self.onHasFriends = onHasFriends
         self.onBackToHome = onBackToHome
@@ -134,7 +143,13 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         }
         content.contactsAccess = contacts.current()
 
-        if !force, let lastRefresh, now().timeIntervalSince(lastRefresh) < Self.refreshInterval { return }
+        if !force, let lastRefresh, now().timeIntervalSince(lastRefresh) < Self.refreshInterval {
+            // Access given in the Settings since the last read: the contacts are looked up now, not at the next one.
+            if content.contactsAccess == .granted, !content.hasLookedUpContacts, suggestionsTask == nil {
+                lookUpSuggestions()
+            }
+            return
+        }
         lastRefresh = now()
         let before = Set(content.snapshot.friends.map(\.id))
         do {
@@ -143,8 +158,11 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
             logger.error("Friends did not refresh: \(error.localizedDescription, privacy: .public)")
         }
         content.isLoading = false
-        await findSuggestions()
-        content.received = await shareWine.received(userID: user.id)
+        // Reading the address book and asking the public database takes a while: the tab shows without waiting.
+        let suggestions = lookUpSuggestions()
+        let received = await shareWine.received(userID: user.id)
+        cellarWineKeys.formUnion(await cellarWines.wineKeys())
+        content.received = received.filter { isVisibleInReceivedCarousel($0) }
         content.invites = await pendingInvites?.execute() ?? []
         content.isReady = true
         if Set(content.snapshot.friends.map(\.id)) != before { onFriendsChange() }
@@ -152,21 +170,32 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
             toldHasFriends = true
             onHasFriends()
         }
+        await suggestions.value
+    }
+
+    public func cellarWineSaved(_ wineID: String) async {
+        cellarWineKeys.insert(wineID)
+        content.received.removeAll { $0.wine.id == wineID }
+        async let profileUpdate: Void = profile?.cellarWineSaved(wineID) ?? ()
+        async let tableUpdate: Void = groupTable?.cellarWineSaved(wineID) ?? ()
+        _ = await (profileUpdate, tableUpdate)
     }
 
     // MARK: FRI-R11c · Sent to you
 
     public func openReceived(_ id: String) async {
+        cellarWineKeys.formUnion(await cellarWines.wineKeys())
         let fetched: ReceivedWine?
         if let known = content.received.first(where: { $0.id == id }) {
             fetched = known
         } else {
             // From a push, before the tab read it.
             fetched = await shareWine.received(id: id)
-            if let fetched { content.received.insert(fetched, at: 0) }
+            if let fetched, isVisibleInReceivedCarousel(fetched) {
+                content.received.insert(fetched, at: 0)
+            }
         }
         guard let fetched else { return }
-        cellarWineKeys = await cellarWines.wineKeys()
         // From a push, over whatever was open: it closes first, so the wine can open over the tab.
         if profile != nil || groupTable != nil || isInviting {
             profile = nil
@@ -175,6 +204,28 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
             try? await Task.sleep(for: .milliseconds(600))
         }
         openedReceived = fetched
+    }
+
+    public func dismissReceived(_ id: String) {
+        guard let wine = content.received.first(where: { $0.id == id }) else { return }
+        UserDefaults.standard.set(wine.sentAt, forKey: receivedDismissalKey(wine))
+        content.received.removeAll { $0.id == id }
+    }
+
+    private func isVisibleInReceivedCarousel(_ wine: ReceivedWine) -> Bool {
+        !cellarWineKeys.contains(wine.wine.id) && !isReceivedDismissed(wine)
+    }
+
+    private func isReceivedDismissed(_ wine: ReceivedWine) -> Bool {
+        guard let dismissed = UserDefaults.standard.object(forKey: receivedDismissalKey(wine)) as? Date else {
+            return false
+        }
+        return wine.sentAt <= dismissed
+    }
+
+    // The shared record ID includes the recipient and is reused when the wine is sent again.
+    private func receivedDismissalKey(_ wine: ReceivedWine) -> String {
+        "friends.dismissedReceivedWine." + wine.id
     }
 
     public func closeReceived() { openedReceived = nil }
@@ -201,10 +252,27 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
 
     /// Quick add leaves out friends and whoever already asked the user. Those the user asked are kept for their
     /// contact name at the end of the list (FRI-R04b), out of the strip.
+    /// FRI-R07: Quick add looks the contacts up on its own, so nothing on the tab waits for it.
+    @discardableResult
+    private func lookUpSuggestions() -> Task<Void, Never> {
+        suggestionsTask?.cancel()
+        let task = Task {
+            await findSuggestions()
+            if !Task.isCancelled { suggestionsTask = nil }
+        }
+        suggestionsTask = task
+        return task
+    }
+
     private func findSuggestions() async {
         guard let user = content.user else { return }
         let excluding = Set(content.snapshot.friends.map(\.id)).union(content.snapshot.incoming.map(\.id))
-        content.suggestions = await findQuickAdd.execute(userID: user.id, excluding: excluding)
+        let withAccess = content.contactsAccess == .granted
+        let found = await findQuickAdd.execute(userID: user.id, excluding: excluding)
+        // A newer lookup took over: its answer is the one that shows.
+        guard !Task.isCancelled else { return }
+        content.suggestions = found
+        if withAccess { content.hasLookedUpContacts = true }
     }
 
     // MARK: FRI-R08a · Pedidos recebidos
@@ -214,7 +282,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         guard let user = content.user, let request = content.snapshot.incoming.first(where: { $0.id == id }) else { return }
         let before = content.snapshot
         content.snapshot.incoming.removeAll { $0.id == id }
-        content.snapshot.friends.append(Friend(id: request.id, name: request.name, map: request.map, addedAt: now()))
+        content.snapshot.friends.append(Friend(id: request.id, name: request.name, map: request.map, addedAt: now(),
+                                               photo: request.photo, handle: request.handle))
         do {
             try await sendRequest.execute(from: user.id, to: id)
             showNewFriend(request.name)
@@ -240,6 +309,11 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     public func add(_ id: String) async {
         guard let user = content.user, !content.snapshot.requested.contains(id) else { return }
         content.snapshot.requested.insert(id)
+        // FRI-R07c: someone found by their handle waits, faded, at the end of the list, by the name they go by.
+        if case let .found(match) = content.handleSearch, match.id == id {
+            content.snapshot.requestedNames[id] = match.name
+            content.snapshot.requestedPhotos[id] = match.photo
+        }
         do {
             try await sendRequest.execute(from: user.id, to: id)
         } catch {
@@ -271,15 +345,15 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     /// FRI-R07a: asks again; with access given, the suggestions come in.
     public func askForContacts() async {
         content.contactsAccess = await contacts.request()
-        await findSuggestions()
+        await lookUpSuggestions().value
     }
 
     /// FRI-R06 "Invite friends": asks for the contacts first if iOS never did, then opens the contacts
-    /// list. Refused, nothing opens: the tab offers the Settings instead.
+    /// list at once, while Quick add fills in behind it. Refused, nothing opens: the tab offers the Settings instead.
     public func addFriends() async {
         if content.contactsAccess == .notDetermined {
             content.contactsAccess = await contacts.request()
-            await findSuggestions()
+            lookUpSuggestions()
         }
         guard content.contactsAccess == .granted else { return }
         onAddFriends()
@@ -352,6 +426,28 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
 
     public func updateQuery(_ query: String) {
         self.query = query
+        searchHandle(in: query)
+    }
+
+    /// FRI-R07c: typed with the `@`, the handle is looked up in the public database once the typing stops; only a
+    /// whole valid handle is asked about.
+    private func searchHandle(in query: String) {
+        handleTask?.cancel()
+        let trimmed = query.trimmingCharacters(in: .whitespaces)
+        let handle = Handle.normalized(trimmed)
+        guard trimmed.hasPrefix("@"), Handle.isValid(handle), let findByHandle, let user = content.user else {
+            content.handleSearch = .none
+            return
+        }
+        if case let .found(match) = content.handleSearch, match.handle == handle { return }
+        content.handleSearch = .searching(handle)
+        handleTask = Task { [weak self] in
+            try? await Task.sleep(for: Self.handleSearchDelay)
+            guard !Task.isCancelled else { return }
+            let match = try? await findByHandle.execute(handle, userID: user.id)
+            guard !Task.isCancelled, let self else { return }
+            self.content.handleSearch = match.map(HandleSearch.found) ?? .notFound(handle)
+        }
     }
 
     // MARK: FRI-R18 · Mesa de grupo
@@ -431,6 +527,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         model.friends = search.rows
         model.closestText = search.isApproximate
             ? uiModel.resources.closest(query.trimmingCharacters(in: .whitespaces)) : nil
+        model.handleResult = builder.handleResult
+        model.handleSearchText = builder.handleSearchText
         model.pending = builder.pending
         model.query = query
         model.isSearching = !query.trimmingCharacters(in: .whitespaces).isEmpty

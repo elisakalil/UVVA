@@ -28,6 +28,7 @@ on:
       - "Application/Data/UVVAWines.json"
       - "Application/Data/Localizations/pt-BR/catalog.json"
       - "Application/Robot/**"
+      - "Application/Packages/Core/Sources/CoreUI/Resources/GrapeCatalog.json"
       - ".github/workflows/catalog-robot.yml"
       - "Application/Packages/Core/Sources/Core/**"
       - "Application/Packages/Core/Sources/Match/**"
@@ -73,6 +74,7 @@ jobs:
           PRODUCTION_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
           PRODUCTION_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRODUCTION_PRIVATE_KEY }}
           CATALOG_SEED: ${{ runner.temp }}/seed.json
+          GRAPE_CATALOG: ${{ github.workspace }}/Application/Packages/Core/Sources/CoreUI/Resources/GrapeCatalog.json
           DEVELOPMENT_TRANSLATION_KEY: ${{ secrets.CATALOG_TRANSLATION_API_KEY }}
           ENABLE_CATALOG_PT_BR_PILOT: ${{ vars.ENABLE_CATALOG_PT_BR_PILOT }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}

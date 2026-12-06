@@ -8,25 +8,28 @@ public struct OnboardingFactory: OnboardingFactoryProtocol {
     private let maps: any PalateMapRepository
     private let social: any SocialService
     private let cloud: any CloudAccountStatus
+    private let accountLookup: any AccountCloudLookup
     private let contacts: any ContactsProviding
     /// Where the invites sent from Contacts are kept (FRI-R04b).
     private let friends: (any FriendsRepository)?
     private let homeCountry: PhoneCountry
-    private let lookUpTimeout: Duration
+    /// ONB-R27b: how long the data of an account found in iCloud may take to reach the phone.
+    private let restoreTimeout: Duration
 
     public init(auth: any Authenticating, profiles: any ProfileRepository, maps: any PalateMapRepository,
-                social: any SocialService, cloud: any CloudAccountStatus, contacts: any ContactsProviding,
-                friends: (any FriendsRepository)? = nil,
-                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), lookUpTimeout: Duration = .seconds(4)) {
+                social: any SocialService, cloud: any CloudAccountStatus, accountLookup: any AccountCloudLookup,
+                contacts: any ContactsProviding, friends: (any FriendsRepository)? = nil,
+                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), restoreTimeout: Duration = .seconds(180)) {
         self.auth = auth
         self.profiles = profiles
         self.maps = maps
         self.social = social
         self.cloud = cloud
+        self.accountLookup = accountLookup
         self.contacts = contacts
         self.friends = friends
         self.homeCountry = homeCountry
-        self.lookUpTimeout = lookUpTimeout
+        self.restoreTimeout = restoreTimeout
     }
 
     public func makeModule(onFinish: @escaping (OnboardingResult) -> Void) -> OnboardingModule {
@@ -65,7 +68,8 @@ public struct OnboardingFactory: OnboardingFactoryProtocol {
     private func makeWelcome(_ coordinator: OnboardingCoordinator) -> WelcomeViewModel {
         WelcomeViewModel(cloud: cloud, signInUseCase: SignInUseCase(auth: auth),
                          findAccountUseCase: FindExistingAccountUseCase(profiles: profiles, maps: maps,
-                                                                      timeout: lookUpTimeout),
+                                                                      cloud: accountLookup,
+                                                                      restoreTimeout: restoreTimeout),
                          coordinator: coordinator)
     }
 

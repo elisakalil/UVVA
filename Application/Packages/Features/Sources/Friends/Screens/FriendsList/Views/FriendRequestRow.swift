@@ -10,7 +10,7 @@ struct FriendRequestRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            FriendsPersonLabel(name: row.name, signature: row.signature)
+            FriendsPersonLabel(name: row.name, signature: row.signature, photo: row.photo, handle: row.handleText)
             HStack(spacing: 8) {
                 FriendsPillButton(title: resources.acceptText, isSolid: true, action: onAccept)
                 FriendsPillButton(title: resources.declineText, isSolid: false, action: onDecline)

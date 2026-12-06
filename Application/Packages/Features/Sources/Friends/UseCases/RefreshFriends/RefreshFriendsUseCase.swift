@@ -30,16 +30,20 @@ struct RefreshFriendsUseCase: RefreshFriendsUseCaseProtocol {
         // FRI-R01: every friend has a map. A profile without one (gone, or the map made private, N5) is left out.
         let list = friendship.friends.compactMap { id, addedAt -> Friend? in
             guard let profile = profiles[id], let map = profile.map else { return nil }
-            return Friend(id: id, name: profile.firstName, map: map, addedAt: addedAt, liked: profile.liked)
+            return Friend(id: id, name: profile.firstName, map: map, addedAt: addedAt, liked: profile.liked,
+                          photo: profile.photo, handle: profile.handle)
         }
         try await friends.replaceFriends(list)
 
         let incoming = friendship.incoming.compactMap { request -> IncomingRequest? in
             guard let profile = profiles[request.from], let map = profile.map else { return nil }
-            return IncomingRequest(id: request.from, name: profile.firstName, map: map, sentAt: request.createdAt)
+            return IncomingRequest(id: request.from, name: profile.firstName, map: map, sentAt: request.createdAt,
+                                   photo: profile.photo, handle: profile.handle)
         }
         let requested = Set(friendship.outgoing.map(\.to))
         let requestedNames = Dictionary(requested.compactMap { id in profiles[id].map { (id, $0.firstName) } }) { first, _ in first }
-        return FriendsSnapshot(friends: list, incoming: incoming, requested: requested, requestedNames: requestedNames)
+        let requestedPhotos = Dictionary(requested.compactMap { id in profiles[id]?.photo.map { (id, $0) } }) { first, _ in first }
+        return FriendsSnapshot(friends: list, incoming: incoming, requested: requested, requestedNames: requestedNames,
+                               requestedPhotos: requestedPhotos)
     }
 }

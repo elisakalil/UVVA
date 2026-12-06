@@ -12,10 +12,12 @@ struct OnboardingModuleTests {
     private func makeModule(auth: AuthStub? = nil, profiles: ProfileRepositorySpy = ProfileRepositorySpy(),
                                map: PalateMap? = nil, social: SocialSpy = SocialSpy(), cloud: CloudStub = CloudStub(),
                                contacts: ContactsStub = ContactsStub(),
+                               accountLookup: AccountLookupStub = AccountLookupStub(),
                                onFinish: @escaping (OnboardingResult) -> Void = { _ in }) async -> OnboardingModule {
         let module = OnboardingFactory(auth: auth ?? AuthStub(identity: apple), profiles: profiles,
                                             maps: MapRepositoryStub(map: map), social: social, cloud: cloud,
-                                            contacts: contacts, homeCountry: portugal, lookUpTimeout: .zero)
+                                            accountLookup: accountLookup, contacts: contacts, homeCountry: portugal,
+                                            restoreTimeout: .zero)
             .makeModule(onFinish: onFinish)
         await module.welcome.checkICloud()
         return module
@@ -78,6 +80,29 @@ struct OnboardingModuleTests {
                                             map: PalateMap([.acidity: 5])) { result = $0 }
         await module.welcome.signIn()
         #expect(result == .existingAccount(existing, hasMap: true))
+    }
+
+    // MARK: ONB-R27b · A conta é procurada direto no iCloud
+
+    @Test func ONB_R27b_iCloudUnreachable_backToTheWelcome_withANotice() async {
+        var result: OnboardingResult?
+        let module = await makeModule(accountLookup: AccountLookupStub(fails: true)) { result = $0 }
+        await module.welcome.signIn()
+        #expect(module.coordinator.step == .welcome)
+        #expect(module.welcome.uiModel.notice == module.welcome.uiModel.iCloudUnreachableText)
+        #expect(module.draft.identity == nil)
+        #expect(result == nil)
+    }
+
+    @Test func ONB_R27b_inICloudButNotOnThePhoneInTime_backToTheWelcome_neverTheSignUp() async {
+        let profiles = ProfileRepositorySpy()
+        let module = await makeModule(profiles: profiles,
+                                      accountLookup: AccountLookupStub(account: CloudAccount(hasMap: true)))
+        await module.welcome.signIn()
+        #expect(module.coordinator.step == .welcome)
+        #expect(module.welcome.uiModel.notice == module.welcome.uiModel.stillArrivingText)
+        #expect(!module.welcome.uiModel.isRestoring)
+        #expect(profiles.saved.isEmpty)
     }
 
     // MARK: ONB-R20 · Voltar ao Welcome pede o login de novo

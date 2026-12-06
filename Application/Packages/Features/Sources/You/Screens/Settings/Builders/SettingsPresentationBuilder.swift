@@ -9,6 +9,7 @@ struct SettingsPresentationBuilder {
         let isPublic = profile?.mapIsPublic ?? true
         return SettingsUIModel(
             name: profile?.firstName ?? "",
+            handle: profile?.handle.map { "@" + $0 } ?? String(localized: "Choose", bundle: .module),
             signedInWith: profile?.authProvider == .google ? "Google" : "Apple",
             phone: profile?.phone.map(Self.displayPhone) ?? String(localized: "Add", bundle: .module),
             photo: profile?.photo,

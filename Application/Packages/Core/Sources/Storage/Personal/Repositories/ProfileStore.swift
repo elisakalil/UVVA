@@ -40,6 +40,13 @@ public actor ProfileStore: StoreActor, ProfileRepository {
         try modelContext.save()
     }
 
+    public func saveHandle(_ handle: String?) throws {
+        guard let entity = try modelContext.fetch(FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt)])).first,
+              entity.handle != handle else { return }
+        entity.handle = handle
+        try modelContext.save()
+    }
+
     public func markTourSeen(_ tour: String) throws {
         guard let entity = try modelContext.fetch(FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt)])).first,
               !entity.seenTours.contains(tour) else { return }

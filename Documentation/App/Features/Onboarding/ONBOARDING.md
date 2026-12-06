@@ -200,9 +200,22 @@ Uma barra de A a Z permite saltar na lista. "Next" acaba o Onboarding (ONB-R21).
 
 **ONB-R27a · Os dados vêm do iCloud.** Os dados ficam no iCloud do aparelho, não na conta Apple ou Google. Num iPhone com outro iCloud, o mesmo login começa uma conta vazia (ver D19).
 
+**ONB-R27b · Reinstalar não pede a conta de novo.** Depois de apagar e instalar a app, o aparelho começa vazio e o iCloud leva de segundos a minutos para trazer os dados. Por isso, depois do login, a app pergunta direto ao iCloud se a conta existe, sem esperar tudo chegar:
+
+| O iCloud responde | O que acontece |
+| --- | --- |
+| A conta existe | A tela de espera diz "Bringing your account from iCloud. This can take a minute." até o perfil chegar ao aparelho, e também o mapa, se a conta tiver um. Depois segue a ONB-R27 |
+| A conta não existe | Abre o Nome (conta nova) |
+| Sem resposta (sem rede) | Volta à Welcome com "Could not reach iCloud. Check your connection and try again." O cadastro nunca abre sem a resposta do iCloud, para não criar uma segunda conta |
+| A conta existe, mas os dados não chegam em 3 minutos | Volta à Welcome com "Your account is still coming from iCloud. Try again in a minute." |
+
+Se o perfil já está no aparelho (por exemplo, depois de sair da conta), a app entra sem perguntar ao iCloud.
+
 **Critérios**
 - Dado um perfil com mapa no iCloud, quando o usuário entra com a mesma conta, então abre a Home sem passar por Nome, Telefone e Quiz.
 - Dado um perfil sem mapa no iCloud, quando o usuário entra, então abre a Intro do Quiz.
+- Dado um aparelho recém-instalado e um perfil no iCloud, quando o usuário entra, então espera os dados chegarem e não abre o Nome.
+- Dado que o iCloud não responde, quando o usuário entra, então volta à Welcome com um aviso e não abre o Nome.
 
 ## 6. Fora de escopo
 

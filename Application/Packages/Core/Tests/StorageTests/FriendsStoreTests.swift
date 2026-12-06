@@ -39,6 +39,15 @@ struct FriendsStoreTests {
         #expect(try await store.friends() == [liking])
     }
 
+    @Test func friend_keepsTheirPhoto_andLosesItWhenRemoved() async throws {
+        var withPhoto = marina
+        withPhoto.photo = Data([0xFF, 0xD8, 0x01])
+        try await store.replaceFriends([withPhoto])
+        #expect(try await store.friends() == [withPhoto])
+        try await store.replaceFriends([marina])
+        #expect(try await store.friends().first?.photo == nil)
+    }
+
     @Test func replace_withTheSameFriendTwice_keepsOne() async throws {
         try await store.replaceFriends([marina, marina])
         #expect(try await store.friends().count == 1)
@@ -68,6 +77,17 @@ struct FriendsStoreTests {
         #expect(try await store.lastTable() == ["bia", "rui"])
     }
 
+    // MARK: FRI-R10a · Fixar no Início
+
+    @Test func FRI_R10a_onePinnedFriend_theLastOne() async throws {
+        #expect(try await store.pinnedFriend() == nil)
+        try await store.pinFriend("marina")
+        try await store.pinFriend("pedro")
+        #expect(try await store.pinnedFriend() == "pedro")
+        try await store.pinFriend(nil)
+        #expect(try await store.pinnedFriend() == nil)
+    }
+
     // MARK: FRI-R15b · Save for later
 
     @Test func FRI_R15b_savedTables_newestFirst_asTheyWereShown() async throws {
@@ -93,5 +113,16 @@ struct FriendsStoreTests {
         table.footer = "Lido dos dois mapas"
         try await store.saveTable(table)
         #expect(try await store.savedTables() == [table])
+    }
+
+    @Test func FRI_R15b_deletingATable_takesAwayItsCopies_andLeavesTheOthers() async throws {
+        let table = SavedTable(id: "a", friendIDs: ["marina"], guests: "Você e Marina", friendNames: ["Marina"],
+                               footer: "", courses: [])
+        let other = SavedTable(id: "b", friendIDs: ["rui"], guests: "Você e Rui", friendNames: ["Rui"],
+                               footer: "", courses: [])
+        try await store.saveTable(table)
+        try await store.saveTable(other)
+        try await store.deleteTable("a")
+        #expect(try await store.savedTables() == [other])
     }
 }

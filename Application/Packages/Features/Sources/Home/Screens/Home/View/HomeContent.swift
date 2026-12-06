@@ -130,6 +130,10 @@ struct HomeContent: View {
                      onOpenLesson: onOpenLesson, onOpenCourse: onOpenCourse, onOpenLearn: onOpenLearn,
                      onOpenWine: onOpenWine, onOpenGlassMap: onOpenGlassMap, onScan: onScan)
             .foregroundStyle(.white)
+            // Exactly as wide as the page offers, never a hair wider. A card can round its width up to the pixel
+            // (two columns sharing an odd width): the page then grew by that pixel, the tab holding it was offered
+            // the wider page, and the card rounded up again: the Home was laid out again on every frame, without end.
+            .frame(minWidth: 0, maxWidth: .infinity)
             .id(card.spotlightID ?? card.kind)
             .modifier(SpotlightModifier(id: card.spotlightID))
     }

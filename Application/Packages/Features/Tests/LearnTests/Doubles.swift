@@ -33,6 +33,7 @@ struct ProfilesStub: ProfileRepository {
     func currentProfile() async throws -> Profile? { nil }
     func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { nil }
     func save(_ profile: Profile) async throws {}
+    func saveHandle(_ handle: String?) async throws {}
     func markTourSeen(_ tour: String) async throws {}
     func deleteAccount() async throws {}
 }

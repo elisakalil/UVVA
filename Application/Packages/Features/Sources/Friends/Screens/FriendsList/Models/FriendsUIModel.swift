@@ -9,7 +9,7 @@ public struct FriendsUIModel {
     var requests: [FriendRequestRowUIModel] = []
     /// FRI-R11c: "Sent to you".
     var received: [ReceivedWineRowUIModel] = []
-    /// A wine received, open full screen.
+    /// A wine received, open in a large sheet.
     var receivedWine: FriendWineUIModel?
     /// FRI-R15b: a kept table opened from You › Settings › Tables, read only.
     var openedSavedTable: SavedTableSheetUIModel?
@@ -29,6 +29,10 @@ public struct FriendsUIModel {
     var isSearching = false
     /// "Closest to …", over the names nearest the search when none holds it.
     var closestText: String?
+    /// FRI-R07c: the person found by the handle typed with the `@`.
+    var handleResult: HandleResultRowUIModel?
+    /// FRI-R07c: "Looking for @marina…" or "No one goes by @marina on UVVA."
+    var handleSearchText: String?
     /// FRI-R18: the table button turns the list into a choice of who comes.
     var canSelect = false
     var isSelecting = false

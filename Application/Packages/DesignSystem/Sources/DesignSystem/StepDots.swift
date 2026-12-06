@@ -1,17 +1,30 @@
 import SwiftUI
 
 /// One dot per step, joined by a hairline: the steps passed filled, the current one glowing. The progress of a
-/// lesson (LEARN-R13) and of the Quiz readings (QUIZ-R07).
+/// lesson (LEARN-R13), of the Quiz readings (QUIZ-R07) and of the level on You › Progress.
 public struct StepDots: View {
+    /// How the current step stands out.
+    public enum Current {
+        /// Grape, the accent of the lesson's burgundy.
+        case grape
+        /// The ink itself, breathing softly: on the green pages, where grape is not the accent.
+        case pulse
+    }
+
     var current: Int
     var total: Int
     var ink: Color
+    var style: Current
     var accessibilityLabel: String
 
-    public init(current: Int, total: Int, ink: Color, accessibilityLabel: String) {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var breathing = false
+
+    public init(current: Int, total: Int, ink: Color, style: Current = .grape, accessibilityLabel: String) {
         self.current = current
         self.total = total
         self.ink = ink
+        self.style = style
         self.accessibilityLabel = accessibilityLabel
     }
 
@@ -34,7 +47,15 @@ public struct StepDots: View {
     }
 
     @ViewBuilder private func dot(_ index: Int) -> some View {
-        if index == current {
+        if index == current, style == .pulse {
+            Circle().fill(ink).frame(width: 7, height: 7)
+                .shadow(color: ink.opacity(breathing ? 0.7 : 0.15), radius: 4)
+                .opacity(breathing ? 1 : 0.55)
+                .onAppear {
+                    guard !reduceMotion else { breathing = true; return }
+                    withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) { breathing = true }
+                }
+        } else if index == current {
             Circle().fill(UVVAColor.grape).frame(width: 7, height: 7)
                 .shadow(color: UVVAColor.grape.opacity(0.75), radius: 4)
         } else if index < current {

@@ -5,4 +5,7 @@ struct FriendRequestRowUIModel: Identifiable, Equatable {
     var id: String
     var name: String
     var signature: String
+    var photo: Data?
+    /// "@marina".
+    var handleText: String?
 }

@@ -20,6 +20,7 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private var preferences = DinnerPreferences() { didSet { refresh() } }
     private var builtFor = DinnerPreferences() { didSet { refresh() } }
     private var bottles: [TableBottle]? { didSet { refresh() } }
+    private var pendingWineReplacements = 0 { didSet { refresh() } }
     /// FRI-R15a: why each bottle goes with its dish, as the model on the phone wrote it.
     private var written: [String: String] = [:] { didSet { refresh() } }
     /// FRI-R15b: the table shown, once kept with "Save for later".
@@ -29,6 +30,11 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private var openedSavedID: String? { didSet { refresh() } }
     private var giftWines: [Wine]? { didSet { refresh() } }
     private var isConfirmingRemoval = false { didSet { refresh() } }
+    /// FRI-R10a: this friend is the one pinned to the Home's match card.
+    private var isPinned = false { didSet { refresh() } }
+    /// The toast at the top, cleared after a few seconds.
+    private var notice: String? { didSet { refresh() } }
+    private var noticeTask: Task<Void, Never>?
     private var isSharing = false { didSet { refresh() } }
     /// The wine open in Friend Wine: one of the friend's Map (FRI-R11a) or one just scanned (FRI-R12a).
     private var openedWine: OpenedWine? { didSet { refresh() } }
@@ -60,6 +66,11 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private let shareWine: any ShareWineUseCaseProtocol
     private let makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)?
     private let cellarWines: any CellarWinesUseCaseProtocol
+    private let pinnedFriend: (any PinnedFriendUseCaseProtocol)?
+    /// FRI-R10a: the pin moved, so the Home's match card follows it.
+    private let onPinChange: () -> Void
+    /// How long a toast stays; injected so tests need not wait for it.
+    private let noticeDuration: Duration
     /// "Add to cellar" on a wine for the two: the app opens the Cellar's new note over the friend.
     private let onAddToCellar: (Wine) -> Void
     private let onRemoved: (String) -> Void
@@ -75,6 +86,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
          cellarWines: any CellarWinesUseCaseProtocol = CellarWinesUseCase(cellar: nil),
+         pinnedFriend: (any PinnedFriendUseCaseProtocol)? = nil, onPinChange: @escaping () -> Void = {},
+         noticeDuration: Duration = .seconds(3),
          onAddToCellar: @escaping (Wine) -> Void = { _ in },
          onRemoved: @escaping (String) -> Void = { _ in }, onClose: @escaping () -> Void = {}) {
         id = friend.id
@@ -92,6 +105,9 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         self.shareWine = shareWine
         self.makeWineScan = makeWineScan
         self.cellarWines = cellarWines
+        self.pinnedFriend = pinnedFriend
+        self.onPinChange = onPinChange
+        self.noticeDuration = noticeDuration
         self.onAddToCellar = onAddToCellar
         self.onRemoved = onRemoved
         self.onClose = onClose
@@ -104,6 +120,7 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     public func load() async {
         if isTableSet { await lastTable.save([friend.id]) }
         if let savedTables { kept = await savedTables.load() }
+        if let pinnedFriend { isPinned = await pinnedFriend.load() == friend.id }
         if giftWines == nil {
             do {
                 giftWines = try await buildTable.wines(for: friend.map, limit: Self.giftLimit)
@@ -152,7 +169,9 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         written = [:]
         savedTable = nil
         do {
-            bottles = try await buildTable.execute(maps: [user.map, friend.map], preferences: choice)
+            let keys = await cellarWines.wineKeys()
+            cellarWineKeys = keys
+            bottles = try await buildTable.execute(maps: [user.map, friend.map], preferences: choice, excluding: keys)
         } catch {
             logger.error("Table was not built: \(error.localizedDescription, privacy: .public)")
             bottles = []
@@ -212,6 +231,38 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
 
     public func closeSavedTable() { openedSavedID = nil }
 
+    /// The table open read only leaves "Saved dinners"; if it is the one shown in the table's sheet, "Save for later"
+    /// comes back there.
+    public func deleteSavedTable() async {
+        guard let savedTables, let id = openedSavedID, await savedTables.delete(id) else { return }
+        openedSavedID = nil
+        kept.removeAll { $0.id == id }
+        if savedTable?.id == id { savedTable = nil }
+    }
+
+    func cellarWineSaved(_ wineID: String) async {
+        cellarWineKeys.insert(wineID)
+        guard let current = bottles, current.contains(where: { $0.wine.id == wineID }) else { return }
+        let maps = [user.map, friend.map]
+        let choice = builtFor
+        let updated: [TableBottle]
+        do {
+            pendingWineReplacements += 1
+            defer { pendingWineReplacements -= 1 }
+            let owned = await cellarWines.wineKeys().union([wineID])
+            updated = try await buildTable.replaceCellarWines(in: current, maps: maps,
+                                                             preferences: choice, excluding: owned)
+            guard bottles == current, builtFor == choice else { return }
+            cellarWineKeys.formUnion(owned)
+            savedTable = nil
+            bottles = updated
+        } catch {
+            logger.error("Cellar wine could not be replaced: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        await explain(updated, maps: maps)
+    }
+
     // MARK: FRI-R11a · Friend Wine
 
     public func openWine(_ id: String) { openedWine = .gift(id) }
@@ -244,9 +295,17 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
 
     // MARK: FRI-R11b · Send to [name]
 
+    public func loadWineSendStatus(_ wineID: String) async {
+        guard sending[wineID] == nil,
+              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id, to: [friend.id]),
+              !Task.isCancelled, sending[wineID] == nil else { return }
+        sending[wineID] = sent.contains(friend.id) ? .sent : .idle
+    }
+
     /// Sends the open wine to the friend; a failure says so and lets it be sent again.
     public func sendWine() async {
-        guard let wine = openedWine.flatMap(wine), sending[wine.id] != .sending, sending[wine.id] != .sent else { return }
+        guard let wine = openedWine.flatMap(wine), let status = sending[wine.id],
+              status == .idle || status == .failed else { return }
         sending[wine.id] = .sending
         do {
             try await shareWine.send(wine, from: user, to: friend.id)
@@ -285,6 +344,34 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         readCellar()
     }
 
+    // MARK: FRI-R10a · Pin to the Home
+
+    /// Pins the friend to the Home's match card, in place of any other, or unpins them; a toast says which.
+    public func togglePin() async {
+        guard let pinnedFriend else { return }
+        let pins = !isPinned
+        do {
+            let replaced = try await pinnedFriend.pin(pins ? friend.id : nil)
+            isPinned = pins
+            let resources = uiModel.resources
+            show(pins ? resources.pinnedNotice(friend.name, replacing: replaced) : resources.unpinnedNotice)
+            onPinChange()
+        } catch {
+            logger.error("Pin was not kept: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func show(_ text: String) {
+        noticeTask?.cancel()
+        notice = text
+        let duration = noticeDuration
+        noticeTask = Task { [weak self] in
+            try? await Task.sleep(for: duration)
+            guard !Task.isCancelled else { return }
+            self?.notice = nil
+        }
+    }
+
     // MARK: D4 · Remover
 
     public func askToRemove() { isConfirmingRemoval = true }
@@ -315,10 +402,11 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
                                                        bottles: bottles, written: written, giftWines: giftWines,
                                                        resources: model.resources)
         builder.build(into: &model)
+        if pendingWineReplacements > 0 { model.togetherWines = nil }
         model.friendWine = openedWine.flatMap { opened in
             wine(opened).map { wine in
                 let isForBoth = if case .gift = opened { false } else { true }
-                return builder.friendWine(wine, isForBoth: isForBoth, sending: sending[wine.id] ?? .idle,
+                return builder.friendWine(wine, isForBoth: isForBoth, sending: sending[wine.id] ?? .checking,
                                           isInCellar: cellarWineKeys.contains(wine.id))
             }
         }
@@ -332,6 +420,9 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         model.openedSavedTable = openedSavedID.flatMap { id in kept.first { $0.id == id } }.map(SavedTableBuilder.sheet)
         model.dinner = builder.dinner(preferences, now: Date(), isStale: isTableSet && preferences != builtFor)
         model.isConfirmingRemoval = isConfirmingRemoval
+        model.canPin = pinnedFriend != nil
+        model.isPinned = isPinned
+        model.notice = notice
         model.isSharing = isSharing && model.share != nil
         uiModel = model
     }

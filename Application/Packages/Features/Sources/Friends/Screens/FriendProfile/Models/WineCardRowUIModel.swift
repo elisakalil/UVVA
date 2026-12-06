@@ -10,4 +10,10 @@ struct WineCardRowUIModel: Identifiable, Equatable {
     /// The reading the wine is chosen for.
     var axisName: String
     var axisText: String
+    var match: Match?
+
+    struct Match: Equatable {
+        var percent: Int
+        var accessibilityLabel: String
+    }
 }

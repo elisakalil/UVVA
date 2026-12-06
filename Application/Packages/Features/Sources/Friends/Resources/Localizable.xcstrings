@@ -59,12 +59,38 @@
         }
       }
     },
-    "%@ Map" : {
+    "%@ likes wines from this region" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mapa de %@"
+            "value" : "%@ gosta de vinhos desta região"
+          }
+        }
+      }
+    },
+    "%@ now stays pinned to the Home" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ agora fica fixo na home"
+          }
+        }
+      }
+    },
+    "%@ now stays pinned to the Home, in place of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ now stays pinned to the Home, in place of %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ agora fica fixo na home, no lugar de %2$@"
           }
         }
       }
@@ -173,6 +199,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa de %@"
+          }
+        }
+      }
+    },
+    "%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
           }
         }
       }
@@ -549,6 +585,36 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir"
+          }
+        }
+      }
+    },
+    "Delete dinner" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir jantar"
+          }
+        }
+      }
+    },
+    "Delete this dinner?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir este jantar?"
+          }
+        }
+      }
+    },
     "Dessert" : {
       "localizations" : {
         "pt-BR" : {
@@ -605,6 +671,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "seco"
+          }
+        }
+      }
+    },
+    "Each axis" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada eixo"
           }
         }
       }
@@ -725,6 +801,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "acidez fresca"
+          }
+        }
+      }
+    },
+    "from %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %@"
           }
         }
       }
@@ -931,6 +1017,16 @@
         }
       }
     },
+    "It leaves your saved dinners. This can’t be undone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O jantar sai dos seus jantares salvos. Essa ação é irreversível."
+          }
+        }
+      }
+    },
     "Less %@ than %@." : {
       "localizations" : {
         "en" : {
@@ -967,6 +1063,26 @@
         }
       }
     },
+    "Looking for @%@…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurando @%@…"
+          }
+        }
+      }
+    },
+    "Looking for picks for %@…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando sugestões para %@…"
+          }
+        }
+      }
+    },
     "Low %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -993,6 +1109,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa"
+          }
+        }
+      }
+    },
+    "match" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de match"
           }
         }
       }
@@ -1109,6 +1235,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum amigo encontrado com esse nome."
+          }
+        }
+      }
+    },
+    "No one goes by @%@ on UVVA." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém usa @%@ na UVVA."
           }
         }
       }
@@ -1299,6 +1435,16 @@
         }
       }
     },
+    "Pin to Home" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixar no Início"
+          }
+        }
+      }
+    },
     "Pork" : {
       "localizations" : {
         "pt-BR" : {
@@ -1389,16 +1535,6 @@
         }
       }
     },
-    "Regions %@ likes" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regiões que %@ gosta"
-          }
-        }
-      }
-    },
     "Remove %@?" : {
       "localizations" : {
         "pt-BR" : {
@@ -1415,6 +1551,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover amigo"
+          }
+        }
+      }
+    },
+    "Remove received wine" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover vinho recebido"
           }
         }
       }
@@ -1529,22 +1675,22 @@
         }
       }
     },
-    "Search by name" : {
+    "Search by name or @handle" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscar por nome"
+            "value" : "Buscar por nome ou @usuário"
           }
         }
       }
     },
-    "See which of your contacts are already on UVVA. Their numbers never leave your phone." : {
+    "See it on your map" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja quais contatos já usam a UVVA. Os números deles ficam no seu aparelho."
+            "value" : "Ver no seu mapa"
           }
         }
       }
@@ -1580,6 +1726,7 @@
       }
     },
     "Sending…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1590,6 +1737,7 @@
       }
     },
     "Sent to %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1600,6 +1748,7 @@
       }
     },
     "Sent to the table" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2045,6 +2194,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Em até %lld min"
+          }
+        }
+      }
+    },
+    "Unpin from Home" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desafixar do Início"
+          }
+        }
+      }
+    },
+    "Unpinned. Your Home shows your best match again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto: o Início volta a mostrar seu melhor match."
           }
         }
       }

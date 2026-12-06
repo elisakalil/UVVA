@@ -8,7 +8,6 @@ struct SetMapPublicUseCase: SetMapPublicUseCaseProtocol {
     func execute(_ isPublic: Bool, profile: Profile, map: PalateMap?) async throws -> Profile {
         var updated = profile
         updated.mapIsPublic = isPublic
-        try await saveProfile.execute(updated, map: map, publish: true)
-        return updated
+        return try await saveProfile.execute(updated, map: map, publish: true)
     }
 }

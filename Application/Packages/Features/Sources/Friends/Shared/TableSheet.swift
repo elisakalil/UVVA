@@ -1,10 +1,11 @@
+import CoreUI
 import DesignSystem
 import SwiftUI
 
 /// FRI-R15a: the table, for two or for a group, in a sheet over the hills that opens at 82% of the screen: the menu
 /// card, the wines picked, hidden until "Expand", and how to make each dish, open; "Share" with "Save for later" under
 /// it (FRI-R15b) fixed at the foot, over a faint shade of the sheet's own background, while they scroll under them.
-/// A kept table opens read only, with neither.
+/// A kept table opens read only, with neither, and a trash across from its title that asks before taking it away.
 struct TableSheet: View {
     /// "You & Marina", "The 4 of you".
     var guests: String
@@ -20,6 +21,8 @@ struct TableSheet: View {
     /// FRI-R15b: "Save for later"; nil for a kept table, which opens read only, with no buttons at its foot.
     var onSave: (() -> Void)?
     var isSaved = false
+    /// FRI-R15b: the trash across from the title of a kept table; nil shows none.
+    var onDelete: (() -> Void)?
 
     @State private var detent = Self.openDetent
     /// "Selected wines" opens collapsed and "How to make it" expanded, each time the sheet does.
@@ -27,13 +30,18 @@ struct TableSheet: View {
     @State private var isWinesExpanded = false
     /// Where the sheet's background sits on screen, so "Save for later" can be filled with the part behind it.
     @State private var backgroundFrame: CGRect?
+    /// "Delete this dinner?" is open, and the answer was Delete: the table goes once the question has closed, so
+    /// the two sheets don't leave at once.
+    @State private var isConfirmingDelete = false
+    @State private var isDeleteConfirmed = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 TableMenuSection(resources: table, intro: nil, guests: guests, footer: footer, bottles: bottles,
                                  canShare: canShare, onShare: onShare, brushTitle: true, showsShares: false,
-                                 savedText: isSaved ? table.savedText : nil)
+                                 savedText: isSaved ? table.savedText : nil,
+                                 onDelete: onDelete.map { _ in askToDelete })
                 if let bottles, !bottles.isEmpty {
                     sectionHeader(dinner.selectedWinesText, isExpanded: $isWinesExpanded)
                         .padding(.top, Self.sectionGap - 12)
@@ -103,6 +111,14 @@ struct TableSheet: View {
         .foregroundStyle(UVVAColor.creamFill)
         // The glass shows the hills it scrolls over, as on the screen under it.
         .environment(\.glassPhoto, .hills)
+        .sheet(isPresented: $isConfirmingDelete, onDismiss: {
+            if isDeleteConfirmed { isDeleteConfirmed = false; onDelete?() }
+        }) {
+            CellarPaperSheet(title: table.deleteDinnerTitleText, message: table.deleteDinnerBodyText,
+                             primary: table.deleteText, secondary: table.cancelText,
+                             onPrimary: { isDeleteConfirmed = true; isConfirmingDelete = false },
+                             onSecondary: { isConfirmingDelete = false })
+        }
         .presentationDetents([Self.openDetent, .large], selection: $detent)
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(28)
@@ -110,6 +126,13 @@ struct TableSheet: View {
             PageBackground(photo: Self.photo, veiled: true)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { backgroundFrame = $0 }
         }
+    }
+
+    /// "Delete this dinner?" opens over the table at its full height: over a sheet not at its full height, the
+    /// system hides the sheet under the question.
+    private func askToDelete() {
+        withAnimation(.easeOut(duration: 0.25)) { detent = .large }
+        isConfirmingDelete = true
     }
 
     /// The sheet's own background behind the buttons at its foot, faint at the top and fuller towards the bottom,

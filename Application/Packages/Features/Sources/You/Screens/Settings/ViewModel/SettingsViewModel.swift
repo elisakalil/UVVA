@@ -7,6 +7,7 @@ import OSLog
 public final class SettingsViewModel: SettingsViewModelProtocol {
     @Published public private(set) var uiModel: SettingsUIModel
     public let editName: EditNameViewModel
+    public let editHandle: EditHandleViewModel
     public let editPhone: EditPhoneViewModel
     public let editPhoto: EditPhotoViewModel
     public let reminder: ReminderViewModel
@@ -26,7 +27,8 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
     init(readModel: @escaping () -> YouContentModel, onProfileSaved: @escaping (Profile) -> Void, coordinator: any YouCoordinatorProtocol,
          setMapPublicUseCase: any SetMapPublicUseCaseProtocol,
          signOutUseCase: any SignOutUseCaseProtocol, deleteAccountUseCase: any DeleteAccountUseCaseProtocol,
-         editName: EditNameViewModel, editPhone: EditPhoneViewModel, editPhoto: EditPhotoViewModel,
+         editName: EditNameViewModel, editHandle: EditHandleViewModel, editPhone: EditPhoneViewModel,
+         editPhoto: EditPhotoViewModel,
          reminder: ReminderViewModel, certificates: CertificatesViewModel, tables: TablesViewModel) {
         self.readModel = readModel
         self.onProfileSaved = onProfileSaved
@@ -35,6 +37,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
         self.signOutUseCase = signOutUseCase
         self.deleteAccountUseCase = deleteAccountUseCase
         self.editName = editName
+        self.editHandle = editHandle
         self.editPhone = editPhone
         self.editPhoto = editPhoto
         self.reminder = reminder

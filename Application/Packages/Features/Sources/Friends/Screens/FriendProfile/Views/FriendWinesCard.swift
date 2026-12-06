@@ -3,7 +3,8 @@ import SwiftUI
 
 /// A friend's card of wines, "Picks for [name]" (FRI-R11) and "Open this together" (FRI-R12), as the Home's
 /// "Wines for your palate": the title in the brush lettering, then each wine and its producer, and under it only the
-/// reading and how strong. Each wine opens Friend Wine.
+/// reading and how strong. Each wine opens Friend Wine. While the wines are worked out, the card keeps the room of
+/// about three wines under the grape curtain, as the Home's cards (HOME-R10c).
 struct FriendWinesCard: View {
     var title: String
     /// Nil while the wines are worked out.
@@ -11,6 +12,11 @@ struct FriendWinesCard: View {
     var loadingText = ""
     var emptyText = ""
     var onOpen: (String) -> Void
+
+    /// About three wines, so the card opens near the size it will have.
+    static var loadingHeight: CGFloat { 228 }
+
+    private var isLoading: Bool { rows == nil }
 
     var body: some View {
         FrostedCard(radius: UVVARadius.hero, padding: 0) {
@@ -38,13 +44,22 @@ struct FriendWinesCard: View {
                         }
                     }
                 } else {
-                    note(HStack(spacing: 10) {
-                        ProgressView().tint(UVVAColor.creamFill)
-                        Text(loadingText)
-                    })
+                    Color.clear
+                        .frame(maxWidth: .infinity)
+                        .frame(height: Self.loadingHeight)
                 }
             }
             .padding(.vertical, 8)
+        }
+        .environment(\.cardIsLoading, isLoading)
+        // The content and the curtain are hidden from VoiceOver while the card loads: it reads what is happening.
+        .overlay {
+            if isLoading {
+                Color.clear
+                    .allowsHitTesting(false)
+                    .accessibilityElement()
+                    .accessibilityLabel(loadingText)
+            }
         }
     }
 
@@ -62,6 +77,15 @@ struct FriendWinesCard: View {
                     .padding(.top, 10)
             }
             Spacer(minLength: 0)
+            if let match = row.match {
+                Text("\(Text(match.percent, format: .number))\(Text(verbatim: "%").font(UVVAFont.sans(11, .ultraLight)))")
+                    .font(UVVAFont.sans(19, .ultraLight))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(.white.opacity(0.9))
+                    .accessibilityLabel(match.accessibilityLabel)
+            }
             Image(systemName: "chevron.right")
                 .font(.system(size: 12, weight: .light))
                 .accessibilityHidden(true)

@@ -14,7 +14,18 @@ struct GlassMapCard: View {
     /// The whole Home is being read again.
     @Environment(\.cardIsLoading) private var isReloading
     /// The map's still image is drawn for what the card shows now.
-    @State private var isMapReady = false
+    @State private var isMapReady: Bool
+
+    init(resources: HomeResourcesUIModel = HomeResourcesUIModel(), model: GlassMapCardModel,
+         onOpen: @escaping () -> Void = {}, onScan: @escaping () -> Void = {}) {
+        self.resources = resources
+        self.model = model
+        self.onOpen = onOpen
+        self.onScan = onScan
+        // A card made again (a Home made anew) whose map is already painted starts without its curtain: raised for
+        // its first frame, the curtain was seen fading out as if the card were loading.
+        _isMapReady = State(initialValue: GlassWorldMap.hasStillImage(of: model.map, palette: .homeCard))
+    }
 
     private var isLoading: Bool { isReloading || !isMapReady }
 

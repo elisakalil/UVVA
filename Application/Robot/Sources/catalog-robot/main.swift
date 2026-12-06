@@ -8,6 +8,7 @@ import Foundation
 /// - `CLOUDKIT_ENVIRONMENT`: `development` or `production`.
 /// - `CLOUDKIT_CONTAINER`: `iCloud.app.uvva` unless given.
 /// - `CATALOG_SEED`: the file `pack_content.py --seed` wrote.
+/// - `GRAPE_CATALOG`: optional JSON file containing the app’s grape catalog.
 /// - `CATALOG_TEXTS_PT_BR`: optional JSON mapping source text to translated text.
 /// - `CATALOG_TRANSLATION_API_KEY`: optional OpenAI API key to translate new public texts.
 let environment = ProcessInfo.processInfo.environment
@@ -34,7 +35,9 @@ do {
         .flatMap { $0.isEmpty ? nil : OpenAICatalogTranslator(key: $0) }
     let robot = CatalogRobot(cloud: cloud, seed: seed, dryRun: CommandLine.arguments.contains("--dry-run"),
                              portugueseTexts: portugueseTexts, translator: translator?.translate)
+    let grapes = try environment["GRAPE_CATALOG"].map { try Data(contentsOf: URL(fileURLWithPath: $0)) }
     try await robot.run()
+    if let grapes { try await robot.publishGrapeCatalog(grapes) }
 } catch {
     let message = "Robot failed: \(error.localizedDescription)"
     FileHandle.standardError.write(Data("\(message)\n".utf8))

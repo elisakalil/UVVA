@@ -6,6 +6,7 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
 
     @State private var editingName = false
+    @State private var editingHandle = false
     @State private var editingPhone = false
     @State private var editingPhoto = false
     @State private var editingReminder = false
@@ -19,6 +20,7 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
             YouPanel {
                 VStack(spacing: 0) {
                     SettingsRow(viewModel.uiModel.nameText, value: model.name, isFirst: true) { editingName = true }
+                    SettingsRow(model.handleText, value: model.handle) { editingHandle = true }
                     SettingsRow(viewModel.uiModel.signedInWithText, value: model.signedInWith)
                     SettingsRow(viewModel.uiModel.phoneNumberText, value: model.phone) { editingPhone = true }
                     SettingsRow(model.profilePhotoText, action: { editingPhoto = true }) {
@@ -69,6 +71,9 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
         .sheet(isPresented: $editingName) {
             EditNameView(viewModel: viewModel.editName)
         }
+        .sheet(isPresented: $editingHandle) {
+            EditHandleView(viewModel: viewModel.editHandle)
+        }
         .sheet(isPresented: $editingPhone) {
             EditPhoneView(viewModel: viewModel.editPhone)
         }
@@ -78,11 +83,11 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
         .sheet(isPresented: $editingReminder) {
             ReminderView(viewModel: viewModel.reminder)
         }
-        .fullScreenCover(isPresented: $showingCertificates) {
+        .sheet(isPresented: $showingCertificates) {
             CertificatesView(viewModel: viewModel.certificates, onClose: { showingCertificates = false })
         }
         // FRI-R15b: the tables kept with "Save for later".
-        .fullScreenCover(isPresented: $showingTables) {
+        .sheet(isPresented: $showingTables) {
             TablesView(viewModel: viewModel.tables, onClose: { showingTables = false })
         }
         .sheet(item: $confirming) { kind in

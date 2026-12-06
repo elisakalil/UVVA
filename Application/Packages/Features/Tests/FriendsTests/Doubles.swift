@@ -7,6 +7,7 @@ struct ProfilesStub: ProfileRepository {
     func currentProfile() async throws -> Profile? { profile }
     func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { profile }
     func save(_ profile: Profile) async throws {}
+    func saveHandle(_ handle: String?) async throws {}
     func markTourSeen(_ tour: String) async throws {}
     func deleteAccount() async throws {}
 }
@@ -30,9 +31,10 @@ final class SocialFake: SocialService {
     let state = Mutex(State())
 
     func profile(_ id: String, _ name: String, map: PalateMap? = PalateMap([.acidity: 7, .fruit: 6]), phone: String? = nil,
-                 liked: LikedOrigins = LikedOrigins()) {
+                 liked: LikedOrigins = LikedOrigins(), photo: Data? = nil) {
         state.withLock {
-            $0.profiles[id] = PublicProfile(id: id, firstName: name, map: map, hasMap: map != nil, liked: liked)
+            $0.profiles[id] = PublicProfile(id: id, firstName: name, map: map, hasMap: map != nil, liked: liked,
+                                            photo: photo)
             if let phone { $0.phones[phone] = id }
         }
     }
@@ -73,6 +75,16 @@ final class SocialFake: SocialService {
     }
     func publish(_ profile: PublicProfile) async throws {}
     func removeContactKey(phone: String) async throws {}
+    let handles = HandleBook()
+    func claimHandle(_ handle: String, userID: String) async throws -> Bool { handles.claim(handle, userID: userID) }
+    func releaseHandle(_ handle: String, userID: String) async throws { handles.release(handle, userID: userID) }
+    func account(forHandle handle: String) async throws -> PublicProfile? {
+        guard let id = handles.holder(of: handle) else { return nil }
+        return state.withLock { $0.profiles[id] }
+    }
+    func removeHandles(of userID: String, releasedBefore date: Date) async throws {
+        handles.remove(of: userID, releasedBefore: date)
+    }
     func deleteAccount(userID: String, phone: String?) async throws {}
 }
 
@@ -84,6 +96,7 @@ final class FriendsRepositoryFake: FriendsRepository {
         var lastTable: [String]?
         var invites: [InvitedContact] = []
         var saved: [SavedTable] = []
+        var pinned: String?
     }
     let state = Mutex(State())
 
@@ -95,6 +108,8 @@ final class FriendsRepositoryFake: FriendsRepository {
     func dismissSuggestion(_ userID: String) async throws { state.withLock { _ = $0.dismissed.insert(userID) } }
     func lastTable() async throws -> [String]? { state.withLock { $0.lastTable } }
     func saveLastTable(_ friendIDs: [String]) async throws { state.withLock { $0.lastTable = friendIDs } }
+    func pinnedFriend() async throws -> String? { state.withLock { $0.pinned } }
+    func pinFriend(_ friendID: String?) async throws { state.withLock { $0.pinned = friendID } }
     func invitedContacts() async throws -> [InvitedContact] { state.withLock { $0.invites } }
     func saveInvite(_ invite: InvitedContact) async throws {
         state.withLock { $0.invites.removeAll { $0.id == invite.id }; $0.invites.append(invite) }
@@ -106,13 +121,17 @@ final class FriendsRepositoryFake: FriendsRepository {
     func saveTable(_ table: SavedTable) async throws {
         state.withLock { $0.saved.removeAll { $0.id == table.id }; $0.saved.append(table) }
     }
+    func deleteTable(_ id: String) async throws { state.withLock { $0.saved.removeAll { $0.id == id } } }
 }
 
 final class ContactsFake: ContactsProviding {
     let state: Mutex<(access: ContactsAccess, grantOnRequest: Bool, contacts: [DeviceContact])>
+    let gate: ContactsGate?
 
-    init(access: ContactsAccess = .granted, grantOnRequest: Bool = true, contacts: [DeviceContact] = []) {
+    init(access: ContactsAccess = .granted, grantOnRequest: Bool = true, contacts: [DeviceContact] = [],
+         gate: ContactsGate? = nil) {
         state = Mutex((access, grantOnRequest, contacts))
+        self.gate = gate
     }
 
     func access() -> ContactsAccess { state.withLock { $0.access } }
@@ -122,7 +141,40 @@ final class ContactsFake: ContactsProviding {
             return $0.access == .granted
         }
     }
-    func fetch() async throws -> [DeviceContact] { state.withLock { $0.contacts } }
+    func fetch() async throws -> [DeviceContact] {
+        await gate?.wait()
+        return state.withLock { $0.contacts }
+    }
+}
+
+/// Holds the address book until opened, as a long one, read on a slow phone, would.
+final class ContactsGate: Sendable {
+    private struct State {
+        var isOpen = false
+        var waiting: [CheckedContinuation<Void, Never>] = []
+    }
+
+    private let state = Mutex(State())
+
+    func wait() async {
+        await withCheckedContinuation { continuation in
+            let resumesNow = state.withLock { state in
+                if state.isOpen { return true }
+                state.waiting.append(continuation)
+                return false
+            }
+            if resumesNow { continuation.resume() }
+        }
+    }
+
+    func open() {
+        let waiting = state.withLock { state in
+            state.isOpen = true
+            defer { state.waiting = [] }
+            return state.waiting
+        }
+        waiting.forEach { $0.resume() }
+    }
 }
 
 /// One wine and one dish per course, so every table has three bottles.
@@ -137,7 +189,8 @@ struct CatalogStub: CatalogRepository {
         Recipe(id: "risotto", title: "Mushroom risotto", why: "", course: "main", wineTypes: ["Red"], profile: PalateMap([.fruit: 6])),
         Recipe(id: "nata", title: "Pastel de nata", why: "", course: "dessert", wineTypes: ["Fortified"], profile: PalateMap([.sweetness: 7]))
     ]
-    func winesClosest(to map: PalateMap, limit: Int) async throws -> [Wine] { Self.wines }
+    var extraWines: [Wine] = []
+    func winesClosest(to map: PalateMap, limit: Int) async throws -> [Wine] { Self.wines + extraWines }
     func recipes() async throws -> [Recipe] { Self.recipes }
     func firstPathModule() async throws -> CourseSummary? { nil }
 }
@@ -193,4 +246,32 @@ struct WineLookupStub: WineLookup {
 struct ExplainerFake: PairingExplaining {
     var write: @Sendable (PairingBrief) -> String?
     func explain(_ pairings: [PairingBrief]) async -> [String?] { pairings.map(write) }
+}
+
+/// Handles in memory, as `CloudKitSocialService` keeps them: the first account to claim one holds it; one let go
+/// stays with its owner, unlisted, until removed.
+final class HandleBook: Sendable {
+    struct Entry: Equatable { var userID: String; var releasedAt: Date? }
+    let entries = Mutex<[String: Entry]>([:])
+
+    func claim(_ handle: String, userID: String) -> Bool {
+        entries.withLock { entries in
+            if let entry = entries[handle] {
+                guard entry.userID == userID else { return false }
+                entries[handle]?.releasedAt = nil
+                return true
+            }
+            entries[handle] = Entry(userID: userID)
+            return true
+        }
+    }
+    func release(_ handle: String, userID: String, at date: Date = .now) {
+        entries.withLock { if $0[handle]?.userID == userID, $0[handle]?.releasedAt == nil { $0[handle]?.releasedAt = date } }
+    }
+    func holder(of handle: String) -> String? {
+        entries.withLock { entry in entry[handle].flatMap { $0.releasedAt == nil ? $0.userID : nil } }
+    }
+    func remove(of userID: String, releasedBefore date: Date) {
+        entries.withLock { $0 = $0.filter { !($0.value.userID == userID && ($0.value.releasedAt.map { $0 < date } ?? false)) } }
+    }
 }

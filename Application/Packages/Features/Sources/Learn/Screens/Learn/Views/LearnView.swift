@@ -331,6 +331,8 @@ public struct LearnView<ViewModel: LearnViewModelProtocol>: View {
     }
 }
 
+#if DEBUG
 #Preview {
     LearnView(viewModel: MockLearnViewModel())
 }
+#endif

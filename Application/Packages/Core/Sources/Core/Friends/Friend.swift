@@ -10,12 +10,19 @@ public struct Friend: Identifiable, Equatable, Sendable {
     public var addedAt: Date
     /// FRI-R11: the grapes and regions of the wines they rated Yes, as published.
     public var liked: LikedOrigins
+    /// Their profile photo, as published; nil without one.
+    public var photo: Data?
+    /// Their handle, without the `@`, as published (YOU-R14b).
+    public var handle: String?
 
-    public init(id: String, name: String, map: PalateMap, addedAt: Date, liked: LikedOrigins = LikedOrigins()) {
+    public init(id: String, name: String, map: PalateMap, addedAt: Date, liked: LikedOrigins = LikedOrigins(),
+                photo: Data? = nil, handle: String? = nil) {
         self.id = id
         self.name = name
         self.map = map
         self.addedAt = addedAt
         self.liked = liked
+        self.photo = photo
+        self.handle = handle
     }
 }

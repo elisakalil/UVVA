@@ -2,6 +2,11 @@ import Core
 import Foundation
 
 struct ProgressPresentationBuilder {
+    var studyDays = StudyDaysBuilder()
+    /// The days a week the learner chose to study.
+    var weeklyGoal = 3
+    static let goalRange = 1...7
+
     func build(from content: YouContentModel) -> ProgressUIModel {
         let lessons = content.lessons
         let certificates = Dictionary(grouping: content.certificates, by: \.courseID).compactMap { $0.value.first }
@@ -11,17 +16,15 @@ struct ProgressPresentationBuilder {
             stat(label: String(localized: "Grapes", bundle: .module), certificates: certificates.filter { $0.kind == .grape }, content: content),
             stat(label: String(localized: "Regions", bundle: .module), certificates: certificates.filter { $0.kind == .region }, content: content),
             stat(label: String(localized: "Modules", bundle: .module), certificates: certificates, content: content),
-            ProgressStat(value: "\(completed.reduce(0) { $0 + $1.xp })", label: String(localized: "XP", bundle: .module)),
-            bottles(content.tasted),
-            ProgressStat(value: "\(certificates.count)", label: String(localized: "Certificates", bundle: .module))
+            xp(completed, courses: content.startedCourses),
+            days(completed),
+            ongoing(content)
         ]
         let module = recommendation?.course
-        return ProgressUIModel(
+        let studied = certificates.compactMap { content.certificateCourses[$0.courseID] }
+        var model = ProgressUIModel(
             stats: stats,
-            specialist: SpecialistReading().text(
-                completed: certificates.compactMap { content.certificateCourses[$0.courseID] },
-                regionCatalog: content.regionCatalog
-            ),
+            specialist: SpecialistReading().text(completed: studied, catalog: content.catalogCourses),
             suggestionEyebrow: String(localized: "A course for you", bundle: .module),
             suggestionTitle: module?.title ?? "",
             suggestionNote: module.map { String(localized: "\($0.lessonCount) lessons · \($0.minutes) min", bundle: .module) } ?? "",
@@ -30,6 +33,25 @@ struct ProgressPresentationBuilder {
             cta: module != nil ? String(localized: "Start the course", bundle: .module)
                 : (content.recommendationStatus == .unavailable ? String(localized: "Explore Learn", bundle: .module) : nil)
         )
+        model.level = LevelReading().build(path: content.catalogCourses.filter { $0.kind == .path },
+                                           completed: content.completedModuleIDs.union(certificates.map(\.courseID)))
+        model.weekGoal = weekGoal(studyDays.build(from: completed))
+        return model
+    }
+
+    private func weekGoal(_ days: StudyDays) -> WeekGoalUIModel? {
+        guard days.thisWeek.count == 7 else { return nil }
+        let goal = min(max(weeklyGoal, Self.goalRange.lowerBound), Self.goalRange.upperBound)
+        let studied = days.thisWeek.filter { $0 }.count
+        let caption = goal == 1 ? String(localized: "of 1 day", bundle: .module)
+            : String(localized: "of \(goal) days", bundle: .module)
+        let week = days.thisWeek.enumerated().map { index, studied in
+            WeekGoalDay(id: index, initial: days.weekdays.indices.contains(index) ? days.weekdays[index] : "",
+                        studied: studied, isToday: index == days.todayIndex, isFuture: index > days.todayIndex)
+        }
+        return WeekGoalUIModel(goal: goal, days: week, value: "\(studied)", caption: caption,
+                               goalLabel: String(localized: "\(goal) days a week", bundle: .module),
+                               canDecrease: goal > Self.goalRange.lowerBound, canIncrease: goal < Self.goalRange.upperBound)
     }
 
     private func emptySuggestion(_ status: YouContentModel.RecommendationStatus) -> String? {
@@ -40,22 +62,55 @@ struct ProgressPresentationBuilder {
         }
     }
 
-    /// The tasted wines, under their country (SHARED-R08).
-    private func bottles(_ tasted: [CellarEntry]) -> ProgressStat {
-        let items = tasted.map { entry -> ProgressStatItem in
-            let detail = [entry.producer, entry.vintage.map(String.init) ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
-            let verdict: String? = switch entry.verdict {
-            case .yes: String(localized: "Would drink again", bundle: .module)
-            case .maybe: String(localized: "Maybe again", bundle: .module)
-            case .no: String(localized: "Not again", bundle: .module)
-            case nil: nil
+    /// Every lesson that earned XP, oldest first to add up the running total, then shown newest first.
+    private func xp(_ completed: [LessonProgress], courses: [String: Course]) -> ProgressStat {
+        let earned = completed.filter { $0.xp > 0 }.sorted {
+            let lhs = $0.completedAt ?? $0.lastOpenedAt
+            let rhs = $1.completedAt ?? $1.lastOpenedAt
+            return lhs == rhs ? $0.lessonID < $1.lessonID : lhs < rhs
+        }
+        var total = 0
+        let timeline = earned.map { progress -> ProgressTimelineEntry in
+            total += progress.xp
+            let course = courses[progress.courseID]
+            let lesson = course?.lessons.first { $0.id == progress.lessonID }
+            return ProgressTimelineEntry(id: progress.lessonID, date: progress.completedAt ?? progress.lastOpenedAt,
+                                         lesson: lesson?.title ?? String(localized: "A lesson", bundle: .module),
+                                         course: course?.title ?? "", xp: progress.xp, total: total)
+        }
+        return ProgressStat(value: "\(total)", label: String(localized: "XP", bundle: .module), timeline: timeline.reversed())
+    }
+
+    /// The modules begun and not finished, the one most recently studied first. Each opens its module. The certificates
+    /// have their own place in Settings, and their count was the Modules count again.
+    private func ongoing(_ content: YouContentModel) -> ProgressStat {
+        let lastStudied = Dictionary(content.lessons.values.map { ($0.courseID, $0.lastOpenedAt) }, uniquingKeysWith: max)
+        let courses = content.startedModuleIDs.subtracting(content.completedModuleIDs)
+            .compactMap { content.startedCourses[$0] }
+            .filter { !$0.lessons.isEmpty }
+            .sorted {
+                let lhs = lastStudied[$0.id] ?? .distantPast
+                let rhs = lastStudied[$1.id] ?? .distantPast
+                return lhs == rhs ? $0.id < $1.id : lhs > rhs
             }
-            let chips = [verdict, entry.region, entry.type.isEmpty ? nil : entry.type].compactMap { $0 }
-            let country = entry.country.flatMap { $0.isEmpty ? nil : $0 }
-            return ProgressStatItem(id: entry.id, title: entry.name, detail: detail,
-                                    group: country ?? String(localized: "Other wines", bundle: .module), chips: chips)
-        }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-        return ProgressStat(value: "\(items.count)", label: String(localized: "Bottles", bundle: .module), items: items)
+        let items = courses.map { course -> ProgressStatItem in
+            let done = course.lessons.filter { content.lessons[$0.id]?.isCompleted == true }.count
+            let group = switch course.kind {
+            case .path: String(localized: "The Path", bundle: .module)
+            case .grape: String(localized: "Grapes", bundle: .module)
+            case .region: String(localized: "Regions", bundle: .module)
+            }
+            return ProgressStatItem(id: course.id, title: course.title,
+                                    detail: String(localized: "\(done) of \(course.lessons.count) lessons", bundle: .module),
+                                    group: group, chips: [], courseID: course.id)
+        }
+        return ProgressStat(value: "\(items.count)", label: String(localized: "Ongoing", bundle: .module), items: items)
+    }
+
+    /// The days with a finished lesson, in place of the tasted bottles, which the Home's map already shows.
+    private func days(_ completed: [LessonProgress]) -> ProgressStat {
+        let days = studyDays.build(from: completed)
+        return ProgressStat(value: "\(days.count)", label: String(localized: "Days", bundle: .module), studyDays: days)
     }
 
     private func stat(label: String, certificates: [Certificate], content: YouContentModel) -> ProgressStat {

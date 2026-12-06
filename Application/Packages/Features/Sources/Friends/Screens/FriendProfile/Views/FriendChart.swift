@@ -2,9 +2,10 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// The friend's map inside the "[Name] Map" card (FRI-R11): four rings, four spokes, the shape filled and drawn in a
-/// solid line, a dot per axis that grows with its value, and the axis names close around it.
-/// 294 × 264 pt, half as large again as the design's 196 × 176, filling the card; the two strongest dots breathe.
+/// The friend's map across the whole width of the map's card (FRI-R11): four rings, four spokes, the shape filled and
+/// drawn in a solid line, a dot per axis that grows with its value, and the axis names close around it. 196 × 160 pt
+/// at design size, the names at its top and foot, scaled to the width it is given: the rings reach as far as the names leave room for (2026-12-04:
+/// they were 44 of the 68 to the names, and the map read small). The two strongest dots breathe.
 struct FriendMiniChart: View {
     var values: [Double]
     var strong: Set<Int>
@@ -12,62 +13,76 @@ struct FriendMiniChart: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isBright = false
 
-    /// The design's chart, scaled up to fill the card.
-    private static let scale: CGFloat = 1.5
-    private static let size = CGSize(width: 196 * scale, height: 176 * scale)
-    private static let center = CGPoint(x: 98 * scale, y: 88 * scale)
-    private static let innerRadius: CGFloat = 7 * scale
-    private static let outerRadius: CGFloat = 44 * scale
-    private static let labelRadius: CGFloat = 68 * scale
+    /// The design's chart, before it is scaled.
+    private static let design = CGSize(width: 196, height: 160)
 
     var body: some View {
+        Color.clear
+            .aspectRatio(Self.design.width / Self.design.height, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .overlay {
+                GeometryReader { proxy in
+                    chart(Geometry(scale: proxy.size.width / Self.design.width))
+                }
+            }
+            .accessibilityHidden(true)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) { isBright = true }
+            }
+    }
+
+    /// Where everything sits once the design is scaled.
+    private struct Geometry {
+        var scale: CGFloat
+        var center: CGPoint { CGPoint(x: 98 * scale, y: 80 * scale) }
+        var innerRadius: CGFloat { 8 * scale }
+        var outerRadius: CGFloat { 52 * scale }
+        var labelRadius: CGFloat { 72 * scale }
+
+        func point(_ value: Double, index: Int, of count: Int) -> CGPoint {
+            let r = innerRadius + CGFloat(min(max(value, 0), 1)) * (outerRadius - innerRadius)
+            let t = Double(index) / Double(max(count, 1)) * 2 * .pi
+            return CGPoint(x: center.x + r * sin(t), y: center.y - r * cos(t))
+        }
+    }
+
+    private func chart(_ geometry: Geometry) -> some View {
         ZStack(alignment: .topLeading) {
-            Canvas { context, _ in draw(in: &context) }
-            ForEach(values.indices, id: \.self) { dot($0) }
-            ForEach(PalateAxisLabels.all.indices, id: \.self) { label($0) }
-        }
-        .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
-        .frame(maxWidth: .infinity)
-        .accessibilityHidden(true)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) { isBright = true }
+            Canvas { context, _ in draw(in: &context, geometry) }
+            ForEach(values.indices, id: \.self) { dot($0, geometry) }
+            ForEach(PalateAxisLabels.all.indices, id: \.self) { label($0, geometry) }
         }
     }
 
-    private static func point(_ value: Double, index: Int, of count: Int) -> CGPoint {
-        let r = innerRadius + CGFloat(min(max(value, 0), 1)) * (outerRadius - innerRadius)
-        let t = Double(index) / Double(max(count, 1)) * 2 * .pi
-        return CGPoint(x: center.x + r * sin(t), y: center.y - r * cos(t))
-    }
-
-    private func draw(in context: inout GraphicsContext) {
+    private func draw(in context: inout GraphicsContext, _ geometry: Geometry) {
         let ink = UVVAColor.creamFill
-        let c = Self.center
-        for r in [11.0, 22, 33, 44].map({ $0 * Self.scale }) {
+        let c = geometry.center
+        let outer = geometry.outerRadius
+        for r in [13.0, 26, 39, 52].map({ $0 * geometry.scale }) {
             context.stroke(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)),
                            with: .color(ink.opacity(0.3)), lineWidth: 0.5)
         }
         for degrees in [0.0, 45, 90, 135] {
             let t = degrees * .pi / 180
             var spoke = Path()
-            spoke.move(to: CGPoint(x: c.x - Self.outerRadius * cos(t), y: c.y - Self.outerRadius * sin(t)))
-            spoke.addLine(to: CGPoint(x: c.x + Self.outerRadius * cos(t), y: c.y + Self.outerRadius * sin(t)))
+            spoke.move(to: CGPoint(x: c.x - outer * cos(t), y: c.y - outer * sin(t)))
+            spoke.addLine(to: CGPoint(x: c.x + outer * cos(t), y: c.y + outer * sin(t)))
             context.stroke(spoke, with: .color(ink.opacity(0.26)), lineWidth: 1)
         }
         guard values.count > 2 else { return }
         var shape = Path()
-        shape.addLines(values.indices.map { Self.point(values[$0], index: $0, of: values.count) })
+        shape.addLines(values.indices.map { geometry.point(values[$0], index: $0, of: values.count) })
         shape.closeSubpath()
         context.fill(shape, with: .color(ink.opacity(0.2)))
         context.stroke(shape, with: .color(ink.opacity(0.9)), style: StrokeStyle(lineWidth: 1.1, lineJoin: .round))
     }
 
     /// The dot grows and brightens with the value (0...5 on the chart's own scale).
-    private func dot(_ index: Int) -> some View {
+    private func dot(_ index: Int, _ geometry: Geometry) -> some View {
         let onFive = min(max(values[index], 0), 1) * 5
-        let size = (4 + onFive * 0.8) * Self.scale
-        let p = Self.point(values[index], index: index, of: values.count)
+        let size = (4 + onFive * 0.8) * geometry.scale
+        let p = geometry.point(values[index], index: index, of: values.count)
         let opacity = 0.3 + onFive * 0.14
         let breathes = strong.contains(index) && !reduceMotion
         return Circle()
@@ -77,16 +92,18 @@ struct FriendMiniChart: View {
             .position(p)
     }
 
-    private func label(_ index: Int) -> some View {
+    /// The names grow a little with the chart: 8 pt at the design's half again, as before.
+    private func label(_ index: Int, _ geometry: Geometry) -> some View {
         let labels = PalateAxisLabels.all
         let t = Double(index) / Double(labels.count) * 2 * .pi
+        let c = geometry.center
         return Text(labels[index].uppercased())
-            .font(UVVAFont.sans(8, .medium))
+            .font(UVVAFont.sans(8 * geometry.scale / 1.5, .medium))
             .tracking(1.3)
             .lineLimit(1)
             .fixedSize()
             .opacity(0.88)
-            .position(x: Self.center.x + Self.labelRadius * sin(t), y: Self.center.y - Self.labelRadius * cos(t))
+            .position(x: c.x + geometry.labelRadius * sin(t), y: c.y - geometry.labelRadius * cos(t))
     }
 }
 

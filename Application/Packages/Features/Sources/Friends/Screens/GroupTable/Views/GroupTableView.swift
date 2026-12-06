@@ -42,6 +42,7 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
                onDismiss: viewModel.wineDismissed) { wine in
             FriendWineView(model: wine, onPrimary: { Task { await viewModel.sendWine() } },
                            onAddToCellar: viewModel.addWineToCellar)
+                .task(id: wine.id) { await viewModel.loadWineSendStatus(wine.id) }
         }
         .newNoteSheet(newNote)
         // The label scanner; the wine it reads opens in Friend Wine once it is gone.
@@ -89,7 +90,9 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
     private var header: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
-                ForEach(model.memberNames.indices, id: \.self) { _ in FriendsAvatar(size: 46) }
+                ForEach(model.memberNames.indices, id: \.self) { index in
+                    FriendsAvatar(photo: model.memberPhotos.indices.contains(index) ? model.memberPhotos[index] : nil, size: 46)
+                }
             }
             .accessibilityHidden(true)
             Text(resources.tableText)

@@ -36,6 +36,14 @@ public enum CatalogSchema {
         public static let state = "state"
     }
 
+    /// The public editorial grape profiles, published independently from the wine catalog.
+    public enum Grapes {
+        public static let type = "GrapeCatalogSnapshot"
+        public static let recordName = "grape-catalog-current"
+        public static let version = "version"
+        public static let profiles = "profiles"
+    }
+
     /// What one user read on one wine's label: only the wine's facts, never a photo, a note or a verdict.
     /// recordName: SHA-256 of wineKey and user, so each user has one per wine and a new reading replaces it.
     /// Written by the user who read it; only the robot and its creator can read it.

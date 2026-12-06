@@ -7,6 +7,8 @@ public struct SettingsUIModel: Equatable {
     /// The account could not be deleted: the card at the foot of the screen says so (YOU-R27).
     var deleteFailed = false
     var name: String
+    /// "@elisa"; "Choose" while none is reserved yet (offline at sign-up).
+    var handle: String
     var signedInWith: String
     var phone: String
     var photo: Data?
@@ -21,6 +23,7 @@ public struct SettingsUIModel: Equatable {
     var mapIsPublic: Bool
     var mapPublicNote: String
     var nameText = String(localized: "Name", bundle: .module)
+    var handleText = String(localized: "Handle", bundle: .module)
     var signedInWithText = String(localized: "Signed in with", bundle: .module)
     var phoneNumberText = String(localized: "Phone number", bundle: .module)
     var profilePhotoText = String(localized: "Profile photo", bundle: .module)

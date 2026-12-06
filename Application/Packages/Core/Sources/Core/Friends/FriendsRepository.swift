@@ -26,7 +26,14 @@ public protocol FriendsRepository: Sendable {
     func lastTable() async throws -> [String]?
     func saveLastTable(_ friendIDs: [String]) async throws
 
+    /// The friend pinned to the Home's match card (FRI-R10a), if any: one at most.
+    func pinnedFriend() async throws -> String?
+    /// Pins the friend in place of any other; nil leaves none pinned.
+    func pinFriend(_ friendID: String?) async throws
+
     /// The tables kept with "Save for later" (FRI-R15b), the newest first.
     func savedTables() async throws -> [SavedTable]
     func saveTable(_ table: SavedTable) async throws
+    /// Takes a kept table away, with every copy of it that came back by sync.
+    func deleteTable(_ id: String) async throws
 }

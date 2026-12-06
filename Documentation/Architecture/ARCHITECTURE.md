@@ -27,20 +27,21 @@ As duas lojas ficam no mesmo `ModelContainer` (`AppStore.makeContainer`, package
 
 | Tabela | Campos |
 | --- | --- |
-| `Profile` | id, authProvider, authUserID, firstName, phone?, photo?, mapIsPublic, seenTours, language |
+| `Profile` | id, authProvider, authUserID, firstName, phone?, photo?, handle?, mapIsPublic, seenTours, language |
 | `PalateMap` | values, createdAt, history |
 | `Rating` | wineKey, verdict, date |
 | `CellarEntry` | wineKey, dados do vinho, status, verdict, note, photoFront, photoBack, createdAt, updatedAt |
 | `LessonProgress` | lessonId, currentStep, answers, completedAt, lastOpenedAt |
 | `Certificate` | courseId, date |
-| `Friend` | friendID, name, values, addedAt (cache do `PublicProfile`) |
+| `Friend` | friendID, name, values, likedGrapes, likedRegions, photo?, handle?, addedAt (cache do `PublicProfile`) |
 | `DeclinedRequest` | userID, declinedAt |
 | `DismissedSuggestion` | userID, dismissedAt |
 | `LastTable` | friendIDs, openedAt |
 | `Reminder` | hour, minute, moment?, weekdays |
 
 **`Profile`**
-- `id`: um UUID criado no cadastro (decidido em 2026-10-31). Sincroniza pela base privada, por isso é igual em todos os aparelhos com o mesmo iCloud, e nunca é mostrado. Não depende da Apple nem do CloudKit, para poder ser levado para outro backend (Android). É ele que identifica o usuário na base pública, nos links de convite (`uvva.app/invite/<id>`) e nos pedidos de amizade. Não há handle.
+- `id`: um UUID criado no cadastro (decidido em 2026-10-31). Sincroniza pela base privada, por isso é igual em todos os aparelhos com o mesmo iCloud, e nunca é mostrado. Não depende da Apple nem do CloudKit, para poder ser levado para outro backend (Android). É ele que identifica o usuário na base pública, nos links de convite (`uvva.app/invite/<id>`) e nos pedidos de amizade.
+- `handle`: o nome de usuário (`@elisa`, YOU-R14b), sem o `@`, em minúsculas e sem acentos (decidido em 2026-12-05). É reservado sozinho a partir do nome e pode ser trocado em Settings. Os amigos acham a pessoa por ele (FRIENDS FRI-R07c). Só `ProfileRepository.saveHandle` o grava, depois de o `Handle` da base pública estar com a conta: `save` deixa-o como está, para que uma cópia antiga do perfil não o apague. Os links de convite continuam com o `id`, que nunca muda.
 - `phone`: opcional, no formato E.164 (`+351912345678`).
 - `seenTours`: a lista dos tours já vistos, por exemplo `["home"]`. Um tour aparece se o seu id não está na lista.
 
@@ -109,8 +110,10 @@ As tabelas da Loja Pessoal (2.1), criadas e sincronizadas pelo SwiftData. Ficam 
 | --- | --- | --- | --- |
 | `CatalogWine` | wineKey | `data` (o vinho em JSON, `CatalogWineData`), `status` (`active` ou `removed`), `tokens` (palavras do nome e do produtor) | Só o robô |
 | `CatalogSnapshot` | `current` | `version`, `builtAt`, `wineCount`, `prevalence` (Top X%), `wines` (asset: o catálogo inteiro, JSON zlib), `state` (asset: o estado do robô), `textsPtBR` e `textsEn` (assets opcionais com traduções) | Só o robô |
+| `GrapeCatalogSnapshot` | `grape-catalog-current` | `version` (SHA-256 do arquivo), `profiles` (asset JSON) | Só o robô |
 | `WineContribution` | SHA-256(wineKey + id do usuário) | `wineKey`, `contributor` (id do usuário), `data` (o vinho como o rótulo o mostrou) | O usuário que leu; só ele e o robô a leem |
-| `PublicProfile` | id do usuário | firstName, avatar, values (vazio se o mapa não é público) | O dono |
+| `PublicProfile` | id do usuário | firstName, hasMap, values (vazio se o mapa não é público), likedGrapes, likedRegions, photo (asset, JPEG de 512 px), handle | O dono |
+| `Handle` | `handle-<handle>` | userID, releasedAt (quando foi largado) | O dono |
 | `ContactKey` | SHA-256(telefone E.164 + sal) | userID | O dono |
 | `FriendRequest` | `<id de>-<id para>` | from, to, status (`pending`, só informativo) | Quem envia (só o criador altera ou apaga) |
 | `SharedWine` | `<id de>-<id para>-<wineKey>` | from, fromName, to, wineID, wineName, sentAt, snapshot (o vinho em JSON, `SharedWineSnapshot`) | Quem envia (só o criador altera ou apaga); FRIENDS FRI-R11b |
@@ -166,12 +169,14 @@ O SwiftData sincroniza a Loja Pessoal com a base privada sozinho: grava no apare
   - **Cancelar** (D11) ou **remover um amigo** (D4) é apagar o próprio pedido. Quem foi removido vê, no refresh seguinte, um pedido seu sem par a um amigo da cache, e apaga-o também.
   - A cada refresh, a app lê os pedidos com `to` = eu e `from` = eu, aplica o `Friendship`, lê os `PublicProfile` dos amigos e grava a cache `Friend`.
 - **Ver o paladar de um amigo:** a app lê o `PublicProfile` dele.
-- **Mapa privado (YOU-R22):** com "Make chart public" desligado, o `PublicProfile` continua a existir (nome e `hasMap`), mas sem o mapa.
+- **Mapa privado (YOU-R22):** com "Make chart public" desligado, o `PublicProfile` continua a existir (nome, foto, handle e `hasMap`), mas sem o mapa.
+- **Handle (YOU-R14b):** cada handle é um registo `Handle` com o nome `handle-<handle>`. Quem o cria primeiro fica com ele, porque o CloudKit não deixa criar dois registos com o mesmo nome. Na abertura, uma conta sem handle tenta as sugestões do nome (`elisa`, `elisa.kalil`, `elisakalil`, `elisa27`…) até uma estar livre. Trocar reserva o novo antes de largar o antigo. O antigo fica com o mesmo dono e `releasedAt` durante 30 dias, sem que ninguém ache a conta por ele; depois a app do dono apaga o registo e o handle fica livre. Só o dono pode apagar, por isso é a app dele que o faz, na abertura.
+- **Achar por handle (FRI-R07c):** a busca de Amigos com `@` lê o registo `Handle` exato e depois o `PublicProfile` do `userID`. Não há busca por pedaço de handle, para ninguém conseguir listar quem está na UVVA.
 
 ### 4.5 Sair e apagar a conta
 
 - **Sign out:** os dados ficam no iCloud. Uma flag local (`session.signedOut`) leva a app à Welcome até o próximo login.
-- **Apagar a conta (YOU-R27):** primeiro a base pública (`PublicProfile`, `ContactKey` e as `WineContribution` do usuário), depois a Loja Pessoal (Profile, mapas, lembrete), as leituras por enviar e as notificações locais. Se a base pública falhar, nada é apagado e o usuário tenta de novo. Os vinhos que já entraram no catálogo ficam: não têm dados de ninguém.
+- **Apagar a conta (YOU-R27):** primeiro a base pública (`PublicProfile`, `ContactKey`, os `Handle` e as `WineContribution` do usuário), depois a Loja Pessoal (Profile, mapas, lembrete), as leituras por enviar e as notificações locais. Se a base pública falhar, nada é apagado e o usuário tenta de novo. Os vinhos que já entraram no catálogo ficam: não têm dados de ninguém.
 - **Apagar a conta** apaga também os `FriendRequest` enviados. Os recebidos são de quem os enviou e não podem ser apagados; sem `PublicProfile`, ficam fora de todas as listas.
 - **Falta antes do TestFlight:** revogar o token do Sign in with Apple (a App Store exige; precisa de um servidor com a chave privada, previsto num Cloudflare Worker).
 
@@ -186,6 +191,8 @@ Cada corrida:
 3. Aplica as regras de 4.3 e monta o catálogo: a semente, enriquecida, mais os vinhos que os usuários deram a conhecer.
 4. Escreve só os `CatalogWine` que mudaram (e marca `removed` os que saíram), mede a `prevalence` e publica o `CatalogSnapshot`.
 
+O mesmo workflow publica [GrapeCatalog.json](../../Application/Packages/Core/Sources/CoreUI/Resources/GrapeCatalog.json) em um snapshot próprio quando o arquivo muda. Para incluir uma casta, adicione uma entrada com ID permanente, nome, título e sinônimos confirmados. Preencha `paragraphs` para publicar a ficha ou use `null` até a revisão editorial. O app leva esse mesmo arquivo no bundle e consulta a cópia local ao tocar no chip. Ao entrar nas abas ou voltar ao primeiro plano, confere a versão e guarda o novo arquivo após validar o conteúdo.
+
 **Configurar uma vez** (o único trabalho manual; depois não há nada a cuidar):
 
 1. **Chave.** Gerar a chave e a parte pública:
@@ -195,11 +202,13 @@ Cada corrida:
 3. **Tabelas** (Schema › Record Types, em Development). Uma chave de servidor não cria tabelas, então o robô precisa delas antes da primeira corrida:
    - `CatalogWine`: `data` (String), `status` (String), `tokens` (String List).
    - `CatalogSnapshot`: `version` (String), `builtAt` (Date/Time), `wineCount` (Int(64)), `prevalence` (String), `wines` (Asset), `state` (Asset), `textsPtBR` e `textsEn` (Assets opcionais com as traduções).
+   - `GrapeCatalogSnapshot`: `version` (String), `profiles` (Asset). Permissões de leitura pública e escrita do robô, conforme o catálogo de vinhos.
    - A `WineContribution` nasce com a primeira nota guardada num build de Debug com iCloud.
    - `SharedWine` (enviar um vinho a um amigo, FRIENDS FRI-R11b): `from`, `fromName`, `to`, `wineID`, `wineName`, `snapshot` (String), `sentAt` (Date/Time). Ainda por fazer: ver a nota "Falta no CloudKit" no FRIENDS.md.
 4. **Índices** (Schema › Indexes), *queryable*: `recordName` e `modificationDate` em `CatalogWine` e `WineContribution`; `CatalogWine.status`, `CatalogWine.tokens`; `WineContribution.wineKey`, `WineContribution.contributor`. Sem o de `modificationDate`, o robô para com «Field '___modTime' is not marked queryable». Depois disso, *Run workflow* publica os 10 000 vinhos em Development.
    - `SharedWine` (FRIENDS FRI-R11b) nasce com o primeiro vinho enviado num build de Debug com iCloud; precisa de `recordName`, `to` e `from` *queryable* e `sentAt` *sortable*. Sem o de `to`, nem a lista "Sent to you" nem a subscrição das notificações funcionam.
-5. **Permissões** (Schema › Security Roles): em `CatalogWine` e `CatalogSnapshot`, `_icloud` só lê (sem *create*); um papel `Robot` com *create* e *write* nas duas, dado ao usuário dono da chave. Em `WineContribution`, `_world` sem nada, `_icloud` *create*, `_creator` *read* e *write*, e `Robot` *read*. Em `SharedWine`, `_icloud` *create* e *read* (quem recebe lê o registo de quem enviou), `_creator` *write*.
+   - `Handle` (YOU-R14b) nasce com o primeiro handle reservado num build de Debug com iCloud; precisa de `userID` e `releasedAt` *queryable*. Sem eles, os handles largados não são libertados depois dos 30 dias e apagar a conta não apaga os handles. Os campos `photo` (Asset) e `handle` (String) do `PublicProfile` nascem da mesma forma.
+5. **Permissões** (Schema › Security Roles): em `CatalogWine` e `CatalogSnapshot`, `_icloud` só lê (sem *create*); um papel `Robot` com *create* e *write* nas duas, dado ao usuário dono da chave. Em `WineContribution`, `_world` sem nada, `_icloud` *create*, `_creator` *read* e *write*, e `Robot` *read*. Em `SharedWine`, `_icloud` *create* e *read* (quem recebe lê o registo de quem enviou), `_creator` *write*. Em `Handle`, `_icloud` *create* e *read*, `_creator` *write*.
 6. **Deploy Schema Changes** para Production, e correr o workflow outra vez para publicar em Production. Só então um build de TestFlight ou da App Store tem catálogo.
 
 ### Tradução do catálogo

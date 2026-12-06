@@ -16,6 +16,7 @@ struct MapUIModel: Equatable {
     /// "Your last wine raised your tannin." after a rating.
     var lastChange: String?
     var narrative: String
+    var likedGrapes: [String]
 
     var historyDeltas: [MapDeltaRow] {
         var totals: [PalateAxis: Double] = [:]

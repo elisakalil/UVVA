@@ -12,6 +12,11 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
     @State private var shareFormat: ShareFormat = .story
     /// FRI-R12: "Reading by reading" shows each axis only once its pill is tapped.
     @State private var isReadingsExpanded = false
+    /// FRI-R11: "Each axis" too.
+    @State private var isAxesExpanded = false
+    /// The page's scroll, moved only to keep "Set the perfect dinner" still while the page grows above it.
+    @State private var page = ScrollPosition(edge: .top)
+    @State private var pageScroll = PageScroll()
 
     private var model: FriendProfileUIModel { viewModel.uiModel }
     private var resources: FriendProfileResourcesUIModel { model.resources }
@@ -22,7 +27,7 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
             VStack(spacing: 0) {
                 topBar
                 header.padding(.horizontal, 26)
-                FriendProfileTabBar(resources: resources, selected: model.tab, onSelect: viewModel.selectTab)
+                FriendProfileTabBar(resources: resources, selected: model.tab, onSelect: selectTab)
                     .padding(.top, 26)
                 ScrollView {
                     content
@@ -33,6 +38,11 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                         // As on the Home: the cards leave the photo to the scroll view's backdrop, drawn once
                         // behind it, instead of each moving its own copy on every frame of the scroll.
                         .glassPanes(rimOpacity: 0.5)
+                        .coordinateSpace(.named(Self.pageSpace))
+                }
+                .scrollPosition($page)
+                .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+                    pageScroll.y = y
                 }
                 .glassBackdrop()
                 .scrollIndicators(.hidden)
@@ -42,6 +52,8 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
             }
         }
         .foregroundStyle(UVVAColor.creamFill)
+        // FRI-R10a: what the pin did.
+        .overlay(alignment: .top) { NoticeToast(text: model.notice) }
         // The glass shows the hills it scrolls over.
         .environment(\.glassPhoto, .hills)
         .task { await viewModel.load() }
@@ -50,6 +62,7 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                onDismiss: viewModel.wineDismissed) { wine in
             FriendWineView(model: wine, onPrimary: { Task { await viewModel.sendWine() } },
                            onAddToCellar: viewModel.addWineToCellar)
+                .task(id: wine.id) { await viewModel.loadWineSendStatus(wine.id) }
         }
         .newNoteSheet(newNote)
         // FRI-R12a: the label scanner; the wine it reads opens in Friend Wine once it is gone.
@@ -72,10 +85,11 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                 if let share = model.share { TableShareView(model: share, format: shareFormat, onFinish: viewModel.closeShare) }
             }
         }
-        // FRI-R15b: a table kept with this friend, read only.
+        // FRI-R15b: a table kept with this friend, read only; the trash across from its title deletes it.
         .sheet(item: Binding(get: { model.openedSavedTable }, set: { if $0 == nil { viewModel.closeSavedTable() } })) { saved in
             TableSheet(guests: saved.guests, footer: saved.footer, bottles: saved.bottles, recipes: saved.recipes,
-                       canShare: false, table: resources.table, dinner: resources.dinner, onShare: { _ in })
+                       canShare: false, table: resources.table, dinner: resources.dinner, onShare: { _ in },
+                       onDelete: { Task { await viewModel.deleteSavedTable() } })
         }
         .confirmationDialog(model.removeTitle,
                             isPresented: Binding(get: { model.isConfirmingRemoval }, set: { if !$0 { viewModel.cancelRemoval() } }),
@@ -87,19 +101,40 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         }
     }
 
-    /// "Back" in a pill and, on the right, `+` to scan a wine (FRI-R12a), as the `+` of the Cellar and the Home.
+    /// "Back" in a pill and, on the right, the pin to the Home (FRI-R10a) and `+` to scan a wine (FRI-R12a), as the
+    /// `+` of the Cellar and the Home.
     private var topBar: some View {
         FriendsTopBar(caption: nil, backText: resources.table.backText, onBack: viewModel.close) {
-            if model.canScan {
-                Button(action: viewModel.scanWine) {
-                    Text(verbatim: "+")
-                        .font(UVVAFont.sans(38, .ultraLight))
-                        .frame(width: 52, height: 44)
-                        .contentShape(Rectangle())
+            // The pin sits close to `+`: their frames already leave the space between them.
+            HStack(spacing: -4) {
+                if model.canPin {
+                    Button { Task { await viewModel.togglePin() } } label: {
+                        Image(systemName: model.isPinned ? "pin.fill" : "pin")
+                            .font(.system(size: 18, weight: .light))
+                            .contentTransition(.symbolEffect(.replace))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    // In line with `+`, not with "Back": the `+` of 38 pt sits on a line taller than its 44 pt
+                    // frame, so its cross is drawn 3.5 pt under the frame's middle. Offset, so the bar keeps its height.
+                    .offset(y: model.canScan ? 3.5 : 0)
+                    .accessibilityLabel(model.isPinned ? resources.unpinButtonText : resources.pinButtonText)
+                    .accessibilityAddTraits(model.isPinned ? .isSelected : [])
+                    // Without `+`, the pin meets the edge as `+` would.
+                    .padding(.trailing, model.canScan ? 0 : -10)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(resources.scanButtonText)
-                .padding(.trailing, -14)
+                if model.canScan {
+                    Button(action: viewModel.scanWine) {
+                        Text(verbatim: "+")
+                            .font(UVVAFont.sans(38, .ultraLight))
+                            .frame(width: 52, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(resources.scanButtonText)
+                    .padding(.trailing, -14)
+                }
             }
         }
         .padding(.horizontal, 26)
@@ -110,7 +145,7 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
     private var header: some View {
         VStack(spacing: 0) {
             VStack(spacing: 0) {
-                FriendsAvatar(size: 70)
+                FriendsAvatar(photo: model.photo, size: 70)
                 Text(model.name)
                     .font(UVVAFont.sans(27, .ultraLight))
                     .tracking(-0.4)
@@ -118,6 +153,12 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                     .minimumScaleFactor(0.7)
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)
+                if let handle = model.handleText {
+                    Text(handle)
+                        .font(UVVAFont.sans(13))
+                        .opacity(0.6)
+                        .padding(.top, 6)
+                }
                 Text(model.signature)
                     .font(UVVAFont.sans(10))
                     .tracking(2.6)
@@ -130,6 +171,13 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         }
     }
 
+    /// Each tab opens at its top, with nothing kept from the other one's scroll.
+    private func selectTab(_ tab: FriendProfileTab) {
+        page = ScrollPosition(edge: .top)
+        pageScroll = PageScroll()
+        viewModel.selectTab(tab)
+    }
+
     @ViewBuilder private var content: some View {
         switch model.tab {
         case .map: mapTab
@@ -139,13 +187,17 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
 
     // MARK: FRI-R11 · Map
 
-    /// "[Name] Map", then "Picks for [name]" once the catalog has some.
+    /// The friend's map, the grapes and regions they like, then "Picks for [name]" once the catalog has some.
     private var mapTab: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 0) {
             readingsPanel
-            if let wines = model.giftWines, !wines.isEmpty {
+            if !model.likedGrapes.isEmpty || !model.likedRegions.isEmpty { likedCard.padding(.top, cardGap) }
+            // Under the grape curtain while the wines are looked up; left out when the catalog has none.
+            if model.giftWines?.isEmpty != true {
                 // FRI-R11: a wine opens Friend Wine.
-                FriendWinesCard(title: model.giftTitle, rows: wines, onOpen: viewModel.openWine)
+                FriendWinesCard(title: model.giftTitle, rows: model.giftWines,
+                                loadingText: resources.giftLoading(model.firstName), onOpen: viewModel.openWine)
+                    .padding(.top, cardGap)
                     .transition(.opacity)
             }
             // D4: at the foot of the friend, where it is not tapped by chance.
@@ -159,51 +211,69 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         .animation(.easeOut(duration: 0.25), value: model.giftWines)
     }
 
+    /// FRI-R11: the map across the whole card, what its shape says, then each axis behind its pill, with room between
+    /// the parts.
     private var readingsPanel: some View {
         VStack(alignment: .leading, spacing: 0) {
-            FriendsCardTitle(text: model.mapTitle)
+            // The chart takes the card's whole width, past the padding of the text.
             FriendMiniChart(values: model.friendChart, strong: model.strongAxes)
-                .padding(.top, 22)
+                .padding(.horizontal, -20)
             Text(model.caption)
                 .font(UVVAFont.sans(13.5, .regular))
                 .lineSpacing(5)
                 .opacity(0.72)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 16)
-            VStack(spacing: 0) {
-                ForEach(model.readings) { row in
-                    if row.id != model.readings.first?.id {
-                        Rectangle().fill(UVVAColor.creamFill.opacity(0.09)).frame(height: 1)
+                .padding(.top, 30)
+            // The same room, about 44 pt, between each part: the pill's 44 pt tap area already adds some around it.
+            ExpandableCardHeader(title: resources.axesText, isExpanded: $isAxesExpanded, resources: resources.dinner)
+                .padding(.top, 28)
+                // The pill's tap area is taller than the pill: the card's foot stays as close as its top.
+                .padding(.bottom, isAxesExpanded ? 0 : -12)
+            if isAxesExpanded {
+                VStack(spacing: 0) {
+                    ForEach(model.readings) { row in
+                        if row.id != model.readings.first?.id {
+                            Rectangle().fill(UVVAColor.creamFill.opacity(0.09)).frame(height: 1)
+                        }
+                        PalateReadingLine(name: row.name, level: row.level, word: row.word, isStrong: row.isStrong)
                     }
-                    PalateReadingLine(name: row.name, level: row.level, word: row.word, isStrong: row.isStrong)
                 }
+                .padding(.top, 10)
+                .transition(.opacity)
             }
-            .padding(.top, 18)
-            likedSection(model.likedGrapesTitle, model.likedGrapes)
-            likedSection(model.likedRegionsTitle, model.likedRegions)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 22)
         .background { FrostedGlass(radius: UVVARadius.card) }
     }
 
-    /// FRI-R11: "Grapes Marina likes" or "Regions Marina likes", with each name in a chip; nothing when the friend
-    /// rated no wine with one Yes.
+    /// FRI-R11d: "Grapes Marina likes" and "Marina likes wines from this region", the grapes and regions of the wines
+    /// she rated Yes or Maybe, each name in a chip; a part with no name is left out.
+    private var likedCard: some View {
+        VStack(alignment: .leading, spacing: 40) {
+            likedSection(model.likedGrapesTitle, model.likedGrapes, opensGrapeProfile: true)
+            likedSection(model.likedRegionsTitle, model.likedRegions)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 22)
+        .background { FrostedGlass(radius: UVVARadius.card) }
+    }
+
     @ViewBuilder
-    private func likedSection(_ title: String, _ names: [String]) -> some View {
+    private func likedSection(_ title: String, _ names: [String], opensGrapeProfile: Bool = false) -> some View {
         if !names.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(title.uppercased())
-                    .font(UVVAFont.sans(11.5))
-                    .tracking(1.8)
-                    .opacity(0.8)
-                    .accessibilityAddTraits(.isHeader)
-                FlowLayout(spacing: 6, lineSpacing: 8) {
-                    ForEach(names, id: \.self) { Chip(text: $0) }
+            VStack(alignment: .leading, spacing: 18) {
+                FriendsCardTitle(text: title)
+                if opensGrapeProfile {
+                    GrapeChips(names: names)
+                } else {
+                    FlowLayout(spacing: 6, lineSpacing: 8) {
+                        ForEach(names, id: \.self) { Chip(text: $0) }
+                    }
                 }
             }
-            .padding(.top, 24)
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: opensGrapeProfile ? .contain : .combine)
         }
     }
 
@@ -214,18 +284,25 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
     private var compatibility: some View {
         VStack(alignment: .leading, spacing: 0) {
             match
-            readingByReading.padding(.top, 36)
+            readingByReading.padding(.top, cardGap)
             // FRI-R11a: a bottle opens Friend Wine, read on both maps, to send to the friend.
             FriendWinesCard(title: resources.table.openTogetherText, rows: model.togetherWines,
                             loadingText: resources.table.buildingText, emptyText: resources.table.noBottlesText,
                             onOpen: viewModel.openTableWine)
-                .padding(.top, sectionGap)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.pageSpace)).minY } action: {
+                    pageScroll.togetherTop = $0
+                }
+                .padding(.top, cardGap)
             // FRI-R15b: the dinners already kept come before setting a new one.
             if !model.savedTables.isEmpty {
-                savedTables.padding(.top, sectionGap)
+                savedTables.padding(.top, cardGap)
                     .transition(.opacity)
             }
-            dinner.padding(.top, sectionGap)
+            dinner
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.pageSpace)).minY } action: { old, new in
+                    keepDinnerInPlace(movedBy: new - old)
+                }
+                .padding(.top, cardGap)
         }
         .animation(.easeOut(duration: 0.25), value: model.savedTables)
     }
@@ -256,8 +333,19 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         }
     }
 
-    /// Between the parts of Compatibility.
-    private var sectionGap: CGFloat { 52 }
+    /// The bottles of "Open this together" arrive after the page opens, and a dinner kept adds "Saved dinners": both
+    /// grow the page above "Set the perfect dinner". A reader already past the start of the bottles would see the page
+    /// slide back up under them, so the scroll follows the growth and the dinner stays where it was. A reader above
+    /// still sees the bottles push the page down, as they arrive in front of them.
+    ///
+    /// Only growth: when the page shrinks under a reader at its foot, the scroll view already pulls the scroll back.
+    private func keepDinnerInPlace(movedBy grown: CGFloat) {
+        guard grown > 0, pageScroll.y > pageScroll.togetherTop else { return }
+        page.scrollTo(y: pageScroll.y + grown)
+    }
+
+    /// Between the cards and parts of the page, the same on Map and Compatibility.
+    private var cardGap: CGFloat { 36 }
 
     /// "82%" large and thin, and on its right "match with Marina" and what the two maps share.
     private var match: some View {
@@ -300,7 +388,8 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 6)
             .accessibilityHidden(true)
-            readingsHeader
+            ExpandableCardHeader(title: resources.readingByReadingText, isExpanded: $isReadingsExpanded,
+                                 resources: resources.dinner)
                 .padding(.top, 18)
                 // The pill's tap area is taller than the pill: the card's foot stays as close as its top.
                 .padding(.bottom, isReadingsExpanded ? 0 : -12)
@@ -323,22 +412,6 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         .background { FrostedGlass(radius: UVVARadius.card) }
     }
 
-    /// "Reading by reading" and, on its right, the pill that shows or hides each axis, as on the group table.
-    private var readingsHeader: some View {
-        HStack(alignment: .center, spacing: 12) {
-            FriendsCardTitle(text: resources.readingByReadingText)
-            Spacer(minLength: 0)
-            Button { withAnimation(.easeOut(duration: 0.25)) { isReadingsExpanded.toggle() } } label: {
-                PillLabel(text: isReadingsExpanded ? resources.dinner.collapseText : resources.dinner.expandText)
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(resources.readingByReadingText)
-            .accessibilityValue(isReadingsExpanded ? resources.dinner.collapseText : resources.dinner.expandText)
-        }
-    }
-
     // MARK: FRI-R13, R13a, R15 · Set the perfect dinner
 
     /// The choices of the dinner, as chips, and "Set the perfect dinner".
@@ -347,6 +420,41 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
                              onToggleCourse: viewModel.toggleCourse, onPickFood: viewModel.pickFood,
                              onToggleInSeason: viewModel.toggleInSeason, onPickTime: viewModel.pickTime,
                              onSetTable: { Task { await viewModel.setTable() } })
+    }
+}
+
+/// The coordinate space of the page's content, where its parts are measured from its top.
+extension FriendProfileView {
+    fileprivate static var pageSpace: String { "friendProfilePage" }
+}
+
+/// Where the page is scrolled and where "Open this together" starts. Read without drawing the page again, as the
+/// glass backdrop's offset: a scroll must not redraw the page on every frame.
+private final class PageScroll {
+    var y: CGFloat = 0
+    var togetherTop: CGFloat = .infinity
+}
+
+/// A card's title and, on its right, the pill that shows or hides what follows: "Reading by reading" (FRI-R12) and
+/// "Each axis" (FRI-R11), as on the group table.
+struct ExpandableCardHeader: View {
+    var title: String
+    @Binding var isExpanded: Bool
+    var resources: DinnerResourcesUIModel
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            FriendsCardTitle(text: title)
+            Spacer(minLength: 0)
+            Button { withAnimation(.easeOut(duration: 0.25)) { isExpanded.toggle() } } label: {
+                PillLabel(text: isExpanded ? resources.collapseText : resources.expandText)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
+            .accessibilityValue(isExpanded ? resources.collapseText : resources.expandText)
+        }
     }
 }
 

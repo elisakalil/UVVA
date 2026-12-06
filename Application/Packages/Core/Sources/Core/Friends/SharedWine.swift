@@ -1,8 +1,12 @@
 import Foundation
 
 /// A wine sent to a friend (FRI-R11b) as the public database keeps it: one record per sender, friend and wine, so
-/// sending the same wine again only moves it to the top. The friend is told by a push (FRI-R11c).
+/// a repeated send keeps the existing record. The friend is told by a push (FRI-R11c).
 public struct SharedWineRecord: Identifiable, Equatable, Sendable {
+    public static func recordID(from senderID: String, to recipientID: String, wineID: String) -> String {
+        "\(senderID)-\(recipientID)-\(wineID)"
+    }
+
     /// The record's name.
     public var id: String
     public var from: String

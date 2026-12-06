@@ -53,7 +53,8 @@ struct LoadYouUseCase: LoadYouUseCaseProtocol {
         var content = previous
         guard !Task.isCancelled else { return content }
         let allCourses = (pathCourses ?? []) + (grapeCourses ?? []) + (regionCourses ?? [])
-        if let regionCourses { content.regionCatalog = regionCourses }
+        // A partial read keeps the catalog already shown.
+        if pathCourses != nil, grapeCourses != nil, regionCourses != nil { content.catalogCourses = allCourses }
 
         if let activity {
             content.lessons = activity.lessons
@@ -68,9 +69,20 @@ struct LoadYouUseCase: LoadYouUseCaseProtocol {
                     content.certificateCourses[id] = try? await courses.course(id: id)
                 }
             }
+            let startedIDs = activity.startedModuleIDs.union(activity.lessons.values.map(\.courseID))
+            for id in startedIDs {
+                guard !Task.isCancelled else { return content }
+                if let course = byID[id] {
+                    content.startedCourses[id] = course
+                } else if content.startedCourses[id] == nil {
+                    content.startedCourses[id] = try? await courses.course(id: id)
+                }
+            }
 
             let policy = CourseRecommendationPolicy()
-            let completed = policy.completionDates(courses: allCourses, activity: activity)
+            let completed = policy.completionDates(courses: allCourses + content.startedCourses.values, activity: activity)
+            content.startedModuleIDs = startedIDs
+            content.completedModuleIDs = Set(completed.keys)
             if let intro, pathCourses != nil,
                completed[intro.id] == nil || (grapeCourses != nil && regionCourses != nil) {
                 content.recommendation = policy.select(intro: intro, courses: allCourses, activity: activity)

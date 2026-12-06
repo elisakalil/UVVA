@@ -14,5 +14,6 @@ struct RemoveFriendUseCase: RemoveFriendUseCaseProtocol {
         let remaining = try await friends.friends().filter { $0.id != friendID }
         try await friends.replaceFriends(remaining)
         if try await friends.lastTable()?.contains(friendID) == true { try await friends.saveLastTable([]) }
+        if try await friends.pinnedFriend() == friendID { try await friends.pinFriend(nil) }
     }
 }

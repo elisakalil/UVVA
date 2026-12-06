@@ -82,6 +82,8 @@ public struct GuidedTourView<ViewModel: GuidedTourViewModelProtocol>: View {
     }
 }
 
+#if DEBUG
 #Preview {
     GuidedTourView(viewModel: MockGuidedTourViewModel(), frames: [:])
 }
+#endif

@@ -7,16 +7,19 @@ public struct FriendProfileUIModel {
     /// "Marina": the legend and "Reading by reading" name her by her first name.
     var firstName = ""
     var signature = ""
+    /// Their profile photo, over the name; nil without one.
+    var photo: Data?
+    /// "@marina", under the name; nil before they have one.
+    var handleText: String?
     var compatibilityText = ""
 
     // FRI-R11 · Map
-    var mapTitle = ""
     var friendChart: [Double] = []
     var strongAxes: Set<Int> = []
     var caption = ""
     var readings: [FriendReadingUIModel] = []
-    /// "Grapes Marina likes" and "Regions Marina likes", under the readings: from the wines she rated Yes, each
-    /// shown only when there is one.
+    /// FRI-R11d, the card under the map's: "Grapes Marina likes" and "Marina likes wines from this region", from the
+    /// wines she rated Yes or Maybe; each part only when it has a name, and no card when neither has.
     var likedGrapesTitle = ""
     var likedGrapes: [String] = []
     var likedRegionsTitle = ""
@@ -30,6 +33,11 @@ public struct FriendProfileUIModel {
     /// FRI-R12a: the label scanner, while it is open; `canScan` when the app gave one.
     var scanner: NewNoteViewModel?
     var canScan = false
+    /// FRI-R10a: the pin beside `+`, shown when the app keeps one; on for the friend pinned to the Home.
+    var canPin = false
+    var isPinned = false
+    /// The toast at the top: what the pin did.
+    var notice: String?
 
     // FRI-R12 · Compatibility
     var matchTitle = ""

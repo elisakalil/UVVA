@@ -7,6 +7,8 @@ struct FriendProfileResourcesUIModel {
     var readingByReadingText = String(localized: "Reading by reading", bundle: .module)
     var youText = String(localized: "You", bundle: .module)
     var scanButtonText = String(localized: "Scan a wine", bundle: .module)
+    var pinButtonText = String(localized: "Pin to Home", bundle: .module)
+    var unpinButtonText = String(localized: "Unpin from Home", bundle: .module)
     var dinner = DinnerResourcesUIModel()
 
     var removeText = String(localized: "Remove friend", bundle: .module)
@@ -22,17 +24,33 @@ struct FriendProfileResourcesUIModel {
         }
     }
 
-    /// FRI-R11, over the first card of Map: "Beatriz Map".
-    func mapTitle(_ name: String) -> String { String(localized: "\(name) Map", bundle: .module) }
+    /// FRI-R10a: the toast of the pin, and who left the Home when another friend was pinned.
+    func pinnedNotice(_ name: String, replacing replaced: String?) -> String {
+        if let replaced {
+            String(localized: "\(name) now stays pinned to the Home, in place of \(replaced)", bundle: .module)
+        } else {
+            String(localized: "\(name) now stays pinned to the Home", bundle: .module)
+        }
+    }
 
-    /// FRI-R11, under the readings of the first card of Map: the grapes of the wines the friend rated Yes.
+    /// Unpinned, the match card goes back to the closest friend (HOME-R11).
+    var unpinnedNotice = String(localized: "Unpinned. Your Home shows your best match again.", bundle: .module)
+
+    /// FRI-R11, over the readings of the map's card, beside the pill that shows them.
+    var axesText = String(localized: "Each axis", bundle: .module)
+
+    /// FRI-R11d, the card under the map: the grapes of the wines the friend rated Yes or Maybe.
     func likedGrapesTitle(_ name: String) -> String { String(localized: "Grapes \(name) likes", bundle: .module) }
 
-    /// FRI-R11, under the grapes: the regions of the wines the friend rated Yes.
-    func likedRegionsTitle(_ name: String) -> String { String(localized: "Regions \(name) likes", bundle: .module) }
+    /// FRI-R11d, under the grapes: the regions of those wines.
+    func likedRegionsTitle(_ name: String) -> String {
+        String(localized: "\(name) likes wines from this region", bundle: .module)
+    }
 
     /// FRI-R11, over the second card of Map.
     func giftTitle(_ name: String) -> String { String(localized: "Picks for \(name)", bundle: .module) }
+    /// Read out by VoiceOver while "Picks for Marina" is under the grape curtain.
+    func giftLoading(_ name: String) -> String { String(localized: "Looking for picks for \(name)…", bundle: .module) }
 
     func matches(_ value: Int, _ name: String) -> String {
         String(localized: "\(value)% match with \(name)", bundle: .module)

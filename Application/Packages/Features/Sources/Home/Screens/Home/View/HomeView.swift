@@ -78,7 +78,7 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
             }
         }
         .newNoteSheet($newNote, wineList: wineList)
-        .overlay(alignment: .top) { HomeNoticeView(text: wineSheet == nil ? viewModel.uiModel.notice : nil) }
+        .overlay(alignment: .top) { NoticeToast(text: wineSheet == nil ? viewModel.uiModel.notice : nil) }
     }
 
     private func openCellarNote() {
@@ -128,6 +128,8 @@ private struct HomeTourObserver<Tour: GuidedTourViewModelProtocol, Content: View
     var body: some View { content(tour.uiModel.current?.target) }
 }
 
+#if DEBUG
 #Preview {
     HomeView(viewModel: MockHomeViewModel())
 }
+#endif

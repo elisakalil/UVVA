@@ -5,7 +5,7 @@ import Match
 /// One line under the match, behind its Hide button: what the user knows of the grape, of the region, and why the
 /// wine should or should not suit their map.
 public struct NoteInsightUIModel: Identifiable, Equatable {
-    public enum Icon: Equatable { case grape, region, palate }
+    public enum Icon: Equatable { case grape, region, palate, history }
 
     /// How the circle round the icon reads before any word: filled for what the user likes, a dashed line for what
     /// is new to them, a plain line for the rest.

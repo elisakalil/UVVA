@@ -17,6 +17,9 @@ public final class ProfileEntity {
     public var language = "en"
     public var createdAt = Date.distantPast
     @Attribute(.externalStorage) public var photo: Data?
+    /// Left alone by `update(from:)`: a copy of the profile read before the handle was reserved must not take it
+    /// away. Only `ProfileStore.saveHandle` writes it.
+    public var handle: String?
 
     init(_ profile: Profile, createdAt: Date) {
         self.createdAt = createdAt
@@ -36,6 +39,7 @@ public final class ProfileEntity {
 
     public var profile: Profile {
         Profile(id: id, authProvider: AuthProvider(rawValue: authProvider) ?? .apple, authUserID: authUserID,
-                firstName: firstName, phone: phone, mapIsPublic: mapIsPublic, seenTours: Set(seenTours), photo: photo)
+                firstName: firstName, phone: phone, mapIsPublic: mapIsPublic, seenTours: Set(seenTours), photo: photo,
+                handle: handle)
     }
 }

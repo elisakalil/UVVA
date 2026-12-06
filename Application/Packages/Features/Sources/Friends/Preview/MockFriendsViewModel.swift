@@ -23,9 +23,9 @@ final class MockFriendsViewModel: FriendsViewModelProtocol {
             model.canSelect = true
             model.requests = [FriendRequestRowUIModel(id: "ana", name: "Ana", signature: "SPICE · FRUIT · BODY")]
             model.friends = [
-                FriendRowUIModel(id: "bia", name: "Bia Damas", signature: "TANNIN · OAK · BODY", compatibilityText: "74%"),
-                FriendRowUIModel(id: "marina", name: "Marina Alves", signature: "ACIDITY · FRUIT · BODY", compatibilityText: "82%"),
-                FriendRowUIModel(id: "rui", name: "Rui das Neves", signature: "SPICE · FRUIT · SWEETNESS", compatibilityText: "61%")
+                FriendRowUIModel(id: "bia", name: "Bia Damas", handleText: "@biadamas", compatibilityText: "74%"),
+                FriendRowUIModel(id: "marina", name: "Marina Alves", handleText: "@marina", compatibilityText: "82%"),
+                FriendRowUIModel(id: "rui", name: "Rui das Neves", handleText: "@ruineves", compatibilityText: "61%")
             ]
             model.pending = [
                 PendingFriendRowUIModel(id: "added-joao", name: "João Lima", statusText: "ADDED"),
@@ -76,6 +76,9 @@ final class MockFriendsViewModel: FriendsViewModelProtocol {
     func openInvite() {}
     func closeInvite() {}
     func openReceived(_ id: String) async {}
+    func dismissReceived(_ id: String) {
+        uiModel.received.removeAll { $0.id == id }
+    }
     func closeReceived() {}
     func closeSavedTable() {}
     func addReceivedToCellar() {}

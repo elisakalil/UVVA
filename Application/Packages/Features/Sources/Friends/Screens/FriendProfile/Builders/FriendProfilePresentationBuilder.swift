@@ -23,8 +23,9 @@ struct FriendProfilePresentationBuilder {
         model.name = friend.name
         model.firstName = firstName
         model.signature = reading.signature
+        model.photo = friend.photo
+        model.handleText = friend.handle.map { "@" + $0 }
         model.compatibilityText = "\(compatibility)%"
-        model.mapTitle = resources.mapTitle(firstName)
         model.friendChart = friend.map.chartValues
         model.strongAxes = Set(reading.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) })
         model.caption = reading.shortCaption
@@ -43,7 +44,7 @@ struct FriendProfilePresentationBuilder {
         model.dinnerTitle = resources.dinnerTitle(friend.name)
         model.guestsText = resources.guests(friend.name)
         model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, maps: [userMap, friend.map], written: written) }
-        model.togetherWines = bottles.map { $0.map { dinnerBuilder.wineRow($0.wine, axis: $0.axis) } }
+        model.togetherWines = bottles.map { dinnerBuilder.togetherWines($0, maps: [userMap, friend.map]) }
         model.recipes = bottles.map { $0.map(dinnerBuilder.recipe) }
         model.share = bottles.flatMap { $0.isEmpty ? nil : TableShareBuilder(friendNames: [friend.name], userName: userName,
                                                                               bottles: $0, resources: resources.table).build() }

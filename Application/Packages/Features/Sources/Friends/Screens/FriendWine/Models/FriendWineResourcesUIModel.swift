@@ -6,7 +6,6 @@ struct FriendWineResourcesUIModel {
     var findWineText = String(localized: "Find the wine", bundle: .module)
     /// "Find the wine" as a magnifying glass, beside "Add to cellar".
     var findIcon = "magnifyingglass"
-    var backText = String(localized: "Back", bundle: .module)
     var addToCellarText = String(localized: "Add to cellar", bundle: .module)
     var inCellarText = String(localized: "In your cellar", bundle: .module)
     var pairingsText = String(localized: "Pairings", bundle: .module)
@@ -20,14 +19,10 @@ struct FriendWineResourcesUIModel {
     var yourMapText = String(localized: "your map", bundle: .module)
     var youDrinkText = String(localized: "you usually drink", bundle: .module)
     var yourMapLegend = String(localized: "Your map", bundle: .module)
-    var sendingText = String(localized: "Sending…", bundle: .module)
     var sendFailedText = String(localized: "It did not send. Try again.", bundle: .module)
 
     /// FRI-R11b: "Send to Marina".
     func sendTo(_ name: String) -> String { String(localized: "Send to \(name)", bundle: .module) }
-
-    /// FRI-R11b: "Sent to Marina", once it has gone.
-    func sentTo(_ name: String) -> String { String(localized: "Sent to \(name)", bundle: .module) }
 
     /// FRI-R11c: "Marina sent you this wine", over a wine received.
     func sentYou(_ name: String) -> String { String(localized: "\(name) sent you this wine", bundle: .module) }
@@ -52,7 +47,6 @@ struct FriendWineResourcesUIModel {
     // MARK: A group table (FRI-R19)
 
     var sendToTableText = String(localized: "Send to the table", bundle: .module)
-    var sentToTableText = String(localized: "Sent to the table", bundle: .module)
 
     /// "your 4 maps".
     func yourMaps(_ count: Int) -> String { String(localized: "your \(count) maps", bundle: .module) }

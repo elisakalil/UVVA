@@ -6,4 +6,6 @@ struct QuickAddSuggestion: Identifiable, Equatable, Sendable {
     var id: String
     var contactName: String
     var map: PalateMap
+    /// Their profile photo, as published.
+    var photo: Data?
 }

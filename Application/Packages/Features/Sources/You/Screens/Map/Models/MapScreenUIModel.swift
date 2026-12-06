@@ -5,6 +5,9 @@ public struct MapScreenUIModel {
     var name = ""
     var shareMessage = ""
     var yourReadingsText = String(localized: "Your readings", bundle: .module)
+    var collapseText = String(localized: "Collapse", bundle: .module)
+    var expandText = String(localized: "Expand", bundle: .module)
+    var likedGrapesText = String(localized: "Grapes you like", bundle: .module)
     var whereTheMapPointsText = String(localized: "Where the map points", bundle: .module)
     /// QUIZ-R04a to R04c: how the map came from the Quiz answers, in the sheet of "Where the map points".
     var howTheMapIsDrawnText = String(localized: "How your map is drawn", bundle: .module)

@@ -1,4 +1,5 @@
 import Core
+import CoreUI
 import DesignSystem
 import SwiftUI
 
@@ -9,6 +10,7 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
     var focusesHistory = false
     var onHistoryShown: () -> Void = {}
     @State private var sharing = false
+    @State private var showsReadings = true
     /// QUIZ-R04a to R04c: the sheet that says how the map was drawn from the Quiz answers.
     @State private var isExplainingMap = false
 
@@ -26,20 +28,34 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
                         .frame(maxWidth: .infinity)
                         .padding(.top, 6)
 
-                    SectionTitle(text: viewModel.uiModel.yourReadingsText).padding(.top, 48)
-                    VStack(spacing: 0) {
-                        ForEach(model.readings) { row in
-                            ReadingLine(row: row)
+                    HStack(spacing: 12) {
+                        SectionTitle(text: viewModel.uiModel.yourReadingsText)
+                        Spacer(minLength: 0)
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.2)) { showsReadings.toggle() }
+                        } label: {
+                            PillLabel(text: showsReadings ? viewModel.uiModel.collapseText : viewModel.uiModel.expandText)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
-                    .padding(.top, 10)
+                    .padding(.top, 48)
+                    if showsReadings {
+                        VStack(spacing: 0) {
+                            ForEach(model.readings) { row in
+                                ReadingLine(row: row)
+                            }
+                        }
+                        .padding(.top, 10)
+                    }
 
                     if !model.snapshots.isEmpty {
                         // The id takes part of the gap above, so the title lands clear of the scroll's top fade.
                         OverTimeSection(model: model)
                             .padding(.top, 24)
                             .id(Self.historyID)
-                            .padding(.top, 36)
+                            .padding(.top, showsReadings ? 36 : 8)
                             .onChange(of: focusesHistory, initial: true) {
                                 if focusesHistory { onHistoryShown() }
                             }
@@ -56,9 +72,17 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(viewModel.uiModel.howTheMapIsDrawnText))
-                    .padding(.top, 48)
+                    .padding(.top, showsReadings || !model.snapshots.isEmpty ? 48 : 20)
                     Text(model.narrative).font(UVVAFont.sans(14)).lineSpacing(9).opacity(0.86)
                         .padding(.top, 2)
+
+                    if !model.likedGrapes.isEmpty {
+                        VStack(alignment: .leading, spacing: 18) {
+                            SectionTitle(text: viewModel.uiModel.likedGrapesText)
+                            GrapeChips(names: model.likedGrapes)
+                        }
+                        .padding(.top, 36)
+                    }
 
                     ActionButton(viewModel.uiModel.shareMyMapText) { sharing = true }
                         .padding(.top, 40)

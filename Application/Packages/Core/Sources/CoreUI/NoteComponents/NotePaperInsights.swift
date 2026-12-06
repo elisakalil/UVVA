@@ -44,6 +44,7 @@ public struct NotePaperExpandButton: View {
 public struct NotePaperInsights: View {
     @Environment(\.displayScale) private var displayScale
     var insights: [NoteInsightUIModel]
+    private let ink: Color
 
     @ScaledMetric(relativeTo: .footnote) private var textSize: CGFloat = 13
     @ScaledMetric(relativeTo: .caption2) private var detailSize: CGFloat = 11.5
@@ -54,7 +55,12 @@ public struct NotePaperInsights: View {
     private let gap: CGFloat = 30
 
     public init(insights: [NoteInsightUIModel]) {
+        self.init(insights: insights, ink: NotePaper.ink)
+    }
+
+    init(insights: [NoteInsightUIModel], ink: Color) {
         self.insights = insights
+        self.ink = ink
     }
 
     public var body: some View {
@@ -68,16 +74,16 @@ public struct NotePaperInsights: View {
                         Text(insight.category.uppercased())
                             .font(UVVAFont.sans(categorySize, .regular))
                             .tracking(2.4)
-                            .foregroundStyle(NotePaper.ink.opacity(0.72))
+                            .foregroundStyle(ink.opacity(0.72))
                         Text(markdown(insight.text))
                             .font(UVVAFont.sans(textSize))
                             .lineSpacing(3)
-                            .foregroundStyle(NotePaper.ink)
+                            .foregroundStyle(ink)
                         if let detail = insight.detail {
                             Text(detail)
                                 .font(UVVAFont.sans(detailSize))
                                 .lineSpacing(2)
-                                .foregroundStyle(NotePaper.ink.opacity(0.72))
+                                .foregroundStyle(ink.opacity(0.72))
                         }
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -89,7 +95,7 @@ public struct NotePaperInsights: View {
                 .background(alignment: .topLeading) {
                     if !isLast {
                         Rectangle()
-                            .fill(NotePaper.ink.opacity(0.3))
+                            .fill(ink.opacity(0.3))
                             .frame(width: hairline)
                             .padding(.top, circle)
                             .padding(.leading, (circle - hairline) / 2)
@@ -115,16 +121,16 @@ public struct NotePaperInsights: View {
     @ViewBuilder
     private func badge(_ insight: NoteInsightUIModel) -> some View {
         let drawing = icon(insight.icon)
-            .foregroundStyle(insight.tone == .liked ? UVVAColor.parchment : NotePaper.ink)
+            .foregroundStyle(insight.tone == .liked ? UVVAColor.parchment : ink)
             .frame(width: circle, height: circle)
         switch insight.tone {
         case .liked:
-            drawing.background(Circle().fill(NotePaper.ink))
+            drawing.background(Circle().fill(ink))
         case .known:
-            drawing.overlay(Circle().strokeBorder(NotePaper.ink.opacity(0.6), lineWidth: hairline))
+            drawing.overlay(Circle().strokeBorder(ink.opacity(0.6), lineWidth: hairline))
         case .new:
             drawing.overlay(
-                Circle().strokeBorder(NotePaper.ink.opacity(0.6),
+                Circle().strokeBorder(ink.opacity(0.6),
                                       style: StrokeStyle(lineWidth: max(hairline, 0.75), dash: [2.5, 2.5]))
             )
         }
@@ -139,6 +145,9 @@ public struct NotePaperInsights: View {
             UVVAIllustration.pin.resizable().scaledToFit().frame(width: 17, height: 24)
         case .palate:
             UVVAIllustration.wineglass.resizable().scaledToFit().frame(width: 14, height: 25)
+        case .history:
+            Image(systemName: "book")
+                .font(.system(size: 16, weight: .light))
         }
     }
 }

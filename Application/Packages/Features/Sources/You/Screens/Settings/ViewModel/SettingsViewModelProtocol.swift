@@ -7,6 +7,8 @@ public protocol SettingsViewModelProtocol: ObservableObject {
     var uiModel: SettingsUIModel { get }
     associatedtype EditNameModel: EditNameViewModelProtocol
     var editName: EditNameModel { get }
+    associatedtype EditHandleModel: EditHandleViewModelProtocol
+    var editHandle: EditHandleModel { get }
     associatedtype EditPhoneModel: EditPhoneViewModelProtocol
     var editPhone: EditPhoneModel { get }
     associatedtype EditPhotoModel: EditPhotoViewModelProtocol

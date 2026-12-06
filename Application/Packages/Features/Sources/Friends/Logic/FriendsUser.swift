@@ -8,4 +8,6 @@ struct FriendsUser: Equatable, Sendable {
     var firstName: String
     var map: PalateMap
     var inviteLink: URL
+    /// The user's own photo, beside the friends' at a group table.
+    var photo: Data?
 }

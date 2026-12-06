@@ -192,13 +192,14 @@ struct GroupTableTests {
         let table = try await loadedTable(["Marina", "Bia"])
         let bottle = try #require(table.uiModel.togetherWines?.first)
         table.openTableWine(bottle.id)
+        await table.loadWineSendStatus(try #require(table.uiModel.friendWine?.id))
         let wine = try #require(table.uiModel.friendWine)
         #expect(wine.content.percentageCaption == "match with your 3 maps")
         #expect(wine.people.map(\.name) == ["You", "Marina", "Bia"])
         #expect(wine.footer == .send(title: "Send to the table", isEnabled: true, failed: nil))
         await table.sendWine()
         #expect(Set(sharing.records.map(\.to)) == ["marina", "bia"])
-        #expect(table.uiModel.friendWine?.footer == .send(title: "Sent to the table", isEnabled: false, failed: nil))
+        #expect(table.uiModel.friendWine?.footer == .hidden)
         await table.sendWine()
         #expect(sharing.records.count == 2)
     }
@@ -208,6 +209,7 @@ struct GroupTableTests {
         sharing.failSending(to: ["bia"])
         let bottle = try #require(table.uiModel.togetherWines?.first)
         table.openTableWine(bottle.id)
+        await table.loadWineSendStatus(try #require(table.uiModel.friendWine?.id))
         await table.sendWine()
         #expect(sharing.records.map(\.to) == ["marina"])
         #expect(table.uiModel.friendWine?.footer

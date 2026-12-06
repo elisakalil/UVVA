@@ -37,7 +37,7 @@ public struct OnboardingView: View {
             case let .legal(tab):
                 LegalView(tab: tab, onBack: { withAnimation(.smooth) { module.coordinator.back() } })
             case .lookingUpAccount, .done:
-                GrapeLoop().frame(width: 100, height: 140)
+                LookingUpAccountView(viewModel: module.welcome)
             case .name:
                 NameView(viewModel: module.name)
             case .phone:

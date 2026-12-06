@@ -10,9 +10,9 @@ struct SavePhoneUseCase: SavePhoneUseCaseProtocol {
         let phone = try normalizedPhone(national, country: country)
         var updated = profile
         updated.phone = phone
-        try await saveProfile.execute(updated, map: nil, publish: false)
+        let saved = try await saveProfile.execute(updated, map: nil, publish: false)
         if profile.phone != phone { updateContactKey(from: profile.phone, to: phone, userID: profile.id) }
-        return updated
+        return saved
     }
 
     private func normalizedPhone(_ national: String, country: PhoneCountry) throws -> String? {

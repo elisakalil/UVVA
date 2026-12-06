@@ -11,7 +11,8 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
     @Environment(\.openURL) private var openURL
     @FocusState private var isSearchFocused: Bool
-    @State private var scrolled: CGFloat = 0
+    /// How far "Search by name" has faded in. Read only by the search bar, so a scroll redraws nothing else.
+    @State private var searchReveal = ScrollReveal()
     @State private var headerHeight: CGFloat = 0
     /// The height the page is seen in: the empty call sits in its middle (FRI-R06).
     @State private var pageHeight: CGFloat = 0
@@ -36,10 +37,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         ZStack(alignment: .top) {
             PageBackground(photo: UVVAPhoto.hills, veiled: true)
             content
-            searchBar
-                .opacity(searchOpacity)
-                .allowsHitTesting(searchOpacity > 0.5)
-                .accessibilityHidden(searchOpacity <= 0.5)
+            ScrollRevealed(searchReveal, isShown: isInSearch) { searchBar }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if model.isSelecting { selectionBar.transition(.move(edge: .bottom).combined(with: .opacity)) }
@@ -62,10 +60,10 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .fullScreenCover(item: Binding(get: { viewModel.profile }, set: { if $0 == nil { viewModel.closeFriend() } })) { profile in
             FriendProfileView(viewModel: profile, newNote: $newNote)
         }
-        // FRI-R11c: a wine a friend sent, full screen; "Add to cellar" opens the new note once it is gone.
-        .fullScreenCover(item: Binding(get: { model.receivedWine }, set: { if $0 == nil { viewModel.closeReceived() } }),
-                         onDismiss: viewModel.receivedDismissed) { wine in
-            FriendWineView(model: wine, onPrimary: viewModel.addReceivedToCellar, onClose: viewModel.closeReceived)
+        // FRI-R11c: a wine a friend sent, in a large sheet; "Add to cellar" opens the new note once it is gone.
+        .sheet(item: Binding(get: { model.receivedWine }, set: { if $0 == nil { viewModel.closeReceived() } }),
+               onDismiss: viewModel.receivedDismissed) { wine in
+            FriendWineView(model: wine, onPrimary: viewModel.addReceivedToCellar)
         }
         // FRI-R15b: a kept table opened from You › Settings › Tables, read only.
         .sheet(item: Binding(get: { model.openedSavedTable }, set: { if $0 == nil { viewModel.closeSavedTable() } })) { saved in
@@ -98,10 +96,18 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             .padding(.horizontal, 30)
             .padding(.bottom, 32)
             .animation(.easeOut(duration: 0.25), value: model.isReady)
+            // As on the Home: the glass tickets of "Sent to you" leave the photo to the scroll view's backdrop, drawn
+            // once behind it, instead of each moving its own copy on every frame of the scroll.
+            .glassPanes()
         }
+        .glassBackdrop()
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, offset in
-            scrolled = offset
+        // Search fades in after the header scrolls out of view. Only the fade is reported, so once it is whole the
+        // scroll reports nothing more.
+        .onScrollGeometryChange(for: Double.self) {
+            ScrollReveal.opacity(scrolled: $0.contentOffset.y + $0.contentInsets.top, start: headerHeight)
+        } action: { _, opacity in
+            searchReveal.opacity = opacity
         }
         .scrollDismissesKeyboard(.immediately)
         .scrollIndicators(.hidden)
@@ -204,12 +210,6 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     /// The search is open (FRI-R04a): typing in it, or with something typed.
     private var isInSearch: Bool { isSearchFocused || model.isSearching }
 
-    /// Search fades in after the header scrolls out of view and stays visible while in use.
-    private var searchOpacity: Double {
-        if isInSearch { return 1 }
-        return min(1, max(0, (scrolled - headerHeight) / 44))
-    }
-
     /// Quick add, the requests and the friends (or the invite): shown once there is something real to show.
     private var list: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -244,7 +244,6 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                 }
             }
             if model.isEmpty {
-                if !model.isSelecting && !model.pending.isEmpty { pendingFriends }
                 Spacer(minLength: 40)
                 FriendsCompareCall(resources: resources, isDenied: model.quickAdd == .openSettings,
                                    onAdd: { Task { await viewModel.addFriends() } },
@@ -299,11 +298,25 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     }
 
     @ViewBuilder private var searchResults: some View {
-        if model.friends.isEmpty {
-            Text(resources.noMatchesText)
+        // FRI-R07c: a handle typed with the `@`: the person found, or where the lookup stands.
+        if let result = model.handleResult {
+            HandleResultRow(resources: resources, row: result,
+                            onAdd: { Task { await viewModel.add(result.id) } },
+                            onCancel: { Task { await viewModel.cancelRequest(result.id) } },
+                            onAccept: { Task { await viewModel.accept(result.id) } })
+        } else if let text = model.handleSearchText, model.friends.isEmpty {
+            Text(text)
                 .font(UVVAFont.sans(12.5))
                 .opacity(0.76)
                 .padding(.top, 8)
+        }
+        if model.friends.isEmpty {
+            if model.handleResult == nil, model.handleSearchText == nil {
+                Text(resources.noMatchesText)
+                    .font(UVVAFont.sans(12.5))
+                    .opacity(0.76)
+                    .padding(.top, 8)
+            }
         } else {
             if let closest = model.closestText {
                 Text(closest)
@@ -362,25 +375,31 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         }
     }
 
-    /// FRI-R11c: "Sent to you": each wine a friend sent, opening it full screen.
+    /// FRI-R11c: "Sent to you": each wine a friend sent as a slim ticket in a strip across the page, opening it full
+    /// screen. Glass tickets under a title in the brush lettering, not rows with an avatar, so the wines never read
+    /// like the friends under them.
     private var received: some View {
         VStack(alignment: .leading, spacing: 0) {
-            FriendsSectionLabel(text: resources.sentToYouText)
-                .padding(.bottom, 4)
-            ForEach(model.received) { row in
-                Button { Task { await viewModel.openReceived(row.id) } } label: {
-                    HStack(spacing: 14) {
-                        FriendsPersonLabel(name: row.title, signature: row.wineName.uppercased())
-                        Text(verbatim: "›")
-                            .font(UVVAFont.sans(20, .ultraLight))
-                            .opacity(0.4)
-                            .accessibilityHidden(true)
+            FriendsCardTitle(text: resources.sentToYouText)
+            ScrollView(.horizontal) {
+                HStack(spacing: 10) {
+                    ForEach(model.received) { row in
+                        ReceivedWineCard(resources: resources, row: row) {
+                            Task { await viewModel.openReceived(row.id) }
+                        } onDismiss: {
+                            viewModel.dismissReceived(row.id)
+                        }
+                        .transition(.opacity)
                     }
-                    .padding(.vertical, 15)
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                // A name on two lines makes its ticket taller: every ticket follows the tallest.
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 30)
+                .padding(.vertical, 4)
             }
+            .scrollIndicators(.hidden)
+            .padding(.horizontal, -30)
+            .padding(.top, 12)
         }
     }
 
@@ -404,7 +423,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(model.pending) { row in
                 HStack(spacing: 14) {
-                    FriendsPersonLabel(name: row.name, signature: row.statusText)
+                    FriendsPersonLabel(name: row.name, signature: row.statusText, photo: row.photo)
                 }
                 .padding(.vertical, 15)
                 .opacity(0.45)

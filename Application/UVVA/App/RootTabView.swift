@@ -5,30 +5,40 @@ import Friends
 import Home
 import Learn
 import Onboarding
+import Storage
 import SwiftUI
 import You
 
 struct RootTabView: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Bindable var coordinator: AppCoordinator
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var grapeCatalog = GrapeCatalogStore()
     @State private var backdropFrame: CGRect?
     /// The tab bar stays behind the keyboard instead of riding on it.
     @State private var isKeyboardUp = false
     /// A tab that puts its own bar at the bottom (Friends while choosing who comes).
     @State private var isTabBarHidden = false
+    /// The height the app's bar takes at the bottom, measured.
+    @State private var tabBarHeight: CGFloat = 0
     /// HOME-R04: the notifications, opened from the bell in You.
     @State private var showsNotifications = false
 
     var body: some View {
-        ZStack {
+        // The system's tabs under the app's own bar: each tab is made once and kept, taken off the screen while
+        // another is shown, as in Apple's apps. Made again on every return, the Home laid out and drew all its cards
+        // at once and froze the screen for a moment, just as its scroll began.
+        TabView(selection: $coordinator.selectedTab) {
             ForEach(AppTab.allCases) { tab in
-                if tab == coordinator.selectedTab {
-                    tabContent(tab)
-                        .transition(.opacity)
-                }
+                tabContent(tab)
+                    // The system's tabs do not see the room the app's bar takes below them: each is told.
+                    .safeAreaPadding(.bottom, isTabBarShown ? tabBarHeight : 0)
+                    // Only the tab on screen hides the bar or shows the tour its parts: the others are only kept.
+                    .transformPreference(TabBarHiddenKey.self) { if tab != coordinator.selectedTab { $0 = false } }
+                    .transformPreference(SpotlightAnchors.self) { if tab != coordinator.selectedTab { $0 = [:] } }
+                    .toolbarVisibility(.hidden, for: .tabBar)
+                    .tag(tab)
             }
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: coordinator.selectedTab)
         .onPreferenceChange(TabBarHiddenKey.self) { hidden in
             // Friends slides the bar out and back while choosing who comes. When the bar comes back because another
             // tab took the screen (Cancel on a choice opened from the Home, FRI-R20), it is simply there: animated,
@@ -39,11 +49,12 @@ struct RootTabView: View {
             withTransaction(transaction) { isTabBarHidden = hidden }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !isKeyboardUp && !isTabBarHidden {
+            if isTabBarShown {
                 withUnreadNotifications { unread in
                     UVVATabBar(active: $coordinator.selectedTab, marked: unread ? [.you] : [])
                 }
                     .padding(.bottom, 5)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tabBarHeight = $0 }
                     .frame(maxWidth: .infinity)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -87,7 +98,17 @@ struct RootTabView: View {
         .lessonCover(coordinator.learn, onPresented: coordinator.lessonDidPresent)
         .certificateCover(coordinator.learn)
         .animation(.easeOut(duration: 0.35), value: coordinator.tour == nil)
+        .environment(grapeCatalog)
+        .task(id: scenePhase) {
+            // Read off the main thread once the screen is up; `refresh` waits for this read before downloading.
+            await grapeCatalog.load()
+            guard scenePhase == .active else { return }
+            let cloud = CloudKitCatalogService()
+            await grapeCatalog.refresh { try await cloud.grapeCatalog(ifDifferentFrom: $0) }
+        }
     }
+
+    private var isTabBarShown: Bool { !isKeyboardUp && !isTabBarHidden }
 
     @ViewBuilder
     private func tabContent(_ tab: AppTab) -> some View {

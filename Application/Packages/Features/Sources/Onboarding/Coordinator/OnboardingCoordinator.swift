@@ -38,6 +38,13 @@ final class OnboardingCoordinator: OnboardingCoordinatorProtocol {
         }
     }
 
+    /// ONB-R27b: the sign-in is asked again from the Welcome.
+    func accountLookUpFailed() {
+        guard step == .lookingUpAccount else { return }
+        draft.identity = nil
+        flow.lookUpFailed()
+    }
+
     func continueFromName() {
         guard step == .name else { return }
         flow.next()

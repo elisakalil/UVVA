@@ -6,30 +6,15 @@ import SwiftUI
 struct CertificatesView<ViewModel: CertificatesViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
     var onClose: () -> Void
-    @Environment(\.dismiss) private var dismiss
 
+    /// A sheet of 85% of the screen, with no title or close button: it leaves with a drag down.
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            CertificateBackground().ignoresSafeArea()
-            gallery
-            HStack(spacing: 8) {
-                Button(action: { dismiss() }) {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 16, weight: .light))
-                        .frame(width: 40, height: 40)
-                        .background(.ultraThinMaterial, in: Circle())
-                }
-                .accessibilityLabel(Text("Close", bundle: .module))
-                Text(viewModel.uiModel.certificatesText)
-                    .font(UVVAFont.sans(12))
-                    .padding(.horizontal, 18)
-                    .frame(height: 40)
-                    .background(.ultraThinMaterial, in: Capsule())
-            }
-            .padding(.leading, 14)
-            .padding(.top, 12)
-        }
-        .foregroundStyle(UVVAColor.creamFill)
+        gallery
+            .foregroundStyle(UVVAColor.creamFill)
+            .presentationBackground { CertificateBackground() }
+            .presentationDetents([.fraction(0.85)])
+            .presentationDragIndicator(.visible)
+            .presentationCornerRadius(28)
     }
 
     private var gallery: some View {
@@ -60,6 +45,8 @@ struct CertificatesView<ViewModel: CertificatesViewModelProtocol>: View {
                         .accessibilityLabel("\(row.title), \(row.detail)")
                     }
                 }
+                // Below the drag indicator.
+                .padding(.top, 28)
             }
             .scrollIndicators(.hidden)
         }

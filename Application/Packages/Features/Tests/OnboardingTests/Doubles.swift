@@ -34,6 +34,9 @@ final class ProfileRepositorySpy: ProfileRepository {
         if failsToSave { throw URLError(.cannotWriteToFile) }
         profiles.withLock { $0.append(profile) }
     }
+    func saveHandle(_ handle: String?) async throws {
+        profiles.withLock { if !$0.isEmpty { $0[0].handle = handle } }
+    }
     func markTourSeen(_ tour: String) async throws {}
     func deleteAccount() async throws {}
 }
@@ -71,12 +74,39 @@ final class SocialSpy: SocialService {
     func friendRequests(from userID: String) async throws -> [FriendRequestRecord] { [] }
     func deleteFriendRequest(from: String, to: String) async throws {}
     func profiles(ids: [String]) async throws -> [String: PublicProfile] { [:] }
+    func claimHandle(_ handle: String, userID: String) async throws -> Bool { true }
+    func releaseHandle(_ handle: String, userID: String) async throws {}
+    func account(forHandle handle: String) async throws -> PublicProfile? { nil }
+    func removeHandles(of userID: String, releasedBefore date: Date) async throws {}
     func deleteAccount(userID: String, phone: String?) async throws {}
 }
 
 struct CloudStub: CloudAccountStatus {
     var available = true
     func isAvailable() async -> Bool { available }
+}
+
+/// What the user's iCloud answers about the account (ONB-R27b).
+struct AccountLookupStub: AccountCloudLookup {
+    var account: CloudAccount?
+    var fails = false
+
+    func account(authUserID: String) async throws -> CloudAccount? {
+        if fails { throw URLError(.notConnectedToInternet) }
+        return account
+    }
+}
+
+/// A map that reaches the phone later, as SwiftData brings it from iCloud.
+final class MapRepositorySpy: PalateMapRepository {
+    private let stored = Mutex<PalateMap?>(nil)
+
+    func arrive(_ map: PalateMap) { stored.withLock { $0 = map } }
+
+    func currentMap() async throws -> PalateMap? { stored.withLock { $0 } }
+    func saveQuizMap(_ map: PalateMap, at date: Date) async throws {}
+    func history() async throws -> [MapChange] { [] }
+    func saveRatedMap(_ map: PalateMap, wineKey: String, verdict: Verdict, at date: Date) async throws {}
 }
 
 struct ContactsStub: ContactsProviding {

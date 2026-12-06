@@ -13,6 +13,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     @Published public private(set) var uiModel = GroupTableUIModel()
 
     private var bottles: [TableBottle]? { didSet { refresh() } }
+    private var pendingWineReplacements = 0 { didSet { refresh() } }
     /// FRI-R15a: why each bottle goes with its dish, as the model on the phone wrote it.
     private var written: [String: String] = [:] { didSet { refresh() } }
     /// FRI-R15b: the table shown, once kept with "Save for later".
@@ -126,7 +127,9 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
         written = [:]
         savedTable = nil
         do {
-            bottles = try await buildTable.execute(maps: [user.map] + friends.map(\.map), preferences: choice)
+            let keys = await cellarWines.wineKeys()
+            cellarWineKeys = keys
+            bottles = try await buildTable.execute(maps: [user.map] + friends.map(\.map), preferences: choice, excluding: keys)
         } catch {
             logger.error("Group table was not built: \(error.localizedDescription, privacy: .public)")
             bottles = []
@@ -179,6 +182,29 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
 
     private func afterSaving() {}
 
+    func cellarWineSaved(_ wineID: String) async {
+        cellarWineKeys.insert(wineID)
+        guard let current = bottles, current.contains(where: { $0.wine.id == wineID }) else { return }
+        let maps = [user.map] + friends.map(\.map)
+        let choice = builtFor
+        let updated: [TableBottle]
+        do {
+            pendingWineReplacements += 1
+            defer { pendingWineReplacements -= 1 }
+            let owned = await cellarWines.wineKeys().union([wineID])
+            updated = try await buildTable.replaceCellarWines(in: current, maps: maps,
+                                                             preferences: choice, excluding: owned)
+            guard bottles == current, builtFor == choice else { return }
+            cellarWineKeys.formUnion(owned)
+            savedTable = nil
+            bottles = updated
+        } catch {
+            logger.error("Cellar wine could not be replaced: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        await explain(updated, maps: maps)
+    }
+
     // MARK: Friend Wine
 
     public func openTableWine(_ id: String) {
@@ -205,10 +231,19 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
         Task { cellarWineKeys = await cellarWines.wineKeys() }
     }
 
+    public func loadWineSendStatus(_ wineID: String) async {
+        guard sending[wineID] == nil,
+              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id, to: friends.map(\.id)),
+              !Task.isCancelled, sending[wineID] == nil else { return }
+        reached[wineID] = sent
+        sending[wineID] = friends.allSatisfy { sent.contains($0.id) } ? .sent : .idle
+    }
+
     /// Sends the open wine to everyone at the table; a failure says so and lets it be sent again, to those it did
     /// not reach.
     public func sendWine() async {
-        guard let wine = openedWine.flatMap(wine), sending[wine.id] != .sending, sending[wine.id] != .sent else { return }
+        guard let wine = openedWine.flatMap(wine), let status = sending[wine.id],
+              status == .idle || status == .failed else { return }
         sending[wine.id] = .sending
         var failed = false
         for friend in friends where reached[wine.id, default: []].contains(friend.id) == false {
@@ -260,11 +295,13 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
 
     private func refresh() {
         var model = uiModel
-        let builder = GroupTablePresentationBuilder(userMap: user.map, userName: user.firstName, friends: friends,
-                                                    bottles: bottles, written: written, resources: model.resources)
+        let builder = GroupTablePresentationBuilder(userMap: user.map, userName: user.firstName, userPhoto: user.photo,
+                                                    friends: friends, bottles: bottles, written: written,
+                                                    resources: model.resources)
         builder.build(into: &model)
+        if pendingWineReplacements > 0 { model.togetherWines = nil }
         model.friendWine = openedWine.flatMap(wine).map {
-            builder.friendWine($0, sending: sending[$0.id] ?? .idle, isInCellar: cellarWineKeys.contains($0.id))
+            builder.friendWine($0, sending: sending[$0.id] ?? .checking, isInCellar: cellarWineKeys.contains($0.id))
         }
         model.scanner = scanner
         model.canScan = makeWineScan != nil

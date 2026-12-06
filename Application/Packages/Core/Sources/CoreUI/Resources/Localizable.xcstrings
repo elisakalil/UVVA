@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "We don’t know this grape yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conhecemos essa uva ainda"
+          }
+        }
+      }
+    },
     "" : {
       "localizations" : {
         "pt-BR" : {
@@ -3543,6 +3553,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para desenhar o mapa, escolha o tipo e pelo menos uma casta, região, denominação, nota de prova ou tempo em madeira."
+          }
+        }
+      }
+    },
+    "Trivia / History" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curiosidade / História"
           }
         }
       }

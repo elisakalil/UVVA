@@ -20,6 +20,7 @@ struct LoadHomeUseCase: LoadHomeUseCaseProtocol {
         // Only new wines: those in the Cellar are left out of every card that suggests one (HOME-R08a).
         let wines = try await rankWines.execute(for: palate.palateMap, excluding: palate.cellarWineKeys)
         let friendList = (try? await friends.friends()) ?? []
+        let pinned = try? await friends.pinnedFriend()
         var lessonCatalog: [Course] = []
         for kind in [CourseKind.region, .grape, .path] {
             lessonCatalog += try await courses.courses(kind)
@@ -36,6 +37,7 @@ struct LoadHomeUseCase: LoadHomeUseCaseProtocol {
         return HomeLoadResultModel(
             model: HomeContentModel(
                 firstName: profile?.firstName ?? "", palateMap: palate.palateMap, friends: friendList,
+                pinnedFriendID: pinned,
                 courses: startedCourses, lastRating: palate.lastRating, ratedVerdicts: palate.ratedVerdicts,
                 cellarWineKeys: palate.cellarWineKeys, catalog: wines,
                 notifications: [], lessonCatalog: lessonCatalog, modules: snapshot.modules, lessonProgress: progress,

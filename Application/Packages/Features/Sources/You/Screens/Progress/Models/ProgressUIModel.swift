@@ -10,5 +10,12 @@ public struct ProgressUIModel: Equatable {
     var suggestionStatusMessage: String?
     var suggestedCourseID: String?
     var cta: String?
-    var specialistInText = String(localized: "Specialist in", bundle: .module)
+    var level: ProgressLevel?
+    var weekGoal: WeekGoalUIModel?
+    var levelTitle = String(localized: "Your level", bundle: .module)
+    var learnedTitle = String(localized: "Everything you’ve learned", bundle: .module)
+    var weekGoalTitle = String(localized: "Weekly goal", bundle: .module)
+    var fewerDaysText = String(localized: "Fewer days", bundle: .module)
+    var moreDaysText = String(localized: "More days", bundle: .module)
+    var specialistInText = String(localized: "Your expertise", bundle: .module)
 }

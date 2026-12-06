@@ -8,14 +8,13 @@ import SwiftUI
 /// [name]" or, for a wine received, "Add to cellar", as the app's sheet buttons (DesignSystem). A wine for the user and
 /// the friend(s) can be kept too: "Add to cellar" takes the place of "Find the wine", which shrinks to a magnifying
 /// glass beside it.
-/// A sheet over the friend; full screen, with `‹`, when a friend's wine is opened from the tab or its push.
+/// Always a sheet: over the friend, the group table, or the tab when a friend's wine is opened from "Sent to you" or
+/// its push, then with "MARINA SENT YOU THIS WINE" over the name.
 struct FriendWineView: View {
     var model: FriendWineUIModel
     var onPrimary: () -> Void
     /// "Add to cellar" beside the magnifying glass, for a wine read for the user and the friend(s).
     var onAddToCellar: () -> Void = {}
-    /// Full screen: the `‹` that closes it.
-    var onClose: (() -> Void)?
 
     @State private var search: URL?
 
@@ -23,12 +22,12 @@ struct FriendWineView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let onClose { closeBar(onClose) }
+            if let note = model.note { noteBar(note) }
             ScrollView {
                 WineSheetBody(content: model.content, strings: model.strings, onFindWine: nil,
                               headerAccessory: { people }, afterHeader: { EmptyView() })
                     .padding(.horizontal, 26)
-                    .padding(.top, onClose == nil ? 42 : 12)
+                    .padding(.top, model.note == nil ? 42 : 12)
                     .padding(.bottom, 44)
             }
             .scrollIndicators(.hidden)
@@ -42,29 +41,17 @@ struct FriendWineView: View {
         .sheet(item: $search) { url in SafariSheet(url: url).ignoresSafeArea() }
     }
 
-    /// `‹` and "MARINA SENT YOU THIS WINE".
-    private func closeBar(_ onClose: @escaping () -> Void) -> some View {
-        HStack(spacing: 14) {
-            Button(action: onClose) {
-                Text(verbatim: "‹")
-                    .font(UVVAFont.sans(26, .ultraLight))
-                    .frame(width: 24, height: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(model.resources.backText)
-            if let note = model.note {
-                Text(note.uppercased())
-                    .font(UVVAFont.sans(9, .medium))
-                    .tracking(2.2)
-                    .opacity(0.62)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 0)
-        }
-        .foregroundStyle(ink)
-        .padding(.horizontal, 22)
-        .padding(.top, 8)
+    /// "MARINA SENT YOU THIS WINE", over a wine received; the sheet is closed by pulling it down.
+    private func noteBar(_ note: String) -> some View {
+        Text(note.uppercased())
+            .font(UVVAFont.sans(9, .medium))
+            .tracking(2.2)
+            .opacity(0.62)
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(ink)
+            .padding(.horizontal, 26)
+            .padding(.top, 34)
     }
 
     /// A scanned wine (FRI-R12a): each one's match under the producer, "You 68%" beside "Marina 81%"; at a group
@@ -105,8 +92,15 @@ struct FriendWineView: View {
             } else if let url = model.content.findURL {
                 WineSheetButton(title: model.resources.findWineText, style: .outlined) { search = url }
             }
-            WineTastingActions(question: nil, primaryTitle: primaryTitle, isPrimaryEnabled: isPrimaryEnabled,
-                               onPrimary: onPrimary)
+            switch model.footer {
+            case .hidden:
+                EmptyView()
+            case let .send(title, isEnabled, _):
+                primaryAction(title, isEnabled: isEnabled)
+            case let .addToCellar(isInCellar):
+                primaryAction(isInCellar ? model.resources.inCellarText : model.resources.addToCellarText,
+                              isEnabled: !isInCellar)
+            }
         }
         .animation(.easeOut(duration: 0.2), value: model.footer)
         .animation(.easeOut(duration: 0.2), value: model.cellar)
@@ -146,18 +140,7 @@ struct FriendWineView: View {
         }
     }
 
-    private var primaryTitle: String {
-        switch model.footer {
-        case let .send(title, _, _): title
-        case let .addToCellar(isInCellar):
-            isInCellar ? model.resources.inCellarText : model.resources.addToCellarText
-        }
-    }
-
-    private var isPrimaryEnabled: Bool {
-        switch model.footer {
-        case let .send(_, isEnabled, _): isEnabled
-        case let .addToCellar(isInCellar): !isInCellar
-        }
+    private func primaryAction(_ title: String, isEnabled: Bool) -> some View {
+        WineTastingActions(question: nil, primaryTitle: title, isPrimaryEnabled: isEnabled, onPrimary: onPrimary)
     }
 }

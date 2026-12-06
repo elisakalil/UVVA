@@ -6,6 +6,8 @@ public struct GroupTableUIModel {
     var membersText = ""
     /// The names on the chips, the user last.
     var memberNames: [String] = []
+    /// The photo of each of `memberNames`, in the same order; nil without one.
+    var memberPhotos: [Data?] = []
     /// "4 maps · one bottle".
     var mapsText = ""
     var matchTitle = ""

@@ -21,6 +21,12 @@ struct TableResourcesUIModel {
     var savedText = String(localized: "Saved", bundle: .module)
     /// FRI-R15b: the kept tables with a friend, on their Compatibility.
     var savedDinnersText = String(localized: "Saved dinners", bundle: .module)
+    /// FRI-R15b: the trash beside the title of a kept table, and the question before it goes.
+    var deleteDinnerText = String(localized: "Delete dinner", bundle: .module)
+    var deleteDinnerTitleText = String(localized: "Delete this dinner?", bundle: .module)
+    var deleteDinnerBodyText = String(localized: "It leaves your saved dinners. This can’t be undone.", bundle: .module)
+    var deleteText = String(localized: "Delete", bundle: .module)
+    var cancelText = String(localized: "Cancel", bundle: .module)
     var invitedText = String(localized: "You're invited to dinner", bundle: .module)
     var tonightText = String(localized: "Tonight's table", bundle: .module)
     var guideText = String(localized: "What to buy", bundle: .module)

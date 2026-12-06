@@ -8,7 +8,8 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
     @Binding private var newNote: NewNoteViewModel?
     @FocusState private var isSearchFocused: Bool
-    @State private var scrolled: CGFloat = 0
+    /// How far "Search your cellar" has faded in. Read only by the search bar, so a scroll redraws nothing else.
+    @State private var searchReveal = ScrollReveal()
     @State private var headerHeight: CGFloat = 0
     @State private var position = ScrollPosition()
 
@@ -34,10 +35,7 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
         ZStack(alignment: .top) {
             PageBackground(blur: 2, veiled: true)
             content
-            searchBar
-                .opacity(searchOpacity)
-                .allowsHitTesting(searchOpacity > 0.5)
-                .accessibilityHidden(searchOpacity <= 0.5)
+            ScrollRevealed(searchReveal, isShown: isSearchFocused || model.isSearching) { searchBar }
         }
         .foregroundStyle(UVVAColor.creamFill)
         .animation(.easeOut(duration: 0.2), value: model.isSearching)
@@ -78,12 +76,6 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .accessibilityAddTraits(.isStaticText)
         }
-    }
-
-    /// Search fades in after the header scrolls out of view and stays visible while in use.
-    private var searchOpacity: Double {
-        if isSearchFocused || model.isSearching { return 1 }
-        return min(1, max(0, (scrolled - headerHeight) / 44))
     }
 
     private var header: some View {
@@ -143,8 +135,12 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
                 cellarContent.transition(.opacity)
             }
         }
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, offset in
-            scrolled = offset
+        // Search fades in after the header scrolls out of view. Only the fade is reported, so once it is whole the
+        // scroll reports nothing more.
+        .onScrollGeometryChange(for: Double.self) {
+            ScrollReveal.opacity(scrolled: $0.contentOffset.y + $0.contentInsets.top, start: headerHeight)
+        } action: { _, opacity in
+            searchReveal.opacity = opacity
         }
         .scrollDismissesKeyboard(.immediately)
         .scrollIndicators(.hidden)

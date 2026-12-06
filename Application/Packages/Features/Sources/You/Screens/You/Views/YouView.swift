@@ -83,7 +83,10 @@ public struct YouView<ViewModel: YouViewModelProtocol>: View {
         }
         // The next sheet opens small again, however far this one was dragged.
         .sheet(item: $selectedProgressStat, onDismiss: { progressDetent = Self.progressOpeningDetent }) { stat in
-            ProgressDetailSheet(stat: stat)
+            ProgressDetailSheet(stat: stat) { id in
+                selectedProgressStat = nil
+                viewModel.progress.openCourse(id)
+            }
             .presentationBackground {
                 PageBackground(photo: viewModel.uiModel.backgroundPhoto, veiled: true)
             }

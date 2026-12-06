@@ -6,30 +6,17 @@ import SwiftUI
 struct TablesView<ViewModel: TablesViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
     var onClose: () -> Void
-    @Environment(\.dismiss) private var dismiss
 
+    /// A sheet of 85% of the screen, with no title or close button: it leaves with a drag down. Its background is
+    /// the cream paper of the tables themselves, light so the drag indicator shows dark on it.
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            CertificateBackground().ignoresSafeArea()
-            gallery
-            HStack(spacing: 8) {
-                Button(action: { dismiss() }) {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 16, weight: .light))
-                        .frame(width: 40, height: 40)
-                        .background(.ultraThinMaterial, in: Circle())
-                }
-                .accessibilityLabel(Text("Close", bundle: .module))
-                Text(viewModel.uiModel.tablesText)
-                    .font(UVVAFont.sans(12))
-                    .padding(.horizontal, 18)
-                    .frame(height: 40)
-                    .background(.ultraThinMaterial, in: Capsule())
-            }
-            .padding(.leading, 14)
-            .padding(.top, 12)
-        }
-        .foregroundStyle(UVVAColor.creamFill)
+        gallery
+            .foregroundStyle(SavedTableCard.ink)
+            .presentationBackground(SavedTableCard.paper)
+            .preferredColorScheme(.light)
+            .presentationDetents([.fraction(0.85)])
+            .presentationDragIndicator(.visible)
+            .presentationCornerRadius(28)
     }
 
     private var gallery: some View {
@@ -40,13 +27,15 @@ struct TablesView<ViewModel: TablesViewModelProtocol>: View {
                     ForEach(viewModel.uiModel.rows) { row in
                         Button { onClose(); viewModel.open(row.id) } label: {
                             SavedTableThumbnail(model: row.card, width: width)
-                                .overlay(Rectangle().strokeBorder(UVVAColor.creamFill.opacity(0.65), lineWidth: 0.5))
+                                .overlay(Rectangle().strokeBorder(SavedTableCard.ink.opacity(0.2), lineWidth: 0.5))
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(row.card.guests), \(row.card.dateText)")
                     }
                 }
+                // Below the drag indicator.
+                .padding(.top, 28)
             }
             .scrollIndicators(.hidden)
         }

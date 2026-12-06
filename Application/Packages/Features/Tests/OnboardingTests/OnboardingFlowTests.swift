@@ -30,6 +30,13 @@ struct OnboardingFlowTests {
         #expect(flow.step == .done)
     }
 
+    @Test func ONB_R27b_failedLookUp_backToTheWelcome() {
+        var flow = OnboardingFlow()
+        flow.signedIn()
+        flow.lookUpFailed()
+        #expect(flow.step == .welcome)
+    }
+
     // MARK: ONB-R08 · Legal
 
     @Test func ONB_R08_legal_opensFromTheWelcome_andGoesBack() {

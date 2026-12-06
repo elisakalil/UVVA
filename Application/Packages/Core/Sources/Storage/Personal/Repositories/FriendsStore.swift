@@ -90,6 +90,19 @@ public actor FriendsStore: StoreActor, FriendsRepository {
         try modelContext.save()
     }
 
+    /// The latest pin wins: an older one that came back by sync is left out.
+    public func pinnedFriend() throws -> String? {
+        try modelContext.fetch(FetchDescriptor<PinnedFriendEntity>())
+            .max { $0.pinnedAt < $1.pinnedAt }?
+            .friendID
+    }
+
+    public func pinFriend(_ friendID: String?) throws {
+        for old in try modelContext.fetch(FetchDescriptor<PinnedFriendEntity>()) { modelContext.delete(old) }
+        if let friendID { modelContext.insert(PinnedFriendEntity(friendID: friendID, pinnedAt: .now)) }
+        try modelContext.save()
+    }
+
     /// One per table: a copy that came back by sync is left out.
     public func savedTables() throws -> [SavedTable] {
         var seen = Set<String>()
@@ -103,6 +116,13 @@ public actor FriendsStore: StoreActor, FriendsRepository {
             modelContext.delete(old)
         }
         modelContext.insert(try SavedTableEntity(table))
+        try modelContext.save()
+    }
+
+    public func deleteTable(_ id: String) throws {
+        for old in try modelContext.fetch(FetchDescriptor<SavedTableEntity>()) where old.tableID == id {
+            modelContext.delete(old)
+        }
         try modelContext.save()
     }
 }

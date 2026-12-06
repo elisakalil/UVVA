@@ -21,6 +21,7 @@ public protocol GroupTableViewModelProtocol: ObservableObject, Identifiable {
     func openTableWine(_ id: String)
     func closeWine()
     /// Sends the open wine to everyone at the table.
+    func loadWineSendStatus(_ wineID: String) async
     func sendWine() async
     /// "Add to cellar" on a wine for the table: Friend Wine closes, and once it is gone the Cellar's new note opens.
     func addWineToCellar()

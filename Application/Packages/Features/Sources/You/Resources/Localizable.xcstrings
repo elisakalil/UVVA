@@ -37,6 +37,16 @@
         }
       }
     },
+    "%@ wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos de %@"
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "localizations" : {
         "en" : {
@@ -49,6 +59,99 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {},
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days a week" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day a week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days a week"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia por semana"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias por semana"
+                }
+              }
+            }
           }
         }
       }
@@ -69,6 +172,46 @@
         }
       }
     },
+    "%lld of %lld lessons" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld lições"
+          }
+        }
+      }
+    },
+    "%lld of %lld modules" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld módulos"
+          }
+        }
+      }
+    },
+    "%lld XP earned" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP ganhos"
+          }
+        }
+      }
+    },
+    "%lld XP in total" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP no total"
+          }
+        }
+      }
+    },
     "A course for you" : {
       "localizations" : {
         "pt-BR" : {
@@ -79,12 +222,32 @@
         }
       }
     },
+    "A lesson" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma lição"
+          }
+        }
+      }
+    },
     "Add" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar"
+          }
+        }
+      }
+    },
+    "Advanced" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avançado"
           }
         }
       }
@@ -145,36 +308,6 @@
         }
       }
     },
-    "At the advanced stage of The Path, connections like these are becoming part of how you read a wine." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No nível avançado da Trilha, essas relações começam a fazer parte da maneira como você interpreta um vinho."
-          }
-        }
-      }
-    },
-    "At the expert stage of The Path, the details of place and grape are becoming part of your own reading of wine." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No nível especialista da Trilha, as particularidades da origem e da casta passam a fazer parte da sua leitura do vinho."
-          }
-        }
-      }
-    },
-    "At the intermediate stage of The Path, these studies are giving you more ways to connect what you learn to what’s in the glass." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No nível intermediário da Trilha, você começa a conectar melhor seus estudos ao que encontra na taça."
-          }
-        }
-      }
-    },
     "Before dinner" : {
       "localizations" : {
         "pt-BR" : {
@@ -185,12 +318,22 @@
         }
       }
     },
-    "Bottles" : {
+    "Bordeaux reds" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garrafas"
+            "value" : "tintos de Bordeaux"
+          }
+        }
+      }
+    },
+    "Burgundy wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos da Borgonha"
           }
         }
       }
@@ -215,12 +358,32 @@
         }
       }
     },
+    "Champagne" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Champagne"
+          }
+        }
+      }
+    },
     "Change photo" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trocar foto"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher"
           }
         }
       }
@@ -235,12 +398,22 @@
         }
       }
     },
-    "Close" : {
+    "Collapse" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fechar"
+            "value" : "Recolher"
+          }
+        }
+      }
+    },
+    "Current streak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequência atual"
           }
         }
       }
@@ -295,12 +468,72 @@
         }
       }
     },
-    "Every wine story begins somewhere. Finish your first course and see where yours takes you." : {
+    "Done" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toda história com o vinho tem um começo. Conclua seu primeiro curso e veja aonde ele leva."
+            "value" : "Concluído"
+          }
+        }
+      }
+    },
+    "Each lesson adds XP the first time you finish it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada lição soma XP na primeira vez que você a conclui."
+          }
+        }
+      }
+    },
+    "Essential" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essencial"
+          }
+        }
+      }
+    },
+    "Every day you finished at least one lesson." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada dia em que você concluiu pelo menos uma lição."
+          }
+        }
+      }
+    },
+    "Everything you’ve learned" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo que você aprendeu"
+          }
+        }
+      }
+    },
+    "Expand" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expandir"
+          }
+        }
+      }
+    },
+    "Expert" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Especialista"
           }
         }
       }
@@ -315,6 +548,66 @@
         }
       }
     },
+    "Fewer days" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menos dias"
+          }
+        }
+      }
+    },
+    "Finish a grape or region course to see your expertise here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conclua um curso de uva ou de região para ver sua especialidade aqui."
+          }
+        }
+      }
+    },
+    "Finish your first course to see your expertise here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conclua seu primeiro curso para ver sua especialidade aqui."
+          }
+        }
+      }
+    },
+    "fortified wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos fortificados"
+          }
+        }
+      }
+    },
+    "fortified-wine grapes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uvas de vinho fortificado"
+          }
+        }
+      }
+    },
+    "French classics" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clássicos da França"
+          }
+        }
+      }
+    },
     "Friends" : {
       "localizations" : {
         "pt-BR" : {
@@ -325,22 +618,232 @@
         }
       }
     },
-    "From %@, you’re getting to know wine through the places that make it. Your map already crosses borders." : {
+    "Friends can find you by it" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A partir de %@, você está conhecendo o vinho pelos lugares onde ele é feito. Seu mapa já atravessa fronteiras."
+            "value" : "Seus amigos te encontram por ele"
           }
         }
       }
     },
-    "From %@, you’re learning to hear the different voices a grape can bring to wine. Variety is the thread running through your studies." : {
+    "From 3 to 20 characters" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A partir de %@, você está descobrindo as diferentes expressões que uma casta pode ter no vinho. A variedade conecta seus estudos."
+            "value" : "De 3 a 20 caracteres"
+          }
+        }
+      }
+    },
+    "from Argentina" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Argentina"
+          }
+        }
+      }
+    },
+    "from Australia" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Austrália"
+          }
+        }
+      }
+    },
+    "from Austria" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Áustria"
+          }
+        }
+      }
+    },
+    "from Central Europe" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Europa Central"
+          }
+        }
+      }
+    },
+    "from Chile" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Chile"
+          }
+        }
+      }
+    },
+    "from Europe" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Europa"
+          }
+        }
+      }
+    },
+    "from France" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da França"
+          }
+        }
+      }
+    },
+    "from Georgia" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Geórgia"
+          }
+        }
+      }
+    },
+    "from Germany" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Alemanha"
+          }
+        }
+      }
+    },
+    "from Greece" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Grécia"
+          }
+        }
+      }
+    },
+    "from Hungary" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Hungria"
+          }
+        }
+      }
+    },
+    "from Italy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Itália"
+          }
+        }
+      }
+    },
+    "from New Zealand" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Nova Zelândia"
+          }
+        }
+      }
+    },
+    "from Portugal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Portugal"
+          }
+        }
+      }
+    },
+    "from South Africa" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da África do Sul"
+          }
+        }
+      }
+    },
+    "from South America" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da América do Sul"
+          }
+        }
+      }
+    },
+    "from Spain" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Espanha"
+          }
+        }
+      }
+    },
+    "from the Iberian Peninsula" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da Península Ibérica"
+          }
+        }
+      }
+    },
+    "from the New World" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Novo Mundo"
+          }
+        }
+      }
+    },
+    "from the United States" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dos Estados Unidos"
+          }
+        }
+      }
+    },
+    "from Uruguay" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Uruguai"
           }
         }
       }
@@ -365,6 +868,26 @@
         }
       }
     },
+    "Grapes you like" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvas que você gosta"
+          }
+        }
+      }
+    },
+    "Handle" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome de usuário"
+          }
+        }
+      }
+    },
     "How your map is drawn" : {
       "localizations" : {
         "pt-BR" : {
@@ -381,6 +904,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acabei de concluir %@ na UVVA."
+          }
+        }
+      }
+    },
+    "Intermediate" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediário"
           }
         }
       }
@@ -405,6 +938,16 @@
         }
       }
     },
+    "Longest streak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maior sequência"
+          }
+        }
+      }
+    },
     "Make chart public" : {
       "localizations" : {
         "pt-BR" : {
@@ -421,16 +964,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa"
-          }
-        }
-      }
-    },
-    "Maybe again" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talvez beberia de novo"
           }
         }
       }
@@ -455,6 +988,16 @@
         }
       }
     },
+    "More days" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais dias"
+          }
+        }
+      }
+    },
     "My Map" : {
       "localizations" : {
         "pt-BR" : {
@@ -475,6 +1018,16 @@
         }
       }
     },
+    "Next: %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo: %@"
+          }
+        }
+      }
+    },
     "Nice to meet you" : {
       "localizations" : {
         "pt-BR" : {
@@ -491,16 +1044,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lembretes desativados. Abra a app quando quiser."
-          }
-        }
-      }
-    },
-    "Not again" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não beberia de novo"
           }
         }
       }
@@ -545,12 +1088,32 @@
         }
       }
     },
-    "On the beginner stretch of The Path, these discoveries are giving the basics a place to take root." : {
+    "of %lld days" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nos primeiros passos da Trilha, essas descobertas ajudam a consolidar os fundamentos."
+            "value" : "de %lld dias"
+          }
+        }
+      }
+    },
+    "of 1 day" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de 1 dia"
+          }
+        }
+      }
+    },
+    "Ongoing" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cursando"
           }
         }
       }
@@ -565,22 +1128,22 @@
         }
       }
     },
+    "Only letters, numbers, . and _" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só letras, números, . e _"
+          }
+        }
+      }
+    },
     "Other modules" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros módulos"
-          }
-        }
-      }
-    },
-    "Other wines" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outros vinhos"
           }
         }
       }
@@ -675,12 +1238,42 @@
         }
       }
     },
+    "red wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos tintos"
+          }
+        }
+      }
+    },
+    "red-wine grapes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uvas de vinho tinto"
+          }
+        }
+      }
+    },
     "Redo the map" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refazer o mapa"
+          }
+        }
+      }
+    },
+    "reds" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tintos"
           }
         }
       }
@@ -711,6 +1304,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover foto"
+          }
+        }
+      }
+    },
+    "Rhône wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos do Rhône"
           }
         }
       }
@@ -805,12 +1408,32 @@
         }
       }
     },
-    "Specialist in" : {
+    "Someone already has that handle. Try another." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Especialista em"
+            "value" : "Alguém já usa esse nome de usuário. Tente outro."
+          }
+        }
+      }
+    },
+    "sparkling wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "espumantes"
+          }
+        }
+      }
+    },
+    "sparkling-wine grapes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uvas de espumante"
           }
         }
       }
@@ -825,6 +1448,26 @@
         }
       }
     },
+    "sweet wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos doces"
+          }
+        }
+      }
+    },
+    "sweet-wine grapes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uvas de vinho doce"
+          }
+        }
+      }
+    },
     "Tables" : {
       "localizations" : {
         "pt-BR" : {
@@ -835,28 +1478,22 @@
         }
       }
     },
+    "That one is reserved" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse é reservado"
+          }
+        }
+      }
+    },
     "That photo could not be opened. Try another one." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível abrir essa foto. Tente outra."
-          }
-        }
-      }
-    },
-    "The grapes you’ve studied lead to %@. With %@ as your guide, that corner of the wine map is coming into focus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "The grapes you’ve studied lead to %1$@. With %2$@ as your guide, that corner of the wine map is coming into focus."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As castas que você estudou levam a %1$@. Com %2$@ como guia, você começa a conhecer melhor esse canto do mundo do vinho."
           }
         }
       }
@@ -931,12 +1568,32 @@
         }
       }
     },
+    "To do" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta"
+          }
+        }
+      }
+    },
     "Turn reminders off" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar lembretes"
+          }
+        }
+      }
+    },
+    "Weekly goal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta da semana"
           }
         }
       }
@@ -971,22 +1628,52 @@
         }
       }
     },
+    "white wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos brancos"
+          }
+        }
+      }
+    },
+    "white-wine grapes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uvas de vinho branco"
+          }
+        }
+      }
+    },
+    "whites" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "brancos"
+          }
+        }
+      }
+    },
+    "wines %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vinhos %@"
+          }
+        }
+      }
+    },
     "With my coffee" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com meu café"
-          }
-        }
-      }
-    },
-    "Would drink again" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beberia de novo"
           }
         }
       }
@@ -1001,60 +1688,12 @@
         }
       }
     },
-    "You know %@ from its vineyards down to the grape. With %@ as your guide, you can follow a thread from the landscape into the glass." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You know %1$@ from its vineyards down to the grape. With %2$@ as your guide, you can follow a thread from the landscape into the glass."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você conhece %1$@ dos vinhedos às castas. Com %2$@ como guia, pode ligar o que vê na paisagem ao que sente na taça."
-          }
-        }
-      }
-    },
-    "You know %@ from the ground up. Follow %@ and the landscape begins to make sense in the glass." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You know %1$@ from the ground up. Follow %2$@ and the landscape begins to make sense in the glass."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você conhece %1$@ desde o solo. Ao acompanhar %2$@ pela região, fica mais fácil reconhecer a paisagem na taça."
-          }
-        }
-      }
-    },
-    "You know %@ well enough to follow %@ across borders. The same grape gives you a way to read each place." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You know %1$@ well enough to follow %2$@ across borders. The same grape gives you a way to read each place."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você conhece %1$@ bem o suficiente para seguir %2$@ além das fronteiras. A mesma casta ajuda a entender cada lugar."
-          }
-        }
-      }
-    },
-    "You know %@, different corners of the same wine country. Your studies give you a way to read the differences from one vineyard to the next." : {
+    "You finished The Path." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você conhece %@, diferentes cantos do mesmo país vinícola. Seus estudos ajudam a perceber as diferenças de um vinhedo para outro."
+            "value" : "Você concluiu a trilha."
           }
         }
       }
@@ -1069,110 +1708,32 @@
         }
       }
     },
-    "You’re at the advanced stage of The Path. A glass is becoming a set of clues you can trace back through the cellar and the vineyard." : {
+    "You’re a specialist in %@: %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você está no nível avançado da Trilha. O que aparece na taça começa a dar pistas sobre a vinícola e o vinhedo."
+            "value" : "Você é especialista em %1$@: %2$@."
           }
         }
       }
     },
-    "You’re at the expert stage of The Path. The smallest details in the glass can open up the longest stories." : {
+    "You’re exploring wines from all over: %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você está no nível especialista da Trilha. Os menores detalhes na taça podem revelar histórias que vêm de longe."
+            "value" : "Você está explorando vinhos do mundo todo: %@."
           }
         }
       }
     },
-    "You’re at the intermediate stage of The Path. The pieces are starting to fit together, from what happens in the vineyard to what finally shows up in the glass." : {
+    "You’ve started with %@: %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você está no nível intermediário da Trilha. As peças começam a se encaixar, do que acontece no vinhedo ao que chega à taça."
-          }
-        }
-      }
-    },
-    "You’re getting to know %@ by following its grapes. %@ give you different ways into the same wine country." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You’re getting to know %1$@ by following its grapes. %2$@ give you different ways into the same wine country."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você está conhecendo %1$@ por suas castas. %2$@ ajudam a entender o mesmo país vinícola por perspectivas diferentes."
-          }
-        }
-      }
-    },
-    "You’re getting to know %@ through its grapes. %@ are voices in a blend you’re learning to hear." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You’re getting to know %1$@ through its grapes. %2$@ are voices in a blend you’re learning to hear."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você está conhecendo %1$@ por suas castas. Com %2$@, começa a reconhecer as diferentes contribuições de cada uva num corte."
-          }
-        }
-      }
-    },
-    "You’re getting to know %@ through its vineyards. Your studies also follow %@, another thread to pull as your map grows." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You’re getting to know %1$@ through its vineyards. Your studies also follow %2$@, another thread to pull as your map grows."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você está conhecendo %1$@ por seus vinhedos. Seus estudos também passam por %2$@ e ampliam seu mapa."
-          }
-        }
-      }
-    },
-    "You’re getting to know %@, where the story in the glass begins in the vineyard." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você está conhecendo %@, onde a história do que chega à taça começa no vinhedo."
-          }
-        }
-      }
-    },
-    "You’re on the beginner stretch of The Path. The next glass already has a little more to tell you." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você está nos primeiros passos da Trilha. A próxima taça já vai ter algo a mais para contar."
-          }
-        }
-      }
-    },
-    "You’ve found a first thread in %@. Follow it and a whole corner of the wine world begins to open up." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você encontrou um ponto de partida em %@. A partir daí, pode explorar todo um canto do mundo do vinho."
+            "value" : "Você começou com %1$@: %2$@."
           }
         }
       }
@@ -1217,6 +1778,16 @@
         }
       }
     },
+    "Your expertise" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua especialidade"
+          }
+        }
+      }
+    },
     "Your first name" : {
       "localizations" : {
         "pt-BR" : {
@@ -1227,12 +1798,12 @@
         }
       }
     },
-    "Your journey through wine has a first landmark in %@." : {
+    "Your handle" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua jornada pelo mundo do vinho tem um primeiro marco em %@."
+            "value" : "Seu nome de usuário"
           }
         }
       }
@@ -1253,6 +1824,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu último vinho aumentou a intensidade de %@ no seu mapa."
+          }
+        }
+      }
+    },
+    "Your level" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu nível"
           }
         }
       }
@@ -1287,12 +1868,12 @@
         }
       }
     },
-    "Your studies follow %@ through the wine world. Each grape gives you a different way to read the glass." : {
+    "Your starting point is %@." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seus estudos acompanham %@ pelo mundo do vinho. Cada casta oferece uma maneira diferente de interpretar o que está na taça."
+            "value" : "Seu ponto de partida é %@."
           }
         }
       }

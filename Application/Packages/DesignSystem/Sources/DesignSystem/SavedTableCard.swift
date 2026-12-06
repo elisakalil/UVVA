@@ -31,8 +31,9 @@ public struct SavedTableCardModel: Equatable, Sendable {
 public struct SavedTableCard: View {
     var model: SavedTableCardModel
 
-    private static let ink = Color(hex: 0x293022)
-    private static let paper = Color(hex: 0xF3EDDF)
+    /// The ink and cream paper of the shared tables, also behind the sheet that lists them.
+    public static let ink = Color(hex: 0x293022)
+    public static let paper = Color(hex: 0xF3EDDF)
 
     public init(model: SavedTableCardModel) {
         self.model = model

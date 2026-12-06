@@ -6,4 +6,5 @@ struct PendingFriendRowUIModel: Identifiable, Equatable {
     var name: String
     /// "ADDED" (a request waiting for an answer) or "INVITED" (not on UVVA yet).
     var statusText: String
+    var photo: Data?
 }

@@ -13,7 +13,7 @@ struct QuickAddCard: View {
     var body: some View {
         Button(action: onAdd) {
             VStack(spacing: 8) {
-                FriendsAvatar(size: 46)
+                FriendsAvatar(photo: row.photo, size: 46)
                     .overlay(alignment: .topTrailing) { badge.offset(x: 4, y: -2) }
                 Text(row.name)
                     .font(UVVAFont.sans(11.5))

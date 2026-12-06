@@ -31,4 +31,14 @@ struct SavedTablesUseCase: SavedTablesUseCaseProtocol {
             return false
         }
     }
+
+    func delete(_ id: String) async -> Bool {
+        do {
+            try await friends.deleteTable(id)
+            return true
+        } catch {
+            logger.error("Table was not deleted: \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+    }
 }

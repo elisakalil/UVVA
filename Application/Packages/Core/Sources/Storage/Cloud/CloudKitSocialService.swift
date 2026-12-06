@@ -16,6 +16,7 @@ public final class CloudKitSocialService: SocialService {
         static let publicProfile = "PublicProfile"
         static let friendRequest = "FriendRequest"
         static let sharedWine = "SharedWine"
+        static let handle = "Handle"
     }
 
     public func publishContactKey(phone: String, userID: String) async throws -> Bool {
@@ -93,7 +94,91 @@ public final class CloudKitSocialService: SocialService {
         // FRI-R11: no empty lists: a record without them reads as nothing liked.
         record["likedGrapes"] = profile.liked.grapes.isEmpty ? nil : profile.liked.grapes as CKRecordValue
         record["likedRegions"] = profile.liked.regions.isEmpty ? nil : profile.liked.regions as CKRecordValue
+        // The photo goes as an asset, from a file of its own removed once saved; without one the field is cleared.
+        let photoFile = try profile.photo.map(Self.temporaryFile)
+        defer { photoFile.map { try? FileManager.default.removeItem(at: $0) } }
+        record["photo"] = photoFile.map(CKAsset.init(fileURL:))
+        record["handle"] = profile.handle as CKRecordValue?
         _ = try await database.modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+    }
+
+    private static func temporaryFile(_ data: Data) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".jpg")
+        try data.write(to: url)
+        return url
+    }
+
+    // MARK: YOU-R14b, FRI-R07c · Handles
+
+    /// A handle is a record named after it, holding the account's id: two accounts cannot create the same name, so
+    /// the first one to save it keeps it, without a server. A handle let go keeps its record, with `releasedAt`, until
+    /// its owner removes it once `Handle.cooldown` is over: only the account that made a record may change it.
+    public func claimHandle(_ handle: String, userID: String) async throws -> Bool {
+        let id = Self.handleID(handle)
+        if let existing = try await record(id) {
+            guard existing["userID"] as? String == userID else { return false }
+            guard existing["releasedAt"] != nil else { return true }
+            existing["releasedAt"] = nil
+            _ = try await database.modifyRecords(saving: [existing], deleting: [], savePolicy: .changedKeys)
+            return true
+        }
+        let record = CKRecord(recordType: RecordType.handle, recordID: id)
+        record["userID"] = userID
+        do {
+            _ = try await database.save(record)
+            return true
+        } catch let error as CKError where error.code == .serverRecordChanged {
+            // Saved by someone else since it was read.
+            return (error.serverRecord?["userID"] as? String) == userID
+        }
+    }
+
+    public func releaseHandle(_ handle: String, userID: String) async throws {
+        guard let existing = try await record(Self.handleID(handle)), existing["userID"] as? String == userID,
+              existing["releasedAt"] == nil else { return }
+        existing["releasedAt"] = Date.now
+        _ = try await database.modifyRecords(saving: [existing], deleting: [], savePolicy: .changedKeys)
+    }
+
+    public func account(forHandle handle: String) async throws -> PublicProfile? {
+        guard let existing = try await record(Self.handleID(handle)), existing["releasedAt"] == nil,
+              let userID = existing["userID"] as? String,
+              let profile = try await record(CKRecord.ID(recordName: userID)) else { return nil }
+        return Self.profile(from: profile)
+    }
+
+    public func removeHandles(of userID: String, releasedBefore date: Date) async throws {
+        let expired = try await handles(matching: NSPredicate(format: "userID == %@ AND releasedAt < %@", userID,
+                                                              date as NSDate))
+        try await delete(expired)
+    }
+
+    /// Every handle the account holds or let go.
+    private func handleIDs(of userID: String) async throws -> [CKRecord.ID] {
+        try await handles(matching: NSPredicate(format: "userID == %@", userID))
+    }
+
+    /// Needs `userID` and `releasedAt` queryable in the Dashboard. Until the first handle is saved the type is not
+    /// there, and the query fails with `unknownItem`: there are none.
+    private func handles(matching predicate: NSPredicate) async throws -> [CKRecord.ID] {
+        var ids: [CKRecord.ID] = []
+        var page: (matchResults: [(CKRecord.ID, Result<CKRecord, any Error>)], queryCursor: CKQueryOperation.Cursor?)
+        do {
+            page = try await database.records(matching: CKQuery(recordType: RecordType.handle, predicate: predicate),
+                                              desiredKeys: [])
+        } catch let error as CKError where error.code == .unknownItem {
+            return []
+        }
+        while true {
+            ids += page.matchResults.map(\.0)
+            guard let cursor = page.queryCursor else { break }
+            page = try await database.records(continuingMatchFrom: cursor, desiredKeys: [])
+        }
+        return ids
+    }
+
+    static func handleID(_ handle: String) -> CKRecord.ID {
+        CKRecord.ID(recordName: "handle-\(handle)")
     }
 
     public func removeContactKey(phone: String) async throws {
@@ -108,6 +193,7 @@ public final class CloudKitSocialService: SocialService {
         // public profile they are left out of every list.
         ids += try await friendRequests(from: userID).map { Self.requestID(from: $0.from, to: $0.to) }
         ids += try await contributions(of: userID)
+        ids += try await handleIDs(of: userID)
         ids += try await sharedWineIDs(from: userID)
         try await delete(ids)
     }
@@ -187,6 +273,8 @@ public final class CloudKitSocialService: SocialService {
         return PublicProfile(id: record.recordID.recordName, firstName: record["firstName"] as? String ?? "",
                              map: values.map(PalateMap.init), hasMap: (record["hasMap"] as? Int ?? 0) == 1,
                              liked: LikedOrigins(grapes: record["likedGrapes"] as? [String] ?? [],
-                                                 regions: record["likedRegions"] as? [String] ?? []))
+                                                 regions: record["likedRegions"] as? [String] ?? []),
+                             photo: (record["photo"] as? CKAsset)?.fileURL.flatMap { try? Data(contentsOf: $0) },
+                             handle: record["handle"] as? String)
     }
 }

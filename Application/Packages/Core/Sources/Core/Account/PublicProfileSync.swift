@@ -26,9 +26,11 @@ public struct PublicProfileSync: Sendable {
 }
 
 public extension PublicProfile {
-    /// What friends see of `profile`: the name and, only when the map is public, the map and what was rated Yes.
+    /// What friends see of `profile`: the name, the handle and the photo and, only when the map is public, the map and
+    /// what was rated Yes.
     init(_ profile: Profile, map: PalateMap?, liked: LikedOrigins) {
         self.init(id: profile.id, firstName: profile.firstName, map: profile.mapIsPublic ? map : nil, hasMap: map != nil,
-                  liked: profile.mapIsPublic && map != nil ? liked : LikedOrigins())
+                  liked: profile.mapIsPublic && map != nil ? liked : LikedOrigins(), photo: profile.photo,
+                  handle: profile.handle)
     }
 }

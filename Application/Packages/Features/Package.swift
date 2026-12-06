@@ -44,7 +44,7 @@ let package = Package(
                 resources: [.process("Resources")]),
 
         .target(name: "You",
-                dependencies: Dependencies.common + [Dependencies.match],
+                dependencies: Dependencies.common + [Dependencies.match, Dependencies.coreUI],
                 resources: [.process("Resources")]),
 
         .testTarget(name: "CellarTests",

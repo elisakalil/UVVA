@@ -38,6 +38,9 @@ extension EnvironmentValues {
     /// Set by `glassPanes()`: the panes inside leave the photo to `glassBackdrop()` instead of drawing their own copy.
     @Entry var sharesGlassBackdrop = false
     @Entry var glassRimOpacity = 1.0
+    /// Room held open over a scroll view's content by `dotsRefreshable` while it refreshes. It shows in the scroll
+    /// view's content insets, yet moves the content down: the backdrop takes it back out to find the content.
+    @Entry var refreshTopMargin: CGFloat = 0
 }
 
 extension View {
@@ -75,6 +78,7 @@ private final class ScrollOffset {
 private struct GlassBackdropModifier: ViewModifier {
     @Environment(\.backdropFrame) private var backdropFrame
     @Environment(\.glassPhoto) private var glassPhoto
+    @Environment(\.refreshTopMargin) private var refreshTopMargin
     @State private var offset = ScrollOffset()
     @State private var scrollFrame: CGRect = .zero
 
@@ -89,7 +93,8 @@ private struct GlassBackdropModifier: ViewModifier {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { scrollFrame = $0 }
                 .backgroundPreferenceValue(GlassPaneFrames.self) { panes in
                     GlassBackdropLayer(photo: photo, light: GlassTextures.lightlyBlurred(glassPhoto), panes: panes,
-                                       backdropFrame: backdropFrame, scrollFrame: scrollFrame, offset: offset)
+                                       backdropFrame: backdropFrame, scrollFrame: scrollFrame,
+                                       refreshTopMargin: refreshTopMargin, offset: offset)
                 }
         } else {
             content
@@ -104,13 +109,16 @@ private struct GlassBackdropLayer: View {
     var backdropFrame: CGRect
     /// Where the scroll view sits on screen; the visible content starts at its top.
     var scrollFrame: CGRect
+    /// Room held open over the content by a refresh: the content sits that much lower.
+    var refreshTopMargin: CGFloat
     var offset: ScrollOffset
     /// Where this layer sits on screen. Backgrounds reach under the safe area, so it is measured, not assumed.
     @State private var frame: CGRect = .zero
     @Environment(\.displayScale) private var displayScale
 
     var body: some View {
-        let contentOrigin = CGPoint(x: scrollFrame.minX - frame.minX, y: scrollFrame.minY - frame.minY)
+        let contentOrigin = CGPoint(x: scrollFrame.minX - frame.minX,
+                                    y: scrollFrame.minY - frame.minY + refreshTopMargin)
         ZStack(alignment: .topLeading) {
             Following(offset: offset, origin: contentOrigin) { shadows }
             still(photo).mask(alignment: .topLeading) { Following(offset: offset, origin: contentOrigin) { shapes } }

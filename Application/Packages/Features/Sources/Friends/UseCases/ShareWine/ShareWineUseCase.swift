@@ -22,6 +22,21 @@ struct ShareWineUseCase: ShareWineUseCaseProtocol {
         try await sharing.sendWine(wine, from: user.id, fromName: user.firstName, to: friendID)
     }
 
+    func sentRecipients(wineID: String, from userID: String, to friendIDs: [String]) async -> Set<String>? {
+        guard let sharing else { return nil }
+        do {
+            var sent: Set<String> = []
+            for friendID in friendIDs {
+                let id = SharedWineRecord.recordID(from: userID, to: friendID, wineID: wineID)
+                if try await sharing.sharedWine(id: id) != nil { sent.insert(friendID) }
+            }
+            return sent
+        } catch {
+            logger.error("Wine send status could not be read: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+    }
+
     func received(userID: String) async -> [ReceivedWine] {
         guard let sharing else { return [] }
         do {

@@ -6,6 +6,7 @@ import Match
 struct GroupTablePresentationBuilder {
     var userMap: PalateMap
     var userName = ""
+    var userPhoto: Data?
     var friends: [Friend]
     var bottles: [TableBottle]?
     /// Why each bottle goes with its dish, as the model on the phone wrote it (FRI-R15a), by `TableBottlesBuilder.key`.
@@ -19,6 +20,7 @@ struct GroupTablePresentationBuilder {
         let compatibility = TableMatch.tableCompatibility(maps)
         model.membersText = membersText
         model.memberNames = friends.map(\.name) + [resources.youText]
+        model.memberPhotos = friends.map(\.photo) + [userPhoto]
         model.mapsText = resources.maps(count)
         model.matchTitle = resources.match(compatibility, count)
         model.matchValueText = "\(compatibility)%"
@@ -33,7 +35,7 @@ struct GroupTablePresentationBuilder {
         model.share = bottles.flatMap { $0.isEmpty ? nil : TableShareBuilder(friendNames: friends.map(\.name), userName: userName,
                                                                               bottles: $0, resources: resources.table).build() }
         model.bottles = bottles.map { TableBottlesBuilder(resources: resources.table).rows($0, maps: maps, written: written) }
-        model.togetherWines = bottles.map { $0.map { dinnerBuilder.wineRow($0.wine, axis: $0.axis) } }
+        model.togetherWines = bottles.map { dinnerBuilder.togetherWines($0, maps: maps) }
         model.recipes = bottles.map { $0.map(dinnerBuilder.recipe) }
     }
 

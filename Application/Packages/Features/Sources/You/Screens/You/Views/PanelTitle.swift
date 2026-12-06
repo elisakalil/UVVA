@@ -14,7 +14,7 @@ struct PanelTitle: View {
     }
 }
 
-/// "SPECIALIST IN", "YOUR READINGS": a section inside a panel, in Red Grapes caps.
+/// "YOUR EXPERTISE", "YOUR READINGS": a section inside a panel, in Red Grapes caps.
 struct SectionTitle: View {
     var text: String
 

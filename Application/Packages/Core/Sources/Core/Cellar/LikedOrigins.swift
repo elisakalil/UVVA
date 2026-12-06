@@ -1,10 +1,10 @@
 import Foundation
 
-/// The grapes and regions of the wines the user rated Yes, as friends see them on their Map (FRI-R11): the ones
-/// with the most Yes first, then the most recent. Names are compared folded ("Touriga-Nacional" is
+/// The grapes and regions of the wines the user rated Yes or Maybe, as friends see them on their Map (FRI-R11d): the
+/// ones on the most of those wines first, then the most recent. Names are compared folded ("Touriga-Nacional" is
 /// "Touriga Nacional") and shown as written on the latest wine.
 public struct LikedOrigins: Equatable, Sendable {
-    /// At most this many of each.
+    /// The maximum of each shown on a friend’s map.
     public static let limit = 6
 
     public var grapes: [String]
@@ -15,11 +15,13 @@ public struct LikedOrigins: Equatable, Sendable {
         self.regions = regions
     }
 
-    /// `entries` newest first, as the Cellar gives them. Only a wine tasted and rated Yes counts.
-    public init(entries: [CellarEntry]) {
-        let liked = entries.filter { $0.status == .tasted && $0.verdict == .yes }
-        grapes = Self.ranked(liked.map(\.grapes))
-        regions = Self.ranked(liked.map { $0.region.map { [$0] } ?? [] })
+    /// `entries` newest first, as the Cellar gives them. Only a wine tasted and rated Yes or Maybe counts (2026-12-05:
+    /// Maybe counts too). The personal map can show all ranked grapes.
+    public init(entries: [CellarEntry], includeAllGrapes: Bool = false) {
+        let liked = entries.filter { $0.status == .tasted && ($0.verdict == .yes || $0.verdict == .maybe) }
+        let rankedGrapes = Self.ranked(liked.map(\.grapes))
+        grapes = includeAllGrapes ? rankedGrapes : Array(rankedGrapes.prefix(Self.limit))
+        regions = Array(Self.ranked(liked.map { $0.region.map { [$0] } ?? [] }).prefix(Self.limit))
     }
 
     public var isEmpty: Bool { grapes.isEmpty && regions.isEmpty }
@@ -44,7 +46,6 @@ public struct LikedOrigins: Equatable, Sendable {
         }
         return counts.values
             .sorted { $0.count == $1.count ? $0.first < $1.first : $0.count > $1.count }
-            .prefix(limit)
             .map(\.name)
     }
 }

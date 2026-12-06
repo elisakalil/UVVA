@@ -11,9 +11,12 @@ public final class FriendEntity {
     /// `[PalateAxis: Double]` as JSON.
     var valuesData = Data()
     public var addedAt = Date.distantPast
-    /// FRI-R11: the grapes and regions they rated Yes, each `[String]` as JSON.
+    /// FRI-R11d: the grapes and regions of the wines they rated Yes or Maybe, each `[String]` as JSON.
     var likedGrapesData = Data()
     var likedRegionsData = Data()
+    /// Their profile photo, so the tab shows it without network.
+    @Attribute(.externalStorage) var photo: Data?
+    var handle: String?
 
     init(_ friend: Friend) {
         friendID = friend.id
@@ -26,13 +29,16 @@ public final class FriendEntity {
         addedAt = friend.addedAt
         likedGrapesData = (try? JSONEncoder().encode(friend.liked.grapes)) ?? Data()
         likedRegionsData = (try? JSONEncoder().encode(friend.liked.regions)) ?? Data()
+        if photo != friend.photo { photo = friend.photo }
+        handle = friend.handle
     }
 
     var friend: Friend {
         Friend(id: friendID, name: name,
                map: PalateMap((try? JSONDecoder().decode([PalateAxis: Double].self, from: valuesData)) ?? [:]),
                addedAt: addedAt,
-               liked: LikedOrigins(grapes: Self.names(likedGrapesData), regions: Self.names(likedRegionsData)))
+               liked: LikedOrigins(grapes: Self.names(likedGrapesData), regions: Self.names(likedRegionsData)),
+               photo: photo, handle: handle)
     }
 
     private static func names(_ data: Data) -> [String] {

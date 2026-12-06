@@ -32,11 +32,12 @@ final class DemoSocial: SocialService {
         "demo-marina": PublicProfile(id: "demo-marina", firstName: "Marina",
                                      map: PalateMap([.acidity: 7, .fruit: 6.5, .body: 5, .floral: 4]), hasMap: true,
                                      liked: LikedOrigins(grapes: ["Touriga Nacional", "Riesling"],
-                                                         regions: ["Douro", "Mosel"])),
+                                                         regions: ["Douro", "Mosel"]), handle: "marina"),
         "demo-bia": PublicProfile(id: "demo-bia", firstName: "Bia",
-                                  map: PalateMap([.tannin: 7, .oak: 6, .body: 6, .fruit: 5]), hasMap: true),
+                                  map: PalateMap([.tannin: 7, .oak: 6, .body: 6, .fruit: 5]), hasMap: true, handle: "bia"),
         "demo-rui": PublicProfile(id: "demo-rui", firstName: "Rui",
-                                  map: PalateMap([.spice: 7, .fruit: 6, .sweetness: 3, .acidity: 5]), hasMap: true)
+                                  map: PalateMap([.spice: 7, .fruit: 6, .sweetness: 3, .acidity: 5]), hasMap: true,
+                                  handle: "rui")
     ]
 
     func publishContactKey(phone: String, userID: String) async throws -> Bool { true }
@@ -76,6 +77,11 @@ final class DemoSocial: SocialService {
 
     func publish(_ profile: PublicProfile) async throws {}
     func removeContactKey(phone: String) async throws {}
+    func claimHandle(_ handle: String, userID: String) async throws -> Bool { demoProfiles["demo-\(handle)"] == nil }
+    func releaseHandle(_ handle: String, userID: String) async throws {}
+    /// The demo friends go by their first names: `@marina`, `@bia`, `@rui`.
+    func account(forHandle handle: String) async throws -> PublicProfile? { demoProfiles["demo-\(handle)"] }
+    func removeHandles(of userID: String, releasedBefore date: Date) async throws {}
     func deleteAccount(userID: String, phone: String?) async throws {}
 }
 #endif

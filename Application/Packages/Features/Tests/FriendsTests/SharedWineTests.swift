@@ -26,7 +26,7 @@ struct SharedWineTests {
 
     // MARK: FRI-R11b · Send to [name]
 
-    @Test func FRI_R11b_sendToFriend_sendsTheOpenWine_andSaysItWent() async throws {
+    @Test func FRI_R11b_sendToFriend_sendsOnce_andHidesTheButtonAfterReopening() async throws {
         befriend("marina", "Marina")
         let list = makeList()
         await list.load()
@@ -35,12 +35,26 @@ struct SharedWineTests {
         await profile.load()
         let wine = try #require(profile.uiModel.giftWines?.first)
         profile.openWine(wine.id)
+        #expect(profile.uiModel.friendWine?.footer == .hidden)
+        await profile.loadWineSendStatus(wine.id)
         #expect(profile.uiModel.friendWine?.footer == .send(title: "Send to Marina", isEnabled: true, failed: nil))
         await profile.sendWine()
         #expect(sharing.records.map(\.id) == ["elisa-marina-\(wine.id)"])
         #expect(sharing.records.first?.to == "marina")
-        #expect(profile.uiModel.friendWine?.footer == .send(title: "Sent to Marina", isEnabled: false, failed: nil))
+        #expect(profile.uiModel.friendWine?.footer == .hidden)
         await profile.sendWine()
+        #expect(sharing.records.count == 1)
+
+        let reopened = makeList()
+        await reopened.load()
+        reopened.openFriend("marina")
+        let reopenedProfile = try #require(reopened.profile)
+        await reopenedProfile.load()
+        reopenedProfile.openWine(wine.id)
+        #expect(reopenedProfile.uiModel.friendWine?.footer == .hidden)
+        await reopenedProfile.loadWineSendStatus(wine.id)
+        #expect(reopenedProfile.uiModel.friendWine?.footer == .hidden)
+        await reopenedProfile.sendWine()
         #expect(sharing.records.count == 1)
     }
 
@@ -54,6 +68,8 @@ struct SharedWineTests {
         await profile.load()
         let wine = try #require(profile.uiModel.giftWines?.first)
         profile.openWine(wine.id)
+        #expect(profile.uiModel.friendWine?.footer == .hidden)
+        await profile.loadWineSendStatus(wine.id)
         await profile.sendWine()
         #expect(sharing.records.isEmpty)
         #expect(profile.uiModel.friendWine?.footer
@@ -69,6 +85,7 @@ struct SharedWineTests {
         await profile.load()
         let bottle = try #require(profile.uiModel.bottles?.first)
         profile.openTableWine(bottle.id)
+        await profile.loadWineSendStatus(try #require(profile.uiModel.friendWine?.id))
         let wine = try #require(profile.uiModel.friendWine)
         #expect(wine.id == bottle.id)
         #expect(wine.content.percentageCaption == "match with your two maps")
@@ -86,6 +103,7 @@ struct SharedWineTests {
         await list.load()
         #expect(list.uiModel.received.map(\.wineName) == ["Chianti", "Alvarinho"])
         #expect(list.uiModel.received.first?.title == "Marina sent you a wine")
+        #expect(list.uiModel.received.first?.fromText == "from Marina")
     }
 
     @Test func FRI_R11c_aWineTheCatalogDoesNotHave_showsAsTheSenderSawIt() async {
@@ -110,12 +128,23 @@ struct SharedWineTests {
         #expect(wine.note == "Marina sent you this wine")
         #expect(wine.content.palate == userMap)
         #expect(wine.content.percentageCaption == "match with your map")
+        // The ticket shows the same match the sheet opens with.
+        #expect(list.uiModel.received.first?.matchText == wine.content.percentage)
         #expect(wine.footer == .addToCellar(isInCellar: false))
         list.addReceivedToCellar()
         #expect(list.uiModel.receivedWine == nil)
         #expect(added.isEmpty)
         list.receivedDismissed()
         #expect(added == ["white"])
+        #expect(list.uiModel.received.map(\.id) == [id])
+
+        await list.cellarWineSaved("white")
+        #expect(list.uiModel.received.isEmpty)
+        await list.reload()
+        #expect(list.uiModel.received.isEmpty)
+        await list.openReceived(id)
+        #expect(list.uiModel.received.isEmpty)
+        #expect(list.uiModel.receivedWine?.footer == .addToCellar(isInCellar: true))
     }
 
     @Test func FRI_R11c_aPush_opensAWineTheTabHadNotRead() async {

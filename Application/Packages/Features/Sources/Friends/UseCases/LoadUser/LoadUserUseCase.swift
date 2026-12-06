@@ -9,6 +9,7 @@ struct LoadUserUseCase: LoadUserUseCaseProtocol {
 
     func execute() async throws -> FriendsUser? {
         guard let profile = try await profiles.currentProfile(), let map = try await maps.currentMap() else { return nil }
-        return FriendsUser(id: profile.id, firstName: profile.firstName, map: map, inviteLink: profile.inviteLink)
+        return FriendsUser(id: profile.id, firstName: profile.firstName, map: map, inviteLink: profile.inviteLink,
+                           photo: profile.photo)
     }
 }

@@ -79,7 +79,8 @@ struct YouViewModelTests {
             earned: [Certificate(courseID: "grape-tannat", date: day), Certificate(courseID: "grape-malbec", date: day),
                      Certificate(courseID: "region-pt-douro", date: day)])
         let viewModel = await make(learning: learning)
-        #expect(viewModel.progress.uiModel.stats.map(\.value) == ["2", "1", "3", "45", "0", "3"])
+        // Ongoing is 0: the stub's courses have no lessons, so path-01 has nothing to show.
+        #expect(viewModel.progress.uiModel.stats.map(\.value) == ["2", "1", "3", "45", "1", "0"])
         #expect(viewModel.settings.uiModel.certificates == "3")
         #expect(viewModel.settings.certificates.uiModel.rows.map(\.title) == ["Tannat", "Tannat", "Tannat"])
     }
@@ -150,7 +151,7 @@ struct YouViewModelTests {
     @Test func YOU_R04_R07_newUser_zeros_andThePathsFirstModule() async {
         let progress = await make().progress.uiModel
         #expect(progress.stats.map(\.value) == Array(repeating: "0", count: 6))
-        #expect(progress.stats.map(\.label) == ["Grapes", "Regions", "Modules", "XP", "Bottles", "Certificates"])
+        #expect(progress.stats.map(\.label) == ["Grapes", "Regions", "Modules", "XP", "Days", "Ongoing"])
         #expect(progress.suggestionTitle == "What Wine Is")
         #expect(progress.suggestionNote == "5 lessons · 15 min")
         #expect(progress.cta == "Start the course")
@@ -169,49 +170,228 @@ struct YouViewModelTests {
         #expect(model.stats[1].items.first?.detail == "Vineyards near Montevideo.")
         #expect(Set(model.stats[2].items.map(\.id)) == Set([path.id, grape.id, region.id]))
         #expect(model.stats[2].items.first { $0.id == path.id }?.detail == "An introduction to wine.")
-        #expect(model.specialist.contains("beginner"))
         #expect(model.specialist.contains("Tannat"))
         #expect(model.specialist.contains("Canelones"))
     }
 
-    // MARK: Progress · Bottles
+    // MARK: Progress · XP
 
-    private func tasted(_ id: String, region: String?, country: String?, verdict: Verdict?) -> CellarEntry {
-        CellarEntry(id: id, name: id, producer: "Quinta", vintage: 2019, type: "Red", region: region, country: country,
-                    status: verdict == nil ? .wantToTry : .tasted, verdict: verdict, createdAt: .now)
+    @Test func progress_xp_listsEachLessonNewestFirst_withARunningTotal() {
+        let lessons = (1...2).map {
+            LessonSummary(id: "grape-tannat-l0\($0)", courseID: "grape-tannat", order: $0, title: "Lesson \($0)", subtitle: "",
+                          xp: 15, minutes: 3, isReview: false, objectives: [])
+        }
+        let grape = Course(id: "grape-tannat", kind: .grape, order: 1, title: "Tannat", about: "", lessons: lessons)
+        let first = Date(timeIntervalSince1970: 1_800_000_000)
+        var content = YouContentModel()
+        content.lessons = [
+            "grape-tannat-l02": LessonProgress(lessonID: "grape-tannat-l02", courseID: "grape-tannat",
+                                               completedAt: first.addingTimeInterval(86_400), lastOpenedAt: first, xp: 15),
+            "grape-tannat-l01": LessonProgress(lessonID: "grape-tannat-l01", courseID: "grape-tannat",
+                                               completedAt: first, lastOpenedAt: first, xp: 15),
+            // Started, not finished: no XP yet.
+            "path-01-l01": LessonProgress(lessonID: "path-01-l01", courseID: "path-01", lastOpenedAt: first)
+        ]
+        content.startedCourses = [grape.id: grape]
+        let xp = ProgressPresentationBuilder().build(from: content).stats[3]
+        #expect(xp.value == "30")
+        #expect(xp.opens)
+        #expect(xp.timeline.map(\.lesson) == ["Lesson 2", "Lesson 1"])
+        #expect(xp.timeline.map(\.total) == [30, 15])
+        #expect(xp.timeline.first?.course == "Tannat")
+        #expect(xp.timeline.first?.xp == 15)
     }
 
-    @Test func progress_bottles_countsOnlyWinesWithAVerdict() async {
-        let cellar = CellarStub(stored: [tasted("a", region: "Douro", country: "Portugal", verdict: .yes),
-                                         tasted("b", region: "Rioja", country: "Spain", verdict: .no),
-                                         tasted("c", region: "Tuscany", country: "Italy", verdict: .maybe),
-                                         tasted("d", region: "Mosel", country: "Germany", verdict: nil)])
-        let bottles = await make(cellar: cellar).progress.uiModel.stats[4]
-        #expect(bottles.label == "Bottles")
-        #expect(bottles.value == "3")
-        #expect(bottles.groups.map(\.title) == ["Italy", "Portugal", "Spain"])
-        #expect(bottles.items.first { $0.id == "a" }?.chips.first == "Would drink again")
-        #expect(bottles.items.first { $0.id == "a" }?.detail == "Quinta · 2019")
+    // MARK: Progress · Ongoing
+
+    @Test func progress_ongoing_listsModulesBegunAndNotFinished_newestFirst() {
+        func lessons(_ courseID: String, _ count: Int) -> [LessonSummary] {
+            (1...count).map { LessonSummary(id: "\(courseID)-l0\($0)", courseID: courseID, order: $0, title: "L\($0)",
+                                            subtitle: "", xp: 15, minutes: 3, isReview: false, objectives: []) }
+        }
+        let bordeaux = Course(id: "region-fr-bordeaux", kind: .region, order: 1, title: "Bordeaux", about: "",
+                              lessons: lessons("region-fr-bordeaux", 5))
+        let tannat = Course(id: "grape-tannat", kind: .grape, order: 1, title: "Tannat", about: "",
+                            lessons: lessons("grape-tannat", 3))
+        let path = Course(id: "path-01", kind: .path, order: 1, title: "What Wine Is", about: "",
+                          lessons: lessons("path-01", 5))
+        let old = Date(timeIntervalSince1970: 1_800_000_000)
+        var content = YouContentModel()
+        content.lessons = [
+            "region-fr-bordeaux-l01": LessonProgress(lessonID: "region-fr-bordeaux-l01", courseID: bordeaux.id,
+                                                     completedAt: old, lastOpenedAt: old, xp: 15),
+            "path-01-l01": LessonProgress(lessonID: "path-01-l01", courseID: path.id, currentStep: 2,
+                                          lastOpenedAt: old.addingTimeInterval(86_400))
+        ]
+        content.startedCourses = [bordeaux.id: bordeaux, tannat.id: tannat, path.id: path]
+        content.startedModuleIDs = [bordeaux.id, tannat.id, path.id]
+        // Tannat is finished: it is not ongoing.
+        content.completedModuleIDs = [tannat.id]
+        let ongoing = ProgressPresentationBuilder().build(from: content).stats[5]
+        #expect(ongoing.label == "Ongoing")
+        #expect(ongoing.value == "2")
+        #expect(ongoing.opens)
+        #expect(ongoing.items.allSatisfy { $0.courseID == $0.id })
+        #expect(ongoing.items.map(\.id) == [path.id, bordeaux.id])
+        #expect(ongoing.items.last?.detail == "1 of 5 lessons")
+        #expect(ongoing.items.first?.group == "The Path")
     }
 
-    @Test func specialist_connectsStudiedRegionsThroughGrapeAliases() {
-        let grape = Course(id: "grape-tempranillo", kind: .grape, order: 1, title: "Tempranillo", about: "", aliases: ["Tinta Roriz"], lessons: [])
-        let rioja = Course(id: "region-es-rioja", kind: .region, order: 1, title: "Rioja", about: "", countries: ["Spain"], grapes: ["Tempranillo"], lessons: [])
-        let douro = Course(id: "region-pt-douro", kind: .region, order: 1, title: "Douro", about: "", countries: ["Portugal"], grapes: ["Tinta Roriz"], lessons: [])
+    // MARK: Progress · Your level (D5)
+
+    private func pathModule(_ number: Int, _ level: String) -> Course {
+        Course(id: "path-\(number)", kind: .path, order: number, title: "Module \(number)", about: "", level: level, lessons: [])
+    }
+
+    @Test func progress_level_isTheFirstLevelWithAModuleLeft() throws {
+        let path = [pathModule(1, "Essentials"), pathModule(2, "Essentials"),
+                    pathModule(3, "Intermediate"), pathModule(4, "Intermediate"), pathModule(5, "Intermediate"),
+                    pathModule(6, "Advanced")]
+        let level = try #require(LevelReading().build(path: path, completed: ["path-1", "path-2", "path-4"]))
+        #expect(level.name == "Intermediate")
+        #expect(level.levels == ["Essential", "Intermediate", "Advanced"])
+        #expect(level.index == 1)
+        #expect(level.line == "1 of 3 modules · Next: Advanced")
+        #expect(level.sheet.note == level.line)
+        #expect(level.sheet.groups.map(\.title) == ["To do", "Done"])
+        #expect(level.sheet.groups.first?.items.map(\.courseID) == ["path-3", "path-5"])
+        #expect(level.sheet.groups.last?.items.first?.courseID == nil)
+    }
+
+    @Test func progress_level_everyModuleDone_finishesThePath() throws {
+        let path = [pathModule(1, "Essentials"), pathModule(2, "Expert")]
+        let level = try #require(LevelReading().build(path: path, completed: ["path-1", "path-2"]))
+        #expect(level.name == "Expert")
+        #expect(level.index == level.levels.count)
+        #expect(level.line == "You finished The Path.")
+    }
+
+    // MARK: Progress · Weekly goal
+
+    @Test func progress_weekGoal_countsTheDaysStudiedThisWeek() throws {
+        // Sunday 6 December is today and the first day of the week: one lesson today, one yesterday (last week).
+        var builder = ProgressPresentationBuilder(studyDays: StudyDaysBuilder(now: studyNow, calendar: studyCalendar))
+        builder.weeklyGoal = 2
+        var content = YouContentModel()
+        content.lessons = ["a": finished("a", daysAgo: 0), "b": finished("b", daysAgo: 1)]
+        let week = try #require(builder.build(from: content).weekGoal)
+        #expect(week.goal == 2)
+        #expect(week.days.map(\.studied) == [true] + Array(repeating: false, count: 6))
+        #expect(week.days.map(\.isToday) == [true] + Array(repeating: false, count: 6))
+        #expect(week.days.filter { $0.isFuture }.count == 6)
+        #expect(week.value == "1")
+        #expect(week.caption == "of 2 days")
+        #expect(week.goalLabel == "2 days a week")
+        #expect(week.canDecrease && week.canIncrease)
+        builder.weeklyGoal = 1
+        let single = try #require(builder.build(from: content).weekGoal)
+        #expect(single.caption == "of 1 day")
+        #expect(!single.canDecrease)
+    }
+
+    // MARK: Progress · Study days
+
+    /// Sunday 6 December 2026, noon UTC, in a calendar whose weeks start on Sunday.
+    private let studyNow = Date(timeIntervalSince1970: 1_796_558_400)
+    private var studyCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        calendar.firstWeekday = 1
+        return calendar
+    }
+
+    private func finished(_ id: String, daysAgo: Int, hour: Int = 0) -> LessonProgress {
+        let date = studyNow.addingTimeInterval(Double(-daysAgo * 86_400 + hour * 3_600))
+        return LessonProgress(lessonID: id, courseID: "c", completedAt: date, lastOpenedAt: date, xp: 15)
+    }
+
+    @Test func progress_studyDays_countsDaysNotLessons_andBothStreaks() {
+        let builder = StudyDaysBuilder(now: studyNow, calendar: studyCalendar)
+        // Two lessons yesterday count once; the run of three ended last month gives the longest streak.
+        let days = builder.build(from: [finished("a", daysAgo: 1), finished("b", daysAgo: 1, hour: 3),
+                                        finished("c", daysAgo: 2),
+                                        finished("d", daysAgo: 40), finished("e", daysAgo: 41), finished("f", daysAgo: 42),
+                                        LessonProgress(lessonID: "g", courseID: "c", lastOpenedAt: studyNow)])
+        #expect(days.count == 5)
+        #expect(days.currentStreak == 2)
+        #expect(days.longestStreak == 3)
+        #expect(days.weekdays.count == 7)
+        #expect(days.months.count == 3)
+        let december = days.months[0]
+        #expect(december.dayCount == 31)
+        // 1 December 2026 is a Tuesday: two blanks under Sunday and Monday.
+        #expect(december.leadingBlanks == 2)
+        #expect(december.studied == [4, 5])
+        #expect(december.today == 6)
+        #expect(days.months[2].today == nil)
+    }
+
+    @Test func progress_studyDays_aMissedDayEndsTheCurrentStreak() {
+        let builder = StudyDaysBuilder(now: studyNow, calendar: studyCalendar)
+        let days = builder.build(from: [finished("a", daysAgo: 2), finished("b", daysAgo: 3)])
+        #expect(days.currentStreak == 0)
+        #expect(days.longestStreak == 2)
+    }
+
+    @Test func progress_studyDays_withoutLessons_opensNoSheet() {
+        let stat = ProgressPresentationBuilder().build(from: YouContentModel()).stats[4]
+        #expect(stat.label == "Days")
+        #expect(stat.value == "0")
+        #expect(!stat.opens)
+    }
+
+    private func region(_ id: String, _ title: String, country: String = "France", grapes: [String] = []) -> Course {
+        Course(id: id, kind: .region, order: 1, title: title, about: "", countries: [country], grapes: grapes, lessons: [])
+    }
+
+    private func grape(_ id: String, _ title: String, color: String = "red", countries: [String] = ["France"], aliases: [String] = []) -> Course {
+        Course(id: id, kind: .grape, order: 1, title: title, about: "", color: color, countries: countries, aliases: aliases, lessons: [])
+    }
+
+    @Test func specialist_groupsRegionsByTheGrapeThatLeadsThem_underItsOtherNames() {
+        let tempranillo = grape("grape-tempranillo", "Tempranillo", countries: ["Spain"], aliases: ["Tinta Roriz"])
+        let rioja = region("region-es-rioja", "Rioja", country: "Spain", grapes: ["Tempranillo", "Garnacha"])
+        let douro = region("region-pt-douro", "Douro", country: "Portugal", grapes: ["Tinta Roriz"])
         let reading = SpecialistReading()
-        let story = reading.text(completed: [grape, rioja, douro], regionCatalog: [])
-        #expect(story.contains("Tempranillo across borders"))
-        #expect(story.contains("Rioja") && story.contains("Douro"))
-        #expect(story == reading.text(completed: [douro, grape, rioja], regionCatalog: []))
+        let story = reading.text(completed: [tempranillo, rioja, douro], catalog: [])
+        #expect(story == "You’re a specialist in Tempranillo wines: Douro and Rioja.")
+        #expect(story == reading.text(completed: [douro, tempranillo, rioja], catalog: []))
     }
 
-    @Test func specialist_infersARegionFromMultipleGrapes() {
-        let varieties = ["Touriga Nacional", "Tinta Barroca"]
-        let grapes = varieties.map { Course(id: $0, kind: .grape, order: 1, title: $0, about: "", lessons: []) }
-        let douro = Course(id: "region-pt-douro", kind: .region, order: 1, title: "Douro", about: "", grapes: varieties, lessons: [])
-        let story = SpecialistReading().text(completed: grapes, regionCatalog: [douro])
-        #expect(story.contains("Douro"))
-        #expect(varieties.allSatisfy { story.contains($0) })
+    @Test func specialist_namesTheFrenchClassics() {
+        let regions = [region("region-fr-bordeaux", "Bordeaux"), region("region-fr-burgundy", "Burgundy"),
+                       region("region-fr-champagne", "Champagne")]
+        #expect(SpecialistReading().text(completed: regions, catalog: [])
+            == "You’re a specialist in French classics: Bordeaux, Burgundy, and Champagne.")
+    }
+
+    @Test func specialist_prefersOneKindOfWineFromOnePlace_overABroaderGroup() {
+        let regions = [region("region-es-rioja", "Rioja", country: "Spain", grapes: ["Tempranillo"]),
+                       region("region-es-ribera-del-duero", "Ribera del Duero", country: "Spain", grapes: ["Tinto Fino"]),
+                       region("region-pt-douro", "Douro", country: "Portugal", grapes: ["Touriga Nacional"]),
+                       region("region-fr-bordeaux", "Bordeaux", grapes: ["Cabernet Sauvignon"])]
+        #expect(SpecialistReading().text(completed: regions, catalog: [])
+            == "You’re a specialist in reds from the Iberian Peninsula: Douro, Ribera del Duero, and Rioja.")
+    }
+
+    @Test func specialist_groupsFortifiedWinesAcrossBorders() {
+        let regions = [region("region-pt-douro", "Douro", country: "Portugal"), region("region-es-jerez", "Jerez", country: "Spain"),
+                       region("region-pt-madeira", "Madeira", country: "Portugal")]
+        #expect(SpecialistReading().text(completed: regions, catalog: [])
+            == "You’re a specialist in fortified wines from the Iberian Peninsula: Douro, Jerez, and Madeira.")
+    }
+
+    @Test func specialist_groupsGrapesByTheWineTheyMake() {
+        let grapes = [grape("grape-malbec", "Malbec", countries: ["Argentina", "France"]),
+                      grape("grape-tannat", "Tannat", countries: ["Uruguay", "France"]),
+                      grape("grape-syrah", "Syrah", countries: ["France", "Australia"])]
+        #expect(SpecialistReading().text(completed: grapes, catalog: [])
+            == "You’re a specialist in red-wine grapes: Malbec, Syrah, and Tannat.")
+    }
+
+    @Test func specialist_oneCourse_saysWhereTheLearnerStarted() {
+        let mendoza = region("region-ar-mendoza", "Mendoza", country: "Argentina", grapes: ["Malbec"])
+        #expect(SpecialistReading().text(completed: [mendoza], catalog: []) == "You’ve started with reds from Argentina: Mendoza.")
     }
 
     // MARK: YOU-R09, R10, R13 · Map
@@ -400,6 +580,88 @@ struct YouViewModelTests {
         #expect(profiles.profile?.photo == draft)
         #expect(viewModel.uiModel.header.photo == draft)
         #expect(viewModel.settings.uiModel.photo == draft)
+    }
+
+    // MARK: YOU-R14b · Handle
+
+    @Test func YOU_R14b_settings_showTheHandle_orAskToChooseOne() async {
+        var withHandle = elisa
+        withHandle.handle = "elisa"
+        #expect(await make(profiles: ProfilesSpy(withHandle)).settings.uiModel.handle == "@elisa")
+        #expect(await make().settings.uiModel.handle == "Choose")
+    }
+
+    @Test func YOU_R14b_newHandle_isReservedKept_andPublished() async throws {
+        var withHandle = elisa
+        withHandle.handle = "elisa"
+        let profiles = ProfilesSpy(withHandle)
+        let social = SocialSpy()
+        _ = social.handles.claim("elisa", userID: "u1")
+        let viewModel = await make(profiles: profiles, social: social)
+        let editor = viewModel.settings.editHandle
+        editor.prepare()
+        #expect(!editor.uiModel.canSave)
+        editor.updateHandle("@Elisa.Wine")
+        #expect(editor.uiModel.handle == "elisa.wine")
+        #expect(await editor.saveHandle())
+        #expect(profiles.profile?.handle == "elisa.wine")
+        #expect(social.handles.holder(of: "elisa.wine") == "u1")
+        #expect(social.handles.holder(of: "elisa") == nil)
+        #expect(viewModel.settings.uiModel.handle == "@elisa.wine")
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(social.lastPublished?.handle == "elisa.wine")
+    }
+
+    @Test func YOU_R14b_handleTaken_saysSo_andKeepsTheOld() async {
+        var withHandle = elisa
+        withHandle.handle = "elisa"
+        let profiles = ProfilesSpy(withHandle)
+        let social = SocialSpy()
+        _ = social.handles.claim("marina", userID: "someone-else")
+        let viewModel = await make(profiles: profiles, social: social)
+        let editor = viewModel.settings.editHandle
+        editor.prepare()
+        editor.updateHandle("marina")
+        #expect(await editor.saveHandle() == false)
+        #expect(editor.uiModel.notice == editor.uiModel.takenText)
+        #expect(profiles.profile?.handle == "elisa")
+    }
+
+    @Test func YOU_R14b_invalidHandle_cannotBeSaved() async {
+        let editor = await make().settings.editHandle
+        editor.updateHandle("el")
+        #expect(!editor.uiModel.canSave)
+        #expect(editor.uiModel.validationMessage == "From 3 to 20 characters")
+        editor.updateHandle("uvva")
+        #expect(editor.uiModel.validationMessage == "That one is reserved")
+    }
+
+    /// A name saved from a copy of the profile read before the handle was reserved keeps the handle published.
+    @Test func YOU_R14b_editingTheName_keepsTheHandlePublished() async throws {
+        let profiles = ProfilesSpy(elisa)
+        let social = SocialSpy()
+        let viewModel = await make(profiles: profiles, social: social)
+        try await profiles.saveHandle("elisa")
+        #expect(await viewModel.settings.editName.saveName("Lisa"))
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(social.lastPublished?.handle == "elisa")
+        #expect(viewModel.settings.uiModel.handle == "@elisa")
+    }
+
+    /// Friends see the photo with the name: saving it publishes the profile, the map still in it.
+    @Test func YOU_R14_savedPhoto_goesToThePublicProfile() async throws {
+        let social = SocialSpy()
+        let viewModel = await make(social: social)
+        let editor = viewModel.settings.editPhoto
+        let photo = try #require(UIImage(systemName: "star")?.pngData())
+        #expect(await editor.savePhoto(photo))
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(social.lastPublished?.photo == photo)
+        #expect(social.lastPublished?.map != nil)
+
+        #expect(await editor.savePhoto(nil))
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(social.lastPublished?.photo == nil)
     }
 
     /// The average colour of a picture, as 0...1 channels.

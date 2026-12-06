@@ -41,6 +41,8 @@ public struct QuizView<ViewModel: QuizViewModelProtocol>: View {
     }
 }
 
+#if DEBUG
 #Preview {
     QuizView(viewModel: MockQuizViewModel())
 }
+#endif

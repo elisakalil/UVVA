@@ -42,6 +42,23 @@ struct PublicProfileSyncTests {
         #expect(await social.published.isEmpty)
     }
 
+    /// Friends see the photo with the name, even when the map is private.
+    @Test func publish_writesThePhoto_evenWithAPrivateMap() async throws {
+        let social = SocialSpy()
+        var withPhoto = profile
+        withPhoto.photo = Data([0xFF, 0xD8, 0x01])
+        withPhoto.mapIsPublic = false
+        try await PublicProfileSync(social: social).publish(withPhoto, map: map, liked: liked)
+        #expect(await social.published.first?.photo == withPhoto.photo)
+    }
+
+    @Test func atLaunch_newPhoto_isPublishedAgain() async throws {
+        let social = SocialSpy(stored: PublicProfile(profile, map: map, liked: none))
+        var withPhoto = profile
+        withPhoto.photo = Data([0xFF, 0xD8, 0x01])
+        #expect(try await PublicProfileSync(social: social).publishIfStale(withPhoto, map: map, liked: none))
+    }
+
     @Test func FRI_R11_publish_writesTheGrapesAndRegionsRatedYes() async throws {
         let social = SocialSpy()
         try await PublicProfileSync(social: social).publish(profile, map: map, liked: liked)
@@ -92,5 +109,9 @@ private actor SocialSpy: SocialService {
     func friendRequests(from userID: String) async throws -> [FriendRequestRecord] { [] }
     func deleteFriendRequest(from: String, to: String) async throws {}
     func removeContactKey(phone: String) async throws {}
+    func claimHandle(_ handle: String, userID: String) async throws -> Bool { true }
+    func releaseHandle(_ handle: String, userID: String) async throws {}
+    func account(forHandle handle: String) async throws -> PublicProfile? { nil }
+    func removeHandles(of userID: String, releasedBefore date: Date) async throws {}
     func deleteAccount(userID: String, phone: String?) async throws {}
 }

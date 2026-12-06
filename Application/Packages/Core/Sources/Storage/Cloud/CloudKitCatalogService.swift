@@ -34,6 +34,21 @@ public final class CloudKitCatalogService: CatalogCloudService {
                                    wineCount: (record[Snapshot.wineCount] as? Int) ?? 0, prevalence: prevalence)
     }
 
+    public func grapeCatalog(ifDifferentFrom localVersion: String?) async throws -> Data? {
+        typealias Grapes = CatalogSchema.Grapes
+        let id = CKRecord.ID(recordName: Grapes.recordName)
+        guard let metadata = try await record(id, keys: [Grapes.version]),
+              let version = metadata[Grapes.version] as? String, version != localVersion,
+              let snapshot = try await record(id, keys: [Grapes.version, Grapes.profiles]),
+              let snapshotVersion = snapshot[Grapes.version] as? String, snapshotVersion != localVersion,
+              let url = (snapshot[Grapes.profiles] as? CKAsset)?.fileURL else { return nil }
+
+        let data = try Data(contentsOf: url)
+        let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        guard hash == snapshotVersion else { throw CocoaError(.fileReadCorruptFile) }
+        return data
+    }
+
     public func snapshotWines() async throws -> [CatalogWineData] {
         guard let record = try await snapshot(keys: [Snapshot.wines]),
               let url = (record[Snapshot.wines] as? CKAsset)?.fileURL else { throw CatalogCloudError.noSnapshot }
@@ -120,7 +135,10 @@ public final class CloudKitCatalogService: CatalogCloudService {
     }
 
     private func snapshot(keys: [CKRecord.FieldKey]) async throws -> CKRecord? {
-        let id = CKRecord.ID(recordName: Snapshot.recordName)
+        try await record(CKRecord.ID(recordName: Snapshot.recordName), keys: keys)
+    }
+
+    private func record(_ id: CKRecord.ID, keys: [CKRecord.FieldKey]) async throws -> CKRecord? {
         do {
             let results = try await database.records(for: [id], desiredKeys: keys)
             switch results[id] {
