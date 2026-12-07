@@ -92,7 +92,8 @@ struct RootTabView: View {
         }
         // What friends sent is read again on the way to You, so its bell is up to date.
         .onChange(of: coordinator.selectedTab) { _, tab in
-            guard tab == .you, let home = coordinator.home else { return }
+            // Not while the tabs are built under the Splash: the Home reads them there anyway.
+            guard tab == .you, !coordinator.isWarmingTabs, let home = coordinator.home else { return }
             Task { await home.refreshNotifications() }
         }
         .lessonCover(coordinator.learn, onPresented: coordinator.lessonDidPresent)

@@ -33,6 +33,9 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     /// How long the search waits for the typing to stop before it asks the public database.
     static let handleSearchDelay = Duration.milliseconds(450)
     private var lastRefresh: Date?
+    /// The read under way. The tab built under the Splash asks for its own while the Splash's read is still out: it
+    /// waits for that one instead of asking the public database a second time.
+    private var updating: Task<Void, Never>?
     /// FRI-R11c: the wine received open in its sheet, the wines the Cellar held when it opened, and the one handed to
     /// the new note once it is gone.
     private var openedReceived: ReceivedWine? { didSet { refresh() } }
@@ -127,6 +130,18 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     public func reload() async { await update(force: true) }
 
     private func update(force: Bool) async {
+        if let updating {
+            await updating.value
+            // A pull to refresh still reads again; a visit takes the read just done.
+            guard force else { return }
+        }
+        let task = Task { await read(force: force) }
+        updating = task
+        await task.value
+        if updating == task { updating = nil }
+    }
+
+    private func read(force: Bool) async {
         do {
             // Every time: the map moves with each rating, and every compatibility with it.
             content.user = try await loadUser.execute()

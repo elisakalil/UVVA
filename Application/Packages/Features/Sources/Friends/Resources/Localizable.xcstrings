@@ -1063,6 +1063,16 @@
         }
       }
     },
+    "Loading friends" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando amigos"
+          }
+        }
+      }
+    },
     "Looking for @%@…" : {
       "localizations" : {
         "pt-BR" : {

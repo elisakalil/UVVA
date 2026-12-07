@@ -43,6 +43,15 @@ final class AppCoordinator {
     
     var launchError: String?
     var selectedTab: AppTab = .home
+    /// The tabs are drawn under the Splash, before they are shown, so each one is built while the Splash waits
+    /// instead of on its first tap (`warmTabs()`).
+    private(set) var mountsTabs = false
+    /// The tabs are being built one after the other under the Splash: a tab chosen now was not chosen by the user.
+    private(set) var isWarmingTabs = false
+    /// The root view can draw the tabs under the Splash: its fonts and the glass are ready, and the Splash covers the
+    /// whole screen. Off again on every trip back to the Splash, which fades in over the screen it leaves (the Quiz):
+    /// a tab drawn while it fades in shows through it.
+    private var canBuildTabs = false
 
     private let maps: PalateMapStore
     private let questions: QuizQuestionStore
@@ -274,8 +283,16 @@ final class AppCoordinator {
         isLoadingTabs = true
         friendsChangedWhileLoading = false
         defer { isLoadingTabs = false }
-        let others = Task { await self.loadOtherTabs() }
+        let (cellar, you, friends) = (cellarTab, you, friends)
+        let reads: [AppTab: Task<Void, Never>] = [
+            .cellar: Task { await cellar?.prefetch() },
+            .you: Task { await you?.prefetch() },
+            .friends: Task { await friends?.prefetch() }
+        ]
+        let others = Task { await self.loadOtherTabs(reads: Array(reads.values)) }
         prefetchTask = others
+        // Meanwhile each tab is built under the Splash as its data comes in, while the main thread mostly waits.
+        async let warmed: Void = warmTabs(after: reads)
         try await withTaskCancellationHandler {
             try await self.home?.prepare()
         } onCancel: {
@@ -291,6 +308,9 @@ final class AppCoordinator {
         }
         await home?.refreshNotifications()
         try Task.checkCancellation()
+
+        // Done before a tab is chosen for the user.
+        await warmed
 
         if quizExit == .youMap {
             // The redone Quiz replaced the map: You › Map opens on the new one, not the one You still holds.
@@ -320,6 +340,48 @@ final class AppCoordinator {
         route = .tabs(showTour: showTour)
     }
 
+    /// Builds every tab but the Home under the Splash, so none is built on its first tap. The system's tabs only
+    /// build a tab once it is chosen, and the first build of one (its views, layout, layers, the first use of its
+    /// types and of its shaders) held the tap for a third of a second. Each tab is built once its data is in: a tab
+    /// out of sight is not drawn again, so a list that came in after it was built would still be built on the tap.
+    /// The tab with nothing to read goes first, the others as their reads end, one at a time, so the Home's reads
+    /// coming back are never held long; a read the Splash stops waiting for is not waited for here either. The Home
+    /// is built last, as before, once its data is in.
+    private func warmTabs(after reads: [AppTab: Task<Void, Never>]) async {
+        let tabs = AppTab.allCases.filter { $0 != .home }
+        guard !tabs.isEmpty else { return }
+        isWarmingTabs = true
+        defer { isWarmingTabs = false }
+        // Until the root view can draw them, a tab chosen here would not be built.
+        while !canBuildTabs {
+            guard !Task.isCancelled else { return }
+            await DisplayFrame.next()
+        }
+        let limit = Self.networkWaitLimit
+        await withTaskGroup(of: AppTab.self) { group in
+            for tab in tabs {
+                group.addTask {
+                    if let read = reads[tab] { await Self.wait(for: read, atMost: limit) }
+                    return tab
+                }
+            }
+            for await tab in group {
+                guard !Task.isCancelled else { return }
+                selectedTab = tab
+                mountsTabs = true
+                // Built and handed to the render server in the first frame; the second lets it draw.
+                await DisplayFrame.next()
+                await DisplayFrame.next()
+            }
+        }
+    }
+
+    /// The root view's fonts and glass are ready and the Splash hides the screen: the tabs can be drawn, and so
+    /// built, under it.
+    func tabsCanBeBuilt() {
+        canBuildTabs = true
+    }
+
     /// The Splash has faded out over the next screen. Only what asks the user waits for this (the notifications);
     /// over the Onboarding, the catalog import starts, as the Onboarding has nothing to wait for it.
     func splashRevealed() {
@@ -342,15 +404,19 @@ final class AppCoordinator {
     /// The Cellar, You and Friends read their data under the Splash, alongside the Home, so each opens complete on
     /// the first visit; the day's catalog changes and the contributions go then too. The reads run on the stores'
     /// own queues; only their results come back to the main thread.
-    private func loadOtherTabs() async {
-        let (cellar, you, friends, content) = (cellarTab, you, friends, content)
-        async let readCellar: Void = cellar?.prefetch() ?? ()
-        async let readYou: Void = you?.prefetch() ?? ()
-        async let readFriends: Void = friends?.prefetch() ?? ()
+    /// `reads` are the tabs' own reads, started apart so each tab can be built as soon as its read ends; they are
+    /// cancelled with the rest.
+    private func loadOtherTabs(reads: [Task<Void, Never>]) async {
+        let content = content
         async let syncCatalog: Void = content.waitForDailySync()
         async let contribute: Void = contributions()
         async let republish: Void = republishIfStale()
-        _ = await (readCellar, readYou, readFriends, syncCatalog, contribute, republish)
+        await withTaskCancellationHandler {
+            for read in reads { await read.value }
+        } onCancel: {
+            for read in reads { read.cancel() }
+        }
+        _ = await (syncCatalog, contribute, republish)
     }
 
     /// Waits for `work` or for `limit`, whichever comes first; the work goes on after.
@@ -700,6 +766,9 @@ final class AppCoordinator {
 
         launchError = nil
         route = .launching
+        mountsTabs = false
+        // The Splash fades in now: the root view says when it covers the screen.
+        canBuildTabs = false
 
         navigationTask = Task {
             defer { navigationTask = nil }

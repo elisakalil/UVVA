@@ -27,6 +27,7 @@ struct FriendsResourcesUIModel {
     var addFromContactsText = String(localized: "Add from contacts", bundle: .module)
     var addFromContactsIcon = "person.crop.square"
     var noMatchesText = String(localized: "No friend by that name.", bundle: .module)
+    var loadingText = String(localized: "Loading friends", bundle: .module)
 
     /// FRI-R07c: while the handle is looked up.
     func lookingFor(_ handle: String) -> String { String(localized: "Looking for @\(handle)…", bundle: .module) }

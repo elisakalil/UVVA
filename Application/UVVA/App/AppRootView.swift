@@ -6,6 +6,9 @@ import SwiftUI
 
 struct AppRootView: View {
     @State private var coordinator: AppCoordinator?
+    /// The coordinator while it gets the tabs ready under the Splash, before it is `coordinator`: only so the tabs can
+    /// be built there (`AppCoordinator.warmTabs()`). Everything else waits for `coordinator`.
+    @State private var preparing: AppCoordinator?
     @State private var failure: String?
     @State private var attempt = 0
     @State private var isStarting = false
@@ -14,6 +17,8 @@ struct AppRootView: View {
     /// still: the Home faded in under an opacity animation had its whole tree of glass panes (blurs, masks, Liquid
     /// Glass) drawn again offscreen on every frame, while it was still laying out, and the fade crawled on a phone.
     @State private var revealed = false
+    /// From a screen to the Splash and back (onboarding to quiz, quiz to tabs), the two cross-fade over this long.
+    private static let crossFade = 0.5
     /// The glass is drawn during the Splash at the screen's own scale.
     @Environment(\.displayScale) private var displayScale
 
@@ -24,6 +29,19 @@ struct AppRootView: View {
     private var isLaunching: Bool {
         coordinator == nil || coordinator?.route == .launching
     }
+
+    /// The tabs, shown or still under the Splash while they are built (`AppCoordinator.warmTabs()`). One place for
+    /// both, so the tabs built under the Splash are the ones then shown, not made again.
+    private var showsTabs: Bool {
+        switch tabsOwner?.route {
+        case .tabs: true
+        case .launching: tabsOwner?.mountsTabs == true
+        case nil, .onboarding, .quiz: false
+        }
+    }
+
+    /// The same coordinator before and after the Splash, so the tabs built under it are the ones then shown.
+    private var tabsOwner: AppCoordinator? { coordinator ?? preparing }
 
     private var showsSplash: Bool {
         errorMessage == nil && (isLaunching || !revealed)
@@ -53,10 +71,14 @@ struct AppRootView: View {
                     UVVAColor.moss.ignoresSafeArea()
                 )
             } else {
+                if showsTabs, let tabsOwner {
+                    RootTabView(coordinator: tabsOwner)
+                }
+
                 switch coordinator?.route {
-                case nil, .launching:
+                case nil, .launching, .tabs:
                     // The Splash is drawn above, so it can stay over the next screen until that one is ready.
-                    Color.clear
+                    EmptyView()
 
                 case .onboarding:
                     if let model = coordinator?.onboarding {
@@ -66,11 +88,6 @@ struct AppRootView: View {
                 case .quiz:
                     if let model = coordinator?.quiz {
                         QuizView(viewModel: model)
-                    }
-
-                case .tabs:
-                    if let coordinator {
-                        RootTabView(coordinator: coordinator)
                     }
                 }
             }
@@ -83,17 +100,31 @@ struct AppRootView: View {
         }
         // From a screen to the Splash (onboarding to quiz, quiz to tabs), the two cross-fade. Out of the Splash, the
         // next screen comes in at once, under it, and `reveal()` fades the Splash out once that screen is drawn.
-        .animation(revealed ? .smooth : nil, value: coordinator?.route)
+        .animation(revealed ? .smooth(duration: Self.crossFade) : nil, value: coordinator?.route)
         .task(id: attempt) {
             await start()
         }
         .task(id: isLaunching) {
             if isLaunching {
+                let fadesIn = revealed
                 revealed = false
+                await coverWithSplash(fadingIn: fadesIn)
             } else {
                 await reveal()
             }
         }
+    }
+
+    /// Lets the coordinator build the tabs under the Splash once it hides the screen. Back to the Splash from a screen
+    /// (the Quiz), it fades in over it: a tab drawn before the fade is over showed through it. At launch the
+    /// coordinator is not there yet, and `start()` lets it build them.
+    @MainActor
+    private func coverWithSplash(fadingIn: Bool) async {
+        if fadingIn {
+            try? await Task.sleep(for: .seconds(Self.crossFade))
+            guard !Task.isCancelled else { return }
+        }
+        coordinator?.tabsCanBeBuilt()
     }
 
     /// Fades the Splash out once the screen under it has laid out and been drawn (the glass of the Home takes its
@@ -147,7 +178,7 @@ struct AppRootView: View {
                 content: loader
             )
 
-            try await withTaskCancellationHandler {
+            async let started: Void = withTaskCancellationHandler {
                 try await candidate.start()
             } onCancel: {
                 loader.cancel()
@@ -155,13 +186,20 @@ struct AppRootView: View {
 
             await fonts
             await glass
+            // With the fonts and the glass ready, the tabs can be built under the Splash while it prepares them.
+            preparing = candidate
+            candidate.tabsCanBeBuilt()
+            try await started
             try await minimum
             try Task.checkCancellation()
 
             coordinator = candidate
+            preparing = nil
         } catch is CancellationError {
+            preparing = nil
             await content?.stop()
         } catch {
+            preparing = nil
             await content?.stop()
             failure = error.localizedDescription
         }

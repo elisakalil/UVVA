@@ -19,6 +19,9 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     /// FRI-R18: where Quick add sat, so the choice's prompt takes exactly its place.
     @State private var promptSlot = PromptSlot()
     @State private var position = ScrollPosition()
+    /// The list is built a frame after the tab first shows: the tab opens at once with its title and the grapes, and
+    /// the list, heavy to build the first time, follows instead of holding back the tap.
+    @State private var isListMounted = false
     /// The Cellar's new note, from "Add to cellar" on a wine a friend sent (FRI-R11c), or on a wine for the user and
     /// the friend(s), opened over the friend or the group table.
     @Binding private var newNote: NewNoteViewModel?
@@ -54,6 +57,11 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             if let text { AccessibilityNotification.Announcement(text).post() }
         }
         .task { await viewModel.load() }
+        .task {
+            guard !isListMounted else { return }
+            await DisplayFrame.next()
+            isListMounted = true
+        }
         .fullScreenCover(item: Binding(get: { viewModel.groupTable }, set: { if $0 == nil { viewModel.closeGroupTable() } })) { table in
             GroupTableView(viewModel: table, newNote: $newNote)
         }
@@ -82,13 +90,15 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
-                if model.isReady {
+                if model.isReady, isListMounted {
                     Group {
                         if isInSearch { searchContent } else { list }
                     }
                     // The search bar covers the hidden header: the search starts right under it.
                     .padding(.top, isInSearch ? 0 : 34)
                     .transition(.opacity)
+                } else {
+                    loading.transition(.opacity)
                 }
             }
             // With no friend yet, the page fills the screen, so the call can sit in its middle (FRI-R06).
@@ -96,6 +106,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
             .padding(.horizontal, 30)
             .padding(.bottom, 32)
             .animation(.easeOut(duration: 0.25), value: model.isReady)
+            .animation(.easeOut(duration: 0.25), value: isListMounted)
             // As on the Home: the glass tickets of "Sent to you" leave the photo to the scroll view's backdrop, drawn
             // once behind it, instead of each moving its own copy on every frame of the scroll.
             .glassPanes()
@@ -117,6 +128,16 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .onChange(of: isInSearch) { _, isInSearch in
             if isInSearch { position.scrollTo(edge: .top) }
         }
+    }
+
+    /// The grapes of the Splash while the list is read or built. They play on the render server, so they keep
+    /// moving while the list is built.
+    private var loading: some View {
+        GrapeLoop()
+            .frame(width: 44, height: 62)
+            .padding(.top, 72)
+            .frame(maxWidth: .infinity)
+            .accessibilityRepresentation { ProgressView(resources.loadingText) }
     }
 
     /// "Your Friends" and the table button, with no line under them, with friends or without (FRI-R04, R06).
