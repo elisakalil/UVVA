@@ -60,8 +60,8 @@ public struct NewNoteUIModel {
 
     /// What the label reading saw at each step, in debug builds (CELLAR-R17).
     var readingDebugText: String?
-    /// The reading as the camera gave it, as JSON, to replay it in a test (`LabelScanExport`).
-    var readingExportText: String?
+    /// The reading as the camera gave it, to replay it in a test: made into JSON only when it is exported.
+    var readingExport: LabelScanExport?
 
     var isWorking = false
     var errorText: String?

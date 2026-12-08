@@ -52,6 +52,7 @@ struct NewNoteCaptureView: View {
     /// The front photo on its way from the frame to its thumbnail.
     @State private var flying: FlyingPhoto?
     @State private var readingProgress = 0.0
+    /// The move the bottle in the back label's hint is showing.
     #if DEBUG
     /// Without a camera (the simulator), a recording that counts lines on its own, to see it.
     @State private var sampleScan: Task<Void, Never>?
@@ -177,8 +178,8 @@ struct NewNoteCaptureView: View {
             .rotation3DEffect(.degrees(turn), axis: (x: 0, y: 1, z: 0), perspective: 0.4)
             .overlay {
                 if isScanning || isReading {
-                    // Over the still back photo, light as the label is, the reading sweeps in grape.
-                    CaptureScanSweep(color: isScanning ? NotePalette.record : UVVAColor.grape)
+                    // Over the still back photo, light as the label is, the reading sweeps in white.
+                    CaptureScanSweep(color: isScanning ? NotePalette.record : .white)
                         .transition(.opacity)
                 }
             }
@@ -204,26 +205,19 @@ struct NewNoteCaptureView: View {
     /// The back label is recorded, not photographed: the bottle turning, until the shutter is tapped.
     private var showsBackHint: Bool { scansBack && !isScanning && !isTaking }
 
+    /// The two moves in order, the words still and the drawn bottle turning beside them.
     private var backHint: some View {
-        VStack(spacing: 12) {
-            // The bottle turning on itself, as it should in front of the camera.
-            VStack(spacing: 6) {
-                CaptureBottle()
-                    .frame(width: 18, height: 52)
-                    .phaseAnimator([-55.0, 55.0]) { bottle, angle in
-                        bottle.rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
-                    } animation: { _ in .easeInOut(duration: 1.1) }
-                Image(systemName: resources.turnIcon)
-                    .font(.system(size: 13, weight: .light))
-                    .opacity(0.8)
+        VStack(spacing: 18) {
+            CaptureBottleTurn(height: 124)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("1. \(resources.backTurnHintText)")
+                Text("2. \(resources.backRecordHintText)")
             }
-            Text(resources.backHintText.uppercased())
-                .font(UVVAFont.sans(9))
-                .tracking(2.3)
+            .font(UVVAFont.sans(15))
         }
-        .padding(.horizontal, 22)
-        .padding(.vertical, 18)
-        .background(NotePalette.cameraGround.opacity(0.55), in: RoundedRectangle(cornerRadius: 14))
+        .padding(.horizontal, 24)
+        .padding(.vertical, 22)
+        .background(NotePalette.cameraGround.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
     }
 

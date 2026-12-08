@@ -12,22 +12,41 @@ public actor ProfileStore: StoreActor, ProfileRepository {
 
     /// The oldest profile, in case two devices each made one before syncing.
     public func currentProfile() throws -> Profile? {
-        var descriptor = FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt)])
-        descriptor.fetchLimit = 1
-        return try modelContext.fetch(descriptor).first?.profile
+        try profileEntities().first?.profile
     }
 
-    /// SwiftData brings the Personal store down from iCloud on its own; on a new device that takes a moment,
-    /// so this looks again every half second until `timeout`.
-    public func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? {
-        let deadline = ContinuousClock.now.advanced(by: timeout)
-        while true {
-            let descriptor = FetchDescriptor<ProfileEntity>(predicate: #Predicate { $0.authUserID == authUserID },
-                                                            sortBy: [SortDescriptor(\.createdAt)])
-            if let found = try modelContext.fetch(descriptor).first { return found.profile }
-            guard ContinuousClock.now < deadline else { return nil }
-            try await Task.sleep(for: .milliseconds(500))
+    /// The oldest profile, with `login` connected to it if it was not yet: an iCloud holds one UVVA account, so
+    /// signing in on it with another provider opens the account already there.
+    public func account(signingInWith login: AuthLogin) throws -> Profile? {
+        guard let entity = try profileEntities().first else { return nil }
+        if !entity.profile.logins.contains(login) {
+            entity.logins.append(login)
+            try modelContext.save()
         }
+        return entity.profile
+    }
+
+    /// An iCloud holds one UVVA account. Accounts made before that rule, or on two devices before they synced,
+    /// are joined here: the oldest stays, with the logins of the others, and the others are deleted (also from
+    /// iCloud, through SwiftData's sync). Their map, cellar and lessons have no owner, so they already belong to
+    /// the one that stays. Nil when there was nothing to join.
+    public func mergeDuplicateAccounts() throws -> (kept: Profile, removed: [Profile])? {
+        let entities = try profileEntities()
+        guard let kept = entities.first, entities.count > 1 else { return nil }
+        let others = entities.dropFirst()
+        var logins = kept.profile.logins
+        for login in others.flatMap(\.profile.logins) where !logins.contains(login) { logins.append(login) }
+        // The first is the login the kept account was made with.
+        kept.logins = Array(logins.dropFirst())
+        let removed = others.map(\.profile)
+        for entity in others { modelContext.delete(entity) }
+        try modelContext.save()
+        return (kept.profile, removed)
+    }
+
+    /// Oldest first; the id breaks a tie, so every device keeps the same one.
+    private func profileEntities() throws -> [ProfileEntity] {
+        try modelContext.fetch(FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt), SortDescriptor(\.id)]))
     }
 
     public func save(_ profile: Profile) throws {
@@ -41,14 +60,14 @@ public actor ProfileStore: StoreActor, ProfileRepository {
     }
 
     public func saveHandle(_ handle: String?) throws {
-        guard let entity = try modelContext.fetch(FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt)])).first,
+        guard let entity = try profileEntities().first,
               entity.handle != handle else { return }
         entity.handle = handle
         try modelContext.save()
     }
 
     public func markTourSeen(_ tour: String) throws {
-        guard let entity = try modelContext.fetch(FetchDescriptor<ProfileEntity>(sortBy: [SortDescriptor(\.createdAt)])).first,
+        guard let entity = try profileEntities().first,
               !entity.seenTours.contains(tour) else { return }
         entity.seenTours.append(tour)
         try modelContext.save()

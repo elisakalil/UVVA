@@ -3,5 +3,5 @@ import Foundation
 
 @MainActor
 protocol SignInUseCaseProtocol {
-    func execute() async throws -> AuthIdentity?
+    func execute(with provider: AuthProvider) async throws -> AuthIdentity?
 }

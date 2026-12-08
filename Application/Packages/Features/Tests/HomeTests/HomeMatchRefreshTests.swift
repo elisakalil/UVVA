@@ -14,6 +14,20 @@ private final class LoaderSpy: LoadHomeUseCaseProtocol {
     }
 }
 
+/// Holds the read of the Home until released, so a change can come while it runs.
+@MainActor
+private final class GatedLoader: LoadHomeUseCaseProtocol {
+    private(set) var calls = 0
+    var holds = false
+    private var gate: CheckedContinuation<Void, Never>?
+    func execute() async throws -> HomeLoadResultModel {
+        calls += 1
+        if holds { await withCheckedContinuation { gate = $0 } }
+        return HomeLoadResultModel(model: .full, inviteLink: nil)
+    }
+    func release() { holds = false; gate?.resume(); gate = nil }
+}
+
 @MainActor
 private struct NoCellar: AddWineToCellarUseCaseProtocol {
     func execute(_ wine: Wine) async throws {}
@@ -31,7 +45,7 @@ struct HomeMatchRefreshTests {
         let model = HomeViewModel(loadHomeUseCase: loader, loadPalateStateUseCase: palate, rankWinesUseCase: ranking,
                                   addWineToCellarUseCase: NoCellar(),
                                   coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in }),
-                                  now: Date.init, calendar: .current, curtainDuration: .zero)
+                                  now: Date.init, calendar: .current, curtainDuration: .zero, reflowDuration: .zero)
         await model.load()
         return model
     }
@@ -70,23 +84,24 @@ struct HomeMatchRefreshTests {
         #expect(curtain == [false, true, false])
     }
 
-    @Test func HOME_R10c_newCardsAndTheEndOfTheCurtain_arriveTogether() async throws {
+    @Test func HOME_R10c_newCardsSettleUnderTheCurtain_beforeItLifts() async throws {
         let model = await loadedViewModel()
         let before = try #require(topOfList(model))
         let other = try #require(HomeContentModel.full.catalog.first { $0.id != before.id })
-        var whileLoading: Set<String> = []
+        var whileLoading: [String] = []
         let subscription = model.$uiModel.sink { ui in
             guard ui.isRefreshingMatches, case let .chooseYourWine(list)? = ui.content?.cards.first(where: { $0.kind == "chooseYourWine" }),
-                  let first = list.wines.first else { return }
-            whileLoading.insert(first.id)
+                  let first = list.wines.first, whileLoading.last != first.id else { return }
+            whileLoading.append(first.id)
         }
         defer { subscription.cancel() }
 
         palate.state.palateMap = other.profile
         await model.refreshMatches()
 
-        // Under the curtain the card still holds the old wine; the new one comes with the curtain's end.
-        #expect(whileLoading == [before.id])
+        // The new cards come in while the curtain is still down, so the page reflows behind it; the curtain lifts
+        // only afterwards, on cards that no longer move.
+        #expect(whileLoading == [before.id, other.id])
         #expect(topOfList(model)?.id == other.id)
         #expect(model.uiModel.isRefreshingMatches == false)
     }
@@ -131,29 +146,66 @@ struct HomeMatchRefreshTests {
         #expect(model.uiModel.ratedVerdicts == ["alvarinho": .maybe])
     }
 
-    @Test func HOME_R10c_notesChanged_areReadOnce_whenTheHomeIsShownAgain() async throws {
+    @Test func HOME_R10c_notesChanged_areReadOnce_whenTheHomeIsShownAgain_underEveryCurtain() async throws {
         let model = await loadedViewModel()
-        let other = try #require(HomeContentModel.full.catalog.first { $0.id != topOfList(model)?.id })
 
         // Shown again with nothing changed: nothing is read.
         await model.loadIfNeeded()
-        #expect(palate.calls == 0)
-
-        // Three notes edited in the Cellar: nothing is read until the Home is back.
-        palate.state.palateMap = other.profile
-        model.palateChanged()
-        model.palateChanged()
-        model.palateChanged()
-        #expect(palate.calls == 0)
-
-        await model.loadIfNeeded()
-        #expect(palate.calls == 1)
-        #expect(ranking.calls == 1)
-        #expect(topOfList(model)?.id == other.id)
-
-        await model.loadIfNeeded()
-        #expect(palate.calls == 1)
         #expect(loader.calls == 1)
+        #expect(!model.uiModel.isReloading)
+
+        // Three notes rated or deleted in the Cellar: the cards go under their curtains at once, nothing is read.
+        model.palateChanged()
+        model.palateChanged()
+        model.palateChanged()
+        #expect(model.uiModel.isReloading)
+        #expect(loader.calls == 1)
+
+        // Back on the Home: the whole Home is read once, and the curtains lift with the new cards.
+        var curtain: [Bool] = []
+        let subscription = model.$uiModel.map(\.isReloading).removeDuplicates().sink { curtain.append($0) }
+        defer { subscription.cancel() }
+        await model.loadIfNeeded()
+        #expect(loader.calls == 2)
+        #expect(palate.calls == 0)
+        #expect(curtain == [true, false])
+
+        await model.loadIfNeeded()
+        #expect(loader.calls == 2)
+    }
+
+    @Test func HOME_R10c_aChangeBeforeTheFirstRead_raisesNoCurtain() async {
+        let model = HomeViewModel(loadHomeUseCase: loader, loadPalateStateUseCase: palate, rankWinesUseCase: ranking,
+                                  addWineToCellarUseCase: NoCellar(),
+                                  coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in }),
+                                  now: Date.init, calendar: .current, curtainDuration: .zero)
+        model.palateChanged()
+        #expect(!model.uiModel.isReloading)
+        await model.loadIfNeeded()
+        #expect(loader.calls == 1)
+        #expect(!model.uiModel.isReloading)
+    }
+
+    @Test func HOME_R10c_aChangeDuringARead_keepsTheCurtainsUp_untilItIsRead() async {
+        let gated = GatedLoader()
+        let model = HomeViewModel(loadHomeUseCase: gated, loadPalateStateUseCase: palate, rankWinesUseCase: ranking,
+                                  addWineToCellarUseCase: NoCellar(),
+                                  coordinator: HomeCoordinator(onOpenCourse: { _ in }, onOpenLearn: { _ in }),
+                                  now: Date.init, calendar: .current, curtainDuration: .zero)
+        await model.load()
+
+        gated.holds = true
+        let reading = Task { await model.reload() }
+        while gated.calls < 2 { await Task.yield() }
+        // The note changes while the Home is being read: the read in flight does not cover it.
+        model.palateChanged()
+        gated.release()
+        await reading.value
+        #expect(model.uiModel.isReloading)
+
+        await model.loadIfNeeded()
+        #expect(gated.calls == 3)
+        #expect(!model.uiModel.isReloading)
     }
 
     @Test func aNewNote_readsTheWholeHomeAgain_underEveryCurtain() async throws {

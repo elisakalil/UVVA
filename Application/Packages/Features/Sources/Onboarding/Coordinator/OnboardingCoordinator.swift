@@ -14,6 +14,7 @@ final class OnboardingCoordinator: OnboardingCoordinatorProtocol {
     }
 
     var step: OnboardingStep { flow.step }
+    var screen: OnboardingStep { flow.screen }
 
     func back() {
         if step == .name { draft.identity = nil }

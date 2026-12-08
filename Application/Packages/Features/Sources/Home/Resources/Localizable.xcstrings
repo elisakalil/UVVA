@@ -101,12 +101,12 @@
         }
       }
     },
-    "Every wine you rate shows up on this map, at the place it was made. The more bottles from one place, the deeper its color. The regions of the courses you finish show up too." : {
+    "Every wine you rate shows up here, where it was made." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada vinho que você avalia aparece neste mapa, no lugar onde foi feito. Quanto mais garrafas de um lugar, mais forte a cor. As regiões dos cursos que você conclui também aparecem."
+            "value" : "Cada vinho que você avalia aparece aqui, no lugar onde foi feito."
           }
         }
       }
@@ -1373,12 +1373,12 @@
         }
       }
     },
-    "A short walk through where things live in UVVA." : {
+    "Where to find everything in UVVA." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma visita rápida para descobrir onde encontrar tudo na UVVA."
+            "value" : "Onde encontrar tudo na UVVA."
           }
         }
       }
@@ -1393,12 +1393,12 @@
         }
       }
     },
-    "Add friends and see how your palates compare. Set a table and UVVA picks three bottles and a dinner menu for everyone." : {
+    "Compare palates with friends. UVVA picks the wines for dinner." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione amigos e veja como os paladares se comparam. Monte uma mesa e a UVVA escolhe três garrafas e um menu de jantar para todos."
+            "value" : "Compare paladares com amigos. A UVVA escolhe os vinhos do jantar."
           }
         }
       }
@@ -2717,6 +2717,16 @@
         }
       }
     },
+    "Scan a label or wine list" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneie um rótulo ou menu"
+          }
+        }
+      }
+    },
     "Seafood" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2779,12 +2789,12 @@
         }
       }
     },
-    "Short lessons on regions, grapes and tasting, a few minutes at a time. Finish a course and share your certificate." : {
+    "Short lessons on regions, grapes and tasting." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lições curtas sobre regiões, castas e degustação, poucos minutos de cada vez. Termine um curso e compartilhe o seu certificado."
+            "value" : "Lições curtas sobre regiões, uvas e degustação."
           }
         }
       }
@@ -2967,12 +2977,12 @@
         }
       }
     },
-    "Tap + and photograph the front and back of a bottle. UVVA reads the label and keeps the wine in your cellar. Every wine you rate moves your map." : {
+    "Tap + and photograph a label or a wine list." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque em + e fotografe a frente e o verso de uma garrafa. A UVVA lê o rótulo e guarda o vinho na sua adega. Cada vinho que você avalia move o seu mapa."
+            "value" : "Toque em + e fotografe um rótulo ou um menu de vinhos."
           }
         }
       }
@@ -3193,16 +3203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os taninos dão uma boa pegada nesse vinho."
-          }
-        }
-      }
-    },
-    "The wines you have tasted, with your rating, and the ones you want to try, each with its match to your map." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os vinhos que você provou, com a sua avaliação, e os que quer provar, cada um com o seu match com o seu mapa."
           }
         }
       }
@@ -3772,16 +3772,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dá pra sentir bem o carvalho nesse vinho."
-          }
-        }
-      }
-    },
-    "Your cellar" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua adega"
           }
         }
       }

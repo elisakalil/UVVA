@@ -18,11 +18,12 @@ struct MapUIModel: Equatable {
     var narrative: String
     var likedGrapes: [String]
 
+    var initialMapText = String(localized: "Initial map", bundle: .module)
+
+    /// The net change of each axis from the first point of the line to the last, as the map is shown.
     var historyDeltas: [MapDeltaRow] {
-        var totals: [PalateAxis: Double] = [:]
-        for row in snapshots.flatMap(\.deltas) {
-            totals[row.axis, default: 0] += row.value
-        }
+        guard let first = snapshots.first, let last = snapshots.last else { return [] }
+        let totals = MapEvolution.deltas(from: first.map, to: last.map)
         return PalateAxis.allCases.compactMap { axis in
             guard let total = totals[axis], abs(total) >= AxisChange.threshold else { return nil }
             return MapDeltaRow(axis: axis, value: total)

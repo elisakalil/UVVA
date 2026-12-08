@@ -202,6 +202,16 @@
         }
       }
     },
+    "Could not reach Google. Check your connection and try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível se conectar ao Google. Verifique sua conexão e tente novamente."
+          }
+        }
+      }
+    },
     "Could not reach iCloud. Check your connection and try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -513,6 +523,7 @@
       }
     },
     "To continue with Apple, sign in to iCloud in Settings, then come back." : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -528,6 +539,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "UVVA"
+          }
+        }
+      }
+    },
+    "UVVA keeps your account in iCloud. Sign in to iCloud in Settings, then come back." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O UVVA guarda sua conta no iCloud. Entre no iCloud nos Ajustes e volte para cá."
           }
         }
       }

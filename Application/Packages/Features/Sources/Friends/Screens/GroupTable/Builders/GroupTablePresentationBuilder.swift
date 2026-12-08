@@ -78,7 +78,7 @@ struct GroupTablePresentationBuilder {
         return PalateAxis.allCases.enumerated().map { index, axis in
             let spread = TableMatch.axisSpread(maps, axis)
             let range = TableMatch.range(maps, axis)
-            return AxisSpreadRowUIModel(name: axis.label, spreadText: resources.spread(spread),
+            return AxisSpreadRowUIModel(name: axis.localizedLabel, spreadText: resources.spread(spread),
                                         phrase: resources.spreadPhrase(spread),
                                         rangeText: resources.range(Self.number(range.lowerBound), Self.number(range.upperBound)),
                                         low: range.lowerBound / top, high: range.upperBound / top,

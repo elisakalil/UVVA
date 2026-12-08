@@ -438,16 +438,6 @@
         }
       }
     },
-    "Delete account" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Excluir conta"
-          }
-        }
-      }
-    },
     "Delete my account" : {
       "localizations" : {
         "pt-BR" : {
@@ -464,6 +454,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excluir sua conta?"
+          }
+        }
+      }
+    },
+    "Deleting your account" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluindo sua conta"
           }
         }
       }
@@ -904,6 +904,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acabei de concluir %@ na UVVA."
+          }
+        }
+      }
+    },
+    "Initial map" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa inicial"
           }
         }
       }
@@ -1394,6 +1404,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sessão iniciada com"
+          }
+        }
+      }
+    },
+    "Signing out" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saindo da conta"
           }
         }
       }

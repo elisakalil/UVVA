@@ -13,8 +13,9 @@ struct GlassMapCard: View {
 
     /// The whole Home is being read again.
     @Environment(\.cardIsLoading) private var isReloading
-    /// The map's still image is drawn for what the card shows now.
-    @State private var isMapReady: Bool
+    /// The map whose still image is drawn. The card loads until it is the map it shows: a Home read again with new
+    /// wines never shows the last map without its curtain, even for the frame before the new image is asked for.
+    @State private var readyMap: GlassMapUIModel?
 
     init(resources: HomeResourcesUIModel = HomeResourcesUIModel(), model: GlassMapCardModel,
          onOpen: @escaping () -> Void = {}, onScan: @escaping () -> Void = {}) {
@@ -24,10 +25,10 @@ struct GlassMapCard: View {
         self.onScan = onScan
         // A card made again (a Home made anew) whose map is already painted starts without its curtain: raised for
         // its first frame, the curtain was seen fading out as if the card were loading.
-        _isMapReady = State(initialValue: GlassWorldMap.hasStillImage(of: model.map, palette: .homeCard))
+        _readyMap = State(initialValue: GlassWorldMap.hasStillImage(of: model.map, palette: .homeCard) ? model.map : nil)
     }
 
-    private var isLoading: Bool { isReloading || !isMapReady }
+    private var isLoading: Bool { isReloading || readyMap != model.map }
 
     var body: some View {
         FrostedCard(radius: UVVARadius.hero, padding: 26, cachesRim: true) {
@@ -48,7 +49,7 @@ struct GlassMapCard: View {
 
                 // Drawn once and still: the map only moves full screen, so the Home scrolls as light as before.
                 GlassWorldMap(model: model.map, onExpand: model.isEmpty ? onScan : onOpen, showsLegend: false,
-                              palette: .homeCard, onStillReady: { isMapReady = $0 })
+                              palette: .homeCard, onStillReady: { [map = model.map] in readyMap = $0 ? map : nil })
                     .padding(.top, 28)
 
                 if model.isEmpty {

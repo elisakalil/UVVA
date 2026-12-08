@@ -1,4 +1,5 @@
 import Core
+import Match
 import DesignSystem
 import SwiftUI
 
@@ -10,7 +11,7 @@ struct FriendsInviteView: View {
     var body: some View {
         ShareScreen(title: invite.title, message: invite.message, showsMessage: true, dismissAfterAction: false) { format in
             PalateShareCard(heading: invite.heading, phrase: invite.name,
-                            chartValues: invite.chartValues, chartLabels: PalateAxis.allCases.map(\.label),
+                            chartValues: invite.chartValues, chartLabels: PalateAxis.allCases.map(\.localizedLabel),
                             strong: invite.strongAxes, lines: [ShareCardLine(tag: invite.heading, text: invite.phrase)],
                             format: format)
         } onFinish: {

@@ -36,7 +36,7 @@ final class AddFriendsCoordinator: OnboardingCoordinatorProtocol {
     func contactsAnswered(granted: Bool) {}
 }
 
-/// Contacts over the same softened photo as in the Onboarding.
+/// Contacts over the same softened photo as in the Onboarding, drawn as one picture.
 public struct AddFriendsView: View {
     private let module: AddFriendsModule
 
@@ -46,10 +46,7 @@ public struct AddFriendsView: View {
 
     public var body: some View {
         ZStack {
-            PageBackground(photoOpacity: OnboardingView.photoOpacity, blur: 7)
-            LinearGradient(colors: [Color(hex: 0x181E12).opacity(0.2), Color(hex: 0x181E12).opacity(0.5)],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            SoftPageBackground()
             ContactsView(viewModel: module.contacts)
         }
         .foregroundStyle(UVVAColor.creamFill)

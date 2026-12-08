@@ -57,7 +57,7 @@ struct FriendProfilePresentationBuilder {
         let leaders = reading.leaders(3)
         return PalateAxis.allCases.map { axis in
             let level = MapReading.level(friend.map, axis)
-            return FriendReadingUIModel(name: axis.label, level: level, word: MapReading.levelWord(level, on: axis),
+            return FriendReadingUIModel(name: axis.localizedLabel, level: level, word: MapReading.levelWord(level, on: axis),
                                         isStrong: leaders.contains(axis))
         }
     }
@@ -93,7 +93,7 @@ struct FriendProfilePresentationBuilder {
     var compareRows: [FriendCompareRowUIModel] {
         PalateAxis.allCases.map { axis in
             let spread = TableMatch.axisSpread([userMap, friend.map], axis)
-            return FriendCompareRowUIModel(name: axis.label, verdict: resources.verdict(spread),
+            return FriendCompareRowUIModel(name: axis.localizedLabel, verdict: resources.verdict(spread),
                                            mineLevel: MapReading.level(userMap, axis),
                                            theirsLevel: MapReading.level(friend.map, axis), isSame: spread == .same)
         }

@@ -14,30 +14,35 @@ public struct OnboardingView: View {
         self.module = module
     }
 
+    /// The last screen stays once the Onboarding is over, until the app opens what follows: the contacts fade straight
+    /// into the Quiz, with no grapes between them.
+    private var screen: OnboardingStep { module.coordinator.screen }
+
     public var body: some View {
         ZStack {
             // The photo almost whole, so the moss under it doesn't tint the page.
-            // Contacts softens it like the Quiz result ("Your taste is"), under a lighter shade.
-            let isContacts = module.coordinator.step == .contacts
-            PageBackground(photoOpacity: Self.photoOpacity, blur: isContacts ? 7 : 0)
-            if isContacts {
-                LinearGradient(colors: [Color(hex: 0x181E12).opacity(0.2), Color(hex: 0x181E12).opacity(0.5)],
-                               startPoint: .top, endPoint: .bottom)
-                    .ignoresSafeArea()
+            PageBackground(photoOpacity: Self.photoOpacity)
+            // Contacts softens it like the Quiz result ("Your taste is"), under a lighter shade: the softened photo,
+            // rendered once, fades in over it instead of a live blur and a gradient under the scrolling list.
+            if screen == .contacts {
+                SoftPageBackground()
                     .transition(.opacity)
             }
-            if module.coordinator.step == .name || module.coordinator.step == .phone {
+            if screen == .name || screen == .phone {
                 Color.black.opacity(Self.dimOpacity)
                     .ignoresSafeArea()
                     .transition(.opacity)
             }
-            switch module.coordinator.step {
+            switch screen {
             case .welcome:
                 WelcomeView(viewModel: module.welcome)
             case let .legal(tab):
                 LegalView(tab: tab, onBack: { withAnimation(.smooth) { module.coordinator.back() } })
-            case .lookingUpAccount, .done:
+            case .lookingUpAccount:
                 LookingUpAccountView(viewModel: module.welcome)
+            case .done:
+                // Never on show: `screen` keeps the last screen once the Onboarding is over.
+                EmptyView()
             case .name:
                 NameView(viewModel: module.name)
             case .phone:
@@ -49,7 +54,7 @@ public struct OnboardingView: View {
             }
         }
         .foregroundStyle(UVVAColor.creamFill)
-        .animation(.smooth, value: module.coordinator.step)
+        .animation(.smooth, value: screen)
         .task { await module.welcome.checkICloud() }
     }
 }

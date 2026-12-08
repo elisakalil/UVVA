@@ -92,7 +92,7 @@ final class AppCoordinator {
         friendsStore = stores.friends
         notifications = stores.notifications
 
-        auth = AppleAuthProvider()
+        auth = AccountAuth()
         cloud = ICloudAccountStatus()
         accountLookup = CloudKitAccountLookup()
         social = stores.social
@@ -102,12 +102,14 @@ final class AppCoordinator {
     func start() async throws {
         guard route == .launching else { return }
 
+        // An iCloud holds one UVVA account: accounts made before that rule, or on two devices before they
+        // synced, become one before it is read.
+        await mergeDuplicateAccounts()
         var current = try await profiles.currentProfile()
 
         if UserDefaults.standard.bool(forKey: Self.signedOutKey) {
             current = nil
-        } else if let saved = current,
-                  !(await auth.isStillAuthorized(saved.authUserID)) {
+        } else if let saved = current, !(await isStillAuthorized(saved)) {
             current = nil
         }
 
@@ -138,6 +140,47 @@ final class AppCoordinator {
         }
     }
 
+    /// The session stays open while any login connected to the account still is.
+    private func isStillAuthorized(_ profile: Profile) async -> Bool {
+        for login in profile.logins {
+            if await auth.isStillAuthorized(login.userID, provider: login.provider) { return true }
+        }
+        return false
+    }
+
+    /// Joins the accounts of this iCloud into the oldest (`ProfileStore.mergeDuplicateAccounts`). The public side
+    /// of each one removed goes too: its public profile, handles and requests, then the phone's contact key is
+    /// published again for the account that stays, since the removed one may have held it and `publishContactKey`
+    /// does not take a key from another account. Offline, that part is only logged.
+    @discardableResult
+    private func mergeDuplicateAccounts() async -> Profile? {
+        let merged: (kept: Profile, removed: [Profile])?
+        do {
+            merged = try await profiles.mergeDuplicateAccounts()
+        } catch {
+            logger.error("Accounts not merged: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+        guard let merged else { return nil }
+        logger.info("Merged \(merged.removed.count) duplicate account(s) into the oldest")
+        let social = social
+        let logger = logger
+        let kept = merged.kept
+        for removed in merged.removed {
+            Task.detached(priority: .utility) {
+                do {
+                    try await social.deleteAccount(userID: removed.id, phone: removed.phone)
+                    if let phone = kept.phone {
+                        _ = try await social.publishContactKey(phone: phone, userID: kept.id)
+                    }
+                } catch {
+                    logger.info("Merged account not cleaned up: \(error.localizedDescription, privacy: .public)")
+                }
+            }
+        }
+        return kept
+    }
+
     private func openOnboarding() {
         onboarding = OnboardingFactory(auth: auth, profiles: profiles, maps: maps, social: social, cloud: cloud,
                                        accountLookup: accountLookup, contacts: DeviceContacts(),
@@ -149,10 +192,15 @@ final class AppCoordinator {
 
     private func finishOnboarding(_ result: OnboardingResult) {
         UserDefaults.standard.removeObject(forKey: Self.signedOutKey)
+        // Two devices may each have made an account before syncing; the oldest stays.
+        Task {
+            guard let kept = await mergeDuplicateAccounts(), kept.id != profile?.id else { return }
+            profile = kept
+        }
         switch result {
         case let .newAccount(profile):
             self.profile = profile
-            openQuiz(.firstMap)
+            openFirstQuiz()
         case let .existingAccount(profile, hasMap):
             self.profile = profile
             restoreReminder()
@@ -163,6 +211,24 @@ final class AppCoordinator {
     func openQuiz(_ entry: QuizEntry) {
         navigate {
             try await self.prepareQuiz(entry)
+        }
+    }
+
+    /// After the contacts (or "not now" on Find friends), the Onboarding fades straight into the Quiz: its questions
+    /// came in long before, under the first Splash, so there is nothing to hide behind a second one. Only if they
+    /// have not, the Splash covers the wait.
+    private func openFirstQuiz() {
+        guard content.questionsAreReady else { return openQuiz(.firstMap) }
+        guard navigationTask == nil else { return }
+        navigationTask = Task {
+            defer { navigationTask = nil }
+            do {
+                try await prepareQuiz(.firstMap)
+            } catch is CancellationError {
+                return
+            } catch {
+                launchError = error.localizedDescription
+            }
         }
     }
 
@@ -508,9 +574,7 @@ final class AppCoordinator {
     private func newNoteSaved(_ wineKey: String) {
         newNote = nil
         cellarTab?.newNoteSaved(wineKey)
-        // The match of every wine, "A wine for each strong trait" and the map of tasted wines follow the new note: the
-        // whole Home is read again, under the curtain of every card.
-        Task { await home?.reload() }
+        homeFollowsMap()
         Task { await friends?.cellarWineSaved(wineKey) }
         publishPublicProfile()
         sendContributions()
@@ -654,15 +718,24 @@ final class AppCoordinator {
         }
     }
 
-    /// HOME-R10c: a note edited or deleted in the Cellar may have moved the map. The Home is not read now: it reads
-    /// "Wines for your palate" and the map of tasted wines again the next time it is shown.
     /// A note rated, edited or deleted in the Cellar moved the map (CELLAR-R29): friends read it from the public
     /// profile, so it goes there too (FRI-R01a).
     private func noteChanged() {
         publishPublicProfile()
+        homeFollowsMap()
+    }
+
+    /// HOME-R10c: a note saved, rated, edited or deleted may have moved the map, and every card of the Home follows
+    /// it. On screen, the Home is read again at once, under the curtain of every card. Away, its cards go under their
+    /// curtains now and the Home is read once, the next time it is shown, however many notes changed meanwhile: the
+    /// user sees the cards load and come back new.
+    private func homeFollowsMap() {
         guard let home else { return }
-        home.palateChanged()
-        if selectedTab == .home { Task { await home.loadIfNeeded() } }
+        if selectedTab == .home {
+            Task { await home.reload() }
+        } else {
+            home.palateChanged()
+        }
     }
 
     private func learningChanged() {

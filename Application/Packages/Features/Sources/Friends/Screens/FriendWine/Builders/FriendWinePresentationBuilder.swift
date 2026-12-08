@@ -157,7 +157,7 @@ struct FriendWinePresentationBuilder {
     /// "High in acidity and fruit, like Marina's map."
     var sharedLine: String {
         let fit = fit
-        let both = fit.shared.map { $0.label.lowercased() }
+        let both = fit.shared.map { $0.localizedLabel.lowercased() }
         switch both.count {
         case 2: return resources.highInBoth(both[0], both[1], mapName)
         case 1: return resources.highIn(both[0], mapName)
@@ -165,7 +165,7 @@ struct FriendWinePresentationBuilder {
         }
         switch fit.mapHighs.count {
         case 0: return fit.wineHasHigh ? resources.bolder(mapName) : resources.quiet(mapName)
-        case 1: return resources.notHighIn(fit.mapHighs[0].label.lowercased(), mapName)
+        case 1: return resources.notHighIn(fit.mapHighs[0].localizedLabel.lowercased(), mapName)
         default: return resources.different(mapName)
         }
     }
@@ -173,7 +173,7 @@ struct FriendWinePresentationBuilder {
     /// "More oak than Marina usually drinks."
     var apartLine: String {
         guard let far = fit.apart else { return resources.close(mapName) }
-        let axis = far.label.lowercased()
+        let axis = far.localizedLabel.lowercased()
         return wine.profile[far] > map[far] ? resources.more(axis, drinker) : resources.less(axis, drinker)
     }
 

@@ -24,15 +24,15 @@ final class WelcomeViewModel: WelcomeViewModelProtocol {
 
     func openLegal(_ tab: LegalTab) { coordinator?.openLegal(tab) }
 
-    func signIn() async {
+    func signIn(with provider: AuthProvider) async {
         guard uiModel.iCloudAvailable == true, !uiModel.isSigningIn else { return }
         uiModel.isSigningIn = true
         uiModel.notice = nil
         defer { uiModel.isSigningIn = false }
         do {
-            guard let identity = try await signInUseCase.execute() else { return }
+            guard let identity = try await signInUseCase.execute(with: provider) else { return }
             coordinator?.signedIn(identity)
-            let lookUp = await findAccountUseCase.execute(userID: identity.userID) { uiModel.isRestoring = true }
+            let lookUp = await findAccountUseCase.execute(login: identity.login) { uiModel.isRestoring = true }
             uiModel.isRestoring = false
             switch lookUp {
             case let .found(account):
@@ -47,7 +47,7 @@ final class WelcomeViewModel: WelcomeViewModelProtocol {
                 coordinator?.accountLookUpFailed()
             }
         } catch {
-            uiModel.notice = uiModel.signInError
+            uiModel.notice = provider == .google ? uiModel.googleUnreachableText : uiModel.appleUnreachableText
         }
     }
 }

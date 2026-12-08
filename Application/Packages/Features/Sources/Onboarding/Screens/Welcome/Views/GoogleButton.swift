@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// "Continue with Google": the outline pill under the Apple one. Not wired yet.
+/// "Continue with Google": the outline pill under the Apple one (ONB-R29).
 struct GoogleButton: View {
     var uiModel = GoogleButtonUIModel()
     var isEnabled: Bool
@@ -10,7 +10,10 @@ struct GoogleButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Text(verbatim: uiModel.brandSymbol).font(.system(size: 16, weight: .medium))
+                Image(uiModel.logo, bundle: .module)
+                    .resizable()
+                    .frame(width: 16, height: 16)
+                    .accessibilityHidden(true)
                 Text(uiModel.continueWithGoogleText.uppercased())
                     .font(UVVAFont.sans(9.5, .semibold))
                     .tracking(2.85)

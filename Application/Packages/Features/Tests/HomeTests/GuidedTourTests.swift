@@ -49,9 +49,9 @@ struct GuidedTourTests {
 
     // MARK: HOME-R33 · Fim
 
-    @Test func HOME_R33_nextOnStepFive_finishes() {
+    @Test func HOME_R33_nextOnTheLastStep_finishes() {
         var tour = GuidedTour()
-        tour.pick(5)
+        tour.pick(GuidedTour.stepCount)
         #expect(!tour.isFinished)
         tour.next()
         #expect(tour.isFinished)
@@ -63,23 +63,23 @@ struct GuidedTourTests {
         let viewModel = GuidedTourViewModel(firstName: "Elisa") { finished = true }
         #expect(viewModel.uiModel.counter == "Tour")
         viewModel.next()
-        #expect(viewModel.uiModel.counter == "1 of 5")
+        #expect(viewModel.uiModel.counter == "1 of 4")
         #expect(viewModel.uiModel.nextTitle == "Next")
-        viewModel.pick(5)
+        viewModel.pick(4)
         #expect(viewModel.uiModel.nextTitle == "Start")
         viewModel.next()
         #expect(finished)
     }
 
     @MainActor
-    @Test func HOME_R31_fiveSteps_theMapFirst_scanSecond_andTheTabsComeLast() {
+    @Test func HOME_R31_fourSteps_theMapFirst_scanSecond_andTheTabsComeLast() {
         let viewModel = GuidedTourViewModel(firstName: "Elisa") {}
-        #expect(GuidedTour.stepCount == 5)
+        #expect(GuidedTour.stepCount == 4)
         viewModel.pick(1)
         #expect(viewModel.uiModel.current?.target == HomeSpotlightID.glassMap)
         viewModel.pick(2)
         #expect(viewModel.uiModel.current?.target == HomeSpotlightID.scan)
-        viewModel.pick(5)
+        viewModel.pick(4)
         #expect(viewModel.uiModel.current?.target == "tab.friends")
     }
 
@@ -95,7 +95,7 @@ struct GuidedTourTests {
         #expect(presentations.last?.current?.target == HomeSpotlightID.scan)
         model.back()
         #expect(presentations.last?.step == 1)
-        model.pick(5)
+        model.pick(GuidedTour.stepCount)
         model.next()
         #expect(presentations.first?.counter == "Tour")
         #expect(presentations.last?.isFinished == true)
@@ -106,7 +106,7 @@ struct GuidedTourTests {
     @Test func completedTour_ignoresFurtherActionsAndFinishesOnce() {
         var completions = 0
         let model = GuidedTourViewModel(firstName: "Elisa") { completions += 1 }
-        model.pick(5)
+        model.pick(GuidedTour.stepCount)
         model.next()
         model.next()
         model.back()
@@ -114,7 +114,7 @@ struct GuidedTourTests {
         model.next()
         #expect(completions == 1)
         #expect(model.uiModel.isFinished)
-        #expect(model.uiModel.step == 5)
+        #expect(model.uiModel.step == GuidedTour.stepCount)
     }
 
 }

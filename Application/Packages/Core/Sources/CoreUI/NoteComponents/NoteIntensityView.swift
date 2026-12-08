@@ -20,12 +20,12 @@ public struct NoteIntensityView: View {
             ForEach(PalateAxis.allCases, id: \.self) { axis in
                 if let onPick {
                     // A pip is a position on the ruler (QUIZ-R05): what is kept is the ruler value there.
-                    PalateReadingLine(name: axis.label, level: MapReading.level(profile, axis), isStrong: true,
+                    PalateReadingLine(name: axis.localizedLabel, level: MapReading.level(profile, axis), isStrong: true,
                                       isCompact: true) {
                         onPick(WineRuler.value(atPosition: Double($0), on: axis), axis)
                     }
                 } else {
-                    PalateReadingLine(name: axis.label, level: MapReading.level(profile, axis), isStrong: true,
+                    PalateReadingLine(name: axis.localizedLabel, level: MapReading.level(profile, axis), isStrong: true,
                                       isCompact: true)
                 }
             }

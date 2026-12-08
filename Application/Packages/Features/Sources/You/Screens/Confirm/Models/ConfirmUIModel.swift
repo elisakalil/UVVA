@@ -2,8 +2,9 @@ import Foundation
 
 struct ConfirmUIModel {
     let kind: ConfirmKind
-    var eyebrow: String {
-        kind == .signOut ? String(localized: "Sign out", bundle: .module) : String(localized: "Delete account", bundle: .module)
+    /// Only signing out has one: on deleting, the title says it all.
+    var eyebrow: String? {
+        kind == .signOut ? String(localized: "Sign out", bundle: .module) : nil
     }
     var title: String {
         kind == .signOut ? String(localized: "Sign out of UVVA?", bundle: .module)
@@ -19,6 +20,10 @@ struct ConfirmUIModel {
     }
     var cancel: String {
         kind == .signOut ? String(localized: "Cancel", bundle: .module) : String(localized: "Keep my account", bundle: .module)
+    }
+    /// What VoiceOver reads while only the grapes are on the sheet.
+    var working: String {
+        kind == .signOut ? String(localized: "Signing out", bundle: .module) : String(localized: "Deleting your account", bundle: .module)
     }
 
 }

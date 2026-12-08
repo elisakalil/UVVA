@@ -164,7 +164,7 @@ func exit(for entry: QuizEntry) -> QuizExit
 
 ### 3.2 Leituras (perguntas)
 
-**QUIZ-R07 · Uma pergunta por eixo.** São 8 leituras, uma por eixo, na ordem das perguntas (QUIZ-R01). O topo mostra "Reading N · [Eixo]", o contador "N of 8" e a mesma barra de progresso das lições (`StepDots`, DesignSystem): 8 pontos unidos por uma linha, os anteriores preenchidos, o atual a brilhar, os seguintes vazios.
+**QUIZ-R07 · Uma pergunta por eixo.** São 8 leituras, uma por eixo, na ordem das perguntas (QUIZ-R01). O topo mostra "Reading N · [Eixo]", o contador "N of 8" e a mesma barra de progresso das lições (`StepDots`, DesignSystem): 8 pontos unidos por uma linha, os anteriores preenchidos, o atual a brilhar no próprio creme da barra (estilo `.pulse`, como em You › Progress; o grape é só da lição bordô), os seguintes vazios.
 
 **QUIZ-R08 · Três versões da pergunta.** Cada eixo tem 3 perguntas alternativas, cada uma com as suas 10 respostas (uma palavra para cada posição da barra). A primeira mostrada é a versão 1.
 

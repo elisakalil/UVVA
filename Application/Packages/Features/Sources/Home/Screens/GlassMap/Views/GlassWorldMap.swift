@@ -321,7 +321,9 @@ struct GlassWorldMap: View {
             guard !Task.isCancelled else { return }
             if let image { stillLands.store(image, for: key) } else { unrenderedKey = key }
         }
-        .onChange(of: isReady, initial: true) { _, ready in onStillReady(ready) }
+        // Told again for every new image, not only when the readiness flips: a map whose image was already painted
+        // stays ready, and the card waits for the word on the map it now shows.
+        .onChange(of: isReady ? key : nil, initial: true) { _, readyKey in onStillReady(readyKey != nil) }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

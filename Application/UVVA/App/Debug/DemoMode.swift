@@ -3,19 +3,19 @@ import Core
 import Foundation
 import Synchronization
 
-/// `-UVVADemoAccount` (Debug builds only): a fake Apple account, iCloud taken as signed in and two contacts
+/// `-UVVADemoAccount` (Debug builds only): a fake Apple or Google account, iCloud taken as signed in and two contacts
 /// shown as on UVVA, so the Onboarding can be walked through in the simulator without an Apple ID.
 enum DemoMode {
     static var isOn: Bool { ProcessInfo.processInfo.arguments.contains("-UVVADemoAccount") }
 }
 
 struct DemoAuth: Authenticating {
-    func signIn() async throws -> AuthIdentity? {
+    func signIn(with provider: AuthProvider) async throws -> AuthIdentity? {
         try await Task.sleep(for: .milliseconds(400))
-        return AuthIdentity(provider: .apple, userID: "demo-apple-user", givenName: "Elisa")
+        return AuthIdentity(provider: provider, userID: "demo-\(provider.rawValue)-user", givenName: "Elisa")
     }
 
-    func isStillAuthorized(_ userID: String) async -> Bool { true }
+    func isStillAuthorized(_ userID: String, provider: AuthProvider) async -> Bool { true }
 }
 
 struct DemoCloud: CloudAccountStatus {

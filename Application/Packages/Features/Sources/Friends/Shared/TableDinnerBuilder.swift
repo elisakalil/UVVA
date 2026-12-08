@@ -28,7 +28,7 @@ struct TableDinnerBuilder {
 
     /// A row of a wine card: the wine and its producer, the reading and how strong the wine is on it.
     func wineRow(_ wine: Wine, axis: PalateAxis) -> WineCardRowUIModel {
-        WineCardRowUIModel(id: wine.id, title: wine.displayName, axisName: axis.label,
+        WineCardRowUIModel(id: wine.id, title: wine.displayName, axisName: axis.localizedLabel,
                            axisText: resources.wineAxis(axis, score: wine.profile[axis]))
     }
 

@@ -1,4 +1,5 @@
 import Core
+import Match
 import CoreUI
 import DesignSystem
 import SwiftUI
@@ -20,7 +21,7 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
         if let model = viewModel.uiModel.content {
             YouPanel {
                 VStack(alignment: .leading, spacing: 0) {
-                    PalateMapChart(values: model.map.chartValues, labels: PalateAxis.allCases.map(\.label),
+                    PalateMapChart(values: model.map.chartValues, labels: PalateAxis.allCases.map(\.localizedLabel),
                                    strong: Set(model.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) }))
                         .scaleEffect(0.84)
                         // The scaled size, so the chart's own 330 pt never widens the page.
@@ -98,7 +99,7 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
                 ShareScreen(title: viewModel.uiModel.shareMyMapText, message: viewModel.uiModel.shareMessage) { format in
                     PalateShareCard(heading: viewModel.uiModel.thisIsMyWinePalateText,
                                     phrase: viewModel.uiModel.name,
-                                    chartValues: model.map.chartValues, chartLabels: PalateAxis.allCases.map(\.label),
+                                    chartValues: model.map.chartValues, chartLabels: PalateAxis.allCases.map(\.localizedLabel),
                                     strong: Set(model.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) }),
                                     lines: [ShareCardLine(tag: viewModel.uiModel.palateText,
                                                           text: model.dominantPhrase)],

@@ -15,7 +15,7 @@ struct InviteArt: View {
             let reading = MapReading(map: map)
             PalateShareCard(heading: String(localized: "This is my wine palate", bundle: .module),
                             phrase: name.isEmpty ? reading.dominantPhrase : name,
-                            chartValues: map.chartValues, chartLabels: PalateAxis.allCases.map(\.label),
+                            chartValues: map.chartValues, chartLabels: PalateAxis.allCases.map(\.localizedLabel),
                             strong: Set(reading.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) }),
                             lines: [], format: .whatsApp)
         } else {

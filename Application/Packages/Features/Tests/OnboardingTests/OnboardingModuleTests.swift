@@ -37,36 +37,50 @@ struct OnboardingModuleTests {
 
     @Test func ONB_R14a_newAccount_opensTheName_filledWithTheProviderName() async {
         let module = await makeModule()
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.coordinator.step == .name)
         #expect(module.name.uiModel.name == "Elisa")
         #expect(module.name.uiModel.isValid)
     }
 
+    @Test func ONB_R29_google_signsInWithGoogle() async {
+        let module = await makeModule()
+        await module.welcome.signIn(with: .google)
+        #expect(module.coordinator.step == .name)
+        #expect(module.draft.identity?.provider == .google)
+        #expect(module.name.uiModel.name == "Elisa")
+    }
+
+    @Test func D21_googleUnreachable_namesGoogle() async {
+        let module = await makeModule(auth: AuthStub(identity: nil, fails: true))
+        await module.welcome.signIn(with: .google)
+        #expect(module.welcome.uiModel.notice == module.welcome.uiModel.googleUnreachableText)
+    }
+
     @Test func ONB_R14a_providerWithoutName_opensTheNameEmpty() async {
         let module = await makeModule(auth: AuthStub(identity: AuthIdentity(provider: .apple, userID: "x", givenName: nil)))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.name.uiModel.name.isEmpty)
         #expect(!module.name.uiModel.isValid)
     }
 
     @Test func ONB_R38_cancelledSheet_staysOnTheWelcomeWithoutMessage() async {
         let module = await makeModule(auth: AuthStub(identity: nil))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.coordinator.step == .welcome)
         #expect(module.welcome.uiModel.notice == nil)
     }
 
     @Test func ONB_R38_networkFailure_showsANotice() async {
         let module = await makeModule(auth: AuthStub(identity: nil, fails: true))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.coordinator.step == .welcome)
         #expect(module.welcome.uiModel.notice != nil)
     }
 
     @Test func iCloudRequired_withoutICloud_signInDoesNothing() async {
         let module = await makeModule(cloud: CloudStub(available: false))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.welcome.uiModel.iCloudAvailable == false)
         #expect(module.coordinator.step == .welcome)
     }
@@ -78,7 +92,7 @@ struct OnboardingModuleTests {
         var result: OnboardingResult?
         let module = await makeModule(profiles: ProfileRepositorySpy(existing: [existing]),
                                             map: PalateMap([.acidity: 5])) { result = $0 }
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(result == .existingAccount(existing, hasMap: true))
     }
 
@@ -87,7 +101,7 @@ struct OnboardingModuleTests {
     @Test func ONB_R27b_iCloudUnreachable_backToTheWelcome_withANotice() async {
         var result: OnboardingResult?
         let module = await makeModule(accountLookup: AccountLookupStub(fails: true)) { result = $0 }
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.coordinator.step == .welcome)
         #expect(module.welcome.uiModel.notice == module.welcome.uiModel.iCloudUnreachableText)
         #expect(module.draft.identity == nil)
@@ -98,7 +112,7 @@ struct OnboardingModuleTests {
         let profiles = ProfileRepositorySpy()
         let module = await makeModule(profiles: profiles,
                                       accountLookup: AccountLookupStub(account: CloudAccount(hasMap: true)))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(module.coordinator.step == .welcome)
         #expect(module.welcome.uiModel.notice == module.welcome.uiModel.stillArrivingText)
         #expect(!module.welcome.uiModel.isRestoring)
@@ -109,7 +123,7 @@ struct OnboardingModuleTests {
 
     @Test func ONB_R20_backFromTheName_forgetsTheSignIn() async {
         let module = await makeModule()
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.coordinator.back()
         #expect(module.coordinator.step == .welcome)
         #expect(module.draft.identity == nil)
@@ -119,7 +133,7 @@ struct OnboardingModuleTests {
 
     @Test func ONB_R16_continue_trimsTheName() async {
         let module = await makeModule()
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.updateName("  Elisa ")
         module.name.continueFromName()
         #expect(module.name.uiModel.name == "Elisa")
@@ -150,7 +164,7 @@ struct OnboardingModuleTests {
         let profiles = ProfileRepositorySpy()
         let social = SocialSpy()
         let module = await makeModule(profiles: profiles, social: social)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         type("912345678", into: module)
         await module.phone.continueWithPhone()
@@ -166,7 +180,7 @@ struct OnboardingModuleTests {
     @Test func ONB_R35_phoneIsRequired_continueWithoutAValidNumberDoesNothing() async {
         let profiles = ProfileRepositorySpy()
         let module = await makeModule(profiles: profiles)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         #expect(!module.phone.uiModel.canContinue)
         await module.phone.continueWithPhone()
@@ -181,7 +195,7 @@ struct OnboardingModuleTests {
     @Test func ONB_R36a_contactsDenied_endsWithTheNewAccount() async {
         var result: OnboardingResult?
         let module = await makeModule(contacts: ContactsStub(granted: false)) { result = $0 }
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -201,7 +215,7 @@ struct OnboardingModuleTests {
             "+351912000002": PublicProfile(id: "r", firstName: "Rui", map: nil, hasMap: false)
         ])
         let module = await makeModule(social: social, contacts: ContactsStub(contacts: contacts))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -220,7 +234,7 @@ struct OnboardingModuleTests {
     @Test func ONB_R37_noContactOnUVVA_noTitle() async {
         let contacts = ContactsStub(contacts: [DeviceContact(id: "1", givenName: "Ana", familyName: "", phones: ["912000003"])])
         let module = await makeModule(contacts: contacts)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -241,7 +255,7 @@ struct OnboardingModuleTests {
             "+351912000001": PublicProfile(id: "m", firstName: "Marina", map: PalateMap([.acidity: 9]), hasMap: true)
         ])
         let module = await makeModule(social: social, contacts: ContactsStub(contacts: contacts))
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -273,7 +287,7 @@ struct OnboardingModuleTests {
         ])
         let contacts = ContactsStub(contacts: [DeviceContact(id: "1", givenName: "Marina", familyName: "", phones: ["912000001"])])
         let module = await makeModule(social: social, contacts: contacts)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -287,7 +301,7 @@ struct OnboardingModuleTests {
     @Test func ONB_R37_invite_saysInvited() async {
         let contacts = ContactsStub(contacts: [DeviceContact(id: "3", givenName: "Ana", familyName: "", phones: ["912000003"])])
         let module = await makeModule(contacts: contacts)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -301,7 +315,7 @@ struct OnboardingModuleTests {
         let contacts = ContactsStub(contacts: [DeviceContact(id: "3", givenName: "Ana", familyName: "",
                                                              phones: ["912 000 003", "213 000 003"])])
         let module = await makeModule(contacts: contacts)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -317,7 +331,7 @@ struct OnboardingModuleTests {
         let profiles = ProfileRepositorySpy(failsToSave: true)
         let social = SocialSpy()
         let module = await makeModule(profiles: profiles, social: social)
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
 
@@ -332,7 +346,7 @@ struct OnboardingModuleTests {
 
     @Test func backFromPhone_preservesNameAndNumber() async {
         let module = await makeModule()
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         type("912345678", into: module)
         module.phone.back()
@@ -345,7 +359,7 @@ struct OnboardingModuleTests {
     @Test func finishingContacts_deliversTheResultOnce() async {
         var results: [OnboardingResult] = []
         let module = await makeModule { results.append($0) }
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         module.name.continueFromName()
         await enterPhone(into: module)
         await module.findFriends.findFriends()
@@ -361,7 +375,7 @@ struct OnboardingModuleTests {
         var names: [String] = []
         let subscription = module.name.$uiModel.sink { names.append($0.name) }
         defer { subscription.cancel() }
-        await module.welcome.signIn()
+        await module.welcome.signIn(with: .apple)
         #expect(names.last == "Elisa")
         module.name.updateName(" Lisa ")
         #expect(module.draft.name == " Lisa ")

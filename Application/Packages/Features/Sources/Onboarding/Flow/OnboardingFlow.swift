@@ -2,7 +2,12 @@ import Foundation
 
 /// The Onboarding as a pure state machine (ONB-R02a, R20, R21, R27, R36a).
 struct OnboardingFlow: Equatable, Sendable {
-    private(set) var step: OnboardingStep = .welcome
+    private(set) var step: OnboardingStep = .welcome {
+        didSet { if step != .done { screen = step } }
+    }
+    /// The screen on show: `.done` has none of its own, so the last one stays while the app opens what follows
+    /// (the Quiz straight after the contacts, the Splash over the account look-up).
+    private(set) var screen: OnboardingStep = .welcome
 
     /// "Terms" or "Privacy Policy" on the Welcome (ONB-R28).
     mutating func openLegal(_ tab: LegalTab) {

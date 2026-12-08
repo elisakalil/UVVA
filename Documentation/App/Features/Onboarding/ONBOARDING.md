@@ -263,10 +263,10 @@ As dúvidas D3, D3b, D4, D5, D11, D14, D15, D16 e D17 da v0.4 deixaram de existi
 
 - [x] **D8 · Indicativo.** Volta o seletor de país (o chip de vidro do canvas), com o país do aparelho por padrão. O número vale quando o tamanho cabe no plano do país; o prefixo de longa distância ("0") é retirado; grava-se em E.164. 42 países no `PhoneCountries` (2026-10-31).
 - [x] **D10 · Splash.** No mínimo uma volta dos 7 cachos (1,26 s), e até as lojas abrirem e a sessão ser verificada. Não espera o catálogo: o import corre por trás do Onboarding (2026-10-31).
-- [ ] **D12 · Apple e Google.** Se a pessoa escolher esconder o e-mail na Apple, nada muda (a conta não usa e-mail). Mas uma conta criada com Apple pode depois entrar com Google, ou são contas separadas?
+- [ ] **D12 · Apple e Google.** Se a pessoa escolher esconder o e-mail na Apple, nada muda (a conta não usa e-mail). Mas uma conta criada com Apple pode depois entrar com Google, ou são contas separadas? Provisório (2026-12-08): são contas separadas, porque a conta é procurada pelo id do provedor (ONB-R27).
 - [ ] **D19 · Outro iCloud.** Com o mesmo login Google num iPhone com outro iCloud, a conta começa vazia (ONB-R27a). A app avisa? Bloqueia?
 - [ ] **D20 · Número já usado.** Quando o número digitado já tem uma chave de outra conta (ONB-R07a), a app avisa o usuário, ou guarda em silêncio?
-- [x] **D21 · Login sem rede.** Na Welcome, por cima do botão: "Could not reach Apple. Check your connection and try again." (provisório, 2026-10-31).
-- [x] **Sem iCloud.** A Welcome diz "UVVA keeps your account in iCloud. Sign in to iCloud in Settings, then come back." e o botão fica inativo.
-- [ ] **Google.** Só Sign in with Apple nesta versão; o botão Google não aparece.
+- [x] **D21 · Login sem rede.** Na Welcome, por cima dos botões: "Could not reach Apple. Check your connection and try again." ou, no Google, "Could not reach Google. Check your connection and try again." (provisório, 2026-10-31; Google em 2026-12-08).
+- [x] **Sem iCloud.** A Welcome diz "UVVA keeps your account in iCloud. Sign in to iCloud in Settings, then come back." e os dois botões ficam inativos: a conta fica no iCloud, seja qual for o login.
+- [x] **Google.** O login com Google funciona (2026-12-08), sem SDK: a folha do sistema abre a página do Google. Enquanto o projeto no Google Cloud estiver em teste, só entram as contas cadastradas como test users; antes do lançamento é preciso clicar em "Publish app".
 - [ ] **D23 · Telefone depois.** Quem pulou o Telefone pode adicioná-lo depois em You › Settings (YOU-R14)?

@@ -405,8 +405,10 @@ struct YouViewModelTests {
         let rated = MapChange(date: .now, cause: .rating(wineKey: "w", verdict: .yes),
                               values: [.acidity: 7, .fruit: 7, .body: 5, .sweetness: 0.5])
         let map = try #require(await make(history: [quiz, rated]).map.uiModel.content)
-        #expect(map.snapshots.count == 1)
+        #expect(map.snapshots.count == 2)
+        #expect(map.snapshots.first?.isInitial == true)
         let selected = try #require(map.snapshots.last)
+        #expect(!selected.isInitial)
         #expect(selected.map[.fruit] == 7)
         // Deltas are in position, as the map is shown: dry (1.0) reads 1.5, bone dry (0.5) reads 0.
         #expect(selected.deltas.first { $0.axis == .fruit }?.value == position(7) - position(6))
@@ -415,7 +417,18 @@ struct YouViewModelTests {
         #expect(map.lastChange == "Your last wine raised your fruit.")
     }
 
-    @Test func YOU_R10_keepsSixDistinctMeasurementsFromTheSameDay() async throws {
+    @Test func YOU_R10_aRatingOnTheDayTheMapWasMade_showsTheFirstMapAndTheNewOne() async throws {
+        let rated = MapChange(date: quiz.date.addingTimeInterval(60), cause: .rating(wineKey: "w", verdict: .yes),
+                              values: [.acidity: 7, .fruit: 7, .body: 5, .sweetness: 1])
+        let map = try #require(await make(history: [quiz, rated]).map.uiModel.content)
+        #expect(map.snapshots.map(\.date) == [quiz.date, rated.date])
+        #expect(map.snapshots.map(\.isInitial) == [true, false])
+        #expect(map.snapshots.map { $0.map[.fruit] } == [6, 7])
+        #expect(map.snapshots.first?.deltas.isEmpty == true)
+        #expect(map.historyDeltas == [MapDeltaRow(axis: .fruit, value: position(7) - position(6))])
+    }
+
+    @Test func YOU_R10_keepsTheFirstMapAndFiveDistinctMeasurementsFromTheSameDay() async throws {
         let ratings = (1...8).map { index in
             MapChange(date: quiz.date.addingTimeInterval(Double(index)), cause: .rating(wineKey: "w", verdict: .yes),
                       values: [.acidity: 7, .fruit: index == 8 ? 8 : (index.isMultiple(of: 2) ? 6 : 8),
@@ -423,13 +436,14 @@ struct YouViewModelTests {
         }
         let viewModel = await make(history: [quiz] + ratings)
         let latest = try #require(viewModel.map.uiModel.content)
-        #expect(latest.snapshots.map(\.date) == ratings[1..<7].map(\.date))
+        // The eighth rating left the map where it was: the line holds the first map and the five latest that moved it.
+        #expect(latest.snapshots.map(\.date) == [quiz.date] + ratings[2..<7].map(\.date))
         #expect(latest.lastChange == "Your last wine raised your fruit.")
 
         #expect(latest.snapshots.map { $0.map[.fruit] } == [6, 8, 6, 8, 6, 8])
-        let oldest = try #require(latest.snapshots.first)
-        #expect(oldest.map[.fruit] == 6)
-        #expect(oldest.deltas == [MapDeltaRow(axis: .fruit, value: position(6) - position(8))])
+        let oldest = try #require(latest.snapshots.dropFirst().first)
+        #expect(oldest.map[.fruit] == 8)
+        #expect(oldest.deltas == [MapDeltaRow(axis: .fruit, value: position(8) - position(6))])
     }
 
     @Test func YOU_R10_animatesCoordinatesAndFinishesAtTheSelectedMeasurement() {
@@ -448,8 +462,8 @@ struct YouViewModelTests {
         let rated = MapChange(date: quiz.date, cause: .rating(wineKey: "w", verdict: .yes),
                               values: [.acidity: 7, .fruit: 6.01, .body: 5, .sweetness: 1])
         let map = try #require(await make(history: [quiz, rated]).map.uiModel.content)
-        #expect(map.snapshots.count == 1)
-        #expect(map.snapshots.first?.map[.fruit] == 6.01)
+        #expect(map.snapshots.count == 2)
+        #expect(map.snapshots.last?.map[.fruit] == 6.01)
     }
 
     @Test func YOU_R10_magnifiesSmallMovementsOnlyInTheHistoryChart() async throws {
@@ -461,8 +475,8 @@ struct YouViewModelTests {
         let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
         let fruit = try #require(PalateAxis.allCases.firstIndex(of: .fruit))
         let coordinates = model.historyChartValues
-        #expect(abs(coordinates[1][fruit] - coordinates[0][fruit] - 0.3) < 0.000001)
-        #expect(model.snapshots.map { $0.map[.fruit] } == [6, 6.135])
+        #expect(abs(coordinates[2][fruit] - coordinates[1][fruit] - 0.3) < 0.000001)
+        #expect(model.snapshots.map { $0.map[.fruit] } == [6, 6, 6.135])
     }
 
     @Test func YOU_R10_fitsLargeMovementsWithoutCollapsingDistinctCoordinates() async throws {
@@ -473,11 +487,12 @@ struct YouViewModelTests {
         let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
         let fruit = try #require(PalateAxis.allCases.firstIndex(of: .fruit))
         let coordinates = model.historyChartValues.map { $0[fruit] }
-        #expect(coordinates[0] >= -0.000001 && coordinates[2] <= 1.000001)
-        #expect(coordinates[0] < coordinates[1] && coordinates[1] < coordinates[2])
+        // The first map (fruit 6) sits between the ratings of 4 and 7.
+        #expect(coordinates[1] >= -0.000001 && coordinates[3] <= 1.000001)
+        #expect(coordinates[1] < coordinates[0] && coordinates[0] < coordinates[2] && coordinates[2] < coordinates[3])
     }
 
-    @Test func YOU_R10_sumsSignedChangesFromOnlyTheSixVisibleMeasurements() async throws {
+    @Test func YOU_R10_showsTheNetChangeFromTheFirstMapToTheLast() async throws {
         let ratings = (1...7).map { index in
             MapChange(date: quiz.date.addingTimeInterval(Double(index)), cause: .rating(wineKey: "w", verdict: .yes),
                       values: [.acidity: index.isMultiple(of: 2) ? 8 : 7,
@@ -486,7 +501,7 @@ struct YouViewModelTests {
         }
         let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
         let fruit = try #require(model.historyDeltas.first { $0.axis == .fruit })
-        #expect(abs(fruit.value - (position(7.28) - position(8))) < 0.000001)
+        #expect(abs(fruit.value - (position(7.28) - position(6))) < 0.000001)
         #expect(model.historyDeltas.map(\.axis) == [.fruit])
     }
 
@@ -518,6 +533,15 @@ struct YouViewModelTests {
         #expect(settings.signedInWith == "Apple")
         #expect(settings.phone == "+351 912 345 678")
         #expect(settings.reminder == "Set a time")
+    }
+
+    /// One UVVA account per iCloud: a Google login connected to an Apple account shows both, each once.
+    @Test func YOU_R14_settings_connectedLogins_listEachProviderOnce() {
+        var profile = elisa
+        profile.linkedLogins = [AuthLogin(provider: .google, userID: "g1"), AuthLogin(provider: .apple, userID: "a2")]
+        #expect(SettingsPresentationBuilder.providerNames(of: profile)
+            == ["Apple", "Google"].formatted(.list(type: .and)))
+        #expect(SettingsPresentationBuilder.providerNames(of: elisa) == "Apple")
     }
 
     @Test func YOU_R15_oneLetterName_isRefused() async {

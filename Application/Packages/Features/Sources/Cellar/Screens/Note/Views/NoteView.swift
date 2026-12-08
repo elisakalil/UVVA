@@ -111,7 +111,7 @@ public struct NoteView<ViewModel: NoteViewModelProtocol>: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(PalateAxis.allCases, id: \.self) { axis in
                 let level = MapReading.level(content.profile, axis)
-                PalateReadingLine(name: axis.label, level: level,
+                PalateReadingLine(name: axis.localizedLabel, level: level,
                                   word: MapReading.levelWord(level, on: axis), isStrong: true)
             }
         }

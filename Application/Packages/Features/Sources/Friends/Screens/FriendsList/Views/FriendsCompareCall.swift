@@ -27,9 +27,10 @@ struct FriendsCompareCall: View {
                 .frame(maxWidth: 240)
                 .padding(.top, 20)
                 .accessibilityAddTraits(.isHeader)
-            ActionButton(isDenied ? resources.openSettingsText : resources.addFriendsText,
-                         action: isDenied ? onOpenSettings : onAdd)
-                .padding(.top, 26)
+            // The small outline pill of Quick add, not the tall filled one: the call invites, it does not push.
+            FriendsPillButton(title: isDenied ? resources.openSettingsText : resources.addFriendsText,
+                              isSolid: false, action: isDenied ? onOpenSettings : onAdd)
+                .padding(.top, 18)
             if isDenied {
                 Text(resources.deniedAccessText)
                     .font(UVVAFont.sans(11.5))

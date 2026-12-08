@@ -1,9 +1,10 @@
 import Foundation
 
-/// Runs the provider's sign-in sheet.
+/// Runs the sign-in sheet of the provider the person picked (ONB-R29).
 public protocol Authenticating: Sendable {
     /// Nil when the person closed the sheet (ONB-R38).
-    func signIn() async throws -> AuthIdentity?
-    /// False once the person revoked UVVA in their Apple ID settings.
-    func isStillAuthorized(_ userID: String) async -> Bool
+    func signIn(with provider: AuthProvider) async throws -> AuthIdentity?
+    /// False once the person took UVVA out of their Apple ID. Google cannot be asked without keeping its tokens,
+    /// which UVVA does not keep, so a Google account stays signed in until the person signs out.
+    func isStillAuthorized(_ userID: String, provider: AuthProvider) async -> Bool
 }

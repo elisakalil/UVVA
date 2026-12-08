@@ -65,6 +65,21 @@ struct OnboardingFlowTests {
         #expect(flow.step == .done)
     }
 
+    @Test func doneKeepsTheLastScreen() {
+        var fromContacts = flow(at: .contacts)
+        fromContacts.next()
+        #expect(fromContacts.screen == .contacts)
+
+        var denied = flow(at: .findFriends)
+        denied.contactsAnswered(granted: false)
+        #expect(denied.screen == .findFriends)
+
+        var existing = OnboardingFlow()
+        existing.signedIn()
+        existing.accountLookedUp(exists: true)
+        #expect(existing.screen == .lookingUpAccount)
+    }
+
     // MARK: ONB-R20 · Voltar
 
     @Test func ONB_R20_back() {

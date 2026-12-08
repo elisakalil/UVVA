@@ -12,7 +12,7 @@ final class ProfilesSpy: ProfileRepository {
     var profile: Profile? { state.withLock { $0.profile } }
     var deleted: Bool { state.withLock { $0.deleted } }
     func currentProfile() async throws -> Profile? { profile }
-    func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { profile }
+    func account(signingInWith login: AuthLogin) async throws -> Profile? { profile }
     func save(_ profile: Profile) async throws {
         if failsSaving { throw URLError(.cannotWriteToFile) }
         // As the store: the handle is left as it is (only `saveHandle` writes it).

@@ -46,9 +46,10 @@ final class LabelCatalogCache {
         if tokens.isEmpty { tokens = WineText.significantTokens(facts.titleLines.joined(separator: " ")) }
         guard let wines = try? await catalog.publicWines(sharing: tokens), !wines.isEmpty else { return nil }
         prepared = nil
-        guard let match = LabelMatch.best(for: facts, in: LabelCatalogIndex(wines: wines)), match.isConfident else {
-            return nil
-        }
+        let match = await Task.detached(priority: .userInitiated) {
+            LabelMatch.best(for: facts, in: LabelCatalogIndex(wines: wines))
+        }.value
+        guard let match, match.isConfident else { return nil }
         return match
     }
 }

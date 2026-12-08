@@ -15,7 +15,7 @@ public struct GuidedTourUIModel {
     }
     var introEyebrow = String(localized: "Your map is ready", bundle: .module)
     var welcome: String { String(localized: "Welcome in, \(firstName)", bundle: .module) }
-    var introBody = String(localized: "A short walk through where things live in UVVA.", bundle: .module)
+    var introBody = String(localized: "Where to find everything in UVVA.", bundle: .module)
     var quickLook = String(localized: "A quick\nlook around", bundle: .module)
     var showTitle = String(localized: "Show me", bundle: .module)
     var backTitle = String(localized: "Back", bundle: .module)

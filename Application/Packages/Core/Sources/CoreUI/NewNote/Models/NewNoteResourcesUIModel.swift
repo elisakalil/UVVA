@@ -10,8 +10,10 @@ struct NewNoteResourcesUIModel {
     // MARK: Photos (CELLAR-R16, R17): a word or two, the motion says the rest
     var frontTitleText = String(localized: "Front label", bundle: .module)
     var backTitleText = String(localized: "Now the back", bundle: .module)
-    /// Inside the frame before the back label is recorded.
-    var backHintText = String(localized: "Record, then turn", bundle: .module)
+    /// Inside the frame before the back label is recorded, in order: the bottle turned around, so its back label
+    /// faces the camera, then recorded while it turns slowly.
+    var backTurnHintText = String(localized: "Turn the bottle around", bundle: .module)
+    var backRecordHintText = String(localized: "Record, turning slowly", bundle: .module)
     /// While the back label is recorded, and once the count stops growing.
     var scanningTitleText = String(localized: "Turn slowly", bundle: .module)
     var scanSettledTitleText = String(localized: "Tap to finish", bundle: .module)
@@ -44,7 +46,6 @@ struct NewNoteResourcesUIModel {
     var shutterText = String(localized: "Take photo", bundle: .module)
     var libraryText = String(localized: "Choose from library", bundle: .module)
     var cameraUnavailableText = String(localized: "No camera on this device", bundle: .module)
-    var turnIcon = "arrow.left.and.right"
 
     // MARK: Messages (CELLAR-R21, R22)
     var errorTitleText = String(localized: "We couldn’t read your label", bundle: .module)

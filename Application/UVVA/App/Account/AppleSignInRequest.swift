@@ -1,5 +1,4 @@
 import AuthenticationServices
-import UIKit
 
 /// One run of the Sign in with Apple sheet. Nil when the person closes it (ONB-R38).
 @MainActor
@@ -39,11 +38,6 @@ final class AppleSignInRequest: NSObject, ASAuthorizationControllerDelegate,
     }
 
     nonisolated func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        MainActor.assumeIsolated {
-            UIApplication.shared.connectedScenes
-                .compactMap { $0 as? UIWindowScene }
-                .flatMap(\.windows)
-                .first(where: \.isKeyWindow) ?? ASPresentationAnchor()
-        }
+        MainActor.assumeIsolated { .keyWindow }
     }
 }

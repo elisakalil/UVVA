@@ -22,8 +22,7 @@ private struct GrapeInfoSheet: View {
                     NotePaperInsights(insights: insights(for: paragraphs), ink: UVVAColor.creamFill)
                 } else if catalog?.isLoaded == false {
                     // Opened before the catalog arrived: the sheet fills in by itself when it does.
-                    GrapeLoop()
-                        .frame(width: 60, height: 84)
+                    GrapeLoop(.sheet)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 24)
                 } else {

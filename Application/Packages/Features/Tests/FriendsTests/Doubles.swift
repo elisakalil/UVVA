@@ -5,7 +5,7 @@ import Synchronization
 struct ProfilesStub: ProfileRepository {
     var profile: Profile? = Profile(id: "elisa", authProvider: .apple, authUserID: "apple", firstName: "Elisa", phone: nil)
     func currentProfile() async throws -> Profile? { profile }
-    func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { profile }
+    func account(signingInWith login: AuthLogin) async throws -> Profile? { profile }
     func save(_ profile: Profile) async throws {}
     func saveHandle(_ handle: String?) async throws {}
     func markTourSeen(_ tour: String) async throws {}

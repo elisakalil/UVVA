@@ -1,4 +1,5 @@
 import Core
+import Match
 import DesignSystem
 import SwiftUI
 
@@ -12,7 +13,7 @@ struct QuizShareView: View {
         // After sharing or saving the screen stays; only "Not now" goes on.
         ShareScreen(title: resources.shareYourMapText, message: model.message, dismissAfterAction: false) { format in
             PalateShareCard(heading: model.heading, phrase: model.dominantPhrase,
-                            chartValues: model.map.chartValues, chartLabels: PalateAxis.allCases.map(\.label),
+                            chartValues: model.map.chartValues, chartLabels: PalateAxis.allCases.map(\.localizedLabel),
                             strong: Set(model.highlighted.compactMap { PalateAxis.allCases.firstIndex(of: $0) }),
                             lines: [ShareCardLine(tag: resources.lovesText, text: model.loves),
                                     ShareCardLine(tag: resources.neverText, text: model.never)],

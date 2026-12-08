@@ -7,6 +7,8 @@ import Testing
 struct ProfileStoreTests {
     let store: ProfileStore
     let profile = Profile(id: "u1", authProvider: .apple, authUserID: "apple-1", firstName: "Elisa", phone: "+351912345678")
+    let apple = AuthLogin(provider: .apple, userID: "apple-1")
+    let google = AuthLogin(provider: .google, userID: "google-1")
 
     init() throws {
         store = ProfileStore(modelContainer: try AppStore.makeInMemoryContainer())
@@ -46,13 +48,65 @@ struct ProfileStoreTests {
         #expect(try await store.currentProfile()?.handle == nil)
     }
 
-    @Test func ONB_R27_findsTheProfileOfTheSignedInAccount() async throws {
+    @Test func ONB_R27_findsTheAccountOfTheSignedInLogin() async throws {
         try await store.save(profile)
-        #expect(try await store.profile(authUserID: "apple-1", waitingUpTo: .zero) == profile)
+        #expect(try await store.account(signingInWith: apple) == profile)
     }
 
-    @Test func ONB_R27_unknownAccount_givesUpAfterTheTimeout() async throws {
-        #expect(try await store.profile(authUserID: "someone-else", waitingUpTo: .milliseconds(10)) == nil)
+    @Test func ONB_R27_noAccountOnTheDevice_isNil() async throws {
+        #expect(try await store.account(signingInWith: google) == nil)
+    }
+
+    // MARK: Uma conta UVVA por iCloud
+
+    @Test func anotherLogin_isConnectedToTheAccount() async throws {
+        try await store.save(profile)
+        let account = try await store.account(signingInWith: google)
+        #expect(account?.id == "u1")
+        #expect(account?.logins == [apple, google])
+        #expect(try await store.currentProfile()?.linkedLogins == [google])
+    }
+
+    @Test func connectingTwice_doesNotRepeatTheLogin() async throws {
+        try await store.save(profile)
+        _ = try await store.account(signingInWith: google)
+        _ = try await store.account(signingInWith: google)
+        _ = try await store.account(signingInWith: apple)
+        #expect(try await store.currentProfile()?.linkedLogins == [google])
+    }
+
+    /// A copy of the profile read before the login was connected, saved later, does not take it away.
+    @Test func linkedLogins_areOnlyWrittenByTheStore() async throws {
+        try await store.save(profile)
+        _ = try await store.account(signingInWith: google)
+        var stale = profile
+        stale.firstName = "Elisa K"
+        try await store.save(stale)
+        #expect(try await store.currentProfile()?.linkedLogins == [google])
+        #expect(try await store.currentProfile()?.firstName == "Elisa K")
+    }
+
+    @Test func merge_keepsTheOldest_withEveryLogin() async throws {
+        try await store.save(profile)
+        try await Task.sleep(for: .milliseconds(5))
+        let googleAccount = Profile(id: "u2", authProvider: .google, authUserID: "google-1", firstName: "Lisa",
+                                    phone: "+351911111111")
+        try await store.save(googleAccount)
+
+        let merged = try await store.mergeDuplicateAccounts()
+
+        #expect(merged?.kept.id == "u1")
+        #expect(merged?.kept.logins == [apple, google])
+        #expect(merged?.removed == [googleAccount])
+        #expect(try await store.currentProfile()?.id == "u1")
+        #expect(try await store.currentProfile()?.linkedLogins == [google])
+        #expect(try await store.mergeDuplicateAccounts() == nil)
+    }
+
+    @Test func merge_withOneAccount_doesNothing() async throws {
+        try await store.save(profile)
+        #expect(try await store.mergeDuplicateAccounts() == nil)
+        #expect(try await store.currentProfile() == profile)
     }
 
     // MARK: HOME-R33 · Tour visto
@@ -87,7 +141,7 @@ struct AccountDeletionTests {
         let profiles = ProfileStore(modelContainer: try AppStore.makeInMemoryContainer())
         try await profiles.save(Profile(id: "u1", authProvider: .apple, authUserID: "a1", firstName: "Elisa", phone: nil))
         try await profiles.deleteAccount()
-        #expect(try await profiles.profile(authUserID: "a1", waitingUpTo: .zero) == nil)
+        #expect(try await profiles.account(signingInWith: AuthLogin(provider: .apple, userID: "a1")) == nil)
     }
 }
 

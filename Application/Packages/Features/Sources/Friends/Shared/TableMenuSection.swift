@@ -104,6 +104,9 @@ struct TableMenuSection: View {
         .padding(.bottom, 30)
         .background { FrostedGlass(radius: 0) }
         .cardCurtain(isLoading, radius: 0)
+        // The menu grows to its courses at the pace the curtain leaves. Alone in its sheet, with no glass shared
+        // with others, its whole card can follow the curtain.
+        .animation(.cardCurtainFadeOut, value: isLoading)
     }
 
     /// FRI-R15: the course, then the dish, what the menu is about, and under it the bottle poured with it.

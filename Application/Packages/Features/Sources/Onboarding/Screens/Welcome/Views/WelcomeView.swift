@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// Welcome (ONB-R28 to R31, R38). Apple signs in; the Google button is there but not wired yet.
+/// Welcome (ONB-R28 to R31, R38): Continue with Apple or with Google.
 struct WelcomeView<ViewModel: WelcomeViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
     @State private var appeared = false
@@ -36,7 +36,7 @@ struct WelcomeView<ViewModel: WelcomeViewModelProtocol>: View {
 
             VStack(spacing: 18) {
                 if viewModel.uiModel.iCloudAvailable == false {
-                    Text(viewModel.uiModel.toContinueWithAppleSignInText)
+                    Text(viewModel.uiModel.signInToICloudText)
                         .font(UVVAFont.sans(12))
                         .lineSpacing(4)
                         .multilineTextAlignment(.center)
@@ -47,8 +47,8 @@ struct WelcomeView<ViewModel: WelcomeViewModelProtocol>: View {
                 }
                 LegalAgreement(uiModel: viewModel.uiModel.agreement, onOpen: { tab in withAnimation(.smooth) { viewModel.openLegal(tab) } })
                 VStack(spacing: 10) {
-                    AppleButton(uiModel: viewModel.uiModel.appleButton, isEnabled: canSignIn) { Task { await viewModel.signIn() } }
-                    GoogleButton(uiModel: viewModel.uiModel.googleButton, isEnabled: !viewModel.uiModel.isSigningIn) {}
+                    AppleButton(uiModel: viewModel.uiModel.appleButton, isEnabled: canSignIn) { Task { await viewModel.signIn(with: .apple) } }
+                    GoogleButton(uiModel: viewModel.uiModel.googleButton, isEnabled: canSignIn) { Task { await viewModel.signIn(with: .google) } }
                 }
             }
             .frame(maxWidth: .infinity)

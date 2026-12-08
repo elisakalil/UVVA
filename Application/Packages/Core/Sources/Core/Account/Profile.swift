@@ -16,9 +16,13 @@ public struct Profile: Equatable, Sendable {
     /// The handle (`Handle`), without the `@`; nil until one is reserved. Written only by
     /// `ProfileRepository.saveHandle`, once the public database holds it for this account.
     public var handle: String?
+    /// The other logins connected to this account: an iCloud holds one UVVA account, so signing in on it with
+    /// another provider adds that login here. Only the store writes it, never `ProfileRepository.save`.
+    public var linkedLogins: [AuthLogin]
 
     public init(id: String, authProvider: AuthProvider, authUserID: String, firstName: String, phone: String?,
-                mapIsPublic: Bool = true, seenTours: Set<String> = [], photo: Data? = nil, handle: String? = nil) {
+                mapIsPublic: Bool = true, seenTours: Set<String> = [], photo: Data? = nil, handle: String? = nil,
+                linkedLogins: [AuthLogin] = []) {
         self.id = id
         self.authProvider = authProvider
         self.authUserID = authUserID
@@ -28,6 +32,14 @@ public struct Profile: Equatable, Sendable {
         self.seenTours = seenTours
         self.photo = photo
         self.handle = handle
+        self.linkedLogins = linkedLogins
+    }
+
+    /// Every login that opens this account: the one it was made with first, then the ones connected to it.
+    public var logins: [AuthLogin] {
+        var logins = [AuthLogin(provider: authProvider, userID: authUserID)]
+        for login in linkedLogins where !logins.contains(login) { logins.append(login) }
+        return logins
     }
 
     public var inviteLink: URL { URL(string: "https://uvva.app/invite/\(id)")! }

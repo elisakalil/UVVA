@@ -6,5 +6,5 @@ protocol WelcomeViewModelProtocol: ObservableObject {
     var uiModel: WelcomeUIModel { get }
     func checkICloud() async
     func openLegal(_ tab: LegalTab)
-    func signIn() async
+    func signIn(with provider: AuthProvider) async
 }

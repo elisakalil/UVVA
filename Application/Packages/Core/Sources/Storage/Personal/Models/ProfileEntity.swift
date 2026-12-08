@@ -20,10 +20,15 @@ public final class ProfileEntity {
     /// Left alone by `update(from:)`: a copy of the profile read before the handle was reserved must not take it
     /// away. Only `ProfileStore.saveHandle` writes it.
     public var handle: String?
+    /// `Profile.linkedLogins`, one `provider:userID` a line ("google:1234\napple:001.abc"), so it reads plainly in
+    /// the CloudKit console. Like the handle, left alone by `update(from:)`: a copy of the profile read before a
+    /// login was connected must not take it away. Only `ProfileStore` writes it.
+    public var linkedLogins = ""
 
     init(_ profile: Profile, createdAt: Date) {
         self.createdAt = createdAt
         update(from: profile)
+        logins = profile.linkedLogins
     }
 
     func update(from profile: Profile) {
@@ -40,6 +45,21 @@ public final class ProfileEntity {
     public var profile: Profile {
         Profile(id: id, authProvider: AuthProvider(rawValue: authProvider) ?? .apple, authUserID: authUserID,
                 firstName: firstName, phone: phone, mapIsPublic: mapIsPublic, seenTours: Set(seenTours), photo: photo,
-                handle: handle)
+                handle: handle, linkedLogins: logins)
+    }
+
+    /// `linkedLogins`, read and written as logins. A line that does not read as one is skipped.
+    var logins: [AuthLogin] {
+        get {
+            linkedLogins.split(separator: "\n").compactMap { line -> AuthLogin? in
+                // The user id is everything after the first colon.
+                let parts = line.split(separator: ":", maxSplits: 1)
+                guard parts.count == 2, let provider = AuthProvider(rawValue: String(parts[0])) else { return nil }
+                return AuthLogin(provider: provider, userID: String(parts[1]))
+            }
+        }
+        set {
+            linkedLogins = newValue.map { "\($0.provider.rawValue):\($0.userID)" }.joined(separator: "\n")
+        }
     }
 }

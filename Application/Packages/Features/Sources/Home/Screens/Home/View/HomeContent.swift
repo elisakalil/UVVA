@@ -24,6 +24,16 @@ struct HomeContent: View {
 
     @State private var scroll = HeaderScrollModel()
     static let topID = "home.top"
+    /// HOME-R10c: a read that brings a card, takes one away or changes the size of one reflows the page gently,
+    /// while the curtains are still up; they lift once every card is in its place (`HomeViewModel.reflowDuration`).
+    /// The glass behind each card follows it (`glassPaneID`), so card, glass and curtain move as one.
+    static let reflow = Animation.smooth(duration: 0.45)
+    /// A card that leaves fades quickly, before its neighbours reach its place; one that comes waits for them to make
+    /// room, then fades in. Faded in place for the whole reflow, the two were seen one over the other.
+    private static let cardTransition = AnyTransition.asymmetric(
+        insertion: .opacity.animation(.easeOut(duration: 0.3).delay(0.2)),
+        removal: .opacity.animation(.easeOut(duration: 0.15))
+    )
 
     private var rows: [[HomeCardModel]] {
         var rows: [[HomeCardModel]] = []
@@ -50,11 +60,14 @@ struct HomeContent: View {
                                 HStack(spacing: 14) {
                                     ForEach(row, id: \.kind) {
                                         squareCard($0)
+                                            .transition(Self.cardTransition)
                                     }
                                 }
                                 .fixedSize(horizontal: false, vertical: true)
+                                .transition(Self.cardTransition)
                             } else {
                                 card(row[0])
+                                    .transition(Self.cardTransition)
                             }
                         }
                         footer
@@ -64,6 +77,12 @@ struct HomeContent: View {
                     .glassPanes(rimOpacity: 0.5)
                 }
                 .glassBackdrop()
+                // Around the backdrop too, so the glass of each card moves with it. Under the curtains every change
+                // of the read is hidden but the layout, so all of it can follow; out of them only cards coming or
+                // going move the page, and what the cards show is left alone.
+                // The inner one wins: cards coming or going always reflow, even when the outer one stays still.
+                .animation(Self.reflow, value: model.cards.map(\.kind))
+                .animation(isReloading || isRefreshingMatches ? Self.reflow : nil, value: model)
                 .scrollIndicators(.hidden)
                 .scrollDisabled(tourTarget != nil)
                 .onScrollGeometryChange(for: CGFloat.self) { geometry in
@@ -134,6 +153,7 @@ struct HomeContent: View {
             // (two columns sharing an odd width): the page then grew by that pixel, the tab holding it was offered
             // the wider page, and the card rounded up again: the Home was laid out again on every frame, without end.
             .frame(minWidth: 0, maxWidth: .infinity)
+            .glassPaneID(card.kind)
             .id(card.spotlightID ?? card.kind)
             .modifier(SpotlightModifier(id: card.spotlightID))
     }

@@ -135,14 +135,14 @@ struct WineListCaptureView: View {
             .allowsHitTesting(false)
     }
 
-    /// The page's frame, as the label's: rounded, in cream, a page's shape; while it is read, the grape line sweeps
+    /// The page's frame, as the label's: rounded, in cream, a page's shape; while it is read, the white line sweeps
     /// it.
     private var pageWindow: some View {
         RoundedRectangle(cornerRadius: 18)
             .strokeBorder(UVVAColor.creamFill.opacity(0.9), lineWidth: 1)
             .overlay {
                 if model.isReading {
-                    CaptureScanSweep(color: UVVAColor.grape).transition(.opacity)
+                    CaptureScanSweep(color: .white).transition(.opacity)
                 }
             }
             .overlay {

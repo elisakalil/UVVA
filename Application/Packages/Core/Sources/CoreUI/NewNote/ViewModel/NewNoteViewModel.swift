@@ -59,7 +59,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     /// The typed chips UVVA took, kept on the phone (CELLAR-R18a).
     private let learnedWords: LearnedChipWords
     private var readingDebugText: String? { didSet { refresh() } }
-    private var readingExportText: String? { didSet { refresh() } }
+    private var readingExport: LabelScanExport? { didSet { refresh() } }
     private let logger = Logger(subsystem: "app.uvva", category: "cellar")
 
     /// `wine` is one the app already knows: the note opens on paper, asking "Rate it again?" when it was rated before
@@ -413,7 +413,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     /// The last reading, as text, for the debug section of the note.
     private func refreshDiagnostics() {
         readingDebugText = readingLog?.last.map(LabelReadingLog.text)
-        readingExportText = readingLog?.last?.export?.json
+        readingExport = readingLog?.last?.export
     }
 
     /// CELLAR-R13d: "Your cellar already has Ponto Forte 2022. Is it the same wine?", on the note of the wine read.
@@ -437,7 +437,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         model.isScanOnly = onScanned != nil
         model.vintageQuestion = vintageQuestion(model.resources)
         model.readingDebugText = readingDebugText
-        model.readingExportText = readingExportText
+        model.readingExport = readingExport
         model.errorText = errorText
         uiModel = model
     }

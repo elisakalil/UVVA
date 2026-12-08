@@ -1,9 +1,11 @@
+import Photos
 import SwiftUI
 import UIKit
 
 /// The share sheet of the app (SHARED-R20): the card in Story or WhatsApp shape, "Share to Instagram" or
 /// Stories open in Instagram when configured; WhatsApp uses the system sheet.
-/// Also offers "Save image" to Photos (the Story picture, or `savedCard`) and "Not now".
+/// Also offers "Save image" to Photos (the Story picture, or `savedCard`) and "Not now". A toast says whether the
+/// picture was saved; a screen that closes after saving waits for it to be read.
 /// Invite previews stay open after sharing or saving when `dismissAfterAction` is false.
 public struct ShareScreen<Card: View>: View {
     var title: String
@@ -22,6 +24,17 @@ public struct ShareScreen<Card: View>: View {
     @State private var format: ShareFormat = .story
     @State private var sharedImage: SharedImage?
     @State private var isSharing = false
+    @State private var isSaving = false
+    /// The toast after "Save image": saved, or why not.
+    @State private var notice: String?
+    @State private var noticeTimer: Task<Void, Never>?
+    /// Counts the pictures saved, for the success tap.
+    @State private var savedCount = 0
+
+    /// How long the toast stays.
+    private static var noticeDuration: Duration { .seconds(2.5) }
+    /// How long a screen that closes after saving waits, so the toast is read first.
+    private static var closeAfterSaving: Duration { .seconds(1.2) }
 
     /// `format` is the shape the screen opens on: a table's WhatsApp pill opens it on WhatsApp (FRI-R21).
     public init(title: String, message: String, format: ShareFormat = .story, showsMessage: Bool = false,
@@ -104,7 +117,9 @@ public struct ShareScreen<Card: View>: View {
                 ActionButton(format.action) { Task { await share() } }
                     .disabled(isSharing)
                 HStack(spacing: 26) {
-                    TextAction(String(localized: "Save image", bundle: .module), opacity: 0.45) { save() }
+                    TextAction(String(localized: "Save image", bundle: .module), opacity: 0.45) {
+                        Task { await save() }
+                    }
                     TextAction(String(localized: "Not now", bundle: .module), opacity: 0.72, action: onFinish)
                 }
                 .padding(.top, 8)
@@ -114,6 +129,9 @@ public struct ShareScreen<Card: View>: View {
             .padding(.bottom, 12)
         }
         .foregroundStyle(UVVAColor.creamFill)
+        .overlay(alignment: .top) { NoticeToast(text: notice) }
+        .sensoryFeedback(.success, trigger: savedCount)
+        .onDisappear { noticeTimer?.cancel() }
         .sheet(item: $sharedImage) { shared in
             ActivityShareSheet(image: shared.image, message: format == .whatsApp ? message : nil) {
                 sharedImage = nil
@@ -141,15 +159,68 @@ public struct ShareScreen<Card: View>: View {
         sharedImage = SharedImage(image: image)
     }
 
-    private func save() {
-        if let savedCard {
-            let renderer = ImageRenderer(content: savedCard().environment(\.colorScheme, .dark)
-                .environment(\.isRenderingShareImage, true))
-            renderer.scale = ShareFormat.renderScale
-            if let image = renderer.uiImage { UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil) }
-        } else if let image = render(.story) {
-            UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+    /// The picture "Save image" keeps: `savedCard`, or the Story.
+    private func savedImage() -> UIImage? {
+        guard let savedCard else { return render(.story) }
+        let renderer = ImageRenderer(content: savedCard().environment(\.colorScheme, .dark)
+            .environment(\.isRenderingShareImage, true))
+        renderer.scale = ShareFormat.renderScale
+        return renderer.uiImage
+    }
+
+    private func save() async {
+        guard !isSaving, let image = savedImage() else { return }
+        isSaving = true
+        defer { isSaving = false }
+        let result = await PhotoSaving.save(image)
+        show(result.notice)
+        guard result == .saved else { return }
+        savedCount += 1
+        // Closes only once the toast has been seen; a failure keeps the screen, so it can be tried again.
+        if dismissAfterAction {
+            try? await Task.sleep(for: Self.closeAfterSaving)
+            onFinish()
         }
-        if dismissAfterAction { onFinish() }
+    }
+
+    private func show(_ text: String) {
+        noticeTimer?.cancel()
+        notice = text
+        noticeTimer = Task {
+            try? await Task.sleep(for: Self.noticeDuration)
+            guard !Task.isCancelled else { return }
+            notice = nil
+        }
+    }
+}
+
+/// Keeps a picture in Photos, asking only to add to it (`NSPhotoLibraryAddUsageDescription`), and says how it went.
+enum PhotoSaving: Equatable {
+    case saved
+    /// The user said no to Photos, now or before; only Settings can change it.
+    case noAccess
+    case failed
+
+    static func save(_ image: UIImage) async -> PhotoSaving {
+        switch await PHPhotoLibrary.requestAuthorization(for: .addOnly) {
+        case .authorized, .limited: break
+        default: return .noAccess
+        }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }
+            return .saved
+        } catch {
+            return .failed
+        }
+    }
+
+    var notice: String {
+        switch self {
+        case .saved: String(localized: "Image saved to Photos", bundle: .module)
+        case .noAccess: String(localized: "UVVA can’t reach your Photos. Allow it in Settings.", bundle: .module)
+        case .failed: String(localized: "Couldn’t save the image. Try again.", bundle: .module)
+        }
     }
 }

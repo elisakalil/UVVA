@@ -34,6 +34,25 @@ public struct PageBackground: View {
     }
 }
 
+/// The page photo softened, as on Contacts: blurred, over moss, under a shade that darkens towards the foot. A single
+/// opaque picture rendered once off the main thread (`GlassTextures.softPagePhoto`), not a live blur under a tint and
+/// a gradient, so a list scrolling over it costs nothing to compose.
+public struct SoftPageBackground: View {
+    public init() {}
+
+    /// The softened photo, for pieces of this background (`PageBackgroundPiece`) laid over what scrolls on it.
+    public static var photo: Image {
+        GlassTextures.softPagePhoto.map { Image(uiImage: $0) } ?? UVVAPhoto.background
+    }
+
+    public var body: some View {
+        Color.clear
+            .overlay { Self.photo.resizable().scaledToFill() }
+            .clipped()
+            .ignoresSafeArea()
+    }
+}
+
 /// The part of a page's background that sits behind this view: the same photo and veil, laid out over the whole
 /// page (`pageFrame`, in global coordinates) and shifted so it lines up with the page around it. A clear control
 /// filled with it looks see-through, yet hides what scrolls under it.

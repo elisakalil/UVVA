@@ -58,10 +58,10 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 - Dado que o usuário tocou em Sofia no Quick add, então "Sofia Reis · ADDED" aparece esbatida no fim da lista e Sofia não está entre os amigos.
 - Dado que o usuário convidou Carla pela lista de contatos, então "Carla Souza · INVITED" aparece depois dos adicionados; quando Carla cria conta, a linha some.
 
-**FRI-R06 · Vazio.** A aba está vazia quando não há ninguém nela: nenhum amigo, nenhum pedido recebido, ninguém para sugerir no Quick add e ninguém adicionado ou convidado (FRI-R04b). Com pelo menos uma dessas pessoas, a aba mostra a lista, sem o convite abaixo (2026-12-05: antes, uma sugestão ou alguém adicionado ainda mostrava o convite). Vazia:
+**FRI-R06 · Vazio.** A lista está vazia quando não há ninguém nela: nenhum amigo, nenhum pedido recebido e ninguém adicionado ou convidado (FRI-R04b). Com pelo menos uma dessas pessoas, a aba mostra a lista, sem o convite abaixo (2026-12-05: antes, alguém adicionado ainda mostrava o convite). Sugestões no Quick add não enchem a lista: com elas e a lista vazia, o Quick add aparece em cima e o convite no meio do espaço que sobra por baixo (2026-12-08: antes, uma sugestão escondia o convite e deixava a lista em branco). Vazia:
 - O topo é o mesmo ("Your Friends" e o botão da mesa, esbatido e inativo, FRI-R06a), sem subtítulo, como com amigos.
 - Sem acesso aos contatos, o Quick add não aparece.
-- Por baixo, as uvas gravadas, "Find out what your friends like to drink" em RedGrapes e o botão principal "Invite friends". Ele abre a lista de contatos do Onboarding (ONB-R37: quem está na UVVA, com Add, e quem convidar, com Invite), que fecha com `‹` ou "Done"; ao fechar, a aba lê os amigos de novo.
+- Por baixo, as uvas gravadas, "Find out what your friends like to drink" em RedGrapes e o botão "Invite friends", pequeno e só com contorno, como o "Allow contacts" do Quick add (2026-12-08: antes era o botão principal, cheio e da largura da tela). Ele abre a lista de contatos do Onboarding (ONB-R37: quem está na UVVA, com Add, e quem convidar, com Invite), que fecha com `‹` ou "Done"; ao fechar, a aba lê os amigos de novo.
 - Se o iOS ainda não perguntou pelos contatos, o botão pergunta primeiro e só abre a lista com o acesso dado. Recusado, o botão passa a "Open Settings", com a frase de acesso recusado por baixo.
 
 **FRI-R06a · Mesa inativa.** Com menos de 2 amigos, o botão da mesa está esbatido e não responde; o VoiceOver diz "Add at least two friends to set a table."

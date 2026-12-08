@@ -17,6 +17,8 @@ struct AppRootView: View {
     /// still: the Home faded in under an opacity animation had its whole tree of glass panes (blurs, masks, Liquid
     /// Glass) drawn again offscreen on every frame, while it was still laying out, and the fade crawled on a phone.
     @State private var revealed = false
+    /// Counts the Splash's returns over a screen, so the end of an earlier fade-in, cut short, frees nothing.
+    @State private var splashCover = 0
     /// From a screen to the Splash and back (onboarding to quiz, quiz to tabs), the two cross-fade over this long.
     private static let crossFade = 0.5
     /// The glass is drawn during the Splash at the screen's own scale.
@@ -43,8 +45,9 @@ struct AppRootView: View {
     /// The same coordinator before and after the Splash, so the tabs built under it are the ones then shown.
     private var tabsOwner: AppCoordinator? { coordinator ?? preparing }
 
+    /// Back to the Splash, `coverWithSplash()` brings it in, so it knows when the fade is over.
     private var showsSplash: Bool {
-        errorMessage == nil && (isLaunching || !revealed)
+        errorMessage == nil && !revealed
     }
 
     var body: some View {
@@ -98,33 +101,41 @@ struct AppRootView: View {
                     .zIndex(1)
             }
         }
-        // From a screen to the Splash (onboarding to quiz, quiz to tabs), the two cross-fade. Out of the Splash, the
-        // next screen comes in at once, under it, and `reveal()` fades the Splash out once that screen is drawn.
+        // From a screen to the Splash (onboarding to quiz, quiz to tabs), the screen fades out here and the Splash
+        // fades in with `coverWithSplash()`. Out of the Splash, the next screen comes in at once, under it, and
+        // `reveal()` fades the Splash out once that screen is drawn.
         .animation(revealed ? .smooth(duration: Self.crossFade) : nil, value: coordinator?.route)
+        .onChange(of: isLaunching) { _, launching in
+            if launching { coverWithSplash() }
+        }
         .task(id: attempt) {
             await start()
         }
         .task(id: isLaunching) {
-            if isLaunching {
-                let fadesIn = revealed
-                revealed = false
-                await coverWithSplash(fadingIn: fadesIn)
-            } else {
-                await reveal()
-            }
+            if !isLaunching { await reveal() }
         }
     }
 
-    /// Lets the coordinator build the tabs under the Splash once it hides the screen. Back to the Splash from a screen
-    /// (the Quiz), it fades in over it: a tab drawn before the fade is over showed through it. At launch the
-    /// coordinator is not there yet, and `start()` lets it build them.
+    /// Brings the Splash back over the screen it leaves (the Quiz, the Onboarding) and lets the coordinator build the
+    /// tabs under it only once it covers the whole screen: a tab drawn while it fades in shows through it (the Learn,
+    /// built first, on the first login). A timer as long as the fade let it through, as the fade's spring is not yet
+    /// opaque at its duration: the tabs wait for the fade to be over and gone. At launch the coordinator is not there
+    /// yet, and `start()` lets it build them.
     @MainActor
-    private func coverWithSplash(fadingIn: Bool) async {
-        if fadingIn {
-            try? await Task.sleep(for: .seconds(Self.crossFade))
-            guard !Task.isCancelled else { return }
+    private func coverWithSplash() {
+        guard revealed else {
+            // The Splash is still up.
+            coordinator?.tabsCanBeBuilt()
+            return
         }
-        coordinator?.tabsCanBeBuilt()
+        splashCover += 1
+        let cover = splashCover
+        withAnimation(.smooth(duration: Self.crossFade), completionCriteria: .removed) {
+            revealed = false
+        } completion: {
+            guard cover == splashCover, isLaunching, !revealed else { return }
+            coordinator?.tabsCanBeBuilt()
+        }
     }
 
     /// Fades the Splash out once the screen under it has laid out and been drawn (the glass of the Home takes its

@@ -5,6 +5,8 @@ import UIKit
 
 /// One pane of glass inside `glassPanes()`, for the backdrop to show the photo through.
 struct GlassPane {
+    /// The card the pane belongs to, if the page names it (`glassPaneID`).
+    var id: String?
     var bounds: Anchor<CGRect>
     var radius: CGFloat
     /// Cards are a touch clearer in the centre; the thin chrome is not.
@@ -21,9 +23,26 @@ struct GlassPanes: PreferenceKey {
 
 /// The panes in the scroll content's own space: they only change when the content is laid out again, not as it scrolls.
 struct GlassPaneFrame: Equatable {
+    /// Which pane this is, kept from one layout to the next: a card that moves has its photo moved with it, rather
+    /// than the photo of whichever pane now holds its place in the list.
+    var id: String
     var rect: CGRect
     var radius: CGFloat
     var clearCenter: Bool
+}
+
+extension GlassPaneFrame {
+    /// Several panes of one card (its tiles) are told apart by their order in it.
+    static func frames(of panes: [GlassPane], in proxy: GeometryProxy) -> [GlassPaneFrame] {
+        var seen: [String: Int] = [:]
+        return panes.enumerated().map { index, pane in
+            let name = pane.id ?? "#"
+            let order = seen[name, default: 0]
+            seen[name] = order + 1
+            return GlassPaneFrame(id: pane.id == nil ? "#\(index)" : "\(name)#\(order)", rect: proxy[pane.bounds],
+                                  radius: pane.radius, clearCenter: pane.clearCenter)
+        }
+    }
 }
 
 struct GlassPaneFrames: PreferenceKey {
@@ -41,6 +60,8 @@ extension EnvironmentValues {
     /// Room held open over a scroll view's content by `dotsRefreshable` while it refreshes. It shows in the scroll
     /// view's content insets, yet moves the content down: the backdrop takes it back out to find the content.
     @Entry var refreshTopMargin: CGFloat = 0
+    /// Names the glass panes inside, for `glassBackdrop()` to follow each one as the page is laid out again.
+    @Entry var glassPaneID: String?
 }
 
 extension View {
@@ -51,11 +72,15 @@ extension View {
             .environment(\.glassRimOpacity, rimOpacity)
             .backgroundPreferenceValue(GlassPanes.self) { panes in
                 GeometryReader { proxy in
-                    Color.clear.preference(key: GlassPaneFrames.self, value: panes.map {
-                        GlassPaneFrame(rect: proxy[$0.bounds], radius: $0.radius, clearCenter: $0.clearCenter)
-                    })
+                    Color.clear.preference(key: GlassPaneFrames.self, value: GlassPaneFrame.frames(of: panes, in: proxy))
                 }
             }
+    }
+
+    /// Names the glass panes inside: a card. When cards come, go or move, the backdrop moves the photo of each pane
+    /// with its own card, at the pace of the page's animation; unnamed panes are told apart by their place.
+    public func glassPaneID(_ id: String) -> some View {
+        environment(\.glassPaneID, id)
     }
 
     /// On a scroll view whose content has `glassPanes()`: draws the blurred page photo once, still on screen, behind
@@ -156,8 +181,7 @@ private struct GlassBackdropLayer: View {
 
     /// Kept faint: a darker shadow spreads into the gaps between cards and dulls the photo there.
     private var shadows: some View {
-        ForEach(panes.indices, id: \.self) { index in
-            let pane = panes[index]
+        ForEach(panes, id: \.id) { pane in
             let piece = PanePiece.shadow(radius: pane.radius)
             piece.view(scale: displayScale)
                 .frame(width: pane.rect.width + 2 * piece.margin, height: pane.rect.height + 2 * piece.margin)
@@ -166,8 +190,7 @@ private struct GlassBackdropLayer: View {
     }
 
     private var shapes: some View {
-        ForEach(panes.indices, id: \.self) { index in
-            let pane = panes[index]
+        ForEach(panes, id: \.id) { pane in
             PanePiece.shape(radius: pane.radius).view(scale: displayScale)
                 .frame(width: pane.rect.width, height: pane.rect.height)
                 .offset(x: pane.rect.minX, y: pane.rect.minY)
@@ -176,8 +199,7 @@ private struct GlassBackdropLayer: View {
 
     /// Each card shrunk to inside its denser edge band, its edge softened, as `FrostedGlass` does on its own.
     private var centers: some View {
-        ForEach(panes.indices.filter { panes[$0].clearCenter }, id: \.self) { index in
-            let pane = panes[index]
+        ForEach(panes.filter(\.clearCenter), id: \.id) { pane in
             PanePiece.center(radius: pane.radius).view(scale: displayScale)
                 .frame(width: pane.rect.width, height: pane.rect.height)
                 .offset(x: pane.rect.minX, y: pane.rect.minY)

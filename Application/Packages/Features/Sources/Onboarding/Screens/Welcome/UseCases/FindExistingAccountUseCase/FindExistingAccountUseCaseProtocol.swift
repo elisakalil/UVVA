@@ -15,5 +15,5 @@ enum AccountLookUp {
 @MainActor
 protocol FindExistingAccountUseCaseProtocol {
     /// `onFoundInICloud` runs when iCloud has the account and the phone starts waiting for its data.
-    func execute(userID: String, onFoundInICloud: () -> Void) async -> AccountLookUp
+    func execute(login: AuthLogin, onFoundInICloud: () -> Void) async -> AccountLookUp
 }

@@ -10,7 +10,7 @@ struct SettingsPresentationBuilder {
         return SettingsUIModel(
             name: profile?.firstName ?? "",
             handle: profile?.handle.map { "@" + $0 } ?? String(localized: "Choose", bundle: .module),
-            signedInWith: profile?.authProvider == .google ? "Google" : "Apple",
+            signedInWith: Self.providerNames(of: profile),
             phone: profile?.phone.map(Self.displayPhone) ?? String(localized: "Add", bundle: .module),
             photo: profile?.photo,
             reminder: reminder?.time ?? String(localized: "Set a time", bundle: .module),
@@ -24,6 +24,17 @@ struct SettingsPresentationBuilder {
                 ? String(localized: "Anyone with your link can see your palate map.", bundle: .module)
                 : String(localized: "Only friends you share a table with can see your map.", bundle: .module)
         )
+    }
+
+    /// "Apple", or "Apple and Google" once a second login is connected to the account.
+    static func providerNames(of profile: Profile?) -> String {
+        guard let profile else { return "Apple" }
+        var names: [String] = []
+        for login in profile.logins {
+            let name = login.provider == .google ? "Google" : "Apple"
+            if !names.contains(name) { names.append(name) }
+        }
+        return names.formatted(.list(type: .and))
     }
 
     /// "+351 912 345 678"

@@ -1,4 +1,5 @@
 import Core
+import Match
 import DesignSystem
 import SwiftUI
 
@@ -18,7 +19,7 @@ struct AnimatedPalateMap: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
             PalateMapChart(values: values(at: reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate),
-                           labels: PalateAxis.allCases.map(\.label), labelOpacity: 0.55)
+                           labels: PalateAxis.allCases.map(\.localizedLabel), labelOpacity: 0.55)
         }
         .scaleEffect(1.1)
         .frame(width: PalateMapChart.size.width, height: PalateMapChart.size.height * 1.1)

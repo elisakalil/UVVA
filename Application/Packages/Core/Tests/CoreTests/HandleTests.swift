@@ -128,7 +128,7 @@ private final class ProfileBox: ProfileRepository {
     init(_ profile: Profile?) { stored = Mutex(profile) }
     var profile: Profile? { stored.withLock { $0 } }
     func currentProfile() async throws -> Profile? { profile }
-    func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? { profile }
+    func account(signingInWith login: AuthLogin) async throws -> Profile? { profile }
     func save(_ profile: Profile) async throws { stored.withLock { $0 = profile } }
     func saveHandle(_ handle: String?) async throws { stored.withLock { $0?.handle = handle } }
     func markTourSeen(_ tour: String) async throws {}

@@ -56,8 +56,7 @@ struct NewNoteChipSheet: View {
     var body: some View {
         Group {
             if isLoading {
-                GrapeLoop()
-                    .frame(width: 60, height: 84)
+                GrapeLoop(.sheet)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 editor

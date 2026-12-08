@@ -64,7 +64,7 @@ struct NewNotePaperView: View {
                                        onInfo: { isExplainingIntensity = true }, onPick: onIntensity)
                     #if DEBUG
                     if let text = model.readingDebugText {
-                        NewNoteReadingDebugView(text: text, export: model.readingExportText)
+                        NewNoteReadingDebugView(text: text, export: model.readingExport)
                     }
                     #endif
                 }

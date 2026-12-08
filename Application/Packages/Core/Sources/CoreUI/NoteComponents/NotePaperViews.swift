@@ -1,5 +1,6 @@
 #if os(iOS)
 import Core
+import Match
 import DesignSystem
 import SwiftUI
 
@@ -418,7 +419,7 @@ public struct NotePaperMaps: View {
         WineMapCarousel(copy: .init(wineTitle: resources.wineMapText, comparisonTitle: resources.comparisonText,
                                     wineLegend: resources.wineText, palateLegend: resources.palateText,
                                     overlapLegend: resources.overlapText),
-                        labels: PalateAxis.allCases.map(\.label), wine: profile.chartValues,
+                        labels: PalateAxis.allCases.map(\.localizedLabel), wine: profile.chartValues,
                         palate: palate?.chartValues, tint: NotePaper.ink)
     }
 }

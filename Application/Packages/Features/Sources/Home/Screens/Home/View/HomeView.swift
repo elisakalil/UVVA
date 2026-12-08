@@ -39,7 +39,7 @@ public struct HomeView<ViewModel: HomeViewModelProtocol>: View {
             } else {
                 ZStack {
                     PageBackground()
-                    GrapeLoop().frame(width: 60, height: 84)
+                    GrapeLoop(.screen)
                 }
             }
         }

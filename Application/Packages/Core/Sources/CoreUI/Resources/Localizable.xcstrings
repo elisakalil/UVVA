@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "We don’t know this grape yet" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não conhecemos essa uva ainda"
-          }
-        }
-      }
-    },
     "" : {
       "localizations" : {
         "pt-BR" : {
@@ -37,16 +27,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "—"
-          }
-        }
-      }
-    },
-    "%lld%% match" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%% de match"
           }
         }
       }
@@ -307,6 +287,16 @@
         }
       }
     },
+    "%lld%% match" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% de match"
+          }
+        }
+      }
+    },
     "1 award" : {
       "localizations" : {
         "pt-BR" : {
@@ -356,6 +346,12 @@
           }
         }
       }
+    },
+    "1. %@" : {
+
+    },
+    "2. %@" : {
+
     },
     "6–12 months" : {
       "localizations" : {
@@ -508,6 +504,16 @@
         }
       }
     },
+    "Add to cellar" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar na adega"
+          }
+        }
+      }
+    },
     "Add to Cellar" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -515,36 +521,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colocar na adega"
-          }
-        }
-      }
-    },
-    "No, it’s %@" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não, é de %@"
-          }
-        }
-      }
-    },
-    "Your cellar already has %@. Is it the same wine?" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua adega já tem %@. É o mesmo vinho?"
-          }
-        }
-      }
-    },
-    "Add to cellar" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar na adega"
           }
         }
       }
@@ -2236,6 +2212,16 @@
         }
       }
     },
+    "No, it’s %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não, é de %@"
+          }
+        }
+      }
+    },
     "No. %lld in %@" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2708,12 +2694,12 @@
         }
       }
     },
-    "Record, then turn" : {
+    "Record, turning slowly" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comece a gravar e vire a garrafa"
+            "value" : "Grave girando devagar"
           }
         }
       }
@@ -2840,22 +2826,22 @@
         }
       }
     },
-    "Save to cellar" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvar na adega"
-          }
-        }
-      }
-    },
     "Save rating" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar avaliação"
+          }
+        }
+      }
+    },
+    "Save to cellar" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar na adega"
           }
         }
       }
@@ -3315,16 +3301,6 @@
         }
       }
     },
-    "The wine wasn’t saved to your cellar. Try again." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível salvar na adega. Tente novamente."
-          }
-        }
-      }
-    },
     "The regional level of German and Austrian law, below quality wine: grapes from the area named, with fewer rules." : {
       "localizations" : {
         "pt-BR" : {
@@ -3432,6 +3408,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A carta de vinhos"
+          }
+        }
+      }
+    },
+    "The wine wasn’t saved to your cellar. Try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar na adega. Tente novamente."
           }
         }
       }
@@ -3602,7 +3588,17 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vire devagar"
+            "value" : "Gire devagar"
+          }
+        }
+      }
+    },
+    "Turn the bottle around" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vire a garrafa"
           }
         }
       }
@@ -3804,6 +3800,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não conseguimos identificar nenhum vinho nesta carta. Tente outra foto."
+          }
+        }
+      }
+    },
+    "We don’t know this grape yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não conhecemos essa uva ainda"
           }
         }
       }
@@ -4081,22 +4087,22 @@
         }
       }
     },
+    "Your cellar already has %@. Is it the same wine?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua adega já tem %@. É o mesmo vinho?"
+          }
+        }
+      }
+    },
     "Your map" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu mapa"
-          }
-        }
-      }
-    },
-    "Your thoughts" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas impressões"
           }
         }
       }
@@ -4137,6 +4143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "o seu gosto"
+          }
+        }
+      }
+    },
+    "Your thoughts" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas impressões"
           }
         }
       }

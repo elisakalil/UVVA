@@ -64,7 +64,7 @@ struct NewNoteManualView: View {
                     #if DEBUG
                     // Why the reading gave no name.
                     if let text = model.readingDebugText {
-                        NewNoteReadingDebugView(text: text, export: model.readingExportText).padding(.top, 40)
+                        NewNoteReadingDebugView(text: text, export: model.readingExport).padding(.top, 40)
                     }
                     #endif
                 }

@@ -482,8 +482,8 @@ struct FriendsViewModelTests {
         let viewModel = makeViewModel(contacts: sofiaContact())
         await viewModel.load()
         #expect(viewModel.uiModel.showsQuickAdd)
-        // Someone to add: the tab is not empty, so the invite does not show.
-        #expect(!viewModel.uiModel.isEmpty)
+        // Someone to add, but nobody in the list yet: the invite shows under Quick add.
+        #expect(viewModel.uiModel.isEmpty)
         await viewModel.add("sofia")
         #expect(!viewModel.uiModel.showsQuickAdd)
         // Someone added, waiting at the end of the list: still not empty.

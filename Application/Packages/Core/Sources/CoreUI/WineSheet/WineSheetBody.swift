@@ -88,7 +88,7 @@ public struct WineSheetBody<HeaderAccessory: View, AfterHeader: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(PalateAxis.allCases, id: \.self) { axis in
                 let level = MapReading.level(content.profile, axis)
-                PalateReadingLine(name: axis.label, level: level, word: MapReading.levelWord(level, on: axis),
+                PalateReadingLine(name: axis.localizedLabel, level: level, word: MapReading.levelWord(level, on: axis),
                                   isStrong: true)
             }
         }
@@ -117,7 +117,7 @@ public struct WineSheetBody<HeaderAccessory: View, AfterHeader: View>: View {
             WineMapCarousel(copy: .init(wineTitle: strings.wineMap, comparisonTitle: strings.comparison,
                                         wineLegend: strings.wineLegend, palateLegend: strings.palateLegend,
                                         overlapLegend: strings.overlapLegend),
-                            labels: PalateAxis.allCases.map(\.label), wine: content.profile.chartValues,
+                            labels: PalateAxis.allCases.map(\.localizedLabel), wine: content.profile.chartValues,
                             palate: content.palate?.chartValues, tint: ink)
                 .padding(.top, sectionSpacing ?? 44)
         }

@@ -8,7 +8,7 @@ struct LookingUpAccountView<ViewModel: WelcomeViewModelProtocol>: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            GrapeLoop().frame(width: 100, height: 140)
+            GrapeLoop(.screen)
             if viewModel.uiModel.isRestoring {
                 Text(viewModel.uiModel.restoringText)
                     .font(UVVAFont.sans(14))

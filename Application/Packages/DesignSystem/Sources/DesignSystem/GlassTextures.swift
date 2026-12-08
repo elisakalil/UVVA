@@ -1,5 +1,6 @@
 import CoreImage
 import CoreImage.CIFilterBuiltins
+import SwiftUI
 import UIKit
 
 /// Textures for the ground glass, rendered once: the page photo under a heavy blur, and a fine grain.
@@ -19,6 +20,12 @@ public enum GlassTextures {
     /// The same for the hills (bg2), for glass over a page that shows them (Friends).
     static let blurredHills = blurred(hillsPhotoName, by: blurPoints)
     static let lightlyBlurredHills = blurred(hillsPhotoName, by: centerBlurPoints)
+    /// The page photo softened as Contacts shows it (`SoftPageBackground`): the light blur, laid at `softPhotoOpacity`
+    /// over moss, under a shade from `softShade` at the top to its upper bound at the foot. One opaque picture, so a
+    /// list scrolling over it is composed without a live blur, tint or gradient to work out again on every frame.
+    static let softPagePhoto = lightlyBlurredPhoto.map(softened)
+    static let softPhotoOpacity = 0.95
+    static let softShade = 0.2...0.5
 
     /// The heavily blurred copy of the page photo behind the glass.
     static func blurred(_ photo: GlassPhoto) -> UIImage? {
@@ -47,6 +54,7 @@ public enum GlassTextures {
             _ = lightlyBlurredPhoto
             _ = blurredHills
             _ = lightlyBlurredHills
+            _ = softPagePhoto
             _ = grain
             EdgeLightImage.prepare(scale: scale)
         }.value
@@ -61,6 +69,26 @@ public enum GlassTextures {
         guard let output = blur.outputImage?.cropped(to: input.extent),
               let cg = context.createCGImage(output, from: input.extent) else { return nil }
         return UIImage(cgImage: cg, scale: source.scale, orientation: source.imageOrientation)
+    }
+
+    /// `photo` over moss and under the shade, drawn as the screen would draw them, so it matches the live layers.
+    private static func softened(_ photo: UIImage) -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = photo.scale
+        format.opaque = true
+        let bounds = CGRect(origin: .zero, size: photo.size)
+        return UIGraphicsImageRenderer(bounds: bounds, format: format).image { context in
+            UIColor(UVVAColor.moss).setFill()
+            context.fill(bounds)
+            photo.draw(in: bounds, blendMode: .normal, alpha: softPhotoOpacity)
+            let shade = UIColor(Color(hex: 0x181E12))
+            let colors = [shade.withAlphaComponent(softShade.lowerBound).cgColor,
+                          shade.withAlphaComponent(softShade.upperBound).cgColor] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
+                context.cgContext.drawLinearGradient(gradient, start: CGPoint(x: 0, y: bounds.minY),
+                                                     end: CGPoint(x: 0, y: bounds.maxY), options: [])
+            }
+        }
     }
 
     /// Fine grain like sandblasted glass, tiled over the glass at one texel per device pixel: dense, faint and

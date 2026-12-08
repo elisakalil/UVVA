@@ -8,7 +8,7 @@ public struct SplashView: View {
     public var body: some View {
         ZStack {
             PageBackground(photoOpacity: OnboardingView.photoOpacity)
-            GrapeLoop().frame(width: 140, height: 196)
+            GrapeLoop(.screen)
         }
     }
 }

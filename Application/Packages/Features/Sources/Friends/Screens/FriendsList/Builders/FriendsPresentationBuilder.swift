@@ -107,12 +107,10 @@ struct FriendsPresentationBuilder {
         }
     }
 
-    /// FRI-R06: the empty tab, with nobody in it, so the invite shows: no friend, no request, nobody to suggest in
-    /// Quick add and nobody added or invited (2026-12-05: someone to add or already added kept the invite showing).
+    /// FRI-R06: the empty list, so the invite shows: no friend, no request and nobody added or invited. Someone to
+    /// suggest in Quick add does not fill the list: Quick add shows above the invite (2026-12-08).
     var isEmpty: Bool {
-        guard content.snapshot.friends.isEmpty, content.snapshot.incoming.isEmpty, pending.isEmpty else { return false }
-        if case .suggestions = quickAdd { return false }
-        return true
+        content.snapshot.friends.isEmpty && content.snapshot.incoming.isEmpty && pending.isEmpty
     }
 
     /// FRI-R06, R07b: Quick add shows with someone to suggest, or, with friends, to ask for the contacts. It stays

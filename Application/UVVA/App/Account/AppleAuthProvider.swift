@@ -4,7 +4,7 @@ import Foundation
 
 /// Sign in with Apple (ONB-R29). Apple sends the name only on the very first authorisation, so it is kept in
 /// the Keychain until the account exists; otherwise a sign-up interrupted before the Phone step would lose it.
-struct AppleAuthProvider: Authenticating {
+struct AppleAuthProvider {
     private let names = KeychainNameStore()
 
     func signIn() async throws -> AuthIdentity? {

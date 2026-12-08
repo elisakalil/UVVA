@@ -109,7 +109,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - **Miniatura:** o mapa-múndi parado, sem legenda. Só os vinhos provados contam: eles aparecem pintados na terra em **branco**, numa mancha que esmaece a partir do lugar; quanto mais garrafas de um lugar, maior a mancha. No card, o desenho é mais forte que na tela cheia, para ler de relance sobre o vidro: terra mais preenchida, contorno quase opaco e mais grosso, e a mancha já branca cheia com 1 garrafa, mais larga e esmaecendo mais devagar (2026-11-29). A mancha de um lugar nunca sai do continente dele: um vinho de Portugal pinta no máximo a Europa, nunca o norte da África. Como o atlas tem Europa, África e Ásia num bloco só de terra (e as Américas noutro), os continentes são separados por linhas pelo mar: Gibraltar, Mediterrâneo, Suez e mar Vermelho, Bósforo, Cáucaso, Urais, Panamá e Timor. Chipre, a Geórgia e a Turquia ficam na Ásia. A miniatura é desenhada uma vez e não se mexe, para não pesar na rolagem da Home.
 - **Toque:** tocar em qualquer parte do card abre o mapa em tela cheia (HOME-R06a).
 - **Vazio:** sem nenhum vinho provado, o card continua lá, com o mundo em branco, o texto "Your first wine shows up here, at the place it was made." (pt-BR "Seu primeiro vinho aparece aqui, no lugar onde foi feito.") e o botão "Scan a label", que abre o scan do `+` (HOME-R03). Tocar no card também abre o scan.
-- **Quando muda:** depois de uma nota nova, com a Home inteira (HOME-R10c); depois de uma nota editada ou apagada no Cellar, na próxima vez que a Home aparece, sem cortina (HOME-R10c).
+- **Quando muda:** com a Home inteira, sob a cortina, depois de uma nota nova, avaliada, editada ou apagada (HOME-R10c). A miniatura fica sob a cortina até o mapa novo estar desenhado: o mapa antigo nunca aparece sem cortina depois da leitura (2026-12-08).
 
 **HOME-R06a · O mapa em tela cheia (2026-11-29).** O mapa ocupa a tela, sobre a foto das colinas, com as manchas em burgundy (o vinho das lições), com "Back" à esquerda e o título à direita, por cima do mapa. A legenda fica no pé, direto sobre o mapa, sem fundo: "BOTTLES 1 ━━ 8+", do vinho transparente (1 garrafa) ao cheio (8 ou mais).
 - **Mover:** o mapa abre no zoom mínimo, com o mundo inteiro no quadro, e "Reset" volta a ele. Pinçar aproxima onde estão os dedos; ampliado, arrastar move o mapa para qualquer lado, e ao soltar ele desliza e desacelera. Cada duplo toque aproxima mais um passo e, no máximo, volta ao mundo inteiro. De perto aparecem os nomes dos lugares.
@@ -131,7 +131,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 **HOME-R08a · Só vinhos novos (2026-11-12).** Os cards que sugerem vinhos ("A wine for each strong trait" e "Choose yourself") só sugerem vinhos novos: vinhos que não estão no Cellar do usuário, provados ou Not yet. Um vinho avaliado que não está no Cellar (avaliado na Home antes da HOME-R24 atual) continua novo.
 - **Uma lista só:** o catálogo é ordenado pelo mapa (SHARED-R07) e os vinhos do Cellar saem dessa lista; os dois cards leem a mesma lista. A Home não lê receitas (2026-11-29: o prato era só do melhor match).
 - **Um vinho entra no Cellar:** sai dos dois cards sem ranking novo e sem cortina, porque o mapa não mexeu (HOME-R23). Depois de uma nota nova, a Home é lida toda de novo (HOME-R10c).
-- **Um vinho sai do Cellar** (a nota apagada, CELLAR-R29): volta a ser novo, e o catálogo é ordenado de novo para ele voltar ao lugar dele; sem cortina, se o mapa não mexeu.
+- **Um vinho sai do Cellar** (a nota apagada, CELLAR-R29): volta a ser novo, e o catálogo é ordenado de novo para ele voltar ao lugar dele, com a Home inteira sob a cortina (HOME-R10c).
 - **Sem travar a app:** o ranking dos vinhos do catálogo é lido na fila do catálogo, fora da main thread; tirar os vinhos do Cellar, montar os cards e a busca de "Find my wine" correm em tarefas em segundo plano. A main thread só publica o resultado, e a Home mostra o que já tinha até lá.
 
 **Critérios**
@@ -146,13 +146,12 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 
 **HOME-R10 · Ausência.** Removida (2026-11-29): o mapa do topo aparece sempre, vazio ou não (HOME-R06).
 
-**HOME-R10c · Só o que segue o mapa (2026-11-10).** Quando o mapa muda, a Home não é lida toda de novo: lê só o que segue o mapa (o mapa, as avaliações, as chaves do Cellar, os vinhos provados e o ranking do catálogo) e refaz os cards sobre isso.
-- **Quando:** numa nota editada ou apagada no Cellar (CELLAR-R29), na próxima vez que a Home aparece, uma vez só, por mais notas que tenham mudado.
-- **Depois de uma nota nova (2026-11-12):** a Home é lida toda de novo, não só o que segue o mapa, porque o match de cada vinho e "A wine for each strong trait" mudam com a avaliação. Durante a leitura, todos os cards mostram a cortina de uvinhas descrita em **Loading**, cada um com o seu tamanho e cantos, e não respondem a toques; os cards novos chegam com o fim das cortinas. A Home fica onde estava.
-- **Antes de ler o catálogo:** a Home compara o mapa, os vinhos avaliados, a última avaliação, as chaves do Cellar e os vinhos provados com os que tem. Se nada mudou (uma nota que só mudou o texto), não há loading nem ranking. Se só o Cellar mudou, não há loading: um vinho que entrou no Cellar sai das sugestões sem ranking novo, um que saiu dele obriga a ordenar o catálogo de novo (HOME-R08a), e o mapa do topo é refeito com os vinhos provados de agora (HOME-R06).
-- **Loading:** "Wines for your palate" mostra uma cortina de uvinhas, em vários tamanhos e opacidades, que escorre devagar de cima para baixo. O card mantém o tamanho, o conteúdo some por baixo da cortina e não responde a toques. Com Reduce Motion, as uvas ficam paradas.
-- **Fim:** os cards novos e o fim do loading chegam juntos; a cortina sai num fade lento (1,4 s) enquanto o conteúdo novo aparece. A cortina fica pelo menos 1,8 s, para ser vista a correr e não como um piscar.
-- Os outros cards não mostram loading; os que usam o mapa (amigos, o eixo que mudou, "Choose your wine") e o mapa do topo são refeitos em silêncio.
+**HOME-R10c · Quando o mapa muda (2026-11-10; todos os cards desde 2026-12-08).** Uma nota nova, avaliada, editada ou apagada pode mover o mapa, e todos os cards da Home seguem o mapa: o match de cada vinho, "A wine for each strong trait", o eixo que mudou, o match com os amigos e o mapa do topo. Por isso a Home é lida toda de novo, sob a cortina de todos os cards.
+- **Com a Home na tela** (a nota aberta sobre a Home): a Home é lida na hora.
+- **Com a Home fora da tela** (a nota guardada, avaliada ou apagada no Cellar, CELLAR-R29): os cards entram na cortina na hora, para a Home nunca aparecer com os cards antigos como se fossem os de agora. Nada é lido até a Home aparecer de novo; aí ela é lida uma vez só, por mais notas que tenham mudado, e o usuário vê os cards carregarem e voltarem com o estado novo. Uma mudança que chega durante uma leitura mantém a cortina até ser lida também.
+- **Loading:** cada card mostra a cortina de uvinhas, em vários tamanhos e opacidades, que escorre devagar de cima para baixo, com o seu tamanho e cantos. O conteúdo some por baixo da cortina e não responde a toques. A Home fica onde estava. Com Reduce Motion, as uvas ficam paradas.
+- **Fim:** quando a leitura traz cards diferentes, eles chegam primeiro, ainda sob a cortina, e a página se reacomoda ali (2026-12-08): um card que sai (o eixo que mudou, depois de apagar o último vinho) some num fade rápido (0,15 s) antes de os vizinhos ocuparem o lugar dele; um card que entra aparece num fade (0,3 s) só depois de os vizinhos abrirem espaço (0,2 s); um card que muda de altura cresce ou encolhe. Os outros cards deslizam até o lugar novo num movimento suave (0,45 s), cada um com o seu vidro, nunca o conteúdo antes do fundo. Só depois a cortina sai, num fade lento (1,4 s), sobre cards que já não se mexem. Sem cards diferentes, a cortina sai logo. A cortina fica pelo menos 1,8 s, contados a partir da volta à Home, para ser vista a correr e não como um piscar. O mapa do topo só sai da cortina quando o mapa novo está desenhado (HOME-R06).
+- **Só o Cellar mudou** (um vinho que foi para o Cellar pela folha do vinho, HOME-R23): o mapa não mexeu, e a Home lê só o que segue o mapa (o mapa, as avaliações, as chaves do Cellar, os vinhos provados e o ranking do catálogo), sem cortina. Antes de ler o catálogo, a Home compara isso com o que tem: um vinho que entrou no Cellar sai das sugestões sem ranking novo, um que saiu dele obriga a ordenar o catálogo de novo (HOME-R08a), e o mapa do topo é refeito com os vinhos provados de agora (HOME-R06).
 
 **HOME-R10a · Por que foi escolhido.** Removida (2026-11-29), com o melhor match.
 
@@ -313,21 +312,20 @@ func shouldShowTour(quizExit: QuizExit?, seenTours: Set<String>) -> Bool
 
 **HOME-R29 · Quando aparece.** O tour abre por cima da Home quando o usuário chega a ela pela saída do Quiz na entrada "primeiro mapa" (QUIZ-R25) e a conta ainda não viu o tour. Ele é mostrado uma única vez por conta. Não aparece depois de refazer o Quiz (QUIZ-R18a), nem ao entrar numa conta que já o viu (ONB-R27).
 
-**HOME-R30 · Intro.** "Your map is ready", "Welcome in, [primeiro nome]", "A short walk through where things live in UVVA.", "A quick look around" e o botão "Show me", que abre o passo 1.
+**HOME-R30 · Intro.** "Your map is ready", "Welcome in, [primeiro nome]", "Where to find everything in UVVA.", "A quick look around" e o botão "Show me", que abre o passo 1.
 
-**HOME-R31 · Passos.** São 5 passos, cada um destacando uma área da Home (2026-11-23: saiu o passo "Choose your wine", sobre o card "Choose yourself", e os textos foram reescritos):
+**HOME-R31 · Passos.** São 4 passos, cada um destacando uma área da Home (2026-11-23: saiu o passo "Choose your wine", sobre o card "Choose yourself", e os textos foram reescritos; 2026-12-08: textos encurtados, o passo 1 não fala mais dos cursos, que não aparecem no mapa, o Scan cita o menu de vinhos e saiu o passo "Your cellar", que a aba já explica):
 
 | # | Passo | Título | Texto | Área destacada |
 | --- | --- | --- | --- | --- |
-| 1 | Mapa | Where your glass has been | Every wine you rate shows up on this map, at the place it was made. The more bottles from one place, the deeper its color. The regions of the courses you finish show up too. | Por onde sua taça passou (4.2) |
-| 2 | Scan | Scan a label | Tap + and photograph the front and back of a bottle. UVVA reads the label and keeps the wine in your cellar. Every wine you rate moves your map. | Botão + (HOME-R03) |
-| 3 | Learn | Learn about wine | Short lessons on regions, grapes and tasting, a few minutes at a time. Finish a course and share your certificate. | Aba Learn |
-| 4 | Cellar | Your cellar | The wines you have tasted, with your rating, and the ones you want to try, each with its match to your map. | Aba Cellar |
-| 5 | Friends | Set a table | Add friends and see how your palates compare. Set a table and UVVA picks three bottles and a dinner menu for everyone. | Aba Friends |
+| 1 | Mapa | Where your glass has been | Every wine you rate shows up here, where it was made. | Por onde sua taça passou (4.2) |
+| 2 | Scan | Scan a label or wine list | Tap + and photograph a label or a wine list. | Botão + (HOME-R03) |
+| 3 | Learn | Learn about wine | Short lessons on regions, grapes and tasting. | Aba Learn |
+| 4 | Friends | Set a table | Compare palates with friends. UVVA picks the wines for dinner. | Aba Friends |
 
 O card do mapa aparece sempre (HOME-R06), então o passo 1 sempre tem o que destacar (2026-11-29).
 
-**HOME-R32 · Navegação.** O contador mostra "N of 5" (na intro, "Tour"). "Next" avança; no passo 5, o botão diz "Start". `‹` volta um passo; no passo 1, volta à intro. Tocar num dos 5 pontos de progresso abre esse passo. Durante o tour, a Home por baixo não responde a toques.
+**HOME-R32 · Navegação.** O contador mostra "N of 4" (na intro, "Tour"). "Next" avança; no passo 4, o botão diz "Start". `‹` volta um passo; no passo 1, volta à intro. Tocar num dos 4 pontos de progresso abre esse passo. Durante o tour, a Home por baixo não responde a toques.
 
 **HOME-R33 · Fim.** "Start" fecha o tour, mostra a Home no topo e marca o tour como visto na conta (acrescenta `"home"` a `seenTours`).
 
@@ -335,9 +333,9 @@ O card do mapa aparece sempre (HOME-R06), então o passo 1 sempre tem o que dest
 - Dada a saída do Quiz na entrada "primeiro mapa" e `seenTours` sem `"home"`, então a Home abre com a intro do tour.
 - Dada a saída do Quiz na entrada "refazer", então o tour não aparece.
 - Dado `seenTours` com `"home"`, quando a Home abre, então o tour não aparece.
-- Dada a intro, quando o usuário toca em "Show me", então abre o passo 1 e o contador mostra "1 of 5".
+- Dada a intro, quando o usuário toca em "Show me", então abre o passo 1 e o contador mostra "1 of 4".
 - Dado o passo 1, então o botão diz "Next"; quando o usuário toca em `‹`, então volta à intro.
-- Dado o passo 5, então o botão diz "Start".
+- Dado o passo 4, então o botão diz "Start".
 - Dado o passo 4, quando o usuário toca no ponto 2, então abre o passo 2.
 - Quando o usuário toca em "Start", então o tour fecha, abre a Home e `seenTours` passa a ter `"home"`.
 

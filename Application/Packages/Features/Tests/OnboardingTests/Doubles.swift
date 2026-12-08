@@ -7,12 +7,13 @@ struct AuthStub: Authenticating {
     var identity: AuthIdentity?
     var fails = false
 
-    func signIn() async throws -> AuthIdentity? {
+    /// The identity, from the provider asked for.
+    func signIn(with provider: AuthProvider) async throws -> AuthIdentity? {
         if fails { throw URLError(.notConnectedToInternet) }
-        return identity
+        return identity.map { AuthIdentity(provider: provider, userID: $0.userID, givenName: $0.givenName) }
     }
 
-    func isStillAuthorized(_ userID: String) async -> Bool { true }
+    func isStillAuthorized(_ userID: String, provider: AuthProvider) async -> Bool { true }
 }
 
 final class ProfileRepositorySpy: ProfileRepository {
@@ -27,8 +28,13 @@ final class ProfileRepositorySpy: ProfileRepository {
     var saved: [Profile] { profiles.withLock { $0 } }
 
     func currentProfile() async throws -> Profile? { saved.first }
-    func profile(authUserID: String, waitingUpTo timeout: Duration) async throws -> Profile? {
-        saved.first { $0.authUserID == authUserID }
+    /// As the store: the oldest profile, with `login` connected to it if it was not yet.
+    func account(signingInWith login: AuthLogin) async throws -> Profile? {
+        profiles.withLock { profiles in
+            guard !profiles.isEmpty else { return nil }
+            if !profiles[0].logins.contains(login) { profiles[0].linkedLogins.append(login) }
+            return profiles[0]
+        }
     }
     func save(_ profile: Profile) async throws {
         if failsToSave { throw URLError(.cannotWriteToFile) }
@@ -91,7 +97,7 @@ struct AccountLookupStub: AccountCloudLookup {
     var account: CloudAccount?
     var fails = false
 
-    func account(authUserID: String) async throws -> CloudAccount? {
+    func account() async throws -> CloudAccount? {
         if fails { throw URLError(.notConnectedToInternet) }
         return account
     }

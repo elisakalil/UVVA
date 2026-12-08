@@ -59,9 +59,13 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
             } else {
                 try await reader.read(front: front, back: back)
             }
-            let read = Self.merging(photos, backScan: backScan)
-            // Allergens in every language, the nutrition table, codes and repeats say nothing of the wine.
-            let text = LabelTextCleaner.clean(read)
+            // Every step that goes through the scan's frames or the catalog runs off the main actor: the screen's
+            // sweep and progress line are drawn there, and froze while the label was put together and looked up.
+            let (read, text) = await Self.offMain {
+                let read = Self.merging(photos, backScan: backScan)
+                // Allergens in every language, the nutrition table, codes and repeats say nothing of the wine.
+                return (read, LabelTextCleaner.clean(read))
+            }
             var entry = LabelReadingLog.Entry(
                 front: text.front.map(\.text),
                 back: text.back.map(\.text), backConfidence: text.back.map(\.confidence),
@@ -75,44 +79,56 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
             let prepared = try await catalog.load()
             let year = Calendar(identifier: .gregorian).component(.year, from: now())
             onStage(.wine)
-            let parsed = LabelParser.parse(text, vocabulary: prepared.vocabulary, currentYear: year)
+            // The parser goes through the catalog's every grape and place.
+            let (parsed, isWine, modelText) = await Self.offMain {
+                let parsed = LabelParser.parse(text, vocabulary: prepared.vocabulary, currentYear: year)
+                // CELLAR-R21a: judged before the catalog, whose wines grow with every scan, and before the model,
+                // which makes a wine of anything. The allergens the cleaning dropped still count: "contém sulfitos".
+                // The model's window is small: it gets the back label's surest lines, not all of them.
+                return (parsed, WineEvidence.isWine(read, facts: parsed), LabelTextCleaner.forModel(text))
+            }
             entry.parsed = parsed
-            // CELLAR-R21a: judged before the catalog, whose wines grow with every scan, and before the model, which
-            // makes a wine of anything. The allergens the cleaning dropped still count: "contém sulfitos".
-            guard WineEvidence.isWine(read, facts: parsed) else {
+            guard isWine else {
                 entry.notWine = true
                 return .notWine
             }
-            // The model's window is small: it gets the back label's surest lines, not all of them.
-            let result = await structurer.structure(LabelTextCleaner.forModel(text))
-            var structured = result.facts
-            // A temperature the label does not print is the model's guess.
-            if let serving = structured?.serving, !ServingEvidence.isRead(serving, in: text.lines) {
-                structured?.serving = nil
+            let result = await structurer.structure(modelText)
+            onStage(.catalog)
+            // The catalog's 10 000 wines: their producers, their names, their maps.
+            let local = await Self.offMain {
+                var structured = result.facts
+                // A temperature the label does not print is the model's guess.
+                if let serving = structured?.serving, !ServingEvidence.isRead(serving, in: text.lines) {
+                    structured?.serving = nil
+                }
+                // Notes that name no aroma are noise; a producer a letter off the catalog's is the catalog's.
+                let facts = prepared.vocabulary.cleaning(structured?.filling(from: parsed) ?? parsed)
+                let match = LabelMatch.best(for: facts, in: prepared.index).flatMap { $0.isConfident ? $0 : nil }
+                return (structured: structured, facts: facts, match: match)
             }
-            entry.structured = structured
+            entry.structured = local.structured
             entry.modelFailure = result.failure
             entry.modelContext = result.context
-            // Notes that name no aroma are noise; a producer a letter off the catalog's is the catalog's.
-            let facts = prepared.vocabulary.cleaning(structured?.filling(from: parsed) ?? parsed)
-            onStage(.catalog)
-            let wine: Wine
-            if let match = LabelMatch.best(for: facts, in: prepared.index), match.isConfident {
-                entry.match = match.wine.displayName
-                // A wine scanned before keeps none of the noise an older reading stored in it.
-                wine = prepared.vocabulary.cleaning(match.wine)
-            } else if let match = await catalog.publicMatch(for: facts) {
-                entry.match = match.wine.displayName
-                wine = prepared.vocabulary.cleaning(match.wine)
-            } else if facts.hasName, let profile = ProfileEstimate.estimate(facts, in: prepared.wines) {
-                wine = ScannedWine.make(facts, profile: profile)
-            } else {
-                // CELLAR-R23a: no name, or nothing to draw the map from: the person completes it by hand.
-                return .incomplete(facts)
+            let facts = local.facts
+            let match = if let match = local.match { match } else { await catalog.publicMatch(for: facts) }
+            entry.match = match?.wine.displayName
+            let wine: Wine? = await Self.offMain {
+                let wine: Wine
+                if let match {
+                    // A wine scanned before keeps none of the noise an older reading stored in it.
+                    wine = prepared.vocabulary.cleaning(match.wine)
+                } else if facts.hasName, let profile = ProfileEstimate.estimate(facts, in: prepared.wines) {
+                    wine = ScannedWine.make(facts, profile: profile)
+                } else {
+                    return nil
+                }
+                // What the catalog says of the appellation read, for the certificate (CELLAR-R30).
+                return prepared.vocabulary.describingAppellation(of: wine)
             }
+            // CELLAR-R23a: no name, or nothing to draw the map from: the person completes it by hand.
+            guard let wine else { return .incomplete(facts) }
             entry.pairingsFound = wine.pairings
-            // What the catalog says of the appellation read, for the certificate (CELLAR-R30).
-            return .read(prepared.vocabulary.describingAppellation(of: wine))
+            return .read(wine)
         } catch {
             logger.error("Label reading failed: \(error.localizedDescription, privacy: .public)")
             return .failed
@@ -127,9 +143,14 @@ struct ReadLabelUseCase: ReadLabelUseCaseProtocol {
 
     /// The back label as the scan read it, with the back photo as one frame more: its sharp still often reads the
     /// small print the video blurs. Without a scan, the photos' text as it is.
-    static func merging(_ text: LabelText, backScan: LabelScan?) -> LabelText {
+    nonisolated static func merging(_ text: LabelText, backScan: LabelScan?) -> LabelText {
         guard var scan = backScan, scan.frames > 0 else { return text }
         scan.add(text.back)
         return LabelText(text.front + scan.lines(side: .back))
+    }
+
+    /// Work that goes through the scan's frames or the whole catalog, off the main actor.
+    private static func offMain<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
+        await Task.detached(priority: .userInitiated, operation: work).value
     }
 }

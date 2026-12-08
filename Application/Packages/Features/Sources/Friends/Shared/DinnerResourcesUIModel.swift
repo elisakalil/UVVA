@@ -1,4 +1,5 @@
 import Core
+import Match
 import Foundation
 
 /// The words of "Set the perfect dinner" (FRI-R13a) and of the table's sheet (FRI-R15a), for two or for a group.
@@ -59,9 +60,9 @@ struct DinnerResourcesUIModel {
         case (.body, 2): return String(localized: "Full body", bundle: .module)
         case (.body, 0): return String(localized: "Light body", bundle: .module)
         case (.body, _): return String(localized: "Medium body", bundle: .module)
-        case (_, 2): return String(localized: "High \(axis.label.lowercased())", bundle: .module)
-        case (_, 0): return String(localized: "Low \(axis.label.lowercased())", bundle: .module)
-        default: return String(localized: "Medium \(axis.label.lowercased())", bundle: .module)
+        case (_, 2): return String(localized: "High \(axis.localizedLabel.lowercased())", bundle: .module)
+        case (_, 0): return String(localized: "Low \(axis.localizedLabel.lowercased())", bundle: .module)
+        default: return String(localized: "Medium \(axis.localizedLabel.lowercased())", bundle: .module)
         }
     }
 }

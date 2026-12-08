@@ -1,4 +1,5 @@
 #if os(iOS) && DEBUG
+import Core
 import DesignSystem
 import SwiftUI
 
@@ -7,9 +8,12 @@ import SwiftUI
 /// a test (`LabelScanExport`).
 struct NewNoteReadingDebugView: View {
     var text: String
-    var export: String?
+    var export: LabelScanExport?
 
     @State private var isOpen = false
+    /// The export as JSON, made off the main thread once the section is opened: every frame of the scan, it held up
+    /// the end of each reading when it was made with it.
+    @State private var exportJSON: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -27,8 +31,8 @@ struct NewNoteReadingDebugView: View {
             }
             .buttonStyle(.plain)
             if isOpen {
-                if let export {
-                    ShareLink(item: export, preview: SharePreview(String(localized: "Label scan", bundle: .module))) {
+                if let exportJSON {
+                    ShareLink(item: exportJSON, preview: SharePreview(String(localized: "Label scan", bundle: .module))) {
                         Label(String(localized: "Export scan", bundle: .module), systemImage: "square.and.arrow.up")
                             .font(.system(size: 12))
                             .frame(minHeight: 44)
@@ -43,6 +47,18 @@ struct NewNoteReadingDebugView: View {
                     .background(NotePalette.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
             }
         }
+        .task(id: ExportKey(isOpen: isOpen, export: export)) {
+            guard isOpen, let export else {
+                exportJSON = nil
+                return
+            }
+            exportJSON = await Task.detached(priority: .utility) { export.json }.value
+        }
+    }
+
+    private struct ExportKey: Equatable {
+        var isOpen: Bool
+        var export: LabelScanExport?
     }
 }
 #endif

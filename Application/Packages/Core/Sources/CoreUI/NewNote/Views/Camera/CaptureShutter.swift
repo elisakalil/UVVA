@@ -1,6 +1,7 @@
 #if os(iOS)
 import DesignSystem
 import SwiftUI
+import UIKit
 
 /// The shutter of the label camera (CELLAR-R16, R17), in the shape of what it does: a white disc takes the front
 /// photo, a red dot starts recording the back label, and a red square stops it, its ring filling as lines are read.
@@ -72,72 +73,98 @@ struct CaptureRecordingBadge: View {
     }
 }
 
-/// A wine bottle in outline, its label a band across the body: what turns in front of the camera on the back label.
-struct CaptureBottle: View {
-    var body: some View {
-        ZStack {
-            CaptureBottleShape().stroke(UVVAColor.creamFill, lineWidth: 1)
-            GeometryReader { proxy in
-                let size = proxy.size
-                RoundedRectangle(cornerRadius: 1.5)
-                    .fill(UVVAColor.creamFill.opacity(0.85))
-                    .frame(width: size.width - 5, height: size.height * 0.24)
-                    .position(x: size.width / 2, y: size.height * 0.66)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-/// A Bordeaux bottle: a narrow neck, round shoulders, a straight body.
-struct CaptureBottleShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let width = rect.width, height = rect.height
-        let neck = width * 0.32
-        let neckLeft = rect.midX - neck / 2, neckRight = rect.midX + neck / 2
-        let shoulderTop = rect.minY + height * 0.3, shoulderBottom = rect.minY + height * 0.42
-        var path = Path()
-        path.move(to: CGPoint(x: neckLeft, y: rect.minY))
-        path.addLine(to: CGPoint(x: neckRight, y: rect.minY))
-        path.addLine(to: CGPoint(x: neckRight, y: shoulderTop))
-        path.addCurve(to: CGPoint(x: rect.maxX, y: shoulderBottom),
-                      control1: CGPoint(x: neckRight, y: shoulderTop + height * 0.06),
-                      control2: CGPoint(x: rect.maxX, y: shoulderTop + height * 0.05))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - 2))
-        path.addQuadCurve(to: CGPoint(x: rect.maxX - 2, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX + 2, y: rect.maxY))
-        path.addQuadCurve(to: CGPoint(x: rect.minX, y: rect.maxY - 2), control: CGPoint(x: rect.minX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX, y: shoulderBottom))
-        path.addCurve(to: CGPoint(x: neckLeft, y: shoulderTop),
-                      control1: CGPoint(x: rect.minX, y: shoulderTop + height * 0.05),
-                      control2: CGPoint(x: neckLeft, y: shoulderTop + height * 0.06))
-        path.closeSubpath()
-        return path
-    }
-}
-
 /// A line of light that sweeps the frame up and down: the camera is reading what is inside it.
-struct CaptureScanSweep: View {
+///
+/// Drawn by Core Animation, not by SwiftUI frame after frame: the render server moves it on its own, so it keeps
+/// going while the main thread is busy, as it is at the end of a recording and while the label is read.
+struct CaptureScanSweep: UIViewRepresentable {
     var color: Color
 
-    var body: some View {
-        TimelineView(.animation) { context in
-            GeometryReader { proxy in
-                let time = context.date.timeIntervalSinceReferenceDate
-                let y = proxy.size.height * (sin(time * .pi / 1.4) + 1) / 2
-                LinearGradient(colors: [color.opacity(0), color.opacity(0.28), color.opacity(0)],
-                               startPoint: .top, endPoint: .bottom)
-                    .frame(width: proxy.size.width, height: 80)
-                    .position(x: proxy.size.width / 2, y: y)
-                Rectangle()
-                    .fill(color)
-                    .frame(width: proxy.size.width, height: 1.5)
-                    .shadow(color: color, radius: 6)
-                    .position(x: proxy.size.width / 2, y: y)
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .allowsHitTesting(false)
+    func makeUIView(context: Context) -> CaptureScanSweepView {
+        CaptureScanSweepView()
+    }
+
+    func updateUIView(_ view: CaptureScanSweepView, context: Context) {
+        view.color = UIColor(color)
+    }
+}
+
+/// The line and its glow, going down and up the frame for as long as it shows.
+final class CaptureScanSweepView: UIView {
+    /// From the top to the bottom of the frame: a full sweep down and up takes twice as long.
+    private static let pass: CFTimeInterval = 1.4
+    private static let glowHeight: CGFloat = 80
+    private static let animationKey = "sweep"
+
+    private let sweep = CALayer()
+    private let glow = CAGradientLayer()
+    private let line = CALayer()
+    /// The height the running animation was made for.
+    private var sweptHeight: CGFloat = 0
+
+    var color: UIColor = .white {
+        didSet { if color != oldValue { applyColor() } }
+    }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        layer.cornerRadius = 18
+        layer.cornerCurve = .continuous
+        layer.masksToBounds = true
+        line.shadowOffset = .zero
+        line.shadowRadius = 6
+        line.shadowOpacity = 1
+        sweep.addSublayer(glow)
+        sweep.addSublayer(line)
+        layer.addSublayer(sweep)
+        applyColor()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        sweep.bounds = CGRect(x: 0, y: 0, width: bounds.width, height: Self.glowHeight)
+        sweep.position = CGPoint(x: bounds.midX, y: 0)
+        glow.frame = sweep.bounds
+        line.frame = CGRect(x: 0, y: (Self.glowHeight - 1.5) / 2, width: bounds.width, height: 1.5)
+        CATransaction.commit()
+        if bounds.height != sweptHeight { startSweeping() }
+    }
+
+    /// Core Animation drops a layer's animations when its view leaves the window: back on screen, it starts again.
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil, sweep.animation(forKey: Self.animationKey) == nil { startSweeping() }
+    }
+
+    /// Down and back up, eased at each end as the bottle's turn is.
+    private func startSweeping() {
+        sweptHeight = bounds.height
+        sweep.removeAnimation(forKey: Self.animationKey)
+        guard bounds.height > 0 else { return }
+        let animation = CABasicAnimation(keyPath: "position.y")
+        animation.fromValue = 0
+        animation.toValue = bounds.height
+        animation.duration = Self.pass
+        animation.autoreverses = true
+        animation.repeatCount = .infinity
+        animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        animation.isRemovedOnCompletion = false
+        sweep.add(animation, forKey: Self.animationKey)
+    }
+
+    private func applyColor() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glow.colors = [0, 0.28, 0].map { color.withAlphaComponent($0).cgColor }
+        line.backgroundColor = color.cgColor
+        line.shadowColor = color.cgColor
+        CATransaction.commit()
     }
 }
 

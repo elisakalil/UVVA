@@ -41,6 +41,8 @@ public struct FrostedGlass: View {
     @Environment(\.glassPhoto) private var glassPhoto
     @Environment(\.sharesGlassBackdrop) private var sharesBackdrop
     @Environment(\.glassRimOpacity) private var rimOpacity
+    @Environment(\.glassPaneID) private var paneID
+    @Environment(\.glassShine) private var shines
     /// The grain is drawn at the screen's own scale, so one speck is one device pixel.
     @Environment(\.displayScale) private var displayScale
 
@@ -70,7 +72,7 @@ public struct FrostedGlass: View {
             }
         }
         .anchorPreference(key: GlassPanes.self, value: .bounds) { bounds in
-            usesSharedBackdrop ? [GlassPane(bounds: bounds, radius: radius, clearCenter: !dense)] : []
+            usesSharedBackdrop ? [GlassPane(id: paneID, bounds: bounds, radius: radius, clearCenter: !dense)] : []
         }
         // Decoration only: the full-screen photo copy and the Liquid Glass layer must never take a touch,
         // or they swallow the scroll.
@@ -197,7 +199,7 @@ public struct FrostedGlass: View {
 
     /// Shared and photo-pinned panes use the cached edge light while scrolling.
     @ViewBuilder private func liquidShine(_ shape: RoundedRectangle) -> some View {
-        if #available(iOS 26.0, *), !usesSharedBackdrop, !pinsPhoto {
+        if #available(iOS 26.0, *), shines, !usesSharedBackdrop, !pinsPhoto {
             Color.clear
                 .glassEffect(.clear, in: shape)
                 // Any stronger and its lensing draws a thin dark line just inside the rim.
@@ -205,6 +207,12 @@ public struct FrostedGlass: View {
                 .allowsHitTesting(false)
         }
     }
+}
+
+extension EnvironmentValues {
+    /// The Liquid Glass shine on top of the glass. Off on glass that fades in with the scroll (a search bar): the shine
+    /// is a live layer the system only draws once it shows, so the first scroll would stop while it is drawn.
+    @Entry public var glassShine = true
 }
 
 /// The haze and the light at the edge of a pane: a whitish haze stepping down in three zones from the edge in, and

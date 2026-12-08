@@ -33,13 +33,19 @@ struct ContactsPresentationBuilder {
     }
 
     private func inviteRows(_ contacts: [DeviceContact], invited: Set<String>) -> [ContactRowUIModel] {
-        contacts.map { contact in
-            ContactRowUIModel(id: contact.id, name: contact.displayName, initials: contact.initials, note: nil,
-                              letter: contact.indexLetter,
-                              state: invited.contains(contact.id) ? .invited : .invite,
-                              phone: contact.phones.first)
+        var anchored: Set<String> = []
+        return contacts.map { contact in
+            let letter = contact.indexLetter
+            return ContactRowUIModel(id: contact.id, name: contact.displayName, initials: contact.initials, note: nil,
+                                     letter: letter,
+                                     state: invited.contains(contact.id) ? .invited : .invite,
+                                     phone: contact.phones.first,
+                                     letterAnchor: anchored.insert(letter).inserted ? Self.anchor(for: letter) : nil)
         }
     }
+
+    /// Where the A–Z bar jumps for `letter`.
+    static func anchor(for letter: String) -> String { "letter-\(letter)" }
 
     private func title(for count: Int) -> String {
         count == 1 ? String(localized: "1 of your contacts is on UVVA", bundle: .module)

@@ -19,6 +19,8 @@ final class ContentLoader {
     /// Lets the catalog import go. It waits for this, so it doesn't compete with opening the stores, the glass
     /// textures and the first reads while the Splash is on screen (ONB-R01).
     private nonisolated let catalogGate: AsyncStream<Void>.Continuation
+    /// The Quiz's questions are in. From the Onboarding, the Quiz then opens straight away, with no Splash between.
+    private(set) var questionsAreReady = false
 
     init(container: ModelContainer, stores: AppStores) throws {
         guard let source = ContentSource(bundle: .main) else {
@@ -79,6 +81,11 @@ final class ContentLoader {
             } catch {
                 Self.logger.error("Catalog sync failed: \(error.localizedDescription, privacy: .public)")
             }
+        }
+
+        Task { [weak self] in
+            guard (try? await questions.value) != nil else { return }
+            self?.questionsAreReady = true
         }
     }
 

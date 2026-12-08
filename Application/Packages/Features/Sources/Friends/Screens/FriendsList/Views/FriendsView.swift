@@ -133,8 +133,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     /// The grapes of the Splash while the list is read or built. They play on the render server, so they keep
     /// moving while the list is built.
     private var loading: some View {
-        GrapeLoop()
-            .frame(width: 44, height: 62)
+        GrapeLoop(.screen)
             .padding(.top, 72)
             .frame(maxWidth: .infinity)
             .accessibilityRepresentation { ProgressView(resources.loadingText) }
@@ -271,8 +270,8 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
                                    onOpenSettings: openSettings)
                 Spacer(minLength: 40)
                 // As tall as the header and the space under it, so the call sits in the middle of the screen,
-                // not of what is left under the title.
-                Color.clear.frame(height: headerHeight + 34)
+                // not of what is left under the title. Under Quick add, it sits in the middle of what is left.
+                if !model.showsQuickAdd { Color.clear.frame(height: headerHeight + 34) }
             } else {
                 friends
                 if !model.isSelecting && !model.pending.isEmpty { pendingFriends }

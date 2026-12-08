@@ -1,8 +1,9 @@
 import Core
+import Match
 import DesignSystem
 import SwiftUI
 
-/// The six most recent map changes since the Quiz (YOU-R10).
+/// The map the Quiz drew and the five most recent map changes since (YOU-R10).
 struct OverTimeSection: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -25,7 +26,7 @@ struct OverTimeSection: View {
             let values = coordinates[selected]
             TimelineView(.animation(paused: transition == nil || reduceMotion)) { context in
                 PalateMapChart(values: reduceMotion ? values : transition?.values(at: context.date) ?? values,
-                               labels: PalateAxis.allCases.map(\.label))
+                               labels: PalateAxis.allCases.map(\.localizedLabel))
             }
             .scaleEffect(0.84)
             .frame(width: PalateMapChart.size.width * 0.84, height: PalateMapChart.size.height * 0.84)
@@ -75,7 +76,7 @@ struct OverTimeSection: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(date.formatted(.dateTime.day().month(.wide).year().hour().minute().second()))
+                    .accessibilityLabel(accessibilityLabel(model.snapshots[index]))
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
@@ -93,7 +94,7 @@ struct OverTimeSection: View {
             VStack(spacing: 0) {
                 ForEach(model.historyDeltas) { row in
                     HStack {
-                        Text(row.axis.label.uppercased()).font(UVVAFont.sans(9.5, .regular)).tracking(1.5)
+                        Text(row.axis.localizedLabel.uppercased()).font(UVVAFont.sans(9.5, .regular)).tracking(1.5)
                         Spacer()
                         Text(row.delta).font(UVVAFont.sans(12, .regular))
                     }
@@ -106,5 +107,10 @@ struct OverTimeSection: View {
             selectedIndex = nil
             transition = nil
         }
+    }
+
+    private func accessibilityLabel(_ snapshot: SnapshotUIModel) -> String {
+        let date = snapshot.date.formatted(.dateTime.day().month(.wide).year().hour().minute().second())
+        return snapshot.isInitial ? "\(model.initialMapText), \(date)" : date
     }
 }

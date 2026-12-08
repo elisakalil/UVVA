@@ -120,7 +120,7 @@ struct TableBottlesBuilder {
 
     /// "acidity", "acidity and fruit", "acidity, fruit and spice".
     static func list(_ axes: [PalateAxis], resources: TableResourcesUIModel) -> String {
-        let names = axes.map { $0.label.lowercased() }
+        let names = axes.map { $0.localizedLabel.lowercased() }
         switch names.count {
         case 0: return ""
         case 1: return names[0]

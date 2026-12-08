@@ -15,7 +15,7 @@ struct QuizReadingView: View {
             QuizBackground(photoOpacity: 1, shade: [0.35, 0.55])
             VStack(alignment: .leading, spacing: 0) {
                 FlowTopBar(caption: model.counter, onBack: onBack)
-                StepDots(current: model.index, total: model.count, ink: UVVAColor.cream,
+                StepDots(current: model.index, total: model.count, ink: UVVAColor.cream, style: .pulse,
                          accessibilityLabel: resources.readingAccessibility(current: model.index, count: model.count))
                     .padding(.top, 22)
 

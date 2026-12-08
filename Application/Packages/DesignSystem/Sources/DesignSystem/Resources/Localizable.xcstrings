@@ -168,6 +168,36 @@
         }
       }
     },
+    "Couldn’t save the image. Try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não deu para salvar a imagem. Tente de novo."
+          }
+        }
+      }
+    },
+    "Image saved to Photos" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagem salva em Fotos"
+          }
+        }
+      }
+    },
+    "UVVA can’t reach your Photos. Allow it in Settings." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A UVVA não tem acesso às suas Fotos. Libere em Ajustes."
+          }
+        }
+      }
+    },
     "Save image" : {
       "localizations" : {
         "pt-BR" : {

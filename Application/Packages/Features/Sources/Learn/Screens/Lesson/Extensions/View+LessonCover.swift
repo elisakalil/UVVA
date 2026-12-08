@@ -87,9 +87,8 @@ private struct LessonModalContent<ViewModel: LearnViewModelProtocol>: View {
         ZStack {
             LessonBackground()
             if showsLoading || viewModel.uiModel.isLoadingLesson {
-                GrapeLoop(startsAtFirstFrame: true)
+                GrapeLoop(.screen, startsAtFirstFrame: true)
                     .id(loadingCycle)
-                    .frame(width: 60, height: 84)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .overlay(alignment: .bottom) {
                         if isSaving {

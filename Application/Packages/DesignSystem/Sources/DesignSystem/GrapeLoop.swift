@@ -8,12 +8,34 @@ import UIKit
 /// set up, a busy main thread no longer holds a bunch on screen longer than the others. The frames are decoded off
 /// the main thread, once, and shared by every loop (`GrapeFrames`).
 public struct GrapeLoop: View {
+    /// The one size of a loading: every screen waits with the same bunch, and every sheet with a smaller one.
+    public enum Size {
+        /// A whole screen waiting (Splash, Home, a lesson…).
+        case screen
+        /// A sheet waiting.
+        case sheet
+
+        var width: CGFloat { self == .screen ? 60 : 44 }
+        var height: CGFloat { self == .screen ? 84 : 62 }
+    }
+
     public static let frameDuration = 0.18
     public static let cycleDuration = frameDuration * Double(UVVAIllustration.grapeCount)
+    private let size: Size?
     private let startsAtFirstFrame: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    public init(startsAtFirstFrame: Bool = false) { self.startsAtFirstFrame = startsAtFirstFrame }
+    /// Without a size the bunch fills the frame it is given (over a photo, at the foot of a list).
+    public init(startsAtFirstFrame: Bool = false) {
+        size = nil
+        self.startsAtFirstFrame = startsAtFirstFrame
+    }
+
+    /// A loading of a screen or of a sheet, at the size every other one has.
+    public init(_ size: Size, startsAtFirstFrame: Bool = false) {
+        self.size = size
+        self.startsAtFirstFrame = startsAtFirstFrame
+    }
 
     public var body: some View {
         Group {
@@ -26,6 +48,7 @@ public struct GrapeLoop: View {
                 GrapeLayerView(startsAtFirstFrame: startsAtFirstFrame)
             }
         }
+        .frame(width: size?.width, height: size?.height)
         .accessibilityHidden(true)
     }
 }
