@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Welschriesling is a type of Riesling.",
+      "answer": false,
+      "explanation": "Despite the name, the two grapes aren't related."
+    },
+    {
       "type": "concept",
       "title": "Reds",
-      "body": "Blaufränkisch is the signature: dark cherry, blackberry, pepper and spice, with fresh acidity and firm tannin. Zweigelt, Austria's most planted red, a 1922 cross of Blaufränkisch and St. Laurent, gives soft, cherry reds. St. Laurent gives Pinot-like elegance. Pinot Noir, Merlot and Cabernet also appear in blends.",
+      "body": "Blaufränkisch is the signature: dark cherry, blackberry and pepper, with fresh acidity. Zweigelt, Austria's most planted red, gives soft, cherry reds. St. Laurent is elegant, a little like Pinot Noir.",
       "highlight": "Blaufränkisch, Zweigelt, St. Laurent"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which grapes were crossed to create Zweigelt?",
+      "options": [
+        "Blaufränkisch and St. Laurent",
+        "Riesling and Chardonnay",
+        "Pinot Noir and Gamay",
+        "Merlot and Cabernet"
+      ],
+      "answer": 0,
+      "explanation": "Created in 1922 by Fritz Zweigelt."
     },
     {
       "type": "concept",
       "title": "Whites",
-      "body": "Welschriesling, unrelated to Riesling, is widely grown, especially for sweet wines. Chardonnay, locally Morillon in parts of Austria, Pinot Blanc, Grüner Veltliner and Furmint, revived near Rust, also grow here. Sweet wines often blend several white grapes affected by noble rot.",
-      "highlight": "Welschriesling, Chardonnay, Furmint"
+      "body": "Welschriesling is widely grown, especially for sweet wines. Chardonnay, Pinot Blanc, Grüner Veltliner and Furmint also grow. Sweet wines often blend several white grapes touched by noble rot.",
+      "highlight": "Welschriesling and friends"
     },
     {
       "type": "matchPairs",
@@ -43,26 +61,10 @@
         },
         {
           "left": "Welschriesling",
-          "right": "Sweet wine white"
+          "right": "White for sweet wines"
         }
       ],
       "explanation": "Burgenland grows reds and sweet whites."
-    },
-    {
-      "type": "tip",
-      "body": "Welschriesling has nothing to do with Riesling. Despite the name, they're not related."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which grapes were crossed to create Zweigelt?",
-      "options": [
-        "Blaufränkisch and St. Laurent",
-        "Riesling and Chardonnay",
-        "Pinot Noir and Gamay",
-        "Merlot and Cabernet"
-      ],
-      "answer": 0,
-      "explanation": "Created in 1922 by Fritz Zweigelt."
     },
     {
       "type": "summary",

@@ -52,35 +52,35 @@
       "type": "trueFalse",
       "prompt": "Vermentino di Gallura is Sardinia's only DOCG.",
       "answer": true,
-      "explanation": "Yes, since 1996."
+      "explanation": "From the granite north-east."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which dishes suit Vermentino?",
+      "prompt": "Where does Vermentino grow?",
       "options": [
-        "Pesto pasta",
-        "Grilled fish",
-        "Fritto misto",
-        "Beef stew"
+        "Sardinia",
+        "Corsica",
+        "Provence",
+        "Mosel"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Beef stew needs a red."
+      "explanation": "The Mosel is too cold; it's Riesling country."
     },
     {
       "type": "fillBlank",
-      "prompt": "Vermentino is best served at about ____ degrees.",
+      "prompt": "Vermentino's finish is often slightly bitter, like ____.",
       "options": [
-        "8 to 10",
-        "16 to 18",
-        "2 to 4",
-        "20"
+        "almond",
+        "chocolate",
+        "coffee",
+        "liquorice"
       ],
-      "answer": "8 to 10",
-      "explanation": "Well chilled."
+      "answer": "almond",
+      "explanation": "A saline, almond finish is typical."
     },
     {
       "type": "summary",

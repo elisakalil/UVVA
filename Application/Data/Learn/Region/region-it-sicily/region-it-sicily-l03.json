@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Altitude and lava",
-      "body": "Etna's vineyards climb its slopes from about 400 to over 1,000 m, mostly on the north, east and south sides. Altitude gives cool nights and late harvests into October. Soils are volcanic sand, ash and lava, poor and well-drained. Phylloxera can't survive easily, so many old vines are ungrafted bush vines, alberello, on terraces.",
-      "highlight": "400 to 1,000 m, ungrafted vines"
-    },
-    {
-      "type": "concept",
-      "title": "Contrade",
-      "body": "Etna's vineyards are divided into contrade, local districts often defined by different lava flows. Since 2011, 133 contrade can appear on labels, like Burgundy's crus. Etna DOC, one of Italy's first, from 1968, covers red, white, rosé and sparkling. Etna Rosso must be at least 80% Nerello Mascalese; Etna Bianco at least 60% Carricante.",
-      "highlight": "133 contrade on labels"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What are Etna's contrade?",
+      "prompt": "On Etna, many vines over 100 years old grow on their own roots. How did they escape phylloxera?",
       "options": [
-        "Local districts often defined by lava flows",
-        "Grapes",
-        "Barrels",
-        "Sweet wines"
+        "The pest struggles in volcanic sand",
+        "They were sprayed daily",
+        "They were planted in pots",
+        "Snow killed it"
       ],
       "answer": 0,
-      "explanation": "Each contrada has its own soil and character."
+      "explanation": "Phylloxera, the root pest, can't easily survive in loose volcanic sand."
     },
     {
       "type": "concept",
-      "title": "The revival",
-      "body": "Etna's modern revival began around 2000, when producers like Frank Cornelissen, Andrea Franchetti and Marc de Grazia arrived, and local families like Benanti invested. Its reds, pale and perfumed, are often compared with Burgundy and Barolo. Its whites, from Carricante, are mineral and long-lived.",
-      "highlight": "Revival since 2000"
+      "title": "Altitude and lava",
+      "body": "Etna's vines climb from about 400 to over 1,000 m, on volcanic sand, ash and lava. Altitude brings cool nights and late harvests. Many old bush vines stand on stone terraces.",
+      "highlight": "High, volcanic, old vines"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Etna's districts, called contrade, are often defined by different lava flows.",
+      "answer": true,
+      "explanation": "Labels can name them, like Burgundy's crus."
+    },
+    {
+      "type": "concept",
+      "title": "Contrade and revival",
+      "body": "Etna Rosso is mostly Nerello Mascalese: pale, perfumed, often compared with Burgundy. Etna Bianco is mostly Carricante: mineral and long-lived. Since about 2000, Etna has become one of Italy's most exciting regions.",
+      "highlight": "Pale reds, mineral whites"
     },
     {
       "type": "selectMultiple",
@@ -49,7 +49,7 @@
       "options": [
         "Volcanic soils",
         "High altitude",
-        "Many ungrafted old vines",
+        "Many old vines on their own roots",
         "Flat, fertile plains"
       ],
       "answers": [
@@ -63,9 +63,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Etna's vineyards climb to over 1,000 m on volcanic soils",
-        "133 contrade name its districts",
-        "Its revival since 2000 made Nerello and Carricante famous"
+        "Etna's vineyards climb past 1,000 m on volcanic soils",
+        "Contrade name its districts",
+        "Its revival made Nerello and Carricante famous"
       ]
     }
   ]

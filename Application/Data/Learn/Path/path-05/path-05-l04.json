@@ -14,44 +14,49 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You opened a red on Friday and half is left. Where does it keep best until Sunday?",
+      "options": [
+        "On the kitchen counter",
+        "In the fridge, closed",
+        "Open, so it breathes",
+        "Next to the stove"
+      ],
+      "answer": 1,
+      "explanation": "Cold slows the oxygen and bacteria that flatten an open wine, so the fridge is best, even for reds."
+    },
+    {
       "type": "concept",
       "title": "Air is the enemy",
-      "body": "Once opened, wine meets oxygen. At first that can help, but over days it flattens fruit and turns the wine dull, nutty or vinegary. Bacteria can turn alcohol into acetic acid, the acid of vinegar. Cold slows all of this, so the fridge is the best place for any open bottle, red included.",
+      "body": "Once open, wine meets oxygen. Over days it flattens the fruit and turns the wine dull or vinegary. Cold slows that down, so any open bottle, red included, goes in the fridge, closed.",
       "highlight": "Oxygen flattens open wine"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "An open red should stay out of the fridge so it isn't too cold to drink later.",
+      "answer": false,
+      "explanation": "Keep it in the fridge and take it out half an hour before serving. The cold slows its decline."
     },
     {
       "type": "concept",
       "title": "How long each lasts",
-      "body": "Light whites and rosés usually stay pleasant for 2 to 3 days in the fridge with the cork back in. Reds, 3 to 5 days, because tannin protects them. Sparkling wine keeps its fizz for 1 to 3 days with a proper stopper. Fortified wines last longest: an opened tawny Port or Madeira can keep for weeks, Madeira for months.",
-      "highlight": "Fortified lasts longest once open"
+      "body": "In the fridge, closed: light whites and rosés last 2 to 3 days, reds 3 to 5, sparkling 1 to 3 with a proper stopper. Fortified wines last longest: an open Madeira keeps for months.",
+      "highlight": "Fortified lasts longest"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which opened wine is likely to keep longest?",
+      "type": "selectMultiple",
+      "prompt": "Which open bottles can still be good after a week?",
       "options": [
-        "A light rosé",
-        "A Prosecco",
-        "A Madeira",
-        "A Pinot Grigio"
+        "Madeira",
+        "Tawny Port",
+        "Prosecco",
+        "Light rosé"
       ],
-      "answer": 2,
-      "explanation": "Madeira has already been exposed to heat and oxygen in its making, and its high acidity and alcohol protect it. It can last months once opened."
-    },
-    {
-      "type": "tip",
-      "body": "Pour leftovers into a smaller bottle so there's less air above the wine. Less air, slower decline. The spoon in the neck of a sparkling bottle is a myth; a hinged stopper works."
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Leftover red wine keeps longer if stored in the ____.",
-      "options": [
-        "fridge",
-        "sun",
-        "cupboard above the oven",
-        "freezer door"
+      "answers": [
+        0,
+        1
       ],
-      "answer": "fridge",
-      "explanation": "Cold slows oxidation and bacteria. Take a red out half an hour before serving."
+      "explanation": "Fortified wines like Madeira and tawny Port resist air for weeks. Bubbles and light rosé fade in days."
     },
     {
       "type": "summary",
@@ -59,7 +64,7 @@
       "points": [
         "Oxygen slowly flattens an open wine",
         "Keep open bottles closed and in the fridge, reds included",
-        "Fortified wines last longest; light whites and sparkling the least"
+        "Fortified wines last longest; sparkling and light whites the least"
       ]
     }
   ]

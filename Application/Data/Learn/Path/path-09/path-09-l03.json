@@ -8,38 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe German Riesling's range",
-    "Compare Alsace, Austria and Australia",
-    "Explain why Riesling expresses place clearly"
+    "Describe German Riesling",
+    "Explain why Riesling shows its place",
+    "Compare Alsace, Austria and Australia"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A German Riesling with only 8% alcohol must be a weak or poor wine.",
+      "answer": false,
+      "explanation": "Mosel Rieslings are light on purpose: high acidity and a touch of sweetness make them vivid, and many are great."
+    },
+    {
       "type": "concept",
       "title": "Germany",
-      "body": "Riesling is Germany's great grape. In the cool Mosel, on steep slate slopes, it gives light wines, often 7.5 to 9% alcohol, with high acidity and some sweetness. In the Rheingau and Pfalz, warmer and broader, it gives fuller, more often dry wines. Labels may use Prädikat terms, like Kabinett or Spätlese, for ripeness at harvest.",
+      "body": "Riesling is Germany's great grape. On the Mosel's steep slate slopes it makes light wines, often 7.5 to 9% alcohol, with high acidity and some sweetness. In warmer Pfalz it is fuller and more often dry.",
       "highlight": "Mosel: light, often off-dry"
     },
     {
-      "type": "concept",
-      "title": "Why Riesling shows place",
-      "body": "Riesling is rarely oaked, rarely put through malolactic, and is almost never blended. With nothing to mask it, the vineyard speaks clearly: slate, granite and limestone sites give recognisably different wines. Its high acidity, often above 8 g/l, also keeps it fresh for decades, from dry to sweet.",
-      "highlight": "No oak, no blend: pure place"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Most German Riesling labelled Kabinett is fermented in new oak.",
-      "answer": false,
-      "explanation": "Not true. Riesling is almost always made without new oak, to keep its pure fruit and acidity. Kabinett refers to ripeness at harvest, not winemaking."
+      "type": "multipleChoice",
+      "prompt": "Why does Riesling show its vineyard so clearly?",
+      "options": [
+        "It is usually aged in new oak",
+        "It is rarely oaked or blended",
+        "It is always sweet",
+        "It is made only in Germany"
+      ],
+      "answer": 1,
+      "explanation": "Without oak or blending to mask it, the soil and climate of each site come through."
     },
     {
       "type": "concept",
       "title": "Alsace, Austria, Australia",
-      "body": "In Alsace, Riesling is mostly dry, fuller and riper, from a dry, sunny valley sheltered by the Vosges. Austria's Wachau and Kamptal make dry, powerful versions on steep terraces above the Danube. Australia's Clare and Eden Valleys give dry, lime-scented wines that develop toast and petrol notes with age.",
-      "highlight": "Alsace, Austria, Australia: mostly dry"
+      "body": "Alsace makes Riesling mostly dry and fuller. Austria's Wachau makes it dry and powerful on terraces above the Danube. Australia's Clare Valley makes dry, lime-scented wines that, with age, gain toast and a note called petrol.",
+      "highlight": "Elsewhere, mostly dry"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each region to its Riesling.",
+      "prompt": "Match each place to its Riesling.",
       "pairs": [
         {
           "left": "Mosel",
@@ -58,15 +64,15 @@
           "right": "Dry, lime, ages to toast"
         }
       ],
-      "explanation": "Each place gives a distinct style, from light and off-dry to powerful and dry."
+      "explanation": "Each place gives its own style, from light and off-dry to powerful and dry."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Germany's Mosel gives light, high-acid, often off-dry Riesling",
-        "Alsace, Austria and Australia make mostly dry Riesling",
-        "Riesling shows place clearly because it's rarely oaked or blended"
+        "The Mosel gives light, high-acid, often off-dry Riesling",
+        "Riesling shows its place because it is rarely oaked or blended",
+        "Alsace, Austria and Australia make mostly dry Riesling"
       ]
     }
   ]

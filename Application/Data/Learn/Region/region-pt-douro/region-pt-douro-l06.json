@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Dry wines are labelled Douro DOC; fortified wines Porto DOC. Port labels show the style: Ruby, Tawny, LBV, Vintage, Colheita, or an age like 20 Years Old. Quinta means estate. The IVDP, the Douro and Port institute, seals each bottle. Vinhas velhas means old vines.",
-      "highlight": "Douro DOC and Porto DOC"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Dry Douro reds suit roast kid, lamb, bacalhau with roasted potatoes, and game. Ruby and Vintage Port suit Stilton and dark chocolate. Tawny suits crème brûlée, nuts, caramel desserts and Portuguese pastries like pastéis de nata. White Port with tonic is Porto's aperitif. Serve tawny slightly cool.",
-      "highlight": "Stilton with Vintage; nuts with tawny"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which is Porto's classic aperitif?",
       "options": [
@@ -35,19 +23,19 @@
         "Ruby with soda"
       ],
       "answer": 0,
-      "explanation": "Porto tónico, white Port and tonic."
+      "explanation": "Porto tónico: white Port, tonic, ice and a slice of lemon."
     },
     {
       "type": "concept",
-      "title": "Serving Port",
-      "body": "Serve ruby and Vintage Port at about 16 degrees, tawnies at 10 to 14, white Port chilled. Decant Vintage Port and unfiltered LBV for sediment. Opened tawnies last weeks; Vintage Port is best within a day or two.",
-      "highlight": "Decant Vintage; tawnies keep"
+      "title": "Reading the label",
+      "body": "Dry wines say Douro; fortified wines say Porto. Port labels show the style: Ruby, Tawny, LBV, Vintage, Colheita or an age. Quinta means estate.",
+      "highlight": "Douro is dry; Porto is fortified"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which foods suit Vintage Port?",
       "options": [
-        "Stilton",
+        "Blue cheese",
         "Dark chocolate",
         "Walnuts",
         "Raw oysters"
@@ -60,11 +48,23 @@
       "explanation": "Oysters need a dry white."
     },
     {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Dry Douro reds suit lamb, roast kid and a Brazilian bacalhoada. Vintage Port suits blue cheese and chocolate. Tawny suits pastéis de nata, nuts and rabanada at Christmas. Decant Vintage Port; tawnies keep weeks once open.",
+      "highlight": "Blue cheese, chocolate, rabanada"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "An opened tawny Port keeps for weeks.",
+      "answer": true,
+      "explanation": "It has already aged with air in cask; Vintage Port is best within a day or two."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Douro DOC is dry; Porto DOC is fortified",
-        "Dry reds suit lamb; Vintage Port suits Stilton",
+        "Douro is dry; Porto is fortified",
+        "Dry reds suit lamb; Vintage Port suits blue cheese",
         "Decant Vintage Port; tawnies keep after opening"
       ]
     }

@@ -8,19 +8,19 @@
   "estimatedMinutes": 3,
   "isReview": true,
   "objectives": [
-    "Explain each step of traditional method production",
-    "Read sparkling wine labels",
-    "Compare the main sparkling regions"
+    "Explain each step of the traditional method",
+    "Read sparkling labels",
+    "Compare the main regions"
   ],
   "steps": [
     {
       "type": "ordering",
-      "prompt": "Put these stages of traditional method production in order.",
+      "prompt": "Put these stages of the traditional method in order.",
       "items": [
         "Pressing",
-        "Base wine blending",
+        "Blending the base wine",
         "Tirage",
-        "Lees ageing",
+        "Ageing on the lees",
         "Disgorgement",
         "Dosage"
       ],
@@ -30,7 +30,7 @@
       "type": "multipleChoice",
       "prompt": "What does autolysis give a sparkling wine?",
       "options": [
-        "Higher alcohol",
+        "More alcohol",
         "Bready, brioche notes and creaminess",
         "Deeper colour",
         "More sweetness"
@@ -44,38 +44,28 @@
       "pairs": [
         {
           "left": "Cuvée",
-          "right": "First pressing fraction"
+          "right": "First pressing"
         },
         {
           "left": "Taille",
-          "right": "Second pressing fraction"
+          "right": "Second pressing"
         },
         {
           "left": "Liqueur de tirage",
           "right": "Sugar and yeast"
         },
         {
-          "left": "Liqueur d'expédition",
-          "right": "Dosage"
+          "left": "Dosage",
+          "right": "Sugar after disgorgement"
         }
       ],
       "explanation": "Champagne has precise words for each step."
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which are Champagne's main areas?",
-      "options": [
-        "Montagne de Reims",
-        "Côte des Blancs",
-        "Vallée de la Marne",
-        "Penedès"
-      ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Penedès is in Spain."
+      "type": "trueFalse",
+      "prompt": "Extra Dry is drier than Brut.",
+      "answer": false,
+      "explanation": "Extra Dry has more sugar than Brut. The names are misleading."
     },
     {
       "type": "fillBlank",
@@ -93,10 +83,10 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Base wines are acidic and light; pressing fractions matter",
+        "Base wines are acidic and light; gentle pressing matters",
         "Tirage creates pressure; autolysis adds flavour",
         "Dosage sets sweetness; label codes reveal the maker",
-        "Champagne, Cava, crémant and others each have their rules"
+        "Champagne, Cava, crémant and Brazil each have their own style"
       ]
     }
   ]

@@ -42,8 +42,8 @@
           "right": "Granite cru"
         },
         {
-          "left": "1709",
-          "right": "Winter that brought Melon"
+          "left": "Nantes",
+          "right": "City near the vineyards"
         }
       ],
       "explanation": "Muscadet's story is maritime."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Muscadet is made from the Muscat grape.",
       "answer": false,
-      "explanation": "Not true. It's made from Melon de Bourgogne."
+      "explanation": "It's made from Melon de Bourgogne."
     },
     {
       "type": "selectMultiple",
@@ -87,7 +87,7 @@
       "title": "What you learned",
       "points": [
         "Melon makes Muscadet: light, crisp and saline",
-        "It came from Burgundy after the 1709 freeze",
+        "It came from Burgundy after a great freeze",
         "Sur lie ageing and crus communaux add depth",
         "It's the classic oyster wine"
       ]

@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You open a three-year-old Barolo and it feels harsh, drying your mouth. What does it need?",
+      "options": [
+        "Time",
+        "Ice",
+        "Sugar",
+        "A splash of water"
+      ],
+      "answer": 0,
+      "explanation": "Over the years its tannins soften."
+    },
+    {
       "type": "concept",
       "title": "Built to last",
-      "body": "Nebbiolo's very high tannin and acidity make young Barolo and Barbaresco firm, even harsh. Over years, tannins polymerise, linking into longer chains that feel softer. Acidity preserves freshness. Traditionally, Barolo needed 10 years or more before it was ready.",
+      "body": "Nebbiolo's very high tannin and acidity make young Barolo firm, even harsh. Over years, tannins link into longer chains that feel softer, a process called polymerisation, while acidity keeps the wine fresh. Traditionally, Barolo needed ten years or more.",
       "highlight": "Tannins soften with years"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A young Barolo benefits from several hours in a decanter.",
+      "answer": true,
+      "explanation": "Old Barolo needs only a short, gentle decant to leave the sediment behind."
     },
     {
       "type": "concept",
       "title": "How it changes",
-      "body": "Young Nebbiolo shows red cherry, rose and fresh herbs. With age, it fades to garnet and brick, and develops tar, leather, truffle, dried roses, tobacco and forest floor. The finest can last 30 to 50 years. Modern winemaking has made many approachable sooner, but the best still reward patience.",
+      "body": "Young Nebbiolo shows cherry, rose and fresh herbs. With age, it turns garnet and brick and develops tar, leather, truffle, dried roses, tobacco and forest floor. The finest last 30 to 50 years; modern winemaking makes many ready sooner.",
       "highlight": "Garnet, truffle, dried roses"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What happens to Nebbiolo's tannins over time?",
-      "options": [
-        "They polymerise and feel softer",
-        "They disappear completely",
-        "They become sweet",
-        "They turn white"
-      ],
-      "answer": 0,
-      "explanation": "Tannins bind into longer chains that feel smoother."
-    },
-    {
-      "type": "tip",
-      "body": "Decant young Barolo for several hours before serving. Old Barolo needs only a short, gentle decant to remove sediment."
     },
     {
       "type": "ordering",

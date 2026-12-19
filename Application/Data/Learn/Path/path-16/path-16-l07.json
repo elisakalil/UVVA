@@ -9,21 +9,39 @@
   "isReview": false,
   "objectives": [
     "Explain what organic viticulture means",
-    "Explain biodynamics and its practices",
-    "Compare sustainable certifications"
+    "Explain biodynamics",
+    "Compare sustainable programmes"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Organic",
-      "body": "Organic viticulture bans synthetic fertilisers, herbicides and most synthetic pesticides. Copper and sulphur are allowed, though copper is limited in the EU to 28 kg per hectare over 7 years. In the EU, organic wine also has lower sulphite limits: 100 mg/l for dry reds compared with 150 mg/l for conventional ones. Conversion takes three years.",
-      "highlight": "No synthetic chemicals; three-year conversion"
+      "type": "multipleChoice",
+      "prompt": "A label says organic. What does that guarantee in the vineyard?",
+      "options": [
+        "No synthetic fertilisers, herbicides or pesticides",
+        "No sulphites at all",
+        "Hand harvesting",
+        "Wild yeast"
+      ],
+      "answer": 0,
+      "explanation": "Organic farming bans synthetic chemicals but allows natural ones like copper and sulphur."
     },
     {
       "type": "concept",
-      "title": "Biodynamic",
-      "body": "Biodynamics, based on Rudolf Steiner's 1924 lectures, goes further. The farm is treated as a self-sustaining organism. Growers use preparations, such as cow manure buried in a horn over winter, in tiny doses, and time work by a lunar and astrological calendar. Certification is by Demeter or Biodyvin. Scientific evidence for the preparations is limited, but many top producers follow it.",
-      "highlight": "A farm as an organism, with preparations and a calendar"
+      "title": "Organic",
+      "body": "Organic viticulture bans synthetic fertilisers, herbicides and most synthetic pesticides. Copper and sulphur are allowed, copper within limits. In the EU, organic wine also has lower sulphite limits. Converting a vineyard takes three years.",
+      "highlight": "No synthetic chemicals"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Organic growers may use copper and sulphur sprays.",
+      "answer": true,
+      "explanation": "Both are natural and allowed, though copper is limited by law because it builds up in the soil."
+    },
+    {
+      "type": "concept",
+      "title": "Biodynamic and sustainable",
+      "body": "Biodynamics treats the farm as a living whole, using natural preparations and a lunar calendar; Demeter certifies it, though scientific evidence is limited. Sustainable programmes look at water, energy, biodiversity and workers.",
+      "highlight": "Biodynamic: whole farm. Sustainable: whole business."
     },
     {
       "type": "matchPairs",
@@ -39,7 +57,7 @@
         },
         {
           "left": "Sustainable",
-          "right": "Environment, society, economics"
+          "right": "Environment, people, economics"
         },
         {
           "left": "Demeter",
@@ -49,28 +67,10 @@
       "explanation": "Each approach has its own rules and certifiers."
     },
     {
-      "type": "concept",
-      "title": "Sustainable",
-      "body": "Sustainable programmes look at the whole business: water and energy use, biodiversity, workers' welfare and economic viability. They allow some synthetic inputs when justified. Examples include Sustainable Winegrowing New Zealand, the California Certified Sustainable Winegrowing programme and France's HVE, Haute Valeur Environnementale.",
-      "highlight": "Whole business, environment and people"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which of these is allowed in organic viticulture?",
-      "options": [
-        "Synthetic herbicides",
-        "Copper sprays, within limits",
-        "Synthetic nitrogen fertiliser",
-        "Systemic pesticides"
-      ],
-      "answer": 1,
-      "explanation": "Copper and sulphur are allowed in organic farming, with copper limited by law."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Organic bans synthetic chemicals and lowers sulphite limits",
+        "Organic bans synthetic chemicals but allows copper and sulphur",
         "Biodynamics adds preparations and a calendar, with limited scientific evidence",
         "Sustainable programmes cover environment, people and economics"
       ]

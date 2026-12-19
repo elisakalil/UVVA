@@ -9,13 +9,13 @@
   "isReview": true,
   "objectives": [
     "Recognise the main white grapes",
-    "Link each grape to its classic regions",
+    "Link each grape to its classic places",
     "Explain how place changes style"
   ],
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its classic region.",
+      "prompt": "Match each grape to its classic place.",
       "pairs": [
         {
           "left": "Chardonnay",
@@ -42,37 +42,37 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which compounds give Sauvignon Blanc passion fruit aromas?",
+      "prompt": "A Sauvignon Blanc bursting with passion fruit and cut grass. Where is it most likely from?",
       "options": [
-        "Pyrazines",
-        "Thiols",
-        "Terpenes",
-        "Tannins"
+        "Marlborough",
+        "Sancerre",
+        "Pessac-Léognan",
+        "Chablis"
       ],
-      "answer": 1,
-      "explanation": "Thiols give tropical notes; pyrazines give green ones."
+      "answer": 0,
+      "explanation": "Marlborough gives the most intense, tropical Sauvignon. Sancerre is more restrained."
     },
     {
       "type": "selectMultiple",
       "prompt": "Which grapes are usually made without oak?",
       "options": [
         "Riesling",
-        "Sauvignon Blanc from Marlborough",
+        "Marlborough Sauvignon Blanc",
         "Albariño",
-        "Côte de Beaune Chardonnay"
+        "Meursault Chardonnay"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Côte de Beaune Chardonnay is classically fermented and aged in oak."
+      "explanation": "Meursault Chardonnay is classically fermented and aged in oak; the others keep pure fruit."
     },
     {
       "type": "trueFalse",
       "prompt": "Sémillon's thin skins make it prone to noble rot.",
       "answer": true,
-      "explanation": "Yes. That's why it is the main grape of Sauternes."
+      "explanation": "Thin skins let the fungus in, which is why Sémillon is the main grape of Sauternes."
     },
     {
       "type": "fillBlank",
@@ -84,7 +84,7 @@
         "Meunier"
       ],
       "answer": "Gris",
-      "explanation": "Same grape, Pinot Gris, with the French name linked to the richer style."
+      "explanation": "It is the same grape: the French name is linked to the richer style."
     },
     {
       "type": "summary",
@@ -93,7 +93,7 @@
         "Chardonnay and Sauvignon Blanc change with climate and winemaking",
         "Riesling and Chenin make every style from dry to sweet",
         "Aromatic grapes like Gewürztraminer and Viognier need careful picking",
-        "Each grape has a benchmark region worth knowing"
+        "Each grape has a benchmark place worth knowing"
       ]
     }
   ]

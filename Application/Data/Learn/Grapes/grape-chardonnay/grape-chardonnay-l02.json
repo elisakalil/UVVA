@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A world grape",
-      "body": "Chardonnay's home is Burgundy and Champagne. It grows in almost every wine country: California, Australia, Chile, South Africa, New Zealand, Italy, Oregon, Argentina and England. It adapts to cool and warm climates and many soils, though limestone and chalk are prized.",
-      "highlight": "Burgundy, Champagne and the world"
-    },
-    {
-      "type": "concept",
-      "title": "Climate and style",
-      "body": "Cool climates, like Chablis, Tasmania or Sonoma Coast, give lean, citrus Chardonnay with high acidity. Moderate climates, like the Côte de Beaune or Margaret River, give stone fruit and balance. Warm climates, like inland California or Australia's Riverland, give tropical fruit and lower acidity.",
-      "highlight": "Cool: citrus. Warm: tropical."
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each climate to its Chardonnay.",
+      "prompt": "Chardonnay changes with the weather. Match each climate to its style.",
       "pairs": [
         {
           "left": "Cool",
@@ -50,27 +38,39 @@
     },
     {
       "type": "concept",
-      "title": "Backlash and revival",
-      "body": "In the 1990s, heavily oaked, buttery Chardonnays became so common that some drinkers turned away, a trend called ABC, Anything But Chardonnay. Since the 2000s, producers have picked earlier, used less new oak and blocked malolactic more often, giving fresher, more elegant wines.",
-      "highlight": "ABC, then a leaner style"
+      "title": "A world grape",
+      "body": "Chardonnay's home is Burgundy and Champagne, but it grows almost everywhere: California, Australia, Chile, South Africa, New Zealand, Italy and Brazil's Serra Gaúcha. Cool places like Chablis or Tasmania give citrus; warm places, tropical fruit.",
+      "highlight": "Burgundy, Champagne and the world"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What did ABC stand for in the 1990s?",
+      "prompt": "In the 1990s, some drinkers rejected heavily oaked Chardonnay. What was the trend called?",
       "options": [
-        "Anything But Chardonnay",
+        "ABC, Anything But Chardonnay",
         "Always Buy Chardonnay",
         "Australian Barrel Chardonnay",
         "A Bottle of Chablis"
       ],
       "answer": 0,
-      "explanation": "A backlash against heavily oaked Chardonnay."
+      "explanation": "A backlash against buttery, oaky wines."
+    },
+    {
+      "type": "concept",
+      "title": "Backlash and revival",
+      "body": "In the 1990s, oaky, buttery Chardonnay became so common that some drinkers turned away. Since the 2000s, producers pick earlier, use less new oak and often skip the buttery malolactic step, giving fresher, more elegant wines.",
+      "highlight": "ABC, then a leaner style"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Many Chardonnays today are leaner, with less new oak, than in the 1990s.",
+      "answer": true,
+      "explanation": "Producers answered the ABC backlash."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Chardonnay grows almost everywhere, from Burgundy to Chile",
+        "Chardonnay grows almost everywhere, from Burgundy to Brazil",
         "Climate shifts it from citrus to tropical",
         "After the ABC backlash, many styles became leaner"
       ]

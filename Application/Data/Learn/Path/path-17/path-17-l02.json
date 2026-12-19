@@ -8,21 +8,39 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Compare ambient and inoculated fermentations",
-    "Explain the risks of stuck fermentation",
-    "Explain how yeast affects aroma"
+    "Explain how yeast creates aroma",
+    "Compare wild and selected yeast",
+    "Explain stuck fermentations"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Ambient or inoculated",
-      "body": "Ambient, or wild, fermentations start with yeasts from the vineyard and winery. Several species work at first; Saccharomyces cerevisiae takes over as alcohol rises. The result can be more complex, but slower and less predictable. Inoculated fermentations use a selected strain, giving speed, reliability and sometimes specific aromas.",
-      "highlight": "Wild: complexity. Selected: control."
+      "type": "trueFalse",
+      "prompt": "A young white smelling of banana and pear drops had banana in the recipe.",
+      "answer": false,
+      "explanation": "Yeast creates fruity compounds called esters, especially in cool fermentations. No fruit is added."
     },
     {
       "type": "concept",
-      "title": "Stuck fermentations",
-      "body": "A fermentation sticks when yeast stops before the sugar is gone. Causes include high sugar and alcohol, too high or too low temperatures, and low yeast nutrients, especially nitrogen. A stuck wine is open to spoilage. Winemakers add nutrients, control temperature and, if needed, restart with a strong yeast strain.",
+      "title": "Yeast makes aroma",
+      "body": "Yeast does more than make alcohol. It creates esters, which smell of banana, pear drops and fruit, especially in cool fermentations, and releases aromas locked in the grape, like the passion fruit of Sauvignon Blanc.",
+      "highlight": "Yeast creates and releases aroma"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "The fruity compounds yeast creates, smelling of banana and pear drops, are called ____.",
+      "options": [
+        "esters",
+        "tannins",
+        "sulphites",
+        "lees"
+      ],
+      "answer": "esters",
+      "explanation": "Esters are common in young, cool-fermented whites and rosés."
+    },
+    {
+      "type": "concept",
+      "title": "Wild, selected and stuck",
+      "body": "Wild yeasts from the vineyard can add complexity but are less predictable; selected yeasts give control. A fermentation sticks when yeast stops before the sugar is gone, from stress: too much sugar, extreme heat or lack of nitrogen.",
       "highlight": "Heat, sugar and hunger stop yeast"
     },
     {
@@ -31,41 +49,23 @@
       "options": [
         "Very high sugar",
         "Lack of yeast nutrients",
-        "Temperatures over 35 degrees",
-        "Too much acidity in the cellar air"
+        "Temperatures over 35 °C",
+        "A sunny cellar window"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "High sugar and alcohol, nutrient shortage and extreme temperatures stress yeast."
-    },
-    {
-      "type": "concept",
-      "title": "Yeast and aroma",
-      "body": "Yeast does more than make alcohol. It releases aromatic compounds from the grape, like the thiols of Sauvignon Blanc, and creates esters, which smell of banana, pear drop and fruit, especially in cool fermentations. Some yeasts produce more glycerol, adding a smoother texture.",
-      "highlight": "Yeast creates and releases aroma"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which aroma is typical of esters from a cool fermentation?",
-      "options": [
-        "Leather",
-        "Pear drop and banana",
-        "Vanilla",
-        "Mushroom"
-      ],
-      "answer": 1,
-      "explanation": "Esters smell of fruit drops and banana, and are common in young, cool-fermented whites and rosés."
+      "explanation": "High sugar, nutrient shortage and extreme temperatures stress the yeast."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Ambient yeast adds complexity; selected yeast adds control",
-        "Stuck fermentations come from stress, often heat, sugar or lack of nitrogen",
-        "Yeast creates esters and releases grape aromas"
+        "Yeast creates esters and releases grape aromas",
+        "Wild yeast adds complexity; selected yeast adds control",
+        "Stuck fermentations come from stress: heat, sugar or lack of nitrogen"
       ]
     }
   ]

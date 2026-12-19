@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Cabernet Sauvignon is the most planted grape, giving ripe blackcurrant with firm structure and fresh acidity. Merlot, an early success, gives plush, structured wines. Syrah thrives, especially in Walla Walla and Yakima. Cabernet Franc, Malbec and Grenache also grow. Bordeaux-style blends are common.",
-      "highlight": "Cabernet, Merlot, Syrah"
+      "type": "trueFalse",
+      "prompt": "Washington is one of the world's big Riesling producers.",
+      "answer": true,
+      "explanation": "Chateau Ste. Michelle is among the largest Riesling makers anywhere."
     },
     {
       "type": "concept",
-      "title": "Whites and style",
-      "body": "Chardonnay is the most planted white; Riesling is a speciality, from dry to sweet, made in large volume by Chateau Ste. Michelle, one of the world's largest Riesling producers. The common thread: long, sunny days give ripe fruit; cool nights keep acidity. Washington wines are often described as between Napa ripeness and Bordeaux freshness.",
-      "highlight": "Ripe fruit, fresh acidity"
+      "title": "Reds",
+      "body": "Cabernet Sauvignon is the most planted grape, ripe but fresh. Merlot gives plush, structured wines. Syrah thrives, especially in Walla Walla. Bordeaux-style blends are common.",
+      "highlight": "Cabernet, Merlot, Syrah"
     },
     {
       "type": "matchPairs",
@@ -35,22 +35,24 @@
         },
         {
           "left": "Merlot",
-          "right": "Early success, plush"
+          "right": "Plush, structured"
         },
         {
           "left": "Syrah",
-          "right": "Walla Walla, Yakima"
+          "right": "Walla Walla speciality"
         },
         {
           "left": "Riesling",
-          "right": "Large-volume speciality"
+          "right": "Big white speciality"
         }
       ],
       "explanation": "Washington grows both reds and whites."
     },
     {
-      "type": "tip",
-      "body": "Washington Merlot is often more structured than California's, with fresh acidity and firm tannins, a good place to rediscover the grape."
+      "type": "concept",
+      "title": "The shared style",
+      "body": "Long, sunny days give ripe fruit; cool desert nights keep acidity. Washington wines are often described as between Napa's ripeness and Bordeaux's freshness.",
+      "highlight": "Ripe fruit, fresh acidity"
     },
     {
       "type": "multipleChoice",

@@ -14,45 +14,64 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Everyday food",
-      "body": "Montepulciano d'Abruzzo is a classic pizza and pasta wine: its soft tannins and dark fruit suit tomato sauce, sausages and grilled meat. In Abruzzo, it goes with arrosticini, lamb skewers. Cerasuolo suits fish soups, charcuterie and summer food.",
-      "highlight": "Pizza, pasta, lamb skewers"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees; Cerasuolo chilled at 10 to 12. Simple Montepulciano is best within three years. Colline Teramane and Conero Riserva age 10 to 15 years; some traditional producers' wines last decades.",
-      "highlight": "Simple wines young; the best for decades"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which dish is a classic Abruzzo partner for Montepulciano?",
+      "prompt": "Pizza night at home and you want an affordable Italian red. Which fits best?",
       "options": [
-        "Arrosticini lamb skewers",
-        "Sushi",
-        "Lemon tart",
-        "Oysters"
+        "Montepulciano d'Abruzzo",
+        "An old Barolo",
+        "A sweet Recioto",
+        "A Brunello Riserva"
       ],
       "answer": 0,
-      "explanation": "Grilled lamb skewers are Abruzzo's traditional match."
+      "explanation": "Soft tannin and dark fruit suit tomato and cheese, at a friendly price."
     },
     {
-      "type": "tip",
-      "body": "An everyday Montepulciano d'Abruzzo is one of Italy's best-value reds for pizza night."
+      "type": "concept",
+      "title": "Everyday food",
+      "body": "Montepulciano d'Abruzzo is a classic for pizza, pasta, sausages and grilled meat. In Abruzzo it goes with arrosticini, lamb skewers grilled over coals, cousins of our churrasco espetinho. Cerasuolo suits fish stews, charcuterie and summer food.",
+      "highlight": "Pizza, pasta, lamb skewers"
     },
     {
       "type": "trueFalse",
       "prompt": "Cerasuolo d'Abruzzo is best served chilled.",
       "answer": true,
-      "explanation": "Yes. As a rosé, it's served at 10 to 12 degrees."
+      "explanation": "At 10 to 12 °C, like a rosé."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve the reds at 16 to 18 °C and Cerasuolo at 10 to 12 °C. Simple Montepulciano is best within three years. Colline Teramane and Conero Riserva age 10 to 15 years; some traditional producers' wines last decades.",
+      "highlight": "Simple ones young, the best for decades"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each wine to a pairing.",
+      "pairs": [
+        {
+          "left": "Montepulciano d'Abruzzo",
+          "right": "Pizza night"
+        },
+        {
+          "left": "Cerasuolo d'Abruzzo",
+          "right": "Fish stew"
+        },
+        {
+          "left": "Colline Teramane",
+          "right": "Braised lamb"
+        },
+        {
+          "left": "Arrosticini",
+          "right": "Abruzzo lamb skewers"
+        }
+      ],
+      "explanation": "Montepulciano has a wine for each moment."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Montepulciano suits pizza, pasta and grilled lamb",
-        "Serve reds at 16 to 18 degrees and Cerasuolo chilled",
+        "Serve the reds at 16 to 18 °C and Cerasuolo chilled",
         "Top wines age 10 to 15 years or more"
       ]
     }

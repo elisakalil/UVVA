@@ -14,38 +14,48 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Nebbiolo",
-      "body": "Nebbiolo, from Piedmont, is pale in colour but very high in tannin and acidity, with aromas of rose, tar, cherry and dried herbs. It ripens very late, often in October, in the fog, or nebbia, that may give it its name. Barolo and Barbaresco are its great wines, and both need long ageing to soften.",
-      "highlight": "Pale colour, huge tannin, rose and tar"
-    },
-    {
-      "type": "concept",
-      "title": "Malbec",
-      "body": "Malbec comes from south-west France, where Cahors makes dark, tannic wines once called black wine. In Argentina's Mendoza, at 800 to 1,500 m, it found new life. Strong sun and cool nights give deep purple colour, ripe plum and violet, and softer tannins. Argentina now grows more Malbec than anywhere else in the world.",
-      "highlight": "Malbec: Cahors and Mendoza"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is a Barolo pale in colour yet very tannic?",
+      "prompt": "A Barolo is pale in the glass, yet grips your mouth with tannin. How?",
       "options": [
         "It's made like a rosé",
-        "Nebbiolo has few colour pigments but lots of tannin",
+        "Nebbiolo has little colour but lots of tannin",
         "It's aged in white wine barrels",
         "It's blended with white grapes"
       ],
       "answer": 1,
-      "explanation": "Nebbiolo's skins are low in stable colour pigments yet rich in tannin. Colour isn't a good guide to its power."
+      "explanation": "Nebbiolo's skins hold few colour pigments but plenty of tannin, so colour doesn't show its power."
     },
     {
       "type": "concept",
-      "title": "Altitude in Mendoza",
-      "body": "Every 100 m of altitude cools the air by about 0.6 degrees. In high vineyards like Valle de Uco, at up to 1,500 m, nights are cool, so grapes keep acidity. The intense ultraviolet light thickens skins, adding colour and tannin. That's why Mendoza Malbec is ripe and dark yet fresh.",
-      "highlight": "High altitude: cool nights, intense light"
+      "title": "Nebbiolo",
+      "body": "Nebbiolo, from Piedmont, is pale but very high in tannin and acidity, with aromas of rose, tar and cherry. It ripens late, in the autumn fog, or nebbia. Barolo and Barbaresco are its great wines, and both need years to soften.",
+      "highlight": "Pale colour, huge tannin, rose and tar"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What do you expect from a Barolo?",
+      "options": [
+        "High tannin",
+        "High acidity",
+        "Aromas of rose and tar",
+        "Deep, opaque colour"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Barolo is tannic, acidic and perfumed, but pale. Opaque colour points to grapes like Malbec."
+    },
+    {
+      "type": "concept",
+      "title": "Malbec and altitude",
+      "body": "Malbec comes from Cahors, in France, but found fame in Mendoza, at 800 to 1,500 m. Strong sun and cool nights give deep purple colour, plum, violet and soft tannin, a classic match for churrasco.",
+      "highlight": "Altitude: colour and freshness"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its key region.",
+      "prompt": "Match each place to its grape.",
       "pairs": [
         {
           "left": "Barolo",
@@ -64,7 +74,7 @@
           "right": "High-altitude Malbec"
         }
       ],
-      "explanation": "Nebbiolo stays at home in Piedmont; Malbec has an Old World home in Cahors and a New World one in Mendoza."
+      "explanation": "Nebbiolo stays in Piedmont; Malbec has an old home in Cahors and a new one in Mendoza."
     },
     {
       "type": "summary",

@@ -43,7 +43,7 @@
         },
         {
           "left": "Feinherb",
-          "right": "Unofficial off-dry"
+          "right": "Off-dry"
         }
       ],
       "explanation": "Riesling's labels have their own vocabulary."
@@ -62,9 +62,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "A Spätlese is always sweet.",
-      "answer": false,
-      "explanation": "Not true. Spätlese measures ripeness; it can be dry."
+      "prompt": "Grosses Gewächs, GG, means a dry wine from a top VDP vineyard.",
+      "answer": true,
+      "explanation": "The VDP's best dry wines."
     },
     {
       "type": "selectMultiple",

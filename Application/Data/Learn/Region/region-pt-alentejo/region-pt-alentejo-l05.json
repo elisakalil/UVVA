@@ -26,8 +26,8 @@
           "right": "Black pork"
         },
         {
-          "left": "Alqueva",
-          "right": "Large reservoir"
+          "left": "Garrafeira",
+          "right": "Longer ageing"
         },
         {
           "left": "Antão Vaz",
@@ -38,7 +38,7 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which grape is the Alentejo's red-fleshed teinturier?",
+      "prompt": "Which is the Alentejo's red-fleshed grape?",
       "options": [
         "Alicante Bouschet",
         "Aragonez",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "The Alentejo has a cool, wet climate.",
       "answer": false,
-      "explanation": "Not true. It's hot and dry."
+      "explanation": "It's hot and dry."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Talhas are traditionally opened around St ____'s Day.",
+      "prompt": "Talhas are traditionally opened on St ____'s Day.",
       "options": [
         "Martin",
         "George",

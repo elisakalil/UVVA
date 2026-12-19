@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Five key reds",
-      "body": "The Douro allows over 100 grapes, but five are recommended for quality. Touriga Nacional: floral, dark, structured. Touriga Franca, the most planted: perfumed, elegant. Tinta Roriz, Tempranillo: red fruit and body. Tinta Barroca: soft, sweet fruit, early ripening. Tinto Cão: acidity and finesse, low yields.",
-      "highlight": "Five recommended reds"
+      "type": "multipleChoice",
+      "prompt": "Which is the Douro's most planted grape?",
+      "options": [
+        "Touriga Franca",
+        "Touriga Nacional",
+        "Tinto Cão",
+        "Cabernet Sauvignon"
+      ],
+      "answer": 0,
+      "explanation": "Touriga Franca covers the most ground; Touriga Nacional is the most famous."
     },
     {
       "type": "concept",
-      "title": "Field blends",
-      "body": "Many old Douro vineyards are field blends, vinhas velhas, with dozens of grapes planted together, often over 80 years old. They're picked and fermented together, giving complexity. Whites, from Rabigato, Viosinho, Gouveio and Códega do Larinho, grow at higher, cooler sites and make dry whites and white Port.",
-      "highlight": "Old field blends, vinhas velhas"
+      "title": "Five key reds",
+      "body": "The Douro allows over 100 grapes, but five lead. Touriga Nacional is floral and structured; Touriga Franca, perfumed; Tinta Roriz, which is Tempranillo, gives body; Tinta Barroca, soft fruit; Tinto Cão, acidity.",
+      "highlight": "Five leading reds"
     },
     {
       "type": "matchPairs",
@@ -49,26 +55,22 @@
       "explanation": "Douro blends draw on many natives."
     },
     {
-      "type": "tip",
-      "body": "Vinhas velhas, old vines, on a Douro label often means a field blend of many grapes, a living record of how the region was planted."
+      "type": "concept",
+      "title": "Field blends",
+      "body": "Many old Douro vineyards are field blends: dozens of grapes planted together, picked and fermented together. On a label, vinhas velhas, old vines, often means one of these.",
+      "highlight": "Vinhas velhas"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which is the Douro's most planted grape?",
-      "options": [
-        "Touriga Franca",
-        "Touriga Nacional",
-        "Tinto Cão",
-        "Cabernet Sauvignon"
-      ],
-      "answer": 0,
-      "explanation": "Touriga Franca covers the most area."
+      "type": "trueFalse",
+      "prompt": "In a field blend, each grape is picked and fermented separately.",
+      "answer": false,
+      "explanation": "They're picked and fermented together, which gives complexity."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Five recommended reds lead, from Touriga Nacional to Tinto Cão",
+        "Five reds lead, from Touriga Nacional to Tinto Cão",
         "Touriga Franca is the most planted",
         "Old field blends give complexity"
       ]

@@ -43,16 +43,16 @@
         "Pyrazines",
         "Thiols",
         "Terpenes",
-        "TDN"
+        "Tannins"
       ],
       "answer": 0,
-      "explanation": "Methoxypyrazines, highest in cool, shaded sites."
+      "explanation": "Highest in cool, shaded sites."
     },
     {
       "type": "trueFalse",
       "prompt": "Sauvignon Blanc is a parent of Cabernet Sauvignon.",
       "answer": true,
-      "explanation": "Yes, with Cabernet Franc."
+      "explanation": "With Cabernet Franc."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Cloudy Bay's 1985 vintage made ____ Sauvignon Blanc famous.",
+      "prompt": "Cloudy Bay made ____ Sauvignon Blanc famous.",
       "options": [
         "Marlborough",
         "Sancerre",
@@ -80,7 +80,7 @@
         "Chilean"
       ],
       "answer": "Marlborough",
-      "explanation": "Marlborough."
+      "explanation": "New Zealand's South Island."
     },
     {
       "type": "summary",

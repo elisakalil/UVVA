@@ -8,59 +8,68 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe light, medium and full-bodied reds",
     "Explain where colour and tannin come from",
+    "Describe light, medium and full-bodied reds",
     "Match a red style to its grape and climate"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Three weights of red",
-      "body": "Light reds, like Beaujolais or many Pinot Noirs, are pale, juicy and low in tannin. Medium reds, like Chianti or a Merlot from Bordeaux, have more grip and flavour. Full reds, like Barossa Shiraz or Napa Cabernet, are deep in colour, high in tannin and often high in alcohol.",
-      "highlight": "Light, medium, full"
+      "type": "multipleChoice",
+      "prompt": "Peel a black grape in your mind: the flesh inside is pale. So where does red wine get its colour?",
+      "options": [
+        "From the flesh",
+        "From the skins",
+        "From the barrel",
+        "From added colouring"
+      ],
+      "answer": 1,
+      "explanation": "The colour lives in the skins. Red wine ferments with them for days or weeks, and that draws the colour out."
     },
     {
       "type": "concept",
       "title": "Skins make the red",
-      "body": "The pulp of almost every black grape is pale. Red wine gets its colour by fermenting the juice with the skins for days or weeks. The longer and warmer this contact, the more colour, tannin and flavour come out. Red fermentations run warmer than white, often 25 to 30 degrees Celsius, to help that extraction.",
-      "highlight": "Colour and tannin come from the skins"
+      "body": "Red wine ferments with the skins for days or weeks, and they give it colour and tannin. Thick, dark skins, like Cabernet Sauvignon or Syrah, give more than thin ones, like Pinot Noir or Gamay.",
+      "highlight": "Thicker skin, deeper red"
     },
     {
       "type": "fillBlank",
-      "prompt": "Red wine takes its colour from the grape ____.",
+      "prompt": "Pinot Noir has thin skins, so it usually makes a ____ red.",
       "options": [
-        "skins",
-        "pulp",
-        "seeds",
-        "stems"
+        "pale",
+        "deep",
+        "sweet",
+        "fortified"
       ],
-      "answer": "skins",
-      "explanation": "The colour is in the skins. The pulp of nearly all black grapes is pale, which is why a gentle press can make white juice from black grapes."
+      "answer": "pale",
+      "explanation": "Thin skins give less colour and tannin, so Pinot Noir is usually pale and silky."
     },
     {
       "type": "concept",
-      "title": "Thick skins, big reds",
-      "body": "Grapes with thick, dark skins, such as Cabernet Sauvignon or Syrah, give more colour and tannin than thin-skinned ones like Pinot Noir or Gamay. Warm climates add ripeness and alcohol. So a thick-skinned grape from a hot place usually makes the fullest red.",
-      "highlight": "Thick skin plus heat gives the fullest reds"
+      "title": "Light, medium, full",
+      "body": "Light reds, like Beaujolais, are pale and juicy. Medium reds, like Chianti, have more grip. Full reds, like Barossa Shiraz, are deep, tannic and strong. Thick skins plus a warm climate give the fullest.",
+      "highlight": "Thick skin plus heat: the fullest reds"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which wine is most likely to be light-bodied?",
+      "type": "selectMultiple",
+      "prompt": "You are grilling a big steak and want a full-bodied red. What points that way?",
       "options": [
-        "A Barossa Shiraz",
-        "A Napa Cabernet Sauvignon",
-        "A Beaujolais from Gamay",
-        "A Port"
+        "Thick-skinned grapes",
+        "A warm climate",
+        "Very thin skins",
+        "A cool, rainy year"
       ],
-      "answer": 2,
-      "explanation": "Gamay is thin-skinned and Beaujolais comes from a moderate climate, so the wine is pale and light. Shiraz and Cabernet from warm places are full-bodied."
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Thick skins give colour and tannin, and warmth adds ripeness and alcohol. Thin skins and cool years make lighter reds."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Reds range from light and juicy to full and tannic",
         "Colour and tannin come from fermenting with the skins",
+        "Reds range from light and juicy to full and tannic",
         "Thick skins and warm climates make the fullest reds"
       ]
     }

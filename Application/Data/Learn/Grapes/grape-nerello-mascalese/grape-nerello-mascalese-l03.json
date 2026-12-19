@@ -14,53 +14,56 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Many old vines on Etna still grow on their own roots, never grafted. Why?",
+      "options": [
+        "Phylloxera struggles in volcanic sand",
+        "Grafting is banned",
+        "The vines are white",
+        "It never rains there"
+      ],
+      "answer": 0,
+      "explanation": "Phylloxera, a root pest, destroyed most of Europe's ungrafted vines, but not on Etna's sand."
+    },
+    {
       "type": "concept",
       "title": "Volcanic soils",
-      "body": "Etna's soils are made of volcanic sand, ash and lava, of different ages. They're poor, well-drained and rich in minerals. Each lava flow created different soils, so neighbouring vineyards can taste different. Phylloxera struggles in volcanic sand, so many old vines are ungrafted, trained as alberello, bush vines, on terraces.",
+      "body": "Etna's soils are volcanic sand, ash and lava of different ages: poor, well-drained and rich in minerals. Each lava flow made a different soil. Phylloxera, a root pest, struggles in this sand, so many old bush vines on terraces still grow ungrafted.",
       "highlight": "Lava flows, ungrafted vines"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Neighbouring Etna vineyards can taste different because of different lava flows.",
+      "answer": true,
+      "explanation": "Each flow left its own soil."
     },
     {
       "type": "concept",
       "title": "Contrade",
-      "body": "Etna's vineyards are divided into contrade, local districts, often defined by lava flows. In 2011, Etna DOC recognised 133 contrade, which can appear on labels, like Burgundy's crus. Producers like Frank Cornelissen, Andrea Franchetti of Passopisciaro and Marc de Grazia drove Etna's revival from the early 2000s.",
+      "body": "Etna's vineyards are divided into 133 contrade, local districts often shaped by lava flows. Their names can appear on labels, like Burgundy's crus. Producers like Frank Cornelissen, Andrea Franchetti and Marc de Grazia drove Etna's revival from the early 2000s.",
       "highlight": "133 contrade on labels"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Why are many Etna vines ungrafted?",
+      "prompt": "What can you find on Etna?",
       "options": [
-        "Phylloxera struggles in volcanic sand",
-        "Grafting is banned",
-        "The vines are very old",
-        "The vines are white"
+        "Ungrafted old vines",
+        "Bush vines on terraces",
+        "Contrada names on labels",
+        "Chalk cliffs by the sea"
       ],
       "answers": [
         0,
+        1,
         2
       ],
-      "explanation": "Sandy volcanic soils protect against phylloxera, so many old vines survive on their own roots."
-    },
-    {
-      "type": "tip",
-      "body": "Look for a contrada name on an Etna label, such as Rampante or Feudo di Mezzo. Like a Burgundy cru, it tells you exactly where the grapes grew."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What are contrade on Etna?",
-      "options": [
-        "Local vineyard districts",
-        "A grape",
-        "A barrel",
-        "A fortified wine"
-      ],
-      "answer": 0,
-      "explanation": "Contrade are local districts, often defined by lava flows."
+      "explanation": "Etna's soils are volcanic, not chalk."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Etna's volcanic soils vary with each lava flow",
+        "Etna's volcanic soils change with each lava flow",
         "Many old vines are ungrafted bush vines on terraces",
         "133 contrade can appear on labels"
       ]

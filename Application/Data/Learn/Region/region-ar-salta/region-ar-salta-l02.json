@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A white that smells of roses and peach must be sweet.",
+      "answer": false,
+      "explanation": "Torrontés smells sweet, but most is dry. That contrast is part of its charm."
+    },
+    {
       "type": "concept",
       "title": "Torrontés",
-      "body": "Torrontés Riojano, a cross of Muscat of Alexandria and Criolla Chica, is Argentina's own white grape and Salta's signature. In Cafayate, it gives intensely floral, aromatic wines with rose, jasmine, orange blossom and peach, yet usually dry, with fresh acidity. Altitude helps it keep acidity and avoid bitterness.",
+      "body": "Torrontés is Argentina's own white grape, born from a cross with Muscat, and Salta's signature. In Cafayate it smells of rose, jasmine, orange blossom and peach, yet is usually dry, with fresh acidity.",
       "highlight": "Floral, aromatic, dry"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why are Salta's reds so deeply coloured?",
+      "options": [
+        "Intense sunlight thickens the skins",
+        "Colour is added",
+        "Long oak ageing",
+        "Cloudy weather"
+      ],
+      "answer": 0,
+      "explanation": "Grapes protect themselves from the strong sun with thicker, darker skins."
     },
     {
       "type": "concept",
       "title": "Reds",
-      "body": "Malbec and Cabernet Sauvignon thrive too. Intense UV light thickens skins, giving very deep colour, firm tannins and concentrated dark fruit, often with spice and herbs. Tannat also does well. Salta's reds are bold and intense, quite different from Mendoza's.",
+      "body": "Malbec, Cabernet Sauvignon and Tannat give very dark wines with concentrated fruit, firm tannins and notes of spice and herbs. They're bolder and more intense than Mendoza's.",
       "highlight": "Dark, intense, firm reds"
     },
     {
@@ -35,34 +53,18 @@
         },
         {
           "left": "Cafayate",
-          "right": "Wine centre"
+          "right": "Wine town"
         },
         {
           "left": "Colomé",
           "right": "Very high vineyards"
         },
         {
-          "left": "UV light",
-          "right": "Thickens skins"
+          "left": "Sunlight",
+          "right": "Thickens the skins"
         }
       ],
       "explanation": "Salta's grapes are shaped by altitude."
-    },
-    {
-      "type": "tip",
-      "body": "Torrontés smells sweet, but taste it: most are dry. That contrast is part of its charm."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why are Salta's reds so deeply coloured?",
-      "options": [
-        "Intense UV light thickens skins",
-        "Colour is added",
-        "Long oak ageing",
-        "Cool, cloudy weather"
-      ],
-      "answer": 0,
-      "explanation": "Grapes protect themselves with thicker, darker skins."
     },
     {
       "type": "summary",
@@ -70,7 +72,7 @@
       "points": [
         "Torrontés is Salta's floral, dry signature white",
         "Malbec and Cabernet give dark, intense reds",
-        "Altitude and UV light shape both"
+        "Altitude and strong sun shape both"
       ]
     }
   ]

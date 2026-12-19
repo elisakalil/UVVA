@@ -46,13 +46,13 @@
         "It has no sugar"
       ],
       "answer": 0,
-      "explanation": "Green and raisined berries can sit on the same bunch."
+      "explanation": "Green and raisined berries can share a bunch."
     },
     {
       "type": "trueFalse",
       "prompt": "DNA showed Zinfandel and Primitivo are the same grape.",
       "answer": true,
-      "explanation": "Yes, in 1994."
+      "explanation": "Both names are now accepted."
     },
     {
       "type": "selectMultiple",
@@ -61,26 +61,26 @@
         "Field blends",
         "Head-trained vines",
         "Low yields",
-        "Machine-trellised young vines"
+        "Young machine-trellised vines"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Old vineyards are head-trained, not modern trellises."
+      "explanation": "Old vineyards are head-trained."
     },
     {
       "type": "fillBlank",
-      "prompt": "White Zinfandel was born from a stuck fermentation in ____.",
+      "prompt": "White Zinfandel was born from a ____ fermentation.",
       "options": [
-        "1975",
-        "1855",
-        "2001",
-        "1920"
+        "stuck",
+        "double",
+        "frozen",
+        "sparkling"
       ],
-      "answer": "1975",
-      "explanation": "At Sutter Home, in 1975."
+      "answer": "stuck",
+      "explanation": "The yeast stopped and left sugar in the wine."
     },
     {
       "type": "summary",

@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "After ten years, Hunter Sémillon tastes toasty, yet it never touches oak.",
+      "answer": true,
+      "explanation": "The toast and honey come entirely from bottle age."
+    },
+    {
       "type": "concept",
       "title": "Sémillon",
-      "body": "Hunter Sémillon is picked early, at about 10 to 11% alcohol, to avoid harvest rain and keep acidity. It's fermented cool in steel, without oak or malolactic, and bottled early. Young, it's pale, lean and lemony, with grass and high acidity. With 5 to 10 years in bottle, it transforms, gaining toast, honey, lanolin and lemon curd, as if oaked.",
-      "highlight": "Picked early, unoaked, transforms with age"
+      "body": "Hunter Sémillon is picked early, at about 10 to 11% alcohol, and made in steel. Young, it's pale, lean and lemony. After five to ten years, it gains toast, honey and lemon curd.",
+      "highlight": "Picked early, transforms with age"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why is Hunter Sémillon picked so early?",
+      "options": [
+        "To avoid harvest rain and keep acidity",
+        "To make it sweet",
+        "To add oak flavour",
+        "To raise alcohol"
+      ],
+      "answer": 0,
+      "explanation": "Early picking avoids rot and keeps it fresh."
     },
     {
       "type": "concept",
       "title": "Shiraz",
-      "body": "Hunter Shiraz is medium-bodied, unlike the Barossa's, with red fruit, earth and a savoury, leathery character, sometimes called sweaty saddle in older wines. It's lower in alcohol, around 13 to 13.5%, and ages well. Chardonnay is also grown. Tyrrell's Vat 1 Sémillon and Vat 9 Shiraz are famous examples.",
+      "body": "Hunter Shiraz is medium-bodied, unlike the Barossa's, with red fruit, earth and leather, around 13% alcohol. It ages well. Tyrrell's Vat 1 Sémillon and Vat 9 Shiraz are famous.",
       "highlight": "Medium-bodied, earthy Shiraz"
     },
     {
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "The Hunter's grapes have a distinct style."
-    },
-    {
-      "type": "tip",
-      "body": "Hunter Sémillon's toasty notes after ten years come entirely from bottle age, not oak. It's one of wine's great transformations."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Hunter Sémillon picked so early?",
-      "options": [
-        "To avoid harvest rain and keep acidity",
-        "To make it sweet",
-        "To add oak flavour",
-        "To raise alcohol"
-      ],
-      "answer": 0,
-      "explanation": "Early picking avoids rot and preserves freshness."
     },
     {
       "type": "summary",

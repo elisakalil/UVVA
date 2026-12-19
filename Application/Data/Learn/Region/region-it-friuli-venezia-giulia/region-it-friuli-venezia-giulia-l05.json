@@ -19,7 +19,7 @@
       "pairs": [
         {
           "left": "Collio",
-          "right": "Eastern hill DOC"
+          "right": "Eastern hills"
         },
         {
           "left": "Ponca",
@@ -31,7 +31,7 @@
         },
         {
           "left": "Picolit",
-          "right": "Sweet DOCG"
+          "right": "Sweet white"
         }
       ],
       "explanation": "Friuli's vocabulary maps its hills."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Most of Friuli's wine is white.",
       "answer": true,
-      "explanation": "Yes, about 80%."
+      "explanation": "About 80%."
     },
     {
       "type": "selectMultiple",
@@ -86,7 +86,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Friuli is a border region of Alps and Adriatic",
+        "Friuli is a border region between the Alps and the Adriatic",
         "Friulano and Ribolla Gialla are its key whites",
         "It led the modern orange wine revival",
         "Its whites suit San Daniele ham and seafood"

@@ -14,34 +14,16 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A sweet Riesling can have more acidity than it seems.",
+      "answer": true,
+      "explanation": "Sugar masks acidity, so a sweet wine can taste less sharp than it really is."
+    },
+    {
       "type": "concept",
-      "title": "The five measures",
-      "body": "On the palate, judge sweetness from dry to luscious; acidity from low to high; tannin from low to high; alcohol from low to high; body from light to full. For still wines, alcohol is low below 11%, medium from 11 to 13.9%, high from 14%. Each measure stands on its own, so judge them separately.",
+      "title": "Five measures",
+      "body": "On the palate, judge sweetness, acidity, tannin, alcohol and body, each on its own scale. For still wines, alcohol is low below 11%, medium from 11 to 13.9% and high from 14%.",
       "highlight": "Sweetness, acidity, tannin, alcohol, body"
-    },
-    {
-      "type": "concept",
-      "title": "The nature of tannin",
-      "body": "Tannin has a level and a nature. Ripe tannins feel soft, fine-grained and velvety. Unripe tannins feel green, coarse and astringent. Oak tannins can feel dry and grainy. Tannin also interacts: high acidity makes tannin feel harsher; sugar and alcohol make it feel softer.",
-      "highlight": "Ripe tannin is soft; unripe tannin is coarse"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which element tends to make tannin feel harsher?",
-      "options": [
-        "High alcohol",
-        "High acidity",
-        "Residual sugar",
-        "Fuller body"
-      ],
-      "answer": 1,
-      "explanation": "Acidity sharpens the perception of tannin. Sugar and alcohol soften it."
-    },
-    {
-      "type": "concept",
-      "title": "Interactions",
-      "body": "Sweetness can mask acidity, so a sweet Riesling may seem less acidic than it is. Alcohol adds body and can taste sweet. Carbon dioxide adds freshness. Judge each element on its own scale, then consider balance: do they support each other, or does one stick out?",
-      "highlight": "Elements mask and support each other"
     },
     {
       "type": "fillBlank",
@@ -54,6 +36,24 @@
       ],
       "answer": "high",
       "explanation": "14% and above is high; 11 to 13.9% medium; below 11% low."
+    },
+    {
+      "type": "concept",
+      "title": "Tannin and interactions",
+      "body": "Tannin has a level and a nature: ripe tannin feels soft and fine; unripe tannin, coarse and green. Elements interact: sugar masks acidity, acidity makes tannin feel harsher, and alcohol adds body.",
+      "highlight": "Elements mask and support each other"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which element tends to make tannin feel harsher?",
+      "options": [
+        "High alcohol",
+        "High acidity",
+        "Residual sugar",
+        "Fuller body"
+      ],
+      "answer": 1,
+      "explanation": "Acidity sharpens the feel of tannin. Sugar and alcohol soften it."
     },
     {
       "type": "summary",

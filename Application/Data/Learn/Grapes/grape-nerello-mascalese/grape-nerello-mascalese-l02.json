@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Etna",
-      "body": "Nerello Mascalese grows mainly on the slopes of Mount Etna, Europe's highest active volcano, at 400 to over 1,000 m. Most vineyards are on the north side, around villages like Passopisciaro, Randazzo and Solicchiata. Smaller amounts grow elsewhere in north-east Sicily, like Faro near Messina.",
-      "highlight": "North slope of Etna"
+      "type": "trueFalse",
+      "prompt": "Etna is Europe's highest active volcano.",
+      "answer": true,
+      "explanation": "Its slopes are Nerello Mascalese's home."
     },
     {
       "type": "concept",
-      "title": "Altitude",
-      "body": "Altitude cools Etna's vineyards: nights can be 15 to 20 degrees cooler than days, keeping acidity and aroma. Etna receives more rain than the rest of Sicily, and harvest can run into late October. It's one of the few places in southern Italy with an almost Alpine climate.",
-      "highlight": "Cool nights at altitude"
+      "title": "Etna",
+      "body": "Nerello Mascalese grows mainly on the slopes of Mount Etna, at 400 to over 1,000 m. Most vineyards are on the north side, around Passopisciaro, Randazzo and Solicchiata. Smaller amounts grow elsewhere in north-east Sicily, like Faro, near Messina.",
+      "highlight": "Etna's north slope"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "What share of Nerello Mascalese must Etna Rosso contain?",
+      "options": [
+        "At least 80%",
+        "100%",
+        "At least 50%",
+        "Up to 20%"
+      ],
+      "answer": 0,
+      "explanation": "Nerello Cappuccio can make up the rest."
+    },
+    {
+      "type": "concept",
+      "title": "Altitude and partners",
+      "body": "At altitude, nights are much cooler than days, keeping acidity and aroma; harvest runs into late October, an almost Alpine rhythm for southern Italy. Etna Rosso is at least 80% Nerello Mascalese; Nerello Cappuccio adds colour and softness.",
+      "highlight": "Cool nights, at least 80%"
     },
     {
       "type": "matchPairs",
@@ -47,24 +65,6 @@
         }
       ],
       "explanation": "Nerello Mascalese belongs to north-east Sicily."
-    },
-    {
-      "type": "concept",
-      "title": "Partners",
-      "body": "Etna Rosso DOC must be at least 80% Nerello Mascalese. The rest can be Nerello Cappuccio, which adds colour and softness. Old Etna vineyards are often field blends, with white grapes mixed in. Carricante is Etna's main white grape.",
-      "highlight": "At least 80% Mascalese"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What does Etna Rosso require?",
-      "options": [
-        "At least 80% Nerello Mascalese",
-        "100% Nero d'Avola",
-        "At least 50% Syrah",
-        "Only white grapes"
-      ],
-      "answer": 0,
-      "explanation": "Nerello Cappuccio can make up the rest."
     },
     {
       "type": "summary",

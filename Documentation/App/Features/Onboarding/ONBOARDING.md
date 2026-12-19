@@ -93,6 +93,8 @@ Depois do login, uma conta nova segue para o Nome; uma conta que já existe segu
 
 **ONB-R31 · Aceitação.** Tocar em qualquer um dos dois botões vale como aceitação dos Termos e da Política de Privacidade.
 
+**ONB-R31a · Dados de uso (2026-12-14).** Por baixo da frase dos Termos, na mesma letra e cor, um círculo e "Share anonymous usage data to help improve UVVA". Começa **desmarcado** (o RGPD pede que a pessoa aceite); um toque marca e desmarca. É a mesma escolha que "Share usage data" em Settings (YOU-R22a), guardada no aparelho, e liga ou desliga o Firebase (PLANO-ANALYTICS §9.3). Não impede o login.
+
 **ONB-R38 · Login cancelado ou falhado.** Se o usuário fechar a folha da Apple ou do Google, ou o login falhar, a app fica na Welcome, sem mensagem. Uma falha de rede mostra um aviso curto (ver D21).
 
 **Critérios**

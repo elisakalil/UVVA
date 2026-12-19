@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Your glass smells of lychee, but there's no lychee in the wine. Where does the aroma come from?",
+      "options": [
+        "Aromatic compounds called terpenes",
+        "Added fruit juice",
+        "Oak barrels",
+        "The bottle"
+      ],
+      "answer": 0,
+      "explanation": "Terpenes are also found in flowers and citrus."
+    },
+    {
       "type": "concept",
       "title": "Terpenes",
-      "body": "Gewürztraminer's perfume comes mainly from terpenes, aromatic compounds also found in flowers and citrus. Geraniol smells of rose, linalool of flowers, and cis-rose oxide, found at high levels in Gewürztraminer, of lychee and rose. These compounds sit mostly in the skins and grow as the grape ripens.",
-      "highlight": "Terpenes: rose oxide, geraniol"
+      "body": "Gewürztraminer's perfume comes mainly from terpenes, aromatic compounds also found in flowers and citrus. Geraniol smells of rose; linalool of flowers; cis-rose oxide, very high in Gewürztraminer, of lychee and rose. They sit mostly in the skins.",
+      "highlight": "Rose oxide, geraniol, linalool"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Some of the grape's aromas are hidden, bound to sugars, and released slowly.",
+      "answer": true,
+      "explanation": "Enzymes free them during fermentation and ageing."
     },
     {
       "type": "concept",
       "title": "Why so strong",
-      "body": "Gewürztraminer has some of the highest terpene levels of any grape, along with Muscat. Unlike thiols in Sauvignon Blanc, which form during fermentation, terpenes are present in the grape itself. Some are free and smell immediately; others are bound to sugars and released slowly by enzymes, during fermentation and ageing.",
+      "body": "Gewürztraminer and Muscat have some of the highest terpene levels of any grape. Some terpenes smell at once; others, bound to sugars, appear later. Some winemakers leave the juice on the skins for a few hours for more aroma, though too long adds bitterness.",
       "highlight": "Free and bound terpenes"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which compound gives Gewürztraminer its lychee aroma?",
-      "options": [
-        "Cis-rose oxide",
-        "Pyrazine",
-        "Rotundone",
-        "TDN"
-      ],
-      "answer": 0,
-      "explanation": "Cis-rose oxide is found at high levels in Gewürztraminer, smelling of lychee and rose."
-    },
-    {
-      "type": "concept",
-      "title": "Skin contact",
-      "body": "Because terpenes sit in the skins, some winemakers give Gewürztraminer a few hours of skin contact before pressing to extract more aroma. Too much, though, adds bitterness and phenolic grip. Muscat, Torrontés and Viognier are other terpene-rich grapes, with their own aroma profiles.",
-      "highlight": "Skin contact for aroma, carefully"
     },
     {
       "type": "selectMultiple",
@@ -57,7 +57,7 @@
         1,
         2
       ],
-      "explanation": "Cabernet's aromas come mostly from pyrazines and esters, not terpenes."
+      "explanation": "Cabernet's aromas come mostly from other compounds."
     },
     {
       "type": "summary",

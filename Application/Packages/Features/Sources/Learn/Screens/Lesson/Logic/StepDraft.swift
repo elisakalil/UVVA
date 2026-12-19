@@ -5,10 +5,10 @@ struct StepDraft: Equatable {
     /// multipleChoice, selectMultiple and trueFalse (0 is True, 1 is False).
     var selection: Set<Int> = []
     var word: String?
-    /// ordering: item indexes in the order shown.
+    /// ordering: item indexes in the order the bank shows them, shuffled.
     var order: [Int] = []
-    /// ordering: the row picked first, waiting for the row to swap with.
-    var pickedRow: Int?
+    /// ordering: item indexes the learner has placed, in the answer's order.
+    var placed: [Int] = []
     /// matchPairs: the pairs linked, by pair index.
     var links: Set<Int> = []
     /// matchPairs: the term tapped, waiting for its match.

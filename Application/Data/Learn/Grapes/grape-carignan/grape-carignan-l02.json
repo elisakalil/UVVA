@@ -14,32 +14,22 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Carignan was once France's most planted grape, then plantings fell sharply from the 1980s. Why?",
+      "options": [
+        "EU schemes to cut the wine surplus",
+        "A new disease",
+        "It was banned",
+        "A great frost"
+      ],
+      "answer": 0,
+      "explanation": "Growers were paid to pull out high-yield, low-value vineyards."
+    },
+    {
       "type": "concept",
       "title": "France and Spain",
-      "body": "Carignan was once France's most planted grape, especially in the Languedoc, where it made cheap, high-yield table wine. EU vine-pull schemes from the 1980s cut plantings dramatically. In Spain it grows in Priorat, Montsant, Empordà and Rioja. In Italy, Sardinia's Carignano del Sulcis is its stronghold.",
+      "body": "In the Languedoc, Carignan made cheap, high-yield table wine. European Union payments to pull out vines cut plantings dramatically. In Spain it grows in Priorat, Montsant, Empordà and Rioja. In Italy, Sardinia's Carignano del Sulcis is its stronghold.",
       "highlight": "Once France's most planted grape"
-    },
-    {
-      "type": "concept",
-      "title": "Blends",
-      "body": "In the Languedoc and Roussillon, Carignan blends with Grenache, Syrah and Mourvèdre, adding acidity and colour. In Priorat, it partners Garnacha. In Rioja, as Mazuelo, it's a minor partner to Tempranillo, adding acidity and colour. Carbonic maceration, the Beaujolais method, is sometimes used to soften it.",
-      "highlight": "Acid and colour in blends"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why were many Languedoc Carignan vineyards pulled out from the 1980s?",
-      "options": [
-        "Disease",
-        "EU schemes to reduce wine surplus",
-        "It was banned",
-        "Frost"
-      ],
-      "answer": 1,
-      "explanation": "Vine-pull schemes targeted high-yield, low-value vineyards, many planted with Carignan."
-    },
-    {
-      "type": "tip",
-      "body": "Look for Vieilles Vignes, old vines, on Languedoc Carignan labels. Old-vine Carignan is far more concentrated than the bulk wine that gave it a poor reputation."
     },
     {
       "type": "selectMultiple",
@@ -58,12 +48,24 @@
       "explanation": "Riesling isn't a Mediterranean blending partner."
     },
     {
+      "type": "concept",
+      "title": "Softening it",
+      "body": "In southern France, Carignan blends with Grenache, Syrah and Mourvèdre. In Rioja, as Mazuelo, it adds acidity and colour to Tempranillo. To soften it, some use carbonic maceration: whole bunches ferment in a closed tank, as in Beaujolais, giving light, juicy reds.",
+      "highlight": "Carbonic maceration softens it"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "On a Languedoc label, Vieilles Vignes means old vines.",
+      "answer": true,
+      "explanation": "Old-vine Carignan is far more concentrated than bulk wine."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Carignan was France's most planted grape; plantings fell sharply",
         "It blends with Grenache, Syrah and Mourvèdre",
-        "Carbonic maceration can soften it"
+        "Carbonic maceration and old vines tame its edges"
       ]
     }
   ]

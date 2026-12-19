@@ -52,11 +52,11 @@
       "type": "trueFalse",
       "prompt": "Amarone is a sweet wine.",
       "answer": false,
-      "explanation": "Not true. It is made from dried grapes but fermented nearly dry. Recioto is its sweet sibling."
+      "explanation": "It is made from dried grapes but fermented nearly dry. Recioto is its sweet sibling."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which grapes are known for great sweet wines thanks to high acidity?",
+      "prompt": "Which grapes make great sweet wines thanks to high acidity?",
       "options": [
         "Riesling",
         "Chenin Blanc",
@@ -68,11 +68,11 @@
         1,
         2
       ],
-      "explanation": "Gewürztraminer can make sweet wines, but its naturally low acidity is a weakness, not a strength."
+      "explanation": "Gewürztraminer can make sweet wines, but its low acidity is a weakness, not a strength."
     },
     {
       "type": "fillBlank",
-      "prompt": "Ice wine grapes must freeze naturally at minus ____ degrees Celsius or colder.",
+      "prompt": "Ice wine grapes must freeze naturally at minus ____ °C or colder.",
       "options": [
         "7",
         "2",
@@ -80,7 +80,7 @@
         "15"
       ],
       "answer": "7",
-      "explanation": "Minus 7 degrees is the common legal threshold in Canada and Germany."
+      "explanation": "Minus 7 °C is the usual legal threshold in Canada and Germany."
     },
     {
       "type": "summary",

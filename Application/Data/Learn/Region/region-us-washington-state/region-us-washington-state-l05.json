@@ -19,10 +19,10 @@
       "pairs": [
         {
           "left": "Cascades",
-          "right": "Mountains causing rain shadow"
+          "right": "Mountains that block the rain"
         },
         {
-          "left": "Missoula Floods",
+          "left": "Ice Age floods",
           "right": "Shaped the soils"
         },
         {
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Washington's main vineyard risk is winter freeze.",
       "answer": true,
-      "explanation": "Yes, temperatures can drop below minus 20 degrees."
+      "explanation": "Temperatures can drop below minus 20 °C."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Washington's oldest AVA, from 1983, is ____ Valley.",
+      "prompt": "Washington requires at least ____% of a named grape on the label.",
       "options": [
-        "Yakima",
-        "Walla Walla",
-        "Columbia",
-        "Napa"
+        "85",
+        "50",
+        "75",
+        "100"
       ],
-      "answer": "Yakima",
-      "explanation": "Yakima Valley."
+      "answer": "85",
+      "explanation": "Stricter than the US minimum of 75%."
     },
     {
       "type": "summary",

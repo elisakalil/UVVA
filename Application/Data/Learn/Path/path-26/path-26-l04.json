@@ -8,44 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain the Douro's role in Port",
-    "Compare ruby and tawny families",
-    "Explain Port's quality categories"
+    "Compare ruby and tawny",
+    "Read age indications",
+    "Describe white and rosé Port"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Douro and Gaia",
-      "body": "Port grapes grow in the Douro's three sub-regions: the Baixo Corgo, coolest and wettest; the Cima Corgo, heart of quality; and the Douro Superior, hottest and driest. Vineyards are classified A to F. The wine traditionally travelled down to the lodges of Vila Nova de Gaia, across from Porto, for cool, humid ageing.",
-      "highlight": "Baixo Corgo, Cima Corgo, Douro Superior"
+      "type": "multipleChoice",
+      "prompt": "A ruby Port is deep red and fruity; a 20-year tawny is amber and nutty. What made the difference?",
+      "options": [
+        "Different grapes",
+        "Ageing in small casks with oxygen",
+        "Added caramel",
+        "A different country"
+      ],
+      "answer": 1,
+      "explanation": "Tawny ages in small casks where oxygen browns it and brings nutty, dried-fruit notes."
     },
     {
       "type": "concept",
       "title": "Ruby and tawny",
-      "body": "Ruby Ports age in large vats, with little oxygen, keeping colour and fruit. Reserve Ruby is a better selection. Tawny Ports age in small 550-litre casks, called pipes, where oxygen turns them brown and nutty. Aged tawny with an indication of age, 10, 20, 30, 40 or 50 years, is a blend tasted to match that style. Colheita is a single-vintage tawny.",
-      "highlight": "Vats for ruby; pipes for tawny"
+      "body": "Ruby Port ages in large vats, with little air, keeping colour and fruit. Tawny ages in small casks, where oxygen turns it amber and nutty. A tawny labelled 10, 20 or 40 years is a blend that tastes like that age.",
+      "highlight": "Vats for ruby; small casks for tawny"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is a Colheita Port?",
-      "options": [
-        "A ruby from one year",
-        "A tawny from a single vintage",
-        "A white Port",
-        "A blend of 40-year-old wines"
-      ],
-      "answer": 1,
-      "explanation": "Colheita is a single-vintage tawny aged at least 7 years in cask."
+      "type": "trueFalse",
+      "prompt": "A 20-year tawny means every drop in the bottle is exactly 20 years old.",
+      "answer": false,
+      "explanation": "It's a blend of different ages, made to taste like a 20-year-old tawny."
     },
     {
       "type": "concept",
-      "title": "White and rosé",
-      "body": "White Port, from white grapes like Malvasia Fina and Gouveio, ranges from dry to sweet; mixed with tonic, it's a classic aperitif in Porto. Rosé Port, approved in 2008, is made with short skin contact and drunk young and chilled. Aged white Ports, with age indications, also exist.",
-      "highlight": "White and rosé Port"
+      "title": "Colheita, white and rosé",
+      "body": "A Colheita is a tawny from a single year. White Port, from white grapes, goes from dry to sweet; with tonic, it's a classic aperitif in Porto. Rosé Port is young and served chilled.",
+      "highlight": "Colheita: single-year tawny"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each Port to its ageing.",
+      "prompt": "Match each Port to its style.",
       "pairs": [
         {
           "left": "Ruby",
@@ -57,22 +57,22 @@
         },
         {
           "left": "Colheita",
-          "right": "Single-vintage tawny"
+          "right": "Single-year tawny"
         },
         {
           "left": "White Port",
           "right": "White grapes, aperitif"
         }
       ],
-      "explanation": "Ageing in vat or cask defines the family."
+      "explanation": "Vat or cask defines the family."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Port grapes grow in the Douro's three sub-regions",
-        "Ruby ages in large vats; tawny in small casks",
-        "Colheita is a single-vintage tawny; white and rosé Ports exist"
+        "Ruby ages in large vats; tawny in small casks with oxygen",
+        "Tawny age indications describe a style, not an exact age",
+        "Colheita is a single-year tawny; white and rosé Ports exist too"
       ]
     }
   ]

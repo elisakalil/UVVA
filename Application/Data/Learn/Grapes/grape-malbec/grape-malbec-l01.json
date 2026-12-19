@@ -10,61 +10,54 @@
   "objectives": [
     "Describe Malbec's colour and flavours",
     "Explain its French origins and names",
-    "Recognise Malbec in the glass"
+    "Recognise it in the glass"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You pour a red so purple it's almost opaque, and it smells of plum and flowers. Which flower points to Malbec?",
+      "options": [
+        "Violet",
+        "Rose",
+        "Orange blossom",
+        "Jasmine"
+      ],
+      "answer": 0,
+      "explanation": "Violet with plum is Malbec's signature."
+    },
+    {
       "type": "concept",
       "title": "Deep purple",
-      "body": "Malbec is a black grape with thick skins and deep colour, often inky purple with a magenta rim. It smells of plum, blackberry, black cherry and violet, sometimes with cocoa. Its tannins are usually ripe and soft, its acidity medium. It's one of the most recognisable reds by colour alone.",
-      "highlight": "Inky purple, plum and violet"
+      "body": "Malbec has thick skins and gives inky purple wines with plum, blackberry, black cherry, violet and sometimes cocoa. Its tannins are ripe and soft, its acidity medium.",
+      "highlight": "Inky purple, plum, violet"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Malbec was born in Argentina.",
+      "answer": false,
+      "explanation": "It comes from Cahors, in south-west France, where it's called Côt."
     },
     {
       "type": "concept",
       "title": "A French grape",
-      "body": "Malbec comes from south-west France, around Cahors, where it's also called Côt or Auxerrois. DNA shows its parents are Prunelard and Magdeleine Noire des Charentes, the latter also a parent of Merlot. Once widespread in Bordeaux, it suffered badly in the 1956 frost and from rot, and was largely replaced by Merlot.",
-      "highlight": "Côt in Cahors; parents include a Merlot parent"
+      "body": "In Cahors, Malbec is also called Côt or Auxerrois. It was once common in Bordeaux, but a severe frost in 1956 and rot led growers to replace it with Merlot.",
+      "highlight": "Côt in Cahors"
     },
     {
-      "type": "matchPairs",
-      "prompt": "Match each Malbec fact to its detail.",
-      "pairs": [
-        {
-          "left": "Côt",
-          "right": "French synonym"
-        },
-        {
-          "left": "Cahors",
-          "right": "French home"
-        },
-        {
-          "left": "Magdeleine Noire",
-          "right": "Shared parent with Merlot"
-        },
-        {
-          "left": "1956",
-          "right": "Frost that hurt Bordeaux plantings"
-        }
-      ],
-      "explanation": "Malbec has deep French roots, though it's now most famous in Argentina."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for very deep purple colour, almost opaque, with a bright violet rim. On the nose, ripe plum and violet. On the palate, plush, soft tannins and ripe fruit, with medium acidity. Compared with Cabernet Sauvignon, Malbec feels rounder and less gripping, with less blackcurrant and more plum.",
-      "highlight": "Plush, rounder than Cabernet"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which aroma is a classic sign of Malbec?",
+      "type": "selectMultiple",
+      "prompt": "Compared with Cabernet Sauvignon, how does Malbec feel?",
       "options": [
-        "Gooseberry",
-        "Violet",
-        "Lychee",
-        "Petrol"
+        "Rounder",
+        "Softer in tannin",
+        "More plum",
+        "Much paler"
       ],
-      "answer": 1,
-      "explanation": "Violet, with plum, is Malbec's signature aroma."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its colour is just as deep, often deeper."
     },
     {
       "type": "summary",

@@ -3,70 +3,87 @@
   "moduleId": "path-04",
   "order": 3,
   "title": "Smell",
-  "subtitle": "Training your nose",
+  "subtitle": "Every aroma has an origin",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Judge the intensity of a wine's aromas",
+    "Tell where an aroma comes from",
     "Sort aromas into primary, secondary and tertiary",
     "Smell in a way that finds more aromas"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Intensity first",
-      "body": "Before naming aromas, judge how strong they are: light, medium or pronounced. Then ask what they remind you of. A young Sauvignon Blanc jumps out of the glass; a young Chardonnay from a cool place may be much quieter. Neither is better, but it tells you about the grape and style.",
-      "highlight": "Light, medium or pronounced"
+      "type": "multipleChoice",
+      "prompt": "You smell vanilla and toast in a red. Where do you think that comes from?",
+      "options": [
+        "The grape",
+        "The oak barrel",
+        "The soil",
+        "The bottle cork"
+      ],
+      "answer": 1,
+      "explanation": "The oak barrel. Vanilla and toast do not come from the grape but from the wood the wine rested in. Every aroma has an origin, and the origin tells a story."
     },
     {
       "type": "concept",
-      "title": "Three families of aroma",
-      "body": "Primary aromas come from the grape and fermentation: fruit, flowers, herbs. Secondary aromas come from winemaking: vanilla and toast from oak, butter from malolactic, bread from lees. Tertiary aromas come from age: leather, mushroom, honey, nuts, dried fruit. Naming the family tells you how the wine was made and how old it is.",
+      "title": "Grape, winery, time",
+      "body": "From the grape, primary aromas: fruit, flowers, herbs. From the winery, secondary: vanilla and toast from oak, fresh bread from resting on yeast. From time, tertiary: leather, mushroom, honey, dried fruit.",
       "highlight": "Grape, winery, time"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Vanilla and toast in a wine usually come from:",
-      "options": [
-        "The grape itself",
-        "Oak, in the winery",
-        "Long bottle age",
-        "The soil"
+      "type": "matchPairs",
+      "prompt": "Match each aroma to where it comes from.",
+      "pairs": [
+        {
+          "left": "Strawberry",
+          "right": "The grape"
+        },
+        {
+          "left": "Vanilla",
+          "right": "The oak barrel"
+        },
+        {
+          "left": "Fresh bread",
+          "right": "Resting on yeast"
+        },
+        {
+          "left": "Leather",
+          "right": "Years of age"
+        }
       ],
-      "answer": 1,
-      "explanation": "Vanilla and toast are secondary aromas from oak barrels. Bottle age gives tertiary notes like leather and honey instead."
+      "explanation": "Fruit comes from the grape, vanilla and bread from the winery, leather from time."
     },
     {
       "type": "concept",
       "title": "How to smell",
-      "body": "Swirl to lift aromas, then take short sniffs rather than one long one; your nose tires within seconds. Start with broad groups, like fruit or flowers, then narrow down: red fruit, then strawberry or cherry. Smelling real fruit, herbs and spices at home is the fastest way to build your vocabulary.",
+      "body": "Swirl, then take short sniffs: your nose tires within seconds. Go from broad to narrow. Fruit? Red fruit? Strawberry or cherry? Smelling real fruit and spices at home builds your vocabulary fastest.",
       "highlight": "Short sniffs, broad to narrow"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which of these are tertiary aromas, from age?",
+      "prompt": "A friend opens a 15 year old red for a special dinner. Which aromas would you expect?",
       "options": [
         "Dried fig",
         "Leather",
-        "Fresh lime",
+        "Green apple",
         "Mushroom",
-        "Green apple"
+        "Fresh lime"
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "Dried fruit, leather and mushroom develop with years in bottle or barrel. Fresh lime and green apple are primary fruit."
+      "explanation": "Dried fruit, leather and mushroom come with years in the bottle. Green apple and fresh lime are young, primary fruit."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Judge intensity before naming aromas",
-        "Primary aromas come from the grape, secondary from winemaking, tertiary from age",
-        "Short sniffs, broad to narrow, build skill fastest"
+        "Every aroma comes from the grape, the winery or time",
+        "Primary, secondary and tertiary name those three origins",
+        "Short sniffs, broad to narrow, find more aromas"
       ]
     }
   ]

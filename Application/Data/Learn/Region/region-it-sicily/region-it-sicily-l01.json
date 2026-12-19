@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A large island",
-      "body": "Sicily is the largest island in the Mediterranean, at the toe of Italy, with about 98,000 hectares of vines, among Italy's largest wine regions. It has hills, plains, coasts and Mount Etna, Europe's highest active volcano, in the east. Smaller islands like Pantelleria and the Aeolian Islands also make wine.",
-      "highlight": "Largest Mediterranean island"
-    },
-    {
-      "type": "concept",
-      "title": "Hot, dry and windy",
-      "body": "The climate is Mediterranean: hot, dry summers, mild winters and plenty of sun. Constant winds and sea breezes keep vines healthy, so organic farming is common; Sicily has one of Italy's largest organic vineyard areas. Altitude, on Etna and inland hills, brings freshness. Drought is the main challenge.",
-      "highlight": "Wind and sun keep vines healthy"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is organic farming common in Sicily?",
+      "prompt": "Sicily is hot and constantly windy. Why do many growers find it easy to farm organically?",
       "options": [
-        "Dry, windy conditions reduce disease",
-        "It's required by law",
-        "It rains constantly",
-        "There are no pests"
+        "Wind and dry air keep disease away",
+        "The law requires it",
+        "It rains every day",
+        "There are no insects"
       ],
       "answer": 0,
-      "explanation": "Wind and dry air keep vines healthy, needing fewer sprays."
+      "explanation": "Healthy, dry conditions mean vines need far fewer sprays."
+    },
+    {
+      "type": "concept",
+      "title": "A large island",
+      "body": "Sicily is the Mediterranean's largest island, with hills, plains, coasts and Mount Etna, Europe's highest active volcano. Summers are hot and dry; altitude on Etna and inland brings freshness. Drought is the main challenge.",
+      "highlight": "Sun, wind and Etna"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Marsala, Sicily's historic fortified wine, was developed by English merchants.",
+      "answer": true,
+      "explanation": "From 1773, as a cheaper rival to Port and Madeira."
     },
     {
       "type": "concept",
       "title": "From bulk to quality",
-      "body": "For centuries, Sicily made bulk wine, often shipped north to blend, and Marsala, a fortified wine developed by English merchants from 1773. Since the 1990s, producers have focused on native grapes and quality. The Sicilia DOC, created in 2011, covers the whole island; Cerasuolo di Vittoria is its only DOCG.",
-      "highlight": "Sicilia DOC since 2011"
+      "body": "For centuries, Sicily shipped bulk wine north for blending. Since the 1990s, producers have turned to native grapes and quality. The Sicilia DOC now covers the whole island.",
+      "highlight": "Native grapes since the 1990s"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Marsala was developed by English merchants.",
-      "answer": true,
-      "explanation": "Yes, from 1773, by John Woodhouse."
+      "type": "selectMultiple",
+      "prompt": "What describes Sicily?",
+      "options": [
+        "Hot, dry summers",
+        "Constant wind",
+        "Europe's highest active volcano",
+        "Cold, foggy autumns"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Fog and cold belong to Piedmont, not Sicily."
     },
     {
       "type": "summary",

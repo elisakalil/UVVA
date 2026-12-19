@@ -130,6 +130,24 @@ A capa da lição ("By the end you can") não conta como etapa.
 - Toda pergunta avalia algo que já foi ensinado na lição ou numa lição anterior do mesmo módulo. Não há pegadinhas.
 - No máximo 1 `tip` por lição, e só na etapa 4.
 
+**LESSON-R09a · Pergunta primeiro (piloto, 2026-12-11).** O formato novo, em piloto no módulo `path-04`, abre com uma pergunta em vez de dois blocos de texto. A pessoa interage no primeiro toque e a explicação da resposta é o momento de ensinar. Quando o piloto for aprovado, ele substitui a ordem da LESSON-R09 nos outros módulos.
+
+| Etapa | Tipo de passo | Função |
+| --- | --- | --- |
+| 1 | Pergunta | **Gancho.** Uma aposta que se responde pela intuição ou pelo dia a dia ("Tampe o nariz e coma um morango"). A explicação ensina a ideia central. |
+| 2 | `concept` | **A ideia.** A regra por trás do gancho, numa fórmula fácil de lembrar. |
+| 3 | Pergunta | Verifica a etapa 2. |
+| 4 | `concept` ou `tip` | **Na prática.** Leva a ideia para a taça, o rótulo ou a mesa. |
+| 5 | Pergunta | **Cenário.** Uma situação real ("Seu tio gira a taça e diz…", "Numa degustação na loja…"). |
+| 6 | `summary` | 3 pontos que correspondem aos objetivos. |
+
+- As 3 perguntas são de tipos diferentes.
+- Cada `concept` tem no máximo 50 palavras (o `build.py` recusa mais), com uma ideia só.
+- O gancho é a única pergunta que pode vir antes do ensino, e ela precisa poder ser acertada sem saber nada de vinho. As outras seguem a regra de só avaliar o que já foi ensinado.
+- Sem curiosidades que não mudam como a pessoa escolhe, prova ou fala de vinho (datas, genealogia de castas).
+- Em pt-BR, o texto é escrito em português do Brasil, não traduzido frase a frase. Ele mantém o tipo e a resposta de cada passo do inglês, mas é livre nos exemplos (cafezinho, seu tio, a loja).
+- A revisão conta uma história: as 5 perguntas acompanham a mesma taça, do olhar à conclusão.
+
 **LESSON-R10 · As 6 etapas da revisão.** A lição de revisão troca os conceitos por perguntas:
 
 | Etapa | Tipo de passo | Função |

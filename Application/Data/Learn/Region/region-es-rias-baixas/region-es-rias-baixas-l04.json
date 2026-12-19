@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Albariño has thin skins prone to rot.",
       "answer": false,
-      "explanation": "Not true. Its thick skins resist rot."
+      "explanation": "Its thick skins resist rot."
     },
     {
       "type": "selectMultiple",
@@ -72,22 +72,22 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Rías Baixas became a DO in ____.",
+      "prompt": "In Portugal, Albariño is called ____.",
       "options": [
-        "1988",
-        "1932",
-        "2000",
-        "1756"
+        "Alvarinho",
+        "Arinto",
+        "Encruzado",
+        "Verdelho"
       ],
-      "answer": "1988",
-      "explanation": "In 1988."
+      "answer": "Alvarinho",
+      "explanation": "Alvarinho, across the Miño river."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Rías Baixas is wet, green and granite",
-        "Albariño dominates, crisp and saline",
+        "Albariño dominates, crisp and salty",
         "High pergolas fight humidity",
         "It's a natural seafood wine"
       ]

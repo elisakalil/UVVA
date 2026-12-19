@@ -31,7 +31,7 @@
         },
         {
           "left": "Ramada",
-          "right": "High pergola training"
+          "right": "High pergola"
         }
       ],
       "explanation": "Vinho Verde's vocabulary is northern Portuguese."
@@ -43,7 +43,7 @@
         "Humidity and rain",
         "Drought",
         "Extreme heat",
-        "Hail only"
+        "Snow"
       ],
       "answer": 0,
       "explanation": "It's very wet."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Vinho Verde is Portugal's largest DOC.",
       "answer": true,
-      "explanation": "Yes, about 21,000 hectares."
+      "explanation": "About 21,000 hectares."
     },
     {
       "type": "selectMultiple",
@@ -60,7 +60,7 @@
       "options": [
         "Light",
         "Crisp",
-        "Often slightly spritzy",
+        "Often slightly fizzy",
         "Very high alcohol"
       ],
       "answers": [
@@ -87,7 +87,7 @@
       "title": "What you learned",
       "points": [
         "Vinho Verde is Portugal's green, wet north-west",
-        "Light, spritzy whites dominate",
+        "Light, fizzy whites dominate",
         "Monção e Melgaço makes fuller, age-worthy Alvarinho",
         "Its wines suit sardines and seafood"
       ]

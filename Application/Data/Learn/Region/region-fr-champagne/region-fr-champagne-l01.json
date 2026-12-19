@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "At the northern limit",
-      "body": "Champagne lies about 150 km north-east of Paris, at around 49 degrees north, near the northern limit for ripening grapes. Average temperatures are around 11 degrees Celsius. Grapes ripen just enough, giving high acidity and low sugar: poor still wine, but perfect base wine for sparkling. The appellation covers about 34,000 hectares.",
-      "highlight": "Cold, high acid, low sugar"
-    },
-    {
-      "type": "concept",
-      "title": "Chalk",
-      "body": "Champagne's soils are chalk, often under a thin topsoil. Chalk drains well yet holds water like a sponge, feeding vines in dry summers. It reflects light and heat. The Romans dug chalk pits, crayères, that houses later used as cellars: Reims and Épernay have hundreds of kilometres of tunnels at a steady 10 to 12 degrees.",
-      "highlight": "Chalk: drainage, water and cellars"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Champagne's chalk so valuable?",
+      "prompt": "Champagne is so cold its grapes barely ripen, giving thin, sharp still wine. Why is that an advantage?",
       "options": [
-        "It drains well yet stores water, and its cellars stay cool",
-        "It's volcanic",
-        "It's very fertile",
-        "It warms quickly"
+        "High-acid, low-sugar wine is the perfect base for sparkling",
+        "Cold wine sells better",
+        "It needs no yeast",
+        "It's cheaper to make"
       ],
       "answer": 0,
-      "explanation": "Chalk regulates water, and its tunnels make ideal cellars."
+      "explanation": "Sharp, light base wine becomes fresh and elegant once it gets its bubbles."
     },
     {
       "type": "concept",
-      "title": "From fault to fame",
-      "body": "In Champagne's cold winters, fermentation often stopped and restarted in spring, making wine fizzy by accident. The English, in the 17th century, bottled it in stronger glass and enjoyed the bubbles. Dom Pérignon, a monk at Hautvillers, didn't invent sparkling wine, but he improved blending and pressing. Houses developed the method in the 18th and 19th centuries.",
-      "highlight": "Bubbles began as an accident"
+      "title": "At the northern limit",
+      "body": "Champagne lies about 150 km north-east of Paris, near the northern limit for ripening grapes. Grapes ripen just enough, with high acidity and little sugar: poor still wine, but ideal for sparkling.",
+      "highlight": "Cold, high acid, low sugar"
     },
     {
       "type": "trueFalse",
       "prompt": "Dom Pérignon invented sparkling Champagne.",
       "answer": false,
-      "explanation": "Not true. He improved blending and pressing, but bubbles came from accidental refermentation, and the English first bottled it as sparkling."
+      "explanation": "He improved blending and pressing. The bubbles began by accident, when fermentation restarted in spring."
+    },
+    {
+      "type": "concept",
+      "title": "Chalk",
+      "body": "Champagne's soils are chalk. It drains well yet holds water like a sponge, feeding vines in dry summers. Old chalk pits became cellars: Reims and Épernay have hundreds of kilometres of cool tunnels.",
+      "highlight": "Chalk: water and cellars"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What does Champagne's chalk provide?",
+      "options": [
+        "Good drainage",
+        "A water reserve for dry summers",
+        "Cool natural cellars",
+        "Very fertile soil"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chalk is poor soil, which keeps yields and vigour in check."
     },
     {
       "type": "summary",
@@ -55,7 +65,7 @@
       "points": [
         "Champagne is cold, giving high-acid base wine",
         "Chalk regulates water and provides cool cellars",
-        "Bubbles began as an accident; houses refined the method"
+        "Bubbles began as an accident; the houses refined the method"
       ]
     }
   ]

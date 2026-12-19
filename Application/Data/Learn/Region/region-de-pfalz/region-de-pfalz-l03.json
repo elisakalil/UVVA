@@ -10,38 +10,26 @@
   "objectives": [
     "Explain the rise of dry German Riesling",
     "Describe the Pfalz style",
-    "Explain the role of trocken and GG"
+    "Explain the role of basalt"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A dry revolution",
-      "body": "For much of the 20th century, German Riesling abroad meant sweet. From the 1980s, Pfalz producers led a return to dry, trocken, Riesling, which had been traditional before. Today over two-thirds of German wine is dry or off-dry, and the Pfalz's warm climate makes balanced dry wines easier.",
-      "highlight": "Leading the return to dry"
-    },
-    {
-      "type": "concept",
-      "title": "The style",
-      "body": "Dry Pfalz Riesling is fuller and riper than Mosel or Rheingau Riesling, often 12.5 to 13.5% alcohol, with stone fruit, citrus, spice and minerality from sandstone, limestone or basalt. GG wines from top sites, like Forster Kirchenstück, Forster Jesuitengarten and Deidesheimer Hohenmorgen, can age 10 to 20 years.",
-      "highlight": "Riper, fuller, mineral"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How does dry Pfalz Riesling typically compare with Mosel Riesling?",
+      "prompt": "Many people think German Riesling is always sweet. What's true today?",
       "options": [
-        "Fuller and riper",
-        "Lighter and sweeter",
-        "Always sparkling",
-        "Lower in alcohol"
+        "Most German wine is dry or slightly sweet",
+        "All of it is sweet",
+        "It's all sparkling",
+        "Germany makes no dry wine"
       ],
       "answer": 0,
-      "explanation": "A warmer climate gives more body and ripeness."
+      "explanation": "From the 1980s, Pfalz producers led a return to dry Riesling."
     },
     {
       "type": "concept",
-      "title": "Basalt and sites",
-      "body": "Forst's top vineyards have basalt, volcanic rock, which absorbs heat and gives intense, spicy, mineral wines. Kirchenstück, a small walled site in Forst, is often considered one of Germany's finest dry Riesling vineyards. Labels name village and vineyard, like Forster Pechstein.",
-      "highlight": "Forst's basalt"
+      "title": "A dry revolution",
+      "body": "For much of the 20th century, German Riesling abroad meant sweet. The Pfalz led the return to dry, trocken, Riesling. Its warmth makes balanced dry wines easier.",
+      "highlight": "Leading the return to dry"
     },
     {
       "type": "selectMultiple",
@@ -58,6 +46,18 @@
         2
       ],
       "explanation": "Wehlener Sonnenuhr is in the Mosel."
+    },
+    {
+      "type": "concept",
+      "title": "Basalt and style",
+      "body": "Dry Pfalz Riesling is riper and fuller than the Mosel's, often 13% alcohol. In Forst, basalt, a dark volcanic rock, absorbs heat and gives spicy, mineral wines that age for decades.",
+      "highlight": "Forst's basalt"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Dry Pfalz Riesling is usually lighter than Mosel Riesling.",
+      "answer": false,
+      "explanation": "A warmer climate gives more body and ripeness."
     },
     {
       "type": "summary",

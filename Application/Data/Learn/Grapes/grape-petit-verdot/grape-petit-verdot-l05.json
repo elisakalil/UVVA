@@ -17,19 +17,19 @@
       "type": "multipleChoice",
       "prompt": "What does Petit Verdot add to Bordeaux blends?",
       "options": [
-        "Sweetness",
         "Colour, tannin and spice",
+        "Sweetness",
         "Lower alcohol",
         "White fruit aromas"
       ],
-      "answer": 1,
-      "explanation": "Small amounts add colour, structure and a floral, spicy lift."
+      "answer": 0,
+      "explanation": "Small amounts add colour, structure and lift."
     },
     {
       "type": "trueFalse",
       "prompt": "Petit Verdot ripens earlier than Cabernet Sauvignon.",
       "answer": false,
-      "explanation": "Not true. It ripens very late, often after Cabernet."
+      "explanation": "It ripens very late, often after Cabernet."
     },
     {
       "type": "matchPairs",
@@ -52,7 +52,7 @@
           "right": "Typical aroma"
         }
       ],
-      "explanation": "Its story connects Bordeaux to new homes."
+      "explanation": "Its story links Bordeaux to new homes."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "cold"
       ],
       "answer": "warm",
-      "explanation": "As a late ripener, warmth is essential."
+      "explanation": "Warmth is essential for a late ripener."
     },
     {
       "type": "summary",
@@ -88,7 +88,7 @@
       "points": [
         "Petit Verdot is dark, tannic, acidic and floral",
         "It seasons Bordeaux blends in small amounts",
-        "Warm regions make it as a varietal",
+        "Warm regions make it on its own",
         "It suits rich, herby meat dishes"
       ]
     }

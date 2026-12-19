@@ -17,5 +17,6 @@ public struct ProgressUIModel: Equatable {
     var weekGoalTitle = String(localized: "Weekly goal", bundle: .module)
     var fewerDaysText = String(localized: "Fewer days", bundle: .module)
     var moreDaysText = String(localized: "More days", bundle: .module)
+    var allMonthsText = String(localized: "Every month and your streaks", bundle: .module)
     var specialistInText = String(localized: "Your expertise", bundle: .module)
 }

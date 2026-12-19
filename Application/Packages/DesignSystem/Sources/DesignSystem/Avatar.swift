@@ -85,3 +85,21 @@ enum AvatarImages {
         }
     }
 }
+
+/// A photo kept as data, shrunk once to the size it is drawn and kept, filling its frame: the wine labels on small tiles.
+public struct PhotoThumbnail: View {
+    var data: Data
+    var size: CGFloat
+    @Environment(\.displayScale) private var displayScale
+
+    public init(data: Data, size: CGFloat) {
+        self.data = data
+        self.size = size
+    }
+
+    public var body: some View {
+        if let image = AvatarImages.image(data, pixels: size * displayScale) {
+            Image(uiImage: image).resizable().scaledToFill()
+        }
+    }
+}

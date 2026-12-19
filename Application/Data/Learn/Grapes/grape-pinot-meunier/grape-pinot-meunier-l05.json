@@ -23,7 +23,7 @@
         "Sweetness"
       ],
       "answer": 0,
-      "explanation": "Fruit and roundness, especially in non-vintage."
+      "explanation": "Especially in non-vintage."
     },
     {
       "type": "matchPairs",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Meunier is related to Riesling.",
       "answer": false,
-      "explanation": "Not true. Despite its German name, it's a mutation of Pinot Noir."
+      "explanation": "It's a mutation of Pinot Noir."
     },
     {
       "type": "selectMultiple",
@@ -68,7 +68,7 @@
         1,
         2
       ],
-      "explanation": "Gamay is Beaujolais' grape."
+      "explanation": "Gamay belongs to Beaujolais."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "50"
       ],
       "answer": "30",
-      "explanation": "About 30%."
+      "explanation": "Mostly in the Vallée de la Marne."
     },
     {
       "type": "summary",

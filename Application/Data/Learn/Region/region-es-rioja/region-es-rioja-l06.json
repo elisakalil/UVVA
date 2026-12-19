@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Rioja labels show the producer, the vintage, the category, Crianza, Reserva or Gran Reserva, and sometimes the zone, village or Viñedo Singular. The back label carries the Consejo Regulador seal. Cosecha or Genérico wines don't follow the ageing ladder and may be young or modern.",
-      "highlight": "Category, seal, place"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Rioja suits lamb, especially chuletillas, small lamb chops grilled over vine cuttings; roast suckling pig; chorizo; jamón ibérico; and Manchego. Gran Reserva suits mushrooms, game and stews. Crianza suits tapas. White Rioja suits fish and oxidative styles suit aged cheese.",
-      "highlight": "Lamb chops over vine cuttings"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish is a Rioja classic?",
       "options": [
@@ -35,25 +23,49 @@
         "Chocolate mousse"
       ],
       "answer": 0,
-      "explanation": "Chuletillas al sarmiento."
+      "explanation": "Chuletillas al sarmiento: the vine cuttings flavour the smoke."
     },
     {
-      "type": "tip",
-      "body": "An old Gran Reserva may throw sediment. Stand it up for a day and decant gently; its pale colour is normal."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Rioja suits lamb, suckling pig, chorizo, jamón and Manchego. Gran Reserva suits mushrooms and game; Crianza suits tapas, or a Brazilian churrasco.",
+      "highlight": "Lamb, jamón, churrasco"
     },
     {
       "type": "trueFalse",
-      "prompt": "A pale, garnet colour in old Gran Reserva is a fault.",
+      "prompt": "A pale, brick colour in an old Gran Reserva is a fault.",
       "answer": false,
-      "explanation": "Not true. Long oak and bottle ageing naturally lighten the colour."
+      "explanation": "Long ageing in oak and bottle naturally lightens it."
+    },
+    {
+      "type": "concept",
+      "title": "Service",
+      "body": "Serve Rioja at 16 to 18 °C. Old Gran Reserva may have sediment: stand it up for a day and decant gently. Young, modern Rioja benefits from air.",
+      "highlight": "Decant old Rioja gently"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a Rioja Crianza?",
+      "options": [
+        "Grilled lamb",
+        "Chorizo",
+        "Picanha",
+        "Lemon sorbet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sorbet would make it taste bitter."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels show category, seal and sometimes place",
-        "Rioja suits lamb, jamón and Manchego",
-        "Old Gran Reservas are pale, mellow and best decanted gently"
+        "Rioja suits lamb, jamón and grilled meat",
+        "Old Gran Reservas are pale, mellow and decanted gently"
       ]
     }
   ]

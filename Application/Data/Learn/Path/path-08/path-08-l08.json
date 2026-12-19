@@ -23,7 +23,7 @@
         "Maturation",
         "Bottling"
       ],
-      "explanation": "Reds ferment with skins first and are pressed afterwards."
+      "explanation": "Reds ferment with their skins first and are pressed afterwards."
     },
     {
       "type": "matchPairs",
@@ -38,22 +38,22 @@
           "right": "Rosé bled from reds"
         },
         {
-          "left": "Malolactic in oak",
-          "right": "Rounder, richer whites"
+          "left": "Blending several years",
+          "right": "A steady house style"
         },
         {
           "left": "Skin-fermented whites",
           "right": "Orange wine"
         }
       ],
-      "explanation": "Each method creates a different style from the same fruit."
+      "explanation": "Each method makes a different style from the same fruit."
     },
     {
       "type": "multipleChoice",
-      "prompt": "What does a new oak barrel add that oak chips do not?",
+      "prompt": "What does a barrel give that oak chips do not?",
       "options": [
         "Vanilla flavour",
-        "Slow oxygen exchange",
+        "Slow oxygen through the wood",
         "Toast flavour",
         "Colour"
       ],
@@ -62,25 +62,25 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Most white wines ferment at warmer temperatures than reds.",
+      "prompt": "Red wines are pressed before fermentation.",
       "answer": false,
-      "explanation": "Not true. Whites ferment cool to keep aromas; reds ferment warmer to extract colour and tannin."
+      "explanation": "Reds ferment with their skins for colour and tannin, and are pressed afterwards. Whites are pressed first."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which steps prepare a wine for bottling?",
+      "prompt": "Which wines get their colour from skin contact?",
       "options": [
-        "Fining",
-        "Filtration",
-        "Cold stabilisation",
-        "Punching down"
+        "Red",
+        "Rosé",
+        "Orange wine",
+        "Most whites"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Punching down is part of red fermentation, not the bottling stage."
+      "explanation": "Reds, rosés and orange wines all spend time with the skins. Most whites are pressed off them at once."
     },
     {
       "type": "summary",

@@ -14,45 +14,53 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Gougères, warm cheese puffs from Burgundy, cousins of our pão de queijo, come out of the oven. Which bubbly fits?",
+      "options": [
+        "A fruity, Meunier-led Champagne",
+        "A sweet Port",
+        "A tannic red",
+        "A dessert Moscato"
+      ],
+      "answer": 0,
+      "explanation": "Fruit and roundness meet the cheesy richness."
+    },
+    {
       "type": "concept",
       "title": "Fruity bubbles",
-      "body": "Meunier-rich Champagnes suit food well: charcuterie, roast chicken, salmon, gougères and mild cheeses. Their red fruit and roundness handle slightly richer dishes than lean Blanc de Blancs. Still Meunier, like Coteaux Champenois rouge, suits light meats.",
+      "body": "Meunier-rich Champagnes suit food well: charcuterie, roast chicken, salmon, gougères and mild cheeses. Their red fruit and roundness handle slightly richer dishes than a lean Blanc de Blancs. In Brazil, try one with pão de queijo or coxinha.",
       "highlight": "Gougères, salmon, chicken"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Meunier-led Champagnes are usually drunk younger than Chardonnay-led ones.",
+      "answer": true,
+      "explanation": "Meunier matures faster, though top old-vine wines age well."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve Champagne at 8 to 10 degrees, in a white wine glass rather than a narrow flute to let its aromas show. Meunier-led Champagnes are often best within a few years of release, though top ones from old vines age well.",
-      "highlight": "8 to 10 degrees, in a wine glass"
+      "body": "Serve at 8 to 10 °C, in a white wine glass rather than a narrow flute, so aromas can gather. Most Meunier-led Champagnes are best within a few years of release; top ones from old vines age well.",
+      "highlight": "Wine glass, not flute"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why might a white wine glass be better than a flute for Meunier Champagne?",
+      "type": "fillBlank",
+      "prompt": "Champagne is best served at about ____ °C.",
       "options": [
-        "It shows more aroma",
-        "It keeps it colder",
-        "It makes more bubbles",
-        "It hides the colour"
+        "8 to 10",
+        "16 to 18",
+        "0 to 2",
+        "20 to 22"
       ],
-      "answer": 0,
-      "explanation": "A wider bowl lets aromas gather."
-    },
-    {
-      "type": "tip",
-      "body": "Gougères, little cheese puffs from Burgundy, are a classic Champagne snack. Their richness suits a fruity, Meunier-led Champagne."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Meunier-led Champagnes are generally drunk younger than Chardonnay-led ones.",
-      "answer": true,
-      "explanation": "Yes. Meunier matures faster, though top examples can age."
+      "answer": "8 to 10",
+      "explanation": "Cold, but not icy, so the aromas show."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Meunier Champagne suits gougères, salmon and chicken",
-        "Serve at 8 to 10 degrees, in a wine glass",
+        "Serve at 8 to 10 °C, in a wine glass",
         "Most are best within a few years"
       ]
     }

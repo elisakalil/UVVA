@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Dry and off-dry",
-      "body": "Dry Riesling, from Alsace, Austria, Australia and Germany's trocken and GG wines, is crisp and mineral, with citrus and stone fruit. Off-dry Riesling, like many Mosel Kabinetts, balances a little sugar with high acidity, often at only 7.5 to 9% alcohol, tasting fresh rather than sweet.",
-      "highlight": "Dry, or off-dry and light"
+      "type": "trueFalse",
+      "prompt": "A Riesling with 40 g/l of sugar can taste only slightly sweet.",
+      "answer": true,
+      "explanation": "Its high acidity masks much of the sugar."
     },
     {
       "type": "concept",
-      "title": "Sugar and acidity",
-      "body": "The balance between sugar and acidity defines Riesling. High acidity, often 8 to 10 g/l, makes even 40 or 50 g/l of sugar taste only slightly sweet. The International Riesling Foundation created a taste profile scale, from dry to sweet, that some producers print on the back label to help buyers.",
-      "highlight": "Acidity masks sugar"
+      "title": "Dry and off-dry",
+      "body": "Dry Riesling, from Alsace, Austria, Australia and German GG, is crisp and mineral. Off-dry Riesling, like many Mosel Kabinetts, balances a little sugar with high acidity, at only 7.5 to 9% alcohol, tasting fresh rather than sweet.",
+      "highlight": "Dry, or off-dry and light"
     },
     {
       "type": "multipleChoice",
@@ -35,12 +35,12 @@
         "It's aged in oak"
       ],
       "answer": 0,
-      "explanation": "Acidity counters the perception of sweetness."
+      "explanation": "Acidity counters the sense of sweetness."
     },
     {
       "type": "concept",
       "title": "Sweet Riesling",
-      "body": "Auslese, Beerenauslese, Eiswein and Trockenbeerenauslese are sweet, sometimes extremely so: TBA can exceed 300 g/l of sugar, with only 6 to 8% alcohol. Riesling's acidity keeps them lively. These are among the longest-lived wines in the world.",
+      "body": "Auslese, Beerenauslese, Eiswein and Trockenbeerenauslese are sweet, sometimes extremely: TBA can pass 300 g/l of sugar with only 6 to 8% alcohol. Riesling's acidity keeps them lively, and they're among the longest-lived wines in the world.",
       "highlight": "TBA: over 300 g/l"
     },
     {
@@ -64,8 +64,8 @@
       "title": "What you learned",
       "points": [
         "Riesling ranges from bone dry to intensely sweet",
-        "High acidity balances sugar, making off-dry wines taste fresh",
-        "Sweet Riesling can exceed 300 g/l and live for decades"
+        "High acidity makes off-dry wines taste fresh",
+        "Sweet Riesling can pass 300 g/l and live for decades"
       ]
     }
   ]

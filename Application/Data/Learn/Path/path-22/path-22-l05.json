@@ -8,22 +8,22 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Washington State's climate",
-    "Describe Canada's wine regions",
-    "Explain how ice wine shaped Canada"
+    "Explain Washington's desert climate",
+    "Explain why vines grow on their own roots",
+    "Describe Canada's ice wine"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Washington",
-      "body": "Washington's vineyards lie east of the Cascade Mountains, which block Pacific rain. The Columbia Valley is a desert, with under 200 mm of rain a year, so all vines are irrigated from rivers. Long summer days at 46 degrees north give ripe fruit with fresh acidity. Cabernet Sauvignon, Merlot, Syrah, Riesling and Chardonnay lead.",
-      "highlight": "Rain shadow desert, irrigated"
+      "type": "trueFalse",
+      "prompt": "Washington State, famous for rain, grows its wine grapes in a desert.",
+      "answer": true,
+      "explanation": "The Cascade Mountains block the rain, so the vineyards to the east get very little and are irrigated."
     },
     {
       "type": "concept",
-      "title": "Cold winters and sandy soils",
-      "body": "Winter can drop below minus 20 degrees, damaging vines. Growers plant on slopes for air drainage and bury canes in some cases. Sandy, wind-blown soils mean phylloxera struggles, so most vines grow on their own roots. Walla Walla, Red Mountain and Yakima Valley are top AVAs.",
-      "highlight": "Own-rooted vines, cold winters"
+      "title": "Washington",
+      "body": "Washington's vineyards lie east of the Cascade Mountains, which block Pacific rain. The Columbia Valley is a desert, so vines are irrigated. Long summer days give ripe fruit with fresh acidity: Cabernet, Merlot, Riesling.",
+      "highlight": "Rain shadow desert, irrigated"
     },
     {
       "type": "selectMultiple",
@@ -31,7 +31,7 @@
       "options": [
         "Most vineyards lie east of the Cascades",
         "Vineyards are irrigated",
-        "Phylloxera is widespread",
+        "Phylloxera is everywhere",
         "Many vines grow on their own roots"
       ],
       "answers": [
@@ -39,17 +39,17 @@
         1,
         3
       ],
-      "explanation": "Sandy soils keep phylloxera at bay, so own-rooted vines are common."
+      "explanation": "Sandy soils keep phylloxera away, so many vines grow ungrafted."
     },
     {
       "type": "concept",
       "title": "Canada",
-      "body": "Canada's main regions are Ontario's Niagara Peninsula, moderated by Lake Ontario, and British Columbia's Okanagan Valley, a dry, warm valley in the interior. Reliable hard winters made Canada the world's leading ice wine producer, especially from Vidal and Riesling. The VQA system sets quality and origin rules.",
+      "body": "Canada's main regions are Niagara, in Ontario, tempered by a lake, and the dry Okanagan Valley, in British Columbia. Reliably hard winters made Canada the world leader in ice wine, from grapes frozen on the vine.",
       "highlight": "Niagara, Okanagan, ice wine"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which grape is widely used for Canadian ice wine?",
+      "prompt": "Which grape, a hardy hybrid, is widely used for Canadian ice wine?",
       "options": [
         "Vidal",
         "Cabernet Sauvignon",
@@ -57,15 +57,15 @@
         "Chardonnay"
       ],
       "answer": 0,
-      "explanation": "Vidal, a hardy hybrid, and Riesling are the main ice wine grapes."
+      "explanation": "Vidal and Riesling are the main ice wine grapes."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Washington's vineyards are an irrigated desert east of the Cascades",
-        "Cold winters and sandy soils mean many own-rooted vines",
-        "Canada leads in ice wine from Niagara and the Okanagan"
+        "Sandy soils let many vines grow on their own roots",
+        "Canada leads the world in ice wine"
       ]
     }
   ]

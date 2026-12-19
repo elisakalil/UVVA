@@ -10,48 +10,60 @@
   "objectives": [
     "Read a Madeira label",
     "Pair Madeira with food",
-    "Serve it well"
+    "Serve and keep it"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "An open bottle of Madeira must be finished within a day.",
+      "answer": false,
+      "explanation": "It's already oxidised, so it keeps for months."
+    },
+    {
       "type": "concept",
       "title": "Reading the label",
-      "body": "Madeira labels show the style, by sweetness or grape: Dry, Medium Dry, Medium Sweet, Sweet, or Sercial, Verdelho, Boal, Malvasia; and the age: 5, 10 or 15 Years Old, Colheita or Frasqueira. Canteiro may be noted. Tinta Negra can now be named. The IVBAM, the island's wine institute, certifies each bottle.",
+      "body": "Madeira labels show the sweetness or the grape, Sercial to Malvasia, and the age: 5, 10 or 15 Years Old, Colheita or Frasqueira. A label with only an age and a sweetness word is usually Tinta Negra.",
       "highlight": "Grape or sweetness, plus age"
     },
     {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Sercial suits consommé, olives, almonds and sushi; Verdelho suits mushroom soups and pâté; Boal suits cheese, nuts and fruit cake; Malvasia suits chocolate, coffee desserts and Christmas pudding. Madeira is also a classic in cooking, like Madeira sauce for beef. Serve at 12 to 16 degrees, drier styles slightly cooler.",
-      "highlight": "Consommé with Sercial; chocolate with Malmsey"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Madeira suits dark chocolate desserts?",
+      "prompt": "Which Madeira suits a dark chocolate dessert?",
       "options": [
         "Malvasia",
         "Sercial",
         "Verdelho",
-        "Rainwater"
+        "A young dry style"
       ],
       "answer": 0,
-      "explanation": "Rich, sweet Malmsey matches chocolate."
+      "explanation": "Rich Malmsey matches chocolate."
     },
     {
-      "type": "tip",
-      "body": "An open bottle of Madeira keeps for months. It's the ideal wine to keep on hand for an occasional glass."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Sercial suits consommé, olives and almonds; Verdelho, mushroom soup and pâté; Boal, cheese and fruit cake; Malvasia, chocolate and coffee desserts, or a pudim de leite. Serve at 12 to 16 °C.",
+      "highlight": "Sercial with soup, Malmsey with chocolate"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Madeira must be finished within a day of opening.",
-      "answer": false,
-      "explanation": "Not true. It's already oxidised, so it keeps for months."
+      "type": "selectMultiple",
+      "prompt": "Which suit a Boal Madeira?",
+      "options": [
+        "Aged cheese",
+        "Fruit cake",
+        "Walnuts",
+        "Raw oysters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a dry white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show grape or sweetness, and age",
+        "Labels show the grape or sweetness, and the age",
         "Sercial suits soup; Malmsey suits chocolate",
         "Opened Madeira keeps for months"
       ]

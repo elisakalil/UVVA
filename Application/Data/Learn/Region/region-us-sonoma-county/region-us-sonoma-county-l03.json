@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Russian River Valley",
-      "body": "The Russian River Valley is one of California's coolest areas, thanks to morning fog that can last until noon. Goldridge, a fine sandy loam soil, drains well. Its Pinot Noir is ripe yet fresh, with red cherry, raspberry and spice; its Chardonnay rich with citrus and acidity. Producers include Williams Selyem, Rochioli and Kistler.",
-      "highlight": "Fog until noon, Goldridge soil"
-    },
-    {
-      "type": "concept",
-      "title": "Sonoma Coast",
-      "body": "The Sonoma Coast AVA is large; its truest coastal areas, near the Pacific, like the Fort Ross-Seaview AVA, sit above the fog line at 300 to 550 m, on ridges. They give lean, high-acid Pinot Noir and Chardonnay, among California's most elegant. The West Sonoma Coast AVA, created in 2022, defines the truly coastal zone.",
-      "highlight": "Above the fog line, on ridges"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What makes the Russian River Valley so cool?",
+      "prompt": "In the Russian River Valley, morning fog can last until noon. What does that do for Pinot Noir?",
       "options": [
-        "Morning fog that can last until noon",
-        "High altitude",
-        "Snow",
-        "Lake effect"
+        "Slows ripening and keeps acidity",
+        "Makes it sweet",
+        "Causes frost",
+        "Nothing at all"
       ],
       "answer": 0,
-      "explanation": "Ocean fog flows up the river valley."
+      "explanation": "A long, slow season builds flavour while keeping the wine fresh."
     },
     {
       "type": "concept",
-      "title": "Fog and ripening",
-      "body": "Fog slows ripening by blocking morning sun and keeping temperatures low, then lifts to let afternoon sun ripen the grapes. This long, slow season builds flavour while keeping acidity. It's why Pinot Noir and Chardonnay, which need cool conditions, do so well here.",
-      "highlight": "Slow ripening keeps acidity"
+      "title": "Russian River Valley",
+      "body": "It's one of California's coolest areas. Its Pinot Noir is ripe yet fresh, with red cherry, raspberry and spice; its Chardonnay is rich, with citrus and acidity.",
+      "highlight": "Ripe yet fresh"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Sonoma's truest coastal vineyards sit on ridges above the fog.",
+      "answer": true,
+      "explanation": "Up there, Pinot Noir and Chardonnay are lean and elegant."
+    },
+    {
+      "type": "concept",
+      "title": "The true coast",
+      "body": "Near the Pacific, vineyards sit on ridges above the fog line, like in the Fort Ross-Seaview AVA. They give some of California's most elegant, high-acid Pinot Noir and Chardonnay.",
+      "highlight": "Ridges above the fog"
     },
     {
       "type": "selectMultiple",

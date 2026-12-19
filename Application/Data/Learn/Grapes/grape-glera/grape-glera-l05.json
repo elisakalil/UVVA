@@ -46,13 +46,13 @@
         "Carbonic maceration"
       ],
       "answer": 0,
-      "explanation": "The tank method keeps fresh fruit."
+      "explanation": "The tank method keeps the fruit fresh."
     },
     {
       "type": "trueFalse",
       "prompt": "Prosecco improves with ten years of ageing.",
       "answer": false,
-      "explanation": "Not true. It's best young, within 12 to 18 months."
+      "explanation": "It's best within 12 to 18 months."
     },
     {
       "type": "selectMultiple",
@@ -68,19 +68,19 @@
         1,
         2
       ],
-      "explanation": "White sparkling wines have little tannin."
+      "explanation": "White sparkling wines have almost no tannin."
     },
     {
       "type": "fillBlank",
-      "prompt": "Glera was renamed from Prosecco in ____.",
+      "prompt": "Prosecco's hill DOCG is Conegliano ____.",
       "options": [
-        "2009",
-        "1855",
-        "2019",
-        "1970"
+        "Valdobbiadene",
+        "Valpolicella",
+        "Montalcino",
+        "Franciacorta"
       ],
-      "answer": "2009",
-      "explanation": "To protect Prosecco as a place name."
+      "answer": "Valdobbiadene",
+      "explanation": "Steep hills north of Venice."
     },
     {
       "type": "summary",

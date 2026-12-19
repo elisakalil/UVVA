@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rutherglen",
-      "body": "Rutherglen, in north-east Victoria, Australia, makes some of the world's richest fortified wines from a dark-skinned Muscat Blanc à Petits Grains, called Brown Muscat. Grapes are picked very ripe, fortified, and aged for years in old casks in hot sheds, often in solera-like systems. The wines are dark, syrupy, with raisin, toffee, coffee and orange peel.",
-      "highlight": "Rutherglen: dark, syrupy, aged"
+      "type": "multipleChoice",
+      "prompt": "A dark, syrupy Muscat tastes of raisin, toffee and coffee. Where is it most likely from?",
+      "options": [
+        "Rutherglen, Australia",
+        "Asti, Italy",
+        "Alsace, France",
+        "Marlborough, New Zealand"
+      ],
+      "answer": 0,
+      "explanation": "Rutherglen makes some of the world's richest fortified Muscats."
     },
     {
       "type": "concept",
-      "title": "Classification and Setúbal",
-      "body": "Rutherglen Muscat has four levels: Rutherglen, Classic, Grand and Rare, each older and more concentrated. In Portugal, Moscatel de Setúbal, from Muscat of Alexandria near Lisbon, is fortified and macerated on skins for months, giving orange peel, apricot and honey. Aged versions reach 20 years or more.",
-      "highlight": "Rutherglen, Classic, Grand, Rare"
+      "title": "Rutherglen",
+      "body": "Rutherglen, in north-east Victoria, makes rich fortified wine from a dark-skinned Muscat. Very ripe grapes are fortified and aged for years in old casks in hot sheds, blending old and young wines. The result is dark and syrupy, with raisin, toffee and coffee.",
+      "highlight": "Dark, syrupy, long-aged"
     },
     {
       "type": "ordering",
@@ -38,21 +44,15 @@
     },
     {
       "type": "concept",
-      "title": "Age and oxygen",
-      "body": "As fortified Muscat ages in cask, it oxidises slowly and concentrates through evaporation. Fresh grape and orange blossom turn into raisin, fig, toffee, coffee and rancio, a nutty, complex character. Old Rare Rutherglen blends can include wines decades old.",
+      "title": "Setúbal and age",
+      "body": "Portugal's Moscatel de Setúbal, near Lisbon, is fortified and left on the skins for months: orange peel, apricot and honey. In cask, fortified Muscat slowly oxidises and concentrates, turning grape into raisin, fig, toffee and rancio, a nutty, complex note.",
       "highlight": "Grape becomes raisin and toffee"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Where is Rutherglen?",
-      "options": [
-        "North-east Victoria, Australia",
-        "Portugal",
-        "Sicily",
-        "Alsace"
-      ],
-      "answer": 0,
-      "explanation": "Rutherglen is in Victoria, Australia."
+      "type": "trueFalse",
+      "prompt": "As fortified Muscat ages in cask, fresh grape notes turn into raisin and toffee.",
+      "answer": true,
+      "explanation": "Slow oxidation and evaporation concentrate it."
     },
     {
       "type": "summary",

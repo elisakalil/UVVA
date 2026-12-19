@@ -2,54 +2,54 @@
   "id": "region-za-stellenbosch-l03",
   "moduleId": "region-za-stellenbosch",
   "order": 3,
-  "title": "Cabernet and Pinotage",
-  "subtitle": "Stellenbosch's two reds",
+  "title": "Pinotage and Cape blends",
+  "subtitle": "South Africa's own red",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Stellenbosch Cabernet",
     "Describe Pinotage",
-    "Explain Cape blends"
+    "Explain Cape blends",
+    "Explain the Old Vine Project"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Cabernet Sauvignon",
-      "body": "Stellenbosch Cabernet, especially from the slopes of the Simonsberg and Helderberg, combines ripe dark fruit with herbal, savoury notes and firm structure. Wards like Simonsberg-Stellenbosch and Jonkershoek Valley are known for it. Good examples age 15 to 20 years. Many call Stellenbosch South Africa's Cabernet capital.",
-      "highlight": "South Africa's Cabernet capital"
+      "type": "multipleChoice",
+      "prompt": "In 1925, a professor crossed Pinot Noir with another grape, then called Hermitage, to create Pinotage. What was that grape?",
+      "options": [
+        "Cinsault",
+        "Cabernet Sauvignon",
+        "Syrah",
+        "Merlot"
+      ],
+      "answer": 0,
+      "explanation": "Pinot plus Hermitage, the local name for Cinsault, gave Pinotage."
     },
     {
       "type": "concept",
       "title": "Pinotage",
-      "body": "Pinotage, a 1925 cross of Pinot Noir and Cinsault, then called Hermitage, gives dark fruit, plum, mulberry and smoky notes. Kanonkop, in Simonsberg-Stellenbosch, is famous for it. A Cape blend is a red blend with a significant share of Pinotage, usually 30 to 70%, with Bordeaux grapes or Shiraz, giving South Africa its own blend style.",
-      "highlight": "Pinotage and Cape blends"
+      "body": "Pinotage gives dark fruit, plum, mulberry and smoky notes. Kanonkop, on the Simonsberg slopes, is its most famous producer. It exists almost only in South Africa.",
+      "highlight": "Smoky, dark fruit"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is a Cape blend?",
-      "options": [
-        "A red blend with a significant share of Pinotage",
-        "A white blend of Chenin and Sauvignon",
-        "A sparkling wine",
-        "A sweet wine"
-      ],
-      "answer": 0,
-      "explanation": "Usually 30 to 70% Pinotage."
+      "type": "trueFalse",
+      "prompt": "A Cape blend is a red blend with a good share of Pinotage.",
+      "answer": true,
+      "explanation": "Usually 30 to 70%, with Bordeaux grapes or Shiraz."
     },
     {
       "type": "concept",
       "title": "Old vines",
-      "body": "South Africa's Old Vine Project, started in 2016, certifies vineyards over 35 years old with a Certified Heritage Vineyards seal. Stellenbosch has old Chenin, Cinsault and Pinotage vines whose low yields give concentrated wines. The project has helped save many old vineyards from being replanted.",
+      "body": "Since 2016, the Old Vine Project gives a Certified Heritage Vineyards seal to vines over 35 years old. Low yields give concentrated wines, and the seal has saved many old vineyards.",
       "highlight": "Certified Heritage Vineyards"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Pinotage's parents and partners?",
+      "prompt": "Which are linked to Pinotage?",
       "options": [
         "Pinot Noir",
         "Cinsault",
-        "Bordeaux grapes in Cape blends",
+        "Cape blends",
         "Riesling"
       ],
       "answers": [
@@ -63,8 +63,8 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Stellenbosch is South Africa's Cabernet capital",
-        "Pinotage and Cape blends are its own styles",
+        "Pinotage is a 1925 cross of Pinot Noir and Cinsault",
+        "Cape blends give South Africa its own red style",
         "The Old Vine Project protects old vineyards"
       ]
     }

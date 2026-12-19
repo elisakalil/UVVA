@@ -14,38 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape and the region: Patagonia, Neuquén, Río Negro or Chubut. Some note the latitude, like 45 degrees south, as a selling point, as altitude is in the north. Argentina's 85% rule applies.",
-      "highlight": "Grape, region, latitude"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Patagonian Pinot Noir suits lamb, Patagonian lamb roasted al asador, trout from Andean lakes, salmon and mushrooms. Malbec suits beef and game. Sémillon suits fish and poultry. Serve Pinot at 14 to 16 degrees, Malbec at 16 to 18.",
-      "highlight": "Patagonian lamb with Pinot"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which regional dish suits Patagonian Pinot Noir?",
       "options": [
         "Lamb roasted al asador",
-        "Sushi",
-        "Pad Thai",
-        "Fish and chips"
+        "Brigadeiro",
+        "Pad thai",
+        "Chocolate cake"
       ],
       "answer": 0,
-      "explanation": "Patagonian lamb is a regional speciality."
+      "explanation": "Patagonian lamb, slow-roasted over an open fire, is the regional speciality."
     },
     {
-      "type": "tip",
-      "body": "Patagonian lamb is slow-roasted on an iron cross over an open fire, al asador, a perfect match for fresh Pinot or Malbec."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Pinot Noir suits Patagonian lamb, roasted al asador, on an iron cross by the fire, plus trout, salmon and mushrooms. Malbec suits beef. Serve Pinot at 14 to 16 °C, a little cooler than Malbec.",
+      "highlight": "Lamb al asador with Pinot"
     },
     {
       "type": "trueFalse",
       "prompt": "Patagonian Pinot Noir suits trout and salmon.",
       "answer": true,
-      "explanation": "Yes. Its freshness and low tannin suit fish."
+      "explanation": "Its freshness and soft tannins suit fish."
+    },
+    {
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape and the region: Patagonia, Neuquén or Río Negro. Some print the latitude, the way northern labels print altitude.",
+      "highlight": "Grape, region, latitude"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Patagonian Pinot Noir?",
+      "options": [
+        "Roast lamb",
+        "Trout",
+        "Mushrooms",
+        "Very sweet desserts"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sweet desserts would make a dry red taste sour."
     },
     {
       "type": "summary",

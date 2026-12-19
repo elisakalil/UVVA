@@ -9,39 +9,27 @@
   "isReview": false,
   "objectives": [
     "Describe the route from producer to consumer",
-    "Explain the three-tier system",
-    "Name the main sales channels"
+    "Name the main sales channels",
+    "Explain the US three-tier system"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The chain",
-      "body": "A bottle passes through several hands. The producer sells to an importer or distributor, who sells to retailers and restaurants, who sell to you. Each step adds a margin. Large producers may also sell directly through cellar doors, clubs and online, keeping more of the price.",
-      "highlight": "Producer, importer, retailer, consumer"
-    },
-    {
-      "type": "concept",
-      "title": "Three tiers",
-      "body": "In the United States, a law from 1933, after Prohibition, created the three-tier system: producers must sell to wholesalers, who sell to retailers or restaurants. Each state sets its own rules, and some sell alcohol only through state-run shops. In many other markets, importers and distributors play similar roles, but with fewer legal restrictions.",
-      "highlight": "US: producer, wholesaler, retailer"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does the US three-tier system require?",
+      "prompt": "A Chilean wine reaches a shop in São Paulo. Who most likely brought it into the country?",
       "options": [
-        "Producers sell directly to consumers",
-        "Producers sell to wholesalers, who sell to retailers",
-        "Retailers make their own wine",
-        "Only state shops may sell wine"
+        "The shop itself, always",
+        "An importer",
+        "The Chilean government",
+        "A sommelier"
       ],
       "answer": 1,
-      "explanation": "The system separates producers, wholesalers and retailers, though some states allow exceptions."
+      "explanation": "Importers bring wine into a market and sell it on to shops and restaurants."
     },
     {
       "type": "concept",
-      "title": "Channels",
-      "body": "Off-trade means shops and supermarkets, where most wine is sold. On-trade means restaurants and bars, with higher margins. Direct to consumer includes cellar doors, wine clubs and online sales. Supermarkets dominate volume in the UK and much of Europe; on-trade shapes a wine's image.",
-      "highlight": "Off-trade, on-trade, direct"
+      "title": "The chain",
+      "body": "A bottle passes through several hands: the producer sells to an importer or distributor, who sells to shops and restaurants, who sell to you. Each step adds a margin. Selling directly, at the winery or online, keeps more for the producer.",
+      "highlight": "Producer, importer, shop, you"
     },
     {
       "type": "matchPairs",
@@ -57,22 +45,34 @@
         },
         {
           "left": "Direct to consumer",
-          "right": "Cellar door and clubs"
+          "right": "Winery shop and clubs"
         },
         {
           "left": "Importer",
           "right": "Brings wine into a market"
         }
       ],
-      "explanation": "Each channel has different margins and roles."
+      "explanation": "Each channel has its own margins and role."
+    },
+    {
+      "type": "concept",
+      "title": "Channels",
+      "body": "Off-trade means shops and supermarkets, where most wine is sold. On-trade means restaurants and bars, with higher margins. In the United States, a law from 1933 forces three tiers: producer, wholesaler, retailer.",
+      "highlight": "Off-trade, on-trade, direct"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Restaurants and bars sell most of the world's wine.",
+      "answer": false,
+      "explanation": "Most wine is sold in shops and supermarkets. Restaurants sell less, but shape a wine's image."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Wine moves from producer through importers and retailers",
-        "The US uses a legal three-tier system",
-        "Off-trade, on-trade and direct sales are the main channels"
+        "Wine moves from producer through importers to shops and restaurants",
+        "Off-trade, on-trade and direct sales are the main channels",
+        "The US splits producer, wholesaler and retailer by law"
       ]
     }
   ]

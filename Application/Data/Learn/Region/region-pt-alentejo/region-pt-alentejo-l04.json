@@ -14,22 +14,10 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show Alentejo DOC, sometimes a sub-region like Reguengos or Portalegre, or Vinho Regional Alentejano. Reserva in Portugal means higher alcohol and approval by a tasting panel; Garrafeira means longer ageing. Vinho de Talha marks clay-pot wines. Blends are common; grapes may be listed on the back.",
-      "highlight": "DOC, Regional, Reserva"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Alentejo food is rustic: black pork, porco preto, from acorn-fed pigs; lamb; migas, bread with pork; açorda, bread soup; and sheep's cheese like Serpa. Reds suit pork and lamb; Antão Vaz whites suit bacalhau and grilled fish. Serve reds at 16 to 18, slightly cool in summer.",
-      "highlight": "Porco preto, lamb, Serpa"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which Alentejo meat is a classic with its reds?",
       "options": [
-        "Porco preto, black pork",
+        "Porco preto, acorn-fed black pork",
         "Raw fish",
         "Duck confit",
         "Kangaroo"
@@ -38,21 +26,45 @@
       "explanation": "Acorn-fed black pork suits ripe Alentejo reds."
     },
     {
-      "type": "tip",
-      "body": "Alentejo reds offer ripe fruit and soft tannins at modest prices, among Portugal's most popular wines at home."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show Alentejo DOC, a sub-region, or Vinho Regional Alentejano. In Portugal, Reserva means higher quality approved by tasting; Garrafeira means longer ageing.",
+      "highlight": "DOC, Regional, Reserva, Garrafeira"
     },
     {
       "type": "trueFalse",
-      "prompt": "In Portugal, Garrafeira means longer ageing.",
+      "prompt": "In Portugal, Garrafeira means longer ageing than Reserva.",
       "answer": true,
-      "explanation": "Yes, longer than Reserva."
+      "explanation": "It's the top ageing term on Portuguese labels."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Alentejo reds suit black pork, lamb, a churrasco or a feijoada. Antão Vaz whites suit bacalhau and grilled fish. In summer, serve reds slightly cool, at about 16 °C.",
+      "highlight": "Black pork, lamb, feijoada"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a ripe Alentejo red?",
+      "options": [
+        "Black pork",
+        "Feijoada",
+        "Grilled lamb",
+        "Lemon sorbet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sorbet would make it taste bitter."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels show DOC or Regional, and Reserva or Garrafeira",
-        "Reds suit black pork and lamb",
+        "Reds suit black pork, lamb and feijoada",
         "Serve reds slightly cool in hot weather"
       ]
     }

@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The northern Rhône",
-      "body": "Marsanne is the main white grape of the northern Rhône's Hermitage, Crozes-Hermitage, Saint-Joseph and Saint-Péray, where it also makes sparkling wine. It's often blended with Roussanne, which adds aroma, acidity and finesse. In the south, it appears in Côtes du Rhône blends.",
-      "highlight": "Hermitage, Crozes, Saint-Joseph"
-    },
-    {
-      "type": "concept",
-      "title": "Roussanne",
-      "body": "Roussanne, its partner, has russet skins, from roux, and gives more aromatic, herbal, elegant wines, with better acidity. But it's harder to grow, prone to disease and irregular yields. Marsanne gives body and reliability; Roussanne gives perfume and freshness. Together they make balanced blends.",
-      "highlight": "Marsanne for body; Roussanne for freshness"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each grape to its contribution.",
+      "prompt": "Rhône whites are built from complementary grapes. Match each one to its role.",
       "pairs": [
         {
           "left": "Marsanne",
@@ -46,25 +34,37 @@
           "right": "Sparkling Marsanne"
         }
       ],
-      "explanation": "Rhône whites are built from complementary grapes."
+      "explanation": "Each brings something different."
     },
     {
       "type": "concept",
-      "title": "Victoria",
-      "body": "Australia's Victoria has some of the world's oldest Marsanne vines, at Tahbilk, in the Nagambie Lakes, planted in 1927. Tahbilk's Marsanne is unoaked, lean and citrus when young, turning honeyed and toasty after 10 years. It shows how well Marsanne can age.",
-      "highlight": "Tahbilk's 1927 vines"
+      "title": "The northern Rhône",
+      "body": "Marsanne is the main white grape of Hermitage, Crozes-Hermitage, Saint-Joseph and Saint-Péray, which also makes it sparkling. It's often blended with Roussanne. In the south, it appears in Côtes du Rhône blends.",
+      "highlight": "Hermitage, Crozes, Saint-Joseph"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Where are some of the oldest Marsanne vines in the world?",
+      "prompt": "Which grape adds aroma and acidity to Marsanne in Rhône blends?",
       "options": [
-        "Tahbilk, in Victoria, Australia",
-        "Napa",
-        "Champagne",
-        "Mosel"
+        "Roussanne",
+        "Grenache",
+        "Syrah",
+        "Chardonnay"
       ],
       "answer": 0,
-      "explanation": "Tahbilk's Marsanne vines date from 1927."
+      "explanation": "Roussanne brings perfume and freshness."
+    },
+    {
+      "type": "concept",
+      "title": "Roussanne and Victoria",
+      "body": "Roussanne, named for its russet skin, roux in French, gives perfume and freshness but is hard to grow. Marsanne gives body; together they balance. In Australia's Victoria, Tahbilk grows some of the world's oldest Marsanne, lean young and honeyed after ten years.",
+      "highlight": "Partners, and very old vines"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Some of the world's oldest Marsanne vines grow in Australia.",
+      "answer": true,
+      "explanation": "At Tahbilk, in Victoria."
     },
     {
       "type": "summary",
@@ -72,7 +72,7 @@
       "points": [
         "Marsanne leads the whites of Hermitage and Saint-Joseph",
         "Roussanne adds aroma and acidity",
-        "Australia's Tahbilk has vines from 1927"
+        "Australia's Tahbilk has some of the oldest vines"
       ]
     }
   ]

@@ -8,60 +8,60 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe the Willamette Valley",
     "Explain why Pinot Noir suits Oregon",
-    "Explain Oregon's labelling and farming culture"
+    "Describe the Willamette Valley",
+    "Describe Oregon's wine culture"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Willamette Valley",
-      "body": "Oregon's wine centre is the Willamette Valley, south of Portland, at about 45 degrees north, the same latitude as Burgundy. The climate is cool and maritime, with wet winters and dry summers. David Lett planted Pinot Noir there in 1965, and his 1975 wine did well against Burgundy in a 1979 Paris tasting.",
-      "highlight": "Cool, maritime, Burgundy's latitude"
+      "type": "multipleChoice",
+      "prompt": "Oregon's Willamette Valley sits at the same latitude as which French region?",
+      "options": [
+        "Burgundy",
+        "Provence",
+        "Champagne",
+        "Bordeaux"
+      ],
+      "answer": 0,
+      "explanation": "Both lie around 45 degrees north, and both are famous for Pinot Noir."
     },
     {
       "type": "concept",
       "title": "Pinot's natural home",
-      "body": "Pinot Noir is over 60% of Oregon's plantings. The cool climate keeps acidity and red fruit, and long, dry autumns ripen it slowly. Volcanic Jory soil in the Dundee Hills and marine sediments in places like Yamhill-Carlton give different styles. Pinot Gris and, increasingly, Chardonnay are the main whites.",
-      "highlight": "Pinot Noir: over 60%"
+      "body": "The Willamette Valley, south of Portland, is cool, with wet winters and long, dry autumns. Pinot Noir, planted there in 1965, now covers over half the vineyards, giving fresh, red-fruited wines.",
+      "highlight": "Cool, dry autumns, Pinot Noir"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does Pinot Noir thrive in the Willamette Valley?",
-      "options": [
-        "Very hot summers",
-        "A cool climate and long, dry autumns",
-        "High altitude",
-        "Heavy irrigation"
-      ],
-      "answer": 1,
-      "explanation": "Cool conditions keep acidity and fruit purity, while dry autumns let grapes ripen slowly."
+      "type": "trueFalse",
+      "prompt": "Pinot Noir is Oregon's most planted grape.",
+      "answer": true,
+      "explanation": "It covers over half the state's vineyards."
     },
     {
       "type": "concept",
-      "title": "A small-producer culture",
-      "body": "Oregon wineries are mostly small and family-run. The state requires 90% of a named grape on the label, stricter than federal rules. Sustainable, organic and biodynamic farming are widespread. Burgundian houses like Maison Joseph Drouhin invested from 1987, a sign of respect for the region.",
-      "highlight": "Small, family-run, strict on varieties"
+      "title": "Small and careful",
+      "body": "Oregon wineries are mostly small and family-run, and organic farming is common. The state asks 90% of a named grape on the label, stricter than the national rule. Even Burgundy producers have invested there.",
+      "highlight": "Small, family-run, strict labels"
     },
     {
       "type": "matchPairs",
       "prompt": "Match each Oregon feature to its detail.",
       "pairs": [
         {
-          "left": "David Lett",
-          "right": "Planted Pinot Noir, 1965"
+          "left": "Willamette Valley",
+          "right": "Main wine region"
         },
         {
-          "left": "Dundee Hills",
-          "right": "Volcanic Jory soil"
-        },
-        {
-          "left": "Joseph Drouhin",
-          "right": "Burgundian investment, 1987"
+          "left": "Pinot Noir",
+          "right": "Most planted grape"
         },
         {
           "left": "Pinot Gris",
           "right": "Main white grape"
+        },
+        {
+          "left": "90%",
+          "right": "Minimum of a named grape"
         }
       ],
       "explanation": "Oregon's history is short but focused."
@@ -71,8 +71,8 @@
       "title": "What you learned",
       "points": [
         "The Willamette Valley lies at Burgundy's latitude",
-        "Pinot Noir is over 60% of plantings",
-        "Oregon is mostly small producers, with strict labelling"
+        "Pinot Noir covers over half the vineyards",
+        "Oregon is mostly small producers, with strict labels"
       ]
     }
   ]

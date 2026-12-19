@@ -14,38 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Pinotage is a grape created in South Africa in 1925. From which two grapes?",
+      "options": [
+        "Pinot Noir and Cinsault",
+        "Pinot Gris and Syrah",
+        "Pinot Noir and Cabernet",
+        "Chenin and Merlot"
+      ],
+      "answer": 0,
+      "explanation": "Cinsault was then called Hermitage in South Africa: Pinot plus Hermitage gave Pinotage."
+    },
+    {
       "type": "concept",
       "title": "Pinotage",
-      "body": "Pinotage was created in 1925 by Professor Abraham Perold at Stellenbosch University, crossing Pinot Noir with Cinsault, which was then called Hermitage. It gives dark, red-fruited wines, sometimes with smoky or banana notes. Some modern versions are lighter and fresher; others are oaked and rich. It is South Africa's own grape.",
+      "body": "A professor at Stellenbosch crossed Pinot Noir with Cinsault in 1925. Pinotage gives dark, red-fruited wines, sometimes smoky. Some modern versions are light and fresh; others, oaked and rich. It is South Africa's own grape.",
       "highlight": "Pinot Noir x Cinsault, 1925"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Pinotage is grown mainly in France.",
+      "answer": false,
+      "explanation": "It was born in South Africa and remains its signature grape."
     },
     {
       "type": "concept",
       "title": "Chenin Blanc",
-      "body": "South Africa has more Chenin Blanc than any other country, about 17,000 hectares. Once used for bulk and brandy, it now makes fine dry whites from old bush vines, especially in Swartland, Stellenbosch and Paarl. Styles range from fresh and unoaked to rich and barrel-fermented. The Old Vine Project certifies vineyards over 35 years old.",
-      "highlight": "Most Chenin in the world"
+      "body": "South Africa grows more Chenin Blanc than any other country, even France, its homeland. Once used for brandy, it now makes fine dry whites from old bush vines. A seal certifies vineyards over 35 years old.",
+      "highlight": "The world's most Chenin"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Pinotage is a cross of Pinot Noir and Cinsault.",
-      "answer": true,
-      "explanation": "Yes. Cinsault was called Hermitage in South Africa, which explains the name Pinotage."
-    },
-    {
-      "type": "tip",
-      "body": "Look for the Certified Heritage Vineyards seal on South African labels. It shows the wine comes from a registered vineyard over 35 years old."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which country grows the most Chenin Blanc?",
+      "type": "selectMultiple",
+      "prompt": "Which statements about South Africa are true?",
       "options": [
-        "France",
-        "South Africa",
-        "Australia",
-        "Argentina"
+        "It grows the most Chenin Blanc in the world",
+        "Pinotage was created there",
+        "Old vineyards can be certified",
+        "Its main grape is Malbec"
       ],
-      "answer": 1,
-      "explanation": "South Africa has more Chenin than France, its homeland."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Malbec is Argentina's signature, not South Africa's."
     },
     {
       "type": "summary",
@@ -53,7 +65,7 @@
       "points": [
         "Pinotage, created in 1925, is South Africa's own grape",
         "South Africa grows the most Chenin Blanc in the world",
-        "Old vines are certified and drive quality"
+        "Certified old vines drive quality"
       ]
     }
   ]

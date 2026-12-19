@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Spice and grill",
-      "body": "Carmenère's soft tannins and peppery spice suit grilled meat, roast pork, spicy sausages and dishes with paprika, cumin or roasted peppers. It handles mild spice better than tannic reds. In Chile, it goes with empanadas and pastel de choclo, a corn and beef pie.",
-      "highlight": "Grilled meat, peppers, mild spice"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees. Most Carmenère is best within five years, when fruit is fresh. Top examples from Peumo or Apalta, often blended with Cabernet, age 10 years or more. Decanting helps young, oaked examples.",
-      "highlight": "Most within five years"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Why does Carmenère handle mildly spicy dishes well?",
       "options": [
@@ -35,24 +23,48 @@
         "It's a white wine"
       ],
       "answer": 0,
-      "explanation": "Firm tannins clash with chilli; Carmenère's soft tannins are more forgiving."
+      "explanation": "Firm tannins clash with chilli; soft ones are more forgiving."
     },
     {
-      "type": "tip",
-      "body": "Try Carmenère with roasted red peppers or a dish with smoked paprika. The wine's own pepper and spice notes come forward."
+      "type": "concept",
+      "title": "Spice and grill",
+      "body": "Carmenère suits grilled meat, roast pork, sausages and dishes with paprika, cumin or roasted peppers. In Chile it meets empanadas; in Brazil, a linguiça on the grill.",
+      "highlight": "Grill, peppers, mild spice"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Carmenère is made to age for decades.",
       "answer": false,
-      "explanation": "Not true. Most is best within five years; only top examples age longer."
+      "explanation": "Most is best within five years; only top examples age longer."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 16 to 18 °C. Most Carmenère is best within five years, when the fruit is fresh. Top examples from Peumo or Apalta, often blended with Cabernet, age 10 years or more.",
+      "highlight": "Most within five years"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a Carmenère?",
+      "options": [
+        "Grilled linguiça",
+        "Roasted red peppers",
+        "Smoked paprika dishes",
+        "Raw oysters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Carmenère suits grilled meat, peppers and mild spice",
-        "Serve at 16 to 18 degrees",
+        "Serve at 16 to 18 °C",
         "Most is best within five years"
       ]
     }

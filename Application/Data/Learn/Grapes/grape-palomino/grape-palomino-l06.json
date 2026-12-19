@@ -23,7 +23,7 @@
         "It's high in acidity"
       ],
       "answer": 0,
-      "explanation": "Neutrality lets flor and oxidation speak."
+      "explanation": "Neutrality lets flor and oxygen speak."
     },
     {
       "type": "matchPairs",
@@ -46,29 +46,29 @@
           "right": "Wine drawn for bottling"
         }
       ],
-      "explanation": "Jerez's vocabulary describes its unique process."
+      "explanation": "Jerez's vocabulary describes a unique process."
     },
     {
       "type": "trueFalse",
       "prompt": "Oloroso ages under flor.",
       "answer": false,
-      "explanation": "Not true. It's fortified to 17%, which stops flor, so it ages with oxygen."
+      "explanation": "It's fortified to 17%, which stops flor, so it ages with oxygen."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are part of the Sherry triangle?",
+      "prompt": "Which towns form the Sherry triangle?",
       "options": [
         "Jerez de la Frontera",
         "Sanlúcar de Barrameda",
         "El Puerto de Santa María",
-        "Rioja"
+        "Logroño"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Rioja is far to the north."
+      "explanation": "Logroño is the capital of Rioja, far to the north."
     },
     {
       "type": "ordering",
@@ -79,7 +79,7 @@
         "Oloroso",
         "Pedro Ximénez"
       ],
-      "explanation": "Biological ageing keeps wine pale; oxidation and dried grapes darken it."
+      "explanation": "Flor keeps wine pale; oxygen and dried grapes darken it."
     },
     {
       "type": "summary",

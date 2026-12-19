@@ -14,46 +14,58 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A hot afternoon in Brazil, and a Beaujolais is on the table. How should you serve it?",
+      "options": [
+        "Slightly cool, 12 to 14 °C",
+        "At room temperature, 28 °C",
+        "Ice cold, 4 °C",
+        "Warmed up"
+      ],
+      "answer": 0,
+      "explanation": "A little chill keeps its fruit lively."
+    },
+    {
       "type": "concept",
-      "title": "Versatile and light",
-      "body": "Gamay's low tannin and fresh acidity make it very food-friendly. It suits charcuterie, roast chicken, salmon, pâté and Lyon's bistro food, like saucisson and andouillette. It handles light spice better than tannic reds. It's a great picnic wine.",
-      "highlight": "Charcuterie, chicken, bistro food"
+      "title": "Light and versatile",
+      "body": "Gamay's low tannin and fresh acidity make it very food-friendly: charcuterie, roast chicken, salmon, pâté and Lyon's bistro food. It handles light spice better than tannic reds. In Brazil, think a board of frios or a picnic.",
+      "highlight": "Charcuterie, chicken, picnics"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Some Beaujolais crus can age ten years or more.",
+      "answer": true,
+      "explanation": "Morgon and Moulin-à-Vent are known for ageing well."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve slightly cool, 12 to 14 degrees; a little chill brings out its fruit. Nouveau within months; Beaujolais and Villages within two or three years. Structured crus, like Morgon and Moulin-à-Vent, can age 10 years or more, becoming more like Pinot Noir, a process called pinoter.",
-      "highlight": "Serve slightly cool"
+      "body": "Serve at 12 to 14 °C. Drink Nouveau within months, Beaujolais and Villages within two or three years. Structured crus like Morgon and Moulin-à-Vent age ten years or more, turning Pinot-like; locals say the wine pinote.",
+      "highlight": "Slightly cool; crus can age"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What temperature suits Gamay?",
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Gamay?",
       "options": [
-        "Slightly cool, 12 to 14 degrees",
-        "Very warm, 22 degrees",
-        "Ice cold, 4 degrees",
-        "Hot"
+        "Charcuterie",
+        "Roast chicken",
+        "Salmon",
+        "Rich chocolate cake"
       ],
-      "answer": 0,
-      "explanation": "A slight chill keeps its fruit lively."
-    },
-    {
-      "type": "tip",
-      "body": "Aged Morgon and Moulin-à-Vent can taste surprisingly like Burgundy. Locals say the wine pinote, becomes Pinot-like, with age."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Some Beaujolais crus can age 10 years or more.",
-      "answer": true,
-      "explanation": "Yes. Morgon and Moulin-à-Vent are known for ageing well."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chocolate cake needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Gamay suits charcuterie, chicken and bistro food",
-        "Serve slightly cool, 12 to 14 degrees",
-        "Morgon and Moulin-à-Vent can age 10 years or more"
+        "Serve at 12 to 14 °C",
+        "Morgon and Moulin-à-Vent can age ten years or more"
       ]
     }
   ]

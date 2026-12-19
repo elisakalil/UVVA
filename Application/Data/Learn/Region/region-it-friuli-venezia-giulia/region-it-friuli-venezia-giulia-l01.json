@@ -14,20 +14,20 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Friuli's best hills continue across the border into Slovenia.",
+      "answer": true,
+      "explanation": "Italy's Collio becomes Slovenia's Brda, with the same soils and grapes."
+    },
+    {
       "type": "concept",
       "title": "A border region",
-      "body": "Friuli-Venezia Giulia is Italy's north-eastern corner, bordered by Austria to the north and Slovenia to the east, with the Adriatic to the south. The best vineyards are in the eastern hills: Collio and Colli Orientali del Friuli, on the Slovenian border. The flat Grave plain, in the centre, makes larger volumes.",
+      "body": "Friuli-Venezia Giulia is Italy's north-eastern corner, between Austria, Slovenia and the Adriatic. The best vineyards are in the eastern hills, Collio and Colli Orientali. The Alps block cold winds; the sea brings warmth.",
       "highlight": "Collio and Colli Orientali"
     },
     {
-      "type": "concept",
-      "title": "Alpine and Adriatic",
-      "body": "The climate is shaped by both the Alps, which protect from cold northern winds, and the Adriatic, which brings warm, humid air. The meeting creates a good day and night range and plenty of rain. The hills' soil, ponca, a layered marl and sandstone, drains well and gives mineral, structured whites.",
-      "highlight": "Ponca: marl and sandstone"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is ponca?",
+      "prompt": "Friuli's hill vineyards grow on ponca. What is it?",
       "options": [
         "A layered marl and sandstone soil",
         "A grape",
@@ -35,26 +35,36 @@
         "A wind"
       ],
       "answer": 0,
-      "explanation": "Ponca gives Friuli's hill whites their structure."
+      "explanation": "Ponca drains well and gives Friuli's hill whites their structure."
     },
     {
       "type": "concept",
       "title": "A crossroads",
-      "body": "Friuli has been Roman, Venetian, Austrian and Italian, and its eastern hills continue into Slovenia's Brda. Collio and Brda share grapes, soils and traditions, divided by a border drawn after the Second World War. That crossroads culture shows in its food and in its openness to new and old winemaking.",
-      "highlight": "Collio and Slovenia's Brda"
+      "body": "Friuli has been Roman, Venetian, Austrian and Italian. That mix shows in its food and in its openness to both very modern and very ancient ways of making wine.",
+      "highlight": "Roman, Venetian, Austrian, Italian"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Friuli's Collio continues across the border into Slovenia.",
-      "answer": true,
-      "explanation": "Yes, as Brda, with similar soils and grapes."
+      "type": "selectMultiple",
+      "prompt": "What shapes Friuli?",
+      "options": [
+        "The Alps",
+        "The Adriatic",
+        "The Slovenian border",
+        "A hot desert"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Friuli is green and fresh, not desert."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Friuli is Italy's north-eastern corner, near Slovenia",
-        "The Alps and Adriatic shape its climate",
+        "Friuli is Italy's north-eastern corner, beside Slovenia",
+        "The Alps and the Adriatic shape its climate",
         "Ponca soils give its hill whites structure"
       ]
     }

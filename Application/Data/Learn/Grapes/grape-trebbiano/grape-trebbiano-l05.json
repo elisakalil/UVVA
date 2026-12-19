@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Simple whites",
-      "body": "Dry Trebbiano suits light, simple food: salads, grilled fish, seafood pasta, fried food and antipasti. Its acidity and neutrality make it refreshing. Lugana, from Turbiana, suits lake fish. Trebbiano d'Abruzzo from top producers suits richer fish and white meat.",
-      "highlight": "Seafood pasta, antipasti"
-    },
-    {
-      "type": "concept",
-      "title": "Vin Santo",
-      "body": "In Tuscany, Vin Santo is served with cantucci, almond biscuits, dipped into the glass. It also suits blue cheese, nut tarts and dried fruit. Serve at 12 to 14 degrees. It keeps for weeks once opened.",
-      "highlight": "With cantucci"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Tuscan biscuits are traditionally dipped in Vin Santo?",
+      "prompt": "In Tuscany, which biscuits are dipped into a glass of Vin Santo?",
       "options": [
         "Cantucci",
         "Macarons",
@@ -38,8 +26,22 @@
       "explanation": "Almond cantucci are the classic match."
     },
     {
-      "type": "tip",
-      "body": "Serve dry Trebbiano well chilled and young. Its charm is freshness, not complexity."
+      "type": "concept",
+      "title": "Simple whites",
+      "body": "Dry Trebbiano suits light food: salads, grilled fish, seafood pasta, fried snacks and antipasti. In Brazil, try it with pastel or bolinho de bacalhau. Lugana suits lake fish; top Trebbiano d'Abruzzo, richer fish and white meat.",
+      "highlight": "Seafood pasta, antipasti"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Dry Trebbiano is best young and well chilled.",
+      "answer": true,
+      "explanation": "Its charm is freshness, not complexity."
+    },
+    {
+      "type": "concept",
+      "title": "Vin Santo",
+      "body": "Vin Santo suits cantucci, blue cheese, nut tarts and dried fruit. Serve at 12 to 14 °C, and dry Trebbiano at 7 to 9 °C. Vin Santo keeps for weeks once opened.",
+      "highlight": "With cantucci"
     },
     {
       "type": "selectMultiple",

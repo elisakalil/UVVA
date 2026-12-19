@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A family",
-      "body": "Muscat is a family of over 200 grapes. The finest is Muscat Blanc à Petits Grains, small-berried, used in Asti, Alsace, Beaumes-de-Venise and Rutherglen. Muscat of Alexandria, larger-berried and less refined, grows in Spain, Portugal's Setúbal, Sicily as Zibibbo, and Chile. Muscat Ottonel, lighter, grows in Alsace and Austria. Some Muscats are pink or black.",
-      "highlight": "Petits Grains, Alexandria, Ottonel"
-    },
-    {
-      "type": "concept",
-      "title": "Ancient roots",
-      "body": "Muscat is among the oldest grapes, probably from Greece or the eastern Mediterranean; the Greeks and Romans spread it. Muscat Blanc à Petits Grains is thought to be the oldest; Muscat of Alexandria is its offspring with a table grape. It grows in Greece, as Moschato on Samos, and across the Mediterranean.",
-      "highlight": "Spread by Greeks and Romans"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each Muscat to its region.",
+      "prompt": "Muscat is a big family. Match each member to its region.",
       "pairs": [
         {
           "left": "Muscat Blanc à Petits Grains",
@@ -49,8 +37,10 @@
       "explanation": "The Muscat family spreads around the Mediterranean."
     },
     {
-      "type": "tip",
-      "body": "Zibibbo, Sicily's name for Muscat of Alexandria, makes the famous Passito di Pantelleria from sun-dried grapes on a volcanic island south of Sicily."
+      "type": "concept",
+      "title": "A family",
+      "body": "Muscat is a family of over 200 grapes. The finest is Muscat Blanc à Petits Grains, small-berried. Muscat of Alexandria, larger and less refined, grows in Spain, Portugal and Sicily, where it's Zibibbo. Muscat Ottonel is lighter. Some Muscats are pink or black.",
+      "highlight": "Petits Grains, Alexandria, Ottonel"
     },
     {
       "type": "multipleChoice",
@@ -63,6 +53,18 @@
       ],
       "answer": 0,
       "explanation": "Its small berries give the most refined wines."
+    },
+    {
+      "type": "concept",
+      "title": "Ancient roots",
+      "body": "Muscat is among the oldest grapes, probably from Greece or the eastern Mediterranean; Greeks and Romans spread it. Many Muscats are also table grapes and raisins. On Pantelleria, an island off Sicily, sun-dried Zibibbo makes a famous sweet Passito.",
+      "highlight": "Spread by Greeks and Romans"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Greeks and Romans helped spread Muscat around the Mediterranean.",
+      "answer": true,
+      "explanation": "It's one of the oldest known grape families."
     },
     {
       "type": "summary",

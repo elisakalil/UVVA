@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Noble rot every year",
-      "body": "Around Lake Neusiedl, autumn mists from the shallow water, followed by warm, sunny days, create ideal conditions for noble rot, Botrytis cinerea, almost every year. That makes the area one of the most reliable sources of sweet wine in the world. Illmitz and Apetlon, on the east shore, are famous for it.",
-      "highlight": "Reliable noble rot"
-    },
-    {
-      "type": "concept",
-      "title": "Categories",
-      "body": "Austria uses Prädikat categories similar to Germany's: Spätlese, Auslese, Beerenauslese, Eiswein, Strohwein or Schilfwein, from grapes dried on straw or reeds, and Trockenbeerenauslese. Ausbruch, between BA and TBA, is a historic style. Grapes include Welschriesling, Chardonnay, Scheurebe and Pinot Blanc. Alois Kracher made the area world-famous.",
-      "highlight": "BA, TBA, Schilfwein, Ausbruch"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Lake Neusiedl favour noble rot almost every year?",
+      "prompt": "Some regions get noble rot only in rare years. Around Lake Neusiedl, it comes almost every year. Why?",
       "options": [
         "Autumn mists followed by sunny days",
         "Constant rain",
@@ -39,22 +27,44 @@
     },
     {
       "type": "concept",
+      "title": "Noble rot every year",
+      "body": "Noble rot is a fungus that dries the grapes and concentrates sugar and acidity. Here it's so reliable that the lake is one of the world's surest sources of sweet wine. Alois Kracher made it famous.",
+      "highlight": "Reliable noble rot"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are Austrian sweet wine categories?",
+      "options": [
+        "Beerenauslese",
+        "Trockenbeerenauslese",
+        "Schilfwein",
+        "Crianza"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Crianza is Spanish."
+    },
+    {
+      "type": "concept",
       "title": "Ruster Ausbruch",
-      "body": "The town of Rust, on the west shore, has made Ausbruch since at least the 17th century, a sweet wine from botrytised berries mixed with base wine, similar to Tokaji Aszú. Its fame earned Rust the status of a free town in 1681. Ruster Ausbruch DAC protects it today; Furmint is being revived here for it.",
+      "body": "The town of Rust has made Ausbruch since at least the 17th century: rotten berries soaked in base wine, like Hungary's Tokaji Aszú. Schilfwein, from grapes dried on reeds, is another local style.",
       "highlight": "Rust's historic Ausbruch"
     },
     {
       "type": "trueFalse",
-      "prompt": "Ruster Ausbruch is similar in method to Tokaji Aszú.",
+      "prompt": "Ruster Ausbruch is made like Tokaji Aszú.",
       "answer": true,
-      "explanation": "Yes. Botrytised berries are added to base wine."
+      "explanation": "Botrytised berries are soaked in base wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Lake Neusiedl brings noble rot almost every year",
-        "BA, TBA and Schilfwein are key sweet categories",
+        "Beerenauslese, Trockenbeerenauslese and Schilfwein are key sweet categories",
         "Ruster Ausbruch is a historic style, like Aszú"
       ]
     }

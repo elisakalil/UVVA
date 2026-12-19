@@ -8,44 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Piedmont's climate and hills",
+    "Explain why Nebbiolo gets the best slopes",
     "Compare Barolo and Barbaresco",
     "Name Piedmont's other grapes"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "At the foot of the mountains",
-      "body": "Piedmont means foot of the mountains, surrounded by the Alps on three sides. The climate is continental, with autumn fog. The best vineyards are on the Langhe and Roero hills around Alba, on calcareous marl. South-facing slopes are kept for Nebbiolo, which ripens last; others go to Barbera, Dolcetto or Moscato.",
-      "highlight": "Langhe hills, fog, Nebbiolo on the best slopes"
+      "type": "multipleChoice",
+      "prompt": "In Piedmont, the sunniest slopes go to Nebbiolo. Why does it get the best spots?",
+      "options": [
+        "It is the cheapest grape",
+        "It ripens last and needs every bit of sun",
+        "It hates the shade of trees",
+        "The law forbids other grapes"
+      ],
+      "answer": 1,
+      "explanation": "Nebbiolo ripens very late, into foggy October, so it needs the warmest, south-facing hills."
     },
     {
       "type": "concept",
       "title": "Barolo and Barbaresco",
-      "body": "Barolo and Barbaresco are both 100% Nebbiolo DOCGs. Barolo must age at least 38 months, 18 in wood; Barbaresco at least 26 months, 9 in wood. Barbaresco is slightly warmer and lower, often a little earlier to approach. Since 2010, both list named vineyards, called MGA, such as Cannubi in Barolo.",
-      "highlight": "Barolo: 38 months. Barbaresco: 26."
+      "body": "In the Langhe hills, around Alba, Nebbiolo makes Barolo and Barbaresco: pale in colour, but high in tannin and acidity, with rose and tar aromas. Barolo ages at least 38 months; Barbaresco, slightly softer, 26.",
+      "highlight": "Pale colour, big tannin"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is the minimum total ageing for Barolo?",
-      "options": [
-        "12 months",
-        "26 months",
-        "38 months",
-        "62 months"
-      ],
-      "answer": 2,
-      "explanation": "Barolo needs 38 months, including 18 in wood. 62 months is for Barolo Riserva; 26 for Barbaresco."
+      "type": "trueFalse",
+      "prompt": "Barolo's pale colour means it is a light wine.",
+      "answer": false,
+      "explanation": "Nebbiolo is pale but has firm tannin and high acidity. Colour doesn't tell you the structure."
     },
     {
       "type": "concept",
-      "title": "Barbera, Dolcetto and Moscato",
-      "body": "Barbera is Piedmont's most planted red: deep colour, high acidity, low tannin, often from Asti or Alba. Dolcetto is softer and earlier-drinking, with dark fruit and bitter almond. Moscato Bianco makes Asti and Moscato d'Asti. In the Roero, Arneis is a fragrant white; in the south-east, Gavi is made from Cortese.",
-      "highlight": "Barbera, Dolcetto, Moscato, Arneis, Cortese"
+      "title": "The other grapes",
+      "body": "Barbera is Piedmont's most planted red: deep colour, high acidity, low tannin. Dolcetto is soft and early drinking. Moscato makes the sweet, lightly sparkling Moscato d'Asti, and Cortese makes the white Gavi.",
+      "highlight": "Barbera, Dolcetto, Moscato, Cortese"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its typical character.",
+      "prompt": "Match each grape to its character.",
       "pairs": [
         {
           "left": "Nebbiolo",
@@ -57,22 +57,22 @@
         },
         {
           "left": "Dolcetto",
-          "right": "Soft, early-drinking"
+          "right": "Soft, early drinking"
         },
         {
           "left": "Cortese",
           "right": "White wine of Gavi"
         }
       ],
-      "explanation": "Piedmont's grapes divide the hills by ripening time."
+      "explanation": "Piedmont's grapes share the hills by ripening time."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Piedmont's best slopes, in the Langhe, go to Nebbiolo",
-        "Barolo and Barbaresco are 100% Nebbiolo with long ageing",
-        "Barbera, Dolcetto, Moscato, Arneis and Cortese fill out the region"
+        "Nebbiolo ripens last and gets the best slopes",
+        "Barolo and Barbaresco are Nebbiolo: pale, tannic, long-lived",
+        "Barbera, Dolcetto, Moscato and Cortese fill out the region"
       ]
     }
   ]

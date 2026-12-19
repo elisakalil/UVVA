@@ -14,32 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "A Mosel label shows the producer, the village plus vineyard, like Bernkasteler Doctor, the grape, the Prädikat, like Spätlese, the vintage and sometimes trocken. VDP estates use their own classification: Gutswein, Ortswein, Erste Lage and Grosse Lage, with GG, Grosses Gewächs, for dry top wines. The AP number shows official testing.",
-      "highlight": "Village plus vineyard, Prädikat"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Off-dry Mosel Kabinett suits spicy Asian food, like Thai and Sichuan, and smoked fish. Dry Riesling suits trout, pork and sauerkraut. Spätlese suits roast pork with apples. Sweet Auslese and BA suit fruit desserts, foie gras and blue cheese. Serve at 7 to 10 degrees.",
-      "highlight": "Spicy food with Kabinett"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which food suits an off-dry Mosel Kabinett?",
+      "prompt": "A spicy Thai curry. Which Mosel wine?",
       "options": [
-        "Spicy Thai dishes",
-        "Grilled steak",
-        "Chocolate cake",
-        "Roast lamb"
+        "An off-dry Kabinett",
+        "A heavy red",
+        "A dry sparkling wine",
+        "A sweet fortified wine"
       ],
       "answer": 0,
-      "explanation": "Sugar and acidity calm chilli heat."
+      "explanation": "A touch of sugar and bright acidity calm the heat."
     },
     {
-      "type": "tip",
-      "body": "Mosel Riesling ages remarkably. A 20-year-old Spätlese often tastes less sweet and more complex than a young one."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "A Mosel label shows the producer, village plus vineyard, like Bernkasteler Doctor, the Prädikat and the vintage. VDP estates, a group of top producers, use GG for their dry top wines.",
+      "highlight": "Village plus vineyard, Prädikat"
     },
     {
       "type": "selectMultiple",
@@ -56,6 +46,18 @@
         2
       ],
       "explanation": "Gran Reserva is Spanish."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Kabinett suits spicy Asian food and smoked fish; dry Riesling, trout and pork; Spätlese, roast pork with apple. Sweet Auslese suits fruit desserts and blue cheese. Serve at 7 to 10 °C.",
+      "highlight": "Spice with Kabinett"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Mosel Riesling can age for decades.",
+      "answer": true,
+      "explanation": "An old Spätlese tastes less sweet and more complex."
     },
     {
       "type": "summary",

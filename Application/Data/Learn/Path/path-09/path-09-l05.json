@@ -9,25 +9,31 @@
   "isReview": false,
   "objectives": [
     "Describe Chenin Blanc's range in the Loire",
-    "Describe Chenin in South Africa",
-    "Explain Sémillon's styles in Bordeaux and Australia"
+    "Explain noble rot",
+    "Describe Sémillon's styles"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In the same French valley, one grape makes sparkling, dry and sweet dessert wine. Which grape?",
+      "options": [
+        "Chardonnay",
+        "Chenin Blanc",
+        "Sauvignon Blanc",
+        "Viognier"
+      ],
+      "answer": 1,
+      "explanation": "Chenin Blanc's high acidity lets the Loire make every style from it, from dry to sweet and sparkling."
+    },
+    {
       "type": "concept",
       "title": "Chenin Blanc",
-      "body": "Chenin Blanc has very high acidity and flavours of apple, quince and honey. In the Loire's Anjou and Touraine it makes every style: dry, off-dry, sweet and sparkling. Vouvray can be any of these; Savennières is dry and long-lived; Coteaux du Layon is sweet, often from noble rot. South Africa grows more Chenin than any other country.",
+      "body": "Chenin Blanc has very high acidity and flavours of apple, quince and honey. In the Loire it makes every style: Vouvray can be dry, sweet or sparkling; Savennières is dry and long-lived. South Africa grows the most Chenin.",
       "highlight": "Chenin: high acid, dry to sweet"
     },
     {
-      "type": "concept",
-      "title": "Sémillon",
-      "body": "Sémillon has thin skins, low acidity and a waxy, lemony texture. Thin skins make it prone to noble rot, the fungus Botrytis cinerea, which shrivels berries and concentrates sugar. That's why it is the main grape of Sauternes. In Australia's Hunter Valley, picked early at about 10 to 11%, it makes lean whites that turn toasty and honeyed after ten years, without oak.",
-      "highlight": "Thin skins, noble rot, Sauternes"
-    },
-    {
       "type": "selectMultiple",
-      "prompt": "Which styles can Chenin Blanc make in the Loire?",
+      "prompt": "Which styles does Chenin Blanc make in the Loire?",
       "options": [
         "Dry",
         "Sweet",
@@ -39,33 +45,27 @@
         1,
         2
       ],
-      "explanation": "Chenin is made dry, off-dry, sweet and sparkling in the Loire. Fortified wines aren't a Loire tradition."
+      "explanation": "Chenin is made dry, sweet and sparkling in the Loire. Fortified wines are not a Loire tradition."
     },
     {
       "type": "concept",
-      "title": "Blends and roles",
-      "body": "In Bordeaux, Sémillon is blended with Sauvignon Blanc: Sémillon gives body and texture, Sauvignon gives acidity and aroma. South Africa's Chenin often comes from old bush vines in Swartland and Stellenbosch, giving concentrated dry wines, sometimes oaked, that now rank among the country's best.",
-      "highlight": "Sémillon for body, Sauvignon for lift"
+      "title": "Sémillon and noble rot",
+      "body": "Sémillon has thin skins, low acidity and a waxy texture. Thin skins let in noble rot, a fungus that shrivels the berries and concentrates their sugar: that is how Sauternes is made. In Bordeaux it is also blended with Sauvignon for dry whites.",
+      "highlight": "Thin skins, noble rot, Sauternes"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why is Sémillon so suited to making Sauternes?",
-      "options": [
-        "Its thick skins resist rot",
-        "Its thin skins are prone to noble rot",
-        "It has very high acidity",
-        "It ripens very early"
-      ],
-      "answer": 1,
-      "explanation": "Thin skins let Botrytis cinerea attack, concentrating sugar. That's what makes Sauternes sweet."
+      "type": "trueFalse",
+      "prompt": "Sémillon's thin skins make it prone to noble rot.",
+      "answer": true,
+      "explanation": "Thin skins let the fungus in, concentrating the sugar. That is why Sémillon is the main grape of Sauternes."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Chenin Blanc makes dry, sweet and sparkling wines in the Loire",
-        "South Africa grows the most Chenin, often from old vines",
-        "Sémillon gives body, ages well in the Hunter and suits noble rot"
+        "Noble rot shrivels berries and concentrates their sugar",
+        "Sémillon is the main grape of Sauternes"
       ]
     }
   ]

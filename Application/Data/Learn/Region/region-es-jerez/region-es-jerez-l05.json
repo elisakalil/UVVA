@@ -14,16 +14,21 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Amontillado and Palo Cortado",
-      "body": "Amontillado starts as a Fino under flor, then the flor fades or is killed by fortifying to about 17%, and the wine ages oxidatively. It's amber, dry, with hazelnut, toffee and saline notes. Palo Cortado is rare: a wine that loses its flor early, combining Amontillado's delicate aroma with Oloroso's richer body.",
-      "highlight": "Amontillado: flor, then oxygen"
+      "type": "ordering",
+      "prompt": "From the palest to the darkest. Order these Sherries.",
+      "items": [
+        "Manzanilla",
+        "Amontillado",
+        "Oloroso",
+        "Pedro Ximénez"
+      ],
+      "explanation": "Flor keeps wine pale; oxygen and dried grapes darken it."
     },
     {
       "type": "concept",
-      "title": "Oloroso",
-      "body": "Oloroso, fragrant, is fortified to about 17% from the start, never has flor, and ages with oxygen for years. It darkens to mahogany, with walnut, leather, dried fruit and spice. It's naturally dry, despite seeming rich. As water evaporates, alcohol can rise to 20% or more.",
-      "highlight": "Oloroso: oxidative, dry, walnut"
+      "title": "Amontillado and Oloroso",
+      "body": "Amontillado starts under flor, then loses it and ages with oxygen: amber, dry, with hazelnut. Oloroso never has flor and ages with oxygen for years: mahogany, dry, with walnut and spice.",
+      "highlight": "Amontillado: flor, then oxygen"
     },
     {
       "type": "matchPairs",
@@ -51,26 +56,21 @@
     {
       "type": "concept",
       "title": "Sweet styles",
-      "body": "Pedro Ximénez Sherry is black, syrupy and very sweet, with raisin, fig, coffee and liquorice. Moscatel is sweet and floral. Cream Sherry blends Oloroso with sweet wine; Pale Cream blends Fino with sweetening. Age statements, VOS, 20 years, and VORS, 30 years, mark very old Sherries.",
+      "body": "PX is black, syrupy and very sweet, with raisin, fig and coffee. Cream Sherry blends Oloroso with sweet wine. VOS, 20 years, and VORS, 30 years, mark very old Sherries.",
       "highlight": "PX, Cream, VOS and VORS"
     },
     {
-      "type": "ordering",
-      "prompt": "Order these Sherries from palest to darkest.",
-      "items": [
-        "Manzanilla",
-        "Amontillado",
-        "Oloroso",
-        "Pedro Ximénez"
-      ],
-      "explanation": "Biological ageing keeps wine pale; oxidation and dried grapes darken it."
+      "type": "trueFalse",
+      "prompt": "Oloroso is naturally sweet.",
+      "answer": false,
+      "explanation": "It's dry, even though it seems rich. Cream is the sweetened version."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Amontillado and Palo Cortado combine flor and oxygen",
-        "Oloroso ages oxidatively and stays dry",
+        "Oloroso ages with oxygen and stays dry",
         "PX and Cream are sweet; VOS and VORS mark old Sherry"
       ]
     }

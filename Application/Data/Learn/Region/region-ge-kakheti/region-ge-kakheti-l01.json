@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Eastern Georgia",
-      "body": "Kakheti is Georgia's main wine region, in the east, making about 70% of the country's wine. It lies in the Alazani valley, between the Greater Caucasus mountains to the north and the Gombori range. Its capital is Telavi; Sighnaghi is a famous hilltop town. Vineyards cover the valley and the foothills.",
-      "highlight": "Alazani valley, about 70% of Georgia's wine"
-    },
-    {
-      "type": "concept",
-      "title": "Climate",
-      "body": "Kakheti's climate is moderately continental: hot summers, mild to cold winters and enough rain, with the Caucasus blocking cold northern air. The Alazani river and valley give fertile, varied soils. Long, warm autumns ripen grapes fully. Hail can be a risk.",
-      "highlight": "Caucasus shelter, warm autumns"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What protects Kakheti from cold northern air?",
+      "prompt": "Archaeologists found grape residue in clay jars in Georgia. How old were they?",
       "options": [
-        "The Greater Caucasus mountains",
-        "The Alps",
-        "The Black Sea",
-        "The Urals"
+        "About 8,000 years",
+        "About 500 years",
+        "About 2,000 years",
+        "About 100 years"
       ],
       "answer": 0,
-      "explanation": "The Caucasus blocks cold air from the north."
+      "explanation": "Around 6000 BC, among the oldest evidence of winemaking in the world."
     },
     {
       "type": "concept",
-      "title": "8,000 years",
-      "body": "Archaeologists have found grape residue in clay jars in Georgia dating to about 6000 BC, around 8,000 years ago, among the oldest evidence of winemaking in the world. Wine is central to Georgian culture: the supra, a traditional feast, is led by a toastmaster, the tamada, with many long toasts.",
-      "highlight": "Wine since about 6000 BC"
+      "title": "Eastern Georgia",
+      "body": "Kakheti, in eastern Georgia, makes about 70% of the country's wine. It lies in the Alazani valley, with the Greater Caucasus to the north. Telavi is its capital; Sighnaghi, a hilltop town.",
+      "highlight": "About 70% of Georgia's wine"
     },
     {
       "type": "trueFalse",
-      "prompt": "Georgia has some of the oldest evidence of winemaking in the world.",
+      "prompt": "The Caucasus mountains shelter Kakheti from cold northern air.",
       "answer": true,
-      "explanation": "Yes, about 8,000 years old."
+      "explanation": "Long, warm autumns ripen the grapes fully."
+    },
+    {
+      "type": "concept",
+      "title": "Wine at the heart",
+      "body": "Wine is central to Georgian life. At the supra, a traditional feast, the tamada, who leads the toasts, guides the table through many long toasts.",
+      "highlight": "Supra and tamada"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes Kakheti?",
+      "options": [
+        "Georgia's main wine region",
+        "Sheltered by the Caucasus",
+        "Warm autumns",
+        "On the Black Sea coast"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kakheti is inland, in the east."
     },
     {
       "type": "summary",

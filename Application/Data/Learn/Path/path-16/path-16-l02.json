@@ -8,22 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain continental and maritime climates",
     "Explain diurnal range",
+    "Explain continental and maritime climates",
     "Describe how climate change affects vineyards"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Continental or maritime",
-      "body": "Continentality describes the difference between the hottest and coldest months. Continental climates, far from the sea, have hot summers and cold winters, short seasons and frost risk, like Burgundy or Germany. Maritime climates, near oceans, have mild winters and cooler summers, with more rain, like Bordeaux. Mediterranean climates have warm, dry summers.",
-      "highlight": "Continental, maritime, Mediterranean"
+      "type": "multipleChoice",
+      "prompt": "In Mendoza it can be 35 °C by day and 15 °C at night. How does that help the wine?",
+      "options": [
+        "It raises the alcohol",
+        "Warm days build sugar, cool nights keep acidity and aroma",
+        "It kills pests",
+        "It makes the grapes bigger"
+      ],
+      "answer": 1,
+      "explanation": "That day-night difference, the diurnal range, gives ripe fruit that still tastes fresh."
     },
     {
       "type": "concept",
-      "title": "Diurnal range",
-      "body": "Diurnal range is the difference between day and night temperatures. A large range, common at altitude or in deserts, gives warm days for sugar and cool nights that slow the loss of acidity and keep aromas. Mendoza can see a 15 to 20 degree swing; Washington's Columbia Valley is similar.",
-      "highlight": "Warm days, cool nights: freshness"
+      "title": "Continental or maritime",
+      "body": "Continental climates, far from the sea, have hot summers, cold winters and frost risk, like Burgundy. Maritime ones, near the ocean, are milder and wetter, like Bordeaux. Mediterranean ones have warm, dry summers.",
+      "highlight": "Continental, maritime, Mediterranean"
     },
     {
       "type": "matchPairs",
@@ -43,15 +49,15 @@
         },
         {
           "left": "Mendoza",
-          "right": "High-altitude, large diurnal range"
+          "right": "High altitude, big day-night swing"
         }
       ],
-      "explanation": "Climate type shapes ripening and risk."
+      "explanation": "The type of climate shapes ripening and risk."
     },
     {
       "type": "concept",
       "title": "Climate change",
-      "body": "Average temperatures in many wine regions have risen by about 1 to 2 degrees since the 1980s. Harvests are earlier, sometimes by two or three weeks, alcohol levels higher and acidity lower. Growers respond with later-ripening grapes, higher sites, more shade and new regions, like southern England and Tasmania.",
+      "body": "Many wine regions are 1 to 2 °C warmer than in the 1980s. Harvests come earlier, alcohol rises and acidity falls. Growers respond with later grapes, higher sites, more shade and new regions, like southern England.",
       "highlight": "Earlier harvests, riper wines, new regions"
     },
     {
@@ -68,14 +74,14 @@
         1,
         3
       ],
-      "explanation": "Heat raises sugar and lowers acidity. Hail, drought and fire have become more common."
+      "explanation": "Heat raises sugar and lowers acidity, and hail, drought and fire have become more common."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
+        "A big day-night swing keeps acidity and aroma",
         "Continental climates are extreme; maritime ones are mild and damp",
-        "A large diurnal range keeps acidity and aroma",
         "Climate change brings earlier harvests and new regions"
       ]
     }

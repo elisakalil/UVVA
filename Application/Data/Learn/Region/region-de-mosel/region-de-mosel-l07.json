@@ -23,7 +23,7 @@
         "Beerenauslese",
         "Trockenbeerenauslese"
       ],
-      "explanation": "TBA requires shrivelled, botrytised berries."
+      "explanation": "Trockenbeerenauslese needs shrivelled berries."
     },
     {
       "type": "matchPairs",
@@ -58,7 +58,7 @@
         "Gravel"
       ],
       "answer": 0,
-      "explanation": "Devonian slate."
+      "explanation": "Slate."
     },
     {
       "type": "selectMultiple",
@@ -66,7 +66,7 @@
       "options": [
         "Light",
         "High acidity",
-        "Often off-dry",
+        "Often slightly sweet",
         "Heavily oaked"
       ],
       "answers": [
@@ -74,13 +74,13 @@
         1,
         2
       ],
-      "explanation": "Mosel Riesling is rarely oaked with new wood."
+      "explanation": "Mosel Riesling is rarely made in new oak."
     },
     {
       "type": "trueFalse",
       "prompt": "The Mosel is one of the world's warmest wine regions.",
       "answer": false,
-      "explanation": "Not true. It's one of the coolest, at about 50 degrees north."
+      "explanation": "It's one of the coolest, at about 50 degrees north."
     },
     {
       "type": "summary",

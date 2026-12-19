@@ -14,48 +14,58 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Beef and more",
-      "body": "In Argentina, Malbec is the partner of beef from the asado, from steak to chorizo. Its soft tannins and ripe fruit suit grilled meat, and its plushness handles chimichurri, a herb and garlic sauce. Cahors' firmer style suits duck, lamb and cassoulet. Mushroom dishes work well too.",
-      "highlight": "Asado, steak, chimichurri"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve Malbec at 16 to 18 degrees. Most Argentine Malbec is made to drink within five years. Top examples from high sites, and good Cahors, can age 10 to 20 years, gaining leather, tobacco and dried fruit. Decanting helps young, structured examples.",
-      "highlight": "Most within five years; the best for decades"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What sauce is a classic partner for Malbec and steak in Argentina?",
+      "prompt": "At an Argentine asado, which sauce goes with the meat and the Malbec?",
       "options": [
-        "Hollandaise",
         "Chimichurri",
+        "Hollandaise",
         "Soy sauce",
         "Custard"
       ],
-      "answer": 1,
-      "explanation": "Chimichurri's herbs, garlic and vinegar suit Malbec's ripe fruit."
+      "answer": 0,
+      "explanation": "Herbs, garlic and vinegar suit Malbec's ripe fruit."
     },
     {
       "type": "concept",
-      "title": "Other styles",
-      "body": "Malbec also makes rosé, often bright pink and fruity, good with empanadas. Some Argentine producers make lighter, fresher, unoaked Malbecs, served slightly cool. In Cahors, some wines are blended with Merlot for softness. The range is wider than the classic plush red.",
-      "highlight": "Rosé and lighter styles too"
+      "title": "Beef and more",
+      "body": "Malbec's soft tannins and ripe fruit love grilled beef: an asado, a picanha, a bife de chorizo. Cahors' firmer style suits duck and lamb. Mushroom dishes work too.",
+      "highlight": "Asado, picanha, chimichurri"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Argentine Malbec is made to be drunk within a few years.",
       "answer": true,
-      "explanation": "Yes. Most is fruity and approachable, though top examples age well."
+      "explanation": "Most is fruity and approachable; top examples age longer."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 16 to 18 °C. Most Malbec is best within five years. Top high-altitude wines and good Cahors age 10 to 20 years. Malbec rosé and lighter, unoaked styles widen the range.",
+      "highlight": "Most within five years"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a young Mendoza Malbec?",
+      "options": [
+        "Picanha",
+        "Empanadas",
+        "Mushroom risotto",
+        "Raw oysters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Malbec suits beef, chimichurri, duck and lamb",
-        "Serve at 16 to 18 degrees; most is best within five years",
-        "Rosé and lighter, fresher Malbecs widen the range"
+        "Serve at 16 to 18 °C; most is best within five years",
+        "Rosé and lighter Malbecs widen the range"
       ]
     }
   ]

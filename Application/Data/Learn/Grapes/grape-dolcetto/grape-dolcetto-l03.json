@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Sunday lunch in Caxias do Sul: galeto, salame colonial and polenta. Which Piedmont red fits?",
+      "options": [
+        "A young Dolcetto",
+        "An old Barolo",
+        "A sweet Recioto",
+        "A Vintage Port"
+      ],
+      "answer": 0,
+      "explanation": "Soft, fruity Dolcetto is made for easy family lunches."
+    },
+    {
       "type": "concept",
       "title": "Everyday food",
-      "body": "Dolcetto suits everyday Piedmontese food: salumi, vitello tonnato, agnolotti pasta, pizza, roast chicken and mild cheeses. Its soft acidity and moderate tannin make it easy with many dishes. Its bitter finish works well with fatty charcuterie.",
+      "body": "Dolcetto suits everyday Piedmontese food: salumi, vitello tonnato, cold veal with tuna sauce, agnolotti, small stuffed pasta, pizza, roast chicken and mild cheeses. Its bitter finish works well with fatty cured meats.",
       "highlight": "Salumi, agnolotti, pizza"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Most Dolcetto is best drunk within two to three years.",
+      "answer": true,
+      "explanation": "Its charm is fresh, dark fruit."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 14 to 16 degrees, slightly cooler than big reds. Most Dolcetto is best within two to three years of the vintage, when fruit is fresh. Dogliani Superiore can age five to eight years. It's usually made in steel, without much oak.",
+      "body": "Serve at 14 to 16 °C, a little cooler than big reds. Most is made in steel and best within two to three years; Dogliani Superiore can age five to eight. In Piedmont it's the lunch wine, honest and fruity rather than complex.",
       "highlight": "Drink young, slightly cool"
     },
     {
@@ -30,7 +48,7 @@
       "prompt": "Which dishes suit Dolcetto?",
       "options": [
         "Salumi",
-        "Agnolotti pasta",
+        "Agnolotti",
         "Pizza",
         "A sweet fruit tart"
       ],
@@ -39,26 +57,14 @@
         1,
         2
       ],
-      "explanation": "Sweet desserts make dry reds taste sour."
-    },
-    {
-      "type": "concept",
-      "title": "A mealtime wine",
-      "body": "In Piedmont, Dolcetto is often the wine on the table at lunch, while Barolo and Barbaresco wait for special occasions or long ageing. It's honest and fruity rather than complex, and that's its charm.",
-      "highlight": "Piedmont's lunch wine"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Most Dolcetto is best drunk within two to three years.",
-      "answer": true,
-      "explanation": "Yes. Its charm is fresh, dark fruit."
+      "explanation": "Sweet desserts make a dry red taste sour."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Dolcetto suits salumi, pasta and pizza",
-        "Serve at 14 to 16 degrees, within two to three years",
+        "Serve at 14 to 16 °C, within two to three years",
         "It's Piedmont's everyday lunch wine"
       ]
     }

@@ -14,27 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Barbaresco",
-      "body": "Barbaresco DOCG covers three main villages, Barbaresco, Neive and Treiso, north-east of Alba, near the Tanaro river. It's slightly lower and warmer, so Nebbiolo ripens earlier. Barbaresco must age at least 26 months, 9 in wood; Riserva 50 months. It has 66 MGAs, like Rabajà and Asili.",
-      "highlight": "Three villages, 26 months"
-    },
-    {
-      "type": "concept",
-      "title": "Compared with Barolo",
-      "body": "Barbaresco is often described as more elegant and approachable earlier, with softer tannins, while Barolo is more powerful. In practice, site and producer matter more than the name. Angelo Gaja, from the 1960s, raised Barbaresco's prestige worldwide. The Produttori del Barbaresco co-operative is renowned for quality.",
-      "highlight": "Often more elegant, earlier"
-    },
-    {
       "type": "trueFalse",
       "prompt": "Barbaresco must age longer than Barolo.",
       "answer": false,
-      "explanation": "Not true. Barbaresco needs 26 months; Barolo 38."
+      "explanation": "Barbaresco needs 26 months; Barolo 38."
+    },
+    {
+      "type": "concept",
+      "title": "Barbaresco",
+      "body": "Barbaresco covers three main villages, Barbaresco, Neive and Treiso, north-east of Alba. It's a little lower and warmer, so Nebbiolo ripens earlier. It's often more elegant and ready sooner than Barolo, though site and producer matter more than the name.",
+      "highlight": "Three villages, often more elegant"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Who raised Barbaresco's prestige worldwide from the 1960s?",
+      "options": [
+        "Angelo Gaja",
+        "Giacomo Bologna",
+        "Bartolo Mascarello",
+        "Max Schubert"
+      ],
+      "answer": 0,
+      "explanation": "The Produttori del Barbaresco co-operative is renowned too."
     },
     {
       "type": "concept",
       "title": "Other Nebbiolos",
-      "body": "Langhe Nebbiolo and Nebbiolo d'Alba offer younger, fruitier versions. Roero gives perfumed wines on sand. Gattinara and Ghemme in the north are fresher, more mineral. Valtellina's Sforzato is made from dried grapes, like Amarone. Together they show Nebbiolo's range.",
+      "body": "Langhe Nebbiolo and Nebbiolo d'Alba are younger and fruitier. Roero is perfumed, on sand. Gattinara and Ghemme are fresher and more mineral. Valtellina's Sforzato is made from dried grapes, like Amarone. Together they show Nebbiolo's range.",
       "highlight": "Langhe, Roero, Gattinara, Sforzato"
     },
     {

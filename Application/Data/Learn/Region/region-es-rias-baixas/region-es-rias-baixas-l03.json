@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show Rías Baixas DO, sometimes a sub-zone like Val do Salnés, and the grape. Rías Baixas Albariño means 100% Albariño; Rías Baixas Salnés, Condado do Tea or Rosal may be blends. Barrica means oak-aged. Most wines are released young, within a year of harvest.",
-      "highlight": "Albariño, sub-zone, barrica"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Albariño is Galicia's seafood wine: pulpo a la gallega, octopus with paprika and olive oil, mussels, clams, scallops, razor clams, oysters and grilled fish. Galicia's seafood is famous across Spain. Serve at 8 to 10 degrees. Cambados holds an Albariño festival every August.",
-      "highlight": "Pulpo, shellfish, grilled fish"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Galician dish is a classic match for Albariño?",
+      "prompt": "Which Galician dish is a classic with Albariño?",
       "options": [
         "Pulpo a la gallega",
         "Roast beef",
@@ -35,25 +23,49 @@
         "Lamb tagine"
       ],
       "answer": 0,
-      "explanation": "Octopus with paprika suits Albariño's acidity and salinity."
+      "explanation": "Octopus with paprika and olive oil suits Albariño's acidity and salinity."
     },
     {
-      "type": "tip",
-      "body": "Across the Miño river, in Portugal, the same grape is called Alvarinho and makes the wines of Monção e Melgaço."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the DO, sometimes a sub-zone like Val do Salnés, and the grape. Barrica means aged in oak. Most wines are released young, within a year of harvest.",
+      "highlight": "Albariño, sub-zone, barrica"
     },
     {
       "type": "trueFalse",
-      "prompt": "Most Rías Baixas Albariño is released young.",
+      "prompt": "Most Albariño is released young.",
       "answer": true,
-      "explanation": "Yes, usually within a year of harvest."
+      "explanation": "Usually within a year of the harvest."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Albariño is Galicia's seafood wine: octopus, mussels, clams, scallops and grilled fish. In Brazil, it shines with a moqueca or a seafood platter. Serve at 8 to 10 °C.",
+      "highlight": "Octopus, shellfish, moqueca"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Albariño?",
+      "options": [
+        "Grilled octopus",
+        "Mussels",
+        "Moqueca",
+        "Beef stew"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A beef stew needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels show the grape, sub-zone and sometimes barrica",
-        "Albariño suits octopus, shellfish and grilled fish",
-        "Serve at 8 to 10 degrees"
+        "Albariño suits octopus, shellfish and moqueca",
+        "Serve at 8 to 10 °C"
       ]
     }
   ]

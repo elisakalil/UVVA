@@ -30,8 +30,8 @@
           "right": "Copper, skin contact"
         },
         {
-          "left": "Grauburgunder",
-          "right": "German name"
+          "left": "Ruländer",
+          "right": "Sweeter German style"
         }
       ],
       "explanation": "Names signal style."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Italy is the largest producer of Pinot Grigio.",
       "answer": true,
-      "explanation": "Yes, mostly in the north-east."
+      "explanation": "Mostly in the north-east."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Ramato means ____ in Italian.",
+      "prompt": "In Germany, dry Pinot Gris is called ____.",
       "options": [
-        "copper-coloured",
-        "grey",
-        "sweet",
-        "old"
+        "Grauburgunder",
+        "Spätburgunder",
+        "Riesling",
+        "Silvaner"
       ],
-      "answer": "copper-coloured",
-      "explanation": "For its copper hue from skin contact."
+      "answer": "Grauburgunder",
+      "explanation": "Grau means grey, like Gris and Grigio."
     },
     {
       "type": "summary",

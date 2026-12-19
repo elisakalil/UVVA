@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "A Burgundy label shows the appellation, from Bourgogne to Grand Cru, the producer, the vintage, and whether it's a domaine or négociant. Mis en bouteille au domaine means estate-bottled. Monopole means a single owner holds the whole vineyard, like La Romanée-Conti. Vieilles vignes means old vines, but it isn't legally defined.",
-      "highlight": "Appellation, producer, vintage"
-    },
-    {
-      "type": "concept",
-      "title": "Vintage",
-      "body": "Because Burgundy is continental and risky, vintage matters a lot. Frost, hail and rain can halve a crop or dilute it. Warm vintages give riper, rounder wines; cool ones leaner, fresher wines. Good producers make good wine even in difficult years.",
-      "highlight": "Vintage matters a lot"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does monopole mean on a Burgundy label?",
+      "prompt": "A label says monopole. What does it mean?",
       "options": [
         "A single owner holds the whole vineyard",
         "It's a blend",
@@ -35,25 +23,47 @@
         "It's a négociant wine"
       ],
       "answer": 0,
-      "explanation": "A monopole belongs to one owner."
+      "explanation": "A monopole belongs to one owner, like La Romanée-Conti."
+    },
+    {
+      "type": "concept",
+      "title": "Label and vintage",
+      "body": "Labels show the level, the producer and the vintage. In risky, continental Burgundy, the vintage matters a lot: frost or rain can halve a crop. Vieilles vignes means old vines, but it has no legal definition.",
+      "highlight": "Producer and vintage matter"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit red Burgundy?",
+      "options": [
+        "Coq au vin",
+        "Boeuf bourguignon",
+        "Roast duck",
+        "Very spicy curry"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pinot Noir's delicacy suits Burgundy's classics; strong chilli would crush it."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Red Burgundy suits roast chicken, duck, game birds, boeuf bourguignon and coq au vin, two dishes cooked with the region's wine. Époisses cheese suits both reds and whites. Chablis suits oysters and snails, escargots de Bourgogne; Meursault suits lobster and creamy chicken. Serve reds at 14 to 16 degrees.",
-      "highlight": "Coq au vin, escargots, Époisses"
+      "body": "Red Burgundy suits coq au vin, boeuf bourguignon, duck and mushrooms. Chablis suits oysters and Burgundy snails; Meursault suits lobster. Serve reds at 14 to 16 °C, a little cooler than Bordeaux.",
+      "highlight": "Coq au vin, snails, oysters"
     },
     {
       "type": "trueFalse",
       "prompt": "Vieilles vignes is a legally defined term in Burgundy.",
       "answer": false,
-      "explanation": "Not true. It means old vines, but there's no legal definition."
+      "explanation": "It means old vines, but there's no legal minimum age."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show appellation, producer and vintage",
+        "Labels show the level, producer and vintage",
         "Vintage matters greatly in continental Burgundy",
         "Red Burgundy suits coq au vin; Chablis suits oysters"
       ]

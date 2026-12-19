@@ -9,39 +9,39 @@
   "isReview": false,
   "objectives": [
     "Describe Vinho Verde",
-    "Describe the Douro and its two wines",
+    "Describe the Douro",
     "Describe the Dão"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Vinho Verde is a green-coloured wine.",
+      "answer": false,
+      "explanation": "Verde, green, refers to the young style and the green landscape. The wines are usually pale whites."
+    },
+    {
       "type": "concept",
       "title": "Vinho Verde",
-      "body": "Vinho Verde, in the green north-west, has heavy rainfall and granite soils. It makes light, fresh, sometimes slightly spritzy whites from Loureiro, Arinto, Avesso and Alvarinho. Monção e Melgaço, along the Minho river, is the home of Alvarinho, making fuller, more serious whites. Verde means green, for youth and the landscape.",
+      "body": "In Portugal's rainy north-west, Vinho Verde makes light, fresh, sometimes slightly fizzy whites from Loureiro, Arinto and Alvarinho. Along the Minho river, Monção e Melgaço makes fuller Alvarinho.",
       "highlight": "Light, fresh whites"
     },
     {
-      "type": "concept",
-      "title": "The Douro",
-      "body": "The Douro valley, upstream, is hot and dry, with schist soils and terraces carved into steep slopes. It was demarcated in 1756, among the world's first wine regions to be legally defined. It makes Port and, increasingly, dry reds from Touriga Nacional, Touriga Franca and Tinta Roriz. UNESCO listed it as World Heritage in 2001.",
-      "highlight": "Schist terraces, demarcated in 1756"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "When was the Douro demarcated as a wine region?",
+      "prompt": "Which grape, Albariño in Spain, has its Portuguese home in Monção e Melgaço?",
       "options": [
-        "1756",
-        "1855",
-        "1935",
-        "1986"
+        "Alvarinho",
+        "Touriga Nacional",
+        "Baga",
+        "Encruzado"
       ],
       "answer": 0,
-      "explanation": "The Marquis of Pombal demarcated the Douro in 1756, among the earliest legal wine regions."
+      "explanation": "Alvarinho and Albariño are the same grape, on either side of the Minho river."
     },
     {
       "type": "concept",
-      "title": "Dão",
-      "body": "The Dão, south of the Douro, is ringed by mountains that block both Atlantic rain and continental heat. Granite soils and altitude, 200 to 900 m, give fresh, elegant wines. Touriga Nacional, Jaen and Alfrocheiro make the reds, and Encruzado makes fine, age-worthy whites.",
-      "highlight": "Mountains, granite, elegance"
+      "title": "Douro and Dão",
+      "body": "Upstream, the Douro is hot and dry, with terraces carved into steep schist slopes. It makes Port and, more and more, dry reds from Touriga Nacional. To the south, the Dão, ringed by mountains, makes fresh, elegant wines.",
+      "highlight": "Schist terraces; mountain elegance"
     },
     {
       "type": "matchPairs",
@@ -61,7 +61,7 @@
         },
         {
           "left": "Dão",
-          "right": "Encruzado and Touriga"
+          "right": "Elegant reds and Encruzado"
         }
       ],
       "explanation": "Portugal's north moves from green and rainy to hot and dry."
@@ -72,7 +72,7 @@
       "points": [
         "Vinho Verde makes fresh whites; Monção e Melgaço is Alvarinho's home",
         "The Douro makes Port and dry reds on schist terraces",
-        "The Dão is mountain-ringed, granite and elegant"
+        "The Dão is ringed by mountains, fresh and elegant"
       ]
     }
   ]

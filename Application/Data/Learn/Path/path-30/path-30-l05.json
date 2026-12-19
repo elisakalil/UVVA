@@ -15,15 +15,15 @@
   "steps": [
     {
       "type": "multipleChoice",
-      "prompt": "A white wine is deep gold, honey and apricot aromas, sweet, high acidity, long finish. What is it most likely?",
+      "prompt": "A white is deep gold, smells of honey and apricot, is sweet with high acidity and a long finish. What is it most likely?",
       "options": [
         "A young Muscadet",
-        "A botrytised sweet wine like Sauternes",
-        "A Fino Sherry",
-        "A New Zealand Sauvignon Blanc"
+        "A noble rot wine like Sauternes",
+        "A Fino",
+        "A Marlborough Sauvignon Blanc"
       ],
       "answer": 1,
-      "explanation": "Gold colour, honey, apricot and sweetness balanced by acidity point to noble rot."
+      "explanation": "Gold, honey, apricot and sweetness balanced by acidity point to noble rot."
     },
     {
       "type": "matchPairs",
@@ -39,7 +39,7 @@
         },
         {
           "left": "Port",
-          "right": "Fortified during fermentation"
+          "right": "Fortified mid-fermentation"
         },
         {
           "left": "Amarone",
@@ -50,32 +50,32 @@
           "right": "Carbonic maceration"
         }
       ],
-      "explanation": "Every great wine style comes from a process you've learned."
+      "explanation": "Every great style comes from a process you've learned."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which label terms show minimum ageing?",
+      "prompt": "Which label terms guarantee minimum ageing?",
       "options": [
         "Rioja Gran Reserva",
         "Barolo Riserva",
         "Brut",
-        "Aged tawny, 20 years old"
+        "Sec"
       ],
       "answers": [
         0,
         1
       ],
-      "explanation": "Brut is about sweetness; an aged tawny's indication is an average style, not a strict minimum age."
+      "explanation": "Brut and Sec are about sweetness, not age."
     },
     {
       "type": "trueFalse",
-      "prompt": "A pale red with high tannin and rose and tar aromas is most likely Nebbiolo.",
+      "prompt": "A pale red with strong tannin and rose aromas is most likely Nebbiolo.",
       "answer": true,
-      "explanation": "Yes. Pale colour with high tannin is Nebbiolo's signature."
+      "explanation": "Yes. Pale colour with strong tannin is Nebbiolo's signature."
     },
     {
       "type": "ordering",
-      "prompt": "Order the steps of a systematic tasting.",
+      "prompt": "Order the steps of a methodical tasting.",
       "items": [
         "Appearance",
         "Nose",
@@ -88,10 +88,10 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Taste systematically and reason from evidence",
+        "Taste with method and reason from evidence",
         "Grapes, places and processes all leave fingerprints",
-        "Labels, pairing and quality judgements follow clear principles",
-        "You now have the full path; keep tasting"
+        "Labels, pairing and quality follow clear principles",
+        "You've finished the path; keep tasting"
       ]
     }
   ]

@@ -15,19 +15,19 @@
   "steps": [
     {
       "type": "multipleChoice",
-      "prompt": "What makes a drink wine in the strict, legal sense?",
+      "prompt": "Someone brings a bottle of blueberry wine to dinner. In the strict sense, it is",
       "options": [
-        "Any fermented fruit juice",
-        "The fermentation of fresh grapes or must",
-        "Any drink between 11 and 14.5% alcohol",
-        "Distilled grape juice"
+        "Wine, because it is fermented",
+        "A fruit wine, because wine is made from grapes",
+        "A spirit",
+        "A juice"
       ],
       "answer": 1,
-      "explanation": "Wine is the fermentation of fresh grapes or grape must. The alcohol level describes most wines but doesn't define them, and distillation makes spirit, not wine."
+      "explanation": "In the strict sense, wine is fermented fresh grapes. Other fermented fruit makes fruit wine."
     },
     {
       "type": "ordering",
-      "prompt": "Put the winemaking steps in order.",
+      "prompt": "You follow a wine from the vineyard to the shop. Put what happens in order.",
       "items": [
         "Harvest",
         "Pressing",
@@ -35,17 +35,17 @@
         "Maturation",
         "Bottling"
       ],
-      "explanation": "Fermentation turns juice into wine; maturation is the rest that follows, before bottling."
+      "explanation": "Fermentation turns the juice into wine, and maturation is the rest that comes before bottling."
     },
     {
       "type": "trueFalse",
       "prompt": "Grapes from a warmer place usually make a wine with more alcohol.",
       "answer": true,
-      "explanation": "Yes. More heat and sun means more sugar in the berry, and more sugar becomes more alcohol, about 1% for every 17 g/l."
+      "explanation": "More sun means more sugar in the grape, and more sugar becomes more alcohol."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which of these are New World wine countries?",
+      "prompt": "Which of these countries are New World wine countries?",
       "options": [
         "Argentina",
         "Spain",
@@ -58,28 +58,28 @@
         2,
         3
       ],
-      "explanation": "Argentina, South Africa and Australia planted vines with European settlers. Spain and Germany are part of the Old World, where wine culture began."
+      "explanation": "Argentina, South Africa and Australia planted vines with European settlers. Spain and Germany are Old World."
     },
     {
       "type": "fillBlank",
-      "prompt": "The liver clears roughly ____ unit of alcohol per hour.",
+      "prompt": "After dinner, the body clears roughly ____ of alcohol per hour.",
       "options": [
-        "one",
-        "two",
-        "three",
-        "half a"
+        "one unit",
+        "two units",
+        "three units",
+        "half a unit"
       ],
-      "answer": "one",
-      "explanation": "About one unit an hour. Coffee, water and fresh air don't change that speed."
+      "answer": "one unit",
+      "explanation": "About one unit an hour, and coffee, water or fresh air don't change that pace."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Wine is fermented fresh grape juice, usually 11 to 14.5% alcohol",
-        "Harvest, pressing, fermentation, maturation and bottling make every wine",
-        "Most wine grows between 30 and 50 degrees latitude, in the Old and New Worlds",
-        "Know the units in your glass, eat, and spit when tasting"
+        "Harvest, press, ferment, mature and bottle make every wine",
+        "Most wine grows between 30 and 50 degrees, in the Old and New Worlds",
+        "Count the units, eat, and spit when tasting"
       ]
     }
   ]

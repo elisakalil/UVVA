@@ -14,15 +14,15 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Bordeaux",
-      "body": "Petit Verdot is mainly a Left Bank grape, used in small amounts in the Médoc. Château Margaux and others use a few percent. Plantings fell in the 20th century, but warmer vintages since the 1990s have helped it ripen more reliably, and some estates have added more.",
-      "highlight": "A small part of Left Bank blends"
+      "type": "trueFalse",
+      "prompt": "Petit Verdot is mainly a Right Bank grape in Bordeaux.",
+      "answer": false,
+      "explanation": "It's mostly found in small amounts on the Left Bank, west of the river, in the Médoc."
     },
     {
       "type": "concept",
       "title": "Warmer homes",
-      "body": "In warm, dry places, Petit Verdot ripens fully. Spain grows it in La Mancha and Castilla, sometimes as a single variety. Australia's Riverland and McLaren Vale, California, Virginia and Washington all make varietal Petit Verdot. Argentina and Chile use it in blends.",
+      "body": "In warm, dry places it ripens fully. Spain grows it in La Mancha, sometimes alone. Australia's Riverland, California, Virginia and Washington make varietal, single-grape Petit Verdot; Argentina and Chile blend it.",
       "highlight": "Spain, Australia, US"
     },
     {
@@ -30,24 +30,41 @@
       "prompt": "Why does Petit Verdot do better in warm climates?",
       "options": [
         "It ripens very late",
-        "It needs a lot of rain",
+        "It needs lots of rain",
         "It ripens very early",
-        "It's resistant to frost"
+        "It resists frost"
       ],
       "answer": 0,
-      "explanation": "As a late ripener, it needs a long, warm season to reach full ripeness."
+      "explanation": "A late ripener needs a long, warm season."
     },
     {
       "type": "concept",
       "title": "Climate change",
-      "body": "With warmer vintages, Petit Verdot is gaining interest in Bordeaux as a grape that keeps acidity in heat. Growers value its freshness and colour as other grapes ripen faster. It's one reason some see it as part of Bordeaux's future blend.",
+      "body": "With warmer vintages, Bordeaux looks at Petit Verdot again: it ripens more often now and keeps its acidity in heat. Some see it as part of Bordeaux's future blend.",
       "highlight": "Warmer years help it"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Petit Verdot is mainly a Right Bank grape in Bordeaux.",
-      "answer": false,
-      "explanation": "Not true. It's mostly found in small amounts on the Left Bank, in the Médoc."
+      "type": "matchPairs",
+      "prompt": "Match each place to its Petit Verdot role.",
+      "pairs": [
+        {
+          "left": "Médoc",
+          "right": "Small part of blends"
+        },
+        {
+          "left": "Virginia",
+          "right": "A signature grape"
+        },
+        {
+          "left": "Riverland",
+          "right": "Ripe varietal wines"
+        },
+        {
+          "left": "La Mancha",
+          "right": "Spanish varietal plantings"
+        }
+      ],
+      "explanation": "Petit Verdot plays different roles in different places."
     },
     {
       "type": "summary",

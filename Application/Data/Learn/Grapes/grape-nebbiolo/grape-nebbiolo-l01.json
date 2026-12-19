@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A pale, almost see-through red can grip your gums like a powerful Cabernet.",
+      "answer": true,
+      "explanation": "That's Nebbiolo: pale colour, huge tannin."
+    },
+    {
       "type": "concept",
       "title": "Pale but powerful",
-      "body": "Nebbiolo gives pale ruby to garnet wines with aromas of rose, violet, red cherry, tar, liquorice and dried herbs, often summed up as tar and roses. It has very high tannin and high acidity, with medium to high alcohol. Its pale colour hides its power, a classic surprise in blind tasting.",
-      "highlight": "Tar and roses, high tannin and acid"
+      "body": "Nebbiolo gives pale ruby to garnet wines with rose, violet, red cherry, tar, liquorice and dried herbs: tar and roses, in short. Tannin is very high, acidity high, alcohol medium to high. Its skins have few stable colour pigments, so the pale colour hides its power.",
+      "highlight": "Tar and roses"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Nebbiolo's name may come from nebbia. What is it?",
+      "options": [
+        "Fog",
+        "Rose",
+        "Hill",
+        "Barrel"
+      ],
+      "answer": 0,
+      "explanation": "Autumn fog covers the Langhe hills at harvest."
     },
     {
       "type": "concept",
       "title": "Fog and late ripening",
-      "body": "Nebbiolo's name may come from nebbia, fog, which covers the Langhe hills in autumn when it's harvested, often in October. Or from the white bloom on its berries, like a fog. It's one of the first grapes to bud and the last to ripen, so it needs the warmest, best-exposed slopes. Its skins are low in stable colour pigments, hence the pale colour.",
-      "highlight": "Early budding, late ripening"
+      "body": "Nebbia means fog, which covers the Langhe hills in October, at harvest. Nebbiolo is one of the first grapes to bud and the last to ripen, so it needs the warmest, sunniest slopes. Even young, it often shows an orange rim.",
+      "highlight": "Buds early, ripens late"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why is Nebbiolo pale despite being very tannic?",
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Nebbiolo?",
       "options": [
-        "Its skins are low in stable colour pigments",
-        "It's blended with white grapes",
-        "It's made like a rosé",
-        "It's aged in white barrels"
+        "Pale colour with an orange rim",
+        "Rose and tar",
+        "Very firm tannin",
+        "Deep, inky purple"
       ],
-      "answer": 0,
-      "explanation": "Nebbiolo has plenty of tannin but few stable pigments, so the colour is light."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale ruby with an orange or brick rim, even when quite young. On the nose, rose, cherry, tar and herbs. On the palate, a striking grip of tannin with high acidity. A pale red that grips like Cabernet is almost certainly Nebbiolo.",
-      "highlight": "Pale colour, huge grip"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Nebbiolo is one of the first grapes to ripen.",
-      "answer": false,
-      "explanation": "Not true. It buds early but ripens very late, often in October."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Nebbiolo is never inky."
     },
     {
       "type": "summary",

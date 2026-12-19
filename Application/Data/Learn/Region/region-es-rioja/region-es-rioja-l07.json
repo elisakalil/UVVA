@@ -57,7 +57,7 @@
         "Cabernet"
       ],
       "answer": 0,
-      "explanation": "About 88% of red vineyards."
+      "explanation": "Almost 90% of red vineyards."
     },
     {
       "type": "selectMultiple",
@@ -79,7 +79,7 @@
       "type": "trueFalse",
       "prompt": "Rioja became Spain's first DOCa in 1991.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "Spain's top category."
     },
     {
       "type": "summary",

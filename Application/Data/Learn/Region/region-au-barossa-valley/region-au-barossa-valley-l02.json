@@ -14,20 +14,38 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Shiraz",
-      "body": "Shiraz, Syrah, is the Barossa's signature, about half of the vineyards. It gives full-bodied, ripe wines with blackberry, plum, chocolate, liquorice and spice, often 14.5 to 15% alcohol, with soft, ripe tannins. Traditional examples use American oak, adding vanilla and coconut. Penfolds Grange, first made in 1951, often includes Barossa Shiraz.",
-      "highlight": "Rich Shiraz, about half the vines"
+      "type": "trueFalse",
+      "prompt": "Shiraz and Syrah are the same grape.",
+      "answer": true,
+      "explanation": "Australia calls it Shiraz; France calls it Syrah."
     },
     {
       "type": "concept",
-      "title": "Grenache and Mourvèdre",
-      "body": "Grenache, often from old bush vines, gives red fruit and spice. Mourvèdre, called Mataro locally, adds tannin and savoury notes. Blends of Grenache, Shiraz and Mourvèdre, GSM, are a Barossa classic. Cabernet Sauvignon and Semillon also grow. Eden Valley adds Riesling.",
-      "highlight": "GSM blends"
+      "title": "Shiraz",
+      "body": "Shiraz is the Barossa's signature, about half its vines. It gives full-bodied, ripe wines with blackberry, plum, chocolate and spice, soft tannins and often 14.5% alcohol or more.",
+      "highlight": "Rich Shiraz"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "A Barossa bottle says GSM. What's inside?",
+      "options": [
+        "Grenache, Shiraz and Mourvèdre",
+        "Gewürztraminer, Sauvignon and Merlot",
+        "Only Grenache",
+        "A sparkling Shiraz"
+      ],
+      "answer": 0,
+      "explanation": "A classic blend of three grapes from France's Rhône."
+    },
+    {
+      "type": "concept",
+      "title": "Grenache and Mataro",
+      "body": "Grenache, often from old bush vines, gives red fruit and spice. Mourvèdre, called Mataro here, adds tannin and savoury notes. Together with Shiraz they make the GSM blend.",
+      "highlight": "The GSM blend"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its role.",
+      "prompt": "Match each grape or term to its role.",
       "pairs": [
         {
           "left": "Shiraz",
@@ -46,23 +64,7 @@
           "right": "Classic blend"
         }
       ],
-      "explanation": "Barossa blends three Rhône grapes."
-    },
-    {
-      "type": "tip",
-      "body": "Mataro, the Barossa's name for Mourvèdre, comes from the town of Mataró near Barcelona."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is Barossa Shiraz typically like?",
-      "options": [
-        "Full-bodied, ripe and chocolatey",
-        "Pale and light",
-        "Sweet and sparkling",
-        "White and crisp"
-      ],
-      "answer": 0,
-      "explanation": "Warmth gives ripe, rich wines."
+      "explanation": "The Barossa blends three Rhône grapes."
     },
     {
       "type": "summary",
@@ -70,7 +72,7 @@
       "points": [
         "Shiraz is the Barossa's signature, rich and ripe",
         "Grenache and Mataro join it in GSM blends",
-        "Penfolds Grange often includes Barossa Shiraz"
+        "Mataro is the local name for Mourvèdre"
       ]
     }
   ]

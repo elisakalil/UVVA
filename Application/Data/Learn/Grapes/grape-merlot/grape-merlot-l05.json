@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Versatile",
-      "body": "Merlot's soft tannins make it flexible: roast chicken, pork, duck, mushroom dishes, lasagne and medium-rich beef. It handles some umami better than very tannic reds. Lighter styles can even go with salmon or tuna. Avoid very spicy food, which clashes with alcohol.",
-      "highlight": "Roast chicken, duck, mushrooms"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 15 to 18 degrees. Simple Merlot is best within three years. Top Pomerol and Saint-Émilion age 20 to 40 years, gaining truffle, leather and earth. Merlot's softer tannins often make it approachable earlier than Cabernet-based wines of the same quality.",
-      "highlight": "Approachable earlier than Cabernet"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Merlot flexible with food?",
+      "prompt": "Why is Merlot so flexible with food?",
       "options": [
         "Its tannins are soft",
         "It's very sweet",
@@ -38,27 +26,45 @@
       "explanation": "Soft tannins clash less with a wide range of dishes."
     },
     {
-      "type": "tip",
-      "body": "An older Pomerol with a mushroom risotto or truffle pasta is a classic match. The earthy, truffle notes of mature Merlot echo the dish."
+      "type": "concept",
+      "title": "Versatile",
+      "body": "Merlot suits roast chicken, pork, duck, mushrooms, lasagne and medium-rich beef, or a Sunday macarronada. Lighter styles even suit salmon or tuna.",
+      "highlight": "Chicken, duck, mushrooms, pasta"
     },
     {
-      "type": "fillBlank",
-      "prompt": "Top Pomerol can age for 20 to ____ years.",
+      "type": "trueFalse",
+      "prompt": "An older Pomerol with mushroom risotto is a classic match.",
+      "answer": true,
+      "explanation": "Its earthy, truffle notes echo the dish."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 15 to 18 °C. Simple Merlot is best within three years. Top Pomerol and Saint-Émilion age 20 to 40 years, gaining truffle, leather and earth.",
+      "highlight": "Simple young, great ones for decades"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a soft Merlot?",
       "options": [
-        "40",
-        "5",
-        "3",
-        "100"
+        "Roast chicken",
+        "Mushroom risotto",
+        "Lasagne",
+        "Raw oysters"
       ],
-      "answer": "40",
-      "explanation": "Great Pomerol develops truffle and earth over decades."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Merlot pairs widely, from chicken to mushrooms",
-        "Serve at 15 to 18 degrees",
+        "Serve at 15 to 18 °C",
         "Top Right Bank wines age for decades"
       ]
     }

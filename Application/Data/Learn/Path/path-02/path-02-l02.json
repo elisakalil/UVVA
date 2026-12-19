@@ -9,54 +9,71 @@
   "isReview": false,
   "objectives": [
     "Describe three broad styles of white wine",
-    "Explain how skins are kept out of white wine",
+    "Explain why white wine has almost no tannin",
     "Link a white style to climate and winemaking"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Picture three whites: one sharp like lemonade, one that smells like a bunch of flowers, one creamy like buttered toast. What makes them so different?",
+      "options": [
+        "Only the colour of the grape",
+        "The grape, the climate and the winemaking",
+        "Only the age of the bottle",
+        "The shape of the glass"
+      ],
+      "answer": 1,
+      "explanation": "The grape, where it grows and how it is made all shape a white, from crisp to aromatic to rich."
+    },
+    {
       "type": "concept",
-      "title": "Three ways a white can taste",
-      "body": "White wines fall into three broad styles. Light and crisp, like Muscadet or Pinot Grigio, with high acidity and little aroma. Aromatic, like Riesling or Gewürztraminer, with intense floral or fruity smells. Full and rich, like oaked Chardonnay, with a weighty, creamy texture.",
+      "title": "Crisp, aromatic, rich",
+      "body": "Whites fall into three styles. Crisp, like Muscadet or Pinot Grigio: high acidity, little aroma. Aromatic, like Riesling: floral and fruity. Rich, like oaked Chardonnay: creamy, with vanilla and toast from the barrel.",
       "highlight": "Crisp, aromatic, rich"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each white to how it tastes.",
+      "pairs": [
+        {
+          "left": "Muscadet",
+          "right": "Light and crisp"
+        },
+        {
+          "left": "Riesling",
+          "right": "Floral and fruity"
+        },
+        {
+          "left": "Oaked Chardonnay",
+          "right": "Creamy and rich"
+        },
+        {
+          "left": "Oak barrel",
+          "right": "Vanilla and toast"
+        }
+      ],
+      "explanation": "Muscadet is the crisp one, Riesling the aromatic one, and oak gives Chardonnay its cream and toast."
     },
     {
       "type": "concept",
       "title": "How a white is made",
-      "body": "For white wine the grapes are pressed quickly and the juice is fermented without the skins, so it picks up almost no colour or tannin. Fermentation is usually cool, around 12 to 18 degrees Celsius, which keeps fresh fruit aromas. Fermenting or ageing in oak barrels, as many Chardonnays are, adds body and notes of vanilla and toast.",
-      "highlight": "White: juice fermented without skins"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does a white wine have almost no tannin?",
-      "options": [
-        "White grapes contain no tannin",
-        "The juice ferments without the skins",
-        "Cold fermentation destroys tannin",
-        "Oak removes it"
-      ],
-      "answer": 1,
-      "explanation": "Tannin comes mostly from skins and seeds. White wine juice is separated from them before fermentation, so very little is extracted."
-    },
-    {
-      "type": "concept",
-      "title": "Climate shapes the style",
-      "body": "Cool climates keep acidity high and alcohol moderate, giving crisp whites such as Chablis. Warm climates give riper fruit, more alcohol and a rounder feel, as in many Chardonnays from California or Australia. The same grape can land in different styles depending on where it grows and how it's made.",
-      "highlight": "Cool: crisp. Warm: round."
+      "body": "For white wine the juice is pressed off the skins and fermented alone, so it takes almost no colour or tannin. Cool climates keep it crisp. Warm ones give riper fruit, more alcohol and a rounder feel.",
+      "highlight": "No skins, no tannin"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which of these push a white wine towards a fuller, richer style?",
+      "prompt": "You want a full, rich white for a creamy pasta. What should the label hint at?",
       "options": [
         "A warm climate",
-        "Fermentation in oak barrels",
-        "Picking early",
+        "Fermented in oak barrels",
+        "Picked early",
         "A very cool climate"
       ],
       "answers": [
         0,
         1
       ],
-      "explanation": "Warmth gives riper fruit and more alcohol, and oak adds texture and flavour. Early picking and cool climates both keep a wine lighter and crisper."
+      "explanation": "Warmth gives riper fruit and more alcohol, and oak adds texture. Early picking and cool climates keep a wine lighter."
     },
     {
       "type": "summary",

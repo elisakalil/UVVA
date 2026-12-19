@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape, Central Otago GI and often a sub-region, like Bannockburn or Gibbston. New Zealand's 85% rules apply, and screw caps are standard. Many producers are small and family-owned; some make single-vineyard wines.",
-      "highlight": "GI and sub-region"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Central Otago Pinot Noir suits lamb, especially New Zealand lamb, venison, duck, salmon and mushrooms. Its herbal, thyme notes suit herb-crusted meat. Pinot Gris and Riesling suit seafood and Asian food. Serve Pinot at 14 to 16 degrees; good examples age 8 to 12 years.",
-      "highlight": "Lamb, venison, salmon"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish suits Central Otago Pinot Noir?",
       "options": [
@@ -38,22 +26,46 @@
       "explanation": "Its fruit and thyme notes suit herbed lamb."
     },
     {
-      "type": "tip",
-      "body": "Queenstown, the nearby adventure-sports capital, makes Central Otago one of New Zealand's most visited wine regions."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape, Central Otago and often a sub-region, like Bannockburn. New Zealand's 85% rules apply, and screw caps are standard. Many producers are small and family-run.",
+      "highlight": "Region and sub-region"
     },
     {
       "type": "trueFalse",
       "prompt": "Central Otago Pinot Noir suits venison.",
       "answer": true,
-      "explanation": "Yes. Its fruit and acidity suit lean game."
+      "explanation": "Its fruit and acidity suit lean game."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Pinot suits lamb, venison, duck, salmon and mushrooms, or a mushroom risotto. Pinot Gris and Riesling suit seafood and Asian food. Serve Pinot at 14 to 16 °C; good ones age about ten years.",
+      "highlight": "Lamb, venison, salmon"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Central Otago Pinot Noir?",
+      "options": [
+        "Duck",
+        "Salmon",
+        "Mushroom risotto",
+        "Chocolate cake"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chocolate needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show the GI and often a sub-region",
+        "Labels show the region and often a sub-region",
         "Pinot suits lamb, venison and salmon",
-        "Serve at 14 to 16 degrees"
+        "Serve at 14 to 16 °C"
       ]
     }
   ]

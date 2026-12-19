@@ -14,38 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Match the style",
-      "body": "Light Pinot Grigio suits aperitifs, salads, light seafood and simple pasta. Rich Pinot Gris suits roast pork, chicken, smoked fish, mushroom dishes and mildly spiced Asian food. Ramato suits charcuterie, risotto and grilled fish. Off-dry Alsace Pinot Gris suits foie gras.",
-      "highlight": "Grigio light; Gris with richer food"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve Pinot Grigio at 7 to 9 degrees, Pinot Gris and ramato at 10 to 12. Most Pinot Grigio is best within a year or two. Alsace Grand Cru Pinot Gris can age 10 years or more, developing honey and smoke.",
-      "highlight": "Grigio young; Grand Cru Gris ages"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which dish suits a rich Alsace Pinot Gris?",
+      "prompt": "Roast pork loin with baked apples for Sunday lunch. Which style fits best?",
       "options": [
-        "Roast pork with apples",
-        "Raw oysters",
-        "Lemon sorbet",
-        "Green salad"
+        "A rich Alsace Pinot Gris",
+        "A light Pinot Grigio",
+        "A sweet Moscato",
+        "A young Tannat"
       ],
       "answer": 0,
       "explanation": "Rich Pinot Gris matches pork and fruit."
     },
     {
-      "type": "tip",
-      "body": "An off-dry Alsace Pinot Gris with smoked salmon or a lightly spiced Thai dish brings out its ginger and smoky notes."
+      "type": "concept",
+      "title": "Match the style",
+      "body": "Light Pinot Grigio suits aperitifs, salads, light seafood and simple pasta; in Brazil, happy hour snacks. Rich Pinot Gris suits pork, smoked fish, mushrooms and mild spice. Ramato suits charcuterie and grilled fish; off-dry Alsace, foie gras.",
+      "highlight": "Grigio light; Gris with richer food"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Pinot Grigio is made for long ageing.",
       "answer": false,
-      "explanation": "Not true. It's best young and fresh."
+      "explanation": "It's best young and fresh."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve Pinot Grigio at 7 to 9 °C, and Pinot Gris and ramato at 10 to 12 °C. Most Pinot Grigio is best within a year or two. Alsace Grand Cru Pinot Gris can age ten years or more, gaining honey and smoke.",
+      "highlight": "Grigio young; Grand Cru Gris ages"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit a light Pinot Grigio?",
+      "options": [
+        "Light seafood",
+        "Green salad",
+        "Aperitif snacks",
+        "Braised beef"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Braised beef needs a red."
     },
     {
       "type": "summary",
@@ -53,7 +65,7 @@
       "points": [
         "Pinot Grigio suits light food; Pinot Gris richer dishes",
         "Serve Grigio colder than Gris",
-        "Grand Cru Pinot Gris can age 10 years or more"
+        "Grand Cru Pinot Gris can age ten years or more"
       ]
     }
   ]

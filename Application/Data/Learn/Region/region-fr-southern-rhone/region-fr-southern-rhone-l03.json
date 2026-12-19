@@ -14,40 +14,46 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Galets roulés",
-      "body": "Châteauneuf-du-Pape's most famous soil is covered with galets roulés, large, round quartzite stones left by the ancient Rhône. They store heat by day and release it at night, helping ripening, and protect the soil from drying. But Châteauneuf also has sand, which gives elegant wines like Château Rayas, and limestone.",
-      "highlight": "Galets store heat"
-    },
-    {
-      "type": "concept",
-      "title": "Thirteen grapes",
-      "body": "Châteauneuf allows 13 grape varieties, counted as 18 including colour variants: red, white and pink. Grenache usually dominates, often 70% or more. Château de Beaucastel famously uses all 13. Yields are low, about 35 hl/ha. Wines are rich, warm, spicy, with red fruit, garrigue herbs and leather, often 14.5 to 15.5% alcohol.",
-      "highlight": "13 varieties, Grenache-led"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What are galets roulés?",
+      "prompt": "Many Châteauneuf vineyards are covered with big round stones. What do they do?",
       "options": [
-        "Large round stones that store heat",
-        "A type of barrel",
-        "A grape",
-        "A cheese"
+        "Store the day's heat and release it at night",
+        "Keep birds away",
+        "Make the soil acidic",
+        "Cool the vines"
       ],
       "answer": 0,
-      "explanation": "These river stones warm the vines at night."
+      "explanation": "These river stones, galets roulés, warm the vines and keep the soil from drying out."
     },
     {
       "type": "concept",
-      "title": "Bottles and age",
-      "body": "Many Châteauneuf bottles carry the papal coat of arms embossed on the glass. Most of the wine is red; about 7% is white. Good Châteauneuf ages 10 to 20 years, gaining leather, game and dried fruit. Neighbouring Gigondas and Vacqueyras offer similar, often more affordable wines.",
-      "highlight": "Papal arms on the bottle"
+      "title": "Stones and sand",
+      "body": "The famous galets roulés were left by the ancient Rhône. But Châteauneuf also has sand, which gives more elegant wines, and limestone. Its reds are rich, warm and spicy, with red fruit and wild herbs.",
+      "highlight": "Galets store heat"
     },
     {
       "type": "trueFalse",
       "prompt": "Châteauneuf-du-Pape may use 13 grape varieties.",
       "answer": true,
-      "explanation": "Yes, though Grenache usually dominates."
+      "explanation": "Though Grenache usually dominates, often 70% or more."
+    },
+    {
+      "type": "concept",
+      "title": "Bottles and age",
+      "body": "Many bottles carry the papal coat of arms on the glass. Good Châteauneuf ages 10 to 20 years, gaining leather and dried fruit. Neighbours Gigondas and Vacqueyras offer similar wines for less.",
+      "highlight": "Papal arms on the bottle"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "The round stones of Châteauneuf are called galets ____.",
+      "options": [
+        "roulés",
+        "blancs",
+        "dorés",
+        "noirs"
+      ],
+      "answer": "roulés",
+      "explanation": "Galets roulés, rolled pebbles, smoothed by the river."
     },
     {
       "type": "summary",

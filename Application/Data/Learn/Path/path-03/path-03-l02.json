@@ -8,44 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Chardonnay's typical flavours",
     "Describe Sauvignon Blanc's typical flavours",
+    "Describe Chardonnay's typical flavours",
     "Explain why Chardonnay changes so much with winemaking"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Chardonnay, the chameleon",
-      "body": "Chardonnay has a neutral character of its own, so it reflects where it grows and how it is made. In cool places like Chablis it tastes of green apple and lemon, lean and crisp. In warmer places it gives peach, pineapple and melon. It is also the main grape of many sparkling wines, including most Blanc de Blancs Champagne.",
-      "highlight": "Chardonnay mirrors place and winemaker"
-    },
-    {
-      "type": "concept",
-      "title": "Sauvignon Blanc, the aromatic one",
-      "body": "Sauvignon Blanc is intensely aromatic, with gooseberry, passion fruit, cut grass and green pepper. The green notes come from compounds called pyrazines, which survive best in cool climates. It is almost always made without oak to keep that freshness. Sancerre in France and Marlborough in New Zealand are its two best-known homes.",
-      "highlight": "Sauvignon Blanc: grass, gooseberry, high acidity"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which aroma is most typical of Sauvignon Blanc?",
+      "prompt": "Picture freshly cut grass and ripe passion fruit. Which grape is famous for smelling like that?",
       "options": [
-        "Butter and toast",
-        "Cut grass and gooseberry",
-        "Blackcurrant and cedar",
-        "Rose and lychee"
+        "Chardonnay",
+        "Sauvignon Blanc",
+        "Merlot",
+        "Syrah"
       ],
       "answer": 1,
-      "explanation": "Grassy and gooseberry aromas come from pyrazines and thiols in Sauvignon Blanc. Butter and toast come from oak and winemaking, as in some Chardonnays."
+      "explanation": "Sauvignon Blanc's grassy, tropical aromas come from compounds that survive best in cool climates."
+    },
+    {
+      "type": "concept",
+      "title": "Loud and quiet",
+      "body": "Sauvignon Blanc is loud: grass, passion fruit, high acidity, almost never oaked. Chardonnay is quiet: green apple in cool places, peach and pineapple in warm ones, and it takes on whatever the winemaker adds.",
+      "highlight": "Sauvignon speaks up; Chardonnay mirrors"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A Chardonnay from a cool place tastes of pineapple and ripe peach.",
+      "answer": false,
+      "explanation": "Cool places give Chardonnay green apple and lemon. Pineapple and peach come with warmth."
     },
     {
       "type": "concept",
       "title": "What the winemaker adds",
-      "body": "Because Chardonnay is neutral, it takes winemaking well. Oak barrels add vanilla, toast and spice. Malolactic conversion, where bacteria turn sharp malic acid into softer lactic acid, gives a buttery note. Stirring the dead yeast, the lees, adds creaminess. Sauvignon Blanc rarely gets this treatment.",
-      "highlight": "Oak, malolactic and lees shape Chardonnay"
+      "body": "Oak barrels give Chardonnay vanilla and toast. A softening step called malolactic gives it a buttery note. Stirring the dead yeast, the lees, adds cream. Sauvignon Blanc rarely gets any of this.",
+      "highlight": "Oak, butter and cream come from the winery"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each flavour to its likely source.",
+      "prompt": "Match each flavour to where it comes from.",
       "pairs": [
         {
           "left": "Green apple",
@@ -53,7 +53,7 @@
         },
         {
           "left": "Butter",
-          "right": "Malolactic conversion"
+          "right": "Malolactic"
         },
         {
           "left": "Vanilla and toast",
@@ -64,14 +64,14 @@
           "right": "Sauvignon Blanc"
         }
       ],
-      "explanation": "Fruit comes from the grape and climate; butter, vanilla and toast come from the winery."
+      "explanation": "Fruit comes from the grape and the climate; butter, vanilla and toast come from the winery."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Chardonnay is neutral and reflects climate and winemaking",
         "Sauvignon Blanc is aromatic, grassy and crisp, usually unoaked",
+        "Chardonnay is neutral and mirrors climate and winemaking",
         "Oak, malolactic and lees give Chardonnay toast, butter and cream"
       ]
     }

@@ -1,3 +1,4 @@
+import Core
 #if os(iOS)
 import DesignSystem
 import SwiftUI
@@ -15,6 +16,7 @@ public struct WineListView<ViewModel: WineListViewModelProtocol>: View {
 
     public var body: some View {
         screen
+            .analyticsScreen("wine_list")
             .animation(.easeOut(duration: 0.3), value: model.step)
             .task { await viewModel.start() }
             // Not while a page is read; and the suggestions close only by their "Close" (WINELIST-R07).

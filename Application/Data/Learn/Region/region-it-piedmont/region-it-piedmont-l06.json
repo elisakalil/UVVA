@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels name the DOC or DOCG, like Barolo or Barbera d'Asti, the producer, the vintage and often an MGA or vineyard name. Riserva marks longer ageing. Langhe Nebbiolo and Nebbiolo d'Alba are more affordable Nebbiolos. The DOCG strip on the neck guarantees origin.",
-      "highlight": "DOCG, MGA, Riserva"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Piedmont's food is rich: tajarin, thin egg pasta with butter and white truffle; vitello tonnato; brasato al Barolo, beef braised in Barolo; bagna cauda, a hot garlic and anchovy dip. Barolo suits truffles and braised meat; Barbera suits salumi and pasta; Dolcetto suits everyday dishes; Moscato suits hazelnut cake.",
-      "highlight": "Truffle with Barolo, salumi with Barbera"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which Piedmont dish is cooked with Barolo?",
       "options": [
@@ -35,13 +23,13 @@
         "Pesto"
       ],
       "answer": 0,
-      "explanation": "Beef braised in Barolo."
+      "explanation": "Beef braised slowly in Barolo."
     },
     {
       "type": "concept",
-      "title": "Service",
-      "body": "Serve Barolo and Barbaresco at 17 to 18 degrees, in large glasses, decanted for hours when young. They're best from 10 years and can age 30 or more. Barbera and Dolcetto at 15 to 17, young. Moscato d'Asti well chilled, at 6 to 8.",
-      "highlight": "Decant Barolo; chill Moscato"
+      "title": "At the table",
+      "body": "Piedmont's food is rich: thin egg pasta with white truffle, braised beef, salumi. Barolo suits truffle and braised meat; Barbera, salumi and pasta; Moscato d'Asti, hazelnut cake.",
+      "highlight": "Truffle with Barolo, salumi with Barbera"
     },
     {
       "type": "selectMultiple",
@@ -57,15 +45,27 @@
         1,
         2
       ],
-      "explanation": "Sorbet is too sweet and acidic."
+      "explanation": "Sorbet is too sweet and sharp."
+    },
+    {
+      "type": "concept",
+      "title": "Service",
+      "body": "Serve Barolo and Barbaresco at 17 to 18 °C, in large glasses, decanted for hours when young. They're best after 10 years and can age for decades. Serve Moscato d'Asti well chilled.",
+      "highlight": "Decant Barolo; chill Moscato"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Young Barolo benefits from decanting.",
+      "answer": true,
+      "explanation": "Its strong tannins soften with air."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show DOCG, MGA and Riserva",
+        "Labels show DOCG, named vineyard and Riserva",
         "Barolo suits truffle and braised beef; Barbera suits salumi",
-        "Decant young Barolo; it ages 30 years or more"
+        "Decant young Barolo; it can age for decades"
       ]
     }
   ]

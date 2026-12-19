@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A winter night: polenta with slow-cooked beef ragù and aged cheese. Which Valpolicella style fits?",
+      "options": [
+        "Amarone",
+        "A light, chilled Valpolicella",
+        "A sweet Recioto",
+        "A Bardolino Chiaretto"
+      ],
+      "answer": 0,
+      "explanation": "Rich, slow dishes match Amarone's power."
+    },
+    {
       "type": "concept",
       "title": "A wine for every course",
-      "body": "Light Valpolicella suits salumi, pizza and pasta, served slightly cool. Ripasso suits risotto, roast meats and polenta. Amarone suits braised beef, game, aged Parmigiano and Monte Veronese cheese; in Verona it flavours risotto all'Amarone. Recioto goes with dark chocolate and dry pastries.",
-      "highlight": "Light to rich, starter to dessert"
+      "body": "Light Valpolicella suits salumi, pizza and pasta, slightly cool. Ripasso suits risotto, roast meats and polenta. Amarone suits slow-cooked beef, game and aged Parmigiano; in Verona it even flavours risotto all'Amarone. Recioto goes with dark chocolate.",
+      "highlight": "From starter to dessert"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Amarone can age for 10 to 25 years.",
+      "answer": true,
+      "explanation": "Concentration, alcohol and structure help it last."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve Valpolicella at 14 to 16 degrees, Ripasso and Amarone at 16 to 18, Recioto slightly cooler. Valpolicella is best within three years; Ripasso within eight; Amarone ages 10 to 25 years. Decant young Amarone for its power and alcohol.",
-      "highlight": "Amarone ages 10 to 25 years"
+      "body": "Serve Valpolicella at 14 to 16 °C, Ripasso and Amarone at 16 to 18 °C, in a large glass. Valpolicella is best within three years, Ripasso within eight. Decant young Amarone: its power and alcohol need air.",
+      "highlight": "Large glass, decant Amarone"
     },
     {
       "type": "matchPairs",
@@ -49,21 +67,11 @@
       "explanation": "Corvina offers a wine for each course."
     },
     {
-      "type": "tip",
-      "body": "Amarone is high in alcohol. Serve it in a large glass, not too warm, and give it time to open."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Amarone can age for 10 to 25 years.",
-      "answer": true,
-      "explanation": "Yes. Its concentration, alcohol and structure help it age."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Valpolicella suits everyday food; Amarone rich dishes",
-        "Serve Amarone at 16 to 18 degrees, decanted",
+        "Serve Amarone at 16 to 18 °C, decanted",
         "Amarone ages 10 to 25 years"
       ]
     }

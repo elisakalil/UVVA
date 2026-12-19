@@ -46,6 +46,9 @@ struct WelcomeView<ViewModel: WelcomeViewModelProtocol>: View {
                     Text(notice).font(UVVAFont.sans(12)).multilineTextAlignment(.center).opacity(0.8)
                 }
                 LegalAgreement(uiModel: viewModel.uiModel.agreement, onOpen: { tab in withAnimation(.smooth) { viewModel.openLegal(tab) } })
+                UsageDataChoice(text: viewModel.uiModel.shareUsageDataText, isOn: viewModel.uiModel.sharesUsageData) {
+                    viewModel.toggleUsageData()
+                }
                 VStack(spacing: 10) {
                     AppleButton(uiModel: viewModel.uiModel.appleButton, isEnabled: canSignIn) { Task { await viewModel.signIn(with: .apple) } }
                     GoogleButton(uiModel: viewModel.uiModel.googleButton, isEnabled: canSignIn) { Task { await viewModel.signIn(with: .google) } }

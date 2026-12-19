@@ -35,7 +35,7 @@
         },
         {
           "left": "Weinviertel",
-          "right": "First DAC"
+          "right": "Largest region"
         },
         {
           "left": "Heuriger",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Grüner Veltliner is closely related to Roter Veltliner.",
       "answer": false,
-      "explanation": "Not true. Despite the name, they're not closely related."
+      "explanation": "Despite the name, they're not."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Grüner is about a ____ of Austria's vineyards.",
+      "prompt": "Grüner covers about a ____ of Austria's vineyards.",
       "options": [
         "third",
         "tenth",
@@ -80,7 +80,7 @@
         "quarter"
       ],
       "answer": "third",
-      "explanation": "About a third."
+      "explanation": "It's Austria's most planted grape."
     },
     {
       "type": "summary",

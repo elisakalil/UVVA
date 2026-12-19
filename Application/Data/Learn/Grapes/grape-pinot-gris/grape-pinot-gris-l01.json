@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A white wine has a faint copper tint and smells of pear and spice. Which grape has greyish-pink skins?",
+      "options": [
+        "Pinot Gris",
+        "Sauvignon Blanc",
+        "Riesling",
+        "Chenin Blanc"
+      ],
+      "answer": 0,
+      "explanation": "Its pink-grey skins can tint the wine."
+    },
+    {
       "type": "concept",
       "title": "Pear and spice",
-      "body": "Pinot Gris gives white wines with pear, apple, white peach, lemon and, in richer styles, honey, spice and smoke. Acidity ranges from fresh to moderate, body from light to full. Its pinkish-grey skins can give a coppery tint. It's one of the world's most popular white grapes.",
+      "body": "Pinot Gris gives whites with pear, apple, white peach and lemon; richer styles add honey, spice and smoke. Acidity goes from fresh to moderate, body from light to full. It's one of the world's most popular white grapes.",
       "highlight": "Pear, apple, spice"
     },
     {
-      "type": "concept",
-      "title": "A Pinot mutation",
-      "body": "Pinot Gris is a colour mutation of Pinot Noir: the same DNA, but with less pigment in the skin, which is greyish-pink. Gris means grey in French; Grigio in Italian. It ripens early and reaches high sugar, so it can give fairly high alcohol, with lowish acidity if picked late.",
-      "highlight": "Grey-pink skin, a Pinot Noir mutation"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is Pinot Gris genetically?",
-      "options": [
-        "A colour mutation of Pinot Noir",
-        "A cross of Riesling and Chardonnay",
-        "A Muscat",
-        "Unrelated to any Pinot"
-      ],
-      "answer": 0,
-      "explanation": "It shares Pinot Noir's DNA, with lighter skin."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Light Pinot Grigio is pale, with neutral apple and lemon and crisp acidity. Richer Pinot Gris is deeper lemon or slightly copper, with pear, spice and honey, and a fuller, oilier texture. If you see a faint pink tint in a white, consider Pinot Gris.",
-      "highlight": "Pale and crisp, or rich and spicy"
-    },
-    {
       "type": "trueFalse",
-      "prompt": "Pinot Gris skins are greyish-pink.",
+      "prompt": "Pinot Gris is a colour mutation of Pinot Noir.",
       "answer": true,
-      "explanation": "Yes. That's why Gris, grey, is in its name."
+      "explanation": "Same DNA, with less pigment in the skin."
+    },
+    {
+      "type": "concept",
+      "title": "The grey Pinot",
+      "body": "Gris means grey in French, Grigio in Italian, for its greyish-pink skin. It ripens early and reaches high sugar, so it can give fairly high alcohol and lowish acidity if picked late. A faint pink tint in a white suggests Pinot Gris.",
+      "highlight": "Grey-pink skin"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Pinot Gris?",
+      "options": [
+        "Pear and apple",
+        "A faint copper tint",
+        "Spice in richer styles",
+        "Strong blackcurrant"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Blackcurrant belongs to red grapes like Cabernet."
     },
     {
       "type": "summary",

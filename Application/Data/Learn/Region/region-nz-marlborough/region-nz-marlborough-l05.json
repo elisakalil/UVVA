@@ -19,11 +19,11 @@
       "pairs": [
         {
           "left": "Wairau Valley",
-          "right": "Broad, classic tropical style"
+          "right": "Classic tropical style"
         },
         {
           "left": "Awatere Valley",
-          "right": "Higher, herbal, saline"
+          "right": "Herbal, salty"
         },
         {
           "left": "Cloudy Bay",
@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Classic Marlborough Sauvignon is aged in new oak.",
-      "answer": false,
-      "explanation": "Not true. It's usually unoaked to keep its aromas."
+      "prompt": "Thiols give Marlborough Sauvignon its passion fruit aroma.",
+      "answer": true,
+      "explanation": "They're released during fermentation."
     },
     {
       "type": "selectMultiple",
@@ -72,22 +72,22 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Commercial vines were first planted in Marlborough in ____.",
+      "prompt": "Marlborough is New Zealand's ____ wine region.",
       "options": [
-        "1973",
-        "1985",
-        "1840",
-        "2001"
+        "largest",
+        "smallest",
+        "oldest",
+        "warmest"
       ],
-      "answer": "1973",
-      "explanation": "By Montana, now Brancott Estate."
+      "answer": "largest",
+      "explanation": "With about two-thirds of the country's vines."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Marlborough is sunny by day and cold at night",
-        "Sauvignon Blanc dominates, pungent and zesty",
+        "Sauvignon Blanc dominates, intense and zesty",
         "Thiols and pyrazines explain its intensity",
         "It suits seafood, goat's cheese and herbs"
       ]

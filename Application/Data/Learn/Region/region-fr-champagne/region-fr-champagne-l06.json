@@ -14,34 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "A Champagne label shows the house or grower, the sweetness level, the producer code, NV or a vintage, and sometimes Grand Cru, Premier Cru, Blanc de Blancs or Blanc de Noirs. The word Champagne itself is protected: only wine from the region made by the traditional method can use it.",
-      "highlight": "Producer, dosage, code, vintage"
+      "type": "multipleChoice",
+      "prompt": "Why might a white wine glass suit Champagne better than a narrow flute?",
+      "options": [
+        "Its wider bowl lets the aromas show",
+        "It keeps more bubbles",
+        "It's colder",
+        "It holds less wine"
+      ],
+      "answer": 0,
+      "explanation": "A wider bowl reveals the aromas a flute hides."
     },
     {
       "type": "concept",
       "title": "Serving",
-      "body": "Serve at 8 to 10 degrees; vintage and prestige cuvées a little warmer. A white wine glass shows the aromas better than a narrow flute. Open by holding the cork and turning the bottle slowly, letting the pressure out with a sigh, not a pop.",
-      "highlight": "8 to 10 degrees, in a wine glass"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why might a white wine glass suit Champagne better than a flute?",
-      "options": [
-        "It lets aromas gather and show",
-        "It keeps more bubbles",
-        "It's colder",
-        "It's traditional only in Spain"
-      ],
-      "answer": 0,
-      "explanation": "A wider bowl reveals the wine's aromas."
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Brut Champagne suits oysters, caviar, sushi, fried food and salty snacks; acidity and bubbles cut fat and salt. Blanc de Blancs suits shellfish; Blanc de Noirs and rosé suit poultry, salmon and charcuterie. Vintage and aged Champagne suit truffle and roast chicken. Demi-Sec suits fruit desserts.",
-      "highlight": "Oysters, fried food, roast chicken"
+      "body": "Serve at 8 to 10 °C, vintage wines a little warmer. Open it by holding the cork and turning the bottle slowly, so the gas escapes with a sigh, not a pop. Only wine from this region may be called Champagne.",
+      "highlight": "8 to 10 °C, a sigh not a pop"
     },
     {
       "type": "selectMultiple",
@@ -50,22 +38,34 @@
         "Oysters",
         "Fried chicken",
         "Salty snacks",
-        "Very sweet chocolate cake"
+        "Sweet chocolate cake"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Sweet cake makes Brut taste sour; choose Demi-Sec."
+      "explanation": "Sweet cake makes Brut taste sour; choose a Demi-Sec."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Acidity and bubbles cut salt and fat: Brut suits oysters, sushi, fried food and coxinha. Rosé and Blanc de Noirs suit salmon and poultry. Aged Champagne suits roast chicken. Demi-Sec suits fruit desserts.",
+      "highlight": "Oysters, fried food, roast chicken"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A sparkling wine from Brazil may be labelled Champagne.",
+      "answer": false,
+      "explanation": "The name is protected: only wine from the Champagne region can use it."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels show producer, dosage, code and vintage",
-        "Serve at 8 to 10 degrees in a wine glass",
-        "Brut suits oysters and fried food; Demi-Sec suits desserts"
+        "Serve at 8 to 10 °C in a wine glass",
+        "Brut suits oysters and fried food; Demi-Sec, desserts"
       ]
     }
   ]

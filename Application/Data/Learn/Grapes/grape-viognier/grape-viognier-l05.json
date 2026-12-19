@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "In the 1960s only about 14 hectares of Viognier remained.",
+      "prompt": "Viognier once came close to extinction.",
       "answer": true,
-      "explanation": "Yes. It was close to extinction."
+      "explanation": "Only a few hectares were left, mostly in Condrieu."
     },
     {
       "type": "selectMultiple",
@@ -72,12 +72,12 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Viognier is best served at about ____ degrees.",
+      "prompt": "Viognier is best served at about ____ °C.",
       "options": [
         "10 to 13",
         "2 to 4",
         "18 to 20",
-        "25"
+        "25 to 28"
       ],
       "answer": "10 to 13",
       "explanation": "Not too cold, to keep the aromas open."
@@ -87,7 +87,7 @@
       "title": "What you learned",
       "points": [
         "Viognier is full, perfumed and low in acidity",
-        "It nearly vanished and was saved by Condrieu",
+        "It nearly vanished and was saved in Condrieu",
         "It lifts Syrah in Côte-Rôtie",
         "It's best young, with rich, aromatic food"
       ]

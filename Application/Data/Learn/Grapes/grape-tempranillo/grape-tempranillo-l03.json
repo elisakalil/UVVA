@@ -14,34 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rioja",
-      "body": "Rioja, along the Ebro, is Tempranillo's most famous home. It's usually blended with Garnacha, Graciano and Mazuelo. Rioja Alta and Rioja Alavesa, higher and cooler, give elegant, structured wines; Rioja Oriental, warmer, gives riper ones. Traditional Rioja ages long in American oak, giving vanilla, coconut and dill.",
-      "highlight": "Blends, American oak, elegance"
-    },
-    {
-      "type": "concept",
-      "title": "Ribera del Duero",
-      "body": "Ribera del Duero, on the high Meseta, makes mostly single-variety Tinto Fino. Vineyards at 750 to 1,000 m have hot days and very cold nights. The wines are darker, fuller and more powerful than Rioja, often aged in French oak. Vega Sicilia, since 1864, and Pingus are famous names.",
-      "highlight": "High altitude, dark and powerful"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How does Ribera del Duero Tempranillo typically compare with Rioja?",
+      "prompt": "One Spanish red is a blend aged in American oak along the Ebro; the other is pure Tempranillo from a 900 m plateau. Which is likely darker and more powerful?",
       "options": [
-        "Darker and more powerful",
-        "Paler and lighter",
-        "Sweeter",
-        "Always white"
+        "The plateau wine",
+        "The Ebro blend",
+        "Both the same",
+        "Impossible to tell"
       ],
       "answer": 0,
-      "explanation": "High altitude and big diurnal range give Ribera its depth and power."
+      "explanation": "That's Ribera del Duero: altitude and pure Tinto Fino give depth."
     },
     {
       "type": "concept",
-      "title": "Comparing them",
-      "body": "Rioja is traditionally a blend, more about elegance and oak-aged complexity. Ribera is usually pure Tempranillo, more about fruit concentration and power. Both have modern producers using French oak and shorter ageing, and traditionalists using long ageing. Toro, further west, is even riper and more muscular.",
-      "highlight": "Rioja: elegance. Ribera: power."
+      "title": "Rioja",
+      "body": "Rioja, along the Ebro, is Tempranillo's most famous home, usually blended with Garnacha, Graciano and Mazuelo. Rioja Alta and Alavesa, higher and cooler, give elegant wines; warmer Rioja Oriental gives riper ones. Traditional Rioja ages long in American oak.",
+      "highlight": "Blends, American oak, elegance"
     },
     {
       "type": "selectMultiple",
@@ -58,6 +46,18 @@
         2
       ],
       "explanation": "Riesling isn't a Rioja grape."
+    },
+    {
+      "type": "concept",
+      "title": "Ribera and Toro",
+      "body": "Ribera del Duero makes mostly pure Tinto Fino at 750 to 1,000 m, with hot days and very cold nights. Its wines are darker and fuller, often in French oak; Vega Sicilia and Pingus are famous names. Toro, further west, is even riper and more muscular.",
+      "highlight": "Rioja elegance, Ribera power"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Toro gives lighter, more delicate Tempranillo than Rioja.",
+      "answer": false,
+      "explanation": "Toro is even riper and more muscular."
     },
     {
       "type": "summary",

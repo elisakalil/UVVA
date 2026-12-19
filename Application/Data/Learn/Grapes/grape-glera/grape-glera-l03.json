@@ -14,46 +14,52 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The DOCG",
-      "body": "Conegliano Valdobbiadene Prosecco Superiore DOCG lies in the steep hills between the towns of Conegliano and Valdobbiadene, north of Venice. The hills, called hogbacks, are so steep that most work is by hand. The area became a UNESCO World Heritage Site in 2019. Asolo, nearby, is a second DOCG.",
-      "highlight": "Steep hills, UNESCO 2019"
-    },
-    {
-      "type": "concept",
-      "title": "Rive and Cartizze",
-      "body": "Rive are single-village or hamlet crus on the steepest slopes, 43 in total, picked by hand with lower yields. Cartizze, a single hill of about 107 hectares near Valdobbiadene, is the most prized, with some of Italy's most expensive vineyard land. Its wines are traditionally a little sweeter, often labelled Dry.",
-      "highlight": "43 Rive and Cartizze"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Cartizze?",
+      "prompt": "Two Proseccos: one from flat plains, one from steep hills picked by hand. Which is likely more aromatic and complex?",
       "options": [
-        "A prized single hill in Valdobbiadene",
-        "A grape",
-        "A sweetness level",
-        "A barrel"
+        "The hill wine",
+        "The plains wine",
+        "Both the same",
+        "Impossible to tell"
       ],
       "answer": 0,
-      "explanation": "Cartizze is Prosecco's top cru, about 107 hectares."
+      "explanation": "Hills drain well, get more sun and cooler nights, and give lower yields."
     },
     {
       "type": "concept",
-      "title": "Why the hills",
-      "body": "Hillside vineyards drain well, get more sun and cooler nights than the plains, and have lower yields. The wines are more aromatic, more complex and more mineral. Some producers in the hills also make Col Fondo, a traditional style refermented in bottle and left unfiltered, cloudy with lees.",
-      "highlight": "Hills: more aroma and complexity"
+      "title": "The DOCG",
+      "body": "Conegliano Valdobbiadene Prosecco Superiore DOCG lies in the steep hills between those two towns, north of Venice. The slopes are so steep that most work is by hand; the landscape is a UNESCO World Heritage Site. Asolo, nearby, is a second DOCG.",
+      "highlight": "Steep hills, hand work"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Prosecco's most prized single hill, near Valdobbiadene, is ____.",
+      "options": [
+        "Cartizze",
+        "Asolo",
+        "Conegliano",
+        "Treviso"
+      ],
+      "answer": "Cartizze",
+      "explanation": "About 107 hectares of some of Italy's most expensive vineyard land."
+    },
+    {
+      "type": "concept",
+      "title": "Rive, Cartizze and Col Fondo",
+      "body": "Rive are 43 village crus on the steepest slopes, with lower yields. Cartizze is the top hill, its wines traditionally a little sweeter, often labelled Dry. Col Fondo is an old style refermented in bottle and left unfiltered, cloudy with lees.",
+      "highlight": "Rive, Cartizze, Col Fondo"
     },
     {
       "type": "trueFalse",
       "prompt": "The Conegliano Valdobbiadene hills are a UNESCO World Heritage Site.",
       "answer": true,
-      "explanation": "Yes, since 2019."
+      "explanation": "A recognition of their steep, hand-worked landscape."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Conegliano Valdobbiadene DOCG is Prosecco's hill heartland",
+        "Conegliano Valdobbiadene is Prosecco's hill DOCG",
         "Rive and Cartizze are its top crus",
         "Col Fondo is a traditional, bottle-fermented style"
       ]

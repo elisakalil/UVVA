@@ -8,21 +8,21 @@
   "estimatedMinutes": 3,
   "isReview": true,
   "objectives": [
-    "Explain Spain's ageing and quality system",
+    "Explain Spain's ageing system",
     "Link Iberian regions to their grapes",
-    "Compare north and south in both countries"
+    "Compare north and south"
   ],
   "steps": [
     {
       "type": "ordering",
-      "prompt": "Order Spain's red ageing categories from youngest to oldest.",
+      "prompt": "Order Spain's red ageing terms from youngest to oldest.",
       "items": [
         "Joven",
         "Crianza",
         "Reserva",
         "Gran Reserva"
       ],
-      "explanation": "Each category requires more time in oak and bottle."
+      "explanation": "Each term requires more time in oak and bottle."
     },
     {
       "type": "matchPairs",
@@ -49,7 +49,7 @@
           "right": "Verdejo"
         }
       ],
-      "explanation": "Iberia's regions each have their own identity."
+      "explanation": "Each Iberian region has its own identity."
     },
     {
       "type": "multipleChoice",
@@ -83,15 +83,15 @@
       "type": "trueFalse",
       "prompt": "In the Alentejo, Tempranillo is called Aragonez.",
       "answer": true,
-      "explanation": "Yes. In the Douro it's Tinta Roriz; in Spain, Tempranillo or Tinto Fino."
+      "explanation": "In the Douro it is Tinta Roriz; in Spain, Tempranillo or Tinto Fino."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Spain's ageing terms run from Joven to Gran Reserva",
-        "Rioja and Priorat are Spain's DOCa regions",
-        "Green Iberia makes fresh whites; the plateau and the south make ripe reds",
+        "Rioja and Priorat are Spain's top regions",
+        "Green Iberia makes fresh whites; the plateau and the south, ripe reds",
         "Portugal's native grapes give it a unique identity"
       ]
     }

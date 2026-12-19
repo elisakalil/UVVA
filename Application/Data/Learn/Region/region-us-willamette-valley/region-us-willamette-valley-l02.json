@@ -10,20 +10,38 @@
   "objectives": [
     "Explain Pinot Noir's dominance",
     "Describe Pinot Gris and Chardonnay",
-    "Explain Oregon's labelling rules"
+    "Explain Oregon's label rule"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pinot Noir",
-      "body": "Pinot Noir is about two-thirds of the Willamette Valley's vineyards. It gives bright red cherry, raspberry, cranberry and earthy, forest floor notes, with fresh acidity and silky tannins. It's often described as between Burgundy and California in style: riper than Burgundy, fresher than California.",
-      "highlight": "About two-thirds Pinot Noir"
+      "type": "trueFalse",
+      "prompt": "A bottle labelled Pinot Noir from Oregon can be only 75% Pinot Noir.",
+      "answer": false,
+      "explanation": "Oregon requires 90% for most grapes, stricter than the US minimum of 75%."
     },
     {
       "type": "concept",
-      "title": "Whites and rules",
-      "body": "Pinot Gris, planted by David Lett in 1966, became Oregon's signature white: richer than Italian Pinot Grigio, with pear and spice. Chardonnay, once a struggle, is now excellent, using Dijon clones. Oregon requires 90% of a named grape on the label, stricter than the US federal 75%, for most varieties.",
-      "highlight": "Pinot Gris, Chardonnay; 90% rule"
+      "title": "Pinot Noir",
+      "body": "Pinot Noir fills about two-thirds of the vineyards. It gives red cherry, raspberry and earthy notes, with fresh acidity and silky tannins: riper than Burgundy, fresher than California.",
+      "highlight": "About two-thirds Pinot Noir"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which white became Oregon's signature?",
+      "options": [
+        "Pinot Gris",
+        "Riesling",
+        "Sauvignon Blanc",
+        "Viognier"
+      ],
+      "answer": 0,
+      "explanation": "Richer than Italian Pinot Grigio, with pear and spice."
+    },
+    {
+      "type": "concept",
+      "title": "Whites",
+      "body": "Pinot Gris, planted by David Lett in 1966, is fuller than Pinot Grigio. Chardonnay, once a struggle, is now excellent thanks to better-suited Burgundian clones.",
+      "highlight": "Pinot Gris and Chardonnay"
     },
     {
       "type": "matchPairs",
@@ -39,36 +57,20 @@
         },
         {
           "left": "Dijon clones",
-          "right": "Improved Chardonnay"
+          "right": "Better Chardonnay"
         },
         {
           "left": "90%",
-          "right": "Varietal label rule"
+          "right": "Grape label rule"
         }
       ],
       "explanation": "Oregon focuses on Pinot."
     },
     {
-      "type": "tip",
-      "body": "Oregon's 90% rule means a bottle labelled Pinot Noir is almost entirely Pinot Noir, unlike the 75% minimum elsewhere in the US."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What share of a named grape does Oregon require on most labels?",
-      "options": [
-        "90%",
-        "75%",
-        "50%",
-        "100%"
-      ],
-      "answer": 0,
-      "explanation": "Stricter than the federal 75%."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Pinot Noir is about two-thirds of vineyards",
+        "Pinot Noir is about two-thirds of the vineyards",
         "Pinot Gris and Chardonnay are its key whites",
         "Oregon requires 90% of a named grape"
       ]

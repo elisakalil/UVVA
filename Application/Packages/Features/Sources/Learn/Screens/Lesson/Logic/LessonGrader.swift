@@ -8,7 +8,8 @@ enum LessonGrader {
         switch step {
         case .multipleChoice, .selectMultiple, .trueFalse: !draft.selection.isEmpty
         case .fillBlank: draft.word != nil
-        case .ordering: true
+        // Every item placed: the last tap checks it.
+        case let .ordering(_, items, _): draft.placed.count == items.count
         case .concept, .tip, .matchPairs, .summary: false
         }
     }
@@ -20,9 +21,21 @@ enum LessonGrader {
         case .trueFalse: draft.selection.first.map { .trueFalse($0 == 0) }
         case let .fillBlank(_, options, _, _, canonical):
             draft.word.map { .word(option($0, from: options, to: canonical)) }
-        case .ordering: .order(draft.order)
+        case .ordering: .order(draft.placed)
         case .matchPairs: .pairs(misses: draft.misses)
         case .concept, .tip, .summary: nil
+        }
+    }
+
+    /// Whether a saved answer is the kind this step takes, and its picks are among the step's options.
+    static func fits(_ step: LessonStep, _ answer: LessonAnswer) -> Bool {
+        switch (step, answer) {
+        case let (.multipleChoice(_, options, _, _), .options(picked)),
+             let (.selectMultiple(_, options, _, _), .options(picked)):
+            picked.allSatisfy(options.indices.contains)
+        case (.trueFalse, .trueFalse), (.fillBlank, .word), (.matchPairs, .pairs): true
+        case let (.ordering(_, items, _), .order(order)): order.sorted() == Array(items.indices)
+        default: false
         }
     }
 
@@ -48,6 +61,48 @@ enum LessonGrader {
     private static func option(_ word: String, from source: [String], to target: [String]?) -> String {
         guard let target, let index = source.firstIndex(of: word), target.indices.contains(index) else { return word }
         return target[index]
+    }
+
+    /// The panel's line under "Correct" or "Not quite": the reason, briefly. A verdict the title already gives
+    /// ("False.", "Yes.") is dropped, then sentences are kept until the reason is said (about 8 words). A wrong order
+    /// shows the right one first. The panel never counts misses.
+    static func brief(_ step: LessonStep, _ answer: LessonAnswer) -> String {
+        switch (step, answer) {
+        case let (.ordering(_, items, text), _) where !isCorrect(step, answer):
+            let reason = reason(text)
+            return items.joined(separator: " → ") + (reason.isEmpty ? "" : "\n" + reason)
+        case let (.ordering(_, _, text), _):
+            return reason(text)
+        case let (.matchPairs(_, _, text), _):
+            return reason(text ?? "")
+        default:
+            return reason(explanation(step, answer))
+        }
+    }
+
+    static func reason(_ text: String) -> String {
+        var sentences: [String] = []
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        trimmed.enumerateSubstrings(in: trimmed.startIndex..., options: .bySentences) { sentence, _, _, _ in
+            if let sentence = sentence?.trimmingCharacters(in: .whitespacesAndNewlines), !sentence.isEmpty {
+                sentences.append(sentence)
+            }
+        }
+        while sentences.count > 1, isVerdict(sentences[0]) { sentences.removeFirst() }
+        var kept: [String] = []
+        for sentence in sentences {
+            kept.append(sentence)
+            if kept.joined(separator: " ").split(separator: " ").count >= 8 { break }
+        }
+        return kept.joined(separator: " ")
+    }
+
+    /// "False.", "Yes.", "Not true.": the answer's verdict, which the panel's title already says.
+    private static func isVerdict(_ sentence: String) -> Bool {
+        let words = sentence.lowercased().trimmingCharacters(in: .punctuationCharacters).split(separator: " ")
+        let verdicts: Set<String> = ["não é verdade", "not true", "isso mesmo", "that's right", "exactly", "exato",
+                                     "não exatamente", "not quite", "é verdade", "it is true"]
+        return words.count <= 2 || verdicts.contains(words.joined(separator: " "))
     }
 
     /// LEARN-R17, R17a, R18: the explanation under "Correct" or "Not quite".

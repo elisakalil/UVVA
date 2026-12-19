@@ -3,26 +3,44 @@
   "moduleId": "region-za-stellenbosch",
   "order": 2,
   "title": "The grapes",
-  "subtitle": "Cabernet, Pinotage and Chenin",
+  "subtitle": "Cabernet and Chenin",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
     "Describe Stellenbosch's reds",
     "Describe its whites",
-    "Explain Cape blends"
+    "Explain Chenin's importance"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "South Africa has more Chenin Blanc than any other country, even France.",
+      "answer": true,
+      "explanation": "Locally it was long called Steen."
+    },
+    {
       "type": "concept",
       "title": "Reds",
-      "body": "Cabernet Sauvignon is Stellenbosch's most important red, giving structured wines with blackcurrant, cedar, herbs and fresh acidity, often compared with Bordeaux. Merlot, Cabernet Franc, Shiraz and Pinotage also thrive. Bordeaux-style blends are a strength; estates like Kanonkop, Meerlust and Rustenberg are famous.",
-      "highlight": "Cabernet and Bordeaux blends"
+      "body": "Cabernet Sauvignon is the key red: cassis, cedar and herbs with firm structure, often compared with Bordeaux. Bordeaux-style blends are a strength. Many call Stellenbosch South Africa's Cabernet capital.",
+      "highlight": "South Africa's Cabernet capital"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "What is Chenin Blanc's traditional South African name?",
+      "options": [
+        "Steen",
+        "Hermitage",
+        "Stein",
+        "Blanc"
+      ],
+      "answer": 0,
+      "explanation": "Steen."
     },
     {
       "type": "concept",
       "title": "Whites",
-      "body": "Chenin Blanc, called Steen locally, is widely planted, giving everything from fresh, fruity wines to rich, oaked old-vine wines. Sauvignon Blanc and Chardonnay thrive on cooler, higher sites. South Africa has more Chenin Blanc than any other country.",
+      "body": "Chenin Blanc gives everything from fresh, fruity wines to rich, oaked wines from old vines. Sauvignon Blanc and Chardonnay grow on cooler, higher slopes.",
       "highlight": "Chenin Blanc, or Steen"
     },
     {
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Stellenbosch grows reds and whites."
-    },
-    {
-      "type": "tip",
-      "body": "Look for wards on labels, like Simonsberg-Stellenbosch or Helderberg. They help you find specific sites within the region."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is Chenin Blanc's traditional South African name?",
-      "options": [
-        "Steen",
-        "Hermitage",
-        "Stein",
-        "Blanc"
-      ],
-      "answer": 0,
-      "explanation": "Steen."
     },
     {
       "type": "summary",

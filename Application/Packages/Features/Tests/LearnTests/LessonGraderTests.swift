@@ -37,8 +37,30 @@ struct LessonGraderTests {
         #expect(!LessonGrader.isCorrect(step, .word("lees")))
     }
 
-    @Test func LEARN_R17_ordering_canAlwaysCheck() {
-        #expect(LessonGrader.canCheck(.ordering(prompt: "", items: ["A", "B"], explanation: ""), StepDraft()))
+    @Test func LEARN_R17_ordering_checksOnceEveryItemIsPlaced() {
+        let step = LessonStep.ordering(prompt: "", items: ["A", "B"], explanation: "")
+        #expect(!LessonGrader.canCheck(step, StepDraft()))
+        #expect(LessonGrader.canCheck(step, StepDraft(placed: [1, 0])))
+    }
+
+    @Test func LEARN_R17_feedbackLine_isTheReason_briefly() {
+        #expect(LessonGrader.reason("Falso. A luz forte espessa as cascas e aprofunda a cor.")
+            == "A luz forte espessa as cascas e aprofunda a cor.")
+        #expect(LessonGrader.reason("Não é verdade. Ele melhorou a mistura. Bolhas vieram da refermentação acidental.")
+            == "Ele melhorou a mistura. Bolhas vieram da refermentação acidental.")
+        #expect(LessonGrader.reason("Treze, embora o Grenache geralmente conduza.") == "Treze, embora o Grenache geralmente conduza.")
+        #expect(LessonGrader.reason("Falso.") == "Falso.")
+        let order = LessonStep.ordering(prompt: "", items: ["Harvest", "Press", "Ferment"], explanation: "Grapes are picked before they are pressed.")
+        #expect(LessonGrader.brief(order, .order([1, 0, 2])) == "Harvest → Press → Ferment\nGrapes are picked before they are pressed.")
+        #expect(LessonGrader.brief(LessonStep.matchPairs(prompt: "", pairs: [], explanation: nil), .pairs(misses: 3)) == "")
+    }
+
+    @Test func LEARN_R14_savedAnswer_fromARewrittenStep_doesNotFit() {
+        let choice = LessonStep.multipleChoice(prompt: "", options: ["A", "B", "C", "D"], answer: 1, explanation: "")
+        #expect(LessonGrader.fits(choice, .options([1])))
+        #expect(!LessonGrader.fits(choice, .trueFalse(true)))
+        #expect(!LessonGrader.fits(LessonStep.matchPairs(prompt: "", pairs: [], explanation: nil), .options([0])))
+        #expect(!LessonGrader.fits(LessonStep.ordering(prompt: "", items: ["A", "B", "C"], explanation: ""), .order([0, 1])))
     }
 
     @Test func LEARN_R17_trueFalse_andMultipleChoice() {

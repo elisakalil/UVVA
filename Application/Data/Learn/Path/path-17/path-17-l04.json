@@ -8,49 +8,49 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Compare protective and oxidative white winemaking",
-    "Explain the role of skin contact and solids",
+    "Explain protective winemaking",
+    "Explain deliberate early oxidation",
     "Explain how texture is built"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Protective winemaking",
-      "body": "To keep fresh, primary fruit, winemakers work protectively: cold grapes, fast pressing, inert gas, SO2, clear juice, cool fermentation in steel. This suits aromatic varieties like Sauvignon Blanc and Riesling. The aim is purity and crispness.",
-      "highlight": "Cold, clean, closed"
-    },
-    {
-      "type": "concept",
-      "title": "Oxidative handling",
-      "body": "Some winemakers let the juice brown deliberately, called hyperoxidation, so unstable compounds drop out and the wine becomes more resistant to later oxidation. Others ferment cloudier juice with more solids, which adds texture and complexity. These choices suit Chardonnay and Chenin Blanc more than aromatic grapes.",
-      "highlight": "Some air early builds resilience"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which grape is most likely to be made protectively to preserve its aromas?",
+      "prompt": "A Sauvignon Blanc is made from cold grapes, pressed fast and kept away from air. Why so much care?",
       "options": [
-        "Sauvignon Blanc",
-        "Chardonnay for Meursault",
-        "Oxidative Jura Savagnin",
-        "Oloroso Palomino"
+        "To make it sweeter",
+        "To protect its fresh, fragile aromas",
+        "To add tannin",
+        "To make it age faster"
       ],
-      "answer": 0,
-      "explanation": "Sauvignon Blanc relies on fresh, volatile aromas, so it is usually handled protectively."
+      "answer": 1,
+      "explanation": "Its aromas are volatile and fade with oxygen, so the whole process is protective."
+    },
+    {
+      "type": "concept",
+      "title": "Protective or not",
+      "body": "To keep fresh fruit, winemakers work protectively: cold grapes, fast pressing, inert gas, clear juice, cool steel tanks. For Chardonnay or Chenin, some do the opposite and let the juice brown early, making the wine sturdier later.",
+      "highlight": "Protect the aromatic; toughen the rich"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Some winemakers let white juice brown on purpose.",
+      "answer": true,
+      "explanation": "Early browning drops unstable compounds, so the finished wine resists oxidation better."
     },
     {
       "type": "concept",
       "title": "Building texture",
-      "body": "Texture comes from several tools. Barrel fermentation adds richness. Lees contact, especially with stirring, called bâtonnage, releases compounds that add creaminess and protect against oxygen. Skin contact adds phenolics and grip. Malolactic conversion lowers acidity and rounds the wine.",
+      "body": "Texture comes from several tools. Barrel fermentation adds richness. Stirring the lees, called bâtonnage, adds creaminess. Skin contact adds grip. Malolactic fermentation softens acidity and rounds the wine.",
       "highlight": "Barrel, lees, skins, malolactic"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which techniques add texture to a white wine?",
       "options": [
-        "Lees stirring",
+        "Stirring the lees",
         "Barrel fermentation",
         "Very clear juice in steel",
-        "Malolactic conversion"
+        "Malolactic fermentation"
       ],
       "answers": [
         0,
@@ -63,8 +63,8 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Protective winemaking keeps aromatic whites fresh and pure",
-        "Oxidative handling and cloudy juice build resilience and complexity",
+        "Protective winemaking keeps aromatic whites fresh",
+        "Early browning can make rich whites sturdier",
         "Lees, barrels, skins and malolactic add texture"
       ]
     }

@@ -8,22 +8,40 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain ice wine production",
-    "Explain passito methods",
-    "Name key regions for each"
+    "Explain ice wine",
+    "Explain passito",
+    "Name the classic examples"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Ice wine grapes are often picked in the middle of a winter night. Why?",
+      "options": [
+        "Pickers prefer it",
+        "To keep the grapes frozen until pressing",
+        "To avoid birds",
+        "It's tradition only"
+      ],
+      "answer": 1,
+      "explanation": "Frozen water stays in the press as ice, so only sweet, concentrated juice comes out."
+    },
+    {
       "type": "concept",
       "title": "Ice wine",
-      "body": "Ice wine grapes must freeze naturally on the vine, usually at minus 7 to minus 13 degrees, often in December or January. Picking happens at night while frozen. The press releases only small amounts of concentrated juice, sometimes 15% of normal. Canada uses Vidal and Riesling; Germany and Austria use mainly Riesling.",
-      "highlight": "Natural freezing, night picking"
+      "body": "Ice wine grapes freeze naturally on the vine, often in December or January, at minus 7 °C or colder. Pressed while frozen, they give only a little very sweet juice. Canada uses Vidal and Riesling; Germany and Austria, Riesling.",
+      "highlight": "Frozen on the vine"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Real ice wine grapes freeze naturally on the vine.",
+      "answer": true,
+      "explanation": "That's the rule in Canada, Germany and Austria. Freezing grapes in a freezer gives a different, lesser wine."
     },
     {
       "type": "concept",
       "title": "Passito",
-      "body": "Passito wines are made from grapes dried after harvest. Methods vary: on straw mats, in ventilated lofts, or hanging. Vin Santo is dried for months, then aged for years in small, sealed barrels called caratelli, with some oxidation. Passito di Pantelleria uses Zibibbo, a Muscat, dried in the sun.",
-      "highlight": "Dried on mats, lofts or racks"
+      "body": "Passito wines come from grapes dried after picking, on straw mats, racks or in airy lofts. Tuscany's Vin Santo dries for months, then ages for years in small sealed barrels. Pantelleria dries Muscat in the sun.",
+      "highlight": "Grapes dried after harvest"
     },
     {
       "type": "matchPairs",
@@ -35,11 +53,11 @@
         },
         {
           "left": "Vin Santo",
-          "right": "Dried, aged in caratelli"
+          "right": "Dried, aged in small barrels"
         },
         {
           "left": "Passito di Pantelleria",
-          "right": "Sun-dried Zibibbo"
+          "right": "Sun-dried Muscat"
         },
         {
           "left": "Recioto della Valpolicella",
@@ -49,26 +67,10 @@
       "explanation": "Different traditions concentrate sugar in different ways."
     },
     {
-      "type": "tip",
-      "body": "Vin Santo with cantucci biscuits is a Tuscan ritual: dip the biscuit in the wine. The wine's nutty, dried fruit notes match the almonds."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is ice wine picked at night?",
-      "options": [
-        "Pickers prefer it",
-        "To keep the grapes frozen",
-        "To avoid birds",
-        "It's required for vintage labelling"
-      ],
-      "answer": 1,
-      "explanation": "Grapes must stay frozen until pressed so the water remains as ice."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Ice wine grapes freeze naturally and are pressed while frozen",
+        "Ice wine grapes freeze on the vine and are pressed frozen",
         "Passito grapes are dried after picking",
         "Vin Santo, Recioto and Pantelleria are classic passito wines"
       ]

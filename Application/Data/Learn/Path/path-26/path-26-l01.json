@@ -8,40 +8,40 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain how fortification is done",
-    "Compare neutral and aromatic spirits",
-    "Explain the chemistry of stopping fermentation"
+    "Explain why spirit stops fermentation",
+    "Explain how timing sets sweetness",
+    "Compare the spirits used"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The spirit",
-      "body": "Fortifying spirit is grape spirit, usually distilled to between 77 and 96%. Port uses aguardente at about 77%, which carries some flavour of its own. Sherry and most vins doux naturels use neutral spirit at around 95 to 96%, which adds alcohol without flavour. Less spirit is needed when it's stronger.",
-      "highlight": "Port: 77%. Sherry: about 96%."
+      "type": "multipleChoice",
+      "prompt": "A winemaker adds grape spirit to a wine halfway through fermentation. What happens to its sweetness?",
+      "options": [
+        "It disappears",
+        "It stays, because the yeast stops",
+        "It doubles",
+        "It turns into alcohol faster"
+      ],
+      "answer": 1,
+      "explanation": "The extra alcohol kills the yeast, so the sugar it hadn't eaten yet stays in the wine."
     },
     {
       "type": "concept",
       "title": "Stopping the yeast",
-      "body": "Yeast can't work above about 15 to 16% alcohol. Adding spirit mid-fermentation pushes the wine past that point, killing the yeast and keeping the remaining sugar. In Port, about 115 litres of spirit go into 435 litres of fermenting must, making the classic 550-litre pipe. The earlier the spirit goes in, the sweeter the wine.",
-      "highlight": "Above about 16%, yeast stops"
+      "body": "Yeast can't work above about 15 to 16% alcohol. Adding grape spirit pushes the wine past that point, stopping fermentation. Added early, it keeps sugar: Port. Added after a dry fermentation, the wine stays dry: Fino.",
+      "highlight": "Early: sweet. Late: dry."
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does adding spirit mid-fermentation keep a wine sweet?",
-      "options": [
-        "Spirit contains sugar",
-        "The higher alcohol kills the yeast before it finishes",
-        "Spirit converts alcohol into sugar",
-        "It cools the wine"
-      ],
-      "answer": 1,
-      "explanation": "Yeast stops working above about 15 to 16% alcohol, leaving the unfermented sugar."
+      "type": "trueFalse",
+      "prompt": "Fortifying a wine after it has fermented dry makes it sweet.",
+      "answer": false,
+      "explanation": "If the sugar is already gone, the spirit only adds alcohol. The wine stays dry, like Fino."
     },
     {
       "type": "concept",
-      "title": "Timing and style",
-      "body": "Spirit added early gives sweet, fruity wines: Port, vins doux naturels and sweet Madeira. Added late, after a dry fermentation, it gives dry wines: Fino, Manzanilla, Sercial Madeira. Each family also uses ageing, with or without oxygen, to shape the final style.",
-      "highlight": "Early: sweet. Late: dry."
+      "title": "The spirit",
+      "body": "Port uses aguardente, a grape spirit at about 77%, which carries some flavour of its own. Sherry uses neutral spirit at about 96%, which adds alcohol without flavour.",
+      "highlight": "Port: 77%. Sherry: 96%."
     },
     {
       "type": "matchPairs",
@@ -49,7 +49,7 @@
       "pairs": [
         {
           "left": "Ruby Port",
-          "right": "Aguardente mid-fermentation"
+          "right": "Aguardente, mid-fermentation"
         },
         {
           "left": "Fino",
@@ -57,22 +57,22 @@
         },
         {
           "left": "Muscat de Rivesaltes",
-          "right": "Neutral spirit mid-fermentation"
+          "right": "Neutral spirit, mid-fermentation"
         },
         {
           "left": "Oloroso",
           "right": "After fermentation, to 17%"
         }
       ],
-      "explanation": "Timing determines sweetness; strength determines whether flor can grow."
+      "explanation": "Timing decides sweetness."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Fortifying spirit ranges from 77% for Port to about 96% for Sherry",
         "Spirit above about 16% alcohol stops the yeast",
-        "Early fortification keeps sugar; late fortification keeps the wine dry"
+        "Early fortification keeps sugar; late fortification keeps the wine dry",
+        "Port uses 77% spirit; Sherry, neutral 96% spirit"
       ]
     }
   ]

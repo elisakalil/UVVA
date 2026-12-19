@@ -14,48 +14,58 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Fresh and herbal",
-      "body": "Verdejo gives crisp whites with lemon, grapefruit, green apple, fennel, bay leaf and fresh-cut grass, and a typical bitter almond finish. Acidity is medium to high, body light to medium. It's one of Spain's most popular whites, made mainly in Rueda, in Castilla y León.",
-      "highlight": "Citrus, fennel, bitter almond"
-    },
-    {
-      "type": "concept",
-      "title": "A revived grape",
-      "body": "Verdejo has grown in Rueda for centuries, probably brought from North Africa in the Middle Ages. It was long used for oxidised, Sherry-like wines. In 1972, the Rioja house Marqués de Riscal began making fresh, crisp Verdejo in Rueda, with cool fermentation. That modern style made Rueda famous; it became a DO in 1980.",
-      "highlight": "Marqués de Riscal, 1972"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What changed Verdejo's style in the 1970s?",
+      "prompt": "A Spanish white smells of lemon and fennel and ends with a slightly bitter almond note. Which grape?",
       "options": [
-        "Marqués de Riscal's fresh, cool-fermented wines",
-        "Fortification",
-        "Ageing under flor only",
-        "Blending with red grapes"
+        "Verdejo",
+        "Chardonnay",
+        "Moscato",
+        "Viognier"
       ],
       "answer": 0,
-      "explanation": "Riscal's modern approach created the fresh style Rueda is known for."
+      "explanation": "That bitter almond finish is Verdejo's signature."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon-green colour, citrus with herbal fennel and grassy notes, a crisp palate and a slightly bitter, almond finish. It's similar to Sauvignon Blanc, with which it's often blended, but more herbal, less pungent and with that bitter twist.",
-      "highlight": "Herbal, crisp, bitter twist"
+      "title": "Fresh and herbal",
+      "body": "Verdejo gives crisp whites with lemon, grapefruit, green apple, fennel, bay leaf and cut grass, and a bitter almond finish. Acidity is medium to high, body light to medium. It's like Sauvignon Blanc, often its blending partner, but more herbal and less pungent.",
+      "highlight": "Citrus, fennel, bitter almond"
     },
     {
       "type": "trueFalse",
       "prompt": "Verdejo was once used for oxidised, Sherry-like wines.",
       "answer": true,
-      "explanation": "Yes. Before the 1970s, Rueda was known for oxidative styles."
+      "explanation": "Before the 1970s, Rueda was known for those styles."
+    },
+    {
+      "type": "concept",
+      "title": "A revived grape",
+      "body": "Verdejo has grown in Rueda, in Castilla y León, for centuries. In the 1970s, the Rioja house Marqués de Riscal began making fresh Verdejo there, fermented cool in steel. That modern style made Rueda famous and Verdejo one of Spain's favourite whites.",
+      "highlight": "Fresh style since the 1970s"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which aromas are typical of Verdejo?",
+      "options": [
+        "Fennel",
+        "Lemon",
+        "Cut grass",
+        "Vanilla"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Most Verdejo never sees oak."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Verdejo gives citrus, fennel and a bitter almond finish",
-        "It's grown in Rueda for centuries",
-        "Marqués de Riscal created its modern fresh style in 1972"
+        "It has grown in Rueda for centuries",
+        "Marqués de Riscal created its modern fresh style"
       ]
     }
   ]

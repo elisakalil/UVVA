@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Versatile",
-      "body": "Pinot Noir's low tannin and high acidity make it one of the most food-friendly reds. It suits roast chicken, duck, salmon, tuna, mushrooms and game birds. Burgundy matches boeuf bourguignon and coq au vin. Its low tannin even works with some fish.",
-      "highlight": "Duck, salmon, mushrooms"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 14 to 16 degrees, slightly cooler than big reds, in a large bowl glass. Simple Pinot is best within five years. Top Burgundy ages 10 to 30 years, developing mushroom, truffle, game and forest floor. Decanting isn't always needed; it can lose delicate aromas.",
-      "highlight": "Slightly cool, large glass"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Pinot Noir pair well with salmon?",
+      "prompt": "Grilled salmon for dinner, and you'd like a red. Which fits best?",
       "options": [
-        "Its low tannin doesn't clash with fish",
-        "It's very sweet",
-        "It's very tannic",
-        "It's white"
+        "Pinot Noir",
+        "A young Tannat",
+        "A Barolo",
+        "An Amarone"
       ],
       "answer": 0,
       "explanation": "High tannin can make fish taste metallic; Pinot's low tannin avoids that."
     },
     {
-      "type": "tip",
-      "body": "Mushroom risotto with an older Pinot Noir is a near-perfect match. The earthy notes in both bring each other forward."
+      "type": "concept",
+      "title": "Versatile",
+      "body": "Low tannin and high acidity make Pinot Noir one of the most food-friendly reds. It suits roast chicken, duck, salmon, tuna and mushrooms. Burgundy loves boeuf bourguignon and coq au vin. Mushroom risotto with an older Pinot is near perfect.",
+      "highlight": "Duck, salmon, mushrooms"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "On a Brazilian summer day, Pinot Noir is better a little cooler than the room.",
+      "answer": true,
+      "explanation": "Serve it at 14 to 16 °C."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 14 to 16 °C, slightly cooler than big reds, in a large bowl glass. Simple Pinot is best within five years. Top Burgundy ages 10 to 30 years, developing truffle, game and forest floor. Decanting can cost it delicate aromas.",
+      "highlight": "Slightly cool, large glass"
     },
     {
       "type": "selectMultiple",
@@ -62,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Pinot Noir suits duck, salmon and mushrooms",
-        "Serve at 14 to 16 degrees in a large glass",
+        "Serve at 14 to 16 °C in a large glass",
         "Top Burgundy ages 10 to 30 years"
       ]
     }

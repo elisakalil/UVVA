@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "High plateau",
-      "body": "Rueda lies on Spain's central Meseta, at 700 to 850 m. Its climate is continental: hot days, cold nights, harsh winters. Soils are stony, sandy and gravelly, with lime. The large day and night swing preserves Verdejo's acidity and aroma. Old ungrafted vines still grow in sandy soils.",
-      "highlight": "Meseta, 700 to 850 m"
+      "type": "multipleChoice",
+      "prompt": "In Rueda, harvest machines run at 3 a.m. Why pick Verdejo at night?",
+      "options": [
+        "To keep grapes cool and avoid oxidation",
+        "It's illegal by day",
+        "To add colour",
+        "To raise sugar"
+      ],
+      "answer": 0,
+      "explanation": "Cool grapes reach the winery with their aromas intact."
     },
     {
       "type": "concept",
-      "title": "Night harvesting",
-      "body": "Because Verdejo oxidises easily, many producers harvest at night, by machine, when temperatures are cooler. Cool grapes reach the winery fresh, keeping aromas. Skin contact and lees ageing can add texture. Most is made in steel; some top wines use oak or concrete eggs.",
+      "title": "High plateau",
+      "body": "Rueda sits on Spain's central Meseta, a high plateau at 700 to 850 m. Days are hot, nights cold, winters harsh. Soils are stony and sandy. The big swing between day and night keeps Verdejo's acidity and aroma.",
+      "highlight": "Meseta, 700 to 850 m"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A label saying Rueda Verdejo means at least 85% Verdejo.",
+      "answer": true,
+      "explanation": "Plain Rueda may hold more Sauvignon Blanc or Viura."
+    },
+    {
+      "type": "concept",
+      "title": "In the winery",
+      "body": "Verdejo oxidises easily, so many producers pick at night and work fast. Most is made in steel; skin contact and lees can add texture, and some top wines use oak or concrete eggs.",
       "highlight": "Picked at night to stay fresh"
     },
     {
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Rueda's rules and practices protect Verdejo's freshness."
-    },
-    {
-      "type": "tip",
-      "body": "Look for Rueda Verdejo on the label for a wine made mainly from Verdejo. Plain Rueda may include more Sauvignon Blanc or Viura."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Verdejo often harvested at night?",
-      "options": [
-        "To keep grapes cool and avoid oxidation",
-        "Because it's illegal by day",
-        "To add colour",
-        "To raise sugar"
-      ],
-      "answer": 0,
-      "explanation": "Cool grapes keep their fresh aromas."
     },
     {
       "type": "summary",

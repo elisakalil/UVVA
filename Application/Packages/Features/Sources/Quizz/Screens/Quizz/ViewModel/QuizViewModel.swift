@@ -21,10 +21,14 @@ public final class QuizViewModel: QuizViewModelProtocol {
     private let drawMapUseCase: any DrawQuizMapUseCaseProtocol
     private let saveMapUseCase: any SaveQuizMapUseCaseProtocol
     private let coordinator: any QuizCoordinatorProtocol
+    private let analytics: any Analytics
+    /// When "Start" was tapped, for the Quiz's duration (QUIZ-R18).
+    private var startedAt: Date?
 
     init(entry: QuizEntry, firstName: String?, loadQuestionsUseCase: any LoadQuizQuestionsUseCaseProtocol,
          drawMapUseCase: any DrawQuizMapUseCaseProtocol, saveMapUseCase: any SaveQuizMapUseCaseProtocol,
-         coordinator: any QuizCoordinatorProtocol) {
+         coordinator: any QuizCoordinatorProtocol, analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         self.entry = entry
         self.firstName = firstName
         self.loadQuestionsUseCase = loadQuestionsUseCase
@@ -46,7 +50,11 @@ public final class QuizViewModel: QuizViewModelProtocol {
         bank = loaded
     }
 
-    public func start() { flow.start() }
+    public func start() {
+        flow.start()
+        startedAt = Date()
+        analytics.track(.quizStarted(entry == .redo ? .redo : .onboarding))
+    }
     public func select(_ position: Int) { flow.select(position) }
     public func changeQuestion() { flow.changeQuestion() }
     public func next() {
@@ -86,6 +94,9 @@ public final class QuizViewModel: QuizViewModelProtocol {
         do {
             try await saveMapUseCase.execute(map, answers: flow.answers)
             isSharing = true
+            analytics.track(.quizCompleted(duration: startedAt.map { Date().timeIntervalSince($0) } ?? 0,
+                                           isRedo: entry == .redo))
+            analytics.set(.hasMap(true))
         } catch {
             failedToSave = true
         }
@@ -93,7 +104,11 @@ public final class QuizViewModel: QuizViewModelProtocol {
     }
 
     public func finish() { coordinator.finish() }
-    public func leave() { coordinator.leave() }
+    public func leave() {
+        // QUIZ-R26: out of a redo without changing the map.
+        if startedAt != nil { analytics.track(.quizAbandoned(atQuestion: flow.answers.count)) }
+        coordinator.leave()
+    }
 
     var screen: QuizViewState {
         let builder = QuizPresentationBuilder(entry: entry, firstName: firstName, flow: flow,

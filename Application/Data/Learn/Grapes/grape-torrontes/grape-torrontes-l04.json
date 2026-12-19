@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Torrontés is best aged for many years.",
       "answer": false,
-      "explanation": "Not true. It's best young, while fresh."
+      "explanation": "It's best young."
     },
     {
       "type": "selectMultiple",

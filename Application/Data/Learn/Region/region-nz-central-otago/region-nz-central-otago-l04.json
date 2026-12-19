@@ -26,8 +26,8 @@
           "right": "Lake Wanaka pioneer"
         },
         {
-          "left": "Féraud",
-          "right": "Planted vines in the 1860s"
+          "left": "Gold rush",
+          "right": "Brought the first vines"
         },
         {
           "left": "Queenstown",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Frost is a major risk in Central Otago.",
       "answer": true,
-      "explanation": "Yes, in spring and autumn."
+      "explanation": "In spring and autumn."
     },
     {
       "type": "selectMultiple",

@@ -8,9 +8,9 @@
   "estimatedMinutes": 3,
   "isReview": true,
   "objectives": [
-    "Explain fortification techniques",
-    "Compare Sherry, Port and Madeira styles",
-    "Read fortified wine labels"
+    "Explain fortification",
+    "Compare Sherry, Port and Madeira",
+    "Read fortified labels"
   ],
   "steps": [
     {
@@ -19,7 +19,7 @@
       "pairs": [
         {
           "left": "Fino",
-          "right": "Flor ageing"
+          "right": "Ageing under flor"
         },
         {
           "left": "Tawny Port",
@@ -27,7 +27,7 @@
         },
         {
           "left": "Madeira",
-          "right": "Heating and canteiro"
+          "right": "Heat and canteiro"
         },
         {
           "left": "Pedro Ximénez",
@@ -38,19 +38,19 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "What strength of spirit is used to fortify Port?",
+      "prompt": "Why does Port stay sweet?",
       "options": [
-        "About 40%",
-        "About 77%",
-        "About 96%",
-        "About 15%"
+        "Sugar is added at bottling",
+        "Spirit is added mid-fermentation, stopping the yeast",
+        "The grapes are dried",
+        "It ages in hot lofts"
       ],
       "answer": 1,
-      "explanation": "Port's aguardente is about 77%, carrying some flavour."
+      "explanation": "Fortifying mid-fermentation leaves unfermented sugar in the wine."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which Sherry styles involve oxidative ageing?",
+      "prompt": "Which Sherry styles involve ageing with air?",
       "options": [
         "Oloroso",
         "Amontillado",
@@ -68,25 +68,25 @@
       "type": "trueFalse",
       "prompt": "LBV Port is bottled earlier than Vintage Port.",
       "answer": false,
-      "explanation": "Not true. LBV spends 4 to 6 years in wood; Vintage is bottled after two to three."
+      "explanation": "LBV spends 4 to 6 years in wood; Vintage is bottled after two to three."
     },
     {
       "type": "fillBlank",
-      "prompt": "In Madeira, slow ageing in casks in warm lofts is called ____.",
+      "prompt": "The driest of Madeira's noble grapes is ____.",
       "options": [
-        "canteiro",
-        "estufagem",
-        "solera",
-        "colheita"
+        "Sercial",
+        "Malvasia",
+        "Boal",
+        "Verdelho"
       ],
-      "answer": "canteiro",
-      "explanation": "Canteiro gives the finest Madeiras."
+      "answer": "Sercial",
+      "explanation": "Sercial is the driest; Malvasia the sweetest."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Spirit timing and strength shape each family",
+        "The timing of the spirit decides sweetness",
         "Sherry relies on flor, oxygen and the solera",
         "Port divides into ruby, tawny and vintage",
         "Madeira's heat and acidity make it nearly immortal"

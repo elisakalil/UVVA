@@ -41,7 +41,7 @@
       "prompt": "Why do Rheingau vineyards get so much sun?",
       "options": [
         "They face south across the Rhine",
-        "They're at very high altitude",
+        "They're very high",
         "They're near the equator",
         "They're irrigated"
       ],
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Riesling covers about 78% of the Rheingau.",
       "answer": true,
-      "explanation": "Yes, the highest share in Germany."
+      "explanation": "The highest share in Germany."
     },
     {
       "type": "ordering",

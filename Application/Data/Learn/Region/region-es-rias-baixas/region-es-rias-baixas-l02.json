@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Albariño",
-      "body": "Albariño is about 96% of Rías Baixas' vineyards. Its thick skins resist rot in the damp climate. It gives crisp, aromatic, dry whites with lemon, grapefruit, white peach, apricot and a saline, mineral edge. Wines labelled Rías Baixas Albariño must be 100% Albariño.",
-      "highlight": "About 96% Albariño"
+      "type": "trueFalse",
+      "prompt": "Albariño has thick skins.",
+      "answer": true,
+      "explanation": "That's why it resists rot in such a damp climate."
     },
     {
       "type": "concept",
-      "title": "Partners and styles",
-      "body": "In O Rosal and Condado do Tea, Albariño may be blended with Loureiro, floral, Treixadura, rounder, and Caíño Blanco. Most Albariño is fermented in steel and bottled young. Some producers age it on its lees for months or years, adding texture and allowing it to age; a few use oak. Rías Baixas also allows a little red wine.",
-      "highlight": "Loureiro, Treixadura, lees ageing"
+      "title": "Albariño",
+      "body": "Albariño fills about 96% of the vineyards. It gives crisp, aromatic, dry whites with lemon, white peach and a salty edge. A label saying Rías Baixas Albariño means 100% Albariño.",
+      "highlight": "About 96% Albariño"
     },
     {
       "type": "matchPairs",
@@ -49,28 +49,30 @@
       "explanation": "Albariño leads, with local partners."
     },
     {
-      "type": "tip",
-      "body": "Albariño aged on its lees for a year or more shows how serious it can be: creamy, saline and able to age five years or more."
+      "type": "concept",
+      "title": "Partners and lees",
+      "body": "In the Miño zones, Albariño may be blended with Loureiro and Treixadura. Most is made in steel and sold young. Some ages on its lees, the dead yeast, for months, gaining a creamy texture.",
+      "highlight": "Loureiro, Treixadura, lees"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What must a Rías Baixas Albariño contain?",
+      "prompt": "Across the Miño river, in Portugal, what is Albariño called?",
       "options": [
-        "100% Albariño",
-        "At least 50% Albariño",
-        "Only Loureiro",
-        "Any white grape"
+        "Alvarinho",
+        "Arinto",
+        "Loureiro",
+        "Verdejo"
       ],
       "answer": 0,
-      "explanation": "The varietal label requires 100%."
+      "explanation": "Alvarinho makes the wines of Monção e Melgaço."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Albariño is about 96% of the vineyards",
+        "Albariño fills about 96% of the vineyards",
         "Its thick skins resist rot; it gives peach and salinity",
-        "Blends add Loureiro and Treixadura; lees ageing adds depth"
+        "Blends add Loureiro and Treixadura; lees ageing adds texture"
       ]
     }
   ]

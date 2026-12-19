@@ -26,8 +26,8 @@
           "right": "Oldest commercial winery"
         },
         {
-          "left": "Goldridge",
-          "right": "Sandy loam soil"
+          "left": "Russian River Valley",
+          "right": "Foggy Pinot Noir"
         },
         {
           "left": "Dry Creek Valley",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Sonoma's coastal Pinot Noir benefits from Pacific fog.",
       "answer": true,
-      "explanation": "Yes. Fog keeps it cool and fresh."
+      "explanation": "Fog keeps it cool and fresh."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Sonoma County has ____ AVAs.",
+      "prompt": "Buena Vista, California's oldest commercial winery, was founded in ____.",
       "options": [
-        "19",
-        "3",
-        "50",
-        "1"
+        "1857",
+        "1966",
+        "1976",
+        "2005"
       ],
-      "answer": "19",
-      "explanation": "19 AVAs."
+      "answer": "1857",
+      "explanation": "By Agoston Haraszthy."
     },
     {
       "type": "summary",

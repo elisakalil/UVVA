@@ -9,6 +9,7 @@
       "complexity": "D",
       "title": "What Wine Is",
       "description": "What wine is, how it is made in the simplest terms, where it comes from and how to drink it well.",
+      "summary": "Learn what wine is and how it's made",
       "lessonCount": 5,
       "xp": 75,
       "estimatedMinutes": 15
@@ -21,6 +22,7 @@
       "complexity": "C",
       "title": "Types and Styles",
       "description": "Still, sparkling and fortified, and the words that describe a wine's style: colour, sweetness, body.",
+      "summary": "Learn the types and styles of wine",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -33,6 +35,7 @@
       "complexity": "B",
       "title": "The Principal Grapes",
       "description": "The eight grapes behind most of the wine you'll ever be offered, and what each one tastes like.",
+      "summary": "Learn the main grapes and how they taste",
       "lessonCount": 7,
       "xp": 105,
       "estimatedMinutes": 21
@@ -45,6 +48,7 @@
       "complexity": "C",
       "title": "Tasting Basics",
       "description": "Look, smell, taste: a simple order that lets you describe any wine and compare two of them.",
+      "summary": "Learn to taste and describe a wine",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -57,6 +61,7 @@
       "complexity": "D",
       "title": "Storing and Serving",
       "description": "Keeping a bottle well, serving it at the right temperature and saving what's left.",
+      "summary": "Learn to store and serve wine",
       "lessonCount": 5,
       "xp": 75,
       "estimatedMinutes": 15
@@ -69,6 +74,7 @@
       "complexity": "C",
       "title": "Food and Wine",
       "description": "What food does to wine, and the few rules that make a pairing work.",
+      "summary": "Learn how food changes wine and how to pair the two",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -81,6 +87,7 @@
       "complexity": "A",
       "title": "The Vineyard",
       "description": "Climate, weather, soil and the grower's choices: everything that shapes a grape before it is picked.",
+      "summary": "Learn how climate and soil shape the grape",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -93,6 +100,7 @@
       "complexity": "A",
       "title": "The Winery",
       "description": "Fermentation, extraction, oak and time: the steps that turn the same fruit into very different wines.",
+      "summary": "Learn how grapes become wine and what oak does",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -105,6 +113,7 @@
       "complexity": "A",
       "title": "White Grapes and Their Places",
       "description": "The principal white grapes, the regions that made them famous and how place changes the wine.",
+      "summary": "Learn about white grapes and where they grow",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -117,6 +126,7 @@
       "complexity": "A",
       "title": "Black Grapes and Their Places",
       "description": "The principal black grapes, the regions that made them famous and how place changes the wine.",
+      "summary": "Learn about red grapes and where they grow",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -129,6 +139,7 @@
       "complexity": "C",
       "title": "Reading the Label",
       "description": "What a label must tell you, what it only implies and how quality systems differ between Europe and the rest of the world.",
+      "summary": "Learn to read a label and its quality seals",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -141,6 +152,7 @@
       "complexity": "C",
       "title": "Sparkling Wine",
       "description": "Where the bubbles come from, and how each method gives a different wine.",
+      "summary": "Learn where sparkling wine gets its bubbles and each way it's made",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -153,6 +165,7 @@
       "complexity": "D",
       "title": "Sweet Wine",
       "description": "Four ways to keep sugar in a wine, and why the best sweet wines are never cloying.",
+      "summary": "Learn how sweet wine is made and why it's balanced",
       "lessonCount": 5,
       "xp": 75,
       "estimatedMinutes": 15
@@ -165,6 +178,7 @@
       "complexity": "C",
       "title": "Fortified Wine",
       "description": "Spirit added before or after fermentation, and the families that follow.",
+      "summary": "Learn what fortified wine is and its styles",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -177,6 +191,7 @@
       "complexity": "B",
       "title": "Systematic Tasting",
       "description": "A full, repeatable tasting method that ends in a conclusion about quality and readiness to drink.",
+      "summary": "Learn a tasting method and how to judge quality",
       "lessonCount": 7,
       "xp": 105,
       "estimatedMinutes": 21
@@ -189,6 +204,7 @@
       "complexity": "A",
       "title": "Viticulture in Depth",
       "description": "The vine's life cycle, site, soil, threats and farming philosophies, in the detail a professional needs.",
+      "summary": "Learn the vine's life cycle and how it's farmed",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -201,6 +217,7 @@
       "complexity": "A",
       "title": "Winemaking in Depth",
       "description": "Every decision in the winery, from sulphur and yeast to extraction, oak and stabilisation.",
+      "summary": "Learn fermentation and oak in depth",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -213,6 +230,7 @@
       "complexity": "A",
       "title": "France",
       "description": "The regions that set the templates everyone else adapted, and the appellation system built around place.",
+      "summary": "Learn France's regions and how its labels work",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -225,6 +243,7 @@
       "complexity": "A",
       "title": "Italy",
       "description": "Twenty regions and hundreds of native grapes, read through the places that explain the rest.",
+      "summary": "Learn Italy's regions and its native grapes",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -237,6 +256,7 @@
       "complexity": "A",
       "title": "Spain and Portugal",
       "description": "An ageing system written into law, high plateaus, a green Atlantic coast and Portugal's native grapes.",
+      "summary": "Learn the wines of Spain and Portugal",
       "lessonCount": 8,
       "xp": 120,
       "estimatedMinutes": 24
@@ -249,6 +269,7 @@
       "complexity": "C",
       "title": "Germany, Austria and Hungary",
       "description": "Steep slopes, cold rivers, labels that measure ripeness and the oldest classified sweet wine in the world.",
+      "summary": "Learn German Riesling and Hungary's Tokaji",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -261,6 +282,7 @@
       "complexity": "C",
       "title": "North America",
       "description": "How California, Oregon, Washington and Canada built their own wine cultures in under a century.",
+      "summary": "Learn the wines of the US and Canada",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -273,6 +295,7 @@
       "complexity": "C",
       "title": "South America",
       "description": "Irrigation, altitude and the Andes: Chile, Argentina and their neighbours.",
+      "summary": "Learn the wines of Chile and Argentina",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -285,6 +308,7 @@
       "complexity": "B",
       "title": "Australia, New Zealand and South Africa",
       "description": "Three southern hemisphere countries, three very different stories of climate and style.",
+      "summary": "Learn the wines of Oceania and South Africa",
       "lessonCount": 7,
       "xp": 105,
       "estimatedMinutes": 21
@@ -297,6 +321,7 @@
       "complexity": "B",
       "title": "Sparkling Wines in Depth",
       "description": "From base wine to dosage: every choice that defines a sparkling wine, and the regions that master them.",
+      "summary": "Learn how sparkling wine is made and where",
       "lessonCount": 7,
       "xp": 105,
       "estimatedMinutes": 21
@@ -309,6 +334,7 @@
       "complexity": "B",
       "title": "Fortified Wines in Depth",
       "description": "Sherry, Port and Madeira in full: production, styles, ageing and how to read them.",
+      "summary": "Learn how fortified wines are made and aged",
       "lessonCount": 7,
       "xp": 105,
       "estimatedMinutes": 21
@@ -321,6 +347,7 @@
       "complexity": "C",
       "title": "Sweet Wines of the World",
       "description": "The great sweet wines, how each is made and why they last for decades.",
+      "summary": "Learn the great sweet wines and why they last",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -333,6 +360,7 @@
       "complexity": "C",
       "title": "Faults and Quality",
       "description": "How to tell a faulty wine from one you simply don't like, and how to judge quality without bias.",
+      "summary": "Learn to spot faults and judge quality",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -345,6 +373,7 @@
       "complexity": "C",
       "title": "The Business of Wine",
       "description": "How wine is made into a product, priced, sold and collected, and what climate change means for all of it.",
+      "summary": "Learn how wine is priced and sold",
       "lessonCount": 6,
       "xp": 90,
       "estimatedMinutes": 18
@@ -357,6 +386,7 @@
       "complexity": "D",
       "title": "Final Review",
       "description": "Blind tasting, label reading and pairing: everything the previous twenty-nine modules taught.",
+      "summary": "Learn blind tasting and how to spot grapes",
       "lessonCount": 5,
       "xp": 75,
       "estimatedMinutes": 15

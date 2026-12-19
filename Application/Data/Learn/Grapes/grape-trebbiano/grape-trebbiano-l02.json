@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Italy",
-      "body": "Trebbiano grows across central Italy. Trebbiano Toscano is used in Tuscany, Umbria and Lazio, often in blends like Orvieto and Frascati, and in Vin Santo. Trebbiano Romagnolo grows in Emilia-Romagna. Trebbiano d'Abruzzo is a separate variety. Lugana, near Lake Garda, uses Turbiana, once called Trebbiano di Lugana.",
-      "highlight": "Toscano, Romagnolo, d'Abruzzo"
-    },
-    {
-      "type": "concept",
-      "title": "France",
-      "body": "In France, Ugni Blanc is the main grape of Cognac, about 98% of plantings there, and Armagnac. In the south, it's used in Côtes de Gascogne IGP whites, often blended with Colombard. Local names include Saint-Émilion in Charente, unrelated to the Bordeaux village.",
-      "highlight": "Cognac's grape"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each name to its place.",
+      "prompt": "Trebbiano is a big family. Match each name to its place.",
       "pairs": [
         {
           "left": "Ugni Blanc",
@@ -49,8 +37,22 @@
       "explanation": "The Trebbiano family has many members."
     },
     {
-      "type": "tip",
-      "body": "In Cognac, Ugni Blanc's local name is Saint-Émilion. Don't confuse it with the Bordeaux appellation."
+      "type": "concept",
+      "title": "Italy",
+      "body": "Trebbiano grows across central Italy. Trebbiano Toscano goes into Orvieto, Frascati and Vin Santo; Trebbiano Romagnolo grows in Emilia-Romagna. Lugana, by Lake Garda, uses Turbiana. In Brazil, Trebbiano is planted in the Serra Gaúcha, often for sparkling base wines.",
+      "highlight": "Toscano, Romagnolo, d'Abruzzo"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "In Cognac, Ugni Blanc's local name is Saint-Émilion.",
+      "answer": true,
+      "explanation": "Don't confuse it with the Bordeaux appellation."
+    },
+    {
+      "type": "concept",
+      "title": "France",
+      "body": "In France, Ugni Blanc is almost all of Cognac's vineyards and the main grape of Armagnac. In Gascony it makes fresh Côtes de Gascogne whites, often with Colombard. It's France's most planted white grape, mostly for distilling.",
+      "highlight": "Cognac's grape"
     },
     {
       "type": "selectMultiple",
@@ -73,7 +75,7 @@
       "title": "What you learned",
       "points": [
         "Trebbiano grows across central Italy in several varieties",
-        "Ugni Blanc is about 98% of Cognac",
+        "Ugni Blanc is almost all of Cognac",
         "It's used in Gascony whites and Armagnac"
       ]
     }

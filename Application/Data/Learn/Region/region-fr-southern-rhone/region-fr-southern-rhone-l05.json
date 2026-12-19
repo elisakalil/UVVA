@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The ladder",
-      "body": "Labels run from Côtes du Rhône, the base, to Côtes du Rhône Villages, to Villages with a named village, like Séguret or Plan de Dieu, to the crus like Gigondas and Châteauneuf-du-Pape. Grapes are rarely named. Prices rise with each step, but good Villages wines are excellent value.",
-      "highlight": "Côtes du Rhône to crus"
+      "type": "multipleChoice",
+      "prompt": "Which dish suits a Châteauneuf-du-Pape?",
+      "options": [
+        "Lamb with Provençal herbs",
+        "Raw oysters",
+        "Lemon sorbet",
+        "Sushi"
+      ],
+      "answer": 0,
+      "explanation": "Herbs and lamb echo its spice and wild-herb notes."
     },
     {
       "type": "concept",
-      "title": "At the table",
-      "body": "Southern Rhône reds suit Provençal food: lamb with herbs, daube, a beef stew, ratatouille, grilled sausages and game. Tavel suits grilled fish, bouillabaisse and charcuterie. Muscat de Beaumes-de-Venise suits fruit tarts, melon and blue cheese. Serve reds at 16 to 17 degrees; high alcohol feels hot if served too warm.",
-      "highlight": "Lamb, daube, ratatouille"
+      "title": "The ladder",
+      "body": "Labels climb from Côtes du Rhône to Côtes du Rhône Villages, then Villages with a village name, then the crus. Good Villages wines are excellent value, like a junior Châteauneuf.",
+      "highlight": "Côtes du Rhône to crus"
     },
     {
       "type": "ordering",
@@ -37,28 +43,24 @@
       "explanation": "Each step tightens the rules and the area."
     },
     {
-      "type": "tip",
-      "body": "Good Côtes du Rhône Villages from a top producer often tastes like a junior Châteauneuf-du-Pape at a fraction of the price."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Reds suit lamb, beef stews, ratatouille and grilled sausages. Tavel suits grilled fish and bouillabaisse. Serve reds at 16 to 17 °C: too warm, their high alcohol feels hot.",
+      "highlight": "Lamb, stews, ratatouille"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which dish suits a Châteauneuf-du-Pape?",
-      "options": [
-        "Lamb with Provençal herbs",
-        "Raw oysters",
-        "Lemon sorbet",
-        "Sushi"
-      ],
-      "answer": 0,
-      "explanation": "Herbs and lamb echo its garrigue and spice."
+      "type": "trueFalse",
+      "prompt": "Southern Rhône reds taste best served quite warm.",
+      "answer": false,
+      "explanation": "Served too warm, their high alcohol feels hot. Aim for 16 to 17 °C."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels run from Côtes du Rhône to the crus",
-        "Reds suit lamb, daube and ratatouille",
-        "Serve not too warm; good Villages offer value"
+        "Reds suit lamb, stews and ratatouille",
+        "Don't serve them too warm; good Villages offer value"
       ]
     }
   ]

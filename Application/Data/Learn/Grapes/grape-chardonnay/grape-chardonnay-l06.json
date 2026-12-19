@@ -14,38 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Lobster in butter sauce for a celebration. Which Chardonnay fits best?",
+      "options": [
+        "A rich, oaked Meursault",
+        "A lean Petit Chablis",
+        "A sweet late harvest",
+        "A light, chilled Prosecco"
+      ],
+      "answer": 0,
+      "explanation": "Rich food wants a rich, textured wine."
+    },
+    {
       "type": "concept",
       "title": "Match the style",
-      "body": "Lean Chablis suits oysters, shellfish and goat's cheese. Rich, oaked Chardonnay suits lobster, roast chicken, creamy sauces and pork. Tropical, warm-climate Chardonnay suits grilled chicken and mildly spiced dishes. Blanc de Blancs suits sushi, caviar and fried food.",
-      "highlight": "Chablis with oysters; oaked with lobster"
+      "body": "Lean Chablis suits oysters, shellfish and goat's cheese. Rich, oaked Chardonnay suits lobster, roast chicken, creamy sauces and pork; in Brazil, a moqueca or bobó de camarão. Blanc de Blancs suits sushi and fried food.",
+      "highlight": "Chablis with oysters, oaked with lobster"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Rich, oaked Chardonnay is best served ice cold.",
+      "answer": false,
+      "explanation": "Too cold, its texture and aromas close up."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve lean Chardonnay at 8 to 10 degrees, rich oaked styles at 10 to 13. Most New World Chardonnay is best within three to five years. Grand Cru Chablis and Côte de Beaune age 10 to 20 years, developing honey, nuts and mushroom. Premature oxidation, or premox, affected some Burgundy from the 1990s.",
+      "body": "Serve lean Chardonnay at 8 to 10 °C and rich oaked styles at 10 to 13 °C. Most New World Chardonnay is best within five years. Grand Cru Chablis and Côte de Beaune age 10 to 20 years, gaining honey and nuts, though some suffered premox, early oxidation.",
       "highlight": "Top Burgundy ages 10 to 20 years"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which Chardonnay style suits oysters best?",
-      "options": [
-        "Lean, unoaked Chablis",
-        "Rich, buttery California",
-        "Sweet late harvest",
-        "Oaked Meursault"
+      "type": "matchPairs",
+      "prompt": "Match each dish to a Chardonnay style.",
+      "pairs": [
+        {
+          "left": "Oysters",
+          "right": "Lean Chablis"
+        },
+        {
+          "left": "Lobster in butter",
+          "right": "Rich, oaked Meursault"
+        },
+        {
+          "left": "Sushi",
+          "right": "Blanc de Blancs"
+        },
+        {
+          "left": "Grilled chicken",
+          "right": "Warm-climate Chardonnay"
+        }
       ],
-      "answer": 0,
-      "explanation": "Chablis' acidity and saline edge match oysters."
-    },
-    {
-      "type": "tip",
-      "body": "Serve rich, oaked Chardonnay slightly warmer than other whites. Too cold, its texture and aromas close up."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Some Burgundy whites from the 1990s suffered from premature oxidation.",
-      "answer": true,
-      "explanation": "Yes. Premox affected some vintages, with wines browning and losing fruit early."
+      "explanation": "Match the weight of the wine to the dish."
     },
     {
       "type": "summary",

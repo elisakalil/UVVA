@@ -10,19 +10,30 @@ final class WelcomeViewModel: WelcomeViewModelProtocol {
     private let signInUseCase: any SignInUseCaseProtocol
     private let findAccountUseCase: any FindExistingAccountUseCaseProtocol
     private weak var coordinator: (any OnboardingCoordinatorProtocol)?
+    private let consent: any AnalyticsConsent
+    private let analytics: any Analytics
 
     init(cloud: any CloudAccountStatus, signInUseCase: any SignInUseCaseProtocol,
          findAccountUseCase: any FindExistingAccountUseCaseProtocol,
-         coordinator: any OnboardingCoordinatorProtocol) {
+         coordinator: any OnboardingCoordinatorProtocol,
+         consent: any AnalyticsConsent = InMemoryAnalyticsConsent(), analytics: any Analytics = NoopAnalytics()) {
+        self.consent = consent
+        self.analytics = analytics
         self.cloud = cloud
         self.signInUseCase = signInUseCase
         self.findAccountUseCase = findAccountUseCase
         self.coordinator = coordinator
+        uiModel.sharesUsageData = consent.sharesUsageData
     }
 
     func checkICloud() async { uiModel.iCloudAvailable = await cloud.isAvailable() }
 
     func openLegal(_ tab: LegalTab) { coordinator?.openLegal(tab) }
+
+    func toggleUsageData() {
+        consent.setSharesUsageData(!consent.sharesUsageData)
+        uiModel.sharesUsageData = consent.sharesUsageData
+    }
 
     func signIn(with provider: AuthProvider) async {
         guard uiModel.iCloudAvailable == true, !uiModel.isSigningIn else { return }
@@ -47,6 +58,7 @@ final class WelcomeViewModel: WelcomeViewModelProtocol {
                 coordinator?.accountLookUpFailed()
             }
         } catch {
+            analytics.track(.loginFailed(provider))
             uiModel.notice = provider == .google ? uiModel.googleUnreachableText : uiModel.appleUnreachableText
         }
     }

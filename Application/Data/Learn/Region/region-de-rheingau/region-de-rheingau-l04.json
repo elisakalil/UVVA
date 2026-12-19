@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The VDP",
-      "body": "The VDP, Verband Deutscher Prädikatsweingüter, is an association of about 200 top German estates, founded in 1910. Its emblem is an eagle with grapes on the bottle capsule. The Rheingau's Charta association, from 1984, pioneered dry, food-friendly Riesling and site classification, ideas the VDP adopted nationally.",
-      "highlight": "Founded 1910; eagle emblem"
+      "type": "trueFalse",
+      "prompt": "German wine law ranks wine by the vineyard it comes from, as Burgundy does.",
+      "answer": false,
+      "explanation": "The law ranks by grape ripeness; the VDP's private system ranks by site."
     },
     {
       "type": "concept",
-      "title": "Four levels",
-      "body": "The VDP's pyramid, like Burgundy's, has four levels: Gutswein, estate wine; Ortswein, village wine; Erste Lage, first-class site; and Grosse Lage, great site. Dry wines from Grosse Lage sites are called Grosses Gewächs, GG. Sweet wines from top sites still use Prädikat terms, like Spätlese or Auslese.",
-      "highlight": "Gutswein to Grosse Lage"
+      "title": "The VDP",
+      "body": "The VDP is an association of about 200 top German estates, founded in 1910. Its eagle appears on the capsule. Its classification brings the vineyard to the centre, as in Burgundy.",
+      "highlight": "Eagle on the capsule"
     },
     {
       "type": "ordering",
@@ -38,15 +38,15 @@
     },
     {
       "type": "concept",
-      "title": "Why it matters",
-      "body": "German wine law ranks wine by grape ripeness, not by site. The VDP's private classification brings site to the centre, as in Burgundy. Rheingau sites like Rüdesheimer Berg Schlossberg, Erbacher Marcobrunn and Hochheimer Hölle are Grosse Lage. Not all great producers are VDP members.",
-      "highlight": "Site, not just ripeness"
+      "title": "Four levels and GG",
+      "body": "Gutswein is estate wine; Ortswein, village wine; Erste Lage, first-class site; Grosse Lage, great site. A dry wine from a Grosse Lage is Grosses Gewächs, GG. Sweet top wines keep Prädikat terms.",
+      "highlight": "GG: dry wine from a great site"
     },
     {
       "type": "multipleChoice",
       "prompt": "What is a Grosses Gewächs?",
       "options": [
-        "A dry wine from a Grosse Lage site",
+        "A dry wine from a great site",
         "A sweet wine",
         "A sparkling wine",
         "A red wine only"

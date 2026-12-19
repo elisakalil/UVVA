@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The river",
-      "body": "The Mosel river rises in France and winds north-east through western Germany to join the Rhine at Koblenz. Its German wine region follows about 240 km of loops and bends, with vineyards on the steep banks. It has about 8,700 hectares. It includes two tributaries, the Saar and the Ruwer.",
-      "highlight": "240 km of loops"
-    },
-    {
-      "type": "concept",
-      "title": "Cool, northern climate",
-      "body": "The Mosel lies at about 50 degrees north, one of the coolest quality wine regions in the world. Average growing season temperatures are low, and ripening is a challenge. The river helps: it moderates temperature, reflects sunlight onto the slopes, and its loops create south-facing banks that catch every hour of sun.",
-      "highlight": "About 50 degrees north"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How does the river help Mosel vineyards?",
+      "prompt": "The Mosel is so far north that grapes barely ripen. What helps them most?",
       "options": [
-        "It moderates temperature and reflects sunlight",
-        "It irrigates them",
-        "It brings sea air",
-        "It cools them in summer"
+        "The river, which reflects sun and softens the cold",
+        "Greenhouses",
+        "Irrigation",
+        "Sea breezes"
       ],
       "answer": 0,
       "explanation": "Water stores heat and reflects light onto the slopes."
     },
     {
       "type": "concept",
-      "title": "Three sections",
-      "body": "The Mosel is often divided into the Upper Mosel, near Luxembourg, on limestone, growing Elbling; the Middle Mosel, Mittelmosel, the heart, with famous villages like Piesport, Bernkastel, Graach, Wehlen and Ürzig; and the Lower Mosel, Terrassenmosel, near Koblenz, with very steep terraces. The Saar and Ruwer join in the south.",
-      "highlight": "Upper, Middle and Lower Mosel"
+      "title": "The river",
+      "body": "The Mosel rises in France and winds through western Germany to the Rhine at Koblenz. Its wine region follows about 240 km of loops, with vineyards on the steep banks.",
+      "highlight": "240 km of loops"
     },
     {
       "type": "trueFalse",
-      "prompt": "The Middle Mosel is home to villages like Bernkastel and Wehlen.",
+      "prompt": "The Mosel is one of the coolest quality wine regions in the world.",
       "answer": true,
-      "explanation": "Yes. It's the heart of the region."
+      "explanation": "At about 50 degrees north, ripening is a challenge."
+    },
+    {
+      "type": "concept",
+      "title": "Loops and sun",
+      "body": "Each loop of the river creates banks facing south, which catch every hour of sun. The heart is the Middle Mosel, with villages like Piesport, Bernkastel and Wehlen.",
+      "highlight": "South-facing banks"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are Middle Mosel villages?",
+      "options": [
+        "Bernkastel",
+        "Wehlen",
+        "Piesport",
+        "Rüdesheim"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Rüdesheim is in the Rheingau."
     },
     {
       "type": "summary",

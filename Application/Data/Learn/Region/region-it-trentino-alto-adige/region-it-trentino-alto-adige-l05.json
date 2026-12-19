@@ -43,16 +43,16 @@
         "Cold mountain nights",
         "Sea breezes",
         "Heavy rain",
-        "Low sunshine"
+        "Little sun"
       ],
       "answer": 0,
       "explanation": "Altitude and mountain air."
     },
     {
       "type": "trueFalse",
-      "prompt": "About two-thirds of the region's production is red.",
+      "prompt": "About two-thirds of the region's wine is red.",
       "answer": false,
-      "explanation": "Not true. About two-thirds is white."
+      "explanation": "About two-thirds is white."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Trentodoc was created in ____.",
+      "prompt": "Trentodoc's leading house, founded in 1902, is ____.",
       "options": [
-        "1993",
-        "1902",
-        "1716",
-        "2011"
+        "Ferrari",
+        "Gaja",
+        "Antinori",
+        "Inama"
       ],
-      "answer": "1993",
-      "explanation": "In 1993; Ferrari was founded in 1902."
+      "answer": "Ferrari",
+      "explanation": "Ferrari, founded by Giulio Ferrari."
     },
     {
       "type": "summary",

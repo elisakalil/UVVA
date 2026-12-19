@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A south-facing bank",
-      "body": "The Rheingau lies where the Rhine, blocked by the Taunus hills, turns west for about 30 km between Wiesbaden and Rüdesheim. Vineyards face south across the wide river, catching full sun. The Taunus shelters them from cold northern winds. It's small, about 3,200 hectares. Assmannshausen and Lorch extend it north-west.",
-      "highlight": "30 km of south-facing slope"
-    },
-    {
-      "type": "concept",
-      "title": "Climate",
-      "body": "The Rheingau is warmer than the Mosel. The wide Rhine, nearly a kilometre across, reflects light and moderates temperature; the Taunus blocks cold air. Soils vary: slate and quartzite on higher slopes, like Rüdesheim's Berg; loess and marl lower down. Wines are fuller and riper than the Mosel's, often dry.",
-      "highlight": "Warmer than the Mosel"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What shelters the Rheingau from cold northern winds?",
+      "prompt": "The Rhine usually flows north. In the Rheingau, it turns west for about 30 km. Why does that matter for wine?",
       "options": [
-        "The Taunus hills",
-        "The Alps",
-        "The Vosges",
-        "The Black Forest"
+        "The vineyards on its bank face south, into the sun",
+        "The water gets warmer",
+        "Ships can't pass",
+        "The river freezes"
       ],
       "answer": 0,
-      "explanation": "The Taunus blocks cold air."
+      "explanation": "A long, south-facing slope catches full sun."
+    },
+    {
+      "type": "concept",
+      "title": "A south-facing bank",
+      "body": "The Rheingau runs between Wiesbaden and Rüdesheim. The Taunus hills behind it block cold northern wind, and the wide river reflects light. It's warmer than the Mosel, so wines are fuller.",
+      "highlight": "South-facing, sheltered"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "The Rheingau is a very large wine region.",
+      "answer": false,
+      "explanation": "It's small, about 3,200 hectares."
     },
     {
       "type": "concept",
       "title": "Monks and estates",
-      "body": "Cistercian monks founded Kloster Eberbach in 1136 and planted the Steinberg, a walled vineyard like Burgundy's clos. Schloss Johannisberg, on a hill above the Rhine, was a Benedictine abbey. Noble families and monasteries owned most land for centuries, so the Rheingau has many large historic estates.",
+      "body": "Cistercian monks founded Kloster Eberbach in 1136 and planted the Steinberg, a walled vineyard. For centuries, monasteries and noble families owned most land, so large historic estates are common.",
       "highlight": "Kloster Eberbach, 1136"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Kloster Eberbach was founded by Cistercian monks.",
-      "answer": true,
-      "explanation": "Yes, in 1136."
+      "type": "selectMultiple",
+      "prompt": "What describes the Rheingau?",
+      "options": [
+        "South-facing slopes",
+        "Sheltered by the Taunus",
+        "Monastic history",
+        "A hot desert"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The Rheingau is cool, not a desert."
     },
     {
       "type": "summary",

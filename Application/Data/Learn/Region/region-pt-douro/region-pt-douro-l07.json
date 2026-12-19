@@ -52,11 +52,11 @@
       "type": "trueFalse",
       "prompt": "Tawny Port gets its colour and nutty flavour from cask ageing.",
       "answer": true,
-      "explanation": "Yes, oxygen through the wood."
+      "explanation": "Air through the wood does the work."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are recommended Douro grapes?",
+      "prompt": "Which are leading Douro grapes?",
       "options": [
         "Touriga Nacional",
         "Touriga Franca",

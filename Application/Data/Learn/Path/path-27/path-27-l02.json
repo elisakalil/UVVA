@@ -8,54 +8,60 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Sauternes' location and climate",
-    "Explain its grapes and ageing",
-    "Explain the 1855 classification of Sauternes"
+    "Explain why noble rot comes to Sauternes",
+    "Describe its grapes and ageing",
+    "Explain Yquem's rank"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Mist from the Ciron",
-      "body": "Sauternes and Barsac lie in southern Graves, where the cool Ciron river meets the warmer Garonne. In autumn, this temperature difference creates morning mist, then sunny afternoons, ideal for noble rot. Barsac, on flatter limestone, can label its wines as Barsac or Sauternes.",
-      "highlight": "Cool Ciron, warm Garonne, mist"
-    },
-    {
-      "type": "concept",
-      "title": "Grapes and making",
-      "body": "Sémillon is about 80% of plantings: thin skins welcome botrytis and give body and honey. Sauvignon Blanc adds acidity and freshness; Muscadelle adds perfume. Wines ferment and age in barrels, often new, for 18 to 36 months. Alcohol is around 13 to 14%, sugar 100 to 150 g/l. Good Sauternes ages for decades.",
-      "highlight": "Sémillon, Sauvignon, Muscadelle"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which grape dominates Sauternes?",
+      "prompt": "In Sauternes, a cool little river meets the warmer Garonne. What does that create every autumn?",
       "options": [
-        "Sauvignon Blanc",
-        "Sémillon",
-        "Muscadelle",
-        "Chardonnay"
+        "Floods",
+        "Morning mist, then sunny afternoons, perfect for noble rot",
+        "Frost",
+        "Hail"
       ],
       "answer": 1,
-      "explanation": "Sémillon's thin skins make it the ideal host for noble rot."
+      "explanation": "The temperature difference makes morning mists that let botrytis grow; sunny afternoons stop it turning to grey rot."
     },
     {
       "type": "concept",
-      "title": "The 1855 classification",
-      "body": "In 1855, Sauternes and Barsac were classified alongside the Médoc. Château d'Yquem was given the unique rank of Premier Cru Supérieur. Below it are 11 Premiers Crus, like Climens and Suduiraut, and 15 Deuxièmes Crus. Yquem may not make Sauternes in poor years; it skipped 1992, for example.",
-      "highlight": "Yquem: Premier Cru Supérieur"
+      "title": "Mist from the Ciron",
+      "body": "Sauternes and Barsac lie where the cool Ciron river meets the Garonne, south of Bordeaux. Autumn mornings bring mist, afternoons bring sun: ideal for noble rot. Sémillon, with thin skins, leads, with some Sauvignon Blanc for freshness.",
+      "highlight": "Mist, sun and Sémillon"
     },
     {
       "type": "trueFalse",
-      "prompt": "Château d'Yquem holds a unique rank in the 1855 classification.",
+      "prompt": "Sémillon is the main grape of Sauternes.",
       "answer": true,
-      "explanation": "Yes. It is the only Premier Cru Supérieur."
+      "explanation": "Its thin skins welcome noble rot and give body and honey."
+    },
+    {
+      "type": "concept",
+      "title": "Oak and Yquem",
+      "body": "Sauternes ferments and ages in barrels, often new, for 18 months or more, and can age for decades. In 1855, Château d'Yquem received a unique rank, Premier Cru Supérieur; in poor years, it makes no Sauternes at all.",
+      "highlight": "Yquem: Premier Cru Supérieur"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Château d'Yquem is the only Premier Cru ____ of the 1855 classification.",
+      "options": [
+        "Supérieur",
+        "Classé",
+        "Bourgeois",
+        "Grand"
+      ],
+      "answer": "Supérieur",
+      "explanation": "Yquem holds a rank shared with no one else."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "The Ciron's mists bring noble rot to Sauternes and Barsac",
-        "Sémillon leads, with Sauvignon and Muscadelle, aged in oak",
-        "Yquem is the only Premier Cru Supérieur of 1855"
+        "Sémillon leads, with Sauvignon Blanc, aged in oak",
+        "Yquem is the only Premier Cru Supérieur"
       ]
     }
   ]

@@ -27,14 +27,14 @@
         },
         {
           "left": "Vino Nobile",
-          "right": "Prugnolo Gentile, Montepulciano"
+          "right": "Prugnolo Gentile"
         },
         {
           "left": "Tignanello",
           "right": "Early Super Tuscan"
         }
       ],
-      "explanation": "Sangiovese has several great Tuscan expressions."
+      "explanation": "Sangiovese has several great Tuscan wines."
     },
     {
       "type": "multipleChoice",
@@ -46,13 +46,13 @@
         "Slate"
       ],
       "answer": 0,
-      "explanation": "Galestro marl and alberese limestone."
+      "explanation": "Crumbly marl schist and hard limestone."
     },
     {
       "type": "trueFalse",
       "prompt": "The IGT category was created partly because of the Super Tuscans.",
       "answer": true,
-      "explanation": "Yes, in 1992."
+      "explanation": "It gave them a category above table wine."
     },
     {
       "type": "selectMultiple",
@@ -68,7 +68,7 @@
         1,
         2
       ],
-      "explanation": "Lychee is Gewürztraminer."
+      "explanation": "Lychee belongs to Gewürztraminer."
     },
     {
       "type": "fillBlank",
@@ -80,13 +80,13 @@
         "one"
       ],
       "answer": "five",
-      "explanation": "Five years, two of them in oak; Riserva needs six."
+      "explanation": "Two of them in oak; Riserva needs six."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Sangiovese is high in acidity, with sour cherry and firm tannin",
+        "Sangiovese has high acidity, sour cherry and firm tannin",
         "Chianti Classico, Brunello and Vino Nobile are its great wines",
         "Super Tuscans broke rules and changed Italian law",
         "It's made for tomato and grilled meat"

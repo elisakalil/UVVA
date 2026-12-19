@@ -14,36 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Steep granite",
-      "body": "Condrieu is a small appellation in the northern Rhône, about 200 hectares, on steep granite terraces facing south and south-east above the river. The soil, a crumbly granite called arzelle, drains well. Condrieu must be 100% Viognier. The wines are rich, perfumed and dry, mostly drunk within five years.",
-      "highlight": "100% Viognier on granite terraces"
-    },
-    {
-      "type": "concept",
-      "title": "Château-Grillet",
-      "body": "Château-Grillet, within Condrieu, is one of France's smallest appellations, about 3.5 hectares, owned by one estate. It's a natural amphitheatre facing south. Its wines are more structured and age longer than most Condrieu. Since 2011, it has belonged to the Pinault family, owners of Château Latour.",
-      "highlight": "One of France's smallest appellations"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is unusual about Château-Grillet?",
-      "options": [
-        "It's one of France's smallest appellations, owned by one estate",
-        "It makes red wine only",
-        "It's in Bordeaux",
-        "It's sparkling"
-      ],
-      "answer": 0,
-      "explanation": "About 3.5 hectares, a single-estate appellation."
-    },
-    {
-      "type": "concept",
-      "title": "Styles",
-      "body": "Most Condrieu is dry, sometimes with oak for texture. Some producers make late harvest or sweet styles in warm years. Producers like Georges Vernay, who helped save the grape, and Yves Cuilleron are key names. Condrieu is usually expensive because of tiny yields and steep, hand-worked vineyards.",
-      "highlight": "Mostly dry, sometimes late harvest"
-    },
-    {
       "type": "fillBlank",
       "prompt": "Condrieu must be 100% ____.",
       "options": [
@@ -54,6 +24,36 @@
       ],
       "answer": "Viognier",
       "explanation": "Condrieu is pure Viognier."
+    },
+    {
+      "type": "concept",
+      "title": "Steep granite",
+      "body": "Condrieu is a small appellation of about 200 hectares, on steep granite terraces facing south above the Rhône. The crumbly granite soil, called arzelle, drains well. The wines are rich, perfumed and dry, mostly drunk within five years.",
+      "highlight": "Pure Viognier on granite terraces"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "What is unusual about Château-Grillet?",
+      "options": [
+        "It's a tiny appellation owned by one estate",
+        "It makes only red wine",
+        "It's in Bordeaux",
+        "It's sparkling"
+      ],
+      "answer": 0,
+      "explanation": "About 3.5 hectares, a single-estate appellation."
+    },
+    {
+      "type": "concept",
+      "title": "Château-Grillet and styles",
+      "body": "Château-Grillet, inside Condrieu, is one of France's smallest appellations, a south-facing amphitheatre whose wines age longer. Most Condrieu is dry; some is late harvest. Georges Vernay helped save the grape. Tiny yields and hand work make it expensive.",
+      "highlight": "Tiny, single-estate, long-lived"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Condrieu is usually an inexpensive wine.",
+      "answer": false,
+      "explanation": "Tiny yields and steep, hand-worked terraces make it costly."
     },
     {
       "type": "summary",

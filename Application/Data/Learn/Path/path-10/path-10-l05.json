@@ -8,22 +8,40 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Tempranillo in Rioja and Ribera",
     "Describe Sangiovese in Tuscany",
+    "Describe Tempranillo in Rioja and Ribera",
     "Compare the two grapes"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Tempranillo",
-      "body": "Tempranillo is Spain's leading red grape, early-ripening, as its name, from temprano, suggests. In Rioja it is often blended with Garnacha and aged in oak, traditionally American, giving vanilla, coconut and red fruit. In Ribera del Duero, high on the plateau, it's called Tinto Fino and gives darker, more powerful wines. In Portugal it's Tinta Roriz or Aragonez.",
-      "highlight": "Tempranillo: red fruit and oak"
+      "type": "multipleChoice",
+      "prompt": "A Sunday pasta with tomato sauce calls for a red with high acidity and sour cherry. Which grape?",
+      "options": [
+        "Sangiovese",
+        "Malbec",
+        "Shiraz",
+        "Merlot"
+      ],
+      "answer": 0,
+      "explanation": "Sangiovese's high acidity matches the tomato's, and its sour cherry suits the dish."
     },
     {
       "type": "concept",
       "title": "Sangiovese",
-      "body": "Sangiovese is Italy's most planted red. Its thin skins and high acidity give medium colour, firm tannin, sour cherry, tomato leaf and dried herbs. It's the grape of Chianti and Chianti Classico, of Brunello di Montalcino, which must be 100% Sangiovese, and of Vino Nobile di Montepulciano. Its acidity makes it great with tomato-based food.",
-      "highlight": "Sangiovese: sour cherry and high acidity"
+      "body": "Sangiovese is Italy's most planted red: high acidity, firm tannin, sour cherry and dried herbs. It is the grape of Chianti and of Brunello di Montalcino, which must be 100% Sangiovese.",
+      "highlight": "Sour cherry and high acidity"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Brunello di Montalcino must be made entirely from Sangiovese.",
+      "answer": true,
+      "explanation": "By law, Brunello is 100% Sangiovese, unlike Chianti, which can include other grapes."
+    },
+    {
+      "type": "concept",
+      "title": "Tempranillo",
+      "body": "Tempranillo is Spain's leading red. In Rioja it is often aged in American oak, giving vanilla, coconut and strawberry. In Ribera del Duero, high on the plateau, it is called Tinto Fino and gives darker, more powerful wines.",
+      "highlight": "Rioja: red fruit and oak"
     },
     {
       "type": "matchPairs",
@@ -43,28 +61,18 @@
         },
         {
           "left": "Chianti Classico",
-          "right": "Sangiovese, other grapes allowed"
+          "right": "Sangiovese, others allowed"
         }
       ],
       "explanation": "Tempranillo leads in Spain; Sangiovese in central Italy."
     },
     {
-      "type": "tip",
-      "body": "When you taste a red with sour cherry and tea-like tannin that makes you crave pasta with tomato sauce, think Sangiovese. If it smells of vanilla, leather and strawberry, think Rioja."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Brunello di Montalcino must be made entirely from Sangiovese.",
-      "answer": true,
-      "explanation": "Yes. Brunello di Montalcino is 100% Sangiovese by law, unlike Chianti, which can include other grapes."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Tempranillo leads Rioja and Ribera del Duero, often with oak",
         "Sangiovese gives Chianti and Brunello their sour cherry and acidity",
-        "Both have regional names and long ageing traditions"
+        "Tempranillo leads Rioja and Ribera del Duero, often with oak",
+        "Both have local names and long ageing traditions"
       ]
     }
   ]

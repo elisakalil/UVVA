@@ -29,7 +29,7 @@
       "type": "trueFalse",
       "prompt": "Nero d'Avola is the main grape of Etna Rosso.",
       "answer": false,
-      "explanation": "Not true. Etna Rosso is made from Nerello Mascalese."
+      "explanation": "Etna Rosso is Nerello Mascalese."
     },
     {
       "type": "matchPairs",
@@ -60,7 +60,7 @@
       "options": [
         "Deep colour",
         "Fresh acidity",
-        "Soft tannins",
+        "Soft tannin",
         "Pale and light"
       ],
       "answers": [
@@ -80,7 +80,7 @@
         "Noto"
       ],
       "answer": "Vittoria",
-      "explanation": "Cerasuolo di Vittoria blends Nero d'Avola with Frappato."
+      "explanation": "It blends Nero d'Avola with Frappato."
     },
     {
       "type": "summary",

@@ -9,62 +9,67 @@
   "isReview": false,
   "objectives": [
     "Describe the steps of red winemaking",
-    "Explain the ways to extract colour and tannin",
+    "Explain how colour and tannin are extracted",
     "Explain carbonic maceration"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In a red fermentation tank, the skins float up and form a thick layer on top. What do winemakers do with it?",
+      "options": [
+        "Skim it off and throw it away",
+        "Push it back down or pour juice over it",
+        "Leave it alone until the end",
+        "Freeze it"
+      ],
+      "answer": 1,
+      "explanation": "The cap holds the colour and tannin, so it has to stay wet. Left alone, it dries out and can spoil."
+    },
+    {
       "type": "concept",
-      "title": "The steps",
-      "body": "Black grapes are destemmed and crushed. Juice, skins and seeds ferment together, often at 25 to 30 degrees. The skins float to the top and form a cap. After fermentation the wine may stay on the skins to extract more, then is pressed. The free-run wine and the press wine are kept separate.",
+      "title": "Ferment with skins, then press",
+      "body": "Black grapes are crushed and ferment with their skins at 25 to 30 °C. The skins rise into a cap, which is punched down or pumped over to extract colour and tannin. Only afterwards is the wine pressed.",
       "highlight": "Ferment with skins, then press"
     },
     {
-      "type": "concept",
-      "title": "Managing the cap",
-      "body": "The cap of skins must be kept in contact with the juice to extract colour and tannin and to stop it drying out and spoiling. Punching down pushes the cap under. Pumping over sprays juice from the bottom over the top. Rack and return drains the tank and pours the juice back. Each gives a different intensity of extraction.",
-      "highlight": "Punch down, pump over, rack and return"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why must the cap of skins be managed during red fermentation?",
+      "type": "selectMultiple",
+      "prompt": "Which of these extract colour and tannin from the cap?",
       "options": [
-        "To cool the wine",
-        "To extract colour and tannin and avoid spoilage",
-        "To remove the yeast",
-        "To add sugar"
+        "Punching down",
+        "Pumping over",
+        "Cold settling",
+        "Adding sugar"
       ],
-      "answer": 1,
-      "explanation": "A floating cap dries out and can spoil. Keeping it wet extracts colour, tannin and flavour."
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Punching down and pumping over keep the skins in the juice. Cold settling is for clearing white juice."
     },
     {
       "type": "concept",
       "title": "Carbonic maceration",
-      "body": "In carbonic maceration, whole bunches go into a tank filled with carbon dioxide. Fermentation starts inside each berry, without yeast at first. This gives soft, low-tannin reds with bright aromas of banana, bubblegum and cherry. It is the classic method of Beaujolais, where many wines use a partial version.",
-      "highlight": "Whole berries, CO2, fruity soft reds"
+      "body": "In carbonic maceration, whole bunches go into a tank full of carbon dioxide, and fermentation starts inside each berry. It gives soft, low-tannin reds with bright aromas of banana and cherry, the classic Beaujolais style.",
+      "highlight": "Whole berries, soft and fruity reds"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which are ways to extract colour and tannin from the cap?",
+      "type": "fillBlank",
+      "prompt": "Soft, fruity Beaujolais often comes from ____ maceration.",
       "options": [
-        "Punching down",
-        "Pumping over",
-        "Rack and return",
-        "Cold settling"
+        "carbonic",
+        "cold",
+        "long",
+        "oxidative"
       ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Cold settling is used to clear white juice, not to manage a red cap."
+      "answer": "carbonic",
+      "explanation": "Fermenting whole berries under carbon dioxide gives soft, fruity reds with little tannin."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Reds ferment with their skins, then are pressed",
-        "Punching down, pumping over and rack and return manage extraction",
+        "Reds ferment with their skins and are pressed afterwards",
+        "Punching down and pumping over extract colour and tannin",
         "Carbonic maceration gives soft, fruity reds like Beaujolais"
       ]
     }

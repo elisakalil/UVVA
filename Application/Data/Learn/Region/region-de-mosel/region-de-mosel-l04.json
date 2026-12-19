@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The Prädikat",
-      "body": "German Prädikatswein is graded by grape sugar at harvest, measured in Oechsle: Kabinett, Spätlese, Auslese, Beerenauslese, BA, Eiswein and Trockenbeerenauslese, TBA. The levels show ripeness, not the wine's final sweetness. In the Mosel, Kabinett, Spätlese and Auslese are often made off-dry or sweet, by tradition.",
-      "highlight": "Kabinett to TBA"
+      "type": "multipleChoice",
+      "prompt": "A Mosel label says Spätlese, without the word trocken. What will you likely taste?",
+      "options": [
+        "A slightly sweet wine with lively acidity",
+        "A bone-dry wine",
+        "A sparkling wine",
+        "A red wine"
+      ],
+      "answer": 0,
+      "explanation": "Without trocken, Mosel Prädikat wines are usually fruity and sweet."
     },
     {
       "type": "concept",
-      "title": "Sweetness terms",
-      "body": "Trocken means dry, up to 9 g/l of sugar; halbtrocken, off-dry, up to 18 g/l; feinherb, an unofficial off-dry term. Without these words, a Mosel Prädikat wine is usually fruity-sweet, fruchtsüss. The high acidity, often 8 to 10 g/l, balances the sugar, so even sweet wines taste fresh.",
-      "highlight": "Trocken, halbtrocken, feinherb"
+      "title": "The Prädikat",
+      "body": "German Prädikat levels grade the grape's sugar at harvest: Kabinett, Spätlese, Auslese, Beerenauslese, Eiswein and Trockenbeerenauslese. They show ripeness, not the final sweetness.",
+      "highlight": "Ripeness at harvest"
     },
     {
       "type": "ordering",
@@ -39,28 +45,22 @@
     },
     {
       "type": "concept",
-      "title": "Sweet wines",
-      "body": "In great years, the Mosel makes Beerenauslese, Trockenbeerenauslese and Eiswein, from botrytised or frozen grapes, with intense sweetness and acidity. Auctions, like the Grosser Ring auction in Trier, sell rare sweet wines for high prices. These wines age for decades.",
-      "highlight": "BA, TBA and Eiswein in great years"
+      "title": "Sweetness words",
+      "body": "Trocken means dry; halbtrocken and feinherb mean slightly sweet. High acidity balances the sugar, so even sweet Mosel wines taste fresh. Great years give rare sweet wines that age for decades.",
+      "highlight": "Trocken, halbtrocken, feinherb"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does trocken on a German label mean?",
-      "options": [
-        "Dry, up to 9 g/l",
-        "Very sweet",
-        "Late harvest",
-        "Sparkling"
-      ],
-      "answer": 0,
+      "type": "trueFalse",
+      "prompt": "Trocken on a German label means the wine is sweet.",
+      "answer": false,
       "explanation": "Trocken means dry."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Prädikat levels show ripeness, from Kabinett to TBA",
-        "Trocken means dry; without it, Mosel Prädikats are often sweet",
+        "Prädikat levels show ripeness, from Kabinett to Trockenbeerenauslese",
+        "Trocken means dry; without it, Mosel Prädikat wines are often sweet",
         "High acidity balances sugar"
       ]
     }

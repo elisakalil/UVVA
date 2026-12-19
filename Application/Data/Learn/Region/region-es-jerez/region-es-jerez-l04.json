@@ -14,16 +14,26 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Fino",
-      "body": "Fino ages under flor, usually at least two years, often more, in Jerez or El Puerto. It's pale, bone dry, about 15%, with almond, bread dough, chamomile and a saline edge. El Puerto's Finos, closer to the sea, are often lighter. Fino is best fresh: once opened, drink within a few days.",
-      "highlight": "Pale, dry, almond, bread"
+      "type": "selectMultiple",
+      "prompt": "A pale, bone-dry Sherry, smelling of almonds and bread. Which words fit it?",
+      "options": [
+        "Pale",
+        "Bone dry",
+        "Salty",
+        "Dark and sweet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "That's a Fino or a Manzanilla."
     },
     {
       "type": "concept",
-      "title": "Manzanilla",
-      "body": "Manzanilla is Fino aged in Sanlúcar de Barrameda, at the mouth of the Guadalquivir. Cooler, more humid sea air keeps flor thicker all year, giving lighter, more saline, delicate wines with chamomile notes; manzanilla means chamomile in Spanish. Manzanilla Pasada is an older Manzanilla, with more nutty depth.",
-      "highlight": "Sanlúcar's saline Fino"
+      "title": "Fino",
+      "body": "Fino ages under flor for at least two years. It's pale, bone dry, about 15%, with almond, bread dough and a salty edge. Like a white wine, it's best fresh: drink an open bottle within a few days.",
+      "highlight": "Pale, dry, almond, bread"
     },
     {
       "type": "multipleChoice",
@@ -32,40 +42,30 @@
         "Cooler, more humid sea air",
         "Hotter weather",
         "Less humidity",
-        "Higher fortification"
+        "Stronger fortification"
       ],
       "answer": 0,
-      "explanation": "Sea air at the river mouth keeps flor thriving."
+      "explanation": "Sea air at the river mouth keeps flor thriving all year."
     },
     {
       "type": "concept",
-      "title": "En rama",
-      "body": "En rama, raw, means Sherry bottled with little or no filtration or fining, straight from the barrel. It's more intense and closer to the wine in the cask. Many bodegas release Fino and Manzanilla en rama seasonally, often in spring when flor is thickest. These are best drunk soon after bottling.",
-      "highlight": "En rama: unfiltered, from the cask"
+      "title": "Manzanilla and en rama",
+      "body": "Manzanilla is Fino aged in Sanlúcar, by the sea: lighter, saltier, with chamomile notes. En rama means bottled straight from the barrel, barely filtered, more intense and best drunk soon.",
+      "highlight": "Sanlúcar's salty Fino"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which describe Fino and Manzanilla?",
-      "options": [
-        "Pale",
-        "Bone dry",
-        "Saline",
-        "Dark and sweet"
-      ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "They're pale and dry."
+      "type": "trueFalse",
+      "prompt": "An open bottle of Fino keeps for months.",
+      "answer": false,
+      "explanation": "It's delicate: keep it in the fridge and finish it within a week."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Fino ages under flor: pale, dry, almond and bread",
-        "Manzanilla is Sanlúcar's lighter, more saline Fino",
-        "En rama Sherries are unfiltered and best fresh"
+        "Manzanilla is Sanlúcar's lighter, saltier Fino",
+        "En rama Sherries are barely filtered and best fresh"
       ]
     }
   ]

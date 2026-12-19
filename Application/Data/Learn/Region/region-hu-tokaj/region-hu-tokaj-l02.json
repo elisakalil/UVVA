@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Furmint",
-      "body": "Furmint covers about 60 to 70% of Tokaj's vineyards. It has very high acidity, thin skins that become thinner as it ripens, and late ripening, all ideal for noble rot. It gives quince, apple, lemon, smoke and minerality when dry; honey, apricot and marmalade when sweet.",
-      "highlight": "Furmint: acidity and noble rot"
+      "type": "multipleChoice",
+      "prompt": "Which grape dominates Tokaj?",
+      "options": [
+        "Furmint",
+        "Riesling",
+        "Chardonnay",
+        "Pinot Gris"
+      ],
+      "answer": 0,
+      "explanation": "About two-thirds of the vineyards."
     },
     {
       "type": "concept",
-      "title": "Hárslevelű and others",
-      "body": "Hárslevelű, linden leaf, about 20 to 25%, adds perfume, honey and spice, with softer acidity. Sárgamuskotály, yellow Muscat, adds floral aromas in small amounts. Kövérszőlő, Zéta and Kabar are also allowed. Most Tokaji blends Furmint with Hárslevelű.",
-      "highlight": "Hárslevelű: perfume and honey"
+      "title": "Furmint",
+      "body": "Furmint has very high acidity, thin skins and late ripening, all ideal for noble rot. Dry, it gives quince, apple, lemon and smoke; sweet, it gives honey, apricot and marmalade.",
+      "highlight": "Acidity and noble rot"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Hárslevelű means linden leaf.",
+      "answer": true,
+      "explanation": "Its wines often smell of linden blossom and honey."
+    },
+    {
+      "type": "concept",
+      "title": "Partners",
+      "body": "Hárslevelű, about a fifth of the vines, adds perfume, honey and spice. Sárgamuskotály, yellow Muscat, adds floral notes in small amounts. Most Tokaji blends Furmint with Hárslevelű.",
+      "highlight": "Hárslevelű and Muscat"
     },
     {
       "type": "matchPairs",
@@ -49,26 +67,10 @@
       "explanation": "Furmint leads Tokaj's blends."
     },
     {
-      "type": "tip",
-      "body": "Hárslevelű's name means linden leaf. Its wines often smell of linden blossom and honey."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which grape dominates Tokaj?",
-      "options": [
-        "Furmint",
-        "Riesling",
-        "Chardonnay",
-        "Pinot Gris"
-      ],
-      "answer": 0,
-      "explanation": "About 60 to 70% of vineyards."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Furmint, about 60 to 70%, gives acidity and noble rot",
+        "Furmint, about two-thirds, gives acidity and noble rot",
         "Hárslevelű adds perfume and honey",
         "Sárgamuskotály and others play minor roles"
       ]

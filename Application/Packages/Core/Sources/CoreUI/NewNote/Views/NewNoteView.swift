@@ -1,3 +1,4 @@
+import Core
 #if os(iOS)
 import DesignSystem
 import SwiftUI
@@ -16,6 +17,7 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
 
     public var body: some View {
         screen
+            .analyticsScreen("new_note")
             .animation(.easeOut(duration: 0.3), value: model.step)
             .task { await viewModel.start() }
             .interactiveDismissDisabled(model.isWorking)

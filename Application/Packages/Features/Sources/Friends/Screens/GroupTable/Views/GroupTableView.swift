@@ -1,3 +1,4 @@
+import Core
 import CoreUI
 import DesignSystem
 import SwiftUI
@@ -16,6 +17,10 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
     private var resources: GroupTableResourcesUIModel { model.resources }
 
     var body: some View {
+        screen.analyticsScreen("group_table")
+    }
+
+    @ViewBuilder private var screen: some View {
         ZStack(alignment: .top) {
             PageBackground(photo: UVVAPhoto.hills, veiled: true)
             VStack(spacing: 0) {

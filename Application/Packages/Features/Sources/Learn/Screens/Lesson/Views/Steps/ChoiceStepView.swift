@@ -1,8 +1,8 @@
 import DesignSystem
 import SwiftUI
 
-/// multipleChoice, selectMultiple and trueFalse. After "Check" the right option reads "Correct" and a wrong pick
-/// "Your pick", in colour, without ticks or crosses (D7).
+/// multipleChoice, selectMultiple and trueFalse, as cards that sink under the finger. After "Check" the right option
+/// fills green and reads "Correct", and a wrong pick fills coral, reads "Your pick" and shakes.
 struct ChoiceStepView: View {
     var resources = LearnResourcesUIModel()
     var model: ChoiceUIModel
@@ -12,11 +12,15 @@ struct ChoiceStepView: View {
         VStack(alignment: .leading, spacing: 0) {
             QuestionPrompt(prompt: model.prompt)
             if model.kind == .trueFalse {
-                HStack(spacing: 0) {
+                HStack(spacing: 12) {
                     ForEach(model.options) { option in trueFalse(option) }
                 }
+                .padding(.horizontal, 24)
             } else {
-                ForEach(model.options) { option in row(option) }
+                VStack(spacing: 10) {
+                    ForEach(model.options) { option in row(option) }
+                }
+                .padding(.horizontal, 24)
             }
         }
     }
@@ -54,14 +58,16 @@ struct ChoiceStepView: View {
                 }
             }
             .foregroundStyle(tone)
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 18)
             .padding(.vertical, 14)
-            .frame(minHeight: 62)
+            .frame(minHeight: 60)
+            .background(card(option.state))
             .animation(reveal(option), value: option.state)
             .lessonBreath(option.state == .correct)
-            .contentShape(Rectangle())
+            .lessonShake(option.state == .wrong)
+            .contentShape(RoundedRectangle(cornerRadius: Self.radius))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LessonPressStyle())
         .accessibilityAddTraits(option.state == .selected ? .isSelected : [])
     }
 
@@ -76,15 +82,28 @@ struct ChoiceStepView: View {
                 Text(option.label).font(UVVAFont.sans(34, .ultraLight)).tracking(-1.2)
             }
             .foregroundStyle(tone)
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 20)
             .padding(.vertical, 20)
             .frame(maxWidth: .infinity, minHeight: 156, alignment: .topLeading)
-            .background(option.state == .correct || option.state == .wrong ? LessonPalette.ink.opacity(0.045) : .clear)
+            .background(card(option.state))
             .animation(reveal(option), value: option.state)
             .lessonBreath(option.state == .correct)
-            .contentShape(Rectangle())
+            .lessonShake(option.state == .wrong)
+            .contentShape(RoundedRectangle(cornerRadius: Self.radius))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LessonPressStyle(scale: 0.95))
         .accessibilityAddTraits(option.state == .selected ? .isSelected : [])
+    }
+
+    private static let radius: CGFloat = 18
+
+    /// The card behind an option: clear with a hairline at rest, then filled in the colour of its state.
+    private func card(_ state: OptionState) -> some View {
+        let shape = RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
+        let tone = LessonPalette.tone(state)
+        return shape
+            .fill(state == .idle ? Color.clear : tone.opacity(0.16))
+            .overlay(shape.strokeBorder(state == .idle ? LessonPalette.ink.opacity(0.26) : tone,
+                                        lineWidth: state == .idle ? 1 : 1.5))
     }
 }

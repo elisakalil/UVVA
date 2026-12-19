@@ -40,9 +40,9 @@
       "type": "multipleChoice",
       "prompt": "Why is Alsace dry and sunny?",
       "options": [
-        "The Vosges block rain",
-        "It's near the sea",
-        "It's at very high altitude",
+        "The Vosges block the rain",
+        "It's by the sea",
+        "It's very high up",
         "It's in the tropics"
       ],
       "answer": 0,
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Alsace labels usually name the grape.",
       "answer": true,
-      "explanation": "Yes, unlike most French regions."
+      "explanation": "Unlike most French regions."
     },
     {
       "type": "selectMultiple",
@@ -86,7 +86,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Alsace is dry and sunny between the Vosges and the Rhine",
+        "Alsace is dry and sunny, between the Vosges and the Rhine",
         "Four noble grapes lead, named on labels",
         "51 Grand Crus, plus VT and SGN sweet wines",
         "Its wines suit choucroute, Munster and Asian food"

@@ -22,6 +22,8 @@ public struct ShareScreen<Card: View>: View {
     var onFinish: () -> Void
 
     @State private var format: ShareFormat = .story
+    @Environment(\.shareContent) private var shareContent
+    @Environment(\.shareTracker) private var shareTracker
     @State private var sharedImage: SharedImage?
     @State private var isSharing = false
     @State private var isSaving = false
@@ -151,6 +153,7 @@ public struct ShareScreen<Card: View>: View {
     private func share() async {
         guard !isSharing, let image = render(format) else { return }
         isSharing = true
+        track(format == .story ? "story" : "whatsapp")
         defer { isSharing = false }
         if format == .story, await InstagramStorySharing.open(image) {
             return
@@ -175,12 +178,17 @@ public struct ShareScreen<Card: View>: View {
         let result = await PhotoSaving.save(image)
         show(result.notice)
         guard result == .saved else { return }
+        track("image")
         savedCount += 1
         // Closes only once the toast has been seen; a failure keeps the screen, so it can be tried again.
         if dismissAfterAction {
             try? await Task.sleep(for: Self.closeAfterSaving)
             onFinish()
         }
+    }
+
+    private func track(_ method: String) {
+        if let shareContent { shareTracker(shareContent, method) }
     }
 
     private func show(_ text: String) {

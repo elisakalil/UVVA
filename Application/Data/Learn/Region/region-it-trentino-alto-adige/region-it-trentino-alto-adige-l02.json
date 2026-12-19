@@ -10,20 +10,26 @@
   "objectives": [
     "Name the region's main white grapes",
     "Name its native reds",
-    "Explain the variety of grapes"
+    "Know where Gewürztraminer got its name"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Whites",
-      "body": "About two-thirds of production is white. Pinot Grigio, Chardonnay, Pinot Bianco, Sauvignon Blanc, Müller-Thurgau and Gewürztraminer are common. Gewürztraminer takes its name from Tramin, or Termeno, a village in Alto Adige. Alto Adige's whites are crisp, aromatic and precise.",
-      "highlight": "Two-thirds white"
+      "type": "multipleChoice",
+      "prompt": "Gewürztraminer takes its name from a village in Alto Adige. Which?",
+      "options": [
+        "Tramin",
+        "Bolzano",
+        "Trento",
+        "Merano"
+      ],
+      "answer": 0,
+      "explanation": "Tramin, or Termeno, gave the grape its name."
     },
     {
       "type": "concept",
-      "title": "Native reds",
-      "body": "Lagrein gives deep, dark reds with plum, chocolate and firm tannins, and a rosé called Kretzer. Schiava, or Vernatsch, gives light, pale, fruity reds, like Santa Maddalena. Teroldego, in Trentino's Rotaliano plain, gives dark, juicy reds. Marzemino is another Trentino red. Pinot Noir, called Blauburgunder, is increasingly serious.",
-      "highlight": "Lagrein, Schiava, Teroldego"
+      "title": "Whites",
+      "body": "About two-thirds of the wine is white: Pinot Grigio, Chardonnay, Pinot Bianco, Sauvignon Blanc and Gewürztraminer. Alto Adige's whites are crisp, aromatic and precise.",
+      "highlight": "Two-thirds white"
     },
     {
       "type": "matchPairs",
@@ -49,20 +55,16 @@
       "explanation": "The region grows many grapes in a small space."
     },
     {
-      "type": "tip",
-      "body": "Schiava is one of the few red wines that's great lightly chilled. Its low tannin and fresh fruit suit summer."
+      "type": "concept",
+      "title": "Native reds",
+      "body": "Lagrein gives deep, dark reds with plum and chocolate. Schiava gives light, pale, fruity reds. Teroldego, in Trentino, gives dark, juicy wines. Pinot Noir is increasingly serious.",
+      "highlight": "Lagrein, Schiava, Teroldego"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Gewürztraminer takes its name from which Alto Adige village?",
-      "options": [
-        "Tramin",
-        "Bolzano",
-        "Trento",
-        "Merano"
-      ],
-      "answer": 0,
-      "explanation": "Tramin, or Termeno, is the grape's namesake."
+      "type": "trueFalse",
+      "prompt": "Schiava is a red that's good lightly chilled.",
+      "answer": true,
+      "explanation": "Its low tannin and fresh fruit suit summer."
     },
     {
       "type": "summary",

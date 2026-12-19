@@ -23,52 +23,52 @@
         },
         {
           "left": "Hermitage",
-          "right": "Powerful Syrah, a single hill"
+          "right": "Powerful Syrah from one hill"
         },
         {
           "left": "Condrieu",
           "right": "Viognier"
         },
         {
-          "left": "Saint-Péray",
-          "right": "Whites and sparkling"
+          "left": "Crozes-Hermitage",
+          "right": "Good-value Syrah"
         }
       ],
       "explanation": "Each appellation has its own style."
     },
     {
       "type": "multipleChoice",
-      "prompt": "How much Viognier may be co-fermented in Côte-Rôtie?",
+      "prompt": "Why do northern Rhône vineyards use terraces?",
       "options": [
-        "Up to 20%",
-        "None",
-        "50%",
-        "100%"
+        "To hold soil on steep slopes",
+        "To irrigate",
+        "To shade vines",
+        "To grow vegetables"
       ],
       "answer": 0,
-      "explanation": "Up to 20%, though most use much less."
+      "explanation": "Terraces prevent erosion and make work possible."
     },
     {
       "type": "trueFalse",
       "prompt": "Grenache is a main grape of the northern Rhône.",
       "answer": false,
-      "explanation": "Not true. Syrah is the only red grape there."
+      "explanation": "Syrah is the only red grape there."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which describe the northern Rhône?",
+      "prompt": "Which are northern Rhône white grapes?",
       "options": [
-        "Steep granite slopes",
-        "Continental climate",
-        "Small production",
-        "Flat, sandy plains"
+        "Viognier",
+        "Marsanne",
+        "Roussanne",
+        "Sauvignon Blanc"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "The north is steep, not flat."
+      "explanation": "Sauvignon Blanc belongs to the Loire and Bordeaux."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "stony"
       ],
       "answer": "roasted",
-      "explanation": "For its sun-baked, south-east facing slopes."
+      "explanation": "For its sun-baked slopes."
     },
     {
       "type": "summary",
@@ -89,7 +89,7 @@
         "The northern Rhône is steep, granite and continental",
         "Syrah is its only red; Viognier, Marsanne and Roussanne its whites",
         "Côte-Rôtie and Hermitage are its great wines",
-        "Syrah here suits lamb, game and pepper"
+        "Its Syrah suits lamb, game and pepper"
       ]
     }
   ]

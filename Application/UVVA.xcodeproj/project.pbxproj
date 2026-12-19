@@ -18,6 +18,8 @@
 		B1000000000000000000000A /* Cellar in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000001A /* Cellar */; };
 		B1000000000000000000000B /* Friends in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000001B /* Friends */; };
 		B1000000000000000000000C /* CoreUI in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000001C /* CoreUI */; };
+		B1000000000000000000000D /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000001D /* FirebaseAnalytics */; };
+		B1000000000000000000000E /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = B1000000000000000000001E /* FirebaseCrashlytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,6 +63,8 @@
 				B10000000000000000000003 /* Core in Frameworks */,
 				B1000000000000000000000C /* CoreUI in Frameworks */,
 				B10000000000000000000004 /* Storage in Frameworks */,
+				B1000000000000000000000D /* FirebaseAnalytics in Frameworks */,
+				B1000000000000000000000E /* FirebaseCrashlytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,6 +97,8 @@
 				A10000000000000000000011 /* Sources */,
 				A10000000000000000000012 /* Frameworks */,
 				A10000000000000000000013 /* Resources */,
+				A10000000000000000000014 /* Firebase config */,
+				A10000000000000000000015 /* Crashlytics dSYMs */,
 			);
 			buildRules = (
 			);
@@ -114,6 +120,8 @@
 				B10000000000000000000013 /* Core */,
 				B1000000000000000000001C /* CoreUI */,
 				B10000000000000000000014 /* Storage */,
+				B1000000000000000000001D /* FirebaseAnalytics */,
+				B1000000000000000000001E /* FirebaseCrashlytics */,
 			);
 			productName = UVVA;
 			productReference = A10000000000000000000004 /* UVVA.app */;
@@ -148,6 +156,7 @@
 				B10000000000000000000021 /* XCLocalSwiftPackageReference "Packages/Core" */,
 				B10000000000000000000023 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */,
 				B10000000000000000000024 /* XCLocalSwiftPackageReference "Packages/Features" */,
+				B10000000000000000000025 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000003 /* Products */;
@@ -168,6 +177,52 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A10000000000000000000014 /* Firebase config */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Firebase config";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# PLANO-ANALYTICS §9.2: Debug sends to the UVVA Dev Firebase project, Release to UVVA.\ncase \"${CONFIGURATION}\" in\n  Release) ENVIRONMENT=Prod ;;\n  *) ENVIRONMENT=Dev ;;\nesac\nSOURCE=\"${SRCROOT}/Firebase/${ENVIRONMENT}/GoogleService-Info.plist\"\nDESTINATION=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"${SOURCE}\" ]; then\n  cp \"${SOURCE}\" \"${DESTINATION}\"\nelse\n  rm -f \"${DESTINATION}\"\n  echo \"warning: Firebase/${ENVIRONMENT}/GoogleService-Info.plist is missing: analytics stay off in this build.\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		A10000000000000000000015 /* Crashlytics dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Crashlytics dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Crashlytics needs the dSYMs to name the functions in a crash. Only with Firebase set up (the plist above).\nif [ -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\" ] && [ \"${DEBUG_INFORMATION_FORMAT}\" = \"dwarf-with-dsym\" ]; then\n  \"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A10000000000000000000011 /* Sources */ = {
@@ -240,6 +295,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 39AJ27VU38;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UVVA/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = UVVA;
@@ -255,6 +311,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = app.uvva;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -276,6 +333,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 39AJ27VU38;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UVVA/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = UVVA;
@@ -291,6 +349,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = app.uvva;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -339,6 +398,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		B10000000000000000000025 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		B10000000000000000000012 /* DesignSystem */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -384,6 +454,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B10000000000000000000021 /* XCLocalSwiftPackageReference "Packages/Core" */;
 			productName = CoreUI;
+		};
+		B1000000000000000000001D /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B10000000000000000000025 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		B1000000000000000000001E /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B10000000000000000000025 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

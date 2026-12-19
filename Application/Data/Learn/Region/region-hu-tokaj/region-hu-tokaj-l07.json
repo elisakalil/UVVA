@@ -19,15 +19,15 @@
       "pairs": [
         {
           "left": "Aszú",
-          "right": "Botrytised berries"
+          "right": "Berries dried by noble rot"
         },
         {
           "left": "Puttony",
-          "right": "25 kg hod"
+          "right": "Hod of aszú berries"
         },
         {
-          "left": "Gönci",
-          "right": "136-litre barrel"
+          "left": "Dűlő",
+          "right": "Named vineyard"
         },
         {
           "left": "Eszencia",
@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Eszencia reaches high alcohol, around 15%.",
-      "answer": false,
-      "explanation": "Not true. It usually reaches only 3 to 5%."
+      "prompt": "Furmint has very high acidity.",
+      "answer": true,
+      "explanation": "That keeps even the sweetest Tokaji fresh."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Tokaj's vineyards were classified from ____.",
+      "prompt": "Tokaji Aszú is made from berries shrivelled by noble ____.",
       "options": [
-        "1730",
-        "1855",
-        "1990",
-        "2002"
+        "rot",
+        "frost",
+        "sun",
+        "wind"
       ],
-      "answer": "1730",
-      "explanation": "Among the first classifications in the world."
+      "answer": "rot",
+      "explanation": "Noble rot, Botrytis cinerea."
     },
     {
       "type": "summary",
@@ -89,7 +89,7 @@
         "Tokaj's river mists and volcanic soils favour noble rot",
         "Furmint leads, with Hárslevelű",
         "Aszú, Szamorodni and Eszencia are its sweet wines",
-        "It was classified from 1730, among the world's first"
+        "It was ranked from 1730, among the world's first"
       ]
     }
   ]

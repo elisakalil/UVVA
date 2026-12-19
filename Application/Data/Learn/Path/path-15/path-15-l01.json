@@ -8,52 +8,62 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Assess clarity, intensity and colour precisely",
-    "Use colour to estimate age and grape",
+    "Use colour to estimate age",
+    "Use colour to estimate the grape",
     "Recognise visual signs of faults"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A precise scale",
-      "body": "Systematic tasting uses fixed words so notes can be compared. Clarity: clear or hazy. Intensity: pale, medium or deep. Colour: for whites, lemon-green, lemon, gold, amber or brown; for rosés, pink, salmon or orange; for reds, purple, ruby, garnet, tawny or brown. Look at the core and the rim separately.",
-      "highlight": "Clear or hazy; pale, medium, deep"
-    },
-    {
-      "type": "concept",
-      "title": "Reading the evidence",
-      "body": "Deep colour in a young red suggests thick skins, like Syrah or Cabernet, or a warm climate. Pale colour suggests Pinot Noir, Grenache or Nebbiolo. A wide watery rim in a red shows age. In whites, gold can mean age, oak or sweetness; amber or brown suggests oxidation or deliberate oxidative ageing, as in Oloroso.",
-      "highlight": "Colour hints at grape, climate and age"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "A young red is deep purple and nearly opaque. Which grape is most likely?",
+      "prompt": "You tilt a glass of red over white paper, and the rim looks orange and watery. What does that suggest?",
+      "options": [
+        "A very young wine",
+        "A wine with some age",
+        "A rosé",
+        "A sweet wine"
+      ],
+      "answer": 1,
+      "explanation": "With age, reds lose purple and turn garnet, then tawny, starting at the rim."
+    },
+    {
+      "type": "concept",
+      "title": "A fixed scale",
+      "body": "Tasters use fixed words so notes can be compared. Clarity: clear or hazy. Intensity: pale, medium or deep. Reds go from purple to ruby, garnet and tawny with age; whites from lemon to gold and amber.",
+      "highlight": "Purple, ruby, garnet, tawny"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which grapes usually give pale reds?",
       "options": [
         "Pinot Noir",
         "Nebbiolo",
-        "Syrah",
-        "Grenache"
+        "Grenache",
+        "Syrah"
       ],
-      "answer": 2,
-      "explanation": "Syrah's thick skins give deep, dark colour. Pinot Noir, Nebbiolo and Grenache are all naturally paler."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Thin skins or few pigments give pale colour. Syrah's thick skins make deep, dark wines."
     },
     {
       "type": "concept",
-      "title": "Faults you can see",
-      "body": "Haze in a wine that should be clear can mean a protein or microbial problem, though some unfiltered wines are naturally slightly cloudy. Bubbles in a still wine may mean refermentation in bottle. Brown tones in a young white suggest oxidation. Tartrate crystals and red sediment are harmless.",
-      "highlight": "Haze or browning can warn of faults"
+      "title": "Clues and faults",
+      "body": "Deep colour suggests thick skins or warmth. In whites, gold can mean age, oak or sweetness. Haze in a wine that should be clear, bubbles in a still wine or brown tones in a young white can warn of a fault.",
+      "highlight": "Colour is evidence, not proof"
     },
     {
       "type": "trueFalse",
-      "prompt": "A gold colour in a white wine always means the wine is old.",
+      "prompt": "A gold colour in a white wine always means it is old.",
       "answer": false,
-      "explanation": "Not true. Gold can come from age, but also from oak ageing, a warm climate, sweetness or long skin contact. Look for other clues."
+      "explanation": "Gold can also come from oak, a warm climate, sweetness or skin contact. Look for other clues."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Use fixed terms for clarity, intensity and colour",
+        "Reds go from purple to garnet and tawny as they age, starting at the rim",
         "Deep colour suggests thick skins or warmth; pale suggests thin skins",
         "Haze, browning or bubbles in a still wine can signal a fault"
       ]

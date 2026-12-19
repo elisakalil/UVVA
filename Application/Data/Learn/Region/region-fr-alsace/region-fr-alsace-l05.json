@@ -14,15 +14,21 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Alsace labels show the grape, the producer, and sometimes a Grand Cru, a commune, VT or SGN. Crémant d'Alsace marks traditional method sparkling wine, France's most produced crémant. The flûte bottle is required for still wines. A sweetness indicator often appears on the back.",
-      "highlight": "Grape, producer, Grand Cru"
+      "type": "multipleChoice",
+      "prompt": "A dish of sauerkraut with sausages and pork, choucroute garnie, arrives. Which Alsace wine?",
+      "options": [
+        "Riesling",
+        "A sweet SGN",
+        "A sparkling rosé",
+        "A heavy oaked red"
+      ],
+      "answer": 0,
+      "explanation": "Riesling's acidity cuts through the fat and matches the sour cabbage."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Alsace wines suit its rich food: choucroute garnie, sauerkraut with sausages, goes with Riesling or Pinot Gris; Munster cheese with Gewürztraminer; tarte flambée, a thin bacon and onion tart, with Pinot Blanc or Riesling; foie gras with VT. They also suit Asian food, especially Gewürztraminer and off-dry Pinot Gris.",
+      "body": "Alsace wines suit its hearty food: choucroute with Riesling, Munster cheese with Gewürztraminer, tarte flambée, a thin bacon and onion tart, with Pinot Blanc, foie gras with VT. Gewürztraminer also loves Asian food.",
       "highlight": "Choucroute, Munster, tarte flambée"
     },
     {
@@ -46,17 +52,17 @@
           "right": "Vendanges Tardives"
         }
       ],
-      "explanation": "Alsace wines match its local food."
+      "explanation": "Alsace wines match the local food."
     },
     {
       "type": "tip",
-      "body": "Crémant d'Alsace, often made from Pinot Blanc, Auxerrois and Riesling, is one of France's best-value sparkling wines."
+      "body": "Crémant d'Alsace, often from Pinot Blanc, is one of France's best-value sparkling wines."
     },
     {
       "type": "trueFalse",
       "prompt": "Alsace still wines must be sold in the tall flûte bottle.",
       "answer": true,
-      "explanation": "Yes, by law."
+      "explanation": "It's required by law."
     },
     {
       "type": "summary",

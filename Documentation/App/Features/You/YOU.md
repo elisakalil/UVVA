@@ -139,6 +139,8 @@ E "Another time", com qualquer hora escolhida num seletor (D8, decidido em 2026-
 
 O valor inicial é **ligado** (Public, D9, decidido em 2026-10-31).
 
+**YOU-R22a · Dados de uso (2026-12-14).** Por baixo de "Make chart public", com o mesmo desenho, "Share usage data" liga e desliga o envio de dados de uso anónimos para o Firebase (PLANO-ANALYTICS §9.3), com a nota "Anonymous use of the app helps us improve UVVA. Nothing you write, photograph or share is sent." O valor inicial é **desligado**: o RGPD pede que a pessoa aceite. A escolha é do aparelho (`UserDefaults`), não da conta, e vale também para os relatórios de crash.
+
 ### 5.4 Certificados
 
 **YOU-R23 · Lista.** "Certificates" com o contador "[obtidos]/[total]", com dois dígitos ("00/36"). Os certificados obtidos mostram a data; os que ainda não foram obtidos aparecem apagados (ver D10).

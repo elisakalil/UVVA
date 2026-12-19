@@ -8,26 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Judge aroma intensity on a fixed scale",
-    "Judge development from youthful to tired",
-    "Check a wine is sound before tasting"
+    "Check a wine is sound before judging it",
+    "Judge aroma intensity",
+    "Judge development from youthful to tired"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Before naming any fruit, an experienced taster checks one thing on the nose. What?",
+      "options": [
+        "The price",
+        "That the wine is clean, with no faults",
+        "The grape",
+        "The alcohol"
+      ],
+      "answer": 1,
+      "explanation": "First check for faults like cork taint or vinegar. Only a sound wine is worth describing."
+    },
+    {
       "type": "concept",
-      "title": "Condition and intensity",
-      "body": "First check the wine is clean, with no faults like cork taint or vinegar. Then judge intensity: light, medium minus, medium, medium plus or pronounced. Intensity depends on the grape, aromatic varieties like Muscat score high, and on concentration, which often reflects yield and vineyard quality.",
+      "title": "Clean, then intense",
+      "body": "First, is the wine clean, with no faults? Then judge intensity: light, medium or pronounced. Intensity depends on the grape, as aromatic Muscat is always intense, and on concentration.",
       "highlight": "Clean? Then how intense?"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A more intense nose always means a better wine.",
+      "answer": false,
+      "explanation": "Some grapes, like Muscat, are naturally intense. Intensity is one clue, not a verdict on quality."
     },
     {
       "type": "concept",
       "title": "Development",
-      "body": "Development tells you where the wine is in its life. Youthful wines show mainly primary and secondary aromas. Developing wines start to show tertiary notes, like dried fruit or leather. Fully developed wines are dominated by tertiary aromas. Past its best, the wine smells tired, with fading fruit and oxidised notes.",
-      "highlight": "Youthful, developing, fully developed, tired"
+      "body": "Development shows where the wine is in its life. Youthful wines smell of fruit, flowers and oak. Developing ones add tertiary notes like leather or dried fruit. Fully developed ones are mostly tertiary. Tired ones smell faded.",
+      "highlight": "Youthful, developing, developed, tired"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each description to its stage of development.",
+      "prompt": "Match each description to its stage.",
       "pairs": [
         {
           "left": "Fresh fruit, vanilla",
@@ -38,38 +56,22 @@
           "right": "Developing"
         },
         {
-          "left": "Mainly mushroom, dried fruit",
+          "left": "Mostly mushroom, dried fruit",
           "right": "Fully developed"
         },
         {
-          "left": "Faded fruit, flat, oxidised",
+          "left": "Faded fruit, flat",
           "right": "Tired"
         }
       ],
-      "explanation": "The balance between primary and tertiary aromas tells you how far along the wine is."
-    },
-    {
-      "type": "tip",
-      "body": "Smell the wine before swirling, then after. The first sniff catches the lightest aromas; swirling brings up the heavier ones. Comparing the two often reveals more."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "A wine smells mostly of fresh blackberry and vanilla, with no tertiary notes. How would you describe its development?",
-      "options": [
-        "Youthful",
-        "Fully developed",
-        "Tired",
-        "Faulty"
-      ],
-      "answer": 0,
-      "explanation": "Fresh fruit and oak, without tertiary notes, signal a youthful wine."
+      "explanation": "The balance between fresh and tertiary aromas tells you how far along the wine is."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Check the wine is clean before judging intensity",
-        "Intensity runs from light to pronounced",
+        "Check the wine is clean before judging it",
+        "Intensity runs from light to pronounced and depends on the grape",
         "Development moves from youthful to fully developed, then tired"
       ]
     }

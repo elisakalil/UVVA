@@ -9,25 +9,31 @@
   "isReview": false,
   "objectives": [
     "Read a Bordeaux label",
-    "Explain the hierarchy of appellations",
+    "Find value",
     "Pair Bordeaux with food"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Bordeaux labels show the château, the appellation, the vintage and often a classification, like Grand Cru Classé en 1855. Appellations run from broad to precise: Bordeaux, Bordeaux Supérieur, then district appellations like Haut-Médoc, then communes like Pauillac. Mis en bouteille au château means estate-bottled. Many châteaux also make a cheaper second wine.",
-      "highlight": "Château, appellation, vintage, classification"
+      "type": "multipleChoice",
+      "prompt": "A label says mis en bouteille au château. What does that mean?",
+      "options": [
+        "Bottled at the estate",
+        "Aged in oak",
+        "A sweet wine",
+        "A second wine"
+      ],
+      "answer": 0,
+      "explanation": "Estate-bottled: the château controlled the whole process."
     },
     {
       "type": "concept",
-      "title": "Second wines and value",
-      "body": "Second wines, like Carruades de Lafite or Pavillon Rouge de Château Margaux, use younger vines or lots not chosen for the main wine. They offer a taste of a great estate at a lower price. Côtes de Bordeaux and Bordeaux Supérieur from good producers are often excellent value.",
-      "highlight": "Second wines and Côtes for value"
+      "title": "Reading the label",
+      "body": "Labels show the château, the appellation and the vintage, sometimes a classification. Appellations go from broad, Bordeaux, to precise, like Pauillac. Many châteaux also make a cheaper second wine.",
+      "highlight": "Château, appellation, vintage"
     },
     {
       "type": "ordering",
-      "prompt": "Order these appellations from broadest to most precise.",
+      "prompt": "Order from broadest to most precise.",
       "items": [
         "Bordeaux",
         "Haut-Médoc",
@@ -39,20 +45,24 @@
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Left Bank reds suit lamb, especially roast leg of lamb, and steak. Right Bank Merlot suits duck, mushrooms and beef. Dry whites from Pessac-Léognan suit fish in butter sauce. Sauternes suits foie gras, Roquefort and fruit tarts. Serve reds at 16 to 18 degrees, decanted when young.",
+      "body": "Left Bank reds suit lamb and steak; Right Bank Merlot suits duck and mushrooms. Sauternes suits foie gras and Roquefort. Serve reds at 16 to 18 °C, decanted when young.",
       "highlight": "Lamb with Pauillac, foie gras with Sauternes"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does mis en bouteille au château mean?",
+      "type": "selectMultiple",
+      "prompt": "Where can you find good value in Bordeaux?",
       "options": [
-        "Bottled at the estate",
-        "Aged in oak",
-        "Sweet wine",
-        "A second wine"
+        "Second wines of great châteaux",
+        "Côtes de Bordeaux",
+        "Good Bordeaux Supérieur",
+        "First Growths"
       ],
-      "answer": 0,
-      "explanation": "Estate-bottled, a sign the château controlled the whole process."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "First Growths are among the priciest wines in the world."
     },
     {
       "type": "summary",

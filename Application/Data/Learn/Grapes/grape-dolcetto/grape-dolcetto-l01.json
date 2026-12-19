@@ -14,28 +14,16 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A wine whose name means little sweet one must taste sweet.",
+      "answer": false,
+      "explanation": "Dolcetto is dry; the name refers to the grape, not the wine."
+    },
+    {
       "type": "concept",
       "title": "Dark and soft",
-      "body": "Dolcetto is a Piedmont grape giving deep purple wines with black cherry, plum, liquorice and a typical bitter almond finish. Acidity is low for Piedmont, tannins moderate. It's made to drink young, a daily wine for the Piedmontese while Barolo ages.",
+      "body": "Dolcetto gives deep purple wines with black cherry, plum, liquorice and a typical bitter almond finish. Acidity is low for Piedmont, tannins moderate. It's made to drink young: the daily wine while Barolo ages.",
       "highlight": "Black cherry, liquorice, bitter almond"
-    },
-    {
-      "type": "concept",
-      "title": "Why little sweet",
-      "body": "Dolcetto means little sweet one, but the wine is dry. The name probably refers to the grapes' sweetness when eaten, or to their low acidity compared with Barbera and Nebbiolo. Dolcetto ripens early, up to four weeks before Nebbiolo, so it grows on cooler, higher sites that Nebbiolo couldn't ripen.",
-      "highlight": "Dry wine, early ripening"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Dolcetto wines are usually sweet.",
-      "answer": false,
-      "explanation": "Not true. The name means little sweet one, but the wines are dry. The name refers to the grape, not the wine."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for deep purple colour, dark fruit and a soft, round palate with low acidity and moderate tannin, ending in a slightly bitter, almond note. Compared with Barbera, it has less acidity and more tannin; compared with Nebbiolo, much less tannin and darker colour.",
-      "highlight": "Dark, soft, almond finish"
     },
     {
       "type": "multipleChoice",
@@ -47,7 +35,29 @@
         "More sugar"
       ],
       "answer": 0,
-      "explanation": "Barbera is high in acidity and low in tannin; Dolcetto the reverse."
+      "explanation": "Barbera is the reverse: high acidity, low tannin."
+    },
+    {
+      "type": "concept",
+      "title": "Why little sweet",
+      "body": "Dolcetto means little sweet one, probably for its sweet-tasting grapes or its low acidity next to Barbera and Nebbiolo. It ripens up to four weeks before Nebbiolo, so it can grow on cooler, higher slopes where Nebbiolo wouldn't ripen.",
+      "highlight": "Dry wine, early ripening"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Dolcetto?",
+      "options": [
+        "Deep purple colour",
+        "Soft, round palate",
+        "Bitter almond finish",
+        "Very high acidity"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its acidity is low for Piedmont."
     },
     {
       "type": "summary",

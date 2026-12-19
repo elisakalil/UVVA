@@ -27,7 +27,10 @@ extension LessonPlayerViewModel {
             xp: "\(summary.xp)",
             steps: "\(lesson.steps.count)",
             objectives: summary.objectives,
-            position: String(localized: "LESSON\n\(Self.word(summary.order))\nOF \(Self.word(course.lessons.count))", bundle: .module)
+            position: String(localized: "LESSON\n\(Self.word(summary.order))\nOF \(Self.word(course.lessons.count))", bundle: .module),
+            order: summary.order,
+            total: course.lessons.count,
+            lessonOfTotal: String(localized: "Lesson \(summary.order) of \(course.lessons.count)", bundle: .module)
         )
     }
 
@@ -41,7 +44,7 @@ extension LessonPlayerViewModel {
             current: current,
             total: total,
             counter: current.map { "\(Self.two($0 + 1)) / \(Self.two(total))" } ?? "",
-            backLeaves: playerState == entry && isFirst
+            backLeaves: playerState == .cover && isFirst
         )
     }
 
@@ -80,14 +83,16 @@ extension LessonPlayerViewModel {
         case let .ordering(prompt, items, _):
             return .ordering(OrderingUIModel(
                 prompt: prompt,
-                hint: draft.pickedRow == nil
-                    ? String(localized: "Tap two items to swap them.", bundle: .module)
-                    : String(localized: "Now tap where it should go.", bundle: .module),
-                rows: draft.order.enumerated().map { position, item in
-                    let state: OptionState = draft.isChecked ? (item == position ? .correct : .wrong)
-                        : draft.pickedRow == position ? .selected : .idle
-                    return OptionUIModel(id: position, number: Self.two(position + 1), label: items[item], state: state, key: item)
-                }))
+                placed: draft.placed.enumerated().map { position, item in
+                    let state: OptionState = draft.isChecked ? (item == position ? .correct : .wrong) : .selected
+                    return OptionUIModel(id: item, number: Self.two(position + 1), label: items[item], state: state, key: item)
+                },
+                total: items.count,
+                bank: draft.order.map { item in
+                    OptionUIModel(id: item, number: "", label: items[item], state: .idle, key: item)
+                },
+                placedKeys: Set(draft.placed),
+                isChecked: draft.isChecked))
         case let .matchPairs(prompt, pairs, _):
             let shuffled = SeededShuffle.order(count: pairs.count, seed: SeededShuffle.seed(lessonID: lesson.id, step: index))
             func state(_ pair: Int, isLeft: Bool) -> OptionState {
@@ -125,6 +130,10 @@ extension LessonPlayerViewModel {
             toast: toast.word,
             toastMeaning: String(localized: "means “cheers” in \(toast.language)", bundle: .module),
             completion: String(localized: "Lesson complete +\(lesson.summary.xp) XP", bundle: .module),
+            xp: lesson.summary.xp,
+            order: lesson.summary.order,
+            total: course.lessons.count,
+            moduleProgress: String(localized: "\(lesson.summary.order) of \(course.lessons.count) lessons", bundle: .module),
             points: points,
             nextEyebrow: next == nil ? String(localized: "Module complete", bundle: .module) : String(localized: "Next lesson", bundle: .module),
             nextTitle: next?.title ?? course.title
@@ -150,13 +159,39 @@ extension LessonPlayerViewModel {
                            isEnabled: draft.isChecked && draft.links.count == pairs.count)
         default:
             guard draft.isChecked, let answer = LessonGrader.answer(step, draft) else {
+                if Self.answersOnTap(step) { return .hidden }
                 return .button(title: String(localized: "Check", bundle: .module), isEnabled: LessonGrader.canCheck(step, draft))
             }
             let isCorrect = LessonGrader.isCorrect(step, answer)
             return .feedback(FeedbackUIModel(
                 isCorrect: isCorrect,
-                title: isCorrect ? String(localized: "Correct", bundle: .module) : String(localized: "Not quite", bundle: .module),
-                text: LessonGrader.explanation(step, answer)))
+                title: isCorrect ? correctTitle(index) : String(localized: "Not quite", bundle: .module),
+                text: LessonGrader.brief(step, answer)))
         }
+    }
+
+    /// A right answer's title: the run of right answers once there are two in a row, otherwise one of a few words in
+    /// turn, so the praise does not repeat itself.
+    private func correctTitle(_ index: Int) -> String {
+        let streak = rightAnswersInARow(through: index)
+        if streak >= 2 { return String(localized: "\(streak) in a row", bundle: .module) }
+        let titles = [String(localized: "Correct", bundle: .module),
+                      String(localized: "Exactly", bundle: .module),
+                      String(localized: "Nicely done", bundle: .module)]
+        return titles[index % titles.count]
+    }
+
+    /// How many questions in a row, ending at `index`, were checked and right. Concepts and tips do not break the run.
+    private func rightAnswersInARow(through index: Int) -> Int {
+        var count = 0
+        for position in stride(from: index, through: 0, by: -1) {
+            let step = lesson.steps[position]
+            guard step.isQuestion else { continue }
+            let draft = draft(position)
+            guard draft.isChecked, let answer = LessonGrader.answer(step, draft), LessonGrader.isCorrect(step, answer)
+            else { break }
+            count += 1
+        }
+        return count
     }
 }

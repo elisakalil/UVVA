@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Light and neutral",
-      "body": "Trebbiano, called Ugni Blanc in France, gives light, crisp whites with lemon, green apple, almond and herbs. It has high acidity and moderate alcohol, and is fairly neutral in aroma. It's one of the most planted white grapes in the world, mostly for brandy and simple wines.",
-      "highlight": "Lemon, almond, high acidity"
-    },
-    {
-      "type": "concept",
-      "title": "Why so widespread",
-      "body": "Trebbiano is vigorous, productive and resistant to disease, and keeps high acidity even when yields are high. That makes it ideal for distillation, where neutral, acidic, low-alcohol wine is needed. Its many clones and relatives, like Trebbiano Toscano and Trebbiano Romagnolo, share the family name.",
-      "highlight": "Productive and keeps acidity"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Trebbiano valued for brandy?",
+      "prompt": "Cognac starts life as a thin, sour white wine. Which grape makes it?",
       "options": [
-        "It gives neutral, acidic, low-alcohol wine",
-        "It's very aromatic",
-        "It's very sweet",
-        "It's red"
+        "Ugni Blanc, or Trebbiano",
+        "Chardonnay",
+        "Riesling",
+        "Muscat"
       ],
       "answer": 0,
-      "explanation": "Distillers want neutral, acidic base wine."
+      "explanation": "In France, Trebbiano is called Ugni Blanc."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "As a still wine, Trebbiano is pale, light, crisp and neutral, with lemon and almond. It's often blended to add freshness. Trebbiano d'Abruzzo, a distinct variety, can be more serious, especially from top producers like Valentini.",
-      "highlight": "Pale, crisp, neutral"
+      "title": "Light and neutral",
+      "body": "Trebbiano, called Ugni Blanc in France, gives light, crisp whites with lemon, green apple, almond and herbs. Acidity is high, alcohol moderate and the aroma fairly neutral. It's one of the world's most planted white grapes, mostly for brandy and simple wines.",
+      "highlight": "Lemon, almond, high acidity"
     },
     {
       "type": "trueFalse",
       "prompt": "Trebbiano is a low-yielding, delicate grape.",
       "answer": false,
-      "explanation": "Not true. It's vigorous and productive."
+      "explanation": "It's vigorous and productive."
+    },
+    {
+      "type": "concept",
+      "title": "Why so widespread",
+      "body": "Trebbiano is vigorous, productive and disease-resistant, and keeps high acidity even at high yields. That's ideal for distilling, which needs neutral, acidic, low-alcohol wine. Trebbiano d'Abruzzo, a separate variety, can be serious, as Valentini's wines show.",
+      "highlight": "Productive and keeps acidity"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which traits make Trebbiano good for brandy?",
+      "options": [
+        "Neutral aroma",
+        "High acidity",
+        "Low-alcohol base wine",
+        "Intense floral aroma"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Distillers want a neutral base."
     },
     {
       "type": "summary",

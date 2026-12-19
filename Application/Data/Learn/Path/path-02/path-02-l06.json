@@ -34,45 +34,45 @@
           "right": "Still, pale and dry"
         }
       ],
-      "explanation": "Family first, then style. Port and Fino are both fortified, but the spirit goes in at different moments."
+      "explanation": "Port and Fino are both fortified, but the spirit goes in at different moments."
     },
     {
       "type": "multipleChoice",
-      "prompt": "What decides whether a black grape gives a white, rosé or red wine?",
+      "prompt": "One black grape, three wines: white, rosé and red. What decides which one you get?",
       "options": [
-        "The pulp colour",
+        "The colour of the flesh",
         "How long the juice touches the skins",
         "The yeast used",
         "The barrel"
       ],
       "answer": 1,
-      "explanation": "No skin contact gives white juice, a few hours gives rosé, and days or weeks give red."
+      "explanation": "No skin contact gives white, a few hours gives rosé, and days or weeks give red."
     },
     {
       "type": "trueFalse",
-      "prompt": "A dry wine can smell sweet.",
+      "prompt": "A wine that smells of honey can still be dry.",
       "answer": true,
-      "explanation": "Yes. Aromas of ripe fruit or honey can suggest sweetness, but dry is about sugar on the palate, not the nose."
+      "explanation": "Honey and ripe fruit are aromas. Dry is about sugar on the tongue, not the nose."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are typical of a full-bodied red?",
+      "prompt": "A wine list says: Barossa Shiraz, thick skins, a hot summer. What do you expect?",
       "options": [
-        "Thick-skinned grapes",
-        "A warm climate",
+        "Deep colour",
+        "High tannin",
         "Very low alcohol",
-        "High tannin"
+        "A full body"
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "Thick skins and warmth give colour, tannin and alcohol. Low alcohol points to a lighter wine."
+      "explanation": "Thick skins give colour and tannin, heat gives ripeness and alcohol, and all of it adds body."
     },
     {
       "type": "fillBlank",
-      "prompt": "The rosé method that bleeds juice from a red tank is called ____.",
+      "prompt": "The rosé method that bleeds juice off a red tank is called ____.",
       "options": [
         "saignée",
         "direct press",

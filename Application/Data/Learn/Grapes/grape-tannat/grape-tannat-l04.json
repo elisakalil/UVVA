@@ -9,51 +9,63 @@
   "isReview": false,
   "objectives": [
     "Choose foods that suit Tannat",
-    "Serve Tannat well",
+    "Serve it well",
     "Know its ageing potential"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Fat and protein",
-      "body": "Tannin binds to fat and protein, so Tannat shines with rich meat. In Uruguay, it's the wine of the asado, beef grilled slowly over wood. In Gascony, it goes with duck confit and cassoulet. The fat softens the tannin; the tannin cleans the palate.",
-      "highlight": "Grilled meat and duck"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve Tannat at 16 to 18 degrees. Young, powerful examples benefit from decanting for an hour or two. Good Madiran can age 10 to 20 years, when the tannins soften and earthy, leather notes emerge. Lighter Uruguayan styles are best within a few years.",
-      "highlight": "Decant young; good Madiran ages 10 to 20 years"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish suits a young Tannat best?",
       "options": [
-        "Grilled beef from an asado",
+        "A fatty cut from the churrasco",
         "Raw oysters",
         "Lemon sorbet",
         "Steamed white fish"
       ],
       "answer": 0,
-      "explanation": "Fatty grilled meat softens Tannat's tannin. Delicate fish would taste metallic next to it."
+      "explanation": "Fat softens the tannin; delicate fish would taste metallic."
     },
     {
-      "type": "tip",
-      "body": "Uruguay's sweet fortified Tannat, sometimes called Tannat licoroso, is a good match for dark chocolate."
+      "type": "concept",
+      "title": "Fat and protein",
+      "body": "Tannin binds to fat and protein, so Tannat shines with rich meat: a Uruguayan asado, a costela fogo de chão, duck confit, cassoulet. The fat softens the tannin; the tannin cleans the palate.",
+      "highlight": "Churrasco, costela, duck"
     },
     {
       "type": "trueFalse",
       "prompt": "Tannat is best served very cold, like a white wine.",
       "answer": false,
-      "explanation": "Not true. Cold makes tannin feel harsher. Serve it at 16 to 18 degrees."
+      "explanation": "Cold makes tannin feel harsher; serve it at 16 to 18 °C."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Decant young, powerful Tannat for an hour or two. Good Madiran ages 10 to 20 years, gaining earth and leather. Lighter Uruguayan styles are best within a few years.",
+      "highlight": "Decant young; good Madiran ages long"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Tannat?",
+      "options": [
+        "Costela fogo de chão",
+        "Duck confit",
+        "Dark chocolate with sweet Tannat",
+        "Steamed fish"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Uruguay also makes a sweet fortified Tannat that loves dark chocolate."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Tannat loves fatty, grilled meat and duck",
-        "Serve at 16 to 18 degrees, and decant when young",
-        "Good Madiran ages for 10 to 20 years"
+        "Tannat loves fatty grilled meat and duck",
+        "Serve at 16 to 18 °C, and decant when young",
+        "Good Madiran ages 10 to 20 years"
       ]
     }
   ]

@@ -19,19 +19,19 @@
       "pairs": [
         {
           "left": "Robert Mondavi",
-          "right": "Founded winery in 1966"
+          "right": "Founded his winery in 1966"
         },
         {
           "left": "Steven Spurrier",
-          "right": "Organised 1976 tasting"
+          "right": "Organised the 1976 tasting"
         },
         {
           "left": "Chateau Montelena",
-          "right": "Won 1976 whites"
+          "right": "Won the 1976 whites"
         },
         {
           "left": "Stag's Leap",
-          "right": "Won 1976 reds"
+          "right": "Won the 1976 reds"
         }
       ],
       "explanation": "Napa's history is full of famous names."
@@ -40,7 +40,7 @@
       "type": "multipleChoice",
       "prompt": "What cools Napa Valley?",
       "options": [
-        "Fog and cool air from San Pablo Bay",
+        "Fog and cool air from the bay",
         "Snow",
         "Monsoon rain",
         "The Atlantic"
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Napa Valley was California's first AVA, in 1981.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "It now contains 16 smaller AVAs."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "A Napa label naming an AVA must use at least ____% grapes from it.",
+      "prompt": "Under US rules, a label naming a vintage needs at least ____% of grapes from that year.",
       "options": [
-        "85",
+        "95",
         "50",
-        "100",
-        "75"
+        "75",
+        "85"
       ],
-      "answer": "85",
-      "explanation": "85%."
+      "answer": "95",
+      "explanation": "95%."
     },
     {
       "type": "summary",
@@ -89,7 +89,7 @@
         "Napa is small, foggy in the south and hot in the north",
         "Cabernet Sauvignon is its star",
         "The 1976 Judgment of Paris made it famous",
-        "Its 16 AVAs range from valley floor to mountain"
+        "Its AVAs range from valley floor to mountain"
       ]
     }
   ]

@@ -10,20 +10,20 @@
   "objectives": [
     "Describe Central Otago Pinot Noir",
     "Explain why it suits the region",
-    "Name its other grapes"
+    "Name its sub-regions"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pinot Noir",
-      "body": "Pinot Noir covers about 80% of Central Otago's vineyards. Its style is vivid: deep for Pinot, with dark cherry, plum, raspberry, thyme and spice, fresh acidity and silky tannins. Intense sunshine and UV light give colour and ripe fruit; cold nights keep acidity. Sub-regions differ: Bannockburn is warm and rich, Gibbston cooler and more delicate.",
-      "highlight": "About 80% Pinot Noir"
+      "type": "trueFalse",
+      "prompt": "Central Otago Pinot Noir is unusually deep in colour for a Pinot.",
+      "answer": true,
+      "explanation": "Intense sun and UV light thicken the skins."
     },
     {
       "type": "concept",
-      "title": "Others",
-      "body": "Pinot Gris, Riesling and Chardonnay are the main whites, with high acidity and purity. Some producers make traditional method sparkling wine from Pinot Noir and Chardonnay. Wild thyme, which grows on the hillsides, is often noted in the wines' aromas.",
-      "highlight": "Pinot Gris, Riesling, Chardonnay"
+      "title": "Pinot Noir",
+      "body": "Pinot Noir covers about 80% of the vines. It's vivid: dark cherry, plum, raspberry and thyme, with fresh acidity and silky tannins. Wild thyme even grows on the hills around the vineyards.",
+      "highlight": "About 80% Pinot Noir"
     },
     {
       "type": "matchPairs",
@@ -39,30 +39,32 @@
         },
         {
           "left": "Wanaka",
-          "right": "Lakeside, Rippon"
+          "right": "Lakeside pioneer Rippon"
         },
         {
           "left": "Cromwell Basin",
           "right": "Largest area"
         }
       ],
-      "explanation": "Each Central Otago sub-region has its style."
+      "explanation": "Each sub-region has its style."
     },
     {
-      "type": "tip",
-      "body": "Wild thyme grows across Central Otago's hills, and many tasters find a herbal, thyme note in its Pinot Noir."
+      "type": "concept",
+      "title": "Whites and sparkling",
+      "body": "Pinot Gris, Riesling and Chardonnay are the main whites, pure and high in acidity. Some producers make traditional-method sparkling wine from Pinot Noir and Chardonnay.",
+      "highlight": "Pinot Gris, Riesling, Chardonnay"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why is Central Otago Pinot Noir so deeply coloured for Pinot?",
+      "prompt": "Which grape covers most of Central Otago?",
       "options": [
-        "Intense sun and UV light",
-        "Added colour",
-        "Blending with Syrah",
-        "Long oak ageing only"
+        "Pinot Noir",
+        "Sauvignon Blanc",
+        "Merlot",
+        "Shiraz"
       ],
       "answer": 0,
-      "explanation": "Strong light thickens skins and deepens colour."
+      "explanation": "About 80% of vineyards."
     },
     {
       "type": "summary",

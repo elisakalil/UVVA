@@ -14,32 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show DOQ Priorat or DOCa Priorat. Since 2009, Priorat has a place-based classification: Vi de Vila, village wine, from one of 12 villages, like Gratallops or Porrera; Vinya Classificada, classified vineyard; and Gran Vinya Classificada, the top level. It was among the first in Spain to classify by place.",
-      "highlight": "Vi de Vila to Gran Vinya Classificada"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Priorat's power suits rich, savoury food: grilled lamb, wild boar, beef stews, Catalan dishes like duck with pears, and aged cheese. Serve at 16 to 18 degrees, decanted. Good Priorat ages 10 to 20 years, softening its alcohol and tannin into dried fruit and earth.",
-      "highlight": "Lamb, boar, duck with pears"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Vi de Vila in Priorat?",
+      "prompt": "A powerful, 15% Priorat. Which dish can stand up to it?",
       "options": [
-        "A village wine from one of 12 villages",
-        "A sweet wine",
-        "A white wine",
-        "A sparkling wine"
+        "Grilled lamb",
+        "Raw oysters",
+        "Green salad",
+        "Lemon sorbet"
       ],
       "answer": 0,
-      "explanation": "Part of Priorat's place-based classification."
+      "explanation": "Its power needs rich, savoury food."
     },
     {
-      "type": "tip",
-      "body": "Decant young Priorat for an hour or two. Its high alcohol and concentration open up with air."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Since 2009, Priorat classifies by place: Vi de Vila, a village wine; Vinya Classificada, a classified vineyard; and Gran Vinya Classificada, the top. Gratallops and Porrera are famous villages.",
+      "highlight": "Village, vineyard, great vineyard"
     },
     {
       "type": "selectMultiple",
@@ -56,6 +46,18 @@
         2
       ],
       "explanation": "Gran Reserva Especial isn't a Priorat term."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Priorat suits grilled lamb, wild boar, beef stews, duck with pears and aged cheese. Serve at 16 to 18 °C, decanted for an hour or two. Good Priorat ages 10 to 20 years.",
+      "highlight": "Lamb, boar, duck with pears"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Young Priorat benefits from decanting.",
+      "answer": true,
+      "explanation": "Its power and alcohol open up with air."
     },
     {
       "type": "summary",

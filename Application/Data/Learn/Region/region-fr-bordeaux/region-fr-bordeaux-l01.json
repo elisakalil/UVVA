@@ -14,42 +14,42 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Bordeaux, one year is superb and the next is only fair. What's usually to blame?",
+      "options": [
+        "Rain at key moments, from the Atlantic",
+        "Lack of sun all year",
+        "Volcanic ash",
+        "Snow in summer"
+      ],
+      "answer": 0,
+      "explanation": "Bordeaux's climate is maritime: rain at flowering or harvest can change a whole vintage."
+    },
+    {
       "type": "concept",
-      "title": "Two rivers and an estuary",
-      "body": "Bordeaux lies in south-west France, around the Garonne and Dordogne rivers, which meet to form the Gironde estuary before reaching the Atlantic. It has about 110,000 hectares of vines, one of the largest fine wine regions in the world. Soils vary: gravel on the Left Bank, clay and limestone on the Right.",
+      "title": "Rivers and ocean",
+      "body": "Bordeaux lies in south-west France, where the Garonne and Dordogne rivers meet to form the Gironde estuary, near the Atlantic. The ocean keeps it mild but wet, so vintages vary. Blending several grapes spreads the risk.",
       "highlight": "Garonne, Dordogne, Gironde"
     },
     {
-      "type": "concept",
-      "title": "Maritime and variable",
-      "body": "The climate is maritime: mild winters, warm summers and rain throughout the year. The Atlantic and the Gulf Stream moderate temperatures; the Landes pine forest shelters vineyards from ocean winds. Rain at flowering or harvest can hurt a vintage, which is why vintage quality varies so much, and why blending several grapes spreads the risk.",
-      "highlight": "Maritime, so vintages vary"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why do Bordeaux vintages vary so much?",
-      "options": [
-        "Its maritime climate brings rain at key moments",
-        "It never rains",
-        "It's at very high altitude",
-        "It's irrigated"
-      ],
-      "answer": 0,
-      "explanation": "Rain at flowering or harvest can change a year's quality."
+      "type": "trueFalse",
+      "prompt": "Bordeaux is one of the largest fine wine regions in the world.",
+      "answer": true,
+      "explanation": "It has about 110,000 hectares of vines, far more than Burgundy."
     },
     {
       "type": "concept",
       "title": "A trading port",
-      "body": "Bordeaux's wealth came from trade. From 1152 to 1453, when Aquitaine belonged to the English crown, its light red wine, called claret, flowed to England. Later, Dutch merchants drained the Médoc's marshes in the 17th century, creating the great Left Bank estates. Négociants still sell most of Bordeaux's wine through the Place de Bordeaux.",
+      "body": "Bordeaux grew rich on trade. For three centuries it belonged to the English crown, and its light red, claret, sailed to England. Later, Dutch merchants drained the Médoc's marshes, creating great estates.",
       "highlight": "Claret, the English and the Dutch"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which shaped Bordeaux's history?",
+      "prompt": "What shaped Bordeaux's history?",
       "options": [
-        "English rule from 1152 to 1453",
+        "English rule",
         "Dutch drainage of the Médoc",
-        "The négociant trade",
+        "Merchants and trade",
         "Volcanic eruptions"
       ],
       "answers": [
@@ -63,7 +63,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Bordeaux sits on the Garonne, Dordogne and Gironde",
+        "Bordeaux sits on the Garonne, the Dordogne and the Gironde",
         "Its maritime climate makes vintages vary",
         "Trade with England and the Dutch shaped its history"
       ]

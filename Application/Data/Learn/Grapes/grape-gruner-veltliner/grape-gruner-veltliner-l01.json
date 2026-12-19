@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "An Austrian white smells of green apple and citrus with a twist of white pepper. Which grape?",
+      "options": [
+        "Grüner Veltliner",
+        "Riesling",
+        "Muscat",
+        "Chenin Blanc"
+      ],
+      "answer": 0,
+      "explanation": "White pepper is Grüner's calling card."
+    },
+    {
       "type": "concept",
       "title": "Fresh and peppery",
-      "body": "Grüner Veltliner, often just Grüner, gives whites with lemon, lime, green apple, pear, green bean, lentil and its signature white pepper. Acidity is medium to high. It ranges from light, crisp everyday wines to powerful, rich ones. It's Austria's most planted grape, about a third of its vineyards.",
+      "body": "Grüner Veltliner, often just Grüner, gives whites with lemon, lime, green apple, pear, green bean and its signature white pepper. Acidity is medium to high. It goes from light everyday wines to powerful ones, and covers about a third of Austria's vineyards.",
       "highlight": "Citrus, green apple, white pepper"
     },
     {
-      "type": "concept",
-      "title": "Origins",
-      "body": "Grüner Veltliner is native to Austria. DNA shows its parents are Traminer and an old grape found in St. Georgen, near Lake Neusiedl, called St. Georgener-Rebe. Despite its name, it isn't related to Roter Veltliner. It's vigorous and productive, so yield control decides quality.",
-      "highlight": "Parents: Traminer and St. Georgener-Rebe"
+      "type": "trueFalse",
+      "prompt": "Grüner Veltliner is closely related to Roter Veltliner.",
+      "answer": false,
+      "explanation": "Despite the name, they're not closely related."
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is Grüner Veltliner's signature aroma?",
+      "type": "concept",
+      "title": "Austrian roots",
+      "body": "Grüner is native to Austria; its parents are Traminer and an old local grape, St. Georgener-Rebe. It's vigorous and productive, so controlling yield decides quality. Next to Sauvignon Blanc it's less pungent and more peppery.",
+      "highlight": "Native, vigorous, peppery"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Grüner?",
       "options": [
         "White pepper",
-        "Lychee",
-        "Blackcurrant",
-        "Petrol"
+        "Green apple",
+        "Citrus",
+        "Lychee"
       ],
-      "answer": 0,
-      "explanation": "A white pepper note sets it apart."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon, sometimes green-tinged colour, citrus and green apple with white pepper and vegetal notes like green bean, and a crisp, fresh palate. Richer versions add stone fruit, spice and a creamy texture. Compared with Sauvignon Blanc, it's less pungent and more peppery.",
-      "highlight": "Peppery and fresh"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Grüner Veltliner is Austria's most planted grape.",
-      "answer": true,
-      "explanation": "Yes, about a third of its vineyards."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lychee belongs to Gewürztraminer."
     },
     {
       "type": "summary",
@@ -55,7 +65,7 @@
       "points": [
         "Grüner gives citrus, green apple and white pepper",
         "It's Austria's native and most planted grape",
-        "Its parents are Traminer and St. Georgener-Rebe"
+        "Yield control decides its quality"
       ]
     }
   ]

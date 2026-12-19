@@ -8,22 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Riesling's acidity and range of sweetness",
-    "Describe Pinot Grigio and Pinot Gris",
-    "Explain how Riesling changes with age"
+    "Explain why Riesling ages so well",
+    "Describe Riesling's range of sweetness",
+    "Tell Pinot Grigio from Pinot Gris"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Riesling, the high-acid white",
-      "body": "Riesling comes from Germany and has very high acidity, flowery aromas and flavours from lime to peach. It is almost never oaked. It can be bone dry, as in much of Alsace and Austria, or lusciously sweet, as in German late-harvest wines. That acidity keeps even sweet Rieslings fresh.",
-      "highlight": "Riesling: high acidity, dry to sweet"
+      "type": "multipleChoice",
+      "prompt": "A white from the 1990s is opened and still tastes fresh and lively. Which grape is the best bet?",
+      "options": [
+        "Pinot Grigio",
+        "Riesling",
+        "A light rosé grape",
+        "Gamay"
+      ],
+      "answer": 1,
+      "explanation": "Riesling's very high acidity protects it, so good ones keep improving for 20 years or more."
     },
     {
       "type": "concept",
-      "title": "Why Riesling ages so well",
-      "body": "High acidity protects a wine as it ages. Good Riesling can develop for 20 years or more, gaining notes of honey, toast and a smell often called petrol. That petrol note comes from a compound called TDN, which forms more in grapes exposed to strong sun. Many lovers of Riesling look for it.",
-      "highlight": "Petrol in Riesling comes from TDN"
+      "title": "Riesling",
+      "body": "Riesling has very high acidity, flowery aromas and flavours from lime to peach. It can be bone dry or lusciously sweet, and that acidity keeps both fresh. With age it gains honey, toast and a smell like petrol that fans love.",
+      "highlight": "High acidity, dry to sweet"
     },
     {
       "type": "fillBlank",
@@ -35,33 +41,27 @@
         "sugar"
       ],
       "answer": "acidity",
-      "explanation": "Acidity acts as a preservative. Riesling has very little tannin and often modest alcohol, so acidity does the work."
+      "explanation": "Acidity works as a preservative. Riesling has very little tannin and often modest alcohol."
     },
     {
       "type": "concept",
       "title": "One grape, two names",
-      "body": "Pinot Grigio and Pinot Gris are the same grape, with a greyish-pink skin. The Italian name usually signals a light, crisp, neutral wine picked early, as in north-east Italy. The French name, from Alsace, usually means a riper, rounder wine with notes of pear, spice and honey. Producers elsewhere borrow the name to signal the style.",
-      "highlight": "Grigio: light and crisp. Gris: rich and round."
+      "body": "Pinot Grigio and Pinot Gris are the same grape. The Italian name usually means light, crisp and neutral. The French name, from Alsace, usually means riper and rounder, with pear, spice and honey.",
+      "highlight": "Grigio: light. Gris: round."
     },
     {
-      "type": "multipleChoice",
-      "prompt": "A label says Pinot Gris and the wine comes from Alsace. Which style is most likely?",
-      "options": [
-        "Light, neutral and very crisp",
-        "Rich and round, with ripe pear and spice",
-        "Sparkling",
-        "Tannic and dark"
-      ],
-      "answer": 1,
-      "explanation": "Pinot Gris from Alsace is usually riper and fuller. The Italian name, Pinot Grigio, is the one linked to the light, crisp style."
+      "type": "trueFalse",
+      "prompt": "A Pinot Gris from Alsace and a Pinot Grigio from Italy are made from different grapes.",
+      "answer": false,
+      "explanation": "They are the same grape. The name hints at the style: Grigio light and crisp, Gris riper and rounder."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Riesling has high acidity and ranges from bone dry to sweet",
-        "Pinot Grigio and Pinot Gris are one grape, named by style",
-        "Good Riesling ages for decades, developing honey and petrol notes"
+        "Riesling has high acidity and goes from bone dry to sweet",
+        "Good Riesling ages for decades, gaining honey and a smell like petrol",
+        "Pinot Grigio and Pinot Gris are one grape, named by style"
       ]
     }
   ]

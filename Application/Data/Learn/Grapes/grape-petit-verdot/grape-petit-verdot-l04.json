@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rich food",
-      "body": "Petit Verdot's firm tannin and acidity suit rich, savoury food: lamb with herbs, venison, braised beef, hard aged cheeses. Its floral, spicy notes go well with rosemary, sage and black pepper. Avoid delicate fish and very spicy dishes, which clash with its tannin.",
-      "highlight": "Lamb, game, herbs"
+      "type": "multipleChoice",
+      "prompt": "You're serving lamb roasted with rosemary. Why is Petit Verdot a good match?",
+      "options": [
+        "Its tannin meets the meat and its spice meets the herbs",
+        "It's sweet",
+        "It's very light",
+        "It has no tannin"
+      ],
+      "answer": 0,
+      "explanation": "Firm tannin needs protein, and its floral spice likes herbs."
     },
     {
       "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees, ideally decanted. Young varietal Petit Verdot can be austere; three to five years in bottle softens it. Good examples age 10 to 15 years. In blends, it helps Bordeaux age longer by adding acidity and tannin.",
-      "highlight": "Decant; three to five years to soften"
+      "title": "Rich food",
+      "body": "Petit Verdot suits rich, savoury food: lamb with herbs, game, braised beef, a rabada, aged hard cheese. Delicate fish and very spicy dishes clash with its tannin.",
+      "highlight": "Lamb, game, braises"
     },
     {
       "type": "fillBlank",
@@ -39,22 +45,22 @@
     },
     {
       "type": "concept",
-      "title": "Spotting quality",
-      "body": "Good Petit Verdot balances its tannin and acidity with ripe fruit; underripe examples taste green and harsh. Look for producers in warm regions or top Bordeaux estates. As a varietal, it's still niche, so it often offers value for its intensity.",
-      "highlight": "Balance of ripeness and structure"
+      "title": "Service and age",
+      "body": "Serve at 16 to 18 °C, ideally decanted. Young Petit Verdot often needs three to five years in bottle to soften; good examples age 10 to 15 years.",
+      "highlight": "Decant; give it a few years"
     },
     {
       "type": "trueFalse",
-      "prompt": "Young varietal Petit Verdot can taste austere and benefits from time.",
+      "prompt": "Underripe Petit Verdot tastes green and harsh.",
       "answer": true,
-      "explanation": "Yes. Its tannin and acidity soften with a few years in bottle or with decanting."
+      "explanation": "Good ones balance tannin and acidity with ripe fruit."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Petit Verdot suits lamb, game and herb-crusted meat",
-        "Serve at 16 to 18 degrees and decant",
+        "Petit Verdot suits lamb, game and slow-cooked meat",
+        "Serve at 16 to 18 °C and decant",
         "It softens with age; the best last 10 to 15 years"
       ]
     }

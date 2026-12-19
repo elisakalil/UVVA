@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Dark and juicy",
-      "body": "Nero d'Avola means the black of Avola, a town in south-east Sicily. It gives deeply coloured wines with black cherry, plum, mulberry and sometimes chocolate and liquorice. Tannins are moderate and soft; acidity is surprisingly fresh for a hot-climate grape. It's Sicily's most planted red.",
-      "highlight": "Black cherry, plum, fresh acidity"
-    },
-    {
-      "type": "concept",
-      "title": "Why it stays fresh",
-      "body": "Nero d'Avola keeps good natural acidity even in Sicily's heat, partly because of its genetics and partly because the best vineyards benefit from sea breezes and altitude. It's also called Calabrese, a name that may mean it came from Calabria, or from an old Sicilian dialect word. It was once shipped north to deepen paler wines.",
-      "highlight": "Fresh acidity in hot Sicily"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does Nero d'Avola mean?",
+      "prompt": "A Sicilian red is dark and ripe, yet juicy and fresh, with soft tannin. Which grape?",
       "options": [
-        "The black of Avola",
-        "The night grape",
-        "Old vine",
-        "Sicilian gold"
+        "Nero d'Avola",
+        "Nebbiolo",
+        "Pinot Noir",
+        "Tannat"
       ],
       "answer": 0,
-      "explanation": "Avola is a town in south-east Sicily, the grape's historic home."
+      "explanation": "Ripe fruit with fresh acidity in a hot place is Nero d'Avola's signature."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "In the glass, look for deep ruby-purple colour, ripe dark fruit, and a juicy, fresh palate with soft tannins. Unoaked versions are fruity and bright; oaked ones show vanilla and spice. The juiciness and freshness, despite the ripe fruit, are the clue.",
-      "highlight": "Ripe fruit, juicy freshness"
+      "title": "Dark and juicy",
+      "body": "Nero d'Avola means the black of Avola, a town in south-east Sicily. It gives deep-coloured wines with black cherry, plum, mulberry and sometimes chocolate. Tannins are soft, acidity surprisingly fresh for a hot climate. It's Sicily's most planted red.",
+      "highlight": "Black cherry, plum, fresh acidity"
     },
     {
       "type": "trueFalse",
       "prompt": "Nero d'Avola was once shipped north to add colour to paler wines.",
       "answer": true,
-      "explanation": "Yes. Its deep colour made it a popular blending wine before it became known in its own right."
+      "explanation": "Its deep colour made it a blending wine before it became known on its own."
+    },
+    {
+      "type": "concept",
+      "title": "Why it stays fresh",
+      "body": "Nero d'Avola keeps good acidity in Sicily's heat, thanks to its genetics and to sea breezes and altitude in the best vineyards. It's also called Calabrese. Unoaked, it's fruity and bright; oaked, it shows vanilla and spice.",
+      "highlight": "Fresh acidity in hot Sicily"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Nero d'Avola?",
+      "options": [
+        "Deep ruby-purple colour",
+        "Ripe dark fruit",
+        "Juicy, fresh palate",
+        "Pale colour, very firm tannin"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its tannins are soft and its colour deep."
     },
     {
       "type": "summary",
@@ -55,7 +65,7 @@
       "points": [
         "Nero d'Avola gives dark, ripe fruit with fresh acidity",
         "Its name means the black of Avola; it's also called Calabrese",
-        "It's Sicily's most planted red grape"
+        "It's Sicily's most planted red"
       ]
     }
   ]

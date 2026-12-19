@@ -14,50 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Blaufränkisch is often compared to two grapes: one for its transparency, one for its spice. Which?",
+      "options": [
+        "Pinot Noir and Syrah",
+        "Merlot and Malbec",
+        "Chardonnay and Riesling",
+        "Gamay and Grenache"
+      ],
+      "answer": 0,
+      "explanation": "Light on its feet like Pinot, peppery like Syrah."
+    },
+    {
       "type": "concept",
       "title": "Spicy and fresh",
-      "body": "Blaufränkisch, called Kékfrankos in Hungary and Lemberger in Germany, gives dark, spicy reds with black cherry, blackberry, black pepper and a mineral edge. Its acidity is high, its tannin firm but fine. It's often compared to Pinot Noir for transparency and to Syrah for spice. It ripens late and needs warm sites.",
+      "body": "Blaufränkisch gives dark, spicy reds with black cherry, black pepper and a mineral edge, high acidity and fine tannin. It ripens late and needs warm sites. Hungary calls it Kékfrankos.",
       "highlight": "Black cherry, pepper, fresh acidity"
     },
     {
-      "type": "concept",
-      "title": "Areas and soils",
-      "body": "Mittelburgenland, called Blaufränkischland, around Deutschkreutz and Horitschon, has heavy clay, giving full, dark wines. Leithaberg, on limestone and schist, gives fresh, mineral, elegant wines. Eisenberg, in the south, on iron-rich schist, gives spicy, firm wines. Each has a DAC for Blaufränkisch.",
-      "highlight": "Mittelburgenland, Leithaberg, Eisenberg"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is Blaufränkisch called in Germany?",
-      "options": [
-        "Lemberger",
-        "Spätburgunder",
-        "Dornfelder",
-        "Trollinger"
+      "type": "matchPairs",
+      "prompt": "Match each area to its Blaufränkisch.",
+      "pairs": [
+        {
+          "left": "Mittelburgenland",
+          "right": "Full, dark, on clay"
+        },
+        {
+          "left": "Leithaberg",
+          "right": "Mineral, on limestone"
+        },
+        {
+          "left": "Eisenberg",
+          "right": "Spicy, iron-rich schist"
+        },
+        {
+          "left": "Hungary",
+          "right": "Calls it Kékfrankos"
+        }
       ],
-      "answer": 0,
-      "explanation": "Lemberger in Württemberg; Kékfrankos in Hungary."
+      "explanation": "Soil changes the wine."
     },
     {
       "type": "concept",
       "title": "DACs",
-      "body": "Austria's DAC system links regions to typical grapes. Mittelburgenland DAC, created in 2005, was Burgenland's first, for Blaufränkisch. Leithaberg DAC allows Blaufränkisch for reds and Pinot Blanc, Chardonnay, Grüner Veltliner and Neuburger for whites. Eisenberg DAC is Blaufränkisch. Reserve marks riper, longer-aged wines.",
-      "highlight": "Mittelburgenland DAC, 2005"
+      "body": "DAC is Austria's system that ties a region to its typical grape. Mittelburgenland, Leithaberg and Eisenberg are DACs for Blaufränkisch. Reserve marks riper, longer-aged wines.",
+      "highlight": "Region tied to grape"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which are Blaufränkisch DACs?",
-      "options": [
-        "Mittelburgenland",
-        "Leithaberg",
-        "Eisenberg",
-        "Wachau"
-      ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Wachau is for Grüner Veltliner and Riesling."
+      "type": "trueFalse",
+      "prompt": "In Germany, Blaufränkisch is called Lemberger.",
+      "answer": true,
+      "explanation": "Mostly in Württemberg."
     },
     {
       "type": "summary",

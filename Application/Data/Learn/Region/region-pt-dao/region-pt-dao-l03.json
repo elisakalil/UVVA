@@ -14,42 +14,42 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A Dão native",
-      "body": "Encruzado is a white grape native to the Dão, and grown almost nowhere else. It gives medium to full-bodied whites with citrus, white peach, pear, flowers and a mineral, sometimes smoky edge, with fresh acidity. It's often compared with white Burgundy for its texture and complexity.",
-      "highlight": "Compared with white Burgundy"
-    },
-    {
-      "type": "concept",
-      "title": "Making and ageing",
-      "body": "Encruzado takes well to barrel fermentation and lees ageing, which add creaminess and nutty notes without masking its fruit. It resists oxidation well. Good Encruzado ages 10 years or more, developing honey, nuts and toast. It's also blended with Malvasia Fina, Bical and Cerceal-Branco in Dão whites.",
-      "highlight": "Barrel fermentation, long ageing"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which white wine style is Encruzado often compared with?",
+      "prompt": "Encruzado is often compared with which famous white?",
       "options": [
         "White Burgundy",
         "Moscato d'Asti",
         "Fino Sherry",
-        "Marlborough Sauvignon Blanc"
+        "Prosecco"
       ],
       "answer": 0,
-      "explanation": "For its texture, complexity and response to oak."
+      "explanation": "For its texture, complexity and the way it takes to oak."
     },
     {
       "type": "concept",
-      "title": "Why it matters",
-      "body": "Encruzado shows that Portugal, known for reds and Port, can make world-class whites. It needs careful handling in the vineyard, as it's prone to some diseases, and yields must be controlled. Producers like Quinta dos Roques and Quinta da Pellada helped establish its reputation.",
-      "highlight": "Proof of Portuguese whites"
+      "title": "A Dão native",
+      "body": "Encruzado grows almost only in the Dão. It gives medium to full-bodied whites with citrus, white peach, pear and a mineral, sometimes smoky edge, with fresh acidity.",
+      "highlight": "Citrus, peach, mineral"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Good Encruzado can age ten years or more.",
+      "answer": true,
+      "explanation": "It develops honey, nuts and toast while keeping its freshness."
+    },
+    {
+      "type": "concept",
+      "title": "Barrel and time",
+      "body": "Encruzado takes well to barrel fermentation and lees ageing, which add creaminess without hiding the fruit. Quinta dos Roques and Quinta da Pellada helped build its reputation.",
+      "highlight": "Barrel fermentation, long life"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which describe Encruzado?",
       "options": [
         "Native to the Dão",
-        "Responds well to oak",
-        "Can age 10 years or more",
+        "Takes well to oak",
+        "Can age ten years",
         "Very sweet"
       ],
       "answers": [
@@ -57,7 +57,7 @@
         1,
         2
       ],
-      "explanation": "Encruzado is usually dry."
+      "explanation": "Encruzado is dry."
     },
     {
       "type": "summary",
@@ -65,7 +65,7 @@
       "points": [
         "Encruzado is the Dão's native white",
         "Barrel fermentation and lees add texture",
-        "It can age 10 years or more"
+        "It can age ten years or more"
       ]
     }
   ]

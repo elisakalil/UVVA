@@ -10,50 +10,62 @@
   "objectives": [
     "Explain what a vin doux naturel is",
     "Name the main Muscat and Grenache styles",
-    "Compare oxidative and fresh styles"
+    "Pair them with food"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Which wine goes with a bar of dark chocolate?",
+      "options": [
+        "Banyuls",
+        "Sauvignon Blanc",
+        "Brut Champagne",
+        "Chablis"
+      ],
+      "answer": 0,
+      "explanation": "Banyuls, a sweet fortified Grenache, has the fruit, sweetness and soft tannin to match chocolate's bitterness."
+    },
+    {
       "type": "concept",
       "title": "Vins doux naturels",
-      "body": "In the south of France, sweet fortified wines are called vins doux naturels. Spirit is added during fermentation, as for Port, keeping natural sugar and reaching 15 to 18% alcohol. They are made from Muscat or Grenache, mostly in the Roussillon and the southern Rhône.",
-      "highlight": "Fortified during fermentation, Muscat or Grenache"
-    },
-    {
-      "type": "concept",
-      "title": "Muscat and Grenache",
-      "body": "Muscat styles, like Muscat de Beaumes-de-Venise and Muscat de Rivesaltes, are bottled young and fresh, with grape, orange blossom and peach aromas. Grenache styles, like Banyuls and Maury, can be fresh and fruity, called rimage, or aged with oxygen, sometimes in glass jars left in the sun, giving rancio notes of nuts and dried fruit.",
-      "highlight": "Muscat fresh; Grenache can be oxidised"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which wine is a sweet fortified Grenache from the Roussillon?",
-      "options": [
-        "Sauternes",
-        "Banyuls",
-        "Muscadet",
-        "Champagne"
-      ],
-      "answer": 1,
-      "explanation": "Banyuls, close to the Spanish border, is a vin doux naturel made mainly from Grenache."
-    },
-    {
-      "type": "tip",
-      "body": "Banyuls and Maury are among the few wines that work with dark chocolate. Their fruit, sweetness and gentle tannin match its bitterness."
+      "body": "In the south of France, sweet fortified wines are called vins doux naturels. Spirit goes in during fermentation, as for Port, keeping the grape's sugar and reaching 15 to 18% alcohol.",
+      "highlight": "Fortified during fermentation"
     },
     {
       "type": "trueFalse",
       "prompt": "Vins doux naturels are fortified after a dry fermentation, like Fino Sherry.",
       "answer": false,
-      "explanation": "Not true. The spirit goes in during fermentation, keeping the natural sweetness, as for Port."
+      "explanation": "The spirit goes in during fermentation, keeping the natural sweetness, as for Port."
+    },
+    {
+      "type": "concept",
+      "title": "Muscat and Grenache",
+      "body": "Muscat versions, like Muscat de Beaumes-de-Venise, are young and fresh, smelling of grape and orange blossom. Grenache versions, like Banyuls and Maury, can be fruity or aged with air, giving notes of nuts and dried fruit.",
+      "highlight": "Muscat fresh; Grenache can be aged"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which of these are vins doux naturels?",
+      "options": [
+        "Banyuls",
+        "Maury",
+        "Muscat de Beaumes-de-Venise",
+        "Fino Sherry"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Fino is a dry Spanish Sherry. The others are French wines fortified during fermentation."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Vins doux naturels are fortified during fermentation",
-        "Muscat styles are fresh; Grenache styles can be oxidative",
-        "Banyuls, Maury and Beaumes-de-Venise are key examples"
+        "Muscat versions are fresh; Grenache versions can be aged with air",
+        "Banyuls and Maury go well with dark chocolate"
       ]
     }
   ]

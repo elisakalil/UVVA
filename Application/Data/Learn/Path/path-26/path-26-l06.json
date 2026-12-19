@@ -8,59 +8,65 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain estufagem and canteiro in detail",
-    "Explain Madeira's age categories",
-    "Explain Tinta Negra and the noble grapes"
+    "Explain why Madeira is heated",
+    "Compare estufagem and canteiro",
+    "Read grapes and age on the label"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Estufagem and canteiro",
-      "body": "Estufagem heats wine in stainless steel tanks to 45 to 50 degrees for at least three months, then rests it; this is used mainly for younger wines. Canteiro ages wine in casks in warm lofts, called armazéns, for years, sometimes decades. Canteiro is slower and gentler, giving finer, more complex wines. The best Madeiras are all canteiro.",
-      "highlight": "Estufagem: fast heat. Canteiro: slow warmth."
-    },
-    {
-      "type": "concept",
-      "title": "Age categories",
-      "body": "Madeira labels show age: 5 years, called Reserve; 10 years, Special Reserve; 15 years, Extra Reserve; and 20, 30, 40 and 50 years. Colheita is a single vintage aged at least five years. Frasqueira, or Vintage, comes from a single noble grape and year, aged at least 20 years in cask.",
-      "highlight": "Frasqueira: at least 20 years"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is required for a Frasqueira Madeira?",
+      "prompt": "Madeira is deliberately heated and exposed to air, yet a bottle can last over a century. How?",
       "options": [
-        "Estufagem heating",
-        "A single noble grape, a single year and 20 years in cask",
-        "A blend of all grapes",
-        "At least 5 years in bottle"
+        "It's frozen",
+        "Heat and oxygen have already done their work, and acidity keeps it fresh",
+        "It's sealed in wax",
+        "It's mostly sugar"
       ],
       "answer": 1,
-      "explanation": "Frasqueira is the top category: one grape, one vintage, 20 years minimum in cask."
+      "explanation": "Madeira is made from what ruins other wines, so there's little left to spoil, and high acidity preserves it."
     },
     {
       "type": "concept",
-      "title": "Grapes",
-      "body": "The noble white grapes, Sercial, Verdelho, Boal and Malvasia, define sweetness when named on the label. Terrantez is a rare fifth. Tinta Negra, a black grape, makes most Madeira; since 2015 its name can appear on labels. Madeira keeps high acidity, with sugar ranging from under 50 g/l in Sercial to over 100 g/l in Malvasia.",
-      "highlight": "Acidity in every style"
+      "title": "Heat",
+      "body": "Long sea voyages through the tropics once heated Madeira, and it improved. Today, estufagem heats young wine in tanks for months, while canteiro ages the best in casks in warm lofts for years, slower and finer.",
+      "highlight": "Estufagem: fast. Canteiro: slow and fine."
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "In Madeira, slow ageing in casks in warm lofts is called ____.",
+      "options": [
+        "canteiro",
+        "estufagem",
+        "solera",
+        "colheita"
+      ],
+      "answer": "canteiro",
+      "explanation": "Canteiro gives the finest Madeiras."
+    },
+    {
+      "type": "concept",
+      "title": "Grapes and age",
+      "body": "Four noble grapes signal sweetness, from driest to sweetest: Sercial, Verdelho, Boal and Malvasia. Labels also show age: 5, 10, 15 years and more. Frasqueira, the top, comes from one grape and one year, aged 20 years or more.",
+      "highlight": "Sercial dry, Malvasia sweet"
     },
     {
       "type": "ordering",
-      "prompt": "Order these Madeira age categories from youngest to oldest.",
+      "prompt": "Order these Madeira grapes from driest to sweetest.",
       "items": [
-        "Reserve, 5 years",
-        "Special Reserve, 10 years",
-        "Extra Reserve, 15 years",
-        "Frasqueira, 20 years or more"
+        "Sercial",
+        "Verdelho",
+        "Boal",
+        "Malvasia"
       ],
-      "explanation": "Each step requires longer ageing; Frasqueira also requires a single grape and year."
+      "explanation": "Every style keeps high acidity, even the sweetest Malvasia."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
+        "Heat and oxygen shape Madeira; acidity keeps it alive for decades",
         "Estufagem heats quickly; canteiro ages slowly in warm lofts",
-        "Labels show age from 5 years to Frasqueira at 20 or more",
-        "Noble grapes define sweetness; Tinta Negra makes most Madeira"
+        "Sercial, Verdelho, Boal and Malvasia go from dry to sweet"
       ]
     }
   ]

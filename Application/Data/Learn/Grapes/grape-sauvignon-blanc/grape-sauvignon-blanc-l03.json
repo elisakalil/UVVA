@@ -14,20 +14,26 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "The fumé in Pouilly-Fumé means smoky. What does it refer to?",
+      "options": [
+        "A smoky, gunflint character",
+        "Smoked grapes",
+        "A red wine",
+        "Wood smoke in the cellar"
+      ],
+      "answer": 0,
+      "explanation": "Flint soils are linked to that smoky note."
+    },
+    {
       "type": "concept",
       "title": "Sancerre",
-      "body": "Sancerre, on the left bank of the upper Loire, makes 100% Sauvignon Blanc whites from hillside vineyards. Its style is crisp and restrained, with citrus, gooseberry, white flowers and a mineral, flinty edge. Sancerre also makes red and rosé from Pinot Noir. Nearby Menetou-Salon, Quincy and Reuilly make similar wines.",
+      "body": "Sancerre, on the upper Loire, makes white wine from 100% Sauvignon Blanc on hillside vineyards: crisp and restrained, with citrus, gooseberry, white flowers and a flinty edge. Pouilly-Fumé sits just across the river. Sancerre also makes red and rosé from Pinot Noir.",
       "highlight": "Restrained, citrus, mineral"
     },
     {
-      "type": "concept",
-      "title": "Soils",
-      "body": "Three soils shape Sancerre: terres blanches, Kimmeridgian clay-limestone, giving full, structured wines; caillottes, stony limestone, giving fresh, aromatic wines; and silex, flint, giving smoky, mineral, long-lived wines. Pouilly-Fumé, across the river, is known for its flint and a smoky, gunflint character, hence fumé, smoky.",
-      "highlight": "Terres blanches, caillottes, silex"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each soil to its Sancerre style.",
+      "prompt": "Sancerre has three main soils. Match each to its style.",
       "pairs": [
         {
           "left": "Terres blanches",
@@ -49,20 +55,16 @@
       "explanation": "Soil shapes each Sancerre."
     },
     {
-      "type": "tip",
-      "body": "Didier Dagueneau, in Pouilly-Fumé, made some of the world's most celebrated Sauvignon Blanc, showing how long it can age from great sites."
+      "type": "concept",
+      "title": "Three soils",
+      "body": "Terres blanches, white clay and limestone, give full, structured wines; caillottes, stony limestone, fresh and aromatic ones; silex, flint, smoky, long-lived ones. Didier Dagueneau, in Pouilly-Fumé, showed how long great Sauvignon can age.",
+      "highlight": "Terres blanches, caillottes, silex"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does fumé in Pouilly-Fumé refer to?",
-      "options": [
-        "A smoky, gunflint character",
-        "Smoked grapes",
-        "A red wine",
-        "Sparkling wine"
-      ],
-      "answer": 0,
-      "explanation": "Fumé means smoky, linked to its flint soils and the grape's bloom."
+      "type": "trueFalse",
+      "prompt": "Pouilly-Fumé sits across the Loire from Sancerre.",
+      "answer": true,
+      "explanation": "It's famous for flint and smoky wines."
     },
     {
       "type": "summary",

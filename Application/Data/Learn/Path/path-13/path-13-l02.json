@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Botrytis cinerea",
-      "body": "Noble rot is the fungus Botrytis cinerea. On ripe, healthy grapes in the right conditions, it pierces the skin, letting water evaporate. Berries shrivel, sugar and acidity concentrate, and new flavours appear: honey, marmalade, apricot and ginger. The same fungus in wet weather becomes grey rot, which ruins the crop.",
-      "highlight": "Botrytis: noble when dry, grey when wet"
+      "type": "trueFalse",
+      "prompt": "A fungus on the grapes always ruins the wine.",
+      "answer": false,
+      "explanation": "Noble rot is a fungus that shrivels ripe grapes and concentrates them, making some of the world's greatest sweet wines."
     },
     {
       "type": "concept",
-      "title": "Misty mornings, sunny afternoons",
-      "body": "Noble rot needs humid, misty mornings, often from rivers or lakes, to let the spores grow, followed by warm, dry afternoons that stop it turning into grey rot. Infection is uneven, so pickers pass through the vineyard several times, choosing only shrivelled berries. Yields can be tiny, sometimes a glass per vine.",
-      "highlight": "Mist then sun; picking in several passes"
+      "title": "Botrytis",
+      "body": "Noble rot is the fungus Botrytis cinerea. On ripe grapes it pierces the skin and water evaporates. The berries shrivel, sugar and acidity concentrate, and notes of honey, apricot and marmalade appear. In wet weather it becomes grey rot instead.",
+      "highlight": "Noble when dry, grey when wet"
     },
     {
       "type": "multipleChoice",
@@ -35,12 +35,12 @@
         "Hard frost"
       ],
       "answer": 1,
-      "explanation": "Morning humidity lets the fungus grow; dry afternoons stop it becoming destructive grey rot."
+      "explanation": "Morning mist lets the fungus grow; dry afternoons stop it becoming destructive grey rot."
     },
     {
       "type": "concept",
       "title": "The great wines",
-      "body": "Sauternes and Barsac, in Bordeaux, use Sémillon and Sauvignon Blanc, near the cool Ciron river. Tokaji Aszú, in Hungary, uses Furmint. In Germany and Austria, Beerenauslese and Trockenbeerenauslese are made from botrytised berries. The Loire's Coteaux du Layon and Quarts de Chaume use Chenin Blanc.",
+      "body": "Sauternes, in Bordeaux, uses Sémillon and Sauvignon Blanc. Tokaji Aszú, in Hungary, uses Furmint. Germany makes Trockenbeerenauslese from Riesling, and the Loire, Coteaux du Layon from Chenin. Infection is uneven, so pickers return several times.",
       "highlight": "Sauternes, Tokaji, TBA, Coteaux du Layon"
     },
     {
@@ -64,13 +64,13 @@
           "right": "Riesling"
         }
       ],
-      "explanation": "Each of these is made from noble rot grapes, with a high-acid grape at its heart."
+      "explanation": "Each is made from noble rot grapes, with a high-acid grape at its heart."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Noble rot is Botrytis cinerea concentrating ripe grapes",
+        "Noble rot is a fungus that shrivels and concentrates ripe grapes",
         "It needs misty mornings and dry afternoons",
         "Sauternes, Tokaji Aszú and TBA are its great wines"
       ]

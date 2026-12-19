@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In 1775, monks had to wait for permission to start the harvest. The messenger came back weeks late. What happened?",
+      "options": [
+        "The shrivelled grapes made a remarkable wine",
+        "They lost the whole harvest",
+        "They made vinegar",
+        "They fed the grapes to animals"
+      ],
+      "answer": 0,
+      "explanation": "That late harvest, Spätlese, became a style of its own."
+    },
+    {
       "type": "concept",
       "title": "The late messenger",
-      "body": "In 1775, the monks of Schloss Johannisberg needed permission from the Prince-Bishop of Fulda to start the harvest. The messenger returned weeks late. By then, the grapes had shrivelled with noble rot. The monks made wine anyway, and it was remarkable. That late harvest, Spätlese, became a recognised style.",
+      "body": "At Schloss Johannisberg, the grapes waited weeks on the vine and were attacked by noble rot, a fungus that dries the berries. The monks made wine anyway, and it was concentrated and honeyed.",
       "highlight": "1775: the late harvest"
     },
     {
-      "type": "concept",
-      "title": "Noble rot",
-      "body": "The story shows the role of Botrytis cinerea: when grapes are left on the vine in misty autumn weather, noble rot concentrates sugar and acidity and adds honeyed aromas. From Spätlese came Auslese, selected bunches, and later Beerenauslese and Trockenbeerenauslese, picked berry by berry.",
-      "highlight": "Late picking, noble rot"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why was the 1775 harvest at Schloss Johannisberg late?",
-      "options": [
-        "The messenger with permission arrived weeks late",
-        "There was frost",
-        "The monks were ill",
-        "There was a war"
-      ],
-      "answer": 0,
-      "explanation": "The delay let noble rot develop, creating Spätlese."
+      "type": "trueFalse",
+      "prompt": "Noble rot concentrates sugar and acidity in the grapes.",
+      "answer": true,
+      "explanation": "It dries the berries and adds honeyed aromas."
     },
     {
       "type": "concept",
       "title": "Schloss Johannisberg",
-      "body": "Schloss Johannisberg sits on a hill above the Rhine, on the 50th parallel, with vineyards on a steep slope. It's one of the first estates planted entirely with Riesling, from 1720. A statue of the messenger, the Spätlesereiter, stands in its courtyard. Its wines use coloured capsules to mark quality levels.",
+      "body": "This hilltop estate above the Rhine was one of the first planted only with Riesling, from 1720. A statue of the messenger stands in its courtyard. From Spätlese came Auslese and the rarer sweet wines.",
       "highlight": "All Riesling since 1720"
     },
     {

@@ -5,8 +5,10 @@ struct HomeHeader: View {
     var resources = HomeResourcesUIModel()
     var greeting: String
     var scroll: HeaderScrollModel
-    /// The `+` (HOME-R03): the new note, the same as the Cellar's (CELLAR-R14).
+    /// The scan (HOME-R03): the new note, the same as the Cellar's (CELLAR-R14).
     var onScan: () -> Void = {}
+    /// The scan of "Where your glass has been" has scrolled away: the header shows its own, so it is never off screen.
+    var showsScan = false
 
     /// The logo's size at full scale, measured once.
     @State private var logoSize = CGSize.zero
@@ -20,9 +22,8 @@ struct HomeHeader: View {
     /// Extra room between the header at full size and the first card.
     static let cardsGap: CGFloat = 16
     static let buttonSize: CGFloat = 38
-    /// The `+`, the Home's one action, large at the edge (the notifications are in You).
-    static let scanButtonSize: CGFloat = 50
-    static let scanSymbolSize: CGFloat = 44
+    /// The scan, once the hero's has gone: a cream circle at the edge (the notifications are in You).
+    static let scanButtonSize: CGFloat = 38
     /// Past this offset the header no longer changes, so the scroll stops reporting to it.
     static let collapseDistance: CGFloat = 150
 
@@ -45,19 +46,16 @@ struct HomeHeader: View {
                     .scaleEffect(logoScale, anchor: .topLeading)
                     .frame(width: logoSize.width * logoScale, height: logoSize.height * logoScale, alignment: .topLeading)
                 Spacer(minLength: 0)
-                Button(action: onScan) {
-                    Text(resources.homeHeaderScanSymbol)
-                        .font(UVVAFont.sans(Self.scanSymbolSize, .ultraLight))
-                        .frame(width: Self.scanButtonSize, height: Self.scanButtonSize)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(resources.homeHeaderScanLabel)
-                .spotlightAnchor(HomeSpotlightID.scan)
-                // Its stroke on the edge of the page, level with the logo.
-                .padding(.trailing, -6)
-                .padding(.top, -3)
-                .buttonStyle(.plain)
-                .foregroundStyle(Color.white)
+                Button(action: onScan) { ScanCircle(size: Self.scanButtonSize) }
+                    .accessibilityLabel(resources.homeHeaderScanLabel)
+                    .buttonStyle(.plain)
+                    // Level with the logo however small it has become.
+                    .frame(height: logoSize.height * logoScale)
+                    .opacity(showsScan ? 1 : 0)
+                    .scaleEffect(showsScan ? 1 : 0.85)
+                    .allowsHitTesting(showsScan)
+                    .accessibilityHidden(!showsScan)
+                    .animation(.easeOut(duration: 0.22), value: showsScan)
             }
 
             Text(greeting)

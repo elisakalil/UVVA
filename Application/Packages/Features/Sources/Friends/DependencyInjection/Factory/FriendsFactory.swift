@@ -22,6 +22,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
     private let explainer: (any PairingExplaining)?
     private let homeCountry: PhoneCountry
     private let now: () -> Date
+    private let analytics: any Analytics
 
     public init(profiles: any ProfileRepository, maps: any PalateMapRepository, friends: any FriendsRepository,
                 catalog: any CatalogRepository,
@@ -29,7 +30,9 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                 sharing: (any WineSharingService)? = nil, wines: (any WineLookup)? = nil,
                 makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
                 explainer: (any PairingExplaining)? = nil,
-                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), now: @escaping () -> Date = Date.init) {
+                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), now: @escaping () -> Date = Date.init,
+                analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         self.profiles = profiles
         self.maps = maps
         self.friends = friends
@@ -54,10 +57,10 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                               onHasFriends: @escaping () -> Void = {},
                               onBackToHome: @escaping () -> Void = {}) -> FriendsViewModel {
         let cellarWines = CellarWinesUseCase(cellar: cellar)
-        let shareWine = ShareWineUseCase(sharing: sharing, wines: wines)
-        let buildTable = BuildTableUseCase(catalog: catalog, now: now)
+        let shareWine = TrackedShareWine(base: ShareWineUseCase(sharing: sharing, wines: wines), analytics: analytics)
+        let buildTable = TrackedBuildTable(base: BuildTableUseCase(catalog: catalog, now: now), analytics: analytics)
         let lastTable = LastTableUseCase(friends: friends)
-        let savedTables = SavedTablesUseCase(friends: friends)
+        let savedTables = TrackedSavedTables(base: SavedTablesUseCase(friends: friends), analytics: analytics)
         let remove = RemoveFriendUseCase(social: social, friends: friends)
         let pinnedFriend = PinnedFriendUseCase(friends: friends)
         return FriendsViewModel(
@@ -99,6 +102,7 @@ public struct FriendsFactory: FriendsFactoryProtocol {
             onAddFriends: onAddFriends,
             onAddToCellar: onAddToCellar,
             onHasFriends: onHasFriends,
-            onBackToHome: onBackToHome)
+            onBackToHome: onBackToHome,
+            analytics: analytics)
     }
 }

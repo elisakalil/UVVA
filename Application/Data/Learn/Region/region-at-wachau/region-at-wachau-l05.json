@@ -19,15 +19,15 @@
       "pairs": [
         {
           "left": "Steinfeder",
-          "right": "Lightest, up to 11.5%"
+          "right": "Lightest dry style"
         },
         {
           "left": "Federspiel",
-          "right": "Medium, 11.5 to 12.5%"
+          "right": "Medium dry style"
         },
         {
           "left": "Smaragd",
-          "right": "Ripest, above 12.5%"
+          "right": "Ripest dry style"
         },
         {
           "left": "Ried",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "The Wachau's categories are for sweet wines.",
       "answer": false,
-      "explanation": "Not true. They're for dry wines."
+      "explanation": "They're for dry wines."
     },
     {
       "type": "selectMultiple",
@@ -68,19 +68,19 @@
         1,
         2
       ],
-      "explanation": "Scharzhofberg is in the Saar, Germany."
+      "explanation": "Scharzhofberg is in Germany's Saar."
     },
     {
       "type": "fillBlank",
-      "prompt": "The Wachau became a DAC in ____.",
+      "prompt": "The Wachau runs along the ____ river.",
       "options": [
-        "2020",
-        "1983",
-        "2000",
-        "1756"
+        "Danube",
+        "Rhine",
+        "Mosel",
+        "Loire"
       ],
-      "answer": "2020",
-      "explanation": "In 2020."
+      "answer": "Danube",
+      "explanation": "West of Vienna."
     },
     {
       "type": "summary",

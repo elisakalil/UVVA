@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Bordeaux",
-      "body": "Sémillon is Bordeaux's most planted white grape. It's blended with Sauvignon Blanc and a little Muscadelle in dry whites, from Entre-Deux-Mers to Pessac-Léognan, and in sweet wines, from Sauternes, Barsac, Loupiac and Cadillac. Bergerac and Monbazillac, nearby, also use it.",
-      "highlight": "Bordeaux's most planted white"
+      "type": "multipleChoice",
+      "prompt": "In a white Bordeaux blend, Sauvignon Blanc brings aroma and acidity. What does Sémillon bring?",
+      "options": [
+        "Body, texture and ageing potential",
+        "Tannin",
+        "Red colour",
+        "Bubbles"
+      ],
+      "answer": 0,
+      "explanation": "The two complement each other."
     },
     {
       "type": "concept",
-      "title": "Australia and beyond",
-      "body": "Australia is Sémillon's other great home: the Hunter Valley for unoaked, long-lived dry wines; Margaret River for Sémillon Sauvignon Blanc blends; the Barossa for richer, oaked styles. South Africa once had over 90% Sémillon in the 19th century; now old vines remain. Chile and Argentina grow it too.",
-      "highlight": "Hunter, Margaret River, Barossa"
+      "title": "Bordeaux",
+      "body": "Sémillon is Bordeaux's most planted white. It's blended with Sauvignon Blanc and a little Muscadelle in dry whites, from Entre-Deux-Mers to Pessac-Léognan, and in sweet wines from Sauternes, Barsac and Loupiac. In Sauternes it's usually about 80% of the blend.",
+      "highlight": "Bordeaux's most planted white"
     },
     {
       "type": "matchPairs",
@@ -50,25 +56,15 @@
     },
     {
       "type": "concept",
-      "title": "With Sauvignon",
-      "body": "Sémillon and Sauvignon Blanc complement each other: Sémillon gives body, texture and ageing potential; Sauvignon gives aroma and acidity. In dry Bordeaux, the blend can age for decades. In Sauternes, Sémillon usually makes up about 80%, with Sauvignon adding freshness.",
-      "highlight": "Body plus freshness"
+      "title": "Australia and beyond",
+      "body": "Australia is Sémillon's other great home: the Hunter Valley for unoaked, long-lived dry wines; Margaret River for blends with Sauvignon Blanc; the Barossa for richer, oaked styles. South Africa still has old vines, and Chile and Argentina grow it too.",
+      "highlight": "Hunter, Margaret River, Barossa"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "What does Sémillon add to a blend with Sauvignon Blanc?",
-      "options": [
-        "Body",
-        "Texture",
-        "Ageing potential",
-        "High acidity"
-      ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Sauvignon adds the acidity."
+      "type": "trueFalse",
+      "prompt": "Sémillon is Bordeaux's most planted white grape.",
+      "answer": true,
+      "explanation": "Ahead of Sauvignon Blanc."
     },
     {
       "type": "summary",

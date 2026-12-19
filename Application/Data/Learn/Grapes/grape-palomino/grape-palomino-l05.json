@@ -14,44 +14,63 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A food wine",
-      "body": "Fino and Manzanilla suit tapas: olives, almonds, jamón, fried fish, prawns and anchovies. Amontillado suits soups, mushrooms, artichokes and asparagus, notoriously hard to pair. Oloroso suits game, stews and hard cheese. Sweet Pedro Ximénez is poured over vanilla ice cream.",
-      "highlight": "Tapas, soups, game"
-    },
-    {
-      "type": "concept",
-      "title": "Service",
-      "body": "Serve Fino and Manzanilla well chilled, 6 to 8 degrees, in a white wine glass, not a tiny copita. Amontillado at 12 to 14, Oloroso at 14 to 16. Fino and Manzanilla fade within a week once open; Oloroso lasts weeks. En rama Sherry, lightly filtered, is bottled for fresh drinking.",
-      "highlight": "Fino cold, Oloroso cool"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Sherry is the classic match for jamón and olives?",
+      "prompt": "Friday at the boteco: olives, peanuts, bolinho de bacalhau and fried shrimp. Which wine fits?",
       "options": [
-        "Fino or Manzanilla",
-        "Cream",
-        "Pedro Ximénez",
-        "Oloroso dulce"
+        "A chilled Fino or Manzanilla",
+        "A Cream Sherry",
+        "A Pedro Ximénez",
+        "A sweet Moscatel"
       ],
       "answer": 0,
-      "explanation": "Dry, saline Fino and Manzanilla suit salty tapas."
+      "explanation": "Dry, salty Fino loves salty, fried snacks."
     },
     {
-      "type": "tip",
-      "body": "Amontillado is one of the few wines that handles asparagus and artichokes. Its nutty, savoury character doesn't clash with their bitter compounds."
+      "type": "concept",
+      "title": "A food wine",
+      "body": "Fino and Manzanilla suit tapas and bar snacks: olives, almonds, ham, fried fish and shrimp. Amontillado handles soups, mushrooms and even asparagus and artichokes, famously hard to pair. Oloroso suits game, stews and hard cheese. Sweet Pedro Ximénez goes over vanilla ice cream.",
+      "highlight": "Snacks, soups, game"
     },
     {
       "type": "trueFalse",
       "prompt": "Fino should be served at room temperature.",
       "answer": false,
-      "explanation": "Not true. Fino and Manzanilla are best well chilled, at 6 to 8 degrees."
+      "explanation": "Fino and Manzanilla are best well chilled, at 6 to 8 °C."
+    },
+    {
+      "type": "concept",
+      "title": "Service",
+      "body": "Serve Fino and Manzanilla at 6 to 8 °C, in a white wine glass. Amontillado at 12 to 14 °C, Oloroso at 14 to 16 °C. Once open, keep Fino in the fridge and finish it within a week; Oloroso lasts weeks.",
+      "highlight": "Fino cold, Oloroso cool"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each Sherry to its dish.",
+      "pairs": [
+        {
+          "left": "Fino",
+          "right": "Fried shrimp"
+        },
+        {
+          "left": "Amontillado",
+          "right": "Mushroom soup"
+        },
+        {
+          "left": "Oloroso",
+          "right": "Game stew"
+        },
+        {
+          "left": "Pedro Ximénez",
+          "right": "Vanilla ice cream"
+        }
+      ],
+      "explanation": "Each style has its dish."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Fino suits tapas; Amontillado tricky vegetables; Oloroso game",
+        "Fino suits salty snacks; Amontillado tricky vegetables; Oloroso game",
         "Serve Fino cold, Oloroso cool",
         "Fino fades fast once open; Oloroso lasts"
       ]

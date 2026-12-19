@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each country to its signature grape.",
+      "prompt": "Match each country or region to its signature grape.",
       "pairs": [
         {
           "left": "Chile",
@@ -30,19 +30,19 @@
           "right": "Tannat"
         },
         {
-          "left": "Salta, Argentina",
+          "left": "Salta",
           "right": "Torrontés"
         }
       ],
-      "explanation": "Each country built an identity on one grape."
+      "explanation": "Each built an identity on one grape."
     },
     {
       "type": "multipleChoice",
-      "prompt": "What is Mendoza's main source of water for vines?",
+      "prompt": "Where does Mendoza get water for its vines?",
       "options": [
         "Summer rain",
         "Snowmelt rivers from the Andes",
-        "Underground seawater",
+        "Seawater",
         "Coastal fog"
       ],
       "answer": 1,
@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Chilean coastal valleys are warmer than inland ones.",
+      "prompt": "Chile's coastal valleys are warmer than its inland ones.",
       "answer": false,
-      "explanation": "Not true. The cold Humboldt Current makes coastal valleys cooler."
+      "explanation": "The cold Humboldt Current makes the coastal valleys cooler."
     },
     {
       "type": "selectMultiple",
@@ -60,7 +60,7 @@
       "options": [
         "Low altitude",
         "Strong winds",
-        "Southern latitude",
+        "Far southern latitude",
         "Above 3,000 metres"
       ],
       "answers": [
@@ -71,24 +71,23 @@
       "explanation": "Patagonia is low; Salta has the very high vineyards."
     },
     {
-      "type": "fillBlank",
-      "prompt": "Chile's three regional descriptors are Costa, Entre Cordilleras and ____.",
-      "options": [
-        "Andes",
-        "Pacífico",
-        "Valle",
-        "Norte"
+      "type": "ordering",
+      "prompt": "Order these Argentine regions from north to south.",
+      "items": [
+        "Salta",
+        "San Juan",
+        "Mendoza",
+        "Patagonia"
       ],
-      "answer": "Andes",
-      "explanation": "Andes marks foothill vineyards."
+      "explanation": "Salta is in the far north and Patagonia in the south; San Juan sits just north of Mendoza."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "The Andes provide water, altitude and cool nights",
+        "The Andes give water, altitude and cool nights",
         "The Humboldt Current cools Chile's coast",
-        "Argentina ranges from high Salta to windy Patagonia",
+        "Argentina goes from high Salta to windy Patagonia",
         "Uruguay and Brazil face rain on the Atlantic side"
       ]
     }

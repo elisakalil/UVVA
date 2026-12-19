@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A spicy Thai or Japanese dish. Which Washington wine?",
+      "options": [
+        "An off-dry Riesling",
+        "Red Mountain Cabernet",
+        "A powerful Syrah",
+        "An oaky Merlot"
+      ],
+      "answer": 0,
+      "explanation": "A touch of sweetness and fresh acidity calm the heat."
+    },
+    {
       "type": "concept",
       "title": "Reading the label",
-      "body": "Labels show the winery, grape, AVA and vintage. Washington uses US federal rules for AVAs, 85%, and vintage, 95%, but requires 85% for a named grape, stricter than the federal 75%. Columbia Valley is the broadest AVA; Red Mountain or Walla Walla are more specific. Many wineries are in Woodinville but source grapes from the east.",
+      "body": "Washington requires 85% of a named grape, stricter than the US minimum of 75%. Columbia Valley is the broadest AVA; Red Mountain or Walla Walla are more specific.",
       "highlight": "Grape 85%, AVA 85%"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Many Washington wineries sit near Seattle, though their grapes grow hours away to the east.",
+      "answer": true,
+      "explanation": "Woodinville, near Seattle, has over 100 tasting rooms."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Washington Cabernet suits steak, lamb and burgers; Merlot suits roast pork and duck; Syrah suits barbecue, lamb and game; Riesling suits Asian food, seafood and spicy dishes. Pacific Northwest salmon suits lighter reds and Chardonnay. Serve reds at 16 to 18 degrees, Riesling at 7 to 10.",
+      "body": "Cabernet suits steak, lamb and burgers; Merlot, roast pork and duck; Syrah, barbecue and game; Riesling, Asian and spicy food. Serve reds at 16 to 18 °C and Riesling at 7 to 10 °C.",
       "highlight": "Cabernet with steak, Riesling with spice"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which Washington AVA is famous for savoury Syrah from cobblestones?",
+      "type": "selectMultiple",
+      "prompt": "Which suit a Washington Syrah?",
       "options": [
-        "The Rocks District of Milton-Freewater",
-        "Red Mountain",
-        "Yakima Valley",
-        "Horse Heaven Hills"
+        "Barbecue",
+        "Lamb",
+        "Game",
+        "Raw oysters"
       ],
-      "answer": 0,
-      "explanation": "Its cobblestones give distinctive Syrah."
-    },
-    {
-      "type": "tip",
-      "body": "Woodinville, near Seattle, has over 100 tasting rooms, but most grapes are grown three to four hours east, across the Cascades."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Washington requires 85% of a named grape on the label.",
-      "answer": true,
-      "explanation": "Yes, stricter than the federal 75%."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels follow 85% rules for grape and AVA",
-        "Cabernet suits steak; Syrah suits barbecue; Riesling suits spice",
+        "Cabernet suits steak; Syrah, barbecue; Riesling, spice",
         "Many wineries are near Seattle, but grapes grow east"
       ]
     }

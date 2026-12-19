@@ -14,36 +14,38 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Aperitivo",
-      "body": "Prosecco is Italy's aperitivo wine: with olives, cured ham, fried snacks, cicchetti, Venetian small bites, and light seafood. It's the base of the Spritz, with Aperol or Campari and soda, and the Bellini, with white peach purée, invented at Harry's Bar in Venice. Extra Dry suits slightly spicy Asian food and fruit desserts.",
-      "highlight": "Aperitivo, Spritz, Bellini"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 6 to 8 degrees. Prosecco is made to drink young, within 12 to 18 months of the vintage, when its fruit is fresh. Unlike Champagne, it doesn't benefit from long ageing. Use a white wine glass to show its aromas, or a tulip glass.",
-      "highlight": "Cold and young"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which cocktail is made with Prosecco and white peach purée?",
       "options": [
         "Bellini",
         "Mojito",
         "Negroni",
-        "Margarita"
+        "Caipirinha"
       ],
       "answer": 0,
-      "explanation": "The Bellini was invented at Harry's Bar in Venice."
+      "explanation": "It was invented at Harry's Bar in Venice."
     },
     {
-      "type": "tip",
-      "body": "When buying Prosecco, check for the vintage, Millesimato. Drink it within a year or two to enjoy its freshness."
+      "type": "concept",
+      "title": "Aperitivo",
+      "body": "Prosecco is Italy's aperitivo wine: olives, cured ham, cicchetti, Venetian small bites, and light seafood. It's the base of the Spritz and the Bellini. In Brazil, it shines at happy hour with pastel, bolinho de bacalhau or a plate of shrimp.",
+      "highlight": "Aperitivo, Spritz, Bellini"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Prosecco improves with many years in the cellar.",
+      "answer": false,
+      "explanation": "It's best young, while the fruit is fresh."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 6 to 8 °C, in a white wine or tulip glass to show its aromas. Prosecco is made to drink young, within 12 to 18 months of the vintage. Look for Millesimato, the vintage, and drink it within a year or two.",
+      "highlight": "Cold and young"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Prosecco-based drinks or pairings?",
+      "prompt": "Which go with Prosecco?",
       "options": [
         "Spritz",
         "Bellini",
@@ -62,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Prosecco is the aperitivo wine, base of the Spritz and Bellini",
-        "Serve at 6 to 8 degrees",
+        "Serve at 6 to 8 °C",
         "Drink it young, within 12 to 18 months"
       ]
     }

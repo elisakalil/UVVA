@@ -10,20 +10,20 @@
   "objectives": [
     "Name the ten crus",
     "Explain how they differ",
-    "Explain the levels below them"
+    "Know the levels below them"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Three levels",
-      "body": "Beaujolais has three main levels. Beaujolais, mostly from the south, light and fruity. Beaujolais-Villages, from 38 villages in the north, with more depth. And the ten crus, named villages on granite, at the top. Crus labels often don't say Beaujolais at all, just the village name.",
-      "highlight": "Beaujolais, Villages, crus"
+      "type": "trueFalse",
+      "prompt": "A bottle labelled simply Morgon is a Beaujolais.",
+      "answer": true,
+      "explanation": "Cru labels often show only the village, not the word Beaujolais."
     },
     {
       "type": "concept",
-      "title": "Light to structured",
-      "body": "The ten crus, north to south: Saint-Amour, Juliénas, Chénas, Moulin-à-Vent, Fleurie, Chiroubles, Morgon, Régnié, Brouilly and Côte de Brouilly. Fleurie, Chiroubles and Saint-Amour are light and floral. Morgon, on decomposed schist, and Moulin-à-Vent, on granite with manganese, are the most structured and age well.",
-      "highlight": "Fleurie floral; Morgon and Moulin-à-Vent firm"
+      "title": "Three levels",
+      "body": "At the base, Beaujolais, light and fruity. Then Beaujolais-Villages, from northern villages, with more depth. At the top, ten crus, named villages on granite, from Saint-Amour in the north to Brouilly in the south.",
+      "highlight": "Beaujolais, Villages, crus"
     },
     {
       "type": "matchPairs",
@@ -39,18 +39,20 @@
         },
         {
           "left": "Moulin-à-Vent",
-          "right": "Most powerful, long-lived"
+          "right": "Most powerful"
         },
         {
           "left": "Chiroubles",
-          "right": "High, delicate"
+          "right": "High and delicate"
         }
       ],
       "explanation": "The crus range from light to structured."
     },
     {
-      "type": "tip",
-      "body": "Aged Morgon and Moulin-à-Vent can taste like Burgundy. Locals say the wine pinote, becomes Pinot-like, with age."
+      "type": "concept",
+      "title": "Light to firm",
+      "body": "Fleurie, Chiroubles and Saint-Amour are light and floral. Morgon and Moulin-à-Vent are firmer and age well; with time, locals say they taste like Pinot Noir.",
+      "highlight": "Fleurie floral; Morgon firm"
     },
     {
       "type": "fillBlank",

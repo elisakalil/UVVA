@@ -8,39 +8,56 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Name Chardonnay's classic regions in Burgundy",
+    "Name Chardonnay's classic places in Burgundy",
     "Compare cool and warm climate Chardonnay",
     "Recognise the effect of oak and malolactic"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Burgundy, the template",
-      "body": "Chardonnay comes from Burgundy, where it makes almost all the white wine. Chablis, in the cool north, gives lean, steely wines with green apple and lemon, often unoaked. The Côte de Beaune, with Meursault and Puligny-Montrachet, gives richer, nutty wines fermented and aged in oak. The Mâconnais, further south, gives rounder, fruitier, good-value wines.",
-      "highlight": "Chablis: steely. Côte de Beaune: rich."
-    },
-    {
-      "type": "concept",
-      "title": "Beyond Burgundy",
-      "body": "Chardonnay grows almost everywhere. In warm places like California's Central Valley or parts of Australia it gives tropical fruit, high alcohol and often lots of oak. Cooler sites, like Sonoma Coast, Tasmania, Adelaide Hills or Limarí in Chile, now make tighter, fresher styles. Since the 2000s, many producers have cut back on new oak and malolactic.",
-      "highlight": "Cool sites: citrus. Warm sites: tropical."
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Burgundy area is known for lean, steely, often unoaked Chardonnay?",
+      "prompt": "Two glasses of Chardonnay: one smells of lemon and green apple, the other of pineapple and butter. What explains it?",
       "options": [
-        "Meursault",
-        "Chablis",
-        "Mâconnais",
-        "Pouilly-Fuissé"
+        "They are different grapes",
+        "Climate and winemaking",
+        "One has gone off",
+        "The glass shape"
       ],
       "answer": 1,
-      "explanation": "Chablis is the coolest part of Burgundy, and its wines are typically crisp and mineral. Meursault is richer and oaked."
+      "explanation": "Cool places give citrus, warm ones tropical fruit, and oak and winemaking add the butter and toast."
+    },
+    {
+      "type": "concept",
+      "title": "Burgundy, the model",
+      "body": "Chardonnay comes from Burgundy. In cool Chablis it is lean and steely, with lemon and green apple, often without oak. In the Côte de Beaune, in Meursault, it is rich and nutty, made in oak. Warm places like California give tropical fruit.",
+      "highlight": "Cool: citrus. Warm: tropical."
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each place to its Chardonnay.",
+      "pairs": [
+        {
+          "left": "Chablis",
+          "right": "Lean, steely, unoaked"
+        },
+        {
+          "left": "Meursault",
+          "right": "Rich, nutty, oaked"
+        },
+        {
+          "left": "Warm California",
+          "right": "Tropical and ripe"
+        },
+        {
+          "left": "Serra Gaúcha",
+          "right": "Base for sparkling wine"
+        }
+      ],
+      "explanation": "The same grape changes with the climate and with what the winemaker does."
     },
     {
       "type": "concept",
       "title": "The winemaker's touch",
-      "body": "Chardonnay takes winemaking well. Barrel fermentation and new oak add vanilla and toast. Malolactic conversion turns sharp malic acid into soft lactic acid, adding a buttery note. Lees stirring gives a creamy texture. Unoaked versions are fresh and fruity. The label rarely tells you which, but the region and price are good clues.",
+      "body": "Chardonnay takes winemaking well. Oak adds vanilla and toast. Malolactic fermentation turns the sharp acid of green apple into a soft one, like milk's, and adds a buttery note. Stirring the lees, the dead yeast, gives a creamy texture.",
       "highlight": "Oak, malolactic and lees shape the style"
     },
     {
@@ -57,14 +74,14 @@
         1,
         3
       ],
-      "explanation": "Tropical fruit comes from heat; vanilla, toast and butter from oak and malolactic. Green apple and lime point to a cool climate."
+      "explanation": "Tropical fruit comes from heat; vanilla, toast and butter from oak and malolactic."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Burgundy is Chardonnay's home: Chablis lean, the Côte de Beaune rich",
-        "Cool sites give citrus; warm sites give tropical fruit",
+        "Burgundy is Chardonnay's home: Chablis lean, Meursault rich",
+        "Cool places give citrus; warm places give tropical fruit",
         "Oak, malolactic and lees add toast, butter and cream"
       ]
     }

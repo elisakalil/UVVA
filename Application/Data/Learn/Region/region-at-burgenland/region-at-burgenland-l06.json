@@ -27,14 +27,14 @@
         },
         {
           "left": "Mittelburgenland",
-          "right": "Blaufränkischland"
+          "right": "Blaufränkisch heartland"
         },
         {
           "left": "Kracher",
           "right": "Famous sweet wine maker"
         }
       ],
-      "explanation": "Burgenland's vocabulary mixes Austrian and Hungarian."
+      "explanation": "Burgenland mixes Austrian and Hungarian roots."
     },
     {
       "type": "multipleChoice",
@@ -52,23 +52,23 @@
       "type": "trueFalse",
       "prompt": "Burgenland belonged to Hungary until 1921.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "It joined Austria after the First World War."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Austrian sweet wine categories?",
+      "prompt": "Which grapes grow in Burgenland?",
       "options": [
-        "Beerenauslese",
-        "Trockenbeerenauslese",
-        "Schilfwein",
-        "Crianza"
+        "Zweigelt",
+        "St. Laurent",
+        "Welschriesling",
+        "Tempranillo"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Crianza is Spanish."
+      "explanation": "Tempranillo is Spanish."
     },
     {
       "type": "fillBlank",

@@ -29,10 +29,11 @@ final class MockLessonPlayerViewModel: LessonPlayerViewModelProtocol {
     func close() {}
     func begin() {}
     func primary() {}
+    func autoContinue() {}
     func closeCertificate() {}
     func tapOption(_ option: Int) {}
     func tapWord(_ word: String) {}
-    func tapRow(_ position: Int) {}
+    func tapOrderItem(_ item: Int) {}
     func tapLeft(_ pair: Int) {}
     func tapRight(_ pair: Int) {}
 }

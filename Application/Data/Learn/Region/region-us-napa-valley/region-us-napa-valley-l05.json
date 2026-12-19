@@ -14,44 +14,56 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Reserve on a Napa label is a legal guarantee of quality.",
+      "answer": false,
+      "explanation": "In the US, Reserve has no legal meaning."
+    },
+    {
       "type": "concept",
       "title": "Reading the label",
-      "body": "Labels show the winery, the grape, at least 75% of it by US law, the AVA, at least 85%, and the vintage, at least 95% from that year. Estate Bottled means the winery grew and made the wine within the AVA. Reserve has no legal meaning. Cult wines, like Screaming Eagle and Harlan Estate, are made in tiny quantities and sell for very high prices.",
+      "body": "US labels follow three numbers: at least 75% of the named grape, 85% from the named AVA and 95% from the named vintage. Estate Bottled means the winery grew and made the wine in that AVA.",
       "highlight": "Grape 75%, AVA 85%, vintage 95%"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which cut suits a young Napa Cabernet best?",
+      "options": [
+        "Grilled ribeye or picanha",
+        "Poached sole",
+        "Steamed mussels",
+        "Green salad"
+      ],
+      "answer": 0,
+      "explanation": "Its tannin needs fat and protein."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Napa Cabernet suits steak, especially grilled ribeye, lamb, beef short ribs and hard cheeses. Its ripe fruit and tannin need fat and protein. Napa Chardonnay suits lobster, crab and roast chicken. Serve Cabernet at 16 to 18 degrees, decanted when young. Top Napa Cabernet ages 15 to 30 years.",
-      "highlight": "Ribeye with Cabernet"
+      "body": "Napa Cabernet suits steak, lamb, short ribs and hard cheese. Napa Chardonnay suits lobster and roast chicken. Serve Cabernet at 16 to 18 °C, decanted when young; the best age 15 to 30 years.",
+      "highlight": "Steak with Cabernet"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does Reserve mean on a Napa label?",
+      "type": "selectMultiple",
+      "prompt": "Which foods suit Napa Chardonnay?",
       "options": [
-        "It has no legal meaning",
-        "At least 10 years old",
-        "Estate grown",
-        "100% Cabernet"
+        "Lobster",
+        "Roast chicken",
+        "Crab",
+        "Chocolate cake"
       ],
-      "answer": 0,
-      "explanation": "In the US, Reserve isn't regulated."
-    },
-    {
-      "type": "tip",
-      "body": "Napa's wineries welcome millions of visitors a year. Many tastings are by appointment, so book ahead."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Estate Bottled means the winery grew and made the wine within the AVA.",
-      "answer": true,
-      "explanation": "Yes, it's a regulated term."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chocolate cake needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels follow 75% grape, 85% AVA, 95% vintage rules",
+        "Labels follow the 75%, 85% and 95% rules",
         "Napa Cabernet suits steak and lamb",
         "Top Napa Cabernet ages 15 to 30 years"
       ]

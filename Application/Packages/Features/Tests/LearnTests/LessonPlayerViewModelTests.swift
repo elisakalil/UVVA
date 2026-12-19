@@ -25,12 +25,10 @@ struct LessonPlayerViewModelTests {
         player.begin()
         player.primary()                    // concept
         player.primary()                    // concept
-        player.tapOption(right ? 2 : 0)     // multipleChoice, answer 2
-        player.primary()                    // Check
+        player.tapOption(right ? 2 : 0)     // multipleChoice, answer 2: checked on the tap
         player.primary()                    // Continue
         player.primary()                    // tip
-        player.tapOption(right ? 0 : 1)     // trueFalse, answer True
-        player.primary()                    // Check
+        player.tapOption(right ? 0 : 1)     // trueFalse, answer True: checked on the tap
         player.primary()                    // Continue, onto the Summary
     }
 
@@ -51,7 +49,6 @@ struct LessonPlayerViewModelTests {
         player.primary()
         player.primary()
         player.tapOption(2)
-        player.primary()
         player.primary()
         player.primary()
         player.close()
@@ -94,15 +91,20 @@ struct LessonPlayerViewModelTests {
         #expect(exits == [.close])
     }
 
-    @Test func LEARN_R14_back_fromTheFirstScreenOfAResumedLesson_leaves() {
+    @Test func LEARN_R14_back_inAResumedLesson_goesToTheStepBefore_neverLeaves() {
         var exits: [LessonPlayerViewModel.Exit] = []
         let player = player(startStep: 3) { exits.append($0) }
         player.primary()
         player.back()
         #expect(player.stepIndex == 3)
-        #expect(player.header.backLeaves)
         player.back()
-        #expect(exits == [.close])
+        #expect(player.stepIndex == 2)
+        #expect(player.header.backLeaves == false)
+        player.back()
+        player.back()
+        player.back()
+        #expect(player.playerState == .cover)
+        #expect(exits.isEmpty)
     }
 
     @Test func LEARN_R14_back_fromTheFirstScreenOfALessonOpenedFromAnother_returnsToIt() {
@@ -149,9 +151,8 @@ struct LessonPlayerViewModelTests {
         player.begin()
         player.primary()
         player.primary()
-        #expect(player.footer == .button(title: "Check", isEnabled: false))
+        #expect(player.footer == .hidden)
         player.tapOption(0)
-        player.primary()
         guard case let .feedback(feedback) = player.footer else { Issue.record("No feedback"); return }
         #expect(!feedback.isCorrect)
         #expect(feedback.title == "Not quite")
@@ -171,25 +172,38 @@ struct LessonPlayerViewModelTests {
         player.tapOption(0)                 // wrong
         player.primary()
         player.primary()
-        player.primary()
         player.tapOption(0)                 // right
-        player.primary()
         player.primary()
         guard case let .summary(summary) = player.stepModel else { Issue.record("Not on the Summary"); return }
         #expect(summary.completion == "Lesson complete +15 XP")
         #expect(summary.toast == "Santé")
+        #expect(summary.xp == 15)
         #expect(summary.toastMeaning == "means “cheers” in French")
         #expect(summary.nextTitle == "Lesson 2")
         #expect(player.footer == .button(title: "Next lesson", isEnabled: true))
+    }
+
+    @Test func LEARN_R19_summary_movesOnByItselfOnce_andNeverCountsMistakes() {
+        var exits: [LessonPlayerViewModel.Exit] = []
+        let player = player { exits.append($0) }
+        playToSummary(player, right: true)
+        guard case let .summary(summary) = player.stepModel else { Issue.record("Not on the Summary"); return }
+        #expect(summary.xp == 15)
+        #expect(summary.moduleProgress == "1 of 2 lessons")
+        player.autoContinue()
+        player.autoContinue()
+        #expect(exits.filter { $0 == .finish }.count == 1)
     }
 
     @Test func LEARN_R19_lastLesson_buttonSaysFinishModule() {
         let player = player(1)
         player.begin()
         for _ in 0..<12 where player.stepIndex != 5 {
-            if case .button(_, false) = player.footer, let index = player.stepIndex {
+            if player.footer == .hidden || player.footer == .button(title: "Check", isEnabled: false),
+               let index = player.stepIndex {
                 switch player.lesson.steps[index] {
                 case .fillBlank: player.tapWord("must")
+                case let .ordering(_, items, _): items.indices.forEach { player.tapOrderItem($0) }
                 default: player.tapOption(0)
                 }
             }
@@ -270,23 +284,36 @@ struct LessonPlayerViewModelTests {
 
     // MARK: Sensory feedback
 
-    @Test func sensory_pickingAnOption_isASelection_andTheSamePickAgainIsSilent() {
+    @Test func sensory_pickingASingleAnswer_checksItAtOnce_andTheSamePickAgainIsSilent() {
         let player = player(startStep: 2)
         player.tapOption(0)
-        #expect(player.sensory?.cue == .select)
+        #expect(player.sensory?.cue == .wrong)
+        guard case .feedback = player.footer else { Issue.record("No feedback on the tap"); return }
         let id = player.sensory?.id
         player.tapOption(0)
         #expect(player.sensory?.id == id)
     }
 
+    @Test func feedback_twoRightAnswersInARow_sayTheRun() {
+        let player = player()
+        player.begin()
+        player.primary()
+        player.primary()
+        player.tapOption(2)                 // right
+        player.primary()
+        player.primary()
+        player.tapOption(0)                 // right again
+        guard case let .feedback(feedback) = player.footer else { Issue.record("No feedback"); return }
+        #expect(feedback.isCorrect)
+        #expect(feedback.title == "2 in a row")
+    }
+
     @Test func sensory_check_feelsRightOrWrong() {
         let right = player(startStep: 2)
         right.tapOption(2)
-        right.primary()
         #expect(right.sensory?.cue == .correct)
         let wrong = player(startStep: 2)
         wrong.tapOption(0)
-        wrong.primary()
         #expect(wrong.sensory?.cue == .wrong)
         // Taps after Check change nothing, so nothing is felt.
         let id = wrong.sensory?.id
@@ -301,12 +328,19 @@ struct LessonPlayerViewModelTests {
         #expect(player.uiModel.sensory?.cue == .toast)
     }
 
-    @Test func sensory_ordering_picksThenSwaps() {
+    @Test func ordering_tilesGoToTheNextPlace_comeBack_andTheLastOneChecks() {
         let player = player(1, startStep: 4)
-        player.tapRow(0)
+        player.tapOrderItem(1)
         #expect(player.sensory?.cue == .select)
-        player.tapRow(1)
+        #expect(player.draft(4).placed == [1])
+        player.tapOrderItem(1)
         #expect(player.sensory?.cue == .swap)
+        #expect(player.draft(4).placed.isEmpty)
+        #expect(player.footer == .hidden)
+        for item in 0..<4 { player.tapOrderItem(item) }
+        guard case let .feedback(feedback) = player.footer else { Issue.record("Not checked on the last tile"); return }
+        #expect(feedback.isCorrect)
+        #expect(player.sensory?.cue == .correct)
     }
 
     @Test func sensory_matchPairs_missPairAndLastPair() {

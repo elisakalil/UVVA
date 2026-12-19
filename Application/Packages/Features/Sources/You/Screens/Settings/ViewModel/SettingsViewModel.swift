@@ -6,6 +6,7 @@ import OSLog
 @MainActor
 public final class SettingsViewModel: SettingsViewModelProtocol {
     @Published public private(set) var uiModel: SettingsUIModel
+    @Published public private(set) var sharesUsageData: Bool
     public let editName: EditNameViewModel
     public let editHandle: EditHandleViewModel
     public let editPhone: EditPhoneViewModel
@@ -20,6 +21,7 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
     private let setMapPublicUseCase: any SetMapPublicUseCaseProtocol
     private let signOutUseCase: any SignOutUseCaseProtocol
     private let deleteAccountUseCase: any DeleteAccountUseCaseProtocol
+    private let consent: any AnalyticsConsent
     private let logger = Logger(subsystem: "app.uvva", category: "you")
     private var deleteFailureTask: Task<Void, Never>?
     static let deleteFailureDuration = Duration.seconds(6)
@@ -29,7 +31,10 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
          signOutUseCase: any SignOutUseCaseProtocol, deleteAccountUseCase: any DeleteAccountUseCaseProtocol,
          editName: EditNameViewModel, editHandle: EditHandleViewModel, editPhone: EditPhoneViewModel,
          editPhoto: EditPhotoViewModel,
-         reminder: ReminderViewModel, certificates: CertificatesViewModel, tables: TablesViewModel) {
+         reminder: ReminderViewModel, certificates: CertificatesViewModel, tables: TablesViewModel,
+         consent: any AnalyticsConsent = InMemoryAnalyticsConsent()) {
+        self.consent = consent
+        sharesUsageData = consent.sharesUsageData
         self.readModel = readModel
         self.onProfileSaved = onProfileSaved
         self.coordinator = coordinator
@@ -65,6 +70,11 @@ public final class SettingsViewModel: SettingsViewModelProtocol {
         } catch {
             uiModel.notice = uiModel.yourChangesCouldNotBeText
         }
+    }
+
+    public func setSharesUsageData(_ shares: Bool) {
+        consent.setSharesUsageData(shares)
+        sharesUsageData = consent.sharesUsageData
     }
 
     public func signOut() async {

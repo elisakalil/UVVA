@@ -10,7 +10,7 @@
   "objectives": [
     "Explain Italy's quality system",
     "Link Italy's regions to their grapes",
-    "Compare its key DOCG wines"
+    "Compare its key wines"
   ],
   "steps": [
     {
@@ -34,8 +34,8 @@
           "right": "Aglianico"
         },
         {
-          "left": "Soave",
-          "right": "Garganega"
+          "left": "Prosecco",
+          "right": "Glera"
         }
       ],
       "explanation": "Italy's great wines are made from native grapes."
@@ -47,10 +47,10 @@
         "Prosecco",
         "The Super Tuscans",
         "Etna",
-        "Sicily's Marsala"
+        "Marsala"
       ],
       "answer": 1,
-      "explanation": "Super Tuscans made great wines outside DOC rules."
+      "explanation": "Super Tuscans made great wines outside the DOC rules."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
       "type": "trueFalse",
       "prompt": "Vino Nobile di Montepulciano is made from the Montepulciano grape.",
       "answer": false,
-      "explanation": "Not true. It's made mostly from Sangiovese in the Tuscan town of Montepulciano."
+      "explanation": "It is mostly Sangiovese, from the Tuscan town of Montepulciano."
     },
     {
       "type": "fillBlank",
@@ -92,7 +92,7 @@
       "points": [
         "DOCG, DOC, IGT and Vino rank Italian wine",
         "Piedmont and Tuscany lead with Nebbiolo and Sangiovese",
-        "The north-east is fresh and Alpine; the south is volcanic and warm",
+        "The north-east is fresh and alpine; the south is warm and volcanic",
         "Italy's strength is its hundreds of native grapes"
       ]
     }

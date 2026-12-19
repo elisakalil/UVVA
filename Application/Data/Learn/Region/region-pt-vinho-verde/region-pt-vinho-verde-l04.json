@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show Vinho Verde DOC, sometimes a sub-region like Monção e Melgaço or Lima, and often a grape: Alvarinho, Loureiro, Avesso. Regional wines may use Vinho Regional Minho. A sticker seal on the bottle certifies the DOC. Single-estate wines, from a quinta, are usually more serious than branded blends.",
-      "highlight": "DOC, sub-region, grape"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Vinho Verde suits light, fresh food: grilled sardines, clams, octopus, salads and sushi. Alvarinho suits richer seafood, bacalhau, grilled fish and white meat. Loureiro suits aperitifs and Asian food. Serve at 7 to 10 degrees. Most is best within a year; Alvarinho from Monção e Melgaço can age.",
-      "highlight": "Sardines, clams, bacalhau"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish suits a light Vinho Verde?",
       "options": [
@@ -35,11 +23,13 @@
         "Lamb stew"
       ],
       "answer": 0,
-      "explanation": "Light, crisp wine suits simple grilled fish."
+      "explanation": "In Portugal's summer festivals, sardines and Vinho Verde go together."
     },
     {
-      "type": "tip",
-      "body": "In Portugal's summer festivals, grilled sardines and chilled Vinho Verde are a classic combination."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the DOC, sometimes a sub-region like Monção e Melgaço, and often a grape. Wines from a single estate, a quinta, are usually more serious than big brands.",
+      "highlight": "DOC, sub-region, grape"
     },
     {
       "type": "selectMultiple",
@@ -56,6 +46,18 @@
         2
       ],
       "explanation": "Nebbiolo is Italian."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Vinho Verde suits sardines, clams, salads, sushi and a hot Brazilian afternoon. Alvarinho suits richer seafood and bacalhau. Serve at 7 to 10 °C; most is best within a year.",
+      "highlight": "Sardines, clams, bacalhau"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Most Vinho Verde is best drunk young.",
+      "answer": true,
+      "explanation": "Within a year, while it's fresh; Monção e Melgaço Alvarinho can age."
     },
     {
       "type": "summary",

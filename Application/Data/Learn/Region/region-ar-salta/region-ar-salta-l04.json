@@ -23,15 +23,15 @@
         },
         {
           "left": "Cafayate",
-          "right": "Wine centre"
+          "right": "Wine town"
         },
         {
           "left": "Torrontés",
           "right": "Floral white grape"
         },
         {
-          "left": "Humita",
-          "right": "Corn dish"
+          "left": "Empanada salteña",
+          "right": "Small beef pastry"
         }
       ],
       "explanation": "Salta's vocabulary is Andean."
@@ -52,35 +52,35 @@
       "type": "trueFalse",
       "prompt": "Most Torrontés is sweet.",
       "answer": false,
-      "explanation": "Not true. It smells sweet, but most is dry."
+      "explanation": "It smells sweet, but most is dry."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which describe Salta's climate?",
+      "prompt": "Which describe Salta's reds?",
       "options": [
-        "Intense sun",
-        "Cold nights",
-        "Very low rainfall",
-        "Constant fog"
+        "Deep colour",
+        "Firm tannins",
+        "Concentrated fruit",
+        "Pale and light"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Salta is sunny and dry, not foggy."
+      "explanation": "Strong sun makes them dark and intense, not pale."
     },
     {
       "type": "fillBlank",
-      "prompt": "Torrontés is a cross of Muscat of Alexandria and ____ Chica.",
+      "prompt": "Salta's main wine town is ____.",
       "options": [
-        "Criolla",
-        "Rosa",
-        "Blanca",
-        "Tinta"
+        "Cafayate",
+        "Gualtallary",
+        "Neuquén",
+        "Agrelo"
       ],
-      "answer": "Criolla",
-      "explanation": "Criolla Chica."
+      "answer": "Cafayate",
+      "explanation": "Cafayate sits at about 1,700 m in the Calchaquí Valleys."
     },
     {
       "type": "summary",

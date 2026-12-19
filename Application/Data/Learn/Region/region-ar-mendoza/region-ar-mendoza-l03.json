@@ -10,42 +10,24 @@
   "objectives": [
     "Describe Luján de Cuyo",
     "Explain its old vines",
-    "Explain its DOC"
+    "Know its place in Argentine wine law"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "First zone",
-      "body": "Luján de Cuyo lies just south of Mendoza city, at about 900 to 1,100 m, along the Mendoza river. It's Mendoza's historic quality heartland, sometimes called the first zone, primera zona, with Maipú. Sub-areas like Perdriel, Agrelo, Vistalba and Las Compuertas have deep alluvial soils with stones.",
-      "highlight": "Primera zona, 900 to 1,100 m"
+      "type": "trueFalse",
+      "prompt": "Argentina's first official appellation was created in Luján de Cuyo.",
+      "answer": true,
+      "explanation": "In 1989 Luján de Cuyo became Argentina's first DOC, for Malbec."
     },
     {
       "type": "concept",
-      "title": "Old vines and DOC",
-      "body": "Luján de Cuyo has some of Argentina's oldest Malbec vines, many planted before 1950, on their own roots, since phylloxera spreads slowly in Mendoza's sandy, irrigated soils. In 1989, it became Argentina's first DOC, Denominación de Origen Controlada, for Malbec. Its wines are ripe, round and generous, with soft tannins.",
-      "highlight": "Argentina's first DOC, 1989"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What was Argentina's first DOC?",
-      "options": [
-        "Luján de Cuyo",
-        "Valle de Uco",
-        "Salta",
-        "Patagonia"
-      ],
-      "answer": 0,
-      "explanation": "Created in 1989 for Malbec."
-    },
-    {
-      "type": "concept",
-      "title": "Producers",
-      "body": "Historic and famous producers include Catena Zapata, whose founder Nicolás Catena pioneered high-altitude, quality Malbec in the 1990s, Achával-Ferrer, Norton and Terrazas de los Andes. Many large wineries are based here, with vineyards both in Luján and in the Valle de Uco.",
-      "highlight": "Catena Zapata and others"
+      "title": "The first zone",
+      "body": "Luján de Cuyo, just south of Mendoza city, at 900 to 1,100 m, is the historic heart of quality wine. It has some of Argentina's oldest Malbec vines, many on their own roots. Its wines are ripe, round and generous.",
+      "highlight": "Ripe, round Malbec"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are sub-areas of Luján de Cuyo?",
+      "prompt": "Which are areas of Luján de Cuyo?",
       "options": [
         "Perdriel",
         "Agrelo",
@@ -57,14 +39,32 @@
         1,
         2
       ],
-      "explanation": "Gualtallary is in the Valle de Uco."
+      "explanation": "Gualtallary is higher up, in the Valle de Uco."
+    },
+    {
+      "type": "concept",
+      "title": "Big names",
+      "body": "Many famous wineries are based here, like Catena Zapata, whose founder, Nicolás Catena, led the move to quality, high-altitude Malbec in the 1990s.",
+      "highlight": "Catena Zapata and others"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why can old vines in Luján grow on their own roots?",
+      "options": [
+        "Phylloxera spreads slowly in its sandy, irrigated soils",
+        "It never gets cold",
+        "The vines are made of plastic",
+        "The law forbids grafting"
+      ],
+      "answer": 0,
+      "explanation": "Phylloxera, the root pest, struggles in Mendoza's sandy, flood-irrigated soils."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Luján de Cuyo is Mendoza's historic quality heart",
-        "It has old, own-rooted Malbec vines",
+        "It has old Malbec vines on their own roots",
         "It became Argentina's first DOC in 1989"
       ]
     }

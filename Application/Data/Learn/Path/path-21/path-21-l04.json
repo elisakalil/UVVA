@@ -8,26 +8,32 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Austria's main regions",
-    "Explain the Wachau's own classification",
-    "Name Austria's key red grapes"
+    "Describe Grüner Veltliner",
+    "Read the Wachau's terms",
+    "Name Austria's reds and sweet wines"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Lower Austria",
-      "body": "Most Austrian wine comes from Niederösterreich, Lower Austria, along the Danube. Grüner Veltliner, Austria's signature grape, gives peppery, citrus whites. The Wachau, Kamptal and Kremstal make powerful dry Rieslings and Grüners on terraces of granite, gneiss and loess. The DAC system now labels regions by their typical style.",
-      "highlight": "Grüner Veltliner on the Danube"
+      "type": "multipleChoice",
+      "prompt": "A dry Austrian white smells of citrus and a pinch of white pepper. Which grape is it?",
+      "options": [
+        "Grüner Veltliner",
+        "Chardonnay",
+        "Muscat",
+        "Sauvignon Blanc"
+      ],
+      "answer": 0,
+      "explanation": "That white pepper note is the signature of Grüner Veltliner, Austria's own grape."
     },
     {
       "type": "concept",
-      "title": "The Wachau's terms",
-      "body": "The Wachau uses its own terms through the Vinea Wachau association. Steinfeder is light, up to 11.5% alcohol. Federspiel is medium, 11.5 to 12.5%. Smaragd, named after an emerald lizard, is the ripest, over 12.5%. All are dry. These terms are by alcohol, unlike Germany's ripeness at harvest.",
+      "title": "The Danube",
+      "body": "Most Austrian wine comes from along the Danube. Grüner Veltliner, its signature grape, gives peppery, citrus whites. In the Wachau, dry wines are graded by body: Steinfeder is light, Federspiel medium, Smaragd the fullest.",
       "highlight": "Steinfeder, Federspiel, Smaragd"
     },
     {
       "type": "fillBlank",
-      "prompt": "The ripest and fullest of the Wachau's dry styles is called ____.",
+      "prompt": "The fullest of the Wachau's dry styles is called ____.",
       "options": [
         "Smaragd",
         "Steinfeder",
@@ -35,32 +41,26 @@
         "Ausbruch"
       ],
       "answer": "Smaragd",
-      "explanation": "Smaragd is over 12.5% alcohol. Steinfeder is the lightest, Federspiel sits in the middle, and Ausbruch is a sweet wine from Rust."
+      "explanation": "Smaragd, named after an emerald lizard, has over 12.5% alcohol."
     },
     {
       "type": "concept",
       "title": "Reds and sweet wines",
-      "body": "Burgenland, in the east, is warmer, near the Hungarian border. Blaufränkisch gives structured, peppery reds; Zweigelt, a cross of Blaufränkisch and St. Laurent, gives soft, cherry reds. Around the shallow Neusiedlersee lake, mists favour noble rot, and Rust is famous for sweet Ausbruch.",
+      "body": "Burgenland, in the warmer east, makes reds: Blaufränkisch, structured and peppery, and Zweigelt, soft and cherry-like. Around the shallow Neusiedlersee lake, mists favour noble rot, giving fine sweet wines.",
       "highlight": "Blaufränkisch, Zweigelt, Neusiedlersee"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which is Austria's signature white grape?",
-      "options": [
-        "Riesling",
-        "Grüner Veltliner",
-        "Chardonnay",
-        "Welschriesling"
-      ],
-      "answer": 1,
-      "explanation": "Grüner Veltliner covers about a third of Austria's vineyards."
+      "type": "trueFalse",
+      "prompt": "Austria's wines are almost all sweet.",
+      "answer": false,
+      "explanation": "Most are dry, like Grüner Veltliner and Riesling. Sweet wines come mainly from around the Neusiedlersee."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Austria's Danube regions make Grüner Veltliner and dry Riesling",
-        "The Wachau uses Steinfeder, Federspiel and Smaragd",
+        "Grüner Veltliner gives peppery, citrus whites",
+        "The Wachau grades dry wines as Steinfeder, Federspiel and Smaragd",
         "Burgenland makes Blaufränkisch reds and noble rot sweet wines"
       ]
     }

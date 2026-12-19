@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Seafood",
-      "body": "Albariño is Galicia's seafood wine: pulpo a la gallega, octopus with paprika, mussels, scallops, clams, oysters and grilled fish. Its acidity and saline edge match the sea. It also suits ceviche, sushi and light Asian dishes.",
-      "highlight": "Pulpo, shellfish, ceviche"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 8 to 10 degrees. Most is best within two to three years. Lees-aged and top examples can age five to ten years. In Galicia, it's often served in a white ceramic cup, a cunca, for local wines.",
-      "highlight": "8 to 10 degrees"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Galician dish is a classic match for Albariño?",
+      "prompt": "Florianópolis, a platter of fresh oysters by the sea. Which white fits best?",
       "options": [
-        "Pulpo a la gallega",
-        "Roast beef",
-        "Chocolate cake",
-        "Lamb tagine"
+        "Albariño",
+        "Oaked Chardonnay",
+        "Sweet Moscato",
+        "Gewürztraminer"
       ],
       "answer": 0,
-      "explanation": "Octopus with paprika and olive oil suits Albariño's acidity and salinity."
+      "explanation": "Acidity and a salty edge match the sea."
     },
     {
-      "type": "tip",
-      "body": "Albariño with a plate of mussels or oysters is about as close to a perfect pairing as it gets."
+      "type": "concept",
+      "title": "Seafood",
+      "body": "Albariño is Galicia's seafood wine: pulpo a la gallega, octopus with paprika and olive oil, mussels, scallops, clams, oysters and grilled fish. In Brazil, think casquinha de siri, oysters or ceviche. It also suits sushi and light Asian dishes.",
+      "highlight": "Octopus, shellfish, ceviche"
     },
     {
       "type": "trueFalse",
-      "prompt": "Most Albariño is best drunk within two to three years.",
+      "prompt": "Most Albariño is best within two or three years.",
       "answer": true,
-      "explanation": "Yes, though top examples can age longer."
+      "explanation": "Top examples can age longer."
+    },
+    {
+      "type": "concept",
+      "title": "Service",
+      "body": "Serve at 8 to 10 °C. Most is best young; lees-aged and top wines can age five to ten years. In Galicia, local wine is often poured into a white ceramic cup called a cunca.",
+      "highlight": "8 to 10 °C"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Albariño?",
+      "options": [
+        "Pulpo a la gallega",
+        "Casquinha de siri",
+        "Ceviche",
+        "Beef stew"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A rich beef stew needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Albariño suits octopus, shellfish and ceviche",
-        "Serve at 8 to 10 degrees",
+        "Serve at 8 to 10 °C",
         "Most is best young; top wines age"
       ]
     }

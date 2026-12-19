@@ -8,57 +8,58 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain how to approach a blind tasting",
-    "Use evidence from appearance, nose and palate",
-    "Reach a logical conclusion"
+    "Approach a blind tasting with a method",
+    "Use evidence from colour, nose and palate",
+    "Reach a reasoned conclusion"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Evidence first",
-      "body": "Blind tasting is reasoning, not guessing. Gather evidence: colour, aroma intensity and families, structure. Then ask what it suggests. Deep colour suggests thick skins or warmth. High acidity suggests a cool climate or a high-acid grape. Oak suggests ambition and price. Each clue narrows the options.",
-      "highlight": "Evidence before conclusions"
-    },
-    {
-      "type": "concept",
-      "title": "Narrowing down",
-      "body": "Build the argument in steps. Is it Old World or New World? Fruit-forward and ripe suggests New World or warm sites; earthy, savoury and restrained suggests Old World or cool sites. Then climate: cool, moderate or warm. Then grape. Then region and age. Stop when the evidence runs out, rather than forcing an answer.",
-      "highlight": "World, climate, grape, region, age"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "A red is pale ruby, high acidity, low tannin, red cherry and earthy notes. What is the most likely conclusion?",
+      "prompt": "Someone hands you a glass with the label hidden. What should you do first?",
       "options": [
-        "Barossa Shiraz",
-        "Burgundy Pinot Noir",
-        "Napa Cabernet",
-        "Malbec from Mendoza"
+        "Guess the most famous wine",
+        "Gather clues: colour, aroma, structure",
+        "Ask the price",
+        "Drink it fast"
       ],
       "answer": 1,
-      "explanation": "Pale colour, low tannin, high acidity and earthiness point to a cool-climate Pinot Noir, like Burgundy."
+      "explanation": "Blind tasting is reasoning, not guessing. Clues come first, conclusions after."
     },
     {
-      "type": "tip",
-      "body": "In blind tasting, the first impression is often right, but say why. If you can't justify a guess with evidence from the glass, keep looking."
+      "type": "concept",
+      "title": "Evidence first",
+      "body": "Look, smell, taste, and ask what each clue suggests. Deep colour hints at thick skins or warmth. High acidity hints at a cool climate. Toasty oak hints at ambition. Each clue narrows the options.",
+      "highlight": "Clues before conclusions"
     },
     {
       "type": "ordering",
       "prompt": "Put the steps of a blind conclusion in order.",
       "items": [
-        "Gather evidence from the glass",
-        "Decide Old World or New World",
+        "Gather clues from the glass",
         "Judge the climate",
         "Identify the grape",
         "Name the region and age"
       ],
-      "explanation": "Each step narrows the possibilities using the evidence before it."
+      "explanation": "Each step narrows the options using the one before it."
+    },
+    {
+      "type": "concept",
+      "title": "Narrowing down",
+      "body": "Ripe, fruity and generous suggests a warm place; earthy, savoury and restrained suggests a cool one. From climate, move to grape, then region and age. Stop when the evidence runs out instead of forcing an answer.",
+      "highlight": "Climate, grape, region, age"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "In blind tasting, a good guess needs no explanation.",
+      "answer": false,
+      "explanation": "Always say why. If you can't back a guess with clues from the glass, keep looking."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Blind tasting is reasoning from evidence",
-        "Narrow from world to climate, grape, region and age",
+        "Narrow down from climate to grape, region and age",
         "Stop when the evidence runs out"
       ]
     }

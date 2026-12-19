@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape, the valley, like Valle del Maipo, and sometimes Alto Maipo, Costa, Entre Cordilleras or Andes, descriptors added in 2011 to show position. Chile requires 85% of a named grape, valley and vintage. Reserva and Gran Reserva indicate minimum alcohol, and Gran Reserva some oak, but rules are loose.",
-      "highlight": "Valley plus Andes, Costa or Entre Cordilleras"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Maipo Cabernet suits grilled beef, lamb and Chilean dishes like pastel de choclo, a corn and beef pie, and asado. Carmenère suits spicy dishes, grilled pork and dishes with roasted peppers. Serve at 16 to 18 degrees. Top Maipo Cabernet ages 10 to 20 years.",
-      "highlight": "Beef, lamb, pastel de choclo"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does Andes on a Chilean label indicate?",
+      "prompt": "A Chilean label says Andes after the valley name. What does that tell you?",
       "options": [
         "The vineyard is in the Andean foothills",
         "The wine is sweet",
@@ -35,23 +23,47 @@
         "The wine is sparkling"
       ],
       "answer": 0,
-      "explanation": "One of three position descriptors since 2011."
+      "explanation": "Andes, Entre Cordilleras and Costa show where in the valley the grapes grow."
     },
     {
-      "type": "tip",
-      "body": "Carmenère's peppery spice works well with Chilean food seasoned with merkén, a smoked chilli spice."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Chile requires 85% of a named grape, valley and vintage. Reserva and Gran Reserva mean a minimum alcohol level, and Gran Reserva some oak, but the rules are loose: the producer matters more.",
+      "highlight": "Valley plus Andes, Costa or Entre Cordilleras"
     },
     {
       "type": "trueFalse",
-      "prompt": "Chile requires 85% of a named grape on the label.",
-      "answer": true,
-      "explanation": "Yes."
+      "prompt": "Gran Reserva on a Chilean label guarantees a long-aged wine.",
+      "answer": false,
+      "explanation": "The rules are loose; it says little about ageing."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Maipo Cabernet suits grilled beef, lamb and pastel de choclo, a corn and beef pie, or a Brazilian churrasco. Carmenère suits spicy food and grilled pork. Serve at 16 to 18 °C.",
+      "highlight": "Beef, lamb, churrasco"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Maipo Cabernet?",
+      "options": [
+        "Churrasco",
+        "Lamb",
+        "Pastel de choclo",
+        "Raw oysters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show the valley and a position descriptor like Andes",
+        "Labels show the valley and a position word like Andes",
         "Maipo Cabernet suits beef and lamb; Carmenère suits spice",
         "Top Maipo Cabernet ages 10 to 20 years"
       ]

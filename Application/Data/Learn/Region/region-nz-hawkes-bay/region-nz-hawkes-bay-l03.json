@@ -10,37 +10,37 @@
   "objectives": [
     "Explain how Gimblett Gravels formed",
     "Explain why it suits red grapes",
-    "Explain its winegrowers' district"
+    "Explain its soil-based district"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A river changed course",
-      "body": "Gimblett Gravels is an area of about 800 hectares west of Hastings. It's the old bed of the Ngaruroro River, which changed course after a flood in 1867, leaving deep, stony gravel. The land was once considered useless for farming and was nearly quarried for gravel.",
-      "highlight": "Old riverbed since 1867"
+      "type": "multipleChoice",
+      "prompt": "In 1867, a flood made a river change course, leaving a strip of bare stones. That land almost became a quarry. What is it today?",
+      "options": [
+        "One of New Zealand's best red wine areas",
+        "A car park",
+        "A lake",
+        "A beach"
+      ],
+      "answer": 0,
+      "explanation": "Gimblett Gravels, west of Hastings, is now prized for reds."
     },
     {
       "type": "concept",
       "title": "Warm, stony soil",
-      "body": "The gravel soils drain quickly and store the sun's heat, releasing it at night, making the area a few degrees warmer than its surroundings. Low fertility limits vigour. That helps Cabernet Sauvignon, Merlot and Syrah ripen fully, giving concentrated, structured wines. Irrigation is needed, as the gravel holds little water.",
+      "body": "The gravel drains fast and stores the sun's heat, releasing it at night, so the area is a few degrees warmer. Poor soil limits growth. Cabernet, Merlot and Syrah ripen fully.",
       "highlight": "Gravel stores heat"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does Gimblett Gravels suit red grapes?",
-      "options": [
-        "Stony soil drains and stores heat",
-        "It's very fertile clay",
-        "It's shaded",
-        "It's frozen in summer"
-      ],
-      "answer": 0,
-      "explanation": "Warm gravel helps late-ripening reds."
+      "type": "trueFalse",
+      "prompt": "Gimblett Gravels vineyards usually need irrigation.",
+      "answer": true,
+      "explanation": "The gravel holds very little water."
     },
     {
       "type": "concept",
-      "title": "A defined district",
-      "body": "In 2001, producers created the Gimblett Gravels Winegrowing District, defined by soil type rather than political boundaries, a rare approach. Wines labelled Gimblett Gravels must come at least 95% from the district. The Bridge Pa Triangle, nearby, is another warm, red-focused sub-area.",
+      "title": "Defined by soil",
+      "body": "In 2001, producers drew the Gimblett Gravels district by soil type, not by political borders, a rare approach. Wines with its name must come at least 95% from inside it.",
       "highlight": "Defined by soil, since 2001"
     },
     {
@@ -57,7 +57,7 @@
         1,
         2
       ],
-      "explanation": "It's low in fertility and drains fast."
+      "explanation": "It's poor soil that drains fast."
     },
     {
       "type": "summary",

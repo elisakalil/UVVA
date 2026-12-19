@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Brunello di Montalcino must be 100% Sangiovese.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "And age at least five years."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Chianti Classico's top level, since 2014, is ____ Selezione.",
+      "prompt": "Chianti Classico's top level is ____ Selezione.",
       "options": [
         "Gran",
         "Alta",

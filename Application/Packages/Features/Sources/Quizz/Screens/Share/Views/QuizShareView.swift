@@ -21,5 +21,6 @@ struct QuizShareView: View {
         } onFinish: {
             onFinish()
         }
+        .environment(\.shareContent, "map")
     }
 }

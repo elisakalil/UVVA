@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A Neapolitan ragù has been simmering for hours, like the nonna's Sunday sauce. Which wine?",
+      "options": [
+        "A mature Taurasi",
+        "A light Pinot Grigio",
+        "A sweet Moscato",
+        "A young rosé"
+      ],
+      "answer": 0,
+      "explanation": "A regional match that has lasted generations."
+    },
+    {
       "type": "concept",
       "title": "Rich, savoury food",
-      "body": "Aglianico's tannin and acidity suit rich, savoury dishes: slow-cooked ragù, braised lamb, roast pork, sausages and hard cheeses like aged pecorino. Its acidity also handles tomato-based sauces. Avoid delicate fish or very sweet sauces.",
+      "body": "Aglianico's tannin and acidity suit rich dishes: slow-cooked ragù, braised lamb, roast pork, sausages and aged pecorino. Its acidity handles tomato sauce. In Brazil, think carne de panela or a Sunday sauce. Avoid delicate fish and sweet sauces.",
       "highlight": "Ragù, lamb, pecorino"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Young Taurasi is best opened and drunk right away, without decanting.",
+      "answer": false,
+      "explanation": "Its firm tannin needs air and, ideally, years in bottle."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees. Young Taurasi and Vulture are firm and benefit from decanting for two hours. Good examples age 15 to 25 years, softening into leather, tobacco and dried cherry. Lighter Campania Aglianico is drinkable after two or three years.",
+      "body": "Serve at 16 to 18 °C. Young Taurasi and Vulture are firm; decant them for about two hours. Good examples age 15 to 25 years, softening into leather, tobacco and dried cherry. Lighter Campania Aglianico is ready after two or three years.",
       "highlight": "Top wines age 15 to 25 years"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does Aglianico suit tomato-based sauces?",
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Aglianico?",
       "options": [
-        "Its high acidity matches the tomato's acidity",
-        "It's very sweet",
-        "It has no tannin",
-        "It's a white wine"
+        "Slow-cooked ragù",
+        "Braised lamb",
+        "Aged pecorino",
+        "Delicate white fish"
       ],
-      "answer": 0,
-      "explanation": "Acidic food needs a wine with at least as much acidity."
-    },
-    {
-      "type": "tip",
-      "body": "Pair a mature Taurasi with a Neapolitan ragù simmered for hours. It's a regional match that's lasted generations."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Young Taurasi is best drunk immediately without decanting.",
-      "answer": false,
-      "explanation": "Not true. Its firm tannins benefit from air and, ideally, years in bottle."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its tannin would overwhelm delicate fish."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Aglianico suits ragù, lamb and aged pecorino",
-        "Its acidity handles tomato sauces",
+        "Its acidity handles tomato sauce",
         "Decant young wines; the best age 15 to 25 years"
       ]
     }

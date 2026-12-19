@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Tempranillo covers about 88% of Rioja's red vineyards: red cherry, strawberry, leather and tobacco, with moderate acidity. Garnacha adds body, alcohol and red fruit, especially in the warmer east. Graciano adds acidity, colour and aroma, but is low-yielding. Mazuelo, Carignan, adds acidity and tannin. Maturana Tinta is a revived native.",
-      "highlight": "Tempranillo, Garnacha, Graciano, Mazuelo"
+      "type": "multipleChoice",
+      "prompt": "Which grape fills almost nine in ten of Rioja's red vineyards?",
+      "options": [
+        "Tempranillo",
+        "Garnacha",
+        "Graciano",
+        "Cabernet Sauvignon"
+      ],
+      "answer": 0,
+      "explanation": "Tempranillo is the backbone; the others add what it lacks."
     },
     {
       "type": "concept",
-      "title": "Whites and rosés",
-      "body": "White Rioja is mainly Viura, Macabeo elsewhere, with Malvasía and Garnacha Blanca, and since 2007, some Tempranillo Blanco, Verdejo and others. Traditional white Rioja is aged long in oak, nutty and oxidative, as at López de Heredia. Rioja also makes rosado, mostly from Garnacha and Tempranillo.",
-      "highlight": "Viura for whites"
+      "title": "Reds",
+      "body": "Tempranillo gives red cherry, strawberry, leather and tobacco. Garnacha adds body and warmth, especially in the east. Graciano adds acidity and perfume; Mazuelo, which is Carignan, adds tannin.",
+      "highlight": "Tempranillo, Garnacha, Graciano, Mazuelo"
     },
     {
       "type": "matchPairs",
@@ -35,11 +41,11 @@
         },
         {
           "left": "Garnacha",
-          "right": "Body and alcohol"
+          "right": "Body and warmth"
         },
         {
           "left": "Graciano",
-          "right": "Acidity and aroma"
+          "right": "Acidity and perfume"
         },
         {
           "left": "Viura",
@@ -49,27 +55,23 @@
       "explanation": "Rioja blends grapes for balance."
     },
     {
-      "type": "tip",
-      "body": "Traditional white Rioja, aged for years in oak, is one of Spain's most distinctive wines, nutty and complex."
+      "type": "concept",
+      "title": "Whites and rosés",
+      "body": "White Rioja is mainly Viura. The traditional style spends years in oak and turns nutty and complex, as at López de Heredia. Rioja also makes rosado, mostly from Garnacha.",
+      "highlight": "Viura for whites"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What share of Rioja's red vineyards is Tempranillo?",
-      "options": [
-        "About 88%",
-        "About 10%",
-        "100%",
-        "About 50%"
-      ],
-      "answer": 0,
-      "explanation": "Tempranillo dominates."
+      "type": "trueFalse",
+      "prompt": "Traditional white Rioja can age for years in oak.",
+      "answer": true,
+      "explanation": "It becomes nutty and complex, one of Spain's most distinctive whites."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Tempranillo is about 88% of Rioja's reds",
-        "Garnacha, Graciano and Mazuelo add body, acidity and colour",
+        "Tempranillo fills almost 90% of Rioja's red vineyards",
+        "Garnacha, Graciano and Mazuelo add body, acidity and tannin",
         "Viura leads the whites"
       ]
     }

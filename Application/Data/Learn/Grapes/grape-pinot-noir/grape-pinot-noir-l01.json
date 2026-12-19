@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Red fruit and earth",
-      "body": "Pinot Noir gives pale to medium ruby wines with red cherry, raspberry, strawberry and, with age, earthy notes of mushroom, forest floor and game. Tannins are low to medium and silky, acidity high. Its delicacy and complexity make it one of the most prized grapes, and Burgundy is its home.",
-      "highlight": "Red fruit, silk, earth"
-    },
-    {
-      "type": "concept",
-      "title": "Thin skins, tight bunches",
-      "body": "Pinot Noir's skins are thin and low in colour pigments, so its wines are pale and low in tannin. Its tight bunches, shaped like a pine cone, which may give it its name, trap moisture and invite rot. It buds early, risking frost, and mutates easily, with hundreds of clones. It's one of the oldest known grapes, recorded in Burgundy in the 14th century.",
-      "highlight": "Thin skins, pine-cone bunches"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Pinot Noir usually pale in colour?",
+      "prompt": "You can read a page through this red. It smells of cherry, raspberry and mushroom. Which grape?",
       "options": [
-        "Its skins are thin and low in pigment",
-        "It's blended with white grapes",
-        "It's aged in white oak",
-        "It's picked unripe"
+        "Pinot Noir",
+        "Syrah",
+        "Malbec",
+        "Tannat"
       ],
       "answer": 0,
-      "explanation": "Thin skins with few pigments give pale colour and low tannin."
+      "explanation": "Translucent colour, red fruit and earth point to Pinot Noir."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale ruby, translucent colour. On the nose, red cherry, raspberry and often earthy or floral notes. On the palate, high acidity, silky low tannin and a long, fine finish. If you can read a page through the wine and it smells of red fruit and earth, think Pinot Noir.",
-      "highlight": "Translucent, red fruit, silky"
+      "title": "Red fruit and earth",
+      "body": "Pinot Noir gives pale to medium ruby wines with red cherry, raspberry and strawberry; with age, mushroom, forest floor and game. Tannins are low and silky, acidity high. Its delicacy and complexity make it one of the most prized grapes. Burgundy is its home.",
+      "highlight": "Red fruit, silk, earth"
     },
     {
       "type": "trueFalse",
       "prompt": "Pinot Noir's tight bunches make it prone to rot.",
       "answer": true,
-      "explanation": "Yes. Tight, compact bunches trap moisture, inviting rot in damp weather."
+      "explanation": "Compact bunches trap moisture in damp weather."
+    },
+    {
+      "type": "concept",
+      "title": "Thin skins, tight bunches",
+      "body": "Pinot Noir's skins are thin and low in pigment, so its wines are pale and low in tannin. Its tight bunches, shaped like a pine cone, may give it its name, and invite rot. It buds early, risking frost. It's one of the oldest known grapes.",
+      "highlight": "Thin skins, pine-cone bunches"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Pinot Noir?",
+      "options": [
+        "Translucent ruby colour",
+        "Red fruit and earthy notes",
+        "Silky, low tannin",
+        "Inky colour, heavy tannin"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pinot is never inky or heavy."
     },
     {
       "type": "summary",

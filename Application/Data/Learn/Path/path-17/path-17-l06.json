@@ -9,21 +9,44 @@
   "isReview": false,
   "objectives": [
     "Explain the effect of barrel size and age",
-    "Compare French, American and other oaks",
-    "Explain the effect of toast"
+    "Compare French and American oak",
+    "Explain toast"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Size and age",
-      "body": "Smaller barrels have more wood surface per litre, so they add more flavour and oxygen. A 225-litre barrique gives much more effect than a 500-litre puncheon or a 2,000-litre foudre. New barrels give the most flavour; after three or four fills they are called neutral, giving oxygen but little flavour.",
-      "highlight": "Small and new: strongest effect"
+      "type": "multipleChoice",
+      "prompt": "Two wines spend a year in oak: one in a 225-litre barrel, the other in a 2,000-litre cask. Which tastes more of wood?",
+      "options": [
+        "The 225-litre barrel",
+        "The 2,000-litre cask",
+        "Both the same",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "A small barrel has more wood surface per litre, so it gives more flavour and oxygen."
     },
     {
       "type": "concept",
-      "title": "Origin and grain",
-      "body": "French oak, mainly from forests like Tronçais and Allier, has tight grain and gives fine tannins and subtle spice. American oak, Quercus alba, gives more vanilla and coconut, from compounds called lactones. Staves are often seasoned outdoors for two to three years to soften harsh tannins. Eastern European oak offers a cheaper, French-like alternative.",
-      "highlight": "French: subtle. American: coconut and vanilla."
+      "title": "Size and age",
+      "body": "Smaller barrels have more wood per litre, so they add more flavour and oxygen. New barrels give the most flavour; after three or four uses they are called neutral, adding little flavour but still some oxygen.",
+      "highlight": "Small and new: strongest effect"
+    },
+    {
+      "type": "ordering",
+      "prompt": "Order these barrels from strongest to weakest oak effect.",
+      "items": [
+        "New 225-litre barrique",
+        "Second-use barrique",
+        "Used 500-litre barrel",
+        "Old 2,000-litre cask"
+      ],
+      "explanation": "Smaller and newer means more flavour; larger and older means less."
+    },
+    {
+      "type": "concept",
+      "title": "Origin and toast",
+      "body": "French oak gives fine tannin and subtle spice; American oak, vanilla and coconut. Barrels are bent over fire, which toasts the inside: light toast keeps fresh wood, medium gives vanilla and caramel, heavy gives coffee and smoke.",
+      "highlight": "French: subtle. American: coconut."
     },
     {
       "type": "matchPairs",
@@ -34,7 +57,7 @@
           "right": "More oak effect"
         },
         {
-          "left": "Large foudre",
+          "left": "Large old cask",
           "right": "Gentle, little flavour"
         },
         {
@@ -49,24 +72,12 @@
       "explanation": "Barrel size, origin and toast each change the result."
     },
     {
-      "type": "concept",
-      "title": "Toast",
-      "body": "Barrels are bent over fire, which toasts the inside. Light toast keeps more wood tannin and gives fresh oak notes. Medium toast gives vanilla, caramel and spice. Heavy toast gives coffee, smoke and roasted notes, and less oak tannin. Toast is ordered to suit the wine.",
-      "highlight": "Light, medium, heavy toast"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "A neutral barrel adds no oxygen to the wine.",
-      "answer": false,
-      "explanation": "Not true. A neutral barrel adds little flavour, but still lets small amounts of oxygen in through the wood and joints."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Small, new barrels have the strongest effect",
         "French oak is subtle; American oak gives coconut and vanilla",
-        "Toast level shapes flavours from fresh wood to smoke"
+        "Toast shapes flavours from fresh wood to smoke"
       ]
     }
   ]

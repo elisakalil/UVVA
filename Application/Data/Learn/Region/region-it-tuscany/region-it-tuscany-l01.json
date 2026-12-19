@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Chianti's borders were drawn by law more than 300 years ago.",
+      "answer": true,
+      "explanation": "In 1716, Cosimo III de' Medici defined Chianti, one of the world's first legal wine regions."
+    },
+    {
       "type": "concept",
       "title": "Hills and coast",
-      "body": "Tuscany, in central Italy, stretches from the Apennines in the east to the Tyrrhenian Sea in the west. Most vineyards are on hills between 150 and 600 m, among olive groves and cypresses. The heart is Chianti, between Florence and Siena. South are Montalcino and Montepulciano; on the coast, Bolgheri and the Maremma.",
+      "body": "Tuscany runs from the Apennines to the sea. Most vines grow on hills among olive trees and cypresses. The heart is Chianti, between Florence and Siena; further south, Montalcino and Montepulciano; on the coast, Bolgheri.",
       "highlight": "Chianti, Montalcino, the coast"
     },
     {
+      "type": "multipleChoice",
+      "prompt": "Tuscany's summers are hot. What keeps its Sangiovese fresh?",
+      "options": [
+        "Hills and altitude bring cool nights",
+        "Constant rain",
+        "Snow in summer",
+        "Irrigation with seawater"
+      ],
+      "answer": 0,
+      "explanation": "Cool hillside nights preserve acidity."
+    },
+    {
       "type": "concept",
-      "title": "Mediterranean with altitude",
-      "body": "Tuscany has a Mediterranean climate: hot, dry summers and mild winters. Inland, altitude and hills bring cool nights that preserve acidity. The coast is warmer, with sea breezes. Soils include galestro, a crumbly schist-like marl, and alberese, a hard limestone, both prized for Sangiovese.",
+      "title": "Soils",
+      "body": "Tuscany's climate is Mediterranean, cooled by altitude inland and by sea breezes on the coast. Two soils are prized for Sangiovese: galestro, a crumbly marl, and alberese, a hard limestone.",
       "highlight": "Galestro and alberese"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which soils are prized for Sangiovese in Tuscany?",
+      "type": "selectMultiple",
+      "prompt": "Which are Tuscan wine areas?",
       "options": [
-        "Galestro and alberese",
-        "Slate and quartz",
-        "Volcanic ash",
-        "Peat"
+        "Chianti",
+        "Montalcino",
+        "Bolgheri",
+        "Barolo"
       ],
-      "answer": 0,
-      "explanation": "Galestro marl and alberese limestone give fine Sangiovese."
-    },
-    {
-      "type": "concept",
-      "title": "History",
-      "body": "The Etruscans made wine here before the Romans. In 1716, Cosimo III de' Medici, Grand Duke of Tuscany, defined the boundaries of Chianti, Carmignano, Pomino and Valdarno, one of the earliest legal wine regions. In the 1870s, Baron Bettino Ricasoli set a Chianti formula led by Sangiovese.",
-      "highlight": "Cosimo III's 1716 boundaries"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Chianti's borders were defined in 1716.",
-      "answer": true,
-      "explanation": "Yes, by Cosimo III de' Medici."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Barolo is in Piedmont."
     },
     {
       "type": "summary",

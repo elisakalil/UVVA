@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Brunello di Montalcino",
-      "body": "Montalcino, a hill town about 40 km south of Siena, is warmer and drier than Chianti. Brunello di Montalcino, DOCG since 1980, must be 100% Sangiovese, aged at least five years, two in oak; Riserva six years. The Biondi-Santi family created it in the late 19th century. Rosso di Montalcino is a younger, lighter version.",
-      "highlight": "100% Sangiovese, five years"
+      "type": "trueFalse",
+      "prompt": "Brunello di Montalcino must be 100% Sangiovese.",
+      "answer": true,
+      "explanation": "And it must age at least five years before release."
     },
     {
       "type": "concept",
-      "title": "Vino Nobile di Montepulciano",
-      "body": "Montepulciano, east of Montalcino, makes Vino Nobile di Montepulciano DOCG from at least 70% Sangiovese, here called Prugnolo Gentile, aged at least two years. It's often softer than Brunello and more structured than Chianti. Since 2021, Pieve, a top tier from defined sub-areas, has been introduced.",
-      "highlight": "At least 70% Prugnolo Gentile"
+      "title": "Brunello",
+      "body": "Montalcino, south of Siena, is warmer and drier than Chianti. Brunello di Montalcino is 100% Sangiovese, aged at least five years, two in oak. Rosso di Montalcino is its younger, lighter sibling.",
+      "highlight": "100% Sangiovese, five years"
     },
     {
       "type": "matchPairs",
@@ -49,27 +49,29 @@
       "explanation": "Each Tuscan red has its own rules."
     },
     {
-      "type": "tip",
-      "body": "Don't confuse Vino Nobile di Montepulciano, a Tuscan Sangiovese, with Montepulciano d'Abruzzo, a different grape from another region."
+      "type": "concept",
+      "title": "Vino Nobile",
+      "body": "Montepulciano makes Vino Nobile di Montepulciano, mostly from Sangiovese, here called Prugnolo Gentile. It's often softer than Brunello. Don't confuse it with Montepulciano d'Abruzzo, a different grape and region.",
+      "highlight": "Not Montepulciano d'Abruzzo"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Who created Brunello di Montalcino?",
+      "prompt": "A label says Montepulciano d'Abruzzo. Is it the same as Vino Nobile di Montepulciano?",
       "options": [
-        "The Biondi-Santi family",
-        "The Medici",
-        "Angelo Gaja",
-        "Piero Antinori"
+        "No: it's a different grape from another region",
+        "Yes, exactly the same",
+        "Yes, but younger",
+        "Yes, but sweet"
       ],
       "answer": 0,
-      "explanation": "Biondi-Santi in the late 19th century."
+      "explanation": "Vino Nobile is a Tuscan town's Sangiovese; Montepulciano d'Abruzzo is a grape from the Adriatic coast."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Brunello is 100% Sangiovese, aged five years",
-        "Vino Nobile is at least 70% Prugnolo Gentile",
+        "Vino Nobile is mostly Sangiovese from Montepulciano",
         "Montalcino is warmer and drier than Chianti"
       ]
     }

@@ -10,44 +10,54 @@
   "objectives": [
     "Describe Washington's geography",
     "Explain the rain shadow",
-    "Explain its scale"
+    "Explain its growth"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Seattle is famous for rain. Yet Washington's vineyards grow in a desert. How?",
+      "options": [
+        "The Cascade Mountains block the rain from the east side",
+        "The vines grow in greenhouses",
+        "They're in another state",
+        "It only rains in winter"
+      ],
+      "answer": 0,
+      "explanation": "East of the Cascades, rainfall can be as low as 150 to 200 mm a year."
+    },
+    {
       "type": "concept",
       "title": "A dry east",
-      "body": "Washington is the second largest wine-producing US state, after California, with about 24,000 hectares. Almost all vineyards lie east of the Cascade Mountains, far from rainy Seattle. The Columbia Valley AVA covers about a third of the state and contains most other AVAs, like Yakima Valley, Walla Walla Valley and Red Mountain.",
+      "body": "Washington is America's second largest wine state, after California. Almost all its vineyards lie east of the Cascades, in the vast Columbia Valley, far from rainy Seattle.",
       "highlight": "Second largest US wine state"
     },
     {
-      "type": "concept",
-      "title": "Rain shadow",
-      "body": "The Cascades block Pacific rain, so eastern Washington is a desert or semi-desert, with as little as 150 to 200 mm of rain a year. Summers are hot and long, with up to 17 hours of daylight at about 46 degrees north. Nights are cool. Irrigation from the Columbia, Yakima and Snake rivers makes vineyards possible.",
-      "highlight": "Desert, long days, irrigation"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is eastern Washington so dry?",
-      "options": [
-        "The Cascade Mountains block Pacific rain",
-        "It's near the equator",
-        "It's at sea level",
-        "It has monsoons"
-      ],
-      "answer": 0,
-      "explanation": "A strong rain shadow."
+      "type": "trueFalse",
+      "prompt": "Summer days in eastern Washington can last about 17 hours.",
+      "answer": true,
+      "explanation": "Its northern latitude gives long days; nights stay cool."
     },
     {
       "type": "concept",
-      "title": "Growth",
-      "body": "Washington's wine industry is young. In 1969, Chateau Ste. Michelle and Columbia Winery began serious winemaking. From about 20 wineries in 1981, there are now over 1,000. Walla Walla, Woodinville, near Seattle, where many wineries have tasting rooms, and the Yakima Valley are centres.",
+      "title": "Fast growth",
+      "body": "Serious winemaking began only in the late 1960s. From about 20 wineries in 1981, Washington now has over 1,000. Walla Walla and the Yakima Valley are key centres.",
       "highlight": "From 20 wineries to over 1,000"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Most Washington vineyards are near rainy Seattle.",
-      "answer": false,
-      "explanation": "Not true. Almost all are east of the Cascades, in a dry desert."
+      "type": "selectMultiple",
+      "prompt": "What describes eastern Washington?",
+      "options": [
+        "Desert or near-desert",
+        "Long summer days",
+        "Cool nights",
+        "Constant rain"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The rain falls west of the mountains."
     },
     {
       "type": "summary",

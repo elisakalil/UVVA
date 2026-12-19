@@ -38,7 +38,7 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which grape is about two-thirds of the valley's vineyards?",
+      "prompt": "Which grape fills about two-thirds of the valley's vineyards?",
       "options": [
         "Pinot Noir",
         "Cabernet Sauvignon",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Oregon requires 90% of a named grape on most labels.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "Stricter than the US 75%."
     },
     {
       "type": "selectMultiple",
@@ -68,11 +68,11 @@
         1,
         2
       ],
-      "explanation": "Its tannins are silky, not very high."
+      "explanation": "Its tannins are silky."
     },
     {
       "type": "fillBlank",
-      "prompt": "The Willamette Valley lies at about ____ degrees north.",
+      "prompt": "The Willamette Valley lies at about ____ degrees north, like Burgundy.",
       "options": [
         "45",
         "30",

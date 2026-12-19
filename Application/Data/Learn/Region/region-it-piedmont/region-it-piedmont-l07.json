@@ -27,7 +27,7 @@
         },
         {
           "left": "Nizza",
-          "right": "Top Barbera DOCG"
+          "right": "Top Barbera"
         },
         {
           "left": "Moscato d'Asti",
@@ -38,7 +38,7 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which slopes are reserved for Nebbiolo?",
+      "prompt": "Which slopes are kept for Nebbiolo?",
       "options": [
         "The warmest, south-facing ones",
         "The coolest",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Barolo must be 100% Nebbiolo.",
       "answer": true,
-      "explanation": "Yes, like Barbaresco."
+      "explanation": "Like Barbaresco."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Piedmont's official vineyard areas in Barolo are called ____.",
+      "prompt": "Barolo's official named vineyards are called ____.",
       "options": [
         "MGA",
         "UGA",
@@ -86,10 +86,10 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Piedmont is foggy, hilly and all DOC or DOCG",
+        "Piedmont is foggy and hilly, at the foot of the Alps",
         "Nebbiolo makes Barolo and Barbaresco on the best slopes",
         "Barbera, Dolcetto and Moscato make everyday wines",
-        "Its rich food, from truffle to brasato, suits its wines"
+        "Its rich food, from truffle to braised beef, suits its wines"
       ]
     }
   ]

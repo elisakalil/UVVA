@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Barbera's high acidity makes it useful in hot climates.",
+      "answer": true,
+      "explanation": "It keeps wines fresh even in heat."
+    },
+    {
       "type": "concept",
       "title": "Asti and Alba",
-      "body": "Barbera's two main zones are Asti and Alba. Barbera d'Asti, a DOCG since 2008, is the larger zone, often lighter and fresher, with Nizza, a DOCG since 2014, as its top area. Barbera d'Alba, a DOC, grows on sites not given to Nebbiolo, giving fuller, richer wines.",
-      "highlight": "Barbera d'Asti and Nizza; Barbera d'Alba"
+      "body": "Barbera d'Asti, a DOCG, is the larger zone, often lighter and fresher; Nizza is its top area, with at least 18 months' ageing. Barbera d'Alba, a DOC, grows on sites not given to Nebbiolo, giving fuller, richer wines.",
+      "highlight": "Asti, Nizza, Alba"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "In Alba, why does Barbera often get the second-best slopes?",
+      "options": [
+        "The warmest go to Nebbiolo",
+        "Barbera hates sun",
+        "It's banned on hills",
+        "It ripens in winter"
+      ],
+      "answer": 0,
+      "explanation": "Nebbiolo needs the warmest sites to ripen."
     },
     {
       "type": "concept",
       "title": "Beyond Piedmont",
-      "body": "Barbera grows in Lombardy's Oltrepò Pavese and Emilia-Romagna, where it's sometimes made fizzy. Italian immigrants took it to California and Argentina. Australia has small plantings. Its high acidity makes it useful in hot climates, where it keeps freshness.",
-      "highlight": "Oltrepò, California, Argentina"
+      "body": "Barbera also grows in Lombardy's Oltrepò Pavese and in Emilia-Romagna, where it's sometimes fizzy. Abroad, it's in California, Argentina, Australia and southern Brazil. Low yields and good sites give depth; overcropped Barbera tastes thin and sour.",
+      "highlight": "Oltrepò, California, Brazil"
     },
     {
       "type": "matchPairs",
@@ -35,11 +53,11 @@
         },
         {
           "left": "Nizza",
-          "right": "Top Asti subzone"
+          "right": "Top Asti area"
         },
         {
           "left": "Barbera d'Alba",
-          "right": "Richer, sites near Nebbiolo"
+          "right": "Richer, near Nebbiolo"
         },
         {
           "left": "Oltrepò Pavese",
@@ -49,28 +67,12 @@
       "explanation": "Each zone gives Barbera a different weight."
     },
     {
-      "type": "tip",
-      "body": "Nizza is Barbera's top tier: a minimum of 18 months' ageing, 6 in wood, and grapes from the hills around Nizza Monferrato."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Barbera useful in hot climates?",
-      "options": [
-        "It keeps high acidity",
-        "It's very tannic",
-        "It ripens late",
-        "It's white"
-      ],
-      "answer": 0,
-      "explanation": "Its natural acidity keeps wines fresh even in heat."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Barbera d'Asti and Nizza are DOCGs; Barbera d'Alba is richer",
-        "It also grows in Lombardy, Emilia, California and Argentina",
-        "Its acidity is useful in warm regions"
+        "It also grows in Lombardy, Emilia and southern Brazil",
+        "Low yields give depth"
       ]
     }
   ]

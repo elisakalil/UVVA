@@ -9,37 +9,27 @@
   "isReview": false,
   "objectives": [
     "Read Loire labels",
-    "Know sweetness terms",
+    "Know the sweetness terms",
     "Pair Loire wines with food"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading labels",
-      "body": "Most Loire labels name the appellation, not the grape. Sweetness terms help for Chenin: sec, dry; demi-sec, off-dry; moelleux, sweet; doux, very sweet. Sur lie marks lees-aged Muscadet. Crémant de Loire and Saumur Brut mark traditional method sparkling wine.",
-      "highlight": "Sec, demi-sec, moelleux, doux"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Muscadet suits oysters and mussels. Sancerre suits goat's cheese, like crottin de Chavignol, and fish. Vouvray demi-sec suits pork and spicy food. Chinon suits charcuterie, rillettes and roast chicken, served slightly cool. Sweet Layon suits fruit tarts and blue cheese.",
-      "highlight": "Oysters, goat's cheese, rillettes"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which Loire cheese is a classic match for Sancerre?",
+      "prompt": "Which cheese is a classic match for Sancerre?",
       "options": [
-        "Crottin de Chavignol",
+        "Crottin de Chavignol, a goat's cheese",
         "Roquefort",
         "Parmesan",
         "Brie"
       ],
       "answer": 0,
-      "explanation": "Crottin de Chavignol is a goat's cheese from a Sancerre village."
+      "explanation": "Crottin de Chavignol comes from a village in Sancerre itself."
     },
     {
-      "type": "tip",
-      "body": "The Loire is one of France's best sources of value. Cabernet Franc from Chinon and Muscadet sur lie offer real character at modest prices."
+      "type": "concept",
+      "title": "Sweetness terms",
+      "body": "Chenin labels may show sweetness: sec, dry; demi-sec, off-dry; moelleux, sweet; doux, very sweet. Sur lie marks lees-aged Muscadet. Crémant de Loire marks traditional method sparkling wine.",
+      "highlight": "Sec, demi-sec, moelleux, doux"
     },
     {
       "type": "ordering",
@@ -51,6 +41,18 @@
         "Doux"
       ],
       "explanation": "Doux is the sweetest."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Muscadet suits oysters and mussels; Sancerre, goat's cheese and fish; demi-sec Vouvray, pork and spicy food; Chinon, served slightly cool, charcuterie and roast chicken. Sweet Layon suits fruit tarts and blue cheese.",
+      "highlight": "Oysters, goat's cheese, charcuterie"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "The Loire is one of France's best sources of value.",
+      "answer": true,
+      "explanation": "Chinon and Muscadet sur lie give real character at modest prices."
     },
     {
       "type": "summary",

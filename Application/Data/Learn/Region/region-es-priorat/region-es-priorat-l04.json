@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Priorat is Spain's largest wine region.",
       "answer": false,
-      "explanation": "Not true. It's small, about 2,000 hectares."
+      "explanation": "It's small, about 2,000 hectares."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Priorat became a DOQ, or DOCa, in ____.",
+      "prompt": "Priorat's dark slate soil is called ____.",
       "options": [
-        "2000",
-        "1991",
-        "1982",
-        "2009"
+        "llicorella",
+        "albariza",
+        "galestro",
+        "ponca"
       ],
-      "answer": "2000",
-      "explanation": "In 2000, Spain's second after Rioja."
+      "answer": "llicorella",
+      "explanation": "Llicorella."
     },
     {
       "type": "summary",
@@ -88,7 +88,7 @@
       "points": [
         "Priorat is steep and dry, on llicorella slate",
         "Old Garnacha and Cariñena give powerful, mineral reds",
-        "The 1989 revival led to DOQ status in 2000",
+        "The 1989 revival led to top status in 2000",
         "Its village classification maps the best sites"
       ]
     }

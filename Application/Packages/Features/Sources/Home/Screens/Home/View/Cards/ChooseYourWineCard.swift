@@ -16,6 +16,7 @@ struct ChooseYourWineCard: View {
     @State private var notes: [WineDiscovery.Note] = []
     /// The search for "Find my wine" is running: a second tap waits for it.
     @State private var isFinding = false
+    @Environment(\.analytics) private var analytics
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -75,6 +76,7 @@ struct ChooseYourWineCard: View {
     private func findWine() {
         guard !isFinding else { return }
         isFinding = true
+        analytics.track(.findMyWineSearched(notes: notes.count))
         let (wines, map, direction, type, country, notes, pairing) = (catalog.wines, palateMap, direction, type,
                                                                        country, notes, pairing)
         Task {

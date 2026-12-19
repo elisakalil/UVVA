@@ -246,8 +246,13 @@ struct LearnViewModelTests {
         #expect(player.lesson.id == "grape-tannat-l02")
         player.begin()
         for _ in 0..<12 where player.stepIndex != 5 {
-            if case .button(_, false) = player.footer, let index = player.stepIndex {
-                if case .fillBlank = player.lesson.steps[index] { player.tapWord("must") } else { player.tapOption(0) }
+            if player.footer == .hidden || player.footer == .button(title: "Check", isEnabled: false),
+               let index = player.stepIndex {
+                switch player.lesson.steps[index] {
+                case .fillBlank: player.tapWord("must")
+                case let .ordering(_, items, _): items.indices.forEach { player.tapOrderItem($0) }
+                default: player.tapOption(0)
+                }
             }
             player.primary()
         }
@@ -291,8 +296,13 @@ struct LearnViewModelTests {
         #expect(first.playerState == .cover)
         first.begin()
         for _ in 0..<12 where !first.isSummary {
-            if case .button(_, false) = first.footer, let index = first.stepIndex {
-                if case .fillBlank = first.lesson.steps[index] { first.tapWord("must") } else { first.tapOption(0) }
+            if first.footer == .hidden || first.footer == .button(title: "Check", isEnabled: false),
+               let index = first.stepIndex {
+                switch first.lesson.steps[index] {
+                case .fillBlank: first.tapWord("must")
+                case let .ordering(_, items, _): items.indices.forEach { first.tapOrderItem($0) }
+                default: first.tapOption(0)
+                }
             }
             first.primary()
         }
@@ -315,7 +325,7 @@ struct LearnViewModelTests {
 
     // MARK: LEARN-R14 · Voltar entre lições
 
-    @Test func LEARN_R14_aLessonOpenedFromAnother_backReturnsToIt_thenLeaves() async throws {
+    @Test func LEARN_R14_aLessonOpenedFromAnother_backReturnsToIt_thenGoesToTheStepBefore() async throws {
         let course = Fixture.course("grape-tannat", lessons: 2)
         let learning = LearningSpy([LessonProgress(lessonID: "grape-tannat-l01", courseID: course.id, currentStep: 5,
                                                    lastOpenedAt: Fixture.day)])
@@ -328,12 +338,18 @@ struct LearnViewModelTests {
         first.primary()
         await eventually { model.players.count == 2 }
         #expect(model.player?.lesson.id == "grape-tannat-l02")
+        // "Next lesson" already began it: it opens on its first step, and its cover is one step back.
+        #expect(model.player?.playerState == .step(0))
+        model.player?.back()
+        #expect(model.player?.playerState == .cover)
         model.player?.back()
         await eventually { model.players.count == 1 }
         await eventually { model.player?.lesson.id == first.lesson.id && !model.uiModel.isLoadingLesson }
         #expect(model.player?.lesson.id == first.lesson.id)
         #expect(model.player?.playerState == .step(5))
+        // Back is the step before, never a way out: only pulling the sheet down leaves.
         model.player?.back()
-        await eventually { model.player == nil }
+        #expect(model.player?.lesson.id == first.lesson.id)
+        #expect(model.player?.playerState == .step(4))
     }
 }

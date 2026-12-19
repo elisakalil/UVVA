@@ -36,6 +36,9 @@ public struct SettingsUIModel: Equatable {
     var deleteMyAccountText = String(localized: "Delete my account", bundle: .module)
     var whatYouHaveBuiltInText = String(localized: "What you have built in UVVA, ready to share.", bundle: .module)
     var makeChartPublicText = String(localized: "Make chart public", bundle: .module)
+    /// YOU-R22a.
+    var shareUsageDataText = String(localized: "Share usage data", bundle: .module)
+    var shareUsageDataNote = String(localized: "Anonymous use of the app helps us improve UVVA. Nothing you write, photograph or share is sent.", bundle: .module)
     var yourChangesCouldNotBeText = String(localized: "Your changes could not be saved. Try again.", bundle: .module)
     var yourAccountCouldNotBeText = String(localized: "Your account could not be deleted", bundle: .module)
     var nothingWasRemovedText = String(localized: "Nothing was removed. Check your connection and try again.", bundle: .module)

@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Labels and Marsala",
-      "body": "Labels show Sicilia DOC, Etna DOC, Cerasuolo di Vittoria DOCG, or Terre Siciliane IGT. Marsala, in the west, is a fortified wine from Grillo, Catarratto and Inzolia; styles range from Fine, a year old, to Vergine, dry, aged at least five years, often in a solera. It's Sicily's historic wine.",
-      "highlight": "Marsala: from Fine to Vergine"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Nero d'Avola suits pasta alla Norma, with aubergine and ricotta, grilled meat and pizza. Etna Rosso suits tuna, swordfish, mushrooms and lamb. Grillo and Carricante suit seafood, raw fish and caponata. Passito di Pantelleria suits cannoli, Sicily's ricotta pastries. Dry Marsala Vergine suits aged cheese.",
-      "highlight": "Pasta alla Norma, tuna, cannoli"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which wine is a classic with cannoli?",
       "options": [
@@ -35,25 +23,49 @@
         "Nero d'Avola"
       ],
       "answer": 0,
-      "explanation": "Sweet Zibibbo from Pantelleria suits ricotta pastries."
+      "explanation": "Sweet Zibibbo from Pantelleria suits Sicily's ricotta pastries."
     },
     {
-      "type": "tip",
-      "body": "Marsala Vergine, dry and nutty, is very different from the cooking Marsala many people know. Try it as an aperitif with almonds."
+      "type": "concept",
+      "title": "Marsala",
+      "body": "Marsala, from the west, is a fortified wine with styles from young and sweet to Vergine, dry and aged at least five years. Vergine is nutty and complex, very different from cooking Marsala.",
+      "highlight": "From sweet to dry Vergine"
     },
     {
       "type": "trueFalse",
       "prompt": "Marsala Vergine is a dry style.",
       "answer": true,
-      "explanation": "Yes, aged at least five years."
+      "explanation": "Aged at least five years, dry and nutty."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Nero d'Avola suits pasta alla Norma, with aubergine and ricotta, and grilled meat. Etna Rosso suits tuna and mushrooms. Grillo and Carricante suit seafood and caponata.",
+      "highlight": "Pasta alla Norma, tuna, seafood"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Etna Rosso?",
+      "options": [
+        "Grilled tuna",
+        "Mushrooms",
+        "Lamb",
+        "Very sweet desserts"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sweet desserts would make it taste sour."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels show Sicilia DOC, Etna DOC or Terre Siciliane IGT",
-        "Marsala ranges from young Fine to dry Vergine",
-        "Pair Nero d'Avola with pasta alla Norma; Pantelleria with cannoli"
+        "Marsala runs from sweet to dry Vergine",
+        "Nero d'Avola with pasta alla Norma; Pantelleria with cannoli"
       ]
     }
   ]

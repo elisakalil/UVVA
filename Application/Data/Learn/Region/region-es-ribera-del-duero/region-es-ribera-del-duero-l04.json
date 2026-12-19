@@ -23,7 +23,7 @@
         },
         {
           "left": "Vega Sicilia",
-          "right": "Historic estate, 1864"
+          "right": "Historic estate"
         },
         {
           "left": "Lechazo",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Ribera's reds must contain at least 75% Tinto Fino.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "The rest can be other grapes."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "2019"
       ],
       "answer": "1982",
-      "explanation": "In 1982."
+      "explanation": "In 1982; Vega Sicilia had been making wine there since 1864."
     },
     {
       "type": "summary",

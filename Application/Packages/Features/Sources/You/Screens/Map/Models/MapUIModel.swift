@@ -30,23 +30,37 @@ struct MapUIModel: Equatable {
         }
     }
 
-    /// Magnify each axis's movement on the history radar, keeping the same scale across all its snapshots.
+    /// How far the largest move on the history radar is drawn, as a share of the radar's radius.
+    static let historyLargestMove = 0.25
+    /// The most a move is magnified.
+    static let historyMaximumZoom = 10.0
+
+    /// The history radar. The last point is the current map, drawn exactly as at the top; every earlier point is
+    /// drawn away from it by one factor shared by all axes and points, so the moves keep their proportions and stay
+    /// visible however small. The factor never pushes a point off the radar.
     var historyChartValues: [[Double]] {
-        let measurements = snapshots.map { $0.map.chartValues }
+        let measurements = snapshots.map(\.map.chartValues)
         guard let latest = measurements.last else { return [] }
-
-        let axes = latest.indices.map { axis in
-            let values = measurements.map { $0[axis] }
-            let baseline = latest[axis]
-            let minimum = (values.min() ?? baseline) - baseline
-            let maximum = (values.max() ?? baseline) - baseline
-            let span = maximum - minimum
-            let scale = span > 0.1 ? 1 / span : 10.0
-            // Shift the whole axis if it hits an edge so distinct measurements never collapse there.
-            let origin = min(max(baseline, -minimum * scale), 1 - maximum * scale)
-            return values.map { origin + ($0 - baseline) * scale }
+        let zoom = Self.historyZoom(measurements, around: latest)
+        return measurements.map { values in
+            values.indices.map { axis in latest[axis] + (values[axis] - latest[axis]) * zoom }
         }
+    }
 
-        return measurements.indices.map { index in axes.map { $0[index] } }
+    /// One factor for every axis: large enough that the largest move shows, small enough to stay within 0...1.
+    static func historyZoom(_ measurements: [[Double]], around latest: [Double]) -> Double {
+        var largest = 0.0
+        var limit = historyMaximumZoom
+        for values in measurements {
+            for axis in values.indices {
+                let move = values[axis] - latest[axis]
+                guard abs(move) > 0.000001 else { continue }
+                largest = max(largest, abs(move))
+                let room = move > 0 ? 1 - latest[axis] : latest[axis]
+                limit = min(limit, room / abs(move))
+            }
+        }
+        guard largest > 0 else { return 1 }
+        return max(1, min(historyLargestMove / largest, limit))
     }
 }

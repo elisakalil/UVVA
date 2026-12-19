@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Amarone means the big bitter one. Bitter compared with what?",
+      "options": [
+        "Sweet Recioto, its older sibling",
+        "Coffee",
+        "Beer",
+        "Lemon"
+      ],
+      "answer": 0,
+      "explanation": "Recioto keeps its sugar; Amarone ferments almost dry."
+    },
+    {
       "type": "concept",
       "title": "Amarone and Recioto",
-      "body": "Recioto della Valpolicella is the oldest style: dried grapes fermented to leave sweetness. Amarone della Valpolicella, DOCG since 2010, is fermented almost dry, reaching 15 to 16% alcohol. Amarone means the big bitter one, compared with Recioto's sweetness. Legend says it was born when a Recioto fermented too far.",
-      "highlight": "Recioto sweet; Amarone dry"
+      "body": "Recioto della Valpolicella, the oldest style, ferments dried grapes and keeps sweetness. Amarone ferments them almost dry, reaching 15 to 16% alcohol. Legend says it was born from a Recioto that fermented too far. Amarone ages at least two years; Riserva four.",
+      "highlight": "Recioto sweet, Amarone dry"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Amarone is a sweet wine.",
+      "answer": false,
+      "explanation": "It's dry and powerful; Recioto is the sweet one."
     },
     {
       "type": "concept",
       "title": "Ripasso",
-      "body": "Ripasso, meaning re-passed, is made by refermenting young Valpolicella on the leftover skins of Amarone or Recioto. The skins add sugar, colour, tannin and dried fruit flavour, plus a few degrees of alcohol. The result sits between simple Valpolicella and Amarone, sometimes called baby Amarone.",
-      "highlight": "Valpolicella refermented on Amarone skins"
+      "body": "Ripasso, meaning re-passed, is young Valpolicella refermented on the leftover skins of Amarone or Recioto. The skins add colour, tannin, dried fruit and a little more alcohol. It sits between Valpolicella and Amarone, and is sometimes called baby Amarone.",
+      "highlight": "Refermented on Amarone skins"
     },
     {
       "type": "ordering",
@@ -35,24 +53,6 @@
         "Referment young Valpolicella on them"
       ],
       "explanation": "Ripasso borrows the skins left after Amarone is pressed, so Amarone comes first."
-    },
-    {
-      "type": "concept",
-      "title": "Ageing Amarone",
-      "body": "Amarone must age at least two years from January after harvest; Riserva at least four. Traditionally, it aged in large Slavonian oak casks; many producers now use French barriques. Producers like Quintarelli and Dal Forno made it famous worldwide.",
-      "highlight": "Two years minimum; Riserva four"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "How is Ripasso made?",
-      "options": [
-        "By drying grapes for six months",
-        "By refermenting Valpolicella on Amarone skins",
-        "By adding spirit",
-        "By blending with white wine"
-      ],
-      "answer": 1,
-      "explanation": "The leftover skins add body and flavour."
     },
     {
       "type": "summary",

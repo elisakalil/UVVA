@@ -8,26 +8,26 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain Germany's sweet Prädikat wines",
-    "Describe Austria's Ausbruch",
-    "Explain how acidity balances sugar"
+    "Read Germany's sweet Prädikat levels",
+    "Explain how acidity balances sugar",
+    "Describe Austria's Neusiedlersee"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Germany",
-      "body": "Germany's Prädikat levels start with Kabinett and Spätlese, which can be dry or sweet. The sweet wines rise from there. Auslese comes from selected very ripe bunches, sometimes with botrytis. Beerenauslese, BA, uses individually selected overripe berries, usually botrytised. Trockenbeerenauslese, TBA, uses dried, shrivelled botrytis berries, with a minimum of 150 to 154 degrees Oechsle. Eiswein uses frozen grapes.",
-      "highlight": "Auslese, BA, TBA, Eiswein"
+      "type": "trueFalse",
+      "prompt": "Trockenbeerenauslese is a dry wine, since trocken means dry.",
+      "answer": false,
+      "explanation": "Here trocken refers to dried berries, not a dry wine. TBA is among the sweetest wines in the world."
     },
     {
       "type": "concept",
-      "title": "Acidity",
-      "body": "Riesling's acidity, often 8 to 12 g/l in TBA, balances sugar that can exceed 300 g/l. Alcohol can be as low as 5.5 to 8%. This tension between sugar and acid is what lets German sweet wines feel lively, and lets them age for decades. Without acidity, they'd be syrupy.",
-      "highlight": "High acidity balances high sugar"
+      "title": "Germany's sweet ladder",
+      "body": "Above Kabinett and Spätlese, Germany's sweet wines climb: Auslese, from selected very ripe bunches; Beerenauslese, BA, from single overripe berries; and Trockenbeerenauslese, TBA, from dried, botrytised berries.",
+      "highlight": "Auslese, BA, TBA"
     },
     {
       "type": "ordering",
-      "prompt": "Order these Prädikat levels from least to most concentrated.",
+      "prompt": "Order these from least to most concentrated.",
       "items": [
         "Kabinett",
         "Spätlese",
@@ -35,27 +35,33 @@
         "Beerenauslese",
         "Trockenbeerenauslese"
       ],
-      "explanation": "Each level requires riper, more concentrated grapes. Only the top two rely on individually picked, usually botrytised berries."
+      "explanation": "Each level needs riper, more concentrated grapes."
     },
     {
       "type": "concept",
-      "title": "Austria",
-      "body": "Austria's sweet wines centre on Burgenland's Neusiedlersee, a large, shallow lake whose humidity favours noble rot almost every year. Rust's Ausbruch, a historic style between BA and TBA, is revived as Ruster Ausbruch. Welschriesling, Chardonnay and Scheurebe are common grapes for TBA there.",
-      "highlight": "Neusiedlersee and Ruster Ausbruch"
+      "title": "Acidity and Austria",
+      "body": "Riesling's high acidity balances TBA's huge sugar, keeping it lively for decades. In Austria, the shallow Neusiedlersee lake brings mist and noble rot almost every year, and Rust revived its historic sweet wine, Ausbruch.",
+      "highlight": "Acidity keeps it lively"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Trockenbeerenauslese is a dry wine.",
-      "answer": false,
-      "explanation": "Not true. Trocken here refers to dried berries, not dryness. TBA is among the sweetest wines in the world."
+      "type": "multipleChoice",
+      "prompt": "Why doesn't a German TBA taste like syrup?",
+      "options": [
+        "It's diluted",
+        "Riesling's high acidity balances the sugar",
+        "It's served frozen",
+        "It has little sugar"
+      ],
+      "answer": 1,
+      "explanation": "The tension between sugar and acidity makes it feel fresh, not cloying."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Germany's sweet Prädikats rise from Auslese to TBA",
-        "Riesling's acidity balances sugar over 300 g/l",
-        "Austria's Neusiedlersee makes TBA and Ruster Ausbruch"
+        "Germany's sweet wines climb from Auslese to BA and TBA",
+        "Riesling's acidity balances very high sugar",
+        "Austria's Neusiedlersee makes TBA and Ausbruch"
       ]
     }
   ]

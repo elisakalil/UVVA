@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Sardinia and Corsica",
-      "body": "Sardinia is Vermentino's stronghold. Vermentino di Gallura, in the granite north-east, is the island's only DOCG, since 1996, giving fuller, more structured, saline wines. Vermentino di Sardegna DOC covers the whole island. In Corsica, Vermentino, also called Vermentinu, makes Patrimonio and Ajaccio whites.",
-      "highlight": "Vermentino di Gallura DOCG"
-    },
-    {
-      "type": "concept",
-      "title": "Tuscany, Liguria and Provence",
-      "body": "Tuscany's coast, Bolgheri and the Maremma, makes fresh Vermentino. Liguria's Cinque Terre and Riviera Ligure di Ponente use it and Pigato. In Provence, Rolle is the main white grape and is often blended into rosé to add freshness and aroma. Australia is planting it as a heat-tolerant grape.",
-      "highlight": "Coastal Tuscany, Liguria, Provence"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Sardinia's only DOCG?",
+      "prompt": "Sardinia has a single DOCG, the top category of Italian wine. Which is it?",
       "options": [
         "Vermentino di Gallura",
         "Cannonau di Sardegna",
@@ -35,27 +23,37 @@
         "Vernaccia di Oristano"
       ],
       "answer": 0,
-      "explanation": "Vermentino di Gallura, from the granite north-east, became DOCG in 1996."
+      "explanation": "From the granite north-east of the island."
     },
     {
-      "type": "tip",
-      "body": "In Provence rosé, a share of Rolle adds freshness and a floral, citrus lift. Check the back label: many pale rosés include it."
+      "type": "concept",
+      "title": "Sardinia and Corsica",
+      "body": "Sardinia is Vermentino's stronghold. Vermentino di Gallura, in the granite north-east, is the island's only DOCG, giving fuller, saline wines. Vermentino di Sardegna DOC covers the whole island. In Corsica, where it's called Vermentinu, it makes Patrimonio whites.",
+      "highlight": "Vermentino di Gallura DOCG"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Where does Vermentino grow?",
+      "type": "trueFalse",
+      "prompt": "In Provence, Rolle is often blended into rosé.",
+      "answer": true,
+      "explanation": "It adds freshness and a citrus, floral lift."
+    },
+    {
+      "type": "concept",
+      "title": "Tuscany, Liguria and Provence",
+      "body": "Tuscany's coast, Bolgheri and the Maremma, makes fresh Vermentino. Liguria uses it and Pigato. In Provence, Rolle is the main white grape and goes into many pale rosés. Australia is planting it because it handles heat well.",
+      "highlight": "Coastal Tuscany, Liguria, Provence"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Vermentino di Gallura grows on ____ soils in north-east Sardinia.",
       "options": [
-        "Sardinia",
-        "Corsica",
-        "Provence",
-        "Mosel"
+        "granite",
+        "chalk",
+        "slate",
+        "clay"
       ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "The Mosel is too cold; it's Riesling country."
+      "answer": "granite",
+      "explanation": "Granite gives its fuller, saline style."
     },
     {
       "type": "summary",

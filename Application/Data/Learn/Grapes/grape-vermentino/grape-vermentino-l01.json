@@ -14,20 +14,26 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A crisp white from Sardinia smells of lemon and rosemary and ends slightly salty and bitter. Which grape?",
+      "options": [
+        "Vermentino",
+        "Chardonnay",
+        "Gewürztraminer",
+        "Viognier"
+      ],
+      "answer": 0,
+      "explanation": "Citrus, herbs and a saline finish: Vermentino."
+    },
+    {
       "type": "concept",
       "title": "A coastal white",
-      "body": "Vermentino gives light to medium-bodied whites with lemon, grapefruit, green apple, white flowers, Mediterranean herbs and a saline, almond finish. Acidity is medium to high. It's at home by the sea, and its salty, herbal character is often linked to coastal winds and soils.",
+      "body": "Vermentino gives light to medium-bodied whites with lemon, grapefruit, green apple, white flowers and Mediterranean herbs, ending with a saline, slightly bitter almond note. Acidity is medium to high. Next to Sauvignon Blanc it's less green; next to Pinot Grigio, more herbal.",
       "highlight": "Citrus, herbs, saline finish"
     },
     {
-      "type": "concept",
-      "title": "Many names",
-      "body": "Vermentino probably spread around the western Mediterranean centuries ago. It's called Rolle in Provence and the Languedoc, Pigato in Liguria and Favorita in Piedmont; DNA shows they're the same grape. It likes heat, sun and drought, and tolerates poor, sandy or granite soils, typical of Mediterranean coasts.",
-      "highlight": "Rolle, Pigato, Favorita"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each name to its region.",
+      "prompt": "One grape, several names. Match each name to its region.",
       "pairs": [
         {
           "left": "Vermentino",
@@ -46,19 +52,19 @@
           "right": "Piedmont"
         }
       ],
-      "explanation": "One grape, several Mediterranean names."
+      "explanation": "DNA shows they're the same grape."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon colour, citrus and herbs like rosemary and thyme, a crisp palate and a slightly bitter, saline almond finish. Compared with Sauvignon Blanc, it's less pungent and green; compared with Pinot Grigio, more herbal and saline.",
-      "highlight": "Herbal, saline, bitter almond"
+      "title": "Many names",
+      "body": "Vermentino spread around the western Mediterranean centuries ago. It's Rolle in Provence and the Languedoc, Pigato in Liguria and Favorita in Piedmont. It likes heat, sun and drought, and copes with poor, sandy or granite soils by the sea.",
+      "highlight": "Rolle, Pigato, Favorita"
     },
     {
       "type": "trueFalse",
       "prompt": "Rolle and Vermentino are the same grape.",
       "answer": true,
-      "explanation": "Yes. Rolle is its name in Provence and the Languedoc."
+      "explanation": "Rolle is its name in Provence and the Languedoc."
     },
     {
       "type": "summary",

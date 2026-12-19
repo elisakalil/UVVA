@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In the Douro, Tempranillo goes into Port under another name. Which?",
+      "options": [
+        "Tinta Roriz",
+        "Touriga Nacional",
+        "Baga",
+        "Castelão"
+      ],
+      "answer": 0,
+      "explanation": "Tinta Roriz is one of the Douro's most planted grapes."
+    },
+    {
       "type": "concept",
       "title": "Douro",
-      "body": "In the Douro, Tempranillo is called Tinta Roriz. It's one of the five recommended grapes for Port, with Touriga Nacional and Touriga Franca. In dry Douro reds, it adds red fruit, body and fine tannins to blends. It's one of the most planted grapes in the region.",
+      "body": "In the Douro, Tinta Roriz is one of the main grapes for Port, with Touriga Nacional and Touriga Franca. In dry Douro reds, it adds red fruit, body and fine tannin to blends. The Dão also uses it, in elegant blends with Touriga Nacional and Jaen.",
       "highlight": "Tinta Roriz: Port and dry reds"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "In Portugal, Tempranillo is mostly bottled on its own.",
+      "answer": false,
+      "explanation": "It's mainly a blending partner."
     },
     {
       "type": "concept",
       "title": "Alentejo",
-      "body": "In the hot Alentejo, Tempranillo is called Aragonez. It's often blended with Trincadeira and Alicante Bouschet, giving ripe, soft, fruity reds. The heat can make it lose acidity, so cooler sites near the São Mamede mountains are valued. Aragonez is among the region's most planted reds.",
+      "body": "In the hot Alentejo, it's called Aragonez and is among the most planted reds. Blended with Trincadeira and Alicante Bouschet, it gives ripe, soft, fruity reds, Brazilian favourites. Heat can cost it acidity, so cooler sites near the São Mamede hills are valued.",
       "highlight": "Aragonez: ripe Alentejo blends"
     },
     {
@@ -47,16 +65,6 @@
         }
       ],
       "explanation": "In Portugal, Tempranillo plays a supporting role in blends."
-    },
-    {
-      "type": "tip",
-      "body": "Portugal's Dão also grows Tinta Roriz, in elegant blends with Touriga Nacional and Jaen."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "In Portugal, Tempranillo is mostly made as a single-variety wine.",
-      "answer": false,
-      "explanation": "Not true. It's mainly a blending partner, with Touriga Nacional in the Douro or Trincadeira in the Alentejo."
     },
     {
       "type": "summary",

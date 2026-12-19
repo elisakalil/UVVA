@@ -10,12 +10,12 @@
   "objectives": [
     "Explain how winemakers protect wine",
     "Compare extraction and texture tools",
-    "Explain oak and stabilisation choices"
+    "Explain oak and stabilisation"
   ],
   "steps": [
     {
       "type": "multipleChoice",
-      "prompt": "What is the active, protective form of sulphur dioxide?",
+      "prompt": "What is the active, protective part of sulphur dioxide?",
       "options": [
         "Bound SO2",
         "Free SO2",
@@ -42,7 +42,7 @@
           "right": "Removes proteins"
         },
         {
-          "left": "Cold stabilisation",
+          "left": "Chilling before bottling",
           "right": "Drops tartrates"
         }
       ],
@@ -62,33 +62,34 @@
         1,
         2
       ],
-      "explanation": "Stress from nutrients, heat or sugar stops yeast."
+      "explanation": "Stress from nutrients, heat or sugar stops the yeast."
     },
     {
       "type": "trueFalse",
-      "prompt": "Almost all red wines go through malolactic conversion.",
-      "answer": true,
-      "explanation": "Yes. It softens them and makes them more stable in bottle."
+      "prompt": "A neutral barrel adds no oxygen at all.",
+      "answer": false,
+      "explanation": "It adds little flavour, but still lets small amounts of oxygen in through the wood."
     },
     {
-      "type": "ordering",
-      "prompt": "Order these barrels from strongest to weakest oak effect.",
-      "items": [
-        "New 225-litre barrique",
-        "Second-fill barrique",
-        "500-litre puncheon, used",
-        "2,000-litre old foudre"
+      "type": "fillBlank",
+      "prompt": "The clay used to remove unstable proteins from white wine is called ____.",
+      "options": [
+        "bentonite",
+        "chalk",
+        "kaolin",
+        "slate"
       ],
-      "explanation": "Smaller and newer means more flavour; larger and older means less."
+      "answer": "bentonite",
+      "explanation": "Bentonite binds proteins that could cause haze in warm conditions."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Hygiene and SO2 protect wine from microbes and oxygen",
-        "Extraction and texture are shaped by temperature, time, lees and malolactic",
+        "Temperature, time, lees and malolactic shape extraction and texture",
         "Oak size, origin, age and toast decide its effect",
-        "Fining, filtration and stabilisation prepare wine for the bottle"
+        "Fining, filtering and stabilising prepare wine for the bottle"
       ]
     }
   ]

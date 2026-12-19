@@ -9,45 +9,55 @@
   "isReview": false,
   "objectives": [
     "Describe Campania's geography",
-    "Explain the role of volcanic soils",
+    "Explain the role of altitude and volcanic soils",
     "Explain its long history"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Around Naples",
-      "body": "Campania, in southern Italy, runs from the coast around Naples and the Amalfi coast inland to the hills of Irpinia. Its key wine areas are inland, around Avellino, at 300 to 700 m. Mount Vesuvius and the Campi Flegrei near Naples are volcanic; Irpinia has volcanic ash over clay and limestone.",
-      "highlight": "Irpinia's hills, Vesuvius"
-    },
-    {
-      "type": "concept",
-      "title": "Volcanic and cool",
-      "body": "Volcanic soils drain well and are rich in minerals; in sandy volcanic areas phylloxera struggled, so some ungrafted vines survive. Inland Irpinia, despite being in the south, has a cool, almost continental climate with snow in winter and late harvests, sometimes in November. That keeps acidity high.",
-      "highlight": "Inland Irpinia is surprisingly cool"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Irpinia make fresh wines in southern Italy?",
+      "prompt": "Campania is in Italy's hot south, yet its Irpinia hills can see snow and harvest in November. Why?",
       "options": [
-        "Altitude gives a cool, almost continental climate",
-        "It's on the coast",
-        "It's very rainy in summer",
-        "It's irrigated"
+        "Altitude and distance from the sea",
+        "Ocean currents",
+        "It's near the Alps",
+        "Heavy summer rain"
       ],
       "answer": 0,
-      "explanation": "Height and inland position cool it down."
+      "explanation": "Irpinia's hills, inland and high, have an almost continental climate, which keeps acidity high."
     },
     {
       "type": "concept",
-      "title": "Ancient wines",
-      "body": "Campania was a centre of Roman wine. Falernian, from northern Campania, was the most famous wine of ancient Rome. The Greeks brought vines here; Greco's name suggests that heritage. Pompeii, destroyed by Vesuvius in 79 AD, was a wine-trading town, and vines have been replanted inside its ruins.",
-      "highlight": "Falernian, Rome's famous wine"
+      "title": "Around Naples",
+      "body": "Campania runs from Naples and the Amalfi coast inland to the hills of Irpinia, around Avellino, where its best wines grow. Soils are often volcanic, from Vesuvius and older eruptions: well drained and rich in minerals.",
+      "highlight": "Irpinia's hills, Vesuvius"
     },
     {
       "type": "trueFalse",
       "prompt": "Falernian, from Campania, was ancient Rome's most famous wine.",
       "answer": true,
-      "explanation": "Yes. It was praised by Roman writers."
+      "explanation": "Roman writers praised it, and Pompeii itself was a wine-trading town."
+    },
+    {
+      "type": "concept",
+      "title": "Ancient wines",
+      "body": "The Greeks brought vines here, and the Romans prized its wine. Pompeii, buried by Vesuvius in 79 AD, traded wine; vines have been replanted inside its ruins.",
+      "highlight": "Falernian and Pompeii"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes Campania?",
+      "options": [
+        "Volcanic soils",
+        "Cool inland hills",
+        "A long wine history",
+        "A flat, cold plain"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Campania is hilly and volcanic."
     },
     {
       "type": "summary",

@@ -3,27 +3,33 @@
   "moduleId": "path-10",
   "order": 7,
   "title": "Other reds to know",
-  "subtitle": "Five grapes that complete the map",
+  "subtitle": "Grapes that complete the map",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Zinfandel and Pinotage",
-    "Describe Gamay and Carmenère",
-    "Name a classic region for each"
+    "Describe Tannat, Carmenère and Gamay",
+    "Describe Zinfandel, Pinotage and Touriga Nacional",
+    "Name a home for each"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Zinfandel and Pinotage",
-      "body": "Zinfandel, the same grape as Italy's Primitivo, came from Croatia and became California's heritage red, with ripe bramble fruit and high alcohol, often from old vines in Lodi and Sonoma. Pinotage is South Africa's own cross of Pinot Noir and Cinsault, made in 1925, giving dark, smoky wines with red fruit.",
-      "highlight": "Zinfandel: California. Pinotage: South Africa."
+      "type": "multipleChoice",
+      "prompt": "In Brazil's Campanha Gaúcha and in Uruguay, a grape with very strong tannin became a star. Which one?",
+      "options": [
+        "Pinot Noir",
+        "Tannat",
+        "Gamay",
+        "Grenache"
+      ],
+      "answer": 1,
+      "explanation": "Tannat, from south-west France, has huge tannin. Uruguay made it its national grape."
     },
     {
       "type": "concept",
-      "title": "Gamay and Carmenère",
-      "body": "Gamay is the grape of Beaujolais, light and fruity, often with carbonic maceration. Carmenère, once grown in Bordeaux, was nearly lost there after phylloxera. In 1994 it was found in Chile, where it had been mistaken for Merlot. It gives dark fruit and a green, peppery note when not fully ripe.",
-      "highlight": "Carmenère was found in Chile in 1994"
+      "title": "Tannat, Carmenère, Gamay",
+      "body": "Tannat, whose name echoes tannin, became Uruguay's grape. Carmenère, lost in Bordeaux, was found in Chile in 1994, where it had been mistaken for Merlot. Gamay makes light, fruity Beaujolais.",
+      "highlight": "Uruguay, Chile, Beaujolais"
     },
     {
       "type": "matchPairs",
@@ -42,31 +48,35 @@
           "right": "Chile"
         },
         {
-          "left": "Gamay",
-          "right": "France"
+          "left": "Tannat",
+          "right": "Uruguay"
+        },
+        {
+          "left": "Touriga Nacional",
+          "right": "Portugal"
         }
       ],
-      "explanation": "Each grape is closely tied to one country's identity."
+      "explanation": "Each grape is tied to one country's identity."
     },
     {
       "type": "concept",
-      "title": "Touriga Nacional and Tannat",
-      "body": "Touriga Nacional is Portugal's finest red grape, giving dark, floral wines in the Douro and Dão, and a key grape in Port. Tannat, from south-west France, has very high tannin; Uruguay adopted it as its national grape. Its name is close to the word tannin, and with good reason.",
-      "highlight": "Touriga: Portugal. Tannat: Uruguay."
+      "title": "Zinfandel, Pinotage, Touriga",
+      "body": "Zinfandel, ripe and strong, is California's heritage red. Pinotage is South Africa's own cross of Pinot Noir and Cinsault. Touriga Nacional, dark and floral, is Portugal's finest red and a key grape in Port.",
+      "highlight": "California, South Africa, Portugal"
     },
     {
       "type": "trueFalse",
-      "prompt": "Carmenère was rediscovered in Chile after being mistaken for Merlot.",
+      "prompt": "Zinfandel and Italy's Primitivo are the same grape.",
       "answer": true,
-      "explanation": "Yes. In 1994, DNA analysis and ampelography showed many Chilean Merlot vineyards were actually Carmenère."
+      "explanation": "DNA tests showed they are one grape, which originally came from Croatia."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Zinfandel is California's heritage red; Pinotage is South Africa's own",
-        "Gamay makes Beaujolais; Carmenère is Chile's rediscovered grape",
-        "Touriga Nacional leads in Portugal; Tannat in Uruguay"
+        "Tannat leads in Uruguay; Carmenère was found again in Chile",
+        "Zinfandel is California's red; Pinotage is South Africa's own",
+        "Touriga Nacional is Portugal's finest red"
       ]
     }
   ]

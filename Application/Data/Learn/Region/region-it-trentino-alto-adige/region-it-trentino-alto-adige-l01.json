@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Many wine labels from Alto Adige are written in both Italian and German. Why?",
+      "options": [
+        "It belonged to Austria until 1919",
+        "It's a tourist trick",
+        "German is cheaper to print",
+        "The EU requires it"
+      ],
+      "answer": 0,
+      "explanation": "Most people there still speak German; the region is also called Südtirol."
+    },
+    {
       "type": "concept",
       "title": "Two provinces",
-      "body": "Trentino-Alto Adige is Italy's northernmost wine region, in the Alps, along the Adige river valley. It has two provinces: Trentino in the south, Italian-speaking, and Alto Adige, or Südtirol, in the north, mostly German-speaking. Vineyards climb from about 200 to over 1,000 m on steep valley slopes.",
+      "body": "Italy's northernmost wine region follows the Adige river through the Alps. Trentino, in the south, is Italian-speaking; Alto Adige, in the north, mostly German-speaking. Vines climb from 200 to over 1,000 m.",
       "highlight": "Trentino and Alto Adige"
     },
     {
+      "type": "trueFalse",
+      "prompt": "Bolzano, in the Alps, gets about 300 sunny days a year.",
+      "answer": true,
+      "explanation": "The Alps block cold winds, so the valleys are surprisingly warm and sunny."
+    },
+    {
       "type": "concept",
-      "title": "Mountain climate",
-      "body": "The Alps block cold northern winds, so the valleys are surprisingly warm and sunny by day, with over 300 sunny days a year in Bolzano. Nights are cold, thanks to altitude and mountain air. That large day and night range gives aromatic whites with fresh acidity and ripe reds on the warm valley floors.",
+      "title": "Warm days, cold nights",
+      "body": "Days in the valleys are warm and sunny; nights are cold, thanks to altitude. That gives aromatic whites with fresh acidity. Co-operatives make most of the wine, often of very high quality.",
       "highlight": "Warm days, cold mountain nights"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why are Alto Adige's whites so fresh?",
+      "type": "selectMultiple",
+      "prompt": "What describes Trentino-Alto Adige?",
       "options": [
-        "Cold mountain nights preserve acidity",
-        "They're picked unripe",
-        "They're very low in alcohol",
-        "Acid is added"
+        "Alpine valleys",
+        "Cold nights",
+        "Two languages",
+        "A hot coast"
       ],
-      "answer": 0,
-      "explanation": "Altitude and cold air keep acidity high."
-    },
-    {
-      "type": "concept",
-      "title": "Two cultures",
-      "body": "Alto Adige belonged to Austria until 1919, so German is widely spoken and many labels are bilingual, like Südtirol and Alto Adige. Co-operatives, Kellereien, make most of the wine, with high quality; Cantina Terlano is a famous one. Trentino, more Italian in culture, is known for sparkling wine.",
-      "highlight": "Bilingual labels, strong co-operatives"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Alto Adige was part of Austria until 1919.",
-      "answer": true,
-      "explanation": "Yes, which explains its German-speaking culture."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The region is landlocked, deep in the Alps."
     },
     {
       "type": "summary",
@@ -55,7 +65,7 @@
       "points": [
         "Trentino-Alto Adige is Italy's Alpine north",
         "Warm days and cold nights give fresh wines",
-        "Alto Adige is German-speaking, with strong co-operatives"
+        "Alto Adige speaks German, with strong co-operatives"
       ]
     }
   ]

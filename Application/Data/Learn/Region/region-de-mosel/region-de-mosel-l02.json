@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Riesling",
-      "body": "Riesling covers about 62% of the Mosel's vineyards, and almost all its fine wine. It buds and ripens late, tolerates cold winters, and keeps high acidity. On the Mosel's slate, it gives light, delicate wines with green apple, peach, citrus, flowers and a smoky, slatey mineral edge.",
-      "highlight": "About 62% Riesling"
+      "type": "trueFalse",
+      "prompt": "A Mosel Riesling can have only 8% alcohol and still be full of flavour.",
+      "answer": true,
+      "explanation": "Intense flavour without weight is its hallmark."
     },
     {
       "type": "concept",
-      "title": "Other grapes and style",
-      "body": "Müller-Thurgau, a cross created in 1882, is grown on flatter land. Elbling, an ancient grape, grows in the Upper Mosel, often for sparkling Sekt. Pinot Noir and Pinot Blanc are increasing. Mosel Riesling is famous for low alcohol, often 7.5 to 10%, with sugar balanced by fierce acidity; but dry styles are growing.",
-      "highlight": "Low alcohol, high acidity"
+      "title": "Riesling",
+      "body": "Riesling covers about 62% of the Mosel and almost all its fine wine. It ripens late, survives cold winters and keeps high acidity. It gives green apple, peach, citrus and flowers.",
+      "highlight": "About 62% Riesling"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why does Mosel Riesling often have low alcohol?",
+      "options": [
+        "Grapes ripen slowly, and some sugar stays in the wine",
+        "Water is added",
+        "It's distilled",
+        "It's made from unripe grapes"
+      ],
+      "answer": 0,
+      "explanation": "Cool ripening and natural sugar left in the wine keep alcohol low."
+    },
+    {
+      "type": "concept",
+      "title": "Other grapes",
+      "body": "Müller-Thurgau grows on flatter land for everyday wine. Elbling, an ancient grape, grows near Luxembourg, often for Sekt, German sparkling wine. Pinot Noir is growing.",
+      "highlight": "Müller-Thurgau, Elbling, Pinot Noir"
     },
     {
       "type": "matchPairs",
@@ -39,7 +57,7 @@
         },
         {
           "left": "Elbling",
-          "right": "Upper Mosel, Sekt"
+          "right": "Ancient, for Sekt"
         },
         {
           "left": "Pinot Noir",
@@ -49,27 +67,11 @@
       "explanation": "Riesling dominates, with supporting grapes."
     },
     {
-      "type": "tip",
-      "body": "A Mosel Riesling Kabinett at 8% alcohol shows how wine can be intensely flavoured without weight."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does Mosel Riesling often have low alcohol?",
-      "options": [
-        "Grapes ripen slowly, and some sugar is left in the wine",
-        "Water is added",
-        "It's distilled",
-        "It's made from unripe white grapes only"
-      ],
-      "answer": 0,
-      "explanation": "Cool ripening and residual sugar keep alcohol low."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Riesling is about 62% of vineyards and most fine wine",
-        "Mosel Riesling is light, high in acidity, often off-dry",
+        "Mosel Riesling is light, high in acidity, often slightly sweet",
         "Müller-Thurgau and Elbling play supporting roles"
       ]
     }

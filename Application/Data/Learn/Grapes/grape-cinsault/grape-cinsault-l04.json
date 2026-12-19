@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Light food",
-      "body": "Cinsault's light body and soft tannin suit Mediterranean food: grilled fish, salads, charcuterie, roast chicken, mezze and tapas. Rosé suits seafood, salads and summer lunches. Its fruitiness handles mild spice, like Moroccan tagines or Lebanese dishes.",
-      "highlight": "Mezze, grilled fish, chicken"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve red Cinsault slightly cool, 13 to 15 degrees, and rosé at 8 to 10. Most is best young, within two to three years. Old-vine wines and blends like Château Musar can age much longer.",
-      "highlight": "Serve slightly cool"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What temperature suits a red Cinsault?",
+      "prompt": "Lunch at a Lebanese restaurant in São Paulo: kibbeh, esfiha, hummus. Which wine fits?",
       "options": [
-        "13 to 15 degrees",
-        "4 degrees",
-        "22 degrees",
-        "30 degrees"
+        "A lightly chilled Cinsault",
+        "A sweet Port",
+        "A big, oaky Cabernet",
+        "A Sauternes"
       ],
       "answer": 0,
-      "explanation": "Slightly cool brings out its fruit and freshness."
+      "explanation": "Light body and soft tannin suit mezze, and Lebanon grows Cinsault."
     },
     {
-      "type": "tip",
-      "body": "Château Musar, from Lebanon, blends Cinsault with Cabernet Sauvignon and Carignan, and can age for decades. It's a rare chance to taste old Cinsault."
+      "type": "concept",
+      "title": "Light food",
+      "body": "Cinsault's light body and soft tannin suit grilled fish, salads, charcuterie, roast chicken and mezze, the small dishes of the eastern Mediterranean. Its fruit handles mild spice, like a Moroccan tagine. Rosé suits seafood and summer lunches.",
+      "highlight": "Mezze, grilled fish, chicken"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Cinsault is made for long ageing.",
       "answer": false,
-      "explanation": "Not true. Most is best young, though some blends and old-vine wines age."
+      "explanation": "Most is best within two or three years."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve red Cinsault slightly cool, at 13 to 15 °C, and rosé at 8 to 10 °C. Most is best young. Old-vine wines and blends like Château Musar can age much longer.",
+      "highlight": "Serve slightly cool"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit a red Cinsault?",
+      "options": [
+        "Grilled fish",
+        "Esfiha",
+        "Roast chicken",
+        "Dark chocolate cake"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chocolate needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Cinsault suits Mediterranean food, mezze and grilled fish",
-        "Serve red slightly cool and rosé chilled",
+        "Cinsault suits mezze, grilled fish and roast chicken",
+        "Serve red at 13 to 15 °C and rosé well chilled",
         "Most is best young"
       ]
     }

@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "VIGNO protects old Carignan in Chile's Maule Valley.",
       "answer": true,
-      "explanation": "Yes, since 2009."
+      "explanation": "It requires dry-farmed vines over 30 years old."
     },
     {
       "type": "selectMultiple",

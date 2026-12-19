@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Piedmont",
-      "body": "Dolcetto grows almost only in Piedmont and nearby Liguria, where it's called Ormeasco. Main zones are Alba, Dogliani, Ovada and Diano d'Alba. Because it ripens early, growers plant it on cooler, higher or north-facing slopes, leaving the warmest sites for Nebbiolo.",
-      "highlight": "Alba, Dogliani, Ovada"
+      "type": "multipleChoice",
+      "prompt": "A Piedmont grower has a cool, north-facing slope. Which grape goes there?",
+      "options": [
+        "Dolcetto",
+        "Nebbiolo",
+        "Tannat",
+        "Grenache"
+      ],
+      "answer": 0,
+      "explanation": "Dolcetto ripens early, so it doesn't need the warmest sites."
     },
     {
       "type": "concept",
-      "title": "DOCGs",
-      "body": "Three Dolcetto zones are DOCG: Dogliani, Diano d'Alba and Ovada Superiore. Dogliani, south of Barolo, is considered its spiritual home, where Dolcetto is the main grape rather than a sideline. Dogliani wines are fuller and can age a little more.",
+      "title": "Piedmont",
+      "body": "Dolcetto grows almost only in Piedmont and nearby Liguria, where it's called Ormeasco. Main zones are Alba, Dogliani, Ovada and Diano d'Alba. Growers plant it on cooler, higher slopes, leaving the warmest sites for Nebbiolo.",
+      "highlight": "Alba, Dogliani, Ovada"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A good Dolcetto d'Alba or Dogliani is often a bargain.",
+      "answer": true,
+      "explanation": "Barbera and Nebbiolo fetch higher prices."
+    },
+    {
+      "type": "concept",
+      "title": "Dogliani",
+      "body": "Three Dolcetto zones are DOCG: Dogliani, Diano d'Alba and Ovada Superiore. Dogliani, south of Barolo, is its spiritual home, where Dolcetto is the main grape, not a sideline. Its wines are fuller and can age a little more.",
       "highlight": "Dogliani: Dolcetto's home"
     },
     {
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Dolcetto fills the cooler sites of Piedmont."
-    },
-    {
-      "type": "tip",
-      "body": "In Piedmont, Dolcetto has lost ground to Barbera and Nebbiolo, which fetch higher prices. A good Dolcetto d'Alba or Dogliani is often a bargain."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Dolcetto planted on cooler slopes?",
-      "options": [
-        "It ripens early",
-        "It needs shade",
-        "It's a white grape",
-        "It's frost-proof"
-      ],
-      "answer": 0,
-      "explanation": "Early ripening means it doesn't need the warmest sites."
     },
     {
       "type": "summary",

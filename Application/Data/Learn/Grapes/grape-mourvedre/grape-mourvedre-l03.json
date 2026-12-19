@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Terraces by the sea",
-      "body": "Bandol lies on the Mediterranean coast of Provence, between Marseille and Toulon. Vineyards climb an amphitheatre of terraces, called restanques, facing south to the sea. Hot, sunny days and sea breezes ripen Mourvèdre fully. Limestone and sandy marl soils keep the vines healthy.",
-      "highlight": "Terraces facing the sea"
+      "type": "multipleChoice",
+      "prompt": "On the Provence coast, between Marseille and Toulon, vineyards climb stone terraces facing the sea. Which grape rules there?",
+      "options": [
+        "Mourvèdre",
+        "Pinot Noir",
+        "Riesling",
+        "Merlot"
+      ],
+      "answer": 0,
+      "explanation": "That's Bandol, Mourvèdre's French masterpiece."
     },
     {
       "type": "concept",
-      "title": "Rules",
-      "body": "Bandol red must be at least 50% Mourvèdre, with Grenache and Cinsault, and age at least 18 months in oak before release. Most top producers use 75 to 95% Mourvèdre. The wines are dark, structured, gamey and herbal, and can age 20 years or more.",
-      "highlight": "At least 50% Mourvèdre, 18 months in oak"
+      "title": "Terraces by the sea",
+      "body": "Bandol's vineyards climb an amphitheatre of terraces, called restanques, facing south to the sea. Hot, sunny days and sea breezes ripen Mourvèdre fully. Limestone and sandy marl, a mix of clay and lime, keep the vines healthy.",
+      "highlight": "Restanques facing the sea"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Bandol red must be at least half Mourvèdre.",
+      "answer": true,
+      "explanation": "The rule is at least 50%, and top producers use far more."
+    },
+    {
+      "type": "concept",
+      "title": "Rules and rosé",
+      "body": "Bandol red needs at least 50% Mourvèdre and 18 months in oak; top producers use 75 to 95%. It's dark, gamey and herbal, and ages 20 years or more. Bandol rosé is among Provence's most serious: fuller, and able to age.",
+      "highlight": "50% Mourvèdre, 18 months in oak"
     },
     {
       "type": "fillBlank",
@@ -35,19 +53,7 @@
         "3"
       ],
       "answer": "18",
-      "explanation": "Eighteen months in wood softens Mourvèdre's firm tannins."
-    },
-    {
-      "type": "concept",
-      "title": "Rosé and white",
-      "body": "Bandol's rosé is among Provence's most serious: more structured than most, often with Mourvèdre at its core, and able to age a few years. The small amount of white wine uses Clairette, Ugni Blanc and Bourboulenc. Domaine Tempier, a family estate, helped define Bandol's modern reputation.",
-      "highlight": "Serious, age-worthy rosé"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Bandol rosé is often more structured than typical Provence rosé.",
-      "answer": true,
-      "explanation": "Yes. Mourvèdre gives it more body and ageing potential."
+      "explanation": "Eighteen months in wood softens Mourvèdre's firm tannin."
     },
     {
       "type": "summary",

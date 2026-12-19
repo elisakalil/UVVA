@@ -10,20 +10,20 @@
   "objectives": [
     "Name Sicily's main red grapes",
     "Name its main white grapes",
-    "Explain the role of international grapes"
+    "Know its sweet wine grape"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Nero d'Avola is Sicily's most planted red: dark, juicy, with black cherry, plum and fresh acidity. Nerello Mascalese, on Etna, gives pale, perfumed, firm wines; Nerello Cappuccio is its partner. Frappato, in the south-east, gives light, floral reds and blends with Nero d'Avola in Cerasuolo di Vittoria.",
-      "highlight": "Nero d'Avola, Nerello, Frappato"
+      "type": "trueFalse",
+      "prompt": "Sicily's most planted grape is a red, Nero d'Avola.",
+      "answer": false,
+      "explanation": "The most planted is a white, Catarratto. Nero d'Avola is the leading red."
     },
     {
       "type": "concept",
-      "title": "Whites",
-      "body": "Catarratto is Sicily's most planted grape, used for everyday whites and Marsala. Grillo, a cross of Catarratto and Muscat of Alexandria, gives fresh, citrus whites and is a Marsala grape. Carricante, on Etna, gives taut, citrus, age-worthy whites. Zibibbo, Muscat of Alexandria, makes sweet Passito di Pantelleria.",
-      "highlight": "Catarratto, Grillo, Carricante, Zibibbo"
+      "title": "Reds",
+      "body": "Nero d'Avola gives dark, juicy reds with black cherry and plum. Nerello Mascalese, on Etna, gives pale, perfumed, firm wines. Frappato gives light, floral reds in the south-east.",
+      "highlight": "Nero d'Avola, Nerello, Frappato"
     },
     {
       "type": "matchPairs",
@@ -43,26 +43,28 @@
         },
         {
           "left": "Zibibbo",
-          "right": "Pantelleria sweet wine"
+          "right": "Pantelleria's sweet wine"
         }
       ],
       "explanation": "Sicily's grapes are native and varied."
     },
     {
-      "type": "tip",
-      "body": "Look for Grillo from western Sicily. It's a fresh, citrus white that offers great value."
+      "type": "concept",
+      "title": "Whites",
+      "body": "Catarratto makes everyday whites and Marsala. Grillo gives fresh, citrusy whites. Carricante, on Etna, gives taut, mineral whites that age. Zibibbo, a Muscat, makes the sweet Passito di Pantelleria.",
+      "highlight": "Catarratto, Grillo, Carricante"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which is Sicily's most planted grape?",
+      "prompt": "Looking for a fresh, citrusy, good-value Sicilian white?",
       "options": [
-        "Catarratto",
+        "Grillo",
         "Nero d'Avola",
-        "Syrah",
-        "Chardonnay"
+        "Marsala Vergine",
+        "Passito di Pantelleria"
       ],
       "answer": 0,
-      "explanation": "Catarratto, a white grape, covers the most area."
+      "explanation": "Grillo, especially from western Sicily, offers great value."
     },
     {
       "type": "summary",

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rich and subtle",
-      "body": "Marsanne gives full-bodied whites with pear, quince, honeysuckle, almond and, with age, honey and nuts. Acidity is low to medium, alcohol moderate to high, texture waxy and rich. It's less aromatic than Viognier, more about texture than perfume.",
-      "highlight": "Pear, almond, waxy texture"
-    },
-    {
-      "type": "concept",
-      "title": "Origins",
-      "body": "Marsanne takes its name from the village of Marsanne, near Montélimar in the Rhône. It's a northern Rhône grape, closely linked to Roussanne, its frequent blending partner. It's more productive and reliable than Roussanne, but can be flabby if overcropped or picked too late.",
-      "highlight": "Named after a Rhône village"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Marsanne's typical texture?",
+      "prompt": "A Rhône white smells only quietly of pear and almond, yet feels full and waxy. Which grape?",
       "options": [
-        "Waxy and rich",
-        "Light and lean",
-        "Tannic and grippy",
-        "Sparkling"
+        "Marsanne",
+        "Viognier",
+        "Sauvignon Blanc",
+        "Riesling"
       ],
       "answer": 0,
-      "explanation": "Marsanne is full-bodied and waxy, more about texture than aroma."
+      "explanation": "Marsanne is about texture more than perfume."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for medium lemon to gold colour, a subtle nose of pear, almond and flowers, and a full, waxy palate with low to moderate acidity. Young, it can seem quiet; with age, it develops honey and nutty notes. Compared with Viognier, it's less perfumed and less apricot.",
-      "highlight": "Quiet nose, full palate"
+      "title": "Rich and subtle",
+      "body": "Marsanne gives full-bodied whites with pear, quince, honeysuckle and almond; with age, honey and nuts. Acidity is low to medium, texture waxy and rich. It's less aromatic than Viognier: more about texture than perfume.",
+      "highlight": "Pear, almond, waxy texture"
     },
     {
       "type": "trueFalse",
       "prompt": "Marsanne is more aromatic than Viognier.",
       "answer": false,
-      "explanation": "Not true. Viognier is far more perfumed. Marsanne is about texture."
+      "explanation": "Viognier is far more perfumed."
+    },
+    {
+      "type": "concept",
+      "title": "A Rhône village",
+      "body": "Marsanne takes its name from a village near Montélimar, in the Rhône. It's more productive and reliable than its partner, Roussanne, but turns flabby if overcropped or picked too late. Young, it can seem quiet; with age, it gains honey and nuts.",
+      "highlight": "Quiet young, honeyed with age"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which describe young Marsanne?",
+      "options": [
+        "Quiet nose",
+        "Full body",
+        "Waxy texture",
+        "Explosive lychee aroma"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Explosive lychee is Gewürztraminer."
     },
     {
       "type": "summary",

@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Baskets",
-      "body": "Santorini's vines are trained into kouloura, low baskets woven from the vine's own canes, lying on the ground. The grapes grow inside the basket. Each year, new canes are woven in, so the basket grows. After 50 to 80 years, the basket is cut off, and a new one grows from the same old roots.",
-      "highlight": "Woven baskets on the ground"
+      "type": "multipleChoice",
+      "prompt": "On Santorini, vines don't grow on wires or poles. They're woven into low rings on the ground. Why?",
+      "options": [
+        "To shelter the grapes from wind, sun and sand",
+        "To save money on wire",
+        "For tourists",
+        "Because of a law"
+      ],
+      "answer": 0,
+      "explanation": "These baskets are called kouloura."
     },
     {
       "type": "concept",
-      "title": "Why baskets",
-      "body": "The kouloura protects grapes from strong winds, which can strip leaves and fruit, from fierce sun and from blowing volcanic sand. Inside, the grapes catch moisture from night sea mist and dew, the vines' main water source. The low shape keeps the vines close to the cooler, more humid ground.",
-      "highlight": "Shelter from wind, sun and sand"
+      "title": "Baskets",
+      "body": "The kouloura is woven from the vine's own canes, and the grapes grow inside it. Each year new canes are woven in. After decades, the basket is cut, and a new one grows from the same old roots.",
+      "highlight": "Woven baskets on the ground"
     },
     {
       "type": "selectMultiple",
@@ -39,25 +45,19 @@
         1,
         2
       ],
-      "explanation": "Santorini has mild winters; frost isn't the main concern."
+      "explanation": "Winters are mild; frost isn't the main worry."
     },
     {
       "type": "concept",
       "title": "Threats",
-      "body": "Santorini's vineyards are shrinking. Tourism has made land extremely valuable, and many vineyards have been built on. Low yields, drought and climate change add pressure. Producers like Hatzidakis, Gaia, Sigalas and Santo Wines work to protect the vines and their heritage.",
-      "highlight": "Tourism and drought threaten vines"
+      "body": "Tourism has made land extremely valuable, and many vineyards have been built on. Drought and climate change add pressure. Producers like Hatzidakis, Gaia and Sigalas fight to protect the vines.",
+      "highlight": "Tourism and drought"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is a kouloura?",
-      "options": [
-        "A basket-shaped vine trained on the ground",
-        "A barrel",
-        "A grape",
-        "A sweet wine"
-      ],
-      "answer": 0,
-      "explanation": "Woven from the vine's own canes."
+      "type": "trueFalse",
+      "prompt": "Santorini's vineyards are growing fast.",
+      "answer": false,
+      "explanation": "They're shrinking, under pressure from tourism and drought."
     },
     {
       "type": "summary",

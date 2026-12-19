@@ -14,20 +14,20 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Mountain bubbles",
-      "body": "Trentodoc, created in 1993, was one of the first Italian DOCs for traditional method sparkling wine. It's made mainly from Chardonnay, with Pinot Noir, Pinot Bianco and Pinot Meunier, grown in Trentino's mountain vineyards, often at 300 to 800 m. Altitude gives high acidity, ideal for sparkling wine.",
-      "highlight": "Since 1993, mountain Chardonnay"
+      "type": "trueFalse",
+      "prompt": "Trentodoc is made by the same method as Champagne.",
+      "answer": true,
+      "explanation": "The second fermentation happens in each bottle."
     },
     {
       "type": "concept",
-      "title": "Rules",
-      "body": "Trentodoc must be made by the traditional method, with second fermentation in bottle. Minimum lees ageing: 15 months for non-vintage, 24 months for vintage, 36 months for Riserva. The styles range from Pas Dosé to Demi-Sec. The wines are crisp, fine and elegant, often compared with Champagne.",
-      "highlight": "15, 24 and 36 months on lees"
+      "title": "Mountain bubbles",
+      "body": "Trentodoc is Trentino's traditional method sparkling wine, mainly from Chardonnay grown in mountain vineyards. Altitude gives high acidity, ideal for sparkling wine. The wines are crisp, fine and elegant.",
+      "highlight": "Mountain Chardonnay"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What is the minimum lees ageing for Trentodoc Riserva?",
+      "prompt": "What is the minimum ageing on the lees for Trentodoc Riserva?",
       "options": [
         "36 months",
         "15 months",
@@ -35,12 +35,12 @@
         "10 years"
       ],
       "answer": 0,
-      "explanation": "Riserva needs 36 months."
+      "explanation": "Riserva needs 36 months; non-vintage, 15."
     },
     {
       "type": "concept",
       "title": "Ferrari",
-      "body": "Giulio Ferrari founded his sparkling wine house in Trento in 1902, after studying in Champagne, and brought Chardonnay to the region. Ferrari, owned since 1952 by the Lunelli family, remains Trentodoc's leading producer. Its Giulio Ferrari Riserva del Fondatore is one of Italy's most acclaimed sparkling wines.",
+      "body": "Giulio Ferrari founded his house in Trento in 1902, after studying in Champagne, and brought Chardonnay to the region. Ferrari still leads Trentodoc and is one of Italy's most acclaimed sparkling wines.",
       "highlight": "Ferrari, since 1902"
     },
     {

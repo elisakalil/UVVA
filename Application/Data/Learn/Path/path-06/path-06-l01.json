@@ -9,61 +9,69 @@
   "isReview": false,
   "objectives": [
     "Explain why food changes how wine tastes",
-    "Name the food elements that matter most",
-    "Explain the idea of matching weight"
+    "Name what sugar and salt do to a wine",
+    "Match the weight of food and wine"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Food changes the wine",
-      "body": "Taste a wine on its own, then with food, and it often changes. A red can turn harsh after a bite of something sweet, or soft after a bite of salty cheese. Pairing isn't about finding a perfect match; it's about avoiding clashes and finding combinations where both taste better.",
-      "highlight": "Avoid clashes, look for lifts"
+      "type": "multipleChoice",
+      "prompt": "Imagine sipping a red, eating a salty piece of cheese, then sipping again. How does the wine seem now?",
+      "options": [
+        "Harsher and more bitter",
+        "Softer and fruitier",
+        "Exactly the same",
+        "Sweeter and heavier"
+      ],
+      "answer": 1,
+      "explanation": "Salt lowers your sense of bitterness and acidity, so the same wine seems softer and fruitier after a salty bite."
     },
     {
       "type": "concept",
-      "title": "The mechanism",
-      "body": "Your palate adapts to what it has just tasted. After sugar, the next thing tastes less sweet and more sour. After salt, it tastes less bitter and acidic. Fat coats the mouth, so tannin and acidity feel softer and cleaner. These effects are reliable enough to plan around.",
+      "title": "The palate adjusts",
+      "body": "Your palate adapts to the last bite. After sugar, a wine tastes more sour and bitter. After salt, softer and fruitier. Fat coats the mouth and calms tannin. Pairing is about avoiding clashes and finding lifts.",
       "highlight": "The palate adjusts to the last bite"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "After eating something salty, a wine is likely to seem:",
-      "options": [
-        "More bitter and acidic",
-        "Less bitter and acidic",
-        "Sweeter and heavier",
-        "More tannic"
-      ],
-      "answer": 1,
-      "explanation": "Salt reduces our sense of bitterness and acidity, which is why salty dishes make many wines seem softer and fruitier."
+      "type": "trueFalse",
+      "prompt": "A bite of something sweet makes a dry wine taste more sour.",
+      "answer": true,
+      "explanation": "After sugar, the palate expects sweetness, so a dry wine seems sour and thin."
     },
     {
       "type": "concept",
       "title": "Weight with weight",
-      "body": "A simple rule that rarely fails: match the weight of the food to the body of the wine. A delicate fish needs a light white; a rich stew needs a fuller red. Big flavours overpower light wines, and big wines flatten delicate food. Colour matters far less than weight.",
+      "body": "A simple rule that rarely fails: match the weight of the food to the body of the wine. Delicate fish, a light white; a rich stew, a fuller red. Colour matters far less than weight.",
       "highlight": "Light with light, rich with rich"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which of these food elements make a wine seem harder, more bitter or more acidic?",
-      "options": [
-        "Sweetness",
-        "Umami",
-        "Salt",
-        "Acidity in the food"
+      "type": "matchPairs",
+      "prompt": "Match each dish to a wine of the same weight.",
+      "pairs": [
+        {
+          "left": "Oysters",
+          "right": "Light, crisp white"
+        },
+        {
+          "left": "Creamy pasta",
+          "right": "Rich, oaked white"
+        },
+        {
+          "left": "Fresh salad",
+          "right": "Light, dry rosé"
+        },
+        {
+          "left": "Beef stew",
+          "right": "Full-bodied red"
+        }
       ],
-      "answers": [
-        0,
-        1
-      ],
-      "explanation": "Sweetness and umami make wine feel harsher. Salt and acidity in food make it feel softer."
+      "explanation": "Delicate food with light wine, rich food with full wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Food changes how wine tastes, for better or worse",
-        "Sugar and umami harden wine; salt and acid soften it",
+        "Sugar makes wine sourer; salt makes it softer",
         "Match the weight of the food to the body of the wine"
       ]
     }

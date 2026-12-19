@@ -9,21 +9,39 @@
   "isReview": false,
   "objectives": [
     "Compare the northern and southern Rhône",
-    "Name the main appellations of each",
-    "Explain the role of the Mistral"
+    "Explain the role of the Mistral",
+    "Name the main appellations"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Two regions",
-      "body": "The northern Rhône is narrow and steep, with granite slopes along the river and a continental climate. Syrah is the only red grape, with Viognier, Marsanne and Roussanne for whites. The southern Rhône is wide and Mediterranean, with Grenache leading blends. More than 90% of Rhône wine comes from the south.",
-      "highlight": "North: Syrah, steep. South: Grenache, wide."
+      "type": "multipleChoice",
+      "prompt": "A cold, dry wind, the Mistral, often blows hard down the Rhône valley. Does it help or hurt the vines?",
+      "options": [
+        "Only hurts",
+        "Mostly helps: it dries the vines and keeps disease away",
+        "Has no effect",
+        "Makes the grapes sweeter"
+      ],
+      "answer": 1,
+      "explanation": "After rain, the Mistral dries the vines quickly, so fungal diseases struggle. Strong gusts can still break shoots."
     },
     {
       "type": "concept",
-      "title": "The Mistral",
-      "body": "The Mistral, a cold, dry northerly wind, blows down the Rhône valley often, sometimes over 90 km/h. It dries vines after rain, reducing disease, but can damage shoots and lower yields. Vines are often planted low or trained against it. Sunny, dry conditions with the Mistral explain why organic farming is common here.",
-      "highlight": "Cold, dry wind that keeps vines healthy"
+      "title": "North and south",
+      "body": "The northern Rhône is narrow and steep, with granite slopes and Syrah as its only red. The southern Rhône is wide and Mediterranean, with Grenache-led blends, and makes over 90% of the wine. The Mistral dries both.",
+      "highlight": "North: Syrah, steep. South: Grenache, wide."
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Most Rhône wine comes from the northern Rhône.",
+      "answer": false,
+      "explanation": "The south makes more than 90% of the total. The north is small and steep."
+    },
+    {
+      "type": "concept",
+      "title": "The appellations",
+      "body": "In the north: Côte-Rôtie and Hermitage for Syrah, Condrieu for Viognier. In the south: Côtes du Rhône for the whole region, then crus like Châteauneuf-du-Pape, with its big round stones, Gigondas and Tavel, only for rosé.",
+      "highlight": "Côtes du Rhône, then the crus"
     },
     {
       "type": "matchPairs",
@@ -34,39 +52,27 @@
           "right": "Syrah, sometimes with Viognier"
         },
         {
-          "left": "Hermitage",
-          "right": "Syrah, or Marsanne whites"
-        },
-        {
           "left": "Condrieu",
           "right": "Viognier"
         },
         {
           "left": "Châteauneuf-du-Pape",
           "right": "Grenache-led blends"
+        },
+        {
+          "left": "Tavel",
+          "right": "Rosé only"
         }
       ],
-      "explanation": "The north is about single grapes and steep sites; the south about blends."
-    },
-    {
-      "type": "concept",
-      "title": "Southern appellations",
-      "body": "Côtes du Rhône covers the whole region. Côtes du Rhône Villages, and named villages like Cairanne, are a step up. The crus include Châteauneuf-du-Pape, with its large round stones called galets, Gigondas and Vacqueyras for reds, Tavel for rosé only, and Beaumes-de-Venise for sweet Muscat.",
-      "highlight": "Côtes du Rhône, Villages, then crus"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Most Rhône wine comes from the northern Rhône.",
-      "answer": false,
-      "explanation": "Not true. The southern Rhône makes more than 90% of the total. The north is small and steep."
+      "explanation": "The north is about single grapes on steep sites; the south about blends."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
+        "The Mistral dries the vines and limits disease",
         "The north grows Syrah on steep granite; the south blends Grenache",
-        "The Mistral dries vines and limits disease",
-        "Crus include Côte-Rôtie, Hermitage, Châteauneuf-du-Pape and Tavel"
+        "Crus include Côte-Rôtie, Condrieu, Châteauneuf-du-Pape and Tavel"
       ]
     }
   ]

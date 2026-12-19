@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The houses",
-      "body": "Large houses, or maisons, like Moët & Chandon, Veuve Clicquot, Bollinger and Krug, own some vineyards but buy most grapes from about 16,000 growers. They blend across villages and years for a consistent house style, especially in non-vintage. Houses make about two-thirds of Champagne's sales.",
-      "highlight": "Houses blend for consistency"
+      "type": "multipleChoice",
+      "prompt": "Tiny letters on a Champagne label read RM. What do they tell you?",
+      "options": [
+        "A grower made it from their own grapes",
+        "It's a rosé",
+        "It's very sweet",
+        "It's a vintage wine"
+      ],
+      "answer": 0,
+      "explanation": "RM, récoltant-manipulant, is a grower who makes and sells their own Champagne."
     },
     {
       "type": "concept",
-      "title": "Growers",
-      "body": "Growers who make and sell their own Champagne are called récoltant-manipulants, labelled RM. Since the 1990s, grower Champagne has become popular for showing a single village or vineyard. Co-operatives, CM, pool members' grapes. Label codes tell you who made the wine.",
-      "highlight": "RM grower; NM house; CM co-op"
+      "title": "The houses",
+      "body": "Big houses, like Moët & Chandon, Veuve Clicquot and Bollinger, buy most of their grapes from thousands of growers. They blend villages and years for a consistent house style, and sell about two-thirds of Champagne.",
+      "highlight": "Houses blend for consistency"
     },
     {
       "type": "matchPairs",
@@ -31,7 +37,7 @@
       "pairs": [
         {
           "left": "NM",
-          "right": "House buying grapes"
+          "right": "House that buys grapes"
         },
         {
           "left": "RM",
@@ -46,19 +52,19 @@
           "right": "Buyer's own brand"
         }
       ],
-      "explanation": "The small code on the label reveals the producer type."
+      "explanation": "The small code reveals who made the wine."
     },
     {
       "type": "concept",
-      "title": "The échelle des crus",
-      "body": "Champagne's villages were once ranked on a scale, the échelle des crus, which set grape prices: 17 villages were Grand Cru, 100%, and 42 Premier Cru, 90 to 99%. The price system ended in 2010, but the names still appear on labels.",
-      "highlight": "17 Grand Cru villages"
+      "title": "Growers",
+      "body": "Since the 1990s, grower Champagne has won fans for showing a single village or vineyard. The best villages are still called Grand Cru, 17 of them, and Premier Cru.",
+      "highlight": "Growers show their village"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Champagne is sold by large houses that buy grapes.",
       "answer": true,
-      "explanation": "Yes. Houses account for about two-thirds of sales."
+      "explanation": "Houses account for about two-thirds of sales."
     },
     {
       "type": "summary",

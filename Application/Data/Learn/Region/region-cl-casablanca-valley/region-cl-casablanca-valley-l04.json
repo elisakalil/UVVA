@@ -27,7 +27,7 @@
         },
         {
           "left": "Costa",
-          "right": "Coastal descriptor"
+          "right": "Coastal label word"
         },
         {
           "left": "Valparaíso",
@@ -46,13 +46,13 @@
         "Monsoon"
       ],
       "answer": 0,
-      "explanation": "Cool nights bring frost risk in spring."
+      "explanation": "Cool nights bring frost in spring."
     },
     {
       "type": "trueFalse",
       "prompt": "About three-quarters of Casablanca's vineyards are white.",
       "answer": true,
-      "explanation": "Yes, unusual for Chile."
+      "explanation": "Unusual for Chile."
     },
     {
       "type": "selectMultiple",
@@ -89,7 +89,7 @@
         "Casablanca is cooled by the Pacific and the Humboldt Current",
         "It pioneered Chile's cool coastal wines from the 1980s",
         "Sauvignon Blanc, Chardonnay and Pinot Noir lead",
-        "Its whites suit Chilean seafood"
+        "Its whites suit seafood"
       ]
     }
   ]

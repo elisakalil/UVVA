@@ -9,13 +9,13 @@
   "isReview": true,
   "objectives": [
     "Recognise the main black grapes",
-    "Link each grape to its classic regions",
+    "Link each grape to its classic places",
     "Explain how climate and soil shape each"
   ],
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its classic region.",
+      "prompt": "Match each grape to its classic place.",
       "pairs": [
         {
           "left": "Cabernet Sauvignon",
@@ -50,7 +50,7 @@
         "Cabernet Sauvignon"
       ],
       "answer": 1,
-      "explanation": "Nebbiolo has few stable pigments but lots of tannin and acidity."
+      "explanation": "Nebbiolo has few colour pigments but lots of tannin and acidity."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
       "type": "trueFalse",
       "prompt": "Merlot ripens earlier than Cabernet Sauvignon.",
       "answer": true,
-      "explanation": "Yes. That's why Merlot suits the cooler clay of the Right Bank."
+      "explanation": "That is why Merlot suits the cooler clay of the Right Bank."
     },
     {
       "type": "fillBlank",
@@ -84,16 +84,16 @@
         "Cão"
       ],
       "answer": "Fino",
-      "explanation": "Tinto Fino is the local name. Tinta Roriz is the Douro's name, and Tinto Cão is a different Portuguese grape."
+      "explanation": "Tinto Fino is the local name. Tinta Roriz is the Douro's name for it."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Cabernet and Merlot shape Bordeaux's two banks",
-        "Pinot Noir and Nebbiolo need special sites and time",
+        "Pinot Noir and Nebbiolo need special places and time",
         "Syrah, Grenache, Tempranillo and Sangiovese lead their regions",
-        "Malbec, Zinfandel, Pinotage and Carmenère define New World countries"
+        "Malbec, Tannat, Carmenère and Zinfandel define New World countries"
       ]
     }
   ]

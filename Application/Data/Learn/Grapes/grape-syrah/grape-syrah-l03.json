@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A northern Rhône red can be half Grenache.",
+      "answer": false,
+      "explanation": "Syrah is the only red grape there; Grenache belongs to the south."
+    },
+    {
       "type": "concept",
       "title": "Steep and narrow",
-      "body": "The northern Rhône runs about 60 km along the river, from Vienne to Valence. Vineyards cling to steep granite slopes, often on terraces held by stone walls. The climate is continental, cooler than the south. Syrah is the only red grape allowed, sometimes with a little white Viognier, Marsanne or Roussanne.",
+      "body": "The northern Rhône is a narrow strip about 60 km long, from Vienne to Valence. Vines cling to steep granite slopes, on terraces held by stone walls. It's cooler than the south. Syrah is the only red grape, sometimes with a little white Viognier, Marsanne or Roussanne.",
       "highlight": "Steep granite, Syrah only"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Côte-Rôtie means roasted slope. Which style do you expect from it?",
+      "options": [
+        "Perfumed and elegant",
+        "Sweet and fortified",
+        "Pale rosé",
+        "Sparkling"
+      ],
+      "answer": 0,
+      "explanation": "The sunny slope ripens Syrah fully but keeps it fragrant."
     },
     {
       "type": "concept",
       "title": "The appellations",
-      "body": "Côte-Rôtie, meaning roasted slope, makes perfumed, elegant Syrah. Hermitage, a single hill facing south, makes powerful, long-lived wines. Cornas makes dark, rustic, firm wines. Saint-Joseph and Crozes-Hermitage are larger, more affordable areas. Crozes-Hermitage is the biggest, with flatter vineyards.",
-      "highlight": "Côte-Rôtie, Hermitage, Cornas"
+      "body": "An appellation is a legally defined wine area with its own rules. Hermitage, a single south-facing hill, makes powerful, long-lived wines. Cornas makes dark, rustic ones. Saint-Joseph and Crozes-Hermitage are larger and more affordable; Crozes, the biggest, has flatter vineyards.",
+      "highlight": "Hermitage, Cornas, Crozes"
     },
     {
       "type": "matchPairs",
@@ -46,24 +64,14 @@
           "right": "Larger, more affordable"
         }
       ],
-      "explanation": "Each northern Rhône appellation shows a different face of Syrah."
-    },
-    {
-      "type": "tip",
-      "body": "Crozes-Hermitage and Saint-Joseph offer a taste of northern Rhône Syrah at a fraction of Hermitage's price. Look for producers who also make wines from the famous hills."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "In the northern Rhône, Syrah is often blended with Grenache.",
-      "answer": false,
-      "explanation": "Not true. Syrah is the only red grape in the northern Rhône. Grenache belongs to the southern Rhône."
+      "explanation": "Each appellation shows a different face of Syrah."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "The northern Rhône grows Syrah on steep granite slopes",
-        "Côte-Rôtie is perfumed; Hermitage powerful; Cornas rustic",
+        "In the northern Rhône, Syrah is the only red, on steep granite",
+        "Côte-Rôtie is perfumed, Hermitage powerful, Cornas rustic",
         "Crozes-Hermitage and Saint-Joseph are more affordable"
       ]
     }

@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Four grapes",
-      "body": "Melon de Bourgogne makes Muscadet in the Pays Nantais. Chenin Blanc dominates Anjou and Touraine whites, dry to sweet. Cabernet Franc makes most of the reds, in Chinon, Bourgueil and Saumur-Champigny. Sauvignon Blanc leads the Central Vineyards and Touraine. Others include Gamay, Pinot Noir and Grolleau.",
-      "highlight": "Melon, Chenin, Cabernet Franc, Sauvignon"
+      "type": "trueFalse",
+      "prompt": "The Loire makes only white wine.",
+      "answer": false,
+      "explanation": "It makes almost every style: dry and sweet whites, reds, rosés and sparkling wine."
     },
     {
       "type": "concept",
-      "title": "Every style",
-      "body": "The Loire makes almost every style of wine: crisp dry whites, sweet botrytised whites, light reds, rosés, including Rosé d'Anjou, and sparkling wine, Crémant de Loire and Saumur. Cool climate and high acidity link them all. Chenin Blanc alone makes dry, sweet and sparkling.",
-      "highlight": "Dry, sweet, red, rosé, sparkling"
+      "title": "Four grapes",
+      "body": "Melon de Bourgogne makes Muscadet near the coast. Chenin Blanc rules Anjou and Touraine, from dry to sweet. Cabernet Franc makes most of the reds. Sauvignon Blanc leads in Sancerre and the Centre.",
+      "highlight": "Melon, Chenin, Cabernet Franc, Sauvignon"
     },
     {
       "type": "matchPairs",
@@ -43,20 +43,26 @@
         },
         {
           "left": "Sauvignon Blanc",
-          "right": "Central Vineyards"
+          "right": "Sancerre"
         }
       ],
       "explanation": "Each part of the Loire has its grape."
     },
     {
       "type": "tip",
-      "body": "Most Loire wines are named after the place, not the grape. Learn the four grapes and their areas, and the labels open up."
+      "body": "Loire labels name the place, not the grape, so learning the four grapes and their areas opens them up."
     },
     {
-      "type": "trueFalse",
-      "prompt": "The Loire makes only white wine.",
-      "answer": false,
-      "explanation": "Not true. It also makes reds, rosés and sparkling wines."
+      "type": "multipleChoice",
+      "prompt": "Which single Loire grape makes dry, sweet and sparkling wines?",
+      "options": [
+        "Chenin Blanc",
+        "Melon de Bourgogne",
+        "Cabernet Franc",
+        "Gamay"
+      ],
+      "answer": 0,
+      "explanation": "Chenin Blanc's high acidity lets it shine in every style."
     },
     {
       "type": "summary",

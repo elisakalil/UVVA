@@ -14,46 +14,58 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Versatile and fresh",
-      "body": "Etna Rosso's freshness and fine tannin suit a wide range: grilled tuna and swordfish, pasta with tomato and aubergine, roast pork, lamb with herbs and mushrooms. Its acidity handles tomato; its moderate weight doesn't overwhelm fish.",
-      "highlight": "Tuna, pasta, mushrooms"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 15 to 17 degrees. Simple Etna Rosso is good within five years; contrada wines from old vines can age 10 to 20 years, gaining earth and dried flowers. A short decant helps young, tannic examples.",
-      "highlight": "Contrada wines age 10 to 20 years"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why can Etna Rosso pair with grilled tuna?",
+      "prompt": "Grilled tuna at a seafood restaurant, and the table wants a red. Which won't overwhelm the fish?",
       "options": [
-        "Its moderate weight and fine tannin don't overwhelm the fish",
-        "It's very sweet",
-        "It's a white wine",
-        "It's very high in alcohol"
+        "An Etna Rosso",
+        "A young Taurasi",
+        "An Amarone",
+        "A Vintage Port"
       ],
       "answer": 0,
-      "explanation": "Lighter body and fine tannin suit meaty fish."
+      "explanation": "Moderate body and fine tannin suit meaty fish."
     },
     {
-      "type": "tip",
-      "body": "Try an Etna Rosso with pasta alla Norma, Sicily's aubergine, tomato and ricotta salata pasta. The wine's freshness meets the tomato."
+      "type": "concept",
+      "title": "Versatile and fresh",
+      "body": "Etna Rosso's freshness and fine tannin suit grilled tuna and swordfish, pasta alla Norma, roast pork, lamb with herbs and mushrooms. Its acidity handles tomato; its moderate weight doesn't overwhelm fish. In Brazil, try it with a mushroom risotto.",
+      "highlight": "Tuna, pasta, mushrooms"
     },
     {
       "type": "trueFalse",
       "prompt": "Contrada wines from Etna can age 10 to 20 years.",
       "answer": true,
-      "explanation": "Yes. Their acidity and tannin let them develop."
+      "explanation": "Their acidity and tannin let them develop."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 15 to 17 °C. Simple Etna Rosso is good within five years; contrada wines from old vines age 10 to 20 years, gaining earth and dried flowers. A short decant helps young, firm examples.",
+      "highlight": "Contrada wines age 10 to 20 years"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Etna Rosso?",
+      "options": [
+        "Grilled tuna",
+        "Pasta alla Norma",
+        "Mushroom risotto",
+        "Chocolate mousse"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A sweet dessert would make the wine taste sour."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Etna Rosso suits tuna, tomato pasta and mushrooms",
-        "Serve at 15 to 17 degrees",
-        "Contrada wines can age 10 to 20 years"
+        "Serve at 15 to 17 °C",
+        "Contrada wines age 10 to 20 years"
       ]
     }
   ]

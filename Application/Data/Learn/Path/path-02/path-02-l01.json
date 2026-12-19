@@ -14,28 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Every fermentation makes gas. So why isn't every wine fizzy?",
+      "options": [
+        "Some grapes make no gas",
+        "The gas is usually let out into the air",
+        "Winemakers filter the bubbles out",
+        "Only white wines ferment"
+      ],
+      "answer": 1,
+      "explanation": "Fermentation always makes carbon dioxide. In still wine it escapes; trap it in a sealed bottle and you get bubbles."
+    },
+    {
       "type": "concept",
       "title": "Three families",
-      "body": "Every wine belongs to one of three families. Still wine has no noticeable bubbles and is most of what you drink. Sparkling wine holds dissolved carbon dioxide. Fortified wine has had grape spirit added. Inside each family you'll find white, rosé and red, dry and sweet.",
+      "body": "Every wine belongs to one of three families. Still: the gas escaped. Sparkling: the gas was trapped, in Champagne at about three times the pressure of a car tyre. Fortified: grape spirit was added, taking it to 15 to 22%.",
       "highlight": "Still, sparkling, fortified"
     },
     {
-      "type": "concept",
-      "title": "Where the differences come from",
-      "body": "Fermentation always makes carbon dioxide. Let it escape and the wine is still. Ferment in a sealed bottle or tank and the gas dissolves, building up to about 6 atmospheres in Champagne, roughly three times a car tyre. Add grape spirit and the wine rises to 15 to 22% alcohol; if that happens mid-fermentation, the yeast dies and the wine stays sweet.",
-      "highlight": "Trapped CO2 makes bubbles; added spirit makes fortified"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each family to what defines it.",
+      "prompt": "Match each wine to what makes it what it is.",
       "pairs": [
         {
           "left": "Still",
-          "right": "Gas allowed to escape"
+          "right": "Gas let out"
         },
         {
           "left": "Sparkling",
-          "right": "Carbon dioxide trapped inside"
+          "right": "Gas trapped inside"
         },
         {
           "left": "Fortified",
@@ -43,30 +49,30 @@
         },
         {
           "left": "Port",
-          "right": "Fortified during fermentation"
+          "right": "Fortified and sweet"
         }
       ],
-      "explanation": "The family depends on what happens to the gas and whether spirit is added."
+      "explanation": "The family depends on what happens to the gas, and whether spirit is added."
     },
     {
       "type": "concept",
-      "title": "Spirit added early or late",
-      "body": "When spirit goes in during fermentation, the yeast stops and natural sugar remains. That is how Port stays sweet. When spirit is added after a dry fermentation, the wine stays dry, as with Fino Sherry. Same idea, different moment, opposite results.",
-      "highlight": "Spirit during: sweet. Spirit after: dry."
+      "title": "Spirit early or late",
+      "body": "Add spirit during fermentation and the yeast stops, leaving natural sugar: that is how Port stays sweet. Add it after a dry fermentation and the wine stays dry, like Fino Sherry. Same idea, a different moment.",
+      "highlight": "During: sweet. After: dry."
     },
     {
       "type": "trueFalse",
-      "prompt": "Every fortified wine is sweet.",
+      "prompt": "At a dinner, someone says every fortified wine is sweet. They are right.",
       "answer": false,
-      "explanation": "Not true. If the spirit is added after the yeast has eaten all the sugar, the wine stays dry. Fino Sherry is fortified and bone dry."
+      "explanation": "If the spirit goes in after the yeast has eaten all the sugar, the wine stays dry. Fino Sherry is fortified and bone dry."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Wines are still, sparkling or fortified",
-        "Bubbles come from carbon dioxide trapped during fermentation",
-        "Fortified wines have added spirit, and timing decides if they are dry or sweet"
+        "Bubbles are carbon dioxide trapped during fermentation",
+        "Spirit added during fermentation keeps a wine sweet; after, it stays dry"
       ]
     }
   ]

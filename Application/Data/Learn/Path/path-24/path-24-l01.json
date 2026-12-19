@@ -3,45 +3,45 @@
   "moduleId": "path-24",
   "order": 1,
   "title": "Australia's warm south",
-  "subtitle": "Barossa, McLaren Vale and the Riverland",
+  "subtitle": "Barossa and McLaren Vale",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe South Australia's warm regions",
-    "Explain the importance of old vines",
-    "Explain Australia's labelling system"
+    "Explain why the Barossa has very old vines",
+    "Describe South Australia's rich reds",
+    "Read Australian labels"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Some vines in Australia's Barossa Valley were planted in the 1840s and still make wine. How did they survive?",
+      "options": [
+        "They were replanted recently",
+        "Strict quarantine kept phylloxera out",
+        "They are grafted",
+        "They grow in greenhouses"
+      ],
+      "answer": 1,
+      "explanation": "South Australia's quarantine rules kept the root pest away, so old vines on their own roots survive."
+    },
+    {
       "type": "concept",
       "title": "South Australia",
-      "body": "South Australia makes about half of Australia's premium wine. The Barossa Valley, settled by Silesian Lutherans in the 1840s, is famous for rich Shiraz, Grenache and Mourvèdre. McLaren Vale, south of Adelaide, is warm but cooled by the Gulf St Vincent, with Shiraz and Grenache. Inland irrigated areas like the Riverland make large volumes.",
+      "body": "South Australia makes about half of Australia's premium wine. The Barossa Valley, warm and dry, is famous for rich Shiraz, Grenache and Mourvèdre. McLaren Vale, by the sea south of Adelaide, makes Shiraz and Grenache too.",
       "highlight": "Barossa and McLaren Vale"
     },
     {
-      "type": "concept",
-      "title": "Old vines",
-      "body": "Phylloxera never reached South Australia, thanks to strict quarantine. So the Barossa has some of the world's oldest producing vines, some planted in the 1840s. Its Old Vine Charter classifies Old Vines at 35 years, Survivor at 70, Centenarian at 100 and Ancestor at 125. Old vines give low yields and concentrated fruit.",
-      "highlight": "Phylloxera-free, very old vines"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does the Barossa have vines over 150 years old?",
-      "options": [
-        "They were imported recently",
-        "Strict quarantine kept phylloxera out",
-        "The vines are grafted",
-        "They are irrigated"
-      ],
-      "answer": 1,
-      "explanation": "South Australia's quarantine rules have kept phylloxera away, so old ungrafted vines survive."
+      "type": "trueFalse",
+      "prompt": "In Australia, Shiraz is the same grape as Syrah.",
+      "answer": true,
+      "explanation": "Same grape, different name. Australian Shiraz is usually riper and richer than Rhône Syrah."
     },
     {
       "type": "concept",
-      "title": "Labels",
-      "body": "Australia uses Geographical Indications: zones, regions and sub-regions. Labels need 85% from a named GI, grape or vintage. Blends list grapes in order of proportion, like Shiraz Cabernet. Large brands often use the broad South Eastern Australia GI, which allows blending across states.",
-      "highlight": "85% rule; South Eastern Australia for blends"
+      "title": "Old vines and labels",
+      "body": "Without phylloxera, the Barossa keeps some of the world's oldest vines, ranked by age from Old Vine, 35 years, to Ancestor, 125. On labels, a named region, grape or vintage needs 85%; blends list grapes by share, like Shiraz Cabernet.",
+      "highlight": "Old vines; the 85% rule"
     },
     {
       "type": "matchPairs",
@@ -64,15 +64,15 @@
           "right": "125 years"
         }
       ],
-      "explanation": "The Barossa Old Vine Charter grades vineyards by age."
+      "explanation": "The Barossa grades vineyards by age."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "South Australia's Barossa and McLaren Vale make rich Shiraz and Grenache",
         "Quarantine kept phylloxera out, leaving very old vines",
-        "Labels follow an 85% rule; big brands use South Eastern Australia"
+        "The Barossa and McLaren Vale make rich Shiraz and Grenache",
+        "Labels need 85% of a named region, grape or vintage"
       ]
     }
   ]

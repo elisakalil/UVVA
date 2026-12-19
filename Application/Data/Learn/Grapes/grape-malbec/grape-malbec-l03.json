@@ -14,20 +14,38 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In the Middle Ages, London drank a dark wine from Cahors under a nickname. Which?",
+      "options": [
+        "The black wine",
+        "The red king",
+        "The night wine",
+        "The iron wine"
+      ],
+      "answer": 0,
+      "explanation": "Cahors Malbec is still dark, firm and savoury."
+    },
+    {
       "type": "concept",
       "title": "Cahors",
-      "body": "Cahors, on the Lot river, must be at least 70% Malbec. Vineyards grow on river terraces and on the limestone plateau, the causse. The wines are dark, firm and often more tannic and savoury than Argentina's, with black fruit, earth and spice. In the Middle Ages they were called the black wine and shipped to London.",
-      "highlight": "At least 70% Malbec, firm and savoury"
+      "body": "Cahors must be at least 70% Malbec. Vines grow on river terraces and on the causse, a limestone plateau. The wines are firmer and more savoury than Argentina's, with black fruit, earth and spice.",
+      "highlight": "At least 70% Malbec, firm"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Mendoza Malbec is usually riper and softer than Cahors.",
+      "answer": true,
+      "explanation": "Sun and dry air make it plush."
     },
     {
       "type": "concept",
       "title": "Mendoza",
-      "body": "Mendoza Malbec is riper and plusher, with plum, black cherry and violet, softer tannins and often oak. Altitude shapes the style: lower Luján de Cuyo gives rich, round wines; higher Valle de Uco gives fresher, more floral wines with firmer structure. Many producers now use less new oak than in the 2000s.",
-      "highlight": "Ripe and plush; fresher at altitude"
+      "body": "Mendoza Malbec has plum, black cherry and violet, soft tannins and often oak. Lower Luján de Cuyo gives rich, round wines; higher Valle de Uco gives fresher, more floral ones.",
+      "highlight": "Ripe and plush; fresher higher up"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each description to its region.",
+      "prompt": "Match each description to its place.",
       "pairs": [
         {
           "left": "Cahors",
@@ -35,7 +53,7 @@
         },
         {
           "left": "Luján de Cuyo",
-          "right": "Rich, round, lower altitude"
+          "right": "Rich, round, lower down"
         },
         {
           "left": "Valle de Uco",
@@ -46,17 +64,7 @@
           "right": "Cahors' limestone plateau"
         }
       ],
-      "explanation": "The same grape gives a firmer style in France and a plusher one in Argentina."
-    },
-    {
-      "type": "tip",
-      "body": "Taste a Cahors next to a Mendoza Malbec. The colour will be similar, but the French one will feel more savoury and firm, the Argentine one riper and rounder."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Cahors must contain at least 70% Malbec.",
-      "answer": true,
-      "explanation": "Yes. Merlot and Tannat can make up the rest."
+      "explanation": "The same grape is firmer in France and plusher in Argentina."
     },
     {
       "type": "summary",

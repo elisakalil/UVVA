@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Extra Dry Champagne is drier than Brut.",
       "answer": false,
-      "explanation": "Not true. Extra Dry, 12 to 17 g/l, is sweeter than Brut."
+      "explanation": "Extra Dry is sweeter than Brut."
     },
     {
       "type": "selectMultiple",

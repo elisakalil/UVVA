@@ -9,21 +9,27 @@
   "isReview": false,
   "objectives": [
     "Name the Dão's red grapes",
-    "Explain Touriga Nacional's origin here",
-    "Explain field blends"
+    "Know where Touriga Nacional comes from",
+    "Explain blends"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Touriga Nacional probably originated in the Dão and must be at least 20% of the region's red blends. Jaen, the same as Spain's Mencía, gives soft, fruity, floral wines. Alfrocheiro gives colour and red fruit. Tinta Roriz, Tempranillo, adds structure. Dão reds are fresh, floral and structured, with red fruit, pine and spice.",
-      "highlight": "Touriga Nacional, Jaen, Alfrocheiro"
+      "type": "multipleChoice",
+      "prompt": "Where did Touriga Nacional, Portugal's most famous grape, probably come from?",
+      "options": [
+        "The Dão",
+        "The Douro",
+        "The Alentejo",
+        "Madeira"
+      ],
+      "answer": 0,
+      "explanation": "It probably originated in the Dão."
     },
     {
       "type": "concept",
-      "title": "Blends",
-      "body": "Traditionally, Dão wines are blends, often from old field blend vineyards. Touriga Nacional gives aroma and structure; Jaen softness; Alfrocheiro colour; Tinta Roriz body. Single-varietal Touriga Nacional and Jaen are also common now.",
-      "highlight": "Blends and varietals"
+      "title": "Reds",
+      "body": "Touriga Nacional gives aroma and structure. Jaen, the same grape as Spain's Mencía, gives softness. Alfrocheiro gives colour and red fruit. Dão reds are fresh and floral, with red fruit, pine and spice.",
+      "highlight": "Touriga Nacional, Jaen, Alfrocheiro"
     },
     {
       "type": "matchPairs",
@@ -49,27 +55,23 @@
       "explanation": "Dão grapes balance one another."
     },
     {
-      "type": "tip",
-      "body": "Jaen is the same grape as Mencía, grown across the border in Spain's Bierzo and Ribeira Sacra."
+      "type": "concept",
+      "title": "Blends",
+      "body": "Dão wines are traditionally blends, often from old vineyards with many grapes. Red Dão must include at least 20% Touriga Nacional. Single-grape Touriga and Jaen are common too.",
+      "highlight": "At least 20% Touriga Nacional"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which grape is Jaen the same as?",
-      "options": [
-        "Mencía",
-        "Tempranillo",
-        "Garnacha",
-        "Merlot"
-      ],
-      "answer": 0,
-      "explanation": "Jaen and Mencía are the same grape."
+      "type": "trueFalse",
+      "prompt": "Jaen and Spain's Mencía are the same grape.",
+      "answer": true,
+      "explanation": "Mencía grows across the border, in Bierzo."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Touriga Nacional probably originated in the Dão",
-        "Jaen, Alfrocheiro and Tinta Roriz complete the reds",
+        "Jaen and Alfrocheiro complete the reds",
         "Dão reds are fresh, floral and structured"
       ]
     }

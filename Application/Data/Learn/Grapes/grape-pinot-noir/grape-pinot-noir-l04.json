@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Structure and body",
-      "body": "Pinot Noir is about 38% of Champagne's vineyards, the most planted grape there. It gives body, structure and red fruit aromas to blends. The Montagne de Reims, with Grand Crus like Aÿ, Bouzy and Verzenay, and the Côte des Bar, in the south, are its strongholds.",
-      "highlight": "Most planted grape in Champagne"
-    },
-    {
-      "type": "concept",
-      "title": "White from black",
-      "body": "Since the colour is in the skins, gentle pressing of whole bunches gives a pale, white juice from black grapes. Blanc de Noirs is white Champagne made only from Pinot Noir and/or Meunier. It's fuller and fruitier than Blanc de Blancs. For rosé Champagne, a little still red Pinot Noir is often blended in.",
-      "highlight": "Blanc de Noirs: white from black"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How can Champagne make white wine from Pinot Noir?",
+      "prompt": "A Champagne made only from black grapes is golden, not red. How?",
       "options": [
-        "By gentle pressing that keeps the colour out",
-        "By adding white wine",
-        "By bleaching the juice",
-        "By using white grapes only"
+        "Gentle pressing keeps the skin colour out",
+        "White wine is added",
+        "The juice is bleached",
+        "Only white grapes are used"
       ],
       "answer": 0,
-      "explanation": "Colour is in the skins; gentle whole-bunch pressing keeps it out of the juice."
+      "explanation": "The colour is in the skins, not the juice."
     },
     {
       "type": "concept",
-      "title": "Still Pinot",
-      "body": "Bouzy, in the Montagne de Reims, is famous for still red wine, sold as Coteaux Champenois rouge. In warmer years, more producers make it. Its light, crisp style shows Pinot Noir at the edge of ripeness, a reminder of how cool Champagne is.",
-      "highlight": "Coteaux Champenois rouge"
+      "title": "Structure and body",
+      "body": "Pinot Noir is about 38% of Champagne's vineyards. It gives blends body, structure and red fruit. Its strongholds are the Montagne de Reims, with Grand Crus like Aÿ, Bouzy and Verzenay, and the Côte des Bar, in the south.",
+      "highlight": "Champagne's most planted grape"
     },
     {
       "type": "trueFalse",
       "prompt": "Pinot Noir is the most planted grape in Champagne.",
       "answer": true,
-      "explanation": "Yes, about 38% of vineyards."
+      "explanation": "About 38% of the vineyards."
+    },
+    {
+      "type": "concept",
+      "title": "White from black",
+      "body": "Blanc de Noirs is white Champagne made only from black grapes: fuller and fruitier than Blanc de Blancs. Rosé Champagne often adds a little still red Pinot. Bouzy also makes still red, Coteaux Champenois. In Brazil, Serra Gaúcha sparklings use Pinot Noir too.",
+      "highlight": "Blanc de Noirs: white from black"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are true of Pinot Noir in Champagne?",
+      "options": [
+        "It's the most planted grape",
+        "It gives body and structure",
+        "It can make Blanc de Noirs",
+        "It always makes red wine"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Most of it ends up in white Champagne."
     },
     {
       "type": "summary",

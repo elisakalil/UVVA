@@ -14,47 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A light, purple red from Beaujolais smells of strawberry, violet and a hint of banana. Which grape?",
+      "options": [
+        "Gamay",
+        "Cabernet Sauvignon",
+        "Syrah",
+        "Tannat"
+      ],
+      "answer": 0,
+      "explanation": "Juicy red fruit, low tannin and that banana note point to Gamay."
+    },
+    {
       "type": "concept",
       "title": "Light and juicy",
-      "body": "Gamay, fully Gamay Noir à Jus Blanc, gives light to medium-bodied reds with red cherry, raspberry, strawberry, violet and sometimes banana or bubblegum from winemaking. Tannins are low, acidity fresh. It's pale to medium purple and made to be fresh and drinkable.",
+      "body": "Gamay gives light to medium-bodied reds with red cherry, raspberry, strawberry and violet, sometimes banana or bubblegum from winemaking. Tannins are low, acidity fresh, colour bright purple. Next to Pinot Noir, it's juicier and simpler.",
       "highlight": "Red fruit, low tannin, fresh"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A duke once banned Gamay from Burgundy.",
+      "answer": true,
+      "explanation": "Philip the Bold called it a very bad and disloyal plant."
     },
     {
       "type": "concept",
       "title": "Banned by a duke",
-      "body": "Gamay is a cross of Pinot Noir and Gouais Blanc, from Burgundy. In 1395, Duke Philip the Bold banned it from Burgundy, calling it a very bad and disloyal plant, to protect Pinot Noir. Gamay moved south to Beaujolais, where granite soils suit it far better than Burgundy's limestone.",
-      "highlight": "Banned from Burgundy in 1395"
+      "body": "Gamay is a cross of Pinot Noir and Gouais Blanc, from Burgundy. In the 14th century, Duke Philip the Bold banned it there, to protect Pinot Noir. Gamay moved south to Beaujolais, where granite suits it far better than Burgundy's limestone.",
+      "highlight": "From Burgundy to Beaujolais"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why did Gamay move to Beaujolais?",
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Gamay?",
       "options": [
-        "It was banned from Burgundy in 1395",
-        "Beaujolais paid more",
-        "It was a white grape",
-        "It needed sea air"
+        "Bright purple colour",
+        "Juicy red fruit",
+        "Low tannin",
+        "Very deep colour"
       ],
-      "answer": 0,
-      "explanation": "Philip the Bold banned it to protect Pinot Noir; it found a better home on Beaujolais granite."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for a bright purple colour, juicy red fruit, often floral notes, and a light, fresh palate with low tannin. Carbonic maceration adds banana or bubblegum. Compared with Pinot Noir, Gamay is usually juicier and simpler, with more purple in the colour.",
-      "highlight": "Purple, juicy, floral"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Gamay is a cross of Pinot Noir and Gouais Blanc.",
-      "answer": true,
-      "explanation": "Yes. It shares the same parents as Chardonnay."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Gamay is pale to medium purple."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Gamay gives juicy red fruit, low tannin and fresh acidity",
-        "It was banned from Burgundy in 1395 and moved to Beaujolais",
+        "A duke banned it from Burgundy, and it moved to Beaujolais",
         "It's a cross of Pinot Noir and Gouais Blanc"
       ]
     }

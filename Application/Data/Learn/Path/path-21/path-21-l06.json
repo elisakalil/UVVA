@@ -14,49 +14,37 @@
   ],
   "steps": [
     {
-      "type": "ordering",
-      "prompt": "Order these Prädikat levels from least to most ripe.",
-      "items": [
-        "Kabinett",
-        "Spätlese",
-        "Auslese",
-        "Beerenauslese",
-        "Trockenbeerenauslese"
-      ],
-      "explanation": "Each level demands riper grapes at harvest."
+      "type": "trueFalse",
+      "prompt": "Trocken on a German label means the wine is dry.",
+      "answer": true,
+      "explanation": "It allows only a little sugar, usually balanced by acidity."
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each term to its country or region.",
+      "prompt": "Match each term to its place.",
       "pairs": [
         {
           "left": "Grosses Gewächs",
-          "right": "Germany, VDP"
+          "right": "Germany"
         },
         {
           "left": "Smaragd",
-          "right": "Wachau"
+          "right": "Wachau, Austria"
         },
         {
           "left": "Aszú",
-          "right": "Tokaj"
+          "right": "Tokaj, Hungary"
         },
         {
-          "left": "Ausbruch",
-          "right": "Rust, Austria"
+          "left": "Spätlese",
+          "right": "Legend of the Rheingau"
         }
       ],
       "explanation": "Each place has its own vocabulary."
     },
     {
-      "type": "trueFalse",
-      "prompt": "Trocken on a German label means the wine is dry.",
-      "answer": true,
-      "explanation": "Yes. Trocken allows up to 9 g/l of sugar, usually balanced by acidity."
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which is Austria's most planted white grape?",
+      "prompt": "Which is Austria's signature white grape?",
       "options": [
         "Riesling",
         "Grüner Veltliner",
@@ -67,25 +55,41 @@
       "explanation": "Grüner Veltliner is Austria's signature and most planted grape."
     },
     {
-      "type": "fillBlank",
-      "prompt": "Since 2013, Tokaji Aszú must contain at least ____ g/l of sugar.",
+      "type": "selectMultiple",
+      "prompt": "Which describe the Mosel?",
       "options": [
-        "120",
-        "45",
-        "9",
-        "250"
+        "Steep slate slopes",
+        "Light Rieslings",
+        "High acidity",
+        "Germany's warmest region"
       ],
-      "answer": "120",
-      "explanation": "120 g/l, equal to the old 5 puttonyos."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Germany's warmest region is the Pfalz."
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Tokaji Aszú is made mainly from the ____ grape.",
+      "options": [
+        "Furmint",
+        "Riesling",
+        "Grüner",
+        "Zweigelt"
+      ],
+      "answer": "Furmint",
+      "explanation": "Furmint gives Tokaji its backbone of acidity."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "German Prädikats show ripeness; trocken means dry",
-        "The Mosel is light and steep; the Rhine fuller and drier",
-        "Austria's Wachau terms grade dry wines by alcohol",
-        "Tokaj's Aszú is one of the world's oldest classified sweet wines"
+        "German Prädikat terms show ripeness; trocken means dry",
+        "The Mosel is light and steep; the Rhine, fuller and drier",
+        "Austria makes peppery Grüner and grades the Wachau by body",
+        "Tokaj's Aszú is one of the oldest classified sweet wines"
       ]
     }
   ]

@@ -9,39 +9,27 @@
   "isReview": false,
   "objectives": [
     "Describe Valpolicella's styles",
-    "Explain appassimento and Amarone",
+    "Explain drying grapes and Amarone",
     "Explain Ripasso and Recioto"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Valpolicella",
-      "body": "Valpolicella lies north of Verona, in valleys running down from the Lessini mountains. The Classico zone, around Fumane, Marano and Negrar, is the historic heart. Simple Valpolicella is light and cherry-fresh. Superiore has more alcohol and ageing.",
-      "highlight": "Light, cherry-fresh"
-    },
-    {
-      "type": "concept",
-      "title": "Amarone and Recioto",
-      "body": "For Amarone and Recioto, the best bunches are dried for about 100 to 120 days in airy lofts, fruttai, losing 30 to 40% of their weight. Recioto della Valpolicella ferments sweet. Amarone della Valpolicella, DOCG since 2010, ferments nearly dry, to 15 to 16% alcohol, with dried cherry, raisin, chocolate and spice. It ages at least two years.",
-      "highlight": "Appassimento: three to four months"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How is Amarone made?",
+      "prompt": "After harvest, the best Corvina bunches rest for three months in airy lofts and shrivel. What wine will they make?",
       "options": [
-        "From dried grapes fermented nearly dry",
-        "From frozen grapes",
-        "By adding spirit",
-        "From fresh grapes only"
+        "Amarone",
+        "Prosecco",
+        "Soave",
+        "Bardolino"
       ],
       "answer": 0,
-      "explanation": "Appassimento concentrates the grapes; fermentation runs almost dry."
+      "explanation": "Drying grapes, appassimento, concentrates them for Amarone and the sweet Recioto."
     },
     {
       "type": "concept",
-      "title": "Ripasso",
-      "body": "Ripasso, re-passed, is Valpolicella refermented on the leftover skins of Amarone or Recioto, gaining body, colour and dried fruit flavour. It's sometimes called baby Amarone, sitting between simple Valpolicella and Amarone in weight and price.",
-      "highlight": "Refermented on Amarone skins"
+      "title": "Appassimento",
+      "body": "For Amarone, grapes dry for three to four months, losing a third of their weight. Amarone ferments nearly dry, to 15% alcohol or more, with dried cherry, raisin and chocolate. Recioto, from the same grapes, stays sweet.",
+      "highlight": "Dried grapes, dry or sweet"
     },
     {
       "type": "selectMultiple",
@@ -60,12 +48,24 @@
       "explanation": "Bardolino uses fresh grapes."
     },
     {
+      "type": "concept",
+      "title": "Valpolicella and Ripasso",
+      "body": "Simple Valpolicella is light and cherry-fresh. Ripasso, re-passed, is Valpolicella refermented on Amarone's leftover skins, gaining body and dried fruit. It's often called baby Amarone.",
+      "highlight": "Ripasso: baby Amarone"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Amarone is a sweet wine.",
+      "answer": false,
+      "explanation": "It's nearly dry, though rich and high in alcohol. The sweet one is Recioto."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Valpolicella is light; Superiore fuller",
-        "Amarone and Recioto use dried grapes: dry and sweet",
-        "Ripasso is refermented on Amarone skins"
+        "Valpolicella is light; Superiore is fuller",
+        "Amarone and Recioto use dried grapes: one dry, one sweet",
+        "Ripasso is refermented on Amarone's skins"
       ]
     }
   ]

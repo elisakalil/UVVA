@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "On the Hungarian border",
-      "body": "Burgenland is Austria's easternmost state, a long strip along the Hungarian border, south-east of Vienna. It belonged to Hungary until 1921. It has about 11,700 hectares of vines. Key areas include Neusiedlersee, around the lake; Leithaberg, on the hills to the west; Mittelburgenland; and Eisenberg in the south.",
-      "highlight": "Former Hungary, until 1921"
-    },
-    {
-      "type": "concept",
-      "title": "Pannonian climate",
-      "body": "Burgenland has a warm, dry Pannonian climate, influenced by the Hungarian plain: hot summers, cold winters and plenty of sun. It's Austria's warmest wine region, which is why it's the country's red wine heartland. Soils vary: limestone and schist on the Leithaberg, clay in Mittelburgenland, gravel and sand by the lake.",
-      "highlight": "Austria's warmest region"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Burgenland Austria's red wine heartland?",
+      "prompt": "Austria is known for crisp whites. Where does it make most of its reds?",
       "options": [
-        "Its warm Pannonian climate ripens red grapes",
-        "It's very cold",
-        "It's at high altitude",
-        "It's on the coast"
+        "Burgenland, its warmest region, by the Hungarian border",
+        "The Alps",
+        "Vienna's city centre",
+        "The Danube's source"
       ],
       "answer": 0,
-      "explanation": "Warmth from the Hungarian plain helps reds ripen."
+      "explanation": "Warm air from the Hungarian plain ripens red grapes."
+    },
+    {
+      "type": "concept",
+      "title": "On the Hungarian border",
+      "body": "Burgenland is Austria's easternmost state, south-east of Vienna. It belonged to Hungary until 1921. Its climate is Pannonian, shaped by the Hungarian plain: hot summers, cold winters, lots of sun.",
+      "highlight": "Hungarian until 1921"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Lake Neusiedl, in Burgenland, is very deep.",
+      "answer": false,
+      "explanation": "It's large but only about 1 to 2 m deep."
     },
     {
       "type": "concept",
       "title": "Lake Neusiedl",
-      "body": "Lake Neusiedl, Neusiedlersee, is a large, shallow steppe lake, about 320 km2 but only about 1 to 2 m deep, on the border with Hungary. It warms the area and, in autumn, creates mist and humidity that favour noble rot. The lake and its reed beds are a UNESCO World Heritage Site and a national park.",
+      "body": "This shallow steppe lake warms the area and, in autumn, creates mist that favours noble rot. The lake and its reeds are a national park and a UNESCO site.",
       "highlight": "Shallow lake, autumn mist"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Lake Neusiedl is very deep.",
-      "answer": false,
-      "explanation": "Not true. It's large but only about 1 to 2 m deep."
+      "type": "selectMultiple",
+      "prompt": "What describes Burgenland?",
+      "options": [
+        "Austria's warmest region",
+        "Next to Hungary",
+        "Red wine heartland",
+        "Cool alpine climate"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It's warm, not alpine."
     },
     {
       "type": "summary",

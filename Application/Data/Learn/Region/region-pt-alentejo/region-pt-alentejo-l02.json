@@ -10,20 +10,20 @@
   "objectives": [
     "Name the Alentejo's red grapes",
     "Name its white grapes",
-    "Explain the role of Alicante Bouschet"
+    "Explain Alicante Bouschet"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Aragonez, Tempranillo, gives red fruit and body. Trincadeira gives spice, herbs and freshness, but is sensitive to rot. Alicante Bouschet, a French red-fleshed grape, called a teinturier, gives deep colour and structure; it found its best home here. Castelão, Syrah and Touriga Nacional are also common. Reds are ripe, round and generous.",
-      "highlight": "Aragonez, Trincadeira, Alicante Bouschet"
+      "type": "trueFalse",
+      "prompt": "Alicante Bouschet is one of the few grapes with red flesh, not just red skin.",
+      "answer": true,
+      "explanation": "That's why its wines are so deeply coloured."
     },
     {
       "type": "concept",
-      "title": "Whites",
-      "body": "Antão Vaz, from Vidigueira, is the main white: ripe tropical fruit and body, tolerant of heat. Arinto adds acidity; Roupeiro adds aroma. Blends of the three are common. White wines are a growing share, especially from cooler sites.",
-      "highlight": "Antão Vaz, Arinto, Roupeiro"
+      "title": "Reds",
+      "body": "Aragonez, which is Tempranillo, gives red fruit and body. Trincadeira gives spice and freshness. Alicante Bouschet gives deep colour and structure. Alentejo reds are ripe, round and generous.",
+      "highlight": "Aragonez, Trincadeira, Alicante Bouschet"
     },
     {
       "type": "matchPairs",
@@ -49,20 +49,22 @@
       "explanation": "Alentejo blends balance ripeness and freshness."
     },
     {
-      "type": "tip",
-      "body": "Alicante Bouschet is one of the few grapes with red flesh. That's why wines from it are so deeply coloured."
+      "type": "concept",
+      "title": "Whites",
+      "body": "Antão Vaz, from Vidigueira, is the main white: ripe, tropical and tolerant of heat. Arinto adds acidity; Roupeiro, aroma. Blends of the three are common.",
+      "highlight": "Antão Vaz, Arinto, Roupeiro"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What makes Alicante Bouschet unusual?",
+      "prompt": "Which white grape brings acidity to Alentejo blends?",
       "options": [
-        "Its flesh is red",
-        "It's white",
-        "It has no seeds",
-        "It ripens in winter"
+        "Arinto",
+        "Antão Vaz",
+        "Moscatel",
+        "Alicante Bouschet"
       ],
       "answer": 0,
-      "explanation": "A teinturier, with coloured juice."
+      "explanation": "Arinto keeps whites fresh even in the heat."
     },
     {
       "type": "summary",

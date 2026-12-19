@@ -14,46 +14,58 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Nouveau",
-      "body": "Beaujolais Nouveau is released on the third Thursday of November, weeks after harvest, made quickly by semi-carbonic maceration to be drunk at once. Its success from the 1970s to the 1990s made Beaujolais famous, but also hurt its image for serious wine. Today, crus and natural wine producers, like Marcel Lapierre, have restored its reputation.",
-      "highlight": "Third Thursday of November"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Beaujolais is one of the most food-friendly reds: charcuterie, saucisson, roast chicken, pâté, Lyon's bistro dishes, salads, even salmon. Crus suit duck, pork and coq au vin. Serve slightly cool, at 12 to 14 degrees. Nouveau within months; crus from 2 to 10 years.",
-      "highlight": "Charcuterie, bistro food"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "When is Beaujolais Nouveau released?",
       "options": [
         "The third Thursday of November",
         "January 1",
-        "Easter",
-        "Summer solstice"
+        "At Easter",
+        "In midsummer"
       ],
       "answer": 0,
-      "explanation": "Weeks after the harvest."
+      "explanation": "Just weeks after harvest, made quickly to be drunk at once."
     },
     {
-      "type": "tip",
-      "body": "On a wine list, a cru Beaujolais is often the best-value red. Look for Morgon, Fleurie or Moulin-à-Vent."
+      "type": "concept",
+      "title": "Nouveau and beyond",
+      "body": "Nouveau made Beaujolais famous in the 1970s, but also made it look like a party wine. Today the crus and natural wine producers have restored its reputation. A cru is often a list's best-value red.",
+      "highlight": "Third Thursday of November"
     },
     {
       "type": "trueFalse",
       "prompt": "Beaujolais is best served slightly cool.",
       "answer": true,
-      "explanation": "Yes. A slight chill, 12 to 14 degrees, brings out its fruit."
+      "explanation": "A slight chill, 12 to 14 °C, brings out its fruit."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Beaujolais is one of the most food-friendly reds: charcuterie, pâté, roast chicken, salads, even salmon. Crus suit duck and pork. Drink Nouveau within months; crus can keep for years.",
+      "highlight": "Charcuterie, bistro food"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Beaujolais?",
+      "options": [
+        "Charcuterie",
+        "Roast chicken",
+        "Pâté",
+        "Very sweet desserts"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sweet desserts would make it taste sour."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Nouveau is released the third Thursday of November",
+        "Nouveau is released on the third Thursday of November",
         "Beaujolais suits charcuterie and bistro food",
-        "Serve at 12 to 14 degrees"
+        "Serve at 12 to 14 °C"
       ]
     }
   ]

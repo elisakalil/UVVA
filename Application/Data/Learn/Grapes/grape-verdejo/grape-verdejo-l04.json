@@ -34,8 +34,8 @@
           "right": "Main region"
         },
         {
-          "left": "1972",
-          "right": "Marqués de Riscal's modern style"
+          "left": "Marqués de Riscal",
+          "right": "Pioneer of the fresh style"
         },
         {
           "left": "Rueda Dorado",
@@ -46,13 +46,13 @@
           "right": "Typical aroma"
         }
       ],
-      "explanation": "Verdejo's story is old and new."
+      "explanation": "Verdejo's story is both old and new."
     },
     {
       "type": "trueFalse",
       "prompt": "Verdejo is often blended with Sauvignon Blanc.",
       "answer": true,
-      "explanation": "Yes, especially in plain Rueda."
+      "explanation": "Especially in plain Rueda."
     },
     {
       "type": "selectMultiple",
@@ -61,7 +61,7 @@
         "High plateau",
         "Continental climate",
         "Night harvesting",
-        "Coastal and humid"
+        "Humid coast"
       ],
       "answers": [
         0,
@@ -86,9 +86,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Verdejo is herbal, crisp, with a bitter almond finish",
+        "Verdejo is herbal and crisp, with a bitter almond finish",
         "Rueda's high plateau keeps it fresh",
-        "Modern Verdejo began in 1972",
+        "The modern style began in the 1970s",
         "It's a classic with tapas and seafood"
       ]
     }

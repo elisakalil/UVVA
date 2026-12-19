@@ -23,7 +23,7 @@
         "Red colour"
       ],
       "answer": 0,
-      "explanation": "Thin skins let botrytis attack."
+      "explanation": "Thin skins let the fungus in."
     },
     {
       "type": "matchPairs",
@@ -39,20 +39,20 @@
         },
         {
           "left": "Château d'Yquem",
-          "right": "Premier Cru Supérieur"
+          "right": "Most famous Sauternes"
         },
         {
           "left": "Ciron",
           "right": "River that brings mist"
         }
       ],
-      "explanation": "Sémillon's two great homes are Bordeaux and the Hunter."
+      "explanation": "Its two great homes are Bordeaux and the Hunter."
     },
     {
       "type": "trueFalse",
       "prompt": "Hunter Sémillon is picked very ripe, at 14% alcohol.",
       "answer": false,
-      "explanation": "Not true. It's picked early, at 10 to 11%."
+      "explanation": "It's picked early, at 10 to 11%."
     },
     {
       "type": "selectMultiple",

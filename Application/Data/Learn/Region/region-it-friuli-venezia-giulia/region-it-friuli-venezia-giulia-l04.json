@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Friuli labels usually name the grape and the DOC, like Collio Friulano or Friuli Colli Orientali Ribolla Gialla. Ramandolo and Colli Orientali del Friuli Picolit are DOCGs for sweet wines. Rosazzo is a small DOCG for white blends. Orange wines may say macerato or skin contact, or be labelled as table wine.",
-      "highlight": "Grape plus DOC"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Friulano is traditionally paired with prosciutto di San Daniele, Friuli's famous ham. Crisp whites suit seafood from the Adriatic; orange wines suit richer dishes, mushrooms, pork, aged cheese and spiced food. Refosco suits game and sausages; Picolit suits blue cheese and pastries.",
-      "highlight": "Prosciutto di San Daniele"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which ham is a classic match for Friulano?",
       "options": [
@@ -38,22 +26,46 @@
       "explanation": "San Daniele is Friuli's own ham."
     },
     {
-      "type": "tip",
-      "body": "Orange wines' tannin and texture suit food that would overwhelm most whites, like roast pork or mushroom risotto."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Friuli labels usually name the grape and the place, like Collio Friulano. Picolit and Ramandolo are sweet wines. Orange wines may say macerato, skin contact, or appear as simple table wine.",
+      "highlight": "Grape plus place"
     },
     {
       "type": "trueFalse",
-      "prompt": "Orange wines are usually served ice cold.",
+      "prompt": "Orange wines are best served ice cold.",
       "answer": false,
-      "explanation": "Not true. They're often served at 12 to 14 degrees, slightly warmer than most whites."
+      "explanation": "They show best at 12 to 14 °C, a little warmer than most whites."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Friulano suits San Daniele ham; crisp whites suit Adriatic seafood. Orange wines suit richer food that would crush most whites: mushrooms, roast pork, aged cheese. Refosco suits game and sausages.",
+      "highlight": "San Daniele ham, seafood, pork"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit an orange wine?",
+      "options": [
+        "Mushroom risotto",
+        "Roast pork",
+        "Aged cheese",
+        "Lemon sorbet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sorbet is too sweet and sharp."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels name the grape and the DOC",
+        "Labels name the grape and the place",
         "Friulano suits San Daniele ham; orange wines suit richer food",
-        "Serve orange wines slightly warmer"
+        "Serve orange wines a little warmer"
       ]
     }
   ]

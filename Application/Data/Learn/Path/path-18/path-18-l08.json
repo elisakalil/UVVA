@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each region to its main grape.",
+      "prompt": "Match each place to its main grape.",
       "pairs": [
         {
           "left": "Chablis",
@@ -72,7 +72,7 @@
       "type": "trueFalse",
       "prompt": "Bordeaux's Left Bank favours Cabernet Sauvignon on gravel soils.",
       "answer": true,
-      "explanation": "Yes. Gravel drains and stores heat, helping a late-ripening grape."
+      "explanation": "Gravel drains and stores heat, helping a late-ripening grape."
     },
     {
       "type": "ordering",
@@ -83,16 +83,16 @@
         "Touraine",
         "Central Vineyards"
       ],
-      "explanation": "The Loire flows west to the Atlantic; the Central Vineyards are furthest upstream."
+      "explanation": "The Loire flows west to the Atlantic; Sancerre, in the Centre, is furthest upstream."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "AOC rules tie wine to place, with nested levels",
-        "Bordeaux blends; Burgundy ranks climats",
+        "Bordeaux blends; Burgundy ranks its climats",
         "The Loire, Alsace and the Rhône each have their own grapes",
-        "The south has shifted from bulk to quality, with Provence leading rosé"
+        "The south moved from bulk to quality, with Provence leading rosé"
       ]
     }
   ]

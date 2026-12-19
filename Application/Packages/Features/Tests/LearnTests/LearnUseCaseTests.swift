@@ -92,7 +92,6 @@ struct LearnPublicationTests {
         player.primary()
         player.primary()
         player.tapOption(2)
-        player.primary()
         #expect(presentations.last?.stepIndex == 2)
         guard case let .feedback(feedback) = presentations.last?.footer else {
             Issue.record("Expected published feedback"); return

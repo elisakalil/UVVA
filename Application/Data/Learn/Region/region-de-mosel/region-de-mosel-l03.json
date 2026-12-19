@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "One Mosel vineyard, the Calmont, is about 65 degrees steep. How is it worked?",
+      "options": [
+        "By hand, sometimes with small monorails",
+        "With big tractors",
+        "By helicopter only",
+        "It isn't harvested"
+      ],
+      "answer": 0,
+      "explanation": "Each vine grows on its own pole, and almost everything is done by hand."
+    },
+    {
       "type": "concept",
       "title": "Steep slopes",
-      "body": "The Mosel has some of the steepest vineyards in the world. The Bremmer Calmont, in the Lower Mosel, reaches about 65 degrees, often called Europe's steepest. Vines are trained on single poles, Einzelpfahl, and work is by hand, sometimes with monorails. Steepness gives more sun and drainage, but costs are high.",
-      "highlight": "Calmont: about 65 degrees"
+      "body": "The Mosel has some of the world's steepest vineyards. Steepness gives more sun and drainage, but costs are high: a hectare can need several times the work of flat land.",
+      "highlight": "More sun, more work"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Slate absorbs heat during the day and releases it at night.",
+      "answer": true,
+      "explanation": "That helps grapes ripen in a cool climate."
     },
     {
       "type": "concept",
       "title": "Slate",
-      "body": "Most top vineyards are on Devonian slate, grey, blue or red. Slate drains well, absorbs heat by day and releases it at night, helping ripening. Broken slate on the surface reflects light. Many link slate to the Mosel's mineral, smoky character, though the science is debated; its effect on heat and drainage is clear.",
+      "body": "Most top vineyards are on slate, grey, blue or red. It drains well and keeps heat. Many link it to the Mosel's smoky, mineral taste, though that link is still debated.",
       "highlight": "Slate stores heat and drains well"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "How does slate help Mosel vineyards?",
-      "options": [
-        "It absorbs and releases heat and drains well",
-        "It holds water like a sponge",
-        "It's very fertile",
-        "It cools the vines"
-      ],
-      "answer": 0,
-      "explanation": "Heat storage and drainage help ripening."
-    },
-    {
-      "type": "concept",
-      "title": "Famous sites",
-      "body": "Famous vineyards include Wehlener Sonnenuhr, with its sundial; Bernkasteler Doctor, among Germany's most expensive; Ürziger Würzgarten, on red slate; Graacher Himmelreich; and Piesporter Goldtröpfchen. Labels name the village plus the vineyard, like Wehlener Sonnenuhr, from Wehlen.",
-      "highlight": "Sonnenuhr, Doctor, Würzgarten"
     },
     {
       "type": "selectMultiple",

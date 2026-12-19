@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A wide valley",
-      "body": "South of Montélimar, the Rhône valley opens into a wide plain dotted with hills, around Avignon and Orange. The southern Rhône makes over 90% of all Rhône wine. Soils vary: large round stones, galets roulés, sand, clay and limestone. Côtes du Rhône covers the whole region.",
-      "highlight": "Over 90% of Rhône wine"
-    },
-    {
-      "type": "concept",
-      "title": "Mediterranean and windy",
-      "body": "The climate is Mediterranean: hot, dry summers, mild winters and plenty of sun. The Mistral, a cold, dry wind from the north, blows often, sometimes over 90 km/h. It dries vines after rain, reducing disease, and cools them, but can break shoots. Organic farming is common because conditions are healthy.",
-      "highlight": "The Mistral dries and cools"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How does the Mistral help vineyards?",
+      "prompt": "A cold, dry wind, the Mistral, often blows through the southern Rhône. How does it help the vines?",
       "options": [
-        "It dries vines after rain, reducing disease",
+        "It dries them after rain, so there's little disease",
         "It brings rain",
-        "It warms the vines",
+        "It warms them",
         "It adds salt"
       ],
       "answer": 0,
-      "explanation": "A dry wind keeps grapes healthy."
+      "explanation": "A dry wind keeps grapes healthy, so organic farming is common here."
     },
     {
       "type": "concept",
-      "title": "Popes and history",
-      "body": "In the 14th century, the popes moved to Avignon. They built a summer castle, the Châteauneuf-du-Pape, the pope's new castle, and planted vines. In 1923, Baron Le Roy of Châteauneuf drew up rules for the area's wine, which helped inspire France's AOC system, created in 1935.",
-      "highlight": "Popes at Avignon; AOC inspiration"
+      "title": "Sun and stones",
+      "body": "South of Montélimar, the Rhône valley opens into a wide plain around Avignon. The climate is Mediterranean: hot, dry and sunny. The southern Rhône makes over 90% of all Rhône wine, mostly Côtes du Rhône.",
+      "highlight": "Over 90% of Rhône wine"
     },
     {
       "type": "trueFalse",
-      "prompt": "Châteauneuf-du-Pape's rules in the 1920s helped inspire the French AOC system.",
+      "prompt": "The southern Rhône's climate is Mediterranean.",
       "answer": true,
-      "explanation": "Yes. Baron Le Roy's 1923 rules were a model."
+      "explanation": "Hot, dry summers, mild winters and plenty of sun."
+    },
+    {
+      "type": "concept",
+      "title": "The popes",
+      "body": "In the 14th century, the popes moved to Avignon and built a summer castle, Châteauneuf-du-Pape, the pope's new castle. In 1923, its growers wrote rules that helped inspire France's appellation system.",
+      "highlight": "Popes at Avignon"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What shapes the southern Rhône?",
+      "options": [
+        "Mediterranean sun",
+        "The Mistral wind",
+        "Stony soils",
+        "Heavy fog"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The southern Rhône is sunny and windy, not foggy."
     },
     {
       "type": "summary",

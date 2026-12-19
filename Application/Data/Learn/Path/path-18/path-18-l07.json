@@ -2,45 +2,33 @@
   "id": "path-18-l07",
   "moduleId": "path-18",
   "order": 7,
-  "title": "Languedoc, Roussillon and the south",
-  "subtitle": "France's Mediterranean arc",
+  "title": "The south of France",
+  "subtitle": "Provence, Languedoc and the south-west",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe the Languedoc and Roussillon",
-    "Explain their shift from bulk to quality",
-    "Name Provence and the south-west's key wines"
+    "Describe Provence and its rosé",
+    "Name the south-west's key wines",
+    "Explain Languedoc's shift to quality"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A huge area",
-      "body": "Languedoc-Roussillon, along the Mediterranean, has about a third of France's vineyards. Once a source of cheap table wine, it now makes characterful blends from Grenache, Syrah, Mourvèdre, Carignan and Cinsault. Hot, dry summers and poor schist and limestone soils suit them. Appellations include Faugères, Saint-Chinian, Pic Saint-Loup and Corbières.",
-      "highlight": "A third of France's vineyards"
-    },
-    {
-      "type": "concept",
-      "title": "From bulk to quality",
-      "body": "Since the 1980s, growers pulled out high-yielding vines, planted better grapes and restored old Carignan. The IGP Pays d'Oc lets producers make varietal wines, like Chardonnay or Merlot, with fewer rules, a big export success. Roussillon is known for its vins doux naturels, such as Banyuls, Maury and Rivesaltes.",
-      "highlight": "Better grapes, old vines, flexible IGP"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is IGP Pays d'Oc known for?",
+      "prompt": "The pale rosé that became a summer fashion around the world comes from which French region?",
       "options": [
-        "Strictly blended reds",
-        "Varietal wines with flexible rules",
-        "Only sweet wines",
-        "Champagne-style wines"
+        "Provence",
+        "Champagne",
+        "Alsace",
+        "Burgundy"
       ],
-      "answer": 1,
-      "explanation": "Pays d'Oc allows producers to label and sell wines by grape, with fewer restrictions than the AOPs."
+      "answer": 0,
+      "explanation": "Provence is the world's reference for pale, dry rosé, mostly from Grenache and Cinsault."
     },
     {
       "type": "concept",
       "title": "Provence and the south-west",
-      "body": "Provence is the world's reference for pale, dry rosé, mostly from Grenache, Cinsault and Syrah; Bandol makes powerful Mourvèdre reds. The south-west is varied: Cahors for Malbec, Madiran for Tannat, Jurançon for sweet and dry whites, and Bergerac next door to Bordeaux.",
+      "body": "Provence leads pale, dry rosé, and Bandol makes powerful reds from Mourvèdre. The south-west is varied: Cahors for Malbec, Madiran for Tannat, Jurançon for sweet and dry whites.",
       "highlight": "Provence rosé, Bandol, Cahors, Madiran"
     },
     {
@@ -67,12 +55,24 @@
       "explanation": "The south of France is a patchwork of local grapes."
     },
     {
+      "type": "concept",
+      "title": "Languedoc-Roussillon",
+      "body": "Along the Mediterranean lies about a third of France's vineyards. Once known for cheap wine, it now makes characterful blends of Grenache, Syrah and Carignan. Its IGP Pays d'Oc lets producers name the grape on the label.",
+      "highlight": "From bulk to quality"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "IGP Pays d'Oc lets producers name the grape on the label.",
+      "answer": true,
+      "explanation": "With looser rules than the appellations, Pays d'Oc sells wines by grape, a big export success."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Languedoc-Roussillon is France's largest vineyard area",
-        "It moved from bulk to quality, with IGP Pays d'Oc for varietals",
-        "Provence leads rosé; the south-west has Cahors, Madiran and Jurançon"
+        "Provence leads pale, dry rosé",
+        "The south-west has Cahors, Madiran and Jurançon",
+        "Languedoc moved from bulk to quality, with Pays d'Oc for varietal wines"
       ]
     }
   ]

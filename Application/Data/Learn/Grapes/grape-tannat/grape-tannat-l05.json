@@ -9,20 +9,20 @@
   "isReview": true,
   "objectives": [
     "Recognise Tannat",
-    "Know its homes in France and Uruguay",
-    "Explain how it is softened and served"
+    "Know its homes",
+    "Explain how it's softened and served"
   ],
   "steps": [
     {
       "type": "multipleChoice",
       "prompt": "What makes Tannat so tannic?",
       "options": [
-        "New oak",
         "Thick skins and many seeds",
+        "New oak",
         "Long sun exposure",
         "Late harvesting"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Skins and seeds carry tannin, and Tannat has plenty of both."
     },
     {
@@ -38,8 +38,8 @@
           "right": "Its national grape"
         },
         {
-          "left": "1991",
-          "right": "Micro-oxygenation invented"
+          "left": "Micro-oxygenation",
+          "right": "Born to soften it"
         },
         {
           "left": "Asado",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Basque immigrants brought Tannat to Uruguay.",
       "answer": true,
-      "explanation": "Yes, in the 1870s."
+      "explanation": "They arrived in the 1870s."
     },
     {
       "type": "selectMultiple",
@@ -68,7 +68,7 @@
         1,
         2
       ],
-      "explanation": "Cold makes tannin feel harder, not softer."
+      "explanation": "Cold makes tannin feel harder."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "25"
       ],
       "answer": "60",
-      "explanation": "At least 60%, often blended with Cabernet Franc."
+      "explanation": "Often blended with Cabernet Franc."
     },
     {
       "type": "summary",

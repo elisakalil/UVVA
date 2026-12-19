@@ -43,7 +43,7 @@
         "Drying grapes after harvest",
         "Freezing grapes",
         "Adding spirit",
-        "Ageing under flor"
+        "Ageing under a yeast layer"
       ],
       "answer": 0,
       "explanation": "Drying concentrates sugar and flavour."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Most Prosecco is made by the traditional method.",
       "answer": false,
-      "explanation": "Not true. Most is made by the tank method."
+      "explanation": "Most is made by the tank method."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Amarone became a DOCG in ____.",
+      "prompt": "Valpolicella refermented on Amarone's skins is called ____.",
       "options": [
-        "2010",
-        "1980",
-        "1716",
-        "2019"
+        "Ripasso",
+        "Recioto",
+        "Rive",
+        "Superiore"
       ],
-      "answer": "2010",
-      "explanation": "In 2010."
+      "answer": "Ripasso",
+      "explanation": "Ripasso, the baby Amarone."
     },
     {
       "type": "summary",

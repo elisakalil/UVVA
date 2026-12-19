@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Flor",
-      "body": "After fermentation, base wines are classified. The most delicate are fortified to about 15 to 15.5% and put into barrels left about five-sixths full. A layer of yeast called flor grows on the surface, protecting the wine from oxygen and feeding on alcohol and glycerol. It adds bready, almond, saline aromas, from acetaldehyde.",
-      "highlight": "Flor at about 15%"
-    },
-    {
-      "type": "concept",
-      "title": "The solera",
-      "body": "Sherry ages in a solera: tiers of barrels of different ages. Wine for bottling is drawn from the oldest tier, the solera, which is refilled from the next oldest, the first criadera, and so on. New wine enters the youngest. By law, no more than 40% can be drawn per year. The blend stays consistent and gains average age.",
-      "highlight": "Old tier drawn, refilled from younger"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why are Sherry barrels left partly empty?",
+      "prompt": "In a Jerez cellar, barrels are left only about five-sixths full, on purpose. Why?",
       "options": [
         "To give flor air to grow on the surface",
         "To save wine",
@@ -35,13 +23,25 @@
         "To add sugar"
       ],
       "answer": 0,
-      "explanation": "Flor needs air at the surface to live."
+      "explanation": "Flor, a layer of yeast, needs air to live."
     },
     {
       "type": "concept",
-      "title": "Fortification",
-      "body": "Wines chosen for oxidative ageing are fortified to about 17%. At that strength flor can't survive, so oxygen ages the wine, giving nutty, darker Oloroso. The classification and fortification level decide whether a wine follows the biological path, under flor, or the oxidative one.",
-      "highlight": "15% for flor; 17% for Oloroso"
+      "title": "Flor",
+      "body": "The most delicate base wines are fortified to about 15%. A layer of yeast called flor grows on top, protecting the wine from oxygen. It feeds on alcohol and glycerol and adds bready, almond and salty aromas.",
+      "highlight": "Flor at about 15%"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "At about 17% alcohol, flor can no longer survive.",
+      "answer": true,
+      "explanation": "Then oxygen ages the wine instead, as in Oloroso."
+    },
+    {
+      "type": "concept",
+      "title": "The solera",
+      "body": "Sherry ages in a solera: tiers of barrels of different ages. Wine is drawn from the oldest tier, which is refilled from the next, the first criadera, and so on; new wine enters the youngest. At most 40% can be drawn a year, so the style stays consistent.",
+      "highlight": "Old tier drawn, refilled from younger"
     },
     {
       "type": "ordering",
@@ -52,7 +52,7 @@
         "Refill the first criadera from the second",
         "Add new wine to the youngest tier"
       ],
-      "explanation": "Each tier passes wine to the older tier."
+      "explanation": "Each tier passes wine to the older one."
     },
     {
       "type": "summary",
@@ -60,7 +60,7 @@
       "points": [
         "Flor grows on wines fortified to about 15%, protecting them",
         "The solera blends wines of many ages",
-        "At 17% flor dies and the wine ages oxidatively"
+        "At 17% flor dies and the wine ages with oxygen"
       ]
     }
   ]

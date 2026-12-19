@@ -19,7 +19,7 @@
       "pairs": [
         {
           "left": "Qvevri",
-          "right": "Buried clay vessel"
+          "right": "Buried clay jar"
         },
         {
           "left": "Chacha",
@@ -27,7 +27,7 @@
         },
         {
           "left": "Tamada",
-          "right": "Toastmaster"
+          "right": "Leads the toasts"
         },
         {
           "left": "Supra",
@@ -38,21 +38,21 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "How old is the earliest evidence of Georgian winemaking?",
+      "prompt": "Where does Kakheti lie?",
       "options": [
-        "About 8,000 years",
-        "About 500 years",
-        "About 2,000 years",
-        "About 100 years"
+        "In eastern Georgia",
+        "On the Black Sea",
+        "In Armenia",
+        "In Turkey"
       ],
       "answer": 0,
-      "explanation": "Around 6000 BC."
+      "explanation": "In the Alazani valley."
     },
     {
       "type": "trueFalse",
       "prompt": "Saperavi has red flesh.",
       "answer": true,
-      "explanation": "Yes. It's a teinturier."
+      "explanation": "That's why its wines are so dark."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "UNESCO recognised qvevri winemaking in ____.",
+      "prompt": "In Georgia, white wine made with long skin contact is called ____ wine.",
       "options": [
-        "2013",
-        "1756",
-        "2001",
-        "1990"
+        "amber",
+        "rosé",
+        "green",
+        "ice"
       ],
-      "answer": "2013",
-      "explanation": "As Intangible Cultural Heritage."
+      "answer": "amber",
+      "explanation": "Karvisperi."
     },
     {
       "type": "summary",

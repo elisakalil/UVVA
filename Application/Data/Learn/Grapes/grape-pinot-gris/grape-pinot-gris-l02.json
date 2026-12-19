@@ -9,25 +9,13 @@
   "isReview": false,
   "objectives": [
     "Name Pinot Gris' main regions",
-    "Explain how climate and yield shape it",
+    "Explain how yield and picking shape it",
     "Name its other names"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A wide map",
-      "body": "Italy is the largest producer, mostly in the north-east: Veneto, Friuli and Alto Adige. Alsace makes its richest versions. Germany calls it Grauburgunder, for dry styles, or Ruländer, for sweeter ones. Oregon, New Zealand, Australia and Hungary, where it's Szürkebarát, grow it too.",
-      "highlight": "Italy largest; Alsace richest"
-    },
-    {
-      "type": "concept",
-      "title": "Yield and picking",
-      "body": "The style depends heavily on yield and picking time. High yields and early picking give light, neutral, crisp wine. Low yields and later picking give concentrated, rich, spicy wines with more alcohol. The grape itself is the same; the grower's choices make the difference.",
-      "highlight": "Yield and timing decide style"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each name to its country.",
+      "prompt": "One grape, several names. Match each name to its country.",
       "pairs": [
         {
           "left": "Pinot Grigio",
@@ -46,13 +34,13 @@
           "right": "France"
         }
       ],
-      "explanation": "One grape, several names."
+      "explanation": "The name changes with the language."
     },
     {
       "type": "concept",
-      "title": "Delle Venezie",
-      "body": "In Italy, the Delle Venezie DOC, created in 2017, covers Pinot Grigio from Veneto, Friuli and Trentino, the world's largest Pinot Grigio appellation. It aimed to raise quality and control the huge volume produced for export. Alto Adige and Collio make more serious examples.",
-      "highlight": "Delle Venezie DOC, 2017"
+      "title": "A wide map",
+      "body": "Italy makes the most, mostly in the north-east: Veneto, Friuli and Alto Adige. Alsace makes the richest versions. Germany calls it Grauburgunder when dry, Ruländer when sweeter. Oregon, New Zealand and Hungary grow it too.",
+      "highlight": "Italy largest, Alsace richest"
     },
     {
       "type": "selectMultiple",
@@ -71,12 +59,24 @@
       "explanation": "High yields and early picking give the light, neutral style."
     },
     {
+      "type": "concept",
+      "title": "Yield and picking",
+      "body": "The grower's choices shape the style. High yields and early picking give light, crisp, neutral wine; low yields and later picking, rich and spicy wine. Italy's Delle Venezie DOC covers the huge Pinot Grigio volume; Alto Adige and Collio make more serious ones.",
+      "highlight": "Yield and timing decide style"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Italy is the largest producer of Pinot Grigio.",
+      "answer": true,
+      "explanation": "Mostly in the north-east."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Italy makes the most; Alsace the richest",
         "Yield and picking time decide the style",
-        "Delle Venezie DOC covers Italy's huge Pinot Grigio output"
+        "Delle Venezie covers Italy's huge Pinot Grigio output"
       ]
     }
   ]

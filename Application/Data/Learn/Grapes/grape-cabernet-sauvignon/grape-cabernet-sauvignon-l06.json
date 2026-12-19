@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Red meat",
-      "body": "Cabernet's firm tannin and dark fruit call for red meat: steak, roast beef, lamb. Fat and protein soften the tannin. Peppercorn sauce and mushrooms go well. Hard aged cheeses like Comté or aged Cheddar work too. Avoid delicate fish and very spicy food, which make it taste harsh.",
-      "highlight": "Steak and lamb"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees. Decant young, structured Cabernets for an hour or two. Top Bordeaux and Napa can age 20 to 40 years, gaining cedar, tobacco, leather and earth while tannins soften. Everyday Cabernets are best within three to five years.",
-      "highlight": "Top wines age 20 to 40 years"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Cabernet Sauvignon go so well with steak?",
+      "prompt": "Why does Cabernet Sauvignon go so well with a picanha?",
       "options": [
         "Fat and protein soften its tannin",
-        "Steak adds sweetness",
-        "It hides the wine's colour",
+        "The meat adds sweetness",
+        "It hides the colour",
         "It lowers the alcohol"
       ],
       "answer": 0,
       "explanation": "Tannin binds to protein and fat, so each softens the other."
     },
     {
-      "type": "tip",
-      "body": "Old Bordeaux and Napa throw sediment. Stand the bottle upright for a day before opening, then decant slowly in front of a light."
+      "type": "concept",
+      "title": "Red meat",
+      "body": "Cabernet's firm tannin calls for red meat: steak, roast beef, lamb, a churrasco. Pepper sauce, mushrooms and aged hard cheese work too. Delicate fish and very spicy food make it taste harsh.",
+      "highlight": "Steak, lamb, churrasco"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Young, structured Cabernet benefits from an hour or two in a decanter, a jug where wine meets air.",
+      "answer": true,
+      "explanation": "Air softens the tannin and opens the aromas."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 16 to 18 °C. Everyday Cabernet is best within three to five years. Top Bordeaux and Napa age 20 to 40 years, gaining cedar, tobacco and leather.",
+      "highlight": "Top wines age 20 to 40 years"
     },
     {
       "type": "selectMultiple",
@@ -62,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Cabernet suits steak, lamb and aged cheese",
-        "Serve at 16 to 18 degrees and decant young wines",
+        "Serve at 16 to 18 °C and decant young wines",
         "Top examples age 20 to 40 years"
       ]
     }

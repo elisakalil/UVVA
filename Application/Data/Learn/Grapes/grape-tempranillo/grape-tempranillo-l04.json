@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "National rules",
-      "body": "Spain's law sets minimum ageing for reds. Crianza: 24 months, at least 6 in oak. Reserva: 36 months, at least 12 in oak. Gran Reserva: 60 months, at least 18 in oak. Joven, young, has little or no oak. These terms appear on the back label, often with a seal.",
-      "highlight": "Crianza, Reserva, Gran Reserva"
-    },
-    {
-      "type": "concept",
-      "title": "Rioja's rules",
-      "body": "Rioja sets stricter oak rules. Crianza needs at least 12 months in barrel. Reserva needs 12 months in barrel and 36 months in total. Gran Reserva needs 24 months in barrel and 60 months in total. Tempranillo's thick skins and moderate tannins suit long oak ageing, which softens it and adds vanilla, spice and leather.",
-      "highlight": "Rioja: longer oak"
-    },
-    {
       "type": "ordering",
-      "prompt": "Order the Rioja categories by minimum ageing.",
+      "prompt": "You see four Rioja labels. Order them from least to most ageing.",
       "items": [
         "Joven",
         "Crianza",
@@ -38,27 +26,39 @@
     },
     {
       "type": "concept",
+      "title": "National rules",
+      "body": "Spanish law sets minimum ageing for reds. Joven, young, has little or no oak. Crianza: 24 months, at least 6 in oak. Reserva: 36 months, at least 12 in oak. Gran Reserva: 60 months, at least 18 in oak.",
+      "highlight": "Crianza, Reserva, Gran Reserva"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Rioja demands more time in barrel than Spain's national minimum.",
+      "answer": true,
+      "explanation": "A Rioja Gran Reserva needs 24 months in barrel, not 18."
+    },
+    {
+      "type": "concept",
       "title": "Time and taste",
-      "body": "Long ageing changes Tempranillo: fruit shifts from fresh red cherry to dried fig and prune, colour fades from ruby to garnet and brick, and tertiary notes of leather, tobacco, mushroom and cedar appear. Traditional Gran Reservas, from producers like López de Heredia, can be drunk 30 years later.",
-      "highlight": "From fresh fruit to leather and tobacco"
+      "body": "In Rioja, Crianza needs 12 months in barrel and Gran Reserva 24, within 60 months in total. Time turns Tempranillo's fresh cherry into dried fig, its ruby into garnet and brick, and brings leather, tobacco, mushroom and cedar. Some Gran Reservas last 30 years.",
+      "highlight": "From fresh fruit to leather"
     },
     {
       "type": "multipleChoice",
       "prompt": "How long must a Rioja Gran Reserva spend in barrel at minimum?",
       "options": [
+        "24 months",
         "6 months",
         "12 months",
-        "24 months",
         "60 months"
       ],
-      "answer": 2,
-      "explanation": "24 months in barrel, within 60 months of total ageing."
+      "answer": 0,
+      "explanation": "24 months in barrel, within 60 months in total."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Spain's law sets Crianza, Reserva and Gran Reserva ageing",
+        "Spanish law sets Joven, Crianza, Reserva and Gran Reserva",
         "Rioja requires longer barrel ageing than the national minimum",
         "Ageing turns Tempranillo's fruit into leather and tobacco"
       ]

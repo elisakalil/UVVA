@@ -3,58 +3,75 @@
   "moduleId": "path-01",
   "order": 1,
   "title": "What is wine?",
-  "subtitle": "The simplest definition, and why it matters",
+  "subtitle": "Grapes, yeast and time",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
     "Define wine in one sentence",
-    "Explain why wine is made from Vitis vinifera",
+    "Tell wine from other drinks made of fruit",
     "Place a wine's alcohol within the normal range"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "At a party, someone hands you a glass of strawberry wine. Is it really wine?",
+      "options": [
+        "Yes, any fermented fruit is wine",
+        "Not in the strict sense: wine is made from grapes",
+        "Only if it has more than 12% alcohol",
+        "Only if it is red"
+      ],
+      "answer": 1,
+      "explanation": "In the strict sense, wine is fermented fresh grape juice. Strawberry wine is a fruit wine, maybe delicious, but a different drink."
+    },
+    {
       "type": "concept",
-      "title": "Fermented grape juice",
-      "body": "Wine is the drink you get when yeast ferments the juice of fresh grapes. Drinks made from other fruit, or from rice, can be delicious, but in law they are not simply called wine: in the EU the word on its own is reserved for fermented fresh grapes or grape must.",
+      "title": "Grapes plus yeast",
+      "body": "Wine is fresh grape juice that yeast has fermented. Almost all of it comes from one species of vine, Vitis vinifera. Chardonnay and Merlot are varieties of that one species, like breeds of one kind of dog.",
       "highlight": "Grapes plus fermentation equals wine"
     },
     {
-      "type": "concept",
-      "title": "One species, thousands of varieties",
-      "body": "Almost every wine comes from one species of vine, Vitis vinifera, native to the area between the Black Sea and the Caspian. Within that species there are thousands of varieties, such as Chardonnay or Merlot. Grapes suit wine because a ripe berry holds 20 to 25% sugar, enough acid to stay fresh and the yeast it needs on its own skin.",
-      "highlight": "Species: Vitis vinifera. Variety: the type within it."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which of these drinks is wine, in the strict sense?",
-      "options": [
-        "Fermented apple juice",
-        "Fermented fresh grape juice",
-        "Distilled grape spirit",
-        "Pasteurised grape juice"
+      "type": "matchPairs",
+      "prompt": "Match each drink to what it really is.",
+      "pairs": [
+        {
+          "left": "Fermented grape juice",
+          "right": "Wine"
+        },
+        {
+          "left": "Fermented apple juice",
+          "right": "Cider"
+        },
+        {
+          "left": "Distilled wine",
+          "right": "Brandy"
+        },
+        {
+          "left": "Grape juice, not fermented",
+          "right": "Juice"
+        }
       ],
-      "answer": 1,
-      "explanation": "Fermented fresh grape juice is the definition. Fermented apple juice is cider, distilled grape spirit is brandy, and pasteurised juice never fermented, so it has no alcohol."
+      "explanation": "Only fermented grapes make wine. Distilling it makes a spirit."
     },
     {
       "type": "concept",
       "title": "How strong is wine?",
-      "body": "Most still wines sit between 11 and 14.5% alcohol by volume. Light styles such as Moscato d'Asti can be around 5.5%, while fortified wines like Port reach 19 or 20% because grape spirit is added. The number is always on the label as abv.",
-      "highlight": "Most still wines: 11 to 14.5% abv"
+      "body": "Most still wines sit between 11 and 14.5% alcohol. Some light sparkling wines have about 5%. Port reaches about 20% because grape spirit is added to it. The number is always on the label.",
+      "highlight": "Most wines: 11 to 14.5%"
     },
     {
       "type": "trueFalse",
-      "prompt": "A wine labelled 13.5% abv is most likely a fortified wine.",
+      "prompt": "You see 13.5% on the label of a red. That means it is a fortified wine, like Port.",
       "answer": false,
-      "explanation": "Not true. 13.5% sits comfortably inside the range of ordinary still wine. Fortified wines usually start at 15% and often reach 20%, because spirit is added."
+      "explanation": "13.5% is ordinary for a still wine. Fortified wines like Port start around 15% and often reach 20%."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Wine is the fermented juice of fresh grapes",
-        "Nearly all wine comes from varieties of Vitis vinifera",
+        "Wine is fresh grape juice fermented by yeast",
+        "Almost all wine comes from varieties of Vitis vinifera",
         "Most still wines have 11 to 14.5% alcohol"
       ]
     }

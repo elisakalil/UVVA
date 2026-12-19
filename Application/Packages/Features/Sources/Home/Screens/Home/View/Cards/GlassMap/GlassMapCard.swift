@@ -3,7 +3,7 @@ import SwiftUI
 
 /// "Where your glass has been" at the top of the Home (HOME-R06): the title, the regions and countries, and the
 /// world, still.
-/// A tap opens the map full screen (HOME-R06a); with nothing on it yet, the card invites the first scan instead.
+/// A tap opens the map full screen (HOME-R06a); with nothing on it yet, a tap opens the scan instead.
 /// The card stays under its grape curtain until the map is drawn in full, so it never shows half drawn.
 struct GlassMapCard: View {
     var resources = HomeResourcesUIModel()
@@ -51,11 +51,6 @@ struct GlassMapCard: View {
                 GlassWorldMap(model: model.map, onExpand: model.isEmpty ? onScan : onOpen, showsLegend: false,
                               palette: .homeCard, onStillReady: { [map = model.map] in readyMap = $0 ? map : nil })
                     .padding(.top, 28)
-
-                if model.isEmpty {
-                    PillButton(tint: .white, action: onScan) { Text(resources.homeHeaderScanLabel) }
-                        .padding(.top, 28)
-                }
             }
         }
         .environment(\.cardIsLoading, isLoading)

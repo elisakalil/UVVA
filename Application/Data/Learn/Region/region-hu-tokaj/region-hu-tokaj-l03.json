@@ -10,58 +10,58 @@
   "objectives": [
     "Explain how Tokaji Aszú is made",
     "Explain puttonyos",
-    "Explain the 2013 rules"
+    "Explain today's rules"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Aszú berries",
-      "body": "Aszú berries are grapes shrivelled by noble rot, picked one by one, often in several passes. They're collected and kept as a paste or whole. Then they're soaked in fermenting must or a base wine for 12 to 60 hours, extracting sugar and flavour. The mixture is pressed and fermented slowly, sometimes for months.",
-      "highlight": "Botrytised berries soaked in base wine"
+      "type": "multipleChoice",
+      "prompt": "Pickers in Tokaj go through the vineyard several times, choosing shrivelled grapes one by one. What are they for?",
+      "options": [
+        "Tokaji Aszú, the famous sweet wine",
+        "Raisins for bread",
+        "Red wine",
+        "Grape juice"
+      ],
+      "answer": 0,
+      "explanation": "These aszú berries, dried by noble rot, are the heart of the wine."
     },
     {
       "type": "concept",
-      "title": "Puttonyos",
-      "body": "Traditionally, sweetness was measured in puttonyos: the number of puttony, 25 kg hods of aszú berries, added to a 136-litre Gönci barrel of base wine, from 3 to 6. Since 2013, Tokaji Aszú must have at least 120 g/l of sugar, equal to the old 5 puttonyos; puttonyos labels of 5 and 6 are optional. Aszú ages at least 18 months in oak.",
-      "highlight": "At least 120 g/l since 2013"
+      "title": "Aszú berries",
+      "body": "The aszú berries are crushed into a paste and soaked in fermenting must or base wine for one to three days. The mix is pressed and ferments slowly, sometimes for months.",
+      "highlight": "Soaked in base wine"
     },
     {
       "type": "ordering",
       "prompt": "Put the making of Tokaji Aszú in order.",
       "items": [
-        "Pick botrytised berries one by one",
-        "Collect them as a paste",
-        "Soak in base wine or must",
+        "Pick shrivelled berries one by one",
+        "Make them into a paste",
+        "Soak in base wine",
         "Press and ferment slowly",
-        "Age in Gönci barrels"
+        "Age in barrels"
       ],
       "explanation": "Selection, soaking and slow fermentation give Aszú."
     },
     {
       "type": "concept",
-      "title": "Taste",
-      "body": "Tokaji Aszú is golden to amber, with apricot, orange marmalade, honey, saffron, ginger and tea. Sugar is balanced by Furmint's searing acidity, so it never feels cloying. It ages for decades, even a century or more.",
-      "highlight": "Apricot, marmalade, high acidity"
+      "title": "Puttonyos",
+      "body": "Sweetness was measured in puttonyos: how many hods of aszú berries went into a barrel of base wine. Today Aszú must have at least 120 g/l of sugar, the old 5 puttonyos, and age 18 months in oak.",
+      "highlight": "At least 120 g/l of sugar"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is the minimum sugar for Tokaji Aszú since 2013?",
-      "options": [
-        "120 g/l",
-        "45 g/l",
-        "250 g/l",
-        "9 g/l"
-      ],
-      "answer": 0,
-      "explanation": "Equal to the old 5 puttonyos."
+      "type": "trueFalse",
+      "prompt": "Tokaji Aszú tastes heavy and cloying.",
+      "answer": false,
+      "explanation": "Furmint's high acidity balances the sugar, so it stays fresh."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Aszú berries are soaked in base wine, then fermented slowly",
-        "Puttonyos measured baskets per barrel",
-        "Since 2013, Aszú needs at least 120 g/l of sugar"
+        "Puttonyos measured hods of berries per barrel",
+        "Today Aszú needs at least 120 g/l of sugar"
       ]
     }
   ]

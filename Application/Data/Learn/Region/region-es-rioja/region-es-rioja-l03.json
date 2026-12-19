@@ -10,37 +10,25 @@
   "objectives": [
     "Explain Rioja's ageing categories",
     "Explain the role of American oak",
-    "Explain the new label options"
+    "Read the back-label seals"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rules",
-      "body": "Rioja's categories set minimum ageing for reds. Crianza: two years, at least one in barrel. Reserva: three years, at least one in barrel and six months in bottle. Gran Reserva: five years, at least two in barrel and two in bottle. Joven or Genérico wines have little or no barrel age. A coloured seal on the back label shows the category.",
-      "highlight": "Crianza, Reserva, Gran Reserva"
-    },
-    {
-      "type": "concept",
-      "title": "Oak",
-      "body": "Rioja's barrels are traditionally 225-litre barricas of American oak, giving vanilla, coconut and dill. Long ageing in old oak gives traditional Rioja its pale colour, mellow fruit and leather. Since the 1990s, many producers use French oak and shorter ageing for darker, fruitier wines. Both styles thrive.",
-      "highlight": "American oak: vanilla, coconut"
-    },
-    {
       "type": "ordering",
-      "prompt": "Order Rioja's categories by minimum ageing, shortest first.",
+      "prompt": "Two Riojas, same vintage: Crianza and Gran Reserva. Order these Rioja categories by minimum ageing, shortest first.",
       "items": [
         "Genérico",
         "Crianza",
         "Reserva",
         "Gran Reserva"
       ],
-      "explanation": "Each category requires more time in barrel and bottle."
+      "explanation": "Each step up needs more time in barrel and bottle."
     },
     {
       "type": "concept",
-      "title": "The seals",
-      "body": "Each bottle carries a back-label seal from the Consejo Regulador: green for Crianza, burgundy red for Reserva, blue for Gran Reserva, and white or no barrel indication for Genérico. This makes the category easy to spot even if the front label doesn't say it.",
-      "highlight": "Green, red, blue seals"
+      "title": "The ladder",
+      "body": "Crianza ages two years, at least one in barrel. Reserva ages three, at least one in barrel. Gran Reserva ages five, at least two in barrel and two in bottle. Genérico wines skip the ladder.",
+      "highlight": "Two, three and five years"
     },
     {
       "type": "multipleChoice",
@@ -52,7 +40,19 @@
         "Green pepper"
       ],
       "answer": 0,
-      "explanation": "American oak's lactones give these notes."
+      "explanation": "Those sweet notes are the classic Rioja signature."
+    },
+    {
+      "type": "concept",
+      "title": "Oak and seals",
+      "body": "Traditional Rioja ages long in American oak: pale, mellow, with vanilla and leather. Many modern wines use French oak and less time. A back-label seal shows the category: green, red, burgundy or blue.",
+      "highlight": "American oak: vanilla, coconut"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A blue seal on the back label means Gran Reserva.",
+      "answer": true,
+      "explanation": "Green is Genérico, red Crianza, burgundy Reserva and blue Gran Reserva."
     },
     {
       "type": "summary",

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Bright and saline",
-      "body": "Albariño gives crisp whites with lemon, grapefruit, white peach, apricot, white flowers and a saline, mineral edge. Acidity is high, body light to medium. It's aromatic yet dry. Its home is the Atlantic coast of north-west Spain and northern Portugal.",
-      "highlight": "Peach, citrus, saline"
-    },
-    {
-      "type": "concept",
-      "title": "Thick skins",
-      "body": "Albariño has small berries with thick skins, which resist mildew and rot in its wet, humid homeland. Thick skins also hold aromatic compounds, giving its perfume, and can add a slightly bitter, phenolic finish. Some producers use skin contact or lees ageing for extra texture.",
-      "highlight": "Thick skins for a wet climate"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Albariño suit its wet, Atlantic home?",
+      "prompt": "A white smells of white peach and tastes almost salty, like sea air. Where does it probably come from?",
       "options": [
-        "Its thick skins resist mildew and rot",
-        "It needs drought",
-        "It ripens in winter",
-        "It's a red grape"
+        "Galicia's Atlantic coast",
+        "A hot inland desert",
+        "The Alps",
+        "Burgundy"
       ],
       "answer": 0,
-      "explanation": "Thick skins protect against humidity."
+      "explanation": "That's Albariño, from Spain's Atlantic north-west."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon colour, peach and citrus aromas, and a crisp, saline, mineral palate. Compared with Sauvignon Blanc, it's more stone fruit and less green; compared with Viognier, lighter and much fresher.",
-      "highlight": "Peach plus salt"
+      "title": "Bright and saline",
+      "body": "Albariño gives crisp whites with lemon, grapefruit, white peach, apricot, white flowers and a salty, mineral edge. Acidity is high, body light to medium. It's aromatic yet dry. Its home is north-west Spain and northern Portugal.",
+      "highlight": "Peach, citrus, saline"
     },
     {
       "type": "trueFalse",
       "prompt": "Albariño has thin skins that make it prone to rot.",
       "answer": false,
-      "explanation": "Not true. Its thick skins help it resist rot."
+      "explanation": "Its thick skins help it resist rot."
+    },
+    {
+      "type": "concept",
+      "title": "Thick skins",
+      "body": "Albariño has small berries with thick skins, which resist mildew, a fungus that loves damp, in its rainy homeland. The skins also hold aroma and can add a slightly bitter finish. Next to Sauvignon Blanc, it's more stone fruit and less green.",
+      "highlight": "Thick skins for a wet climate"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which describe Albariño?",
+      "options": [
+        "High acidity",
+        "Peach and citrus",
+        "Salty edge",
+        "Heavy oak"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Most Albariño never sees oak."
     },
     {
       "type": "summary",

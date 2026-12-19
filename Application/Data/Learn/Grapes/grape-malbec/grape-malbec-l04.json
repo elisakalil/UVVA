@@ -9,39 +9,39 @@
   "isReview": false,
   "objectives": [
     "Explain how altitude affects temperature",
-    "Explain how ultraviolet light affects skins",
+    "Explain how sunlight affects skins",
     "Link altitude to Malbec's style"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Cooler with height",
-      "body": "Air cools by about 0.6 degrees for every 100 m of altitude. Mendoza's vineyards lie from about 700 to 1,500 m; in Salta, some reach 3,000 m. Higher sites have cooler nights, so grapes keep acidity and aroma while still ripening in strong daytime sun.",
-      "highlight": "About 0.6 degrees cooler per 100 m"
+      "type": "trueFalse",
+      "prompt": "The higher the vineyard, the cooler the air.",
+      "answer": true,
+      "explanation": "It cools about 0.6 °C for every 100 metres."
     },
     {
       "type": "concept",
-      "title": "Ultraviolet light",
-      "body": "At altitude, the atmosphere is thinner, and ultraviolet radiation is stronger, rising by roughly 10% for every 1,000 m. Grapes respond by producing more anthocyanins and tannins in their skins, as a natural sunscreen. Skins thicken. That's why high-altitude Malbec is so deeply coloured and structured.",
-      "highlight": "More UV, thicker, darker skins"
+      "title": "Cooler with height",
+      "body": "Mendoza's vineyards sit at about 700 to 1,500 m, and some in Salta reach 3,000 m. Higher sites have cold nights, so grapes keep acidity and aroma while ripening in strong daytime sun.",
+      "highlight": "Cold nights, sunny days"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why does high-altitude Malbec have deeper colour?",
+      "prompt": "Why is high-altitude Malbec so dark?",
       "options": [
-        "Grapes are picked later",
-        "Stronger UV light makes skins produce more pigment",
+        "Strong UV light makes the skins produce more pigment",
         "Colour is added",
+        "The grapes are picked unripe",
         "Altitude adds sugar"
       ],
-      "answer": 1,
-      "explanation": "Grapes protect themselves from UV by producing more anthocyanins, the pigments that colour wine."
+      "answer": 0,
+      "explanation": "Grapes make pigment as a natural sunscreen."
     },
     {
       "type": "concept",
-      "title": "The style it gives",
-      "body": "The combination of strong light, cool nights and dry air gives Malbec its signature: dark colour, ripe fruit, fresh acidity and fine tannins. In the Valle de Uco, sites like Gualtallary and Paraje Altamira, at 1,100 to 1,500 m, now have their own geographical indications for this reason.",
-      "highlight": "Dark, ripe and fresh"
+      "title": "Sunscreen in the skin",
+      "body": "Thin mountain air lets more ultraviolet light through. Grapes defend themselves with thicker skins, more pigment and more tannin. The result: dark colour, ripe fruit and fresh acidity.",
+      "highlight": "More UV, darker skins"
     },
     {
       "type": "selectMultiple",
@@ -50,22 +50,22 @@
         "Cooler nights",
         "Stronger UV light",
         "Deeper colour",
-        "Higher rainfall in summer"
+        "More summer rain"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Mendoza is dry at every altitude; rain doesn't increase much with height there."
+      "explanation": "Mendoza is dry at every altitude."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Altitude cools the air by about 0.6 degrees per 100 m",
+        "Altitude cools the air by about 0.6 °C per 100 m",
         "Stronger UV thickens skins and deepens colour",
-        "Cool nights keep acidity, giving dark yet fresh Malbec"
+        "Cold nights keep acidity, giving dark yet fresh Malbec"
       ]
     }
   ]

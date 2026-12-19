@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Pasta alla Norma, with aubergine, tomato and ricotta salata, a Sicilian cousin of our berinjela à parmegiana. Which wine?",
+      "options": [
+        "Nero d'Avola",
+        "A sweet Moscato",
+        "An oaked Chardonnay",
+        "A Vintage Port"
+      ],
+      "answer": 0,
+      "explanation": "Juicy fruit and fresh acidity meet the tomato."
+    },
+    {
       "type": "concept",
       "title": "Sicilian food",
-      "body": "Nero d'Avola's juicy fruit and fresh acidity suit tomato-based pasta, pizza, grilled sausages and lamb. In Sicily, it goes with pasta alla Norma, made with aubergine, tomato and ricotta salata. Its soft tannins work with tuna or swordfish steaks too.",
-      "highlight": "Pasta alla Norma, grilled fish"
+      "body": "Nero d'Avola's juicy fruit and fresh acidity suit tomato pasta, pizza, sausages and grilled lamb. In Sicily, it goes with pasta alla Norma. Its soft tannin even works with tuna or swordfish steaks, without a metallic taste.",
+      "highlight": "Pasta alla Norma, tuna, lamb"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Cerasuolo di Vittoria can be served slightly cool.",
+      "answer": true,
+      "explanation": "In summer, its cherry fruit feels like a light red."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 15 to 17 degrees. Most Nero d'Avola is best within three to five years, when fruit is bright. Oaked, concentrated versions from top sites age 10 years or more. Cerasuolo di Vittoria can be served slightly cooler.",
+      "body": "Serve at 15 to 17 °C, Cerasuolo di Vittoria a little cooler. Most Nero d'Avola is best within three to five years, while the fruit is bright. Concentrated, oaked versions from top sites age ten years or more.",
       "highlight": "Most within five years"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why can Nero d'Avola work with tuna or swordfish?",
-      "options": [
-        "Its soft tannins don't clash with meaty fish",
-        "It's very sweet",
-        "It's a white wine",
-        "It has no acidity"
-      ],
-      "answer": 0,
-      "explanation": "Soft tannins won't make firm fish taste metallic."
-    },
-    {
-      "type": "tip",
-      "body": "Try a lightly chilled Cerasuolo di Vittoria in summer. Its cherry fruit and freshness work like a light red or a serious rosé."
     },
     {
       "type": "selectMultiple",
@@ -62,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Nero d'Avola suits tomato pasta, pizza and meaty fish",
-        "Serve at 15 to 17 degrees",
+        "Serve at 15 to 17 °C",
         "Most is best within five years"
       ]
     }

@@ -8,26 +8,32 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain Spain's ageing terms",
-    "Explain Spain's quality levels",
-    "Explain why ageing is part of Spanish style"
+    "Read Spain's ageing terms",
+    "Explain why Spain ages before release",
+    "Name Spain's top regions"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Ageing in law",
-      "body": "Spain sets national minimum ageing for its terms. For reds: Crianza, at least 24 months, 6 in oak; Reserva, 36 months, 12 in oak; Gran Reserva, 60 months, 18 in oak. Some regions are stricter: in Rioja, Crianza needs 12 months in oak and Gran Reserva 24. Joven means young, with little or no oak.",
-      "highlight": "Crianza, Reserva, Gran Reserva"
+      "type": "multipleChoice",
+      "prompt": "Two Riojas side by side: a Crianza and a Gran Reserva. What does the label tell you?",
+      "options": [
+        "Which is sweeter",
+        "Which spent longer ageing before release",
+        "Which grape was used",
+        "Which is organic"
+      ],
+      "answer": 1,
+      "explanation": "Spain's ageing terms set a minimum time in oak and bottle. Gran Reserva is the longest."
     },
     {
       "type": "concept",
-      "title": "Quality levels",
-      "body": "Spain's PDO wines include DO and the higher DOCa, only Rioja and Priorat, called DOQ in Catalan. Vino de Pago is for single estates with their own appellation. Vino de la Tierra is the PGI level. Since 2015, smaller areas like village wines can be named, and Rioja recognises single vineyards, called Viñedo Singular.",
-      "highlight": "DOCa, DO, Vino de Pago, Vino de la Tierra"
+      "title": "Ageing in law",
+      "body": "Spain writes minimum ageing into law. For reds: Joven is young, with little or no oak; Crianza ages at least two years; Reserva, three; Gran Reserva, five, with at least 18 months in oak.",
+      "highlight": "Joven, Crianza, Reserva, Gran Reserva"
     },
     {
       "type": "ordering",
-      "prompt": "Order these Spanish ageing terms from shortest to longest minimum ageing.",
+      "prompt": "Order these terms from shortest to longest ageing.",
       "items": [
         "Joven",
         "Crianza",
@@ -38,29 +44,23 @@
     },
     {
       "type": "concept",
-      "title": "Why ageing matters",
-      "body": "Spanish bodegas long aged wine before release, so consumers got it ready to drink. Traditional Rioja spent years in American oak, giving vanilla, coconut and dill, with soft, mature fruit. Many modern producers use less time and more French oak, and the ageing terms are now only one style choice among many.",
+      "title": "Ready to drink",
+      "body": "Spanish wineries traditionally aged wine before release, so it reached you ready to drink. At the top, the DOCa level is held only by Rioja and Priorat. Many modern producers now age less and show more fruit.",
       "highlight": "Released ready to drink"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which Spanish regions hold the top DOCa status?",
-      "options": [
-        "Rioja and Priorat",
-        "Ribera del Duero and Rueda",
-        "Jerez and Rías Baixas",
-        "Toro and Navarra"
-      ],
-      "answer": 0,
-      "explanation": "Only Rioja and Priorat have DOCa, written DOQ in Catalan for Priorat."
+      "type": "trueFalse",
+      "prompt": "A Gran Reserva was released young and still needs years in your cellar.",
+      "answer": false,
+      "explanation": "It has already aged at least five years at the winery, so it is usually ready to drink."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Crianza, Reserva and Gran Reserva set minimum ageing",
-        "DOCa is Spain's top level, held by Rioja and Priorat",
-        "Spanish wines were traditionally released ready to drink"
+        "Joven, Crianza, Reserva and Gran Reserva set minimum ageing",
+        "Spanish wine is traditionally released ready to drink",
+        "Rioja and Priorat hold Spain's top level, DOCa"
       ]
     }
   ]

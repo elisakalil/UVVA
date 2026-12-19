@@ -45,9 +45,9 @@
       "prompt": "What is a trie in Sauternes?",
       "options": [
         "A barrel",
-        "A pass through the vineyard to pick botrytised grapes",
+        "A pass through the vineyard to pick botrytised berries",
         "A type of yeast",
-        "A blend of grapes"
+        "A blend"
       ],
       "answer": 1,
       "explanation": "Pickers make several tries, taking only the berries that are ready."
@@ -66,34 +66,34 @@
         1,
         2
       ],
-      "explanation": "Icewine relies on freezing, not botrytis."
+      "explanation": "Icewine relies on frost, not botrytis."
     },
     {
       "type": "trueFalse",
-      "prompt": "Eszencia often reaches only around 5% alcohol or less.",
+      "prompt": "Eszencia often reaches only around 5% alcohol.",
       "answer": true,
-      "explanation": "Yes. With over 450 g/l of sugar, it ferments very slowly and stays very low in alcohol."
+      "explanation": "With so much sugar, it ferments very slowly and stays low in alcohol."
     },
     {
       "type": "fillBlank",
-      "prompt": "Château d'Yquem is the only ____ Cru Supérieur in the 1855 classification.",
+      "prompt": "Dried-grape sweet wines from Italy are called ____.",
       "options": [
-        "Premier",
-        "Deuxième",
-        "Grand",
-        "Petit"
+        "passito",
+        "eiswein",
+        "aszú",
+        "botrytis"
       ],
-      "answer": "Premier",
-      "explanation": "Yquem holds the unique rank of Premier Cru Supérieur."
+      "answer": "passito",
+      "explanation": "Vin Santo and Recioto are classic passito wines."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Botrytis concentrates sugar and adds honeyed aromas",
-        "Sauternes, Tokaji and German TBA are botrytis wines",
+        "Sauternes, Tokaji and German TBA are noble rot wines",
         "Ice wine and passito use frost and drying",
-        "High acidity keeps all great sweet wines fresh"
+        "High acidity keeps every great sweet wine fresh"
       ]
     }
   ]

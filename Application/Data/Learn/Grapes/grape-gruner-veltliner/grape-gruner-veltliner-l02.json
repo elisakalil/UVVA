@@ -10,69 +10,69 @@
   "objectives": [
     "Name Grüner's main regions",
     "Explain Austria's DAC system",
-    "Name regions abroad"
+    "Read the Wachau's style terms"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "An Austrian label says Weinviertel DAC. Which grape is inside?",
+      "options": [
+        "Grüner Veltliner",
+        "Riesling",
+        "Zweigelt",
+        "Chardonnay"
+      ],
+      "answer": 0,
+      "explanation": "Weinviertel DAC is always Grüner."
+    },
+    {
       "type": "concept",
       "title": "Lower Austria",
-      "body": "Grüner grows mainly in Niederösterreich, Lower Austria, along the Danube and to the north. Weinviertel, the largest region, makes peppery, fresh Grüner; it was Austria's first DAC, in 2003. The Wachau, Kremstal and Kamptal make powerful, structured versions on steep terraces. Vienna also grows it.",
+      "body": "Grüner grows mainly in Niederösterreich, Lower Austria, along the Danube. The Weinviertel, the largest region, makes fresh, peppery Grüner. The Wachau, Kremstal and Kamptal make powerful versions on steep terraces. Vienna grows it too.",
       "highlight": "Weinviertel, Wachau, Kamptal"
     },
     {
-      "type": "concept",
-      "title": "DAC",
-      "body": "Austria's DAC system, Districtus Austriae Controllatus, ties regions to typical grapes and styles. A Weinviertel DAC is Grüner Veltliner; Kamptal DAC and Kremstal DAC are Grüner or Riesling. Labels can add Reserve for riper, fuller wines. The Wachau uses its own terms: Steinfeder, Federspiel and Smaragd.",
-      "highlight": "DAC links region to style"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each Austrian term to its meaning.",
+      "prompt": "The Wachau uses its own style terms. Match each one.",
       "pairs": [
         {
-          "left": "Weinviertel DAC",
-          "right": "First DAC, 2003"
-        },
-        {
-          "left": "Smaragd",
-          "right": "Wachau's ripest style"
+          "left": "Steinfeder",
+          "right": "Lightest style"
         },
         {
           "left": "Federspiel",
-          "right": "Wachau's medium style"
+          "right": "Medium style"
         },
         {
-          "left": "Steinfeder",
-          "right": "Wachau's lightest style"
+          "left": "Smaragd",
+          "right": "Ripest, fullest style"
+        },
+        {
+          "left": "Weinviertel DAC",
+          "right": "Fresh, peppery Grüner"
         }
       ],
       "explanation": "Austria labels by region and style."
     },
     {
       "type": "concept",
-      "title": "Abroad",
-      "body": "Grüner Veltliner is spreading: Slovakia and Czech Republic grow it, and New Zealand, Australia's Adelaide Hills, the US and England have new plantings. Cool to moderate climates suit it best, keeping its freshness and pepper.",
-      "highlight": "New Zealand, Adelaide Hills"
+      "title": "DAC and abroad",
+      "body": "Austria's DAC system ties each region to its typical grapes and style, and Reserve marks riper, fuller wines. Abroad, Slovakia and the Czech Republic grow Grüner, and New Zealand and Australia's Adelaide Hills are planting it.",
+      "highlight": "DAC links region to style"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is Austria's DAC system?",
-      "options": [
-        "A system linking regions to typical grapes and styles",
-        "A grape",
-        "A barrel",
-        "A sweet wine"
-      ],
-      "answer": 0,
-      "explanation": "DAC labels tell you region and expected style."
+      "type": "trueFalse",
+      "prompt": "Smaragd is the Wachau's lightest style.",
+      "answer": false,
+      "explanation": "Smaragd is the ripest and fullest; Steinfeder the lightest."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Grüner grows mainly in Lower Austria",
-        "Weinviertel was Austria's first DAC, in 2003",
-        "It's spreading to cool climates abroad"
+        "DAC ties each region to a style",
+        "The Wachau uses Steinfeder, Federspiel and Smaragd"
       ]
     }
   ]

@@ -15,11 +15,17 @@ public struct OnboardingFactory: OnboardingFactoryProtocol {
     private let homeCountry: PhoneCountry
     /// ONB-R27b: how long the data of an account found in iCloud may take to reach the phone.
     private let restoreTimeout: Duration
+    private let analytics: any Analytics
+    /// ONB-R31a.
+    private let consent: (any AnalyticsConsent)?
 
     public init(auth: any Authenticating, profiles: any ProfileRepository, maps: any PalateMapRepository,
                 social: any SocialService, cloud: any CloudAccountStatus, accountLookup: any AccountCloudLookup,
                 contacts: any ContactsProviding, friends: (any FriendsRepository)? = nil,
-                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), restoreTimeout: Duration = .seconds(180)) {
+                homeCountry: PhoneCountry = PhoneCountries.defaultCountry(), restoreTimeout: Duration = .seconds(180),
+                analytics: any Analytics = NoopAnalytics(), consent: (any AnalyticsConsent)? = nil) {
+        self.analytics = analytics
+        self.consent = consent
         self.auth = auth
         self.profiles = profiles
         self.maps = maps
@@ -34,7 +40,7 @@ public struct OnboardingFactory: OnboardingFactoryProtocol {
 
     public func makeModule(onFinish: @escaping (OnboardingResult) -> Void) -> OnboardingModule {
         let draft = OnboardingDraft()
-        let coordinator = OnboardingCoordinator(draft: draft, onFinish: onFinish)
+        let coordinator = OnboardingCoordinator(draft: draft, analytics: analytics, onFinish: onFinish)
         return OnboardingModule(
             draft: draft,
             coordinator: coordinator,
@@ -70,7 +76,8 @@ public struct OnboardingFactory: OnboardingFactoryProtocol {
                          findAccountUseCase: FindExistingAccountUseCase(profiles: profiles, maps: maps,
                                                                       cloud: accountLookup,
                                                                       restoreTimeout: restoreTimeout),
-                         coordinator: coordinator)
+                         coordinator: coordinator, consent: consent ?? InMemoryAnalyticsConsent(),
+                         analytics: analytics)
     }
 
     private func makeContacts(_ draft: OnboardingDraft, _ coordinator: OnboardingCoordinator) -> ContactsViewModel {

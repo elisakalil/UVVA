@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Cabernet Sauvignon",
-      "body": "Cabernet Sauvignon is Napa's star, about 40% of vineyards and most of its value. Napa Cabernet is ripe and powerful, with blackcurrant, black cherry, cassis, chocolate and mint, ripe tannins and often 14.5% alcohol or more, aged in new French oak. Bordeaux-style blends are called Meritage, a trademarked term.",
-      "highlight": "Cabernet: about 40%"
+      "type": "multipleChoice",
+      "prompt": "Which grape is Napa's star?",
+      "options": [
+        "Cabernet Sauvignon",
+        "Zinfandel",
+        "Riesling",
+        "Tempranillo"
+      ],
+      "answer": 0,
+      "explanation": "About 40% of the vineyards and most of the value."
     },
     {
       "type": "concept",
-      "title": "Others",
-      "body": "Merlot, Cabernet Franc, Petit Verdot and Malbec join Cabernet in blends. Chardonnay is the main white, especially in cooler Carneros. Sauvignon Blanc, sometimes called Fumé Blanc, a name Mondavi coined, and Zinfandel also grow. Pinot Noir thrives in Carneros.",
-      "highlight": "Bordeaux grapes, Chardonnay"
+      "title": "Cabernet Sauvignon",
+      "body": "Napa Cabernet is ripe and powerful, with blackcurrant, black cherry, chocolate and mint, ripe tannins and often 14.5% alcohol or more, aged in new French oak.",
+      "highlight": "Ripe, powerful Cabernet"
     },
     {
       "type": "matchPairs",
@@ -49,27 +55,23 @@
       "explanation": "Cabernet leads, with Bordeaux partners."
     },
     {
-      "type": "tip",
-      "body": "Napa Cabernet grapes are among the most expensive in the world, often over 10,000 dollars per tonne for top vineyards."
+      "type": "concept",
+      "title": "The others",
+      "body": "Merlot, Cabernet Franc and Petit Verdot join Cabernet in blends, sometimes called Meritage. Chardonnay is the main white, and Pinot Noir thrives in cool Carneros.",
+      "highlight": "Bordeaux grapes, Chardonnay"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which grape is Napa's star?",
-      "options": [
-        "Cabernet Sauvignon",
-        "Zinfandel",
-        "Riesling",
-        "Tempranillo"
-      ],
-      "answer": 0,
-      "explanation": "About 40% of vineyards and most of the value."
+      "type": "trueFalse",
+      "prompt": "Top Napa Cabernet grapes are among the most expensive in the world.",
+      "answer": true,
+      "explanation": "The best vineyards sell for more than 10,000 dollars a tonne."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Cabernet Sauvignon is Napa's star",
-        "Bordeaux grapes join it in blends called Meritage",
+        "Bordeaux grapes join it in blends",
         "Chardonnay and Pinot Noir thrive in cool Carneros"
       ]
     }

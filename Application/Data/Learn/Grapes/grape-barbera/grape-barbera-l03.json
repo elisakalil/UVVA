@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Sunday lasagne with lots of tomato sauce. Which wine fits best?",
+      "options": [
+        "Barbera",
+        "A big Barolo",
+        "A sweet Port",
+        "An oaked Chardonnay"
+      ],
+      "answer": 0,
+      "explanation": "Tomato is acidic; the wine needs acidity too."
+    },
+    {
       "type": "concept",
       "title": "A food wine",
-      "body": "Barbera's high acidity and low tannin make it one of the most food-friendly reds. It suits tomato sauces, pizza, lasagne, salumi, fatty meats and even mushrooms. It cuts through richness without clashing. In Piedmont, it goes with bagna cauda, a warm garlic and anchovy dip.",
-      "highlight": "Tomato sauce, bagna cauda"
+      "body": "High acidity and low tannin make Barbera one of the most food-friendly reds. It suits tomato sauce, pizza, lasagne, salami, fatty meats and mushrooms. In Piedmont it goes with bagna cauda, a warm garlic and anchovy dip; in Brazil, with pizza night.",
+      "highlight": "Tomato sauce, pizza, bagna cauda"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Unoaked Barbera is best within about three years.",
+      "answer": true,
+      "explanation": "Oaked Barbera d'Alba, Superiore and Nizza can age five to ten."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 15 to 17 degrees. Unoaked Barbera is best within three years. Oaked Barbera d'Alba, d'Asti Superiore and Nizza can age five to ten years. Its acidity helps it keep, but fruit fades before structure develops.",
-      "highlight": "Unoaked young; oaked five to ten years"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does Barbera suit tomato-based dishes?",
-      "options": [
-        "Its high acidity matches tomato's acidity",
-        "It's sweet",
-        "It's very tannic",
-        "It's low in alcohol"
-      ],
-      "answer": 0,
-      "explanation": "Acidic food needs acidic wine."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting quality",
-      "body": "Good Barbera balances its acidity with ripe fruit. Overcropped Barbera tastes thin and sour. Lower yields, older vines and good sites give more depth. In the 1980s, producers' new focus turned it from a peasant wine into a respected one.",
-      "highlight": "Ripe fruit balancing acidity"
+      "body": "Serve at 15 to 17 °C. Unoaked Barbera is best young. Oaked Barbera d'Alba, d'Asti Superiore and Nizza can age five to ten years. Its acidity helps it keep, but the fruit fades before much complexity appears.",
+      "highlight": "Unoaked young, oaked up to ten years"
     },
     {
       "type": "selectMultiple",
@@ -57,14 +57,14 @@
         1,
         2
       ],
-      "explanation": "Sweet desserts make dry red taste sour."
+      "explanation": "Sweet desserts make a dry red taste sour."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Barbera's acidity makes it very food-friendly",
-        "Serve at 15 to 17 degrees",
+        "Serve at 15 to 17 °C",
         "Unoaked is best young; oaked lasts five to ten years"
       ]
     }

@@ -9,30 +9,30 @@
   "isReview": false,
   "objectives": [
     "Put the steps of the traditional method in order",
-    "Explain lees ageing rules",
+    "Explain lees ageing",
     "Explain riddling and disgorgement"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "In Champagne, the bubbles are created inside each bottle.",
+      "answer": true,
+      "explanation": "A second fermentation in the bottle traps the gas, about three times the pressure in a car tyre."
+    },
+    {
       "type": "concept",
-      "title": "From base wine to bubbles",
-      "body": "Grapes are hand-picked and pressed whole and gently. The base wines are fermented, then blended, often with reserve wines from earlier years. The blend is bottled with sugar and yeast, the liqueur de tirage, and sealed with a crown cap. A second fermentation in the bottle creates about 6 atmospheres of pressure.",
+      "title": "In the bottle",
+      "body": "Base wines are blended, often with reserve wines from earlier years. Sugar and yeast are added, and the bottle is sealed. A second fermentation inside creates the bubbles. The dead yeast, the lees, stays in the bottle.",
       "highlight": "Second fermentation in the bottle"
     },
     {
-      "type": "concept",
-      "title": "Lees and riddling",
-      "body": "The wine then ages on its lees, dead yeast: at least 15 months for non-vintage, at least 3 years for vintage. Autolysis adds brioche, biscuit and nutty notes. Riddling moves the yeast to the neck. Disgorgement freezes the neck and removes the plug. Dosage, wine with sugar, tops up the bottle before corking.",
-      "highlight": "15 months non-vintage; 3 years vintage"
-    },
-    {
       "type": "ordering",
-      "prompt": "Put the traditional method steps in order.",
+      "prompt": "Put the traditional method in order.",
       "items": [
         "Blend the base wines",
         "Add sugar and yeast, and seal",
         "Second fermentation in bottle",
-        "Ageing on lees",
+        "Ageing on the lees",
         "Riddling and disgorgement",
         "Dosage and corking"
       ],
@@ -40,21 +40,21 @@
     },
     {
       "type": "concept",
-      "title": "Why hand-picking",
-      "body": "Champagne requires hand harvesting. Whole bunches are pressed gently, so black grapes give white juice without colour or bitterness. Pressing is limited: from 4,000 kg of grapes, only 2,550 litres of juice may be used. The first 2,050 litres, the cuvée, are the finest; the next 500, the taille, are fruitier.",
-      "highlight": "Hand-picked, gently pressed"
+      "title": "Lees, riddling, dosage",
+      "body": "Ageing on the lees adds brioche and toast: at least 15 months for non-vintage, 3 years for vintage. Riddling slides the yeast to the neck; disgorgement removes it. Dosage, a little wine and sugar, sets the sweetness.",
+      "highlight": "15 months non-vintage; 3 years vintage"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What is the minimum lees ageing for non-vintage Champagne?",
+      "prompt": "What gives Champagne its notes of brioche and toast?",
       "options": [
-        "15 months",
-        "3 months",
-        "5 years",
-        "None"
+        "Ageing on the dead yeast, the lees",
+        "Toasted oak barrels",
+        "Added bread flavouring",
+        "Warm cellars"
       ],
       "answer": 0,
-      "explanation": "Non-vintage needs 15 months in total, with at least 12 on lees; vintage needs 3 years."
+      "explanation": "The longer it rests on its lees, the more bready and nutty it becomes."
     },
     {
       "type": "summary",
@@ -62,7 +62,7 @@
       "points": [
         "Champagne's second fermentation happens in the bottle",
         "Non-vintage ages 15 months; vintage 3 years",
-        "Hand-picking and gentle pressing give white juice"
+        "Riddling, disgorgement and dosage finish the wine"
       ]
     }
   ]

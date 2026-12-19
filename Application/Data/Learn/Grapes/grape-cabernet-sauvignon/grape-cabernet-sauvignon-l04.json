@@ -14,42 +14,48 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "What pyrazines are",
-      "body": "Methoxypyrazines are aromatic compounds that smell of green pepper, cut grass and leaves. Humans can detect them at a few parts per trillion. They are found in the Cabernet family: Cabernet Sauvignon, Cabernet Franc, Carmenère, Merlot and Sauvignon Blanc. In small amounts they add freshness; in excess, they taste unripe.",
-      "highlight": "Green pepper at parts per trillion"
+      "type": "multipleChoice",
+      "prompt": "A Cabernet from a cool, cloudy year smells of green bell pepper. What causes that?",
+      "options": [
+        "Pyrazines, which fade only when grapes fully ripen",
+        "Too much oak",
+        "Added herbs",
+        "A faulty cork"
+      ],
+      "answer": 0,
+      "explanation": "These compounds are strong: we smell them in tiny amounts."
     },
     {
       "type": "concept",
-      "title": "Sun and ripeness",
-      "body": "Pyrazines form early in the berry and break down as it ripens, especially with sunlight on the bunches. Cool, cloudy seasons and shaded fruit keep them high. Warm, sunny sites reduce them. This is why a Cabernet from a cool year in Bordeaux may show green notes, while one from Napa rarely does.",
-      "highlight": "Sunlight breaks pyrazines down"
+      "title": "What pyrazines are",
+      "body": "Pyrazines smell of green pepper, cut grass and leaves. They're found across the Cabernet family and in Sauvignon Blanc. A little adds freshness; too much tastes unripe.",
+      "highlight": "Green pepper in tiny amounts"
     },
     {
       "type": "trueFalse",
-      "prompt": "Pyrazine levels in grapes rise steadily as they ripen.",
+      "prompt": "Pyrazine levels rise as grapes ripen.",
       "answer": false,
-      "explanation": "Not true. Pyrazines are highest before veraison and fall as grapes ripen, especially in sunlight."
+      "explanation": "They're highest early and fall as grapes ripen, especially in sunlight."
     },
     {
       "type": "concept",
       "title": "Managing them",
-      "body": "Growers reduce pyrazines by removing leaves around bunches early in the season, letting sunlight reach the fruit. They control vigour so the canopy isn't too dense. They pick later for riper flavour, but must watch sugar and alcohol rising. In the winery, careful sorting removes green material.",
-      "highlight": "Leaf removal and balanced vines"
+      "body": "Growers remove leaves around the bunches to let sun in, keep the canopy balanced and pick riper fruit. That's why a cool Bordeaux vintage may taste green, while Napa rarely does.",
+      "highlight": "Sun on the bunches"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which help lower pyrazine levels in Cabernet?",
+      "prompt": "Which help lower pyrazines in Cabernet?",
       "options": [
-        "Sunlight on the bunches",
+        "Sun on the bunches",
         "Removing leaves around the fruit",
-        "Very dense, shaded canopies",
-        "Riper fruit at harvest"
+        "Riper fruit at harvest",
+        "Dense, shaded canopies"
       ],
       "answers": [
         0,
         1,
-        3
+        2
       ],
       "explanation": "Shade keeps pyrazines high."
     },

@@ -10,42 +10,42 @@
   "objectives": [
     "Describe the Valle de Uco",
     "Explain the effect of altitude",
-    "Name its geographical indications"
+    "Name its best-known areas"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "High and cool",
-      "body": "The Valle de Uco lies about 100 km south-west of Mendoza city, at 900 to over 1,600 m, right against the Andes. Its three departments are Tupungato, Tunuyán and San Carlos. Since the 1990s, it's become Argentina's most acclaimed area for fine wine, with major investment, including from French and American producers.",
-      "highlight": "900 to 1,600 m, against the Andes"
+      "type": "multipleChoice",
+      "prompt": "Two Malbecs: one from 900 m, one from 1,500 m. Which is likely fresher and more floral?",
+      "options": [
+        "The one from 900 m",
+        "The one from 1,500 m",
+        "They taste the same",
+        "Whichever is older"
+      ],
+      "answer": 1,
+      "explanation": "Higher means cooler nights, which keep acidity and aroma."
     },
     {
       "type": "concept",
-      "title": "Altitude",
-      "body": "Altitude cools the air by about 0.6 degrees per 100 m and strengthens ultraviolet light. Cool nights preserve acidity and aroma; strong UV thickens skins, adding colour and tannin. Valle de Uco Malbec is fresher, more floral and more structured than in Luján. Soils, alluvial with stones and limestone, vary greatly.",
+      "title": "Up against the Andes",
+      "body": "The Valle de Uco lies about 100 km south of Mendoza city, from 900 to over 1,600 m. Since the 1990s it has become Argentina's most acclaimed area. Its Malbec is fresher, more floral and firmer than Luján's.",
       "highlight": "Fresher, more floral Malbec"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "How does Valle de Uco Malbec usually compare with Luján de Cuyo's?",
-      "options": [
-        "Fresher and more structured",
-        "Riper and softer",
-        "Sweeter",
-        "Paler and lighter"
-      ],
-      "answer": 0,
-      "explanation": "Altitude brings freshness and structure."
+      "type": "trueFalse",
+      "prompt": "Strong sunlight at altitude makes grape skins thicker.",
+      "answer": true,
+      "explanation": "Intense ultraviolet light thickens skins, adding colour and tannin."
     },
     {
       "type": "concept",
-      "title": "Geographical indications",
-      "body": "Since 2013, the Valle de Uco has recognised smaller GIs: Paraje Altamira, in San Carlos, with limestone-rich alluvial soils; Gualtallary, in Tupungato, high up to 1,600 m with limestone; Los Chacayes, in Tunuyán; and San Pablo, very high and cool. These help show terroir in Argentine wine.",
-      "highlight": "Paraje Altamira, Gualtallary, Los Chacayes"
+      "title": "Smaller areas",
+      "body": "The valley has three departments, Tupungato, Tunuyán and San Carlos, and smaller named areas like Gualtallary and Paraje Altamira, with limestone soils. More and more labels name them.",
+      "highlight": "Gualtallary, Paraje Altamira"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each GI to its department.",
+      "prompt": "Match each area to its department.",
       "pairs": [
         {
           "left": "Gualtallary",
@@ -60,11 +60,11 @@
           "right": "Tunuyán"
         },
         {
-          "left": "San Pablo",
-          "right": "Very high, cool"
+          "left": "Agrelo",
+          "right": "Luján de Cuyo"
         }
       ],
-      "explanation": "The Valle de Uco has a growing map of GIs."
+      "explanation": "The Valle de Uco has a growing map of named areas."
     },
     {
       "type": "summary",
@@ -72,7 +72,7 @@
       "points": [
         "The Valle de Uco is high, against the Andes",
         "Altitude gives fresher, more structured Malbec",
-        "GIs like Gualtallary and Paraje Altamira show terroir"
+        "Gualtallary and Paraje Altamira show its terroir"
       ]
     }
   ]

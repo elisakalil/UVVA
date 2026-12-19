@@ -23,7 +23,7 @@
         },
         {
           "left": "Brett",
-          "right": "Barnyard, plaster"
+          "right": "Farmyard, plaster"
         },
         {
           "left": "Volatile acidity",
@@ -42,30 +42,30 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "What causes hydrogen sulphide in wine?",
+      "prompt": "A wine smells of struck match. What should you try first?",
       "options": [
-        "Too much oxygen",
-        "Stressed yeast lacking nutrients",
-        "Hot storage",
-        "Cork mould"
+        "Send it back at once",
+        "Swirl it or decant it",
+        "Add ice",
+        "Heat it"
       ],
       "answer": 1,
-      "explanation": "Yeast short of nitrogen produces rotten egg smells."
+      "explanation": "Mild reduction often fades with a little air."
     },
     {
       "type": "trueFalse",
       "prompt": "Tartrate crystals in a white wine are a fault.",
       "answer": false,
-      "explanation": "Not true. They're harmless salts of tartaric acid."
+      "explanation": "They're harmless salts of the wine's own acid."
     },
     {
       "type": "selectMultiple",
       "prompt": "Which help reduce bias when judging quality?",
       "options": [
         "Tasting blind",
-        "Using fixed criteria",
+        "Using clear criteria",
         "Knowing the price first",
-        "Tasting in a consistent order"
+        "Tasting in a fixed order"
       ],
       "answers": [
         0,
@@ -76,23 +76,23 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Cork taint is caused by the compound ____.",
+      "prompt": "Cork taint is caused by a compound called ____.",
       "options": [
         "TCA",
-        "H2S",
         "SO2",
-        "VA"
+        "VA",
+        "CO2"
       ],
       "answer": "TCA",
-      "explanation": "TCA, 2,4,6-trichloroanisole, gives the musty smell."
+      "explanation": "TCA gives the musty, damp cardboard smell."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "TCA, oxidation, reduction, Brett and VA are the main faults",
+        "Cork taint, oxidation, reduction, Brett and VA are the main faults",
         "Heat and light damage come from poor storage",
-        "Level and context decide fault or character",
+        "The amount and the style decide fault or character",
         "Quality is judged with criteria, ideally blind"
       ]
     }

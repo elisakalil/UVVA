@@ -3,19 +3,19 @@
   "moduleId": "path-04",
   "order": 6,
   "title": "Module review",
-  "subtitle": "Everything from Tasting Basics",
+  "subtitle": "One glass, from start to finish",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": true,
   "objectives": [
     "Taste a wine in a consistent order",
     "Read colour, aroma and structure",
-    "Describe a wine clearly"
+    "Judge a wine's quality"
   ],
   "steps": [
     {
       "type": "ordering",
-      "prompt": "Put the tasting steps in order.",
+      "prompt": "A friend pours you a red at dinner. Put what you do in order.",
       "items": [
         "Look",
         "Swirl",
@@ -23,23 +23,23 @@
         "Taste",
         "Conclude"
       ],
-      "explanation": "Look, swirl to release aromas, smell, taste and only then conclude."
+      "explanation": "Look first, swirl to wake up the aromas, smell, taste and only then conclude."
     },
     {
       "type": "multipleChoice",
-      "prompt": "A white wine is deep gold. What is the most likely explanation?",
+      "prompt": "In the glass it is garnet with an orange rim. What does that tell you?",
       "options": [
-        "It's very young",
-        "It has some age or oak",
-        "It's a red",
-        "It's sparkling"
+        "It is very young",
+        "It has a few years of age",
+        "It is a rosé",
+        "It is faulty"
       ],
       "answer": 1,
-      "explanation": "Whites deepen in colour with age and time in oak. Very young, unoaked whites are pale lemon."
+      "explanation": "Reds fade from purple to garnet and tawny with time. An orange rim means some age."
     },
     {
       "type": "fillBlank",
-      "prompt": "Aromas that come from age, like honey, leather and nuts, are called ____ aromas.",
+      "prompt": "You smell leather and dried fig. Aromas that come from time are called ____ aromas.",
       "options": [
         "tertiary",
         "primary",
@@ -47,15 +47,15 @@
         "varietal"
       ],
       "answer": "tertiary",
-      "explanation": "Primary aromas come from the grape, secondary from winemaking and tertiary from time."
+      "explanation": "Primary aromas come from the grape, secondary from the winery and tertiary from time."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are part of a wine's structure?",
+      "prompt": "You take a sip. Which of these are part of its structure?",
       "options": [
         "Acidity",
         "Tannin",
-        "Aroma of cherry",
+        "Cherry aroma",
         "Alcohol",
         "Colour"
       ],
@@ -64,22 +64,22 @@
         1,
         3
       ],
-      "explanation": "Structure is what you feel: sweetness, acidity, tannin, alcohol, body. Aromas and colour are separate parts of the note."
+      "explanation": "Structure is what you feel: sweetness, acidity, tannin, alcohol and body. Aroma and colour are other parts of the note."
     },
     {
       "type": "trueFalse",
-      "prompt": "Legs on a glass are a reliable sign of quality.",
-      "answer": false,
-      "explanation": "Not true. They show alcohol and sugar, nothing about quality. Length of finish and balance tell you much more."
+      "prompt": "The flavour lingers for 15 seconds after you swallow. That is a good sign of quality.",
+      "answer": true,
+      "explanation": "It is. A long finish, together with balance, is one of the clearest signs of quality. Legs are not."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Look, smell, taste and conclude, every time",
-        "Colour tells age; aromas tell grape, winemaking and time",
+        "Look, swirl, smell, taste and conclude, every time",
+        "Colour tells age; aromas tell grape, winery and time",
         "Structure is felt: acidity waters, tannin dries, alcohol warms",
-        "Balance and length are the clearest signs of quality"
+        "Balance and a long finish are the clearest signs of quality"
       ]
     }
   ]

@@ -10,20 +10,26 @@
   "objectives": [
     "Explain what a geographical indication is",
     "Compare PDO and PGI",
-    "Explain why place names are protected"
+    "Name Brazil's GI levels"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "What a GI is",
-      "body": "A geographical indication, or GI, is a legally defined area whose name can only be used by wines from there. Champagne, Rioja and Napa Valley are all GIs. Using the name promises origin, and often more: in Europe, rules may set grapes, yields and winemaking.",
-      "highlight": "A GI is a protected place name"
+      "type": "multipleChoice",
+      "prompt": "Can a Brazilian sparkling wine write Champagne on its label?",
+      "options": [
+        "Yes, if it is good enough",
+        "No, Champagne is a protected place name",
+        "Yes, if made the same way",
+        "Only when exported"
+      ],
+      "answer": 1,
+      "explanation": "Champagne is a region. Its name is protected, so only wine from there can use it."
     },
     {
       "type": "concept",
-      "title": "PDO and PGI",
-      "body": "The EU has two levels. PDO, Protected Designation of Origin, is stricter: grapes must all come from the area, and rules cover varieties, yields, methods and ageing. PGI, Protected Geographical Indication, covers larger areas with looser rules: at least 85% of grapes from the area, and wider grape choices. Each country has its own names for them.",
-      "highlight": "PDO stricter; PGI broader"
+      "title": "A protected place name",
+      "body": "A geographical indication, or GI, is an area whose name only its own wines can use: Champagne, Rioja, Napa Valley. In Brazil there are two levels, IP and DO; Vale dos Vinhedos became the first DO in 2012.",
+      "highlight": "A GI is a protected place name"
     },
     {
       "type": "matchPairs",
@@ -43,28 +49,22 @@
         },
         {
           "left": "Wine without GI",
-          "right": "Only country of origin"
+          "right": "Only the country"
         }
       ],
-      "explanation": "Each step down the ladder gives producers more freedom and the consumer less information about place."
+      "explanation": "Each step down gives producers more freedom and you less information about the place."
     },
     {
       "type": "concept",
-      "title": "Why protection matters",
-      "body": "Place names became valuable, so others copied them. Before protection, sparkling wines worldwide called themselves Champagne. Today, EU agreements protect GIs in many countries. In the US, some older semi-generic names like California Champagne can still appear on bottles approved before 2006, but no new ones.",
-      "highlight": "Protection stops others using famous names"
+      "title": "PDO and PGI",
+      "body": "The EU has two levels. PDO is stricter: all grapes from the area, with rules on grapes, yields and methods. PGI covers larger areas with looser rules: at least 85% of grapes from the area, and a wider choice of grapes.",
+      "highlight": "PDO stricter; PGI broader"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does PDO require that PGI does not?",
-      "options": [
-        "The wine must be red",
-        "All grapes from the defined area",
-        "No sulphites",
-        "At least 15% alcohol"
-      ],
-      "answer": 1,
-      "explanation": "PDO requires all grapes from the area and stricter rules. PGI requires at least 85%."
+      "type": "trueFalse",
+      "prompt": "A PGI wine follows stricter rules than a PDO wine.",
+      "answer": false,
+      "explanation": "PDO is the stricter level. PGI covers larger areas with looser rules."
     },
     {
       "type": "summary",
@@ -72,7 +72,7 @@
       "points": [
         "A GI is a legally protected place name",
         "PDO is stricter than PGI",
-        "Protection stops famous names being copied"
+        "Brazil has IP and DO; Vale dos Vinhedos was the first DO"
       ]
     }
   ]

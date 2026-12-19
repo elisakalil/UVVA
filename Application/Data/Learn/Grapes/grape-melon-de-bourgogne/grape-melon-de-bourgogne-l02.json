@@ -10,20 +10,26 @@
   "objectives": [
     "Name Muscadet's appellations",
     "Explain the maritime climate",
-    "Name its crus communaux"
+    "Explain the crus communaux"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Muscadet",
-      "body": "Melon grows almost only in the Pays Nantais, near Nantes, where the Loire meets the Atlantic. Muscadet Sèvre et Maine, the largest and most important appellation, sits south-east of Nantes. Muscadet Coteaux de la Loire and Muscadet Côtes de Grandlieu are smaller. The climate is maritime: mild, damp, with sea breezes.",
-      "highlight": "Muscadet Sèvre et Maine"
+      "type": "multipleChoice",
+      "prompt": "Muscadet's vineyards sit where the Loire meets the Atlantic. What's the climate like?",
+      "options": [
+        "Mild and damp, with sea breezes",
+        "Hot and dry",
+        "Very cold and snowy",
+        "Desert-like"
+      ],
+      "answer": 0,
+      "explanation": "The ocean keeps it mild and humid."
     },
     {
       "type": "concept",
-      "title": "Crus communaux",
-      "body": "Since 2011, Muscadet has recognised crus communaux, village crus, with specific soils and longer lees ageing, from 17 months to several years. Examples include Clisson, on granite, Gorges, on gabbro, and Le Pallet, on gneiss and gabbro. They show Melon's capacity for complex, age-worthy wines.",
-      "highlight": "Clisson, Gorges, Le Pallet"
+      "title": "Muscadet",
+      "body": "Melon grows almost only in the Pays Nantais, around Nantes. Muscadet Sèvre et Maine, south-east of the city, is the largest and most important appellation. Muscadet Coteaux de la Loire and Muscadet Côtes de Grandlieu are smaller. The sea keeps the climate mild and damp.",
+      "highlight": "Muscadet Sèvre et Maine"
     },
     {
       "type": "matchPairs",
@@ -49,28 +55,24 @@
       "explanation": "Soils shape Muscadet's crus."
     },
     {
-      "type": "tip",
-      "body": "Look for a cru communal name on a Muscadet label. These wines spend much longer on their lees and show how serious Melon can be."
+      "type": "concept",
+      "title": "Crus communaux",
+      "body": "Muscadet now has crus communaux, village crus with their own soils and much longer ageing on the lees, from 17 months to several years. Clisson is on granite; Gorges on gabbro, a dark volcanic rock. They show how serious Melon can be.",
+      "highlight": "Village crus, longer on lees"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What are Muscadet's crus communaux?",
-      "options": [
-        "Village crus with specific soils and long lees ageing",
-        "Sweet wines",
-        "Red wines",
-        "Sparkling wines"
-      ],
-      "answer": 0,
-      "explanation": "They require specific soils and extended lees ageing."
+      "type": "trueFalse",
+      "prompt": "Muscadet's crus communaux spend much longer on their lees than standard Muscadet.",
+      "answer": true,
+      "explanation": "That long contact gives depth and ageing potential."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Melon grows in the Pays Nantais, mainly Sèvre et Maine",
-        "The climate is maritime and mild",
-        "Crus communaux, since 2011, show its complexity"
+        "The climate is maritime, mild and damp",
+        "Crus communaux show its depth"
       ]
     }
   ]

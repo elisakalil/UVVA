@@ -14,43 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A dark brown Sherry that smells of walnut and toffee must be sweet.",
+      "answer": false,
+      "explanation": "Oloroso is dark yet dry."
+    },
+    {
       "type": "concept",
-      "title": "Biological",
-      "body": "Fino ages under flor, giving pale, bone-dry wines with almond, bread and salt, at about 15%. Manzanilla is Fino aged in Sanlúcar de Barrameda, where cooler, humid sea air keeps flor thick, adding a saline, chamomile freshness. Both are best fresh, soon after bottling.",
+      "title": "Under flor",
+      "body": "Fino ages under flor, giving pale, bone-dry wines with almond, bread and salt, at about 15%. Manzanilla is Fino aged in Sanlúcar de Barrameda, where humid sea air keeps flor thick, adding a salty, chamomile freshness. Both are best fresh.",
       "highlight": "Fino and Manzanilla: under flor"
     },
     {
-      "type": "concept",
-      "title": "Oxidative and in between",
-      "body": "Oloroso, fortified to 17%, ages with oxygen, turning amber-brown with walnut, toffee and spice, yet dry. Amontillado starts as Fino, then loses its flor and ages oxidatively, combining both styles. Palo Cortado is rare: it loses flor early, giving Amontillado's aroma with Oloroso's body. Cream Sherry is sweetened, often with Pedro Ximénez.",
-      "highlight": "Oloroso, Amontillado, Palo Cortado"
-    },
-    {
-      "type": "matchPairs",
-      "prompt": "Match each Sherry to its ageing.",
-      "pairs": [
-        {
-          "left": "Fino",
-          "right": "Under flor"
-        },
-        {
-          "left": "Manzanilla",
-          "right": "Under flor, Sanlúcar"
-        },
-        {
-          "left": "Oloroso",
-          "right": "Oxidative only"
-        },
-        {
-          "left": "Amontillado",
-          "right": "Flor, then oxidative"
-        }
+      "type": "multipleChoice",
+      "prompt": "A Sherry starts under flor, then loses it and ages with oxygen. What is it?",
+      "options": [
+        "Amontillado",
+        "Fino",
+        "Manzanilla",
+        "Cream"
       ],
-      "explanation": "The path of ageing defines the style."
+      "answer": 0,
+      "explanation": "Amontillado combines both paths."
     },
     {
-      "type": "tip",
-      "body": "An opened bottle of Fino or Manzanilla behaves like a white wine: keep it in the fridge and finish it within a week."
+      "type": "concept",
+      "title": "With oxygen",
+      "body": "Oloroso, fortified to 17%, ages with oxygen: amber-brown, with walnut, toffee and spice, yet dry. Amontillado starts as Fino, then ages with oxygen. Rare Palo Cortado has Amontillado's aroma with Oloroso's body. Cream Sherry is sweetened, often with Pedro Ximénez.",
+      "highlight": "Oloroso, Amontillado, Palo Cortado"
     },
     {
       "type": "selectMultiple",
@@ -73,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Fino and Manzanilla age under flor, pale and dry",
-        "Oloroso ages oxidatively, dark yet dry",
+        "Oloroso ages with oxygen, dark yet dry",
         "Amontillado and Palo Cortado combine both paths"
       ]
     }

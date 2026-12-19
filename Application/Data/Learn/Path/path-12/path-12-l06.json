@@ -24,7 +24,7 @@
         "Disgorgement",
         "Dosage"
       ],
-      "explanation": "Yeast first does its work, then is moved and removed, and the wine is topped up."
+      "explanation": "The yeast works first, then is moved and removed, and the wine is topped up."
     },
     {
       "type": "matchPairs",
@@ -47,7 +47,7 @@
           "right": "Carbonation"
         }
       ],
-      "explanation": "Method shapes flavour, bubble and price."
+      "explanation": "The method shapes flavour, bubble and price."
     },
     {
       "type": "multipleChoice",
@@ -79,18 +79,18 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Moscato d'Asti is fermented to dryness and then sweetened.",
+      "prompt": "Moscato d'Asti is fermented until dry and then sweetened.",
       "answer": false,
-      "explanation": "Not true. Its fermentation is stopped early, leaving natural sugar and low alcohol."
+      "explanation": "Its fermentation is stopped early, leaving the grape's own sugar and low alcohol."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Bubbles come from a second fermentation in a closed vessel",
-        "The traditional method gives toasty, fine bubbles; tank keeps fruit fresh",
+        "The traditional method gives toasty, fine bubbles; the tank keeps fruit fresh",
         "Champagne, Cava, Crémant and Franciacorta use the traditional method",
-        "Prosecco uses the tank method; Asti a single, stopped fermentation"
+        "Prosecco uses the tank; Asti and Moscatel a single, stopped fermentation"
       ]
     }
   ]

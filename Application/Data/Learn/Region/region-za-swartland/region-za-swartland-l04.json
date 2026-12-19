@@ -27,7 +27,7 @@
         },
         {
           "left": "Paardeberg",
-          "right": "Granite mountain ward"
+          "right": "Granite mountain"
         },
         {
           "left": "Columella",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Most of Swartland's best vines are heavily irrigated.",
       "answer": false,
-      "explanation": "Not true. Many are dry-farmed bush vines."
+      "explanation": "Many are unirrigated bush vines."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "The Swartland Independent Producers set their rules in ____.",
+      "prompt": "Swartland's signature white grape is ____ Blanc.",
       "options": [
-        "2010",
-        "1973",
-        "1679",
-        "1925"
+        "Chenin",
+        "Sauvignon",
+        "Pinot",
+        "Grenache"
       ],
-      "answer": "2010",
-      "explanation": "In 2010."
+      "answer": "Chenin",
+      "explanation": "Often from old bush vines."
     },
     {
       "type": "summary",

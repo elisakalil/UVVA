@@ -38,6 +38,7 @@ public final class CellarViewModel: CellarViewModelProtocol {
     private let onNoteChange: () -> Void
     /// CELLAR-R27: the app opens the new note on a saved one.
     private let onEditNote: (CellarEntry, Wine) -> Void
+    private let analytics: any Analytics
     /// The note asked to be edited: the new note opens once its sheet has gone.
     private var pendingEdit: (entry: CellarEntry, wine: Wine)?
     private let logger = Logger(subsystem: "app.uvva", category: "cellar")
@@ -47,7 +48,9 @@ public final class CellarViewModel: CellarViewModelProtocol {
          noteSavedDuration: Duration = .seconds(3), onAdd: @escaping () -> Void = {},
          onNoteChange: @escaping () -> Void = {},
          onEditNote: @escaping (CellarEntry, Wine) -> Void = { _, _ in },
+         analytics: any Analytics = NoopAnalytics(),
          makeNote: @escaping (CellarEntry, CellarViewModel) -> NoteViewModel) {
+        self.analytics = analytics
         self.onAdd = onAdd
         self.onNoteChange = onNoteChange
         self.onEditNote = onEditNote
@@ -271,6 +274,7 @@ public final class CellarViewModel: CellarViewModelProtocol {
 
     public func openFilter(_ facet: CellarFacet) {
         guard !entries.isEmpty else { return }
+        analytics.track(.cellarFilterUsed(facet.rawValue))
         openFacet = facet
     }
 

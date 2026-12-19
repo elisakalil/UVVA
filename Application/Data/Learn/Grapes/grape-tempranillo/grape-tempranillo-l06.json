@@ -14,40 +14,42 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Castile, the classic partner for Ribera del Duero is lechazo. What is it?",
+      "options": [
+        "Roast suckling lamb",
+        "Grilled octopus",
+        "Fried fish",
+        "Rice pudding"
+      ],
+      "answer": 0,
+      "explanation": "Milk-fed lamb, roasted in a wood oven."
+    },
+    {
       "type": "concept",
       "title": "Spanish table",
-      "body": "Tempranillo suits roast lamb, especially Castilian lechazo, suckling lamb, a classic with Ribera. Rioja goes with grilled lamb chops over vine cuttings, chorizo, jamón ibérico and Manchego cheese. Aged Gran Reserva suits mushrooms and game. Joven suits tapas.",
-      "highlight": "Lamb, jamón, Manchego"
+      "body": "Tempranillo suits roast lamb, chorizo, jamón and Manchego cheese. In Brazil, try it with lamb ribs, cured ham or a Canastra cheese. Aged Gran Reserva suits mushrooms and game; a young Joven suits tapas and bar snacks.",
+      "highlight": "Lamb, jamón, cured cheese"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Old Rioja can have sediment in the bottle.",
+      "answer": true,
+      "explanation": "Decant it gently, leaving the deposit behind."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 16 to 18 degrees. Joven within two years; Crianza within five; Reserva five to fifteen; Gran Reserva 15 to 30 years or more. Old Rioja can throw sediment; decant gently. Ribera's big young wines benefit from air.",
-      "highlight": "Joven young; Gran Reserva decades"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which Castilian dish is a classic with Ribera del Duero?",
-      "options": [
-        "Lechazo, roast suckling lamb",
-        "Sushi",
-        "Fish and chips",
-        "Thai green curry"
-      ],
-      "answer": 0,
-      "explanation": "Roast suckling lamb in wood ovens is Ribera's traditional match."
-    },
-    {
-      "type": "tip",
-      "body": "A Rioja Reserva with jamón ibérico is a simple, classic Spanish pairing. The ham's fat and salt soften the wine's tannin."
+      "body": "Serve at 16 to 18 °C. Drink Joven within two years and Crianza within five. Reserva ages five to fifteen years, Gran Reserva 15 to 30 or more. Big, young Ribera benefits from air in a decanter.",
+      "highlight": "Joven young, Gran Reserva for decades"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which foods suit aged Tempranillo?",
       "options": [
         "Roast lamb",
-        "Manchego cheese",
-        "Wild mushrooms",
+        "Cured cheese",
+        "Mushrooms",
         "Lemon sorbet"
       ],
       "answers": [
@@ -61,8 +63,8 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Tempranillo suits lamb, jamón and Manchego",
-        "Serve at 16 to 18 degrees",
+        "Tempranillo suits lamb, jamón and cured cheese",
+        "Serve at 16 to 18 °C",
         "Gran Reservas age 15 to 30 years or more"
       ]
     }

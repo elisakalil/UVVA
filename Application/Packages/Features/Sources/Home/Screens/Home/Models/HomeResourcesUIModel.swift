@@ -13,7 +13,6 @@ struct HomeResourcesUIModel {
     }
     var homeFooterOrigin = String(localized: "Made in Portugal", bundle: .module)
     var homeHeaderBrand = String(localized: "UVVA", bundle: .module)
-    var homeHeaderScanSymbol = "+"
     var homeHeaderScanLabel = String(localized: "Scan a label", bundle: .module)
     var dailySuggestionCardFindWineTitle = String(localized: "Find the wine", bundle: .module)
     var dailySuggestionCardSavedTitle = String(localized: "In your cellar", bundle: .module)
@@ -332,5 +331,6 @@ struct HomeResourcesUIModel {
     func compatibilityNumber(_ value: Int) -> String { "\(value)" }
     let compatibilitySign = "%"
     func friendMatch(_ name: String) -> String { String(localized: "match with \(name)", bundle: .module) }
+    /// HOME-R11a: the scan on the match card, for VoiceOver.
     func lessonTotal(_ count: Int) -> String { "/\(count)" }
 }

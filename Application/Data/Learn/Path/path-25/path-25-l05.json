@@ -8,40 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Explain label codes",
     "Describe Champagne's main areas",
-    "Explain the échelle des crus",
-    "Compare houses and growers"
+    "Explain Grand Cru villages"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The areas",
-      "body": "Champagne's main areas are the Montagne de Reims, famous for Pinot Noir; the Vallée de la Marne, for Meunier; the Côte des Blancs, for Chardonnay; and the Côte des Bar, further south, for Pinot Noir. The Côte de Sézanne also grows Chardonnay. Chalk subsoils, especially in the Côte des Blancs, give finesse.",
-      "highlight": "Montagne, Vallée, Côte des Blancs, Côte des Bar"
-    },
-    {
-      "type": "concept",
-      "title": "The échelle des crus",
-      "body": "Champagne once ranked its 319 villages on a ladder, the échelle des crus, from 80% to 100%. Seventeen villages were Grand Cru at 100%, and 42 were Premier Cru, 90 to 99%. The percentage set the grape price. The pricing system ended in 2010, but the Grand Cru and Premier Cru names remain on labels.",
-      "highlight": "17 Grand Cru villages"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How many Champagne villages hold Grand Cru status?",
+      "prompt": "Tiny letters on a Champagne label read RM. What do they tell you?",
       "options": [
-        "5",
-        "17",
-        "42",
-        "319"
+        "The wine is a rosé",
+        "A grower made it from their own grapes",
+        "It's a reserve wine",
+        "It's very sweet"
       ],
       "answer": 1,
-      "explanation": "Seventeen villages are Grand Cru; 42 are Premier Cru."
+      "explanation": "RM, récoltant-manipulant, marks a grower who makes wine from their own vines."
     },
     {
       "type": "concept",
       "title": "Houses and growers",
-      "body": "Houses, or maisons, buy grapes from many growers and blend for a consistent style; they make most Champagne. Growers who make their own wine, called récoltant-manipulant and labelled RM, are a growing movement. Labels show these codes: NM for négociant-manipulant, RM for récoltant-manipulant, CM for co-operatives.",
-      "highlight": "NM for houses; RM for growers"
+      "body": "Big houses buy grapes from many growers and blend for a consistent style; their labels say NM. Growers who make wine from their own vines say RM. Co-operatives say CM. These little codes tell you who made the wine.",
+      "highlight": "NM houses; RM growers"
     },
     {
       "type": "matchPairs",
@@ -53,7 +41,7 @@
         },
         {
           "left": "RM",
-          "right": "Grower making own wine"
+          "right": "Grower, own grapes"
         },
         {
           "left": "CM",
@@ -64,15 +52,37 @@
           "right": "Buyer's own brand"
         }
       ],
-      "explanation": "The small letters on the label tell you who made the wine."
+      "explanation": "The small letters reveal the maker."
+    },
+    {
+      "type": "concept",
+      "title": "Areas and crus",
+      "body": "The Montagne de Reims is known for Pinot Noir, the Vallée de la Marne for Meunier, and the Côte des Blancs, on chalk, for Chardonnay. Of about 320 villages, 17 are Grand Cru and 42 Premier Cru.",
+      "highlight": "17 Grand Cru villages"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are Champagne's main areas?",
+      "options": [
+        "Montagne de Reims",
+        "Côte des Blancs",
+        "Vallée de la Marne",
+        "Penedès"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Penedès is in Spain, the home of Cava."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Champagne's areas each favour a grape",
-        "The échelle des crus ranked villages; 17 are Grand Cru",
-        "NM houses blend; RM growers make wine from their own vines"
+        "Label codes reveal the maker: NM houses, RM growers",
+        "Each Champagne area favours a grape",
+        "17 villages are Grand Cru"
       ]
     }
   ]

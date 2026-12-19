@@ -8,21 +8,39 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe how Port is made",
     "Compare ruby and tawny styles",
-    "Explain the main Port categories"
+    "Describe how Port is made",
+    "Explain Vintage and LBV"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Making Port",
-      "body": "Port comes from the Douro valley in northern Portugal, from many local grapes, led by Touriga Nacional and Touriga Franca. Fermentation is fast and intense, often by foot treading in stone tanks, called lagares, or by machines. After two or three days, at about 6 to 9% alcohol, spirit is added, leaving around 90 to 110 g/l of sugar and about 19 to 22% alcohol.",
-      "highlight": "Short fermentation, then spirit"
+      "type": "multipleChoice",
+      "prompt": "Two Ports: one deep red with black fruit, the other amber with nuts and caramel. What made the difference?",
+      "options": [
+        "Different countries",
+        "How they aged: in big vats or years in small casks",
+        "One has added colour",
+        "One is a white wine"
+      ],
+      "answer": 1,
+      "explanation": "Ruby ages briefly in large vats and stays fruity; tawny spends years in small casks, where air turns it brown and nutty."
     },
     {
       "type": "concept",
-      "title": "Ruby and tawny",
-      "body": "Ruby styles age briefly in large vats, keeping dark colour and fresh black fruit. Tawny styles age for years in small casks, so oxygen turns them tawny brown, with nuts, caramel and dried fruit. Aged tawnies carry an indication of age: 10, 20, 30 or 40 years old, an average style, not an exact age.",
+      "title": "Making Port",
+      "body": "Port comes from the Douro valley in Portugal, from grapes like Touriga Nacional. After two or three days of fermentation, spirit is added: the yeast stops, leaving plenty of sugar and about 20% alcohol.",
+      "highlight": "Short fermentation, then spirit"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "In Port, the spirit is added during fermentation.",
+      "answer": true,
+      "explanation": "That stops the yeast early and keeps the grape's sugar, which is why Port is sweet."
+    },
+    {
+      "type": "concept",
+      "title": "The styles",
+      "body": "Ruby is young and fruity. Tawny ages for years in small casks, turning brown, with nuts and caramel. Vintage comes from one great year and ages in the bottle. LBV is from one year but ready to drink sooner.",
       "highlight": "Ruby: fruit. Tawny: nuts and caramel."
     },
     {
@@ -39,43 +57,21 @@
         },
         {
           "left": "Vintage",
-          "right": "Single year, ages in bottle"
+          "right": "One great year, bottle aged"
         },
         {
           "left": "LBV",
-          "right": "Single year, ready earlier"
+          "right": "One year, ready earlier"
         }
       ],
       "explanation": "How a Port ages, in vat, cask or bottle, defines its style."
     },
     {
-      "type": "concept",
-      "title": "Vintage and LBV",
-      "body": "Vintage Port comes from a single, exceptional year, declared by each house, about three times a decade. It is bottled after two years and ages for decades in bottle, throwing a heavy sediment. Late Bottled Vintage, or LBV, is from a single year but spends 4 to 6 years in wood, so it is ready to drink sooner.",
-      "highlight": "Vintage: bottle aged. LBV: wood aged longer."
-    },
-    {
-      "type": "selectMultiple",
-      "prompt": "Which statements about Port are true?",
-      "options": [
-        "It comes from Portugal's Douro valley",
-        "Spirit is added during fermentation",
-        "Tawny styles age mainly in bottle",
-        "Vintage Port needs decanting"
-      ],
-      "answers": [
-        0,
-        1,
-        3
-      ],
-      "explanation": "Tawny Ports age in small casks, not bottle. Vintage Port throws a sediment and needs decanting."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
+        "Ruby Port is fruity; tawny is nutty from years in cask",
         "Port is fortified during fermentation, leaving sweetness",
-        "Ruby styles are fruity; tawnies are nutty from cask ageing",
         "Vintage Port ages in bottle; LBV is ready earlier"
       ]
     }

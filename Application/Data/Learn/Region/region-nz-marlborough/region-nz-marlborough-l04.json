@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape, Marlborough GI and vintage, with New Zealand's 85% rules for grape, region and vintage. Some name a sub-region, like Wairau Valley, Awatere Valley or Southern Valleys. Almost all bottles use screw caps; New Zealand led the switch from cork in the early 2000s. Appellation Marlborough Wine is a producer certification for quality and origin.",
-      "highlight": "GI, sub-region, screw cap"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Marlborough Sauvignon suits green-lipped mussels, a local speciality, oysters, goat's cheese, salads, asparagus and Thai or Vietnamese food with herbs and lime. Pinot Noir suits salmon, duck and lamb. Serve Sauvignon at 7 to 9 degrees and drink within two years; Pinot at 14 to 16.",
-      "highlight": "Green-lipped mussels"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which local shellfish suits Marlborough Sauvignon Blanc?",
       "options": [
@@ -35,24 +23,48 @@
         "Crayfish in cream"
       ],
       "answer": 0,
-      "explanation": "Marlborough is a major source of green-lipped mussels."
+      "explanation": "Marlborough is a major source of these big green-shelled mussels."
     },
     {
-      "type": "tip",
-      "body": "Drink Marlborough Sauvignon young. Its explosive aromas are at their best in the first year or two."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape, Marlborough and the vintage, each at least 85%. Some name a valley, like Awatere. Almost all use screw caps: New Zealand led the switch from cork in the 2000s.",
+      "highlight": "85% rules, screw caps"
     },
     {
       "type": "trueFalse",
-      "prompt": "Most New Zealand wine is sealed with screw caps.",
+      "prompt": "Marlborough Sauvignon is best drunk young.",
       "answer": true,
-      "explanation": "Yes. New Zealand led the move away from cork."
+      "explanation": "Its aromas are at their peak in the first year or two."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Sauvignon suits mussels, oysters, goat's cheese, salads and Thai food with herbs and lime, or a ceviche. Pinot Noir suits salmon and duck. Serve Sauvignon at 7 to 9 °C.",
+      "highlight": "Mussels, goat's cheese, ceviche"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Marlborough Sauvignon Blanc?",
+      "options": [
+        "Goat's cheese",
+        "Ceviche",
+        "Green salad",
+        "Beef stew"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A beef stew needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show the GI and often a sub-region; screw caps are standard",
-        "Sauvignon suits green-lipped mussels, goat's cheese and herbs",
+        "Labels show the region and often a valley; screw caps are standard",
+        "Sauvignon suits mussels, goat's cheese and herbs",
         "Drink Sauvignon young and cold"
       ]
     }

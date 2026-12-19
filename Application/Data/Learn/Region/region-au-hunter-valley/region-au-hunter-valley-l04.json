@@ -30,8 +30,8 @@
           "right": "Main wine area"
         },
         {
-          "left": "Sweaty saddle",
-          "right": "Old Hunter Shiraz note"
+          "left": "Vat 9",
+          "right": "Tyrrell's Shiraz"
         }
       ],
       "explanation": "The Hunter's vocabulary is historic."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Hunter Sémillon's toasty notes come from oak.",
       "answer": false,
-      "explanation": "Not true. They come from bottle age."
+      "explanation": "They come from bottle age."
     },
     {
       "type": "selectMultiple",

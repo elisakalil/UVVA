@@ -14,47 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Dry wines",
-      "body": "Dry Touriga Nacional suits roast lamb, kid, game and Portuguese dishes like roast suckling pig from Bairrada or bacalhau with roasted potatoes. Its floral notes go well with herbs and its tannins with fat. Serve at 16 to 18 degrees, decanted when young.",
-      "highlight": "Lamb, kid, suckling pig"
-    },
-    {
-      "type": "concept",
-      "title": "Port",
-      "body": "Ruby and Vintage Ports suit dark chocolate, blue cheese like Stilton, and dried fruit. Serve Port slightly cool, about 16 degrees for ruby and vintage. Vintage Port needs decanting for sediment. Touriga Nacional's structure helps top Vintage Ports age 30 to 50 years.",
-      "highlight": "Stilton and chocolate"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which is a classic partner for Vintage Port?",
+      "prompt": "After a bacalhoada, dessert is Romeu e Julieta: guava paste with cheese. Which wine goes with it?",
       "options": [
-        "Stilton cheese",
-        "Oysters",
-        "Green salad",
-        "Sushi"
+        "A ruby Port",
+        "A dry Vinho Verde",
+        "A brut sparkling",
+        "A light rosé"
       ],
       "answer": 0,
-      "explanation": "Salty blue cheese balances Port's sweetness and power."
+      "explanation": "Port's sweetness and fruit meet the guava, and the cheese balances it."
     },
     {
       "type": "concept",
-      "title": "Ageing",
-      "body": "Good dry Touriga Nacional from the Douro or Dão ages 10 to 20 years, gaining earthy, savoury notes while keeping its floral lift. Simpler versions are best young and fruity. Port's age depends on style: rubies are best young; vintages last decades.",
-      "highlight": "Dry reds: 10 to 20 years"
+      "title": "Dry wines",
+      "body": "Dry Touriga Nacional suits roast lamb, kid, game, Bairrada's roast suckling pig and bacalhau with potatoes, olive oil and garlic. Its floral notes love herbs; its tannin loves fat. Serve at 16 to 18 °C, decanted when young.",
+      "highlight": "Lamb, suckling pig, bacalhau"
     },
     {
       "type": "trueFalse",
       "prompt": "Vintage Port usually needs decanting.",
       "answer": true,
-      "explanation": "Yes. It ages in bottle and throws a heavy sediment."
+      "explanation": "It ages in bottle and throws a heavy sediment."
+    },
+    {
+      "type": "concept",
+      "title": "Port and age",
+      "body": "Ruby and Vintage Ports suit dark chocolate, blue cheese and dried fruit; serve them around 16 °C. Good dry Touriga ages 10 to 20 years, gaining earthy notes while keeping its floral lift. Top Vintage Ports last 30 to 50 years.",
+      "highlight": "Blue cheese, chocolate, decades"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit a dry Touriga Nacional?",
+      "options": [
+        "Roast suckling pig",
+        "Roast kid",
+        "Bacalhau with olive oil",
+        "Lemon mousse"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A lemon mousse clashes with a firm red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Dry Touriga Nacional suits lamb, kid and roast pork",
-        "Port suits blue cheese and dark chocolate",
+        "Dry Touriga Nacional suits lamb, kid, suckling pig and bacalhau",
+        "Port suits blue cheese, chocolate and guava paste",
         "Good dry reds age 10 to 20 years; Vintage Port decades"
       ]
     }

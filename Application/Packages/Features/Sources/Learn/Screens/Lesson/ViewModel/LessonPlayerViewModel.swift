@@ -29,9 +29,7 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
     /// Drawn once per opening so selections and feedback stay in place while navigating.
     let choiceOrders: [[Int]?]
     private(set) var playerState: LessonPlayerState { didSet { refresh() } }
-    /// The first screen this lesson showed: back stops here.
-    let entry: LessonPlayerState
-    /// Opened from the list, not from another lesson: back from its first screen leaves the lessons.
+    /// Opened from the list or the Home, not from another lesson: back from its cover leaves the lessons.
     let isFirst: Bool
     private(set) var drafts: [Int: StepDraft] = [:] { didSet { refresh() } }
     /// The certificate on screen, over the Summary (LEARN-R22).
@@ -42,6 +40,8 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
     let isReview: Bool
     /// A review reached its Summary in this opening and earned the lesson's XP again.
     private var reviewXPEarned = false
+    /// The Summary already moved on by itself once: coming back to it (Back from the next lesson) stays.
+    private(set) var hasAutoContinued = false
     private var reviewXPSaved = false
 
     var progressSnapshot: LessonProgress? { progress }
@@ -61,13 +61,16 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
     private let now: () -> Date
     private let onCompleted: () async -> CertificateUIModel?
     private let onExit: (Exit) -> Void
+    private let analytics: any Analytics
 
     /// The persisted progress alone chooses the initial screen; a review always starts on the cover.
     /// `pickToast` picks an index in 0..<count.
     init(course: Course, lesson: Lesson, progress: LessonProgress?, isFirst: Bool = true,
          saveProgressUseCase: any SaveLessonProgressUseCaseProtocol,
          now: @escaping () -> Date = Date.init, pickToast: (Int) -> Int = { Int.random(in: 0..<$0) },
-         onCompleted: @escaping () async -> CertificateUIModel?, onExit: @escaping (Exit) -> Void) {
+         onCompleted: @escaping () async -> CertificateUIModel?, onExit: @escaping (Exit) -> Void,
+         analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         self.course = course
         self.lesson = lesson
         self.choiceOrders = lesson.steps.map { step in
@@ -92,7 +95,9 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
             .cover
         }
         playerState = first
-        entry = first
+        if !isReview {
+            analytics.track(.lessonStarted(lesson.id, isResume: (progress?.currentStep ?? 0) > 0))
+        }
         if !isReview, let answers = progress?.answers { restore(answers) }
         presentationReady = true
         refresh()
@@ -122,15 +127,14 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
         updateProgress()
     }
 
-    /// The back chevron: always the screen before. From the first screen this lesson showed it returns to the lesson
-    /// it was opened from, or leaves when there is none. Departure saves the displayed screen (LEARN-R14).
+    /// The back chevron: always the step before, even in a lesson that resumed halfway, and the cover before the first
+    /// step. Only the cover, which shows no chevron, leaves: to the lesson it was opened from, or out of the lessons.
+    /// Pulling the sheet down is the way out. Departure saves the displayed screen (LEARN-R14).
     public func back() {
-        guard playerState != entry else {
+        switch playerState {
+        case .cover:
             if isFirst { close() } else { onExit(.back) }
             return
-        }
-        switch playerState {
-        case .cover: close()
         case .step(0): playerState = .cover
         case let .step(index): playerState = .step(index - 1)
         }
@@ -177,25 +181,51 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
                 draft.selection = [option]
             }
         }
-        if changed { emit(.select) }
+        guard changed else { return }
+        // A single answer is checked on the tap, like a game; selectMultiple waits for "Check".
+        if isMultiple { emit(.select) } else { check() }
     }
 
     public func tapWord(_ word: String) {
-        if edit({ $0.word = word }) { emit(.select) }
+        if edit({ $0.word = word }) { check() }
     }
 
-    /// ordering: tap one row, then the row to swap it with; tapping the same row again lets it go.
-    public func tapRow(_ position: Int) {
-        let swaps = stepIndex.flatMap { drafts[$0]?.pickedRow }.map { $0 != position } ?? false
-        let changed = edit { draft in
-            guard let picked = draft.pickedRow else {
-                draft.pickedRow = position
-                return
-            }
-            if picked != position { draft.order.swapAt(picked, position) }
-            draft.pickedRow = nil
+    /// multipleChoice, trueFalse and fillBlank: one tap is the whole answer, so it is checked at once, with no "Check".
+    /// ordering: the tap that places the last item is.
+    static func answersOnTap(_ step: LessonStep) -> Bool {
+        switch step {
+        case .multipleChoice, .trueFalse, .fillBlank, .ordering: true
+        default: false
         }
-        if changed { emit(swaps ? .swap : .select) }
+    }
+
+    /// Locks the answer on screen and shows whether it is right.
+    private func check() {
+        guard let index = stepIndex, let step else { return }
+        let draft = draft(index)
+        guard step.isQuestion, !draft.isChecked, LessonGrader.canCheck(step, draft) else { return }
+        var checked = draft
+        checked.isChecked = true
+        drafts[index] = checked
+        updateProgress()
+        let isRight = LessonGrader.answer(step, checked).map { LessonGrader.isCorrect(step, $0) } ?? false
+        emit(isRight ? .correct : .wrong)
+    }
+
+    /// ordering, like building a sentence: a tile in the bank goes to the next empty place of the answer; a placed tile
+    /// goes back to the bank and the ones after it move up. Placing the last tile checks the answer.
+    public func tapOrderItem(_ item: Int) {
+        guard case let .ordering(_, items, _) = step, items.indices.contains(item) else { return }
+        let wasPlaced = stepIndex.map { draft($0).placed.contains(item) } ?? false
+        let changed = edit { draft in
+            if let position = draft.placed.firstIndex(of: item) {
+                draft.placed.remove(at: position)
+            } else {
+                draft.placed.append(item)
+            }
+        }
+        guard changed, let index = stepIndex else { return }
+        if draft(index).placed.count == items.count { check() } else { emit(wasPlaced ? .swap : .select) }
     }
 
     /// matchPairs: a linked term comes undone; another picks it, or lets it go.
@@ -243,18 +273,18 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
         case .summary:
             finish()
         case _ where step.isQuestion && !draft.isChecked:
-            guard LessonGrader.canCheck(step, draft) else { return }
-            var checked = draft
-            checked.isChecked = true
-            checked.pickedRow = nil
-            drafts[index] = checked
-            updateProgress()
-            let isRight = LessonGrader.answer(step, checked).map { LessonGrader.isCorrect(step, $0) } ?? false
-            emit(isRight ? .correct : .wrong)
+            check()
         default:
             // Concept, tip, or a question already checked: wrong answers move on too (LEARN-R17).
             advance(from: index)
         }
+    }
+
+    /// After the Summary's celebration: the same as "Next lesson" or "Finish module", but only once per opening.
+    public func autoContinue() {
+        guard isSummary, !hasAutoContinued, certificate == nil else { return }
+        hasAutoContinued = true
+        primary()
     }
 
     private func advance(from index: Int) {
@@ -279,6 +309,7 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
         }
         guard progress?.completedAt == nil else { return }
         updateProgress(markingCompleted: true)
+        analytics.track(.lessonCompleted(lesson.id, xp: progress?.xp ?? 0))
         onExit(.checkpoint)
     }
 
@@ -372,13 +403,15 @@ public final class LessonPlayerViewModel: LessonPlayerViewModelProtocol {
     }
 
     private func restore(_ answers: [Int: LessonAnswer]) {
-        for (index, answer) in answers where lesson.steps.indices.contains(index) {
+        // A lesson rewritten since (another step at that place) drops the old answer, so that step is asked again.
+        for (index, answer) in answers where lesson.steps.indices.contains(index)
+            && LessonGrader.fits(lesson.steps[index], answer) {
             var draft = draft(index)
             switch answer {
             case let .options(selection): draft.selection = selection
             case let .trueFalse(value): draft.selection = [value ? 0 : 1]
             case let .word(word): draft.word = LessonGrader.displayedWord(word, on: lesson.steps[index])
-            case let .order(order): draft.order = order
+            case let .order(order): draft.placed = order
             case let .pairs(misses):
                 if case let .matchPairs(_, pairs, _) = lesson.steps[index] { draft.links = Set(pairs.indices) }
                 draft.misses = misses

@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Cabernet Sauvignon",
-      "body": "Margaret River Cabernet Sauvignon, often blended with Merlot, is elegant and structured, with blackcurrant, cedar, herbs and fine tannins. It's frequently compared with Bordeaux. Producers like Cullen, Moss Wood, Vasse Felix and Cape Mentelle are famous. Cabernet is the region's most important red.",
-      "highlight": "Elegant, Bordeaux-like Cabernet"
+      "type": "multipleChoice",
+      "prompt": "Margaret River Cabernet is often compared with which region?",
+      "options": [
+        "Bordeaux",
+        "Barossa",
+        "Rioja",
+        "Napa"
+      ],
+      "answer": 0,
+      "explanation": "Elegant and structured, with cedar and fine tannins."
     },
     {
       "type": "concept",
-      "title": "Chardonnay and SBS",
-      "body": "Margaret River Chardonnay is among Australia's best: rich yet fresh, with stone fruit, citrus, nuts and oak. Leeuwin Estate's Art Series Chardonnay is iconic. Sémillon and Sauvignon Blanc blends, called SBS or SSB, are a local speciality: crisp, herbal, citrus and fresh, inspired by Bordeaux whites.",
-      "highlight": "Chardonnay and SBS blends"
+      "title": "Cabernet Sauvignon",
+      "body": "Margaret River Cabernet, often blended with Merlot, is elegant, with blackcurrant, cedar, herbs and fine tannins. Cullen, Moss Wood and Vasse Felix are famous names.",
+      "highlight": "Elegant Cabernet"
     },
     {
       "type": "matchPairs",
@@ -31,7 +37,7 @@
       "pairs": [
         {
           "left": "Cabernet Sauvignon",
-          "right": "Elegant, cedar, Bordeaux-like"
+          "right": "Elegant, cedar"
         },
         {
           "left": "Chardonnay",
@@ -46,23 +52,19 @@
           "right": "Iconic Chardonnay"
         }
       ],
-      "explanation": "Margaret River's wines draw on Bordeaux and Burgundy."
+      "explanation": "Margaret River draws on Bordeaux and Burgundy."
     },
     {
-      "type": "tip",
-      "body": "Margaret River Sémillon Sauvignon Blanc is a refreshing, affordable everyday white, great with seafood."
+      "type": "concept",
+      "title": "Chardonnay and SBS",
+      "body": "Its Chardonnay is among Australia's best: rich yet fresh, with stone fruit and citrus. Blends of Sémillon and Sauvignon Blanc, called SBS, are a crisp, herbal local speciality.",
+      "highlight": "Chardonnay and SBS"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which white blend is a Margaret River speciality?",
-      "options": [
-        "Sémillon and Sauvignon Blanc",
-        "Riesling and Gewürztraminer",
-        "Chardonnay and Pinot Grigio",
-        "Viognier and Marsanne"
-      ],
-      "answer": 0,
-      "explanation": "SBS, inspired by Bordeaux whites."
+      "type": "trueFalse",
+      "prompt": "SBS is a white blend of Sémillon and Sauvignon Blanc.",
+      "answer": true,
+      "explanation": "Inspired by white Bordeaux."
     },
     {
       "type": "summary",

@@ -10,24 +10,30 @@
   "objectives": [
     "Explain Vendanges Tardives",
     "Explain Sélection de Grains Nobles",
-    "Explain sweetness on dry wines"
+    "Find sweetness on regular wines"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Vendanges Tardives",
-      "body": "Vendanges Tardives, VT, means late harvest. Grapes from the four noble varieties are left on the vine into late autumn, concentrating sugar. Minimum sugar levels are high and set by grape. VT wines can be dry, off-dry or sweet; they're rich, intense and long-lived.",
-      "highlight": "VT: late harvest, noble grapes"
+      "type": "multipleChoice",
+      "prompt": "A producer leaves Gewürztraminer on the vine until late November. What will the wine be like?",
+      "options": [
+        "Richer and often sweeter",
+        "Lighter and sharper",
+        "Red",
+        "Sparkling"
+      ],
+      "answer": 0,
+      "explanation": "Late picking concentrates sugar. That's Vendanges Tardives, late harvest."
     },
     {
       "type": "concept",
-      "title": "Sélection de Grains Nobles",
-      "body": "Sélection de Grains Nobles, SGN, is made from berries affected by noble rot, Botrytis cinerea, picked one by one. Minimum sugar is even higher. SGN wines are lusciously sweet, with honey, dried apricot and candied citrus, balanced by acidity. They're made only in good years and can age for decades.",
-      "highlight": "SGN: noble rot berries"
+      "title": "VT and SGN",
+      "body": "Vendanges Tardives, VT, uses noble grapes picked late, rich and often sweet. Sélection de Grains Nobles, SGN, uses berries touched by noble rot, picked one by one: lusciously sweet, with honey and apricot.",
+      "highlight": "VT: late harvest. SGN: noble rot."
     },
     {
       "type": "ordering",
-      "prompt": "Order these Alsace styles from least to most concentrated.",
+      "prompt": "Order these styles from least to most concentrated.",
       "items": [
         "Dry Alsace",
         "Off-dry Alsace",
@@ -38,29 +44,23 @@
     },
     {
       "type": "concept",
-      "title": "Sweetness on dry wines",
-      "body": "Even regular Alsace wines can range from dry to off-dry, which confuses buyers. Many producers print a sweetness scale on the back label, and since 2021 rules encourage clearer terms like sec, demi-sec, moelleux and doux. Gewürztraminer and Pinot Gris are more often off-dry than Riesling.",
+      "title": "Check the back label",
+      "body": "Even regular Alsace wines range from dry to off-dry, which confuses buyers. Many producers print a sweetness scale on the back. Gewürztraminer and Pinot Gris are more often off-dry than Riesling.",
       "highlight": "Check the back label"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is SGN made from?",
-      "options": [
-        "Noble rot berries picked individually",
-        "Frozen grapes",
-        "Dried grapes",
-        "Sparkling base wine"
-      ],
-      "answer": 0,
-      "explanation": "Sélection de Grains Nobles uses botrytised berries."
+      "type": "trueFalse",
+      "prompt": "Every regular Alsace wine is bone dry.",
+      "answer": false,
+      "explanation": "Many are off-dry. Look for a sweetness scale on the back label."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "VT is late harvest, from dry to sweet",
+        "VT is late harvest, rich and often sweet",
         "SGN uses noble rot berries and is lusciously sweet",
-        "Check sweetness scales on regular Alsace wines"
+        "Check the sweetness scale on regular wines"
       ]
     }
   ]

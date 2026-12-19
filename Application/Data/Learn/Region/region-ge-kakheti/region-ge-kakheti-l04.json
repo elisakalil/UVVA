@@ -10,52 +10,62 @@
   "objectives": [
     "Explain what amber wine is",
     "Describe its taste",
-    "Compare Kakhetian and European styles"
+    "Compare traditional and modern styles"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Amber, not orange",
-      "body": "In Georgia, white wine made with long skin contact is called amber wine, karvisperi. In Kakheti, the tradition is full skin contact, with all the chacha, for about six months in qvevri. The result is deep amber, tannic and textured. Western Georgia, in Imereti, uses less chacha and shorter contact for lighter wines.",
-      "highlight": "Kakheti: full skins, six months"
-    },
-    {
-      "type": "concept",
-      "title": "Taste",
-      "body": "Amber Rkatsiteli tastes of dried apricot, quince, walnuts, honey, black tea and spice, with firm tannin and fresh acidity. It's dry. It's closer to a red wine in structure, so it's served at 12 to 16 degrees and pairs with food. The same grape can also make a fresh, European-style white, with no skin contact.",
-      "highlight": "Dried apricot, walnut, tea"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is amber wine?",
+      "prompt": "A white grape, Rkatsiteli, gives a deep golden, tannic wine. How?",
       "options": [
-        "White wine made with long skin contact",
-        "Rosé",
-        "Red wine aged in oak",
-        "Sweet wine from dried grapes"
+        "It ferments for months with its skins, like a red",
+        "It's mixed with red wine",
+        "It's aged in new oak",
+        "It's made from dried grapes"
       ],
       "answer": 0,
-      "explanation": "In Georgia, karvisperi."
+      "explanation": "This is amber wine, karvisperi in Georgian."
     },
     {
       "type": "concept",
-      "title": "Two styles",
-      "body": "Today Georgia makes both traditional qvevri wines and European-style wines in steel and oak. Both use native grapes. Amber wines are a small but growing share, and exports have surged. They've inspired the orange wine category worldwide, though Georgians prefer the term amber.",
-      "highlight": "Qvevri and European styles"
+      "title": "Amber, not orange",
+      "body": "In Kakheti, amber wine keeps all the skins for about six months in qvevri. It's deep amber, tannic and textured, and inspired the orange wine trend worldwide. Georgians prefer the word amber.",
+      "highlight": "Full skins, six months"
     },
     {
       "type": "trueFalse",
       "prompt": "Georgian amber wines are usually sweet.",
       "answer": false,
-      "explanation": "Not true. They're dry, with tannin and acidity."
+      "explanation": "They're dry, with tannin and acidity."
+    },
+    {
+      "type": "concept",
+      "title": "Taste and two styles",
+      "body": "Amber Rkatsiteli tastes of dried apricot, quince, walnut, honey and black tea. Serve it at 12 to 16 °C, like a light red. Georgia also makes fresh, modern whites in steel tanks.",
+      "highlight": "Dried apricot, walnut, tea"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which aromas suit amber Rkatsiteli?",
+      "options": [
+        "Dried apricot",
+        "Walnut",
+        "Black tea",
+        "Fresh strawberry"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Strawberry belongs to light reds and rosés."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Amber wine is white wine with long skin contact",
-        "Kakhetian amber wine uses full skins for about six months",
-        "It's dry, tannic, with dried apricot and walnut"
+        "Amber wine is white wine made with long skin contact",
+        "In Kakheti, it stays on all its skins for about six months",
+        "It's dry and tannic, with dried apricot and walnut"
       ]
     }
   ]

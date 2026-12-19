@@ -50,16 +50,16 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Rías Baixas is about 96% Albariño.",
+      "prompt": "Rías Baixas is almost entirely Albariño.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "About 96% of its vineyards."
     },
     {
       "type": "selectMultiple",
       "prompt": "Which describe Albariño?",
       "options": [
         "Peach",
-        "Saline edge",
+        "Salty edge",
         "High acidity",
         "Heavy tannin"
       ],
@@ -68,7 +68,7 @@
         1,
         2
       ],
-      "explanation": "White Albariño has little tannin."
+      "explanation": "A white like Albariño has almost no tannin."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "Encruzado"
       ],
       "answer": "Alvarinho",
-      "explanation": "Alvarinho, the star of Monção e Melgaço."
+      "explanation": "Alvarinho is the star of Monção e Melgaço."
     },
     {
       "type": "summary",

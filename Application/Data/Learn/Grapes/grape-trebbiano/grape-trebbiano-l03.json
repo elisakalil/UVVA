@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The base wine",
-      "body": "Cognac's base wine is made from Ugni Blanc picked early, at about 8 to 9% alcohol, with very high acidity. It's thin and sour to drink, but ideal for distillation: high acidity keeps it stable without added sulphur, which producers avoid because it would taint the spirit, and neutrality lets distillation and oak shape the spirit.",
-      "highlight": "Low alcohol, high acidity"
+      "type": "multipleChoice",
+      "prompt": "Cognac's base wine is picked at only 8 to 9% alcohol and tastes thin and sour. Why is that good?",
+      "options": [
+        "It's ideal for distilling",
+        "It sells as table wine",
+        "It makes the spirit sweet",
+        "It adds red colour"
+      ],
+      "answer": 0,
+      "explanation": "Acidity keeps it stable; neutrality lets distilling and oak shape the spirit."
     },
     {
       "type": "concept",
-      "title": "Double distillation",
-      "body": "Cognac is distilled twice in copper pot stills, called alembic charentais. The first distillation gives brouillis, about 28 to 32%. The second gives the heart, la bonne chauffe, around 70%. It then ages in French oak, from Limousin or Tronçais, for years. Distillation must be finished by 31 March after harvest.",
-      "highlight": "Twice in copper pot stills"
+      "title": "The base wine",
+      "body": "Cognac's base wine is Ugni Blanc picked early, at about 8 to 9% alcohol, with very high acidity. Thin to drink, it's ideal for distilling: acidity keeps it stable without added sulphur, which would spoil the spirit, and neutrality lets oak shape it.",
+      "highlight": "Low alcohol, high acidity"
     },
     {
       "type": "ordering",
@@ -38,21 +44,32 @@
     },
     {
       "type": "concept",
-      "title": "Age categories",
-      "body": "Cognac is labelled by minimum age: VS, at least 2 years in oak; VSOP, at least 4 years; XO, at least 10 years since 2018. Cognac's crus, like Grande Champagne and Petite Champagne, on chalk, give the finest spirits. Armagnac, in Gascony, uses Ugni Blanc too, often with single, column distillation.",
+      "title": "Twice, then oak",
+      "body": "Cognac is distilled twice in copper pot stills, the alembic charentais, reaching about 70%. It then ages in French oak. Labels show minimum age: VS at least two years, VSOP four, XO ten. Grande Champagne, on chalk, gives the finest.",
       "highlight": "VS, VSOP, XO"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is the minimum oak age for XO Cognac since 2018?",
-      "options": [
-        "10 years",
-        "2 years",
-        "4 years",
-        "1 year"
+      "type": "matchPairs",
+      "prompt": "Match each Cognac term to its meaning.",
+      "pairs": [
+        {
+          "left": "VS",
+          "right": "At least two years"
+        },
+        {
+          "left": "VSOP",
+          "right": "At least four years"
+        },
+        {
+          "left": "XO",
+          "right": "At least ten years"
+        },
+        {
+          "left": "Grande Champagne",
+          "right": "Finest cru, on chalk"
+        }
       ],
-      "answer": 0,
-      "explanation": "XO was raised from 6 to 10 years in 2018."
+      "explanation": "Labels tell you the minimum age."
     },
     {
       "type": "summary",

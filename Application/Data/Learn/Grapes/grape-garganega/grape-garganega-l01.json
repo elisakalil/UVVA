@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "On an Italian restaurant's list you spot a Soave. Which grape is mainly in it?",
+      "options": [
+        "Garganega",
+        "Pinot Grigio",
+        "Chardonnay",
+        "Vermentino"
+      ],
+      "answer": 0,
+      "explanation": "Soave must be at least 70% Garganega."
+    },
+    {
       "type": "concept",
       "title": "Delicate and savoury",
-      "body": "Garganega gives light to medium-bodied whites with lemon, pear, white peach, almond, white flowers and a saline, mineral edge. Acidity is medium to high. It's the main grape of Soave, in the Veneto. With age, it gains honey and nutty notes.",
+      "body": "Garganega gives light to medium-bodied whites with lemon, pear, white peach, almond, white flowers and a salty, mineral edge, ending on a bitter almond note. Acidity is medium to high. With age it gains honey and nutty notes.",
       "highlight": "Lemon, almond, minerality"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Garganega and Sicily's Grecanico are the same grape.",
+      "answer": true,
+      "explanation": "DNA confirmed it."
     },
     {
       "type": "concept",
       "title": "An old Veneto grape",
-      "body": "Garganega is one of Italy's oldest white grapes, recorded around Verona since the 13th century. DNA shows it's identical to Sicily's Grecanico and related to many central Italian grapes, like Trebbiano Toscano. It's vigorous and late-ripening; yields must be controlled for quality.",
-      "highlight": "Same as Sicily's Grecanico"
+      "body": "Garganega is one of Italy's oldest white grapes, recorded around Verona for centuries. DNA shows it's identical to Sicily's Grecanico and related to Trebbiano Toscano. It's vigorous and ripens late, so yields must be kept low for quality.",
+      "highlight": "Same as Grecanico"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is Garganega called in Sicily?",
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Garganega?",
       "options": [
-        "Grecanico",
-        "Grillo",
-        "Catarratto",
-        "Zibibbo"
+        "Lemon and almond",
+        "Salty edge",
+        "Bitter almond finish",
+        "Lychee and rose"
       ],
-      "answer": 0,
-      "explanation": "DNA shows Garganega and Grecanico are the same grape."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon colour, lemon and almond, a light floral note, and a crisp, slightly saline palate with a bitter almond finish. Better Soave has more body and texture. Compared with Pinot Grigio, Garganega has more almond and minerality.",
-      "highlight": "Almond finish, saline edge"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Garganega is the main grape of Soave.",
-      "answer": true,
-      "explanation": "Yes. Soave must be at least 70% Garganega."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lychee and rose suggest Gewürztraminer."
     },
     {
       "type": "summary",

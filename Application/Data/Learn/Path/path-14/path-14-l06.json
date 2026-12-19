@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each wine to its region.",
+      "prompt": "Match each wine to its place.",
       "pairs": [
         {
           "left": "Sherry",
@@ -79,7 +79,7 @@
       "type": "trueFalse",
       "prompt": "Tawny Port gets its colour and nutty flavour from years in small casks.",
       "answer": true,
-      "explanation": "Yes. Oxygen through the wood slowly turns the wine brown and adds nuts and caramel."
+      "explanation": "Oxygen through the wood slowly turns the wine brown and adds nuts and caramel."
     },
     {
       "type": "summary",

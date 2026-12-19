@@ -14,46 +14,58 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Wiener Schnitzel, Austria's breaded veal. Which Wachau wine?",
+      "options": [
+        "A Grüner Veltliner",
+        "A sweet Eiswein",
+        "A heavy red",
+        "A fortified wine"
+      ],
+      "answer": 0,
+      "explanation": "Its pepper and freshness cut through the fried crust."
+    },
+    {
       "type": "concept",
       "title": "Reading the label",
-      "body": "A Wachau label shows producer, grape, the Vinea Wachau category, like Federspiel, and since 2020 the DAC level: Wachau DAC, village name, or Ried plus vineyard name. Famous producers include F.X. Pichler, Prager, Hirtzberger, Knoll and the Domäne Wachau co-operative.",
+      "body": "A Wachau label shows the producer, grape, category, like Federspiel, and the origin: Wachau, a village, or Ried plus vineyard. F.X. Pichler, Prager and Knoll are famous names.",
       "highlight": "Category plus Ried"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Wachau apricots, called Marillen, are a famous local speciality.",
+      "answer": true,
+      "explanation": "Apricot dumplings are a classic dessert."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Steinfeder and Federspiel suit light dishes: salads, river fish, asparagus, Wiener Schnitzel. Smaragd suits richer food: roast pork, chicken in cream, Asian dishes with spice and fish with butter sauce. Wachau apricots, Marillen, are famous; apricot dumplings suit off-dry wines. Serve at 9 to 12 degrees, Smaragd a little warmer.",
-      "highlight": "Schnitzel with Federspiel, pork with Smaragd"
+      "body": "Steinfeder and Federspiel suit salads, river fish and schnitzel, or a Brazilian bife à milanesa. Smaragd suits roast pork, chicken in cream and spicy Asian food. Serve at 9 to 12 °C.",
+      "highlight": "Schnitzel with Federspiel"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which Wachau fruit is famous?",
+      "type": "selectMultiple",
+      "prompt": "Which suit a Smaragd?",
       "options": [
-        "Apricots, Marillen",
-        "Mangoes",
-        "Lemons",
-        "Bananas"
+        "Roast pork",
+        "Chicken in cream",
+        "Spicy Asian food",
+        "Chocolate cake"
       ],
-      "answer": 0,
-      "explanation": "Wachau apricots are a protected local speciality."
-    },
-    {
-      "type": "tip",
-      "body": "A Smaragd Grüner Veltliner with Wiener Schnitzel is a classic Austrian match. The wine's pepper and body handle the fried crust."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "All Wachau Steinfeder, Federspiel and Smaragd wines are dry.",
-      "answer": true,
-      "explanation": "Yes. The categories are for dry wines."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chocolate needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show category, DAC and Ried",
+        "Labels show category, origin and Ried",
         "Federspiel suits schnitzel; Smaragd suits richer dishes",
-        "Serve at 9 to 12 degrees"
+        "Serve at 9 to 12 °C"
       ]
     }
   ]

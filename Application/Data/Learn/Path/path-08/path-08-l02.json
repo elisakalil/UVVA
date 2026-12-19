@@ -10,20 +10,26 @@
   "objectives": [
     "Describe the steps of white winemaking",
     "Explain how winemakers protect freshness",
-    "Explain skin contact and its effect"
+    "Explain what an orange wine is"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The steps",
-      "body": "White grapes are crushed and pressed, usually soon after picking. The juice settles to drop solids, then ferments cool, often in stainless steel. The new wine may rest on its lees, then is clarified, stabilised and bottled. Many aromatic whites are bottled within months to keep them fresh.",
-      "highlight": "Press, settle, ferment cool, clarify, bottle"
+      "type": "multipleChoice",
+      "prompt": "Cut an apple and leave it on the counter: it turns brown. What does grape juice do in the air?",
+      "options": [
+        "Stays exactly the same",
+        "Browns too and loses its fruit",
+        "Turns sweeter",
+        "Becomes sparkling"
+      ],
+      "answer": 1,
+      "explanation": "Juice oxidises like a cut apple, so winemakers keep it cold and protect it with inert gas and sulphur."
     },
     {
       "type": "concept",
-      "title": "Protecting freshness",
-      "body": "Juice browns quickly in air, like a cut apple, and loses fruit. Winemakers use cold, inert gases like carbon dioxide and sulphur dioxide to protect it. Some leave skins and juice together for a few hours before pressing, called skin contact, to draw out aroma, but too long adds bitterness and colour.",
-      "highlight": "Cold, inert gas and sulphur protect the juice"
+      "title": "Press first, ferment cool",
+      "body": "For whites, the grapes are pressed soon after picking, and the juice is kept cold and away from air so it doesn't brown. It settles, ferments cool, often in steel, then is clarified and bottled.",
+      "highlight": "Press first, ferment cool"
     },
     {
       "type": "ordering",
@@ -35,27 +41,27 @@
         "Clarification",
         "Bottling"
       ],
-      "explanation": "White wines are pressed before fermentation, unlike reds."
+      "explanation": "White grapes are pressed before fermentation, unlike reds."
     },
     {
       "type": "concept",
       "title": "Orange wines",
-      "body": "Ferment white grapes on their skins, like a red, for days or months, and you get an orange or amber wine. It has tannin, deeper colour and flavours of dried fruit, tea and nuts. The method is ancient in Georgia and returned in Friuli and elsewhere from the 1990s.",
-      "highlight": "White grapes, red method, orange wine"
+      "body": "Ferment white grapes on their skins, like a red, for days or months, and you get an orange wine: amber colour, some tannin, notes of dried fruit, tea and nuts. The method is ancient in Georgia.",
+      "highlight": "White grapes, red method"
     },
     {
       "type": "trueFalse",
-      "prompt": "In white winemaking, the grapes are usually pressed before fermentation.",
-      "answer": true,
-      "explanation": "Yes. For whites, the juice is separated from the skins first. Reds are pressed after fermentation, because skin contact is needed for colour and tannin."
+      "prompt": "An orange wine is made from oranges.",
+      "answer": false,
+      "explanation": "It is made from white grapes fermented with their skins, which give the amber colour and some tannin."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "White grapes are pressed first, then the juice ferments cool",
-        "Cold, inert gas and sulphur keep the juice fresh",
-        "Long skin contact turns white grapes into orange wine"
+        "Cold and protection from air keep the juice fresh",
+        "White grapes fermented on their skins make orange wine"
       ]
     }
   ]

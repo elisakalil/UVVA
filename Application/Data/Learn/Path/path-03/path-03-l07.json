@@ -9,7 +9,7 @@
   "isReview": true,
   "objectives": [
     "Recognise the eight principal grapes by their flavours",
-    "Explain how varieties are propagated and labelled",
+    "Explain how varieties are copied and labelled",
     "Predict a wine's style from grape and climate"
   ],
   "steps": [
@@ -19,7 +19,7 @@
       "pairs": [
         {
           "left": "Sauvignon Blanc",
-          "right": "Cut grass, gooseberry"
+          "right": "Cut grass, passion fruit"
         },
         {
           "left": "Cabernet Sauvignon",
@@ -42,25 +42,25 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why are vineyards planted with cuttings rather than seeds?",
+      "prompt": "A friend wants to plant their own Merlot. Why should they use a cutting, not a seed?",
       "options": [
         "Seeds are too expensive",
-        "Vines don't breed true from seed",
+        "A seed grows into a different grape",
         "Seeds grow too slowly",
         "The law forbids seeds"
       ],
       "answer": 1,
-      "explanation": "A seedling would be a new variety. Cuttings keep every vine identical to the parent."
+      "explanation": "A seedling is a new variety. A cutting keeps the vine identical to its parent."
     },
     {
       "type": "trueFalse",
       "prompt": "Pinot Grigio and Pinot Gris are the same grape.",
       "answer": true,
-      "explanation": "Yes. The Italian name usually signals a light, crisp style; the French name a richer, rounder one."
+      "explanation": "The Italian name usually means a light, crisp style; the French name a richer, rounder one."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which grapes are normally deeply coloured and tannic?",
+      "prompt": "You want a dark, firm red. Which grapes fit?",
       "options": [
         "Cabernet Sauvignon",
         "Syrah",
@@ -71,11 +71,11 @@
         0,
         1
       ],
-      "explanation": "Cabernet and Syrah have thick skins. Pinot Noir is pale and low in tannin, and Riesling is white."
+      "explanation": "Cabernet and Syrah have thick skins. Pinot Noir is pale and soft, and Riesling is white."
     },
     {
       "type": "fillBlank",
-      "prompt": "Merlot ripens ____ than Cabernet Sauvignon, which helps in cooler years.",
+      "prompt": "Merlot ripens ____ than Cabernet Sauvignon, which helps in cool years.",
       "options": [
         "earlier",
         "later",
@@ -89,9 +89,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Eight grapes cover most wine: Chardonnay, Sauvignon Blanc, Riesling, Pinot Grigio, Cabernet, Merlot, Pinot Noir, Syrah",
+        "Eight grapes cover most wine: Chardonnay, Sauvignon Blanc, Riesling, Pinot Grigio, Cabernet, Merlot, Pinot Noir and Syrah",
         "Varieties are copied by cuttings and named on varietal labels",
-        "Grape gives the character; climate gives the ripeness"
+        "The grape gives the character; the climate gives the ripeness"
       ]
     }
   ]

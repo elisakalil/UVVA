@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Piedmont",
-      "body": "Nebbiolo's heart is the Langhe and Roero, around Alba, in Piedmont. Barolo and Barbaresco are its great wines. Roero, across the Tanaro river, makes lighter, more perfumed Nebbiolo on sandy soils. Langhe Nebbiolo and Nebbiolo d'Alba are more affordable regional wines.",
-      "highlight": "Langhe and Roero"
+      "type": "multipleChoice",
+      "prompt": "In Valtellina, on steep Alpine terraces, Nebbiolo goes by another name. Which?",
+      "options": [
+        "Chiavennasca",
+        "Spanna",
+        "Brunello",
+        "Prugnolo"
+      ],
+      "answer": 0,
+      "explanation": "In northern Piedmont, it's Spanna."
     },
     {
       "type": "concept",
-      "title": "Northern Piedmont and Lombardy",
-      "body": "In northern Piedmont, Nebbiolo is called Spanna and grows in Gattinara, Ghemme, Boca and Lessona, on volcanic and acidic soils, giving fresher, more mineral wines. In Lombardy's Valtellina, it's called Chiavennasca and grows on steep Alpine terraces. Valle d'Aosta's Donnas also uses it.",
+      "title": "Piedmont",
+      "body": "Nebbiolo's heart is the Langhe and Roero, around Alba, in Piedmont. Barolo and Barbaresco are its great wines. Roero, across the Tanaro river, makes lighter, more perfumed Nebbiolo on sand. Langhe Nebbiolo and Nebbiolo d'Alba are more affordable.",
+      "highlight": "Langhe and Roero"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Nebbiolo has succeeded widely outside Italy.",
+      "answer": false,
+      "explanation": "It's very site-specific; few places outside Piedmont match it."
+    },
+    {
+      "type": "concept",
+      "title": "The north and abroad",
+      "body": "In northern Piedmont, as Spanna, it grows in Gattinara and Ghemme, giving fresher, more mineral wines. In Lombardy's Valtellina it's Chiavennasca. It needs warm, south-facing slopes and calcareous marl, a clay and lime soil; plantings abroad rarely match Piedmont.",
       "highlight": "Spanna and Chiavennasca"
     },
     {
@@ -47,24 +65,6 @@
         }
       ],
       "explanation": "Nebbiolo has several homes in northern Italy."
-    },
-    {
-      "type": "concept",
-      "title": "Hard to transplant",
-      "body": "Nebbiolo is very site-specific: it needs warm, sunny slopes, often south-facing, and calcareous marl to show its best. Plantings in California, Australia and Argentina exist, but few match Piedmont. It's one of the least travelled great grapes.",
-      "highlight": "Rarely successful abroad"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is Nebbiolo called in Valtellina?",
-      "options": [
-        "Chiavennasca",
-        "Spanna",
-        "Brunello",
-        "Prugnolo"
-      ],
-      "answer": 0,
-      "explanation": "Chiavennasca grows on Valtellina's steep Alpine terraces."
     },
     {
       "type": "summary",

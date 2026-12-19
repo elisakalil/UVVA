@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In 1965, a scientist said a remote corner of Western Australia had a climate like Bordeaux. What happened next?",
+      "options": [
+        "Doctors planted vineyards, and it became a top region",
+        "Nothing at all",
+        "It became a ski resort",
+        "Bordeaux bought it"
+      ],
+      "answer": 0,
+      "explanation": "Vasse Felix, founded in 1967, was the first; Margaret River is now among Australia's best."
+    },
+    {
       "type": "concept",
       "title": "A peninsula",
-      "body": "Margaret River lies in the far south-west of Western Australia, about 270 km south of Perth, on a peninsula between the Indian Ocean to the west and the Southern Ocean to the south. It's about 110 km long and narrow. It has about 5,500 hectares of vines, only around 3% of Australia's, but around 20% of its premium wine.",
-      "highlight": "Indian and Southern Oceans"
+      "body": "Margaret River lies about 270 km south of Perth, on a peninsula between the Indian and Southern oceans. It has only about 3% of Australia's vines, but around a fifth of its premium wine.",
+      "highlight": "Two oceans, small but premium"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Margaret River has big differences between summer and winter temperatures.",
+      "answer": false,
+      "explanation": "The oceans keep it mild, with small differences between seasons and between day and night."
     },
     {
       "type": "concept",
       "title": "Maritime and mild",
-      "body": "Margaret River has a maritime, Mediterranean climate, among the most maritime in Australia. Oceans moderate temperatures: small differences between summer and winter, and between day and night. Most rain falls in winter. Summers are warm, not hot. Soils are gravelly, sandy loams over granite, draining well. Strong winds in spring can affect flowering.",
-      "highlight": "Mild, with little temperature range"
+      "body": "It's one of Australia's most maritime climates: warm, not hot, summers, and rain mostly in winter. Gravelly soils over granite drain well. Vasse Felix, Moss Wood, Cullen and Leeuwin led the way.",
+      "highlight": "Mild, stable, well drained"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What moderates Margaret River's climate?",
+      "type": "selectMultiple",
+      "prompt": "What describes Margaret River?",
       "options": [
-        "The surrounding oceans",
-        "High mountains",
-        "A desert",
-        "A large lake"
+        "Between two oceans",
+        "Mild, maritime climate",
+        "Young wine region",
+        "Freezing winters"
       ],
-      "answer": 0,
-      "explanation": "Two oceans keep temperatures mild."
-    },
-    {
-      "type": "concept",
-      "title": "Its rise",
-      "body": "In 1965, Dr John Gladstones, an agricultural scientist, published research suggesting the region's climate was similar to Bordeaux's. Doctors founded the first wineries: Vasse Felix in 1967, then Moss Wood and Cullen. Leeuwin Estate, from the 1970s, made world-class Chardonnay. In a few decades it became one of Australia's top regions.",
-      "highlight": "Gladstones, 1965; Vasse Felix, 1967"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Margaret River was compared to Bordeaux's climate in the 1960s.",
-      "answer": true,
-      "explanation": "Yes, by Dr John Gladstones."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The oceans keep winters mild."
     },
     {
       "type": "summary",

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The south",
-      "body": "Patagonia's wine regions lie in southern Argentina, mainly in Neuquén and Río Negro, around 38 to 39 degrees south, with smaller plantings further south in Chubut, near 43 to 45 degrees. Vineyards are low, about 300 m, in river valleys. It has about 3,500 hectares, a small share of Argentina's total.",
-      "highlight": "Neuquén and Río Negro"
-    },
-    {
-      "type": "concept",
-      "title": "Cool by latitude, not altitude",
-      "body": "Unlike Mendoza and Salta, Patagonia is cool because of latitude, not altitude. Summers are sunny with long days, nights are cold, and strong, constant winds blow from the west. The wind keeps grapes healthy, reduces disease and thickens skins. Rainfall is low; irrigation comes from the Limay, Neuquén and Río Negro rivers.",
-      "highlight": "Latitude and wind"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What makes Patagonia cool, unlike Mendoza?",
+      "prompt": "Patagonia's vineyards sit at only about 300 m, yet the climate is cool. Why?",
       "options": [
-        "Southern latitude, not altitude",
-        "Very high altitude",
+        "They're far south",
+        "They're very high",
         "Ocean fog",
         "Heavy rain"
       ],
       "answer": 0,
-      "explanation": "It's low but far south."
+      "explanation": "Unlike Mendoza and Salta, Patagonia is cool because of latitude, not altitude."
     },
     {
       "type": "concept",
-      "title": "History and growth",
-      "body": "Río Negro has grown grapes since the early 20th century, with some old vines, like Malbec and Sémillon planted in the 1930s and 1940s. Neuquén's vineyards were mostly planted from the early 2000s, in the desert, with modern irrigation. Producers like Bodega Chacra, Noemía and Familia Schroeder show its potential.",
-      "highlight": "Old Río Negro vines; new Neuquén"
+      "title": "The south",
+      "body": "Patagonia's vineyards lie in southern Argentina, mainly in Neuquén and Río Negro, in low river valleys. Summers are sunny with long days, nights are cold and it barely rains, so rivers supply irrigation.",
+      "highlight": "Neuquén and Río Negro"
     },
     {
       "type": "trueFalse",
       "prompt": "Patagonia's vineyards are at very high altitude, like Salta's.",
       "answer": false,
-      "explanation": "Not true. They're low, about 300 m; coolness comes from latitude."
+      "explanation": "They're low, about 300 m. The coolness comes from being far south."
+    },
+    {
+      "type": "concept",
+      "title": "Wind",
+      "body": "Strong, constant winds blow from the west. They dry the vines, keep disease away and thicken grape skins. Río Negro has old vines from the 1930s; Neuquén's vineyards are mostly new, planted in the desert since 2000.",
+      "highlight": "Constant wind keeps vines healthy"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What shapes Patagonia's vineyards?",
+      "options": [
+        "Southern latitude",
+        "Constant wind",
+        "River irrigation",
+        "High altitude"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Patagonia's vineyards are low, not high."
     },
     {
       "type": "summary",

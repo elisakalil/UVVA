@@ -9,8 +9,9 @@ struct QuizViewModelTests {
     let maps = PalateMapRepositorySpy()
 
     private func makeViewModel(entry: QuizEntry = .firstMap, maps: PalateMapRepositorySpy? = nil,
+                               analytics: any Analytics = NoopAnalytics(),
                                onExit: @escaping (QuizExit) -> Void = { _ in }) async -> QuizViewModel {
-        let viewModel = QuizFactory(questions: QuestionRepositoryStub(), maps: maps ?? self.maps)
+        let viewModel = QuizFactory(questions: QuestionRepositoryStub(), maps: maps ?? self.maps, analytics: analytics)
             .makeViewModel(entry: entry, firstName: "Elisa", coordinator: QuizCoordinator(entry: entry, onExit: onExit))
         await viewModel.load()
         return viewModel
@@ -125,6 +126,33 @@ struct QuizViewModelTests {
         for axis in PalateAxis.allCases {
             #expect(abs(model.map[axis] - WineRuler.value(atPosition: 6, on: axis)) < 1e-9)
         }
+    }
+
+    // MARK: Analytics (PLANO-ANALYTICS §5.3)
+
+    @Test func analytics_aKeptMap_isAStartedAndCompletedQuiz() async {
+        let analytics = RecordingAnalytics()
+        let viewModel = await makeViewModel(analytics: analytics)
+        answerAll(viewModel)
+        await viewModel.keep()
+        #expect(analytics.eventNames == ["quiz_started", "quiz_completed"])
+        #expect(analytics.events.last?.parameters["is_redo"] == .text("false"))
+        #expect(analytics.properties == [.hasMap(true)])
+    }
+
+    @Test func analytics_aMapThatFailsToSave_isNotCompleted() async {
+        let analytics = RecordingAnalytics()
+        let viewModel = await makeViewModel(maps: PalateMapRepositorySpy(fails: true), analytics: analytics)
+        answerAll(viewModel)
+        await viewModel.keep()
+        #expect(analytics.eventNames == ["quiz_started"])
+    }
+
+    @Test func analytics_leavingARedoBeforeStarting_isNoAbandon() async {
+        let analytics = RecordingAnalytics()
+        let viewModel = await makeViewModel(entry: .redo, analytics: analytics)
+        viewModel.leave()
+        #expect(analytics.events.isEmpty)
     }
 
     // MARK: QUIZ-R25, R26 · Saídas

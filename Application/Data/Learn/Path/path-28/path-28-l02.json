@@ -10,20 +10,26 @@
   "objectives": [
     "Recognise oxidation",
     "Recognise reduction",
-    "Explain how each happens"
+    "Know which can be fixed"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Oxidation",
-      "body": "An oxidised wine has lost its fresh fruit, smelling of bruised apple, sherry or nuts, with browning colour. It comes from too much contact with oxygen, through a faulty closure, poor storage or careless winemaking. It's a fault in a fresh white, but a deliberate style in Oloroso or tawny Port. Acetaldehyde is the main compound.",
-      "highlight": "Bruised apple, browning, flat fruit"
+      "type": "multipleChoice",
+      "prompt": "A young white that should be pale and zesty is golden-brown and smells of bruised apple. What happened?",
+      "options": [
+        "It's corked",
+        "It's oxidised: too much air",
+        "It's reduced",
+        "It's perfectly normal"
+      ],
+      "answer": 1,
+      "explanation": "Too much oxygen browns the wine and replaces fresh fruit with bruised apple and nutty notes."
     },
     {
       "type": "concept",
-      "title": "Reduction",
-      "body": "Reduction is the opposite: too little oxygen, in a wine with sulphur compounds. It smells of rotten egg, struck match, rubber or cabbage. Hydrogen sulphide, the rotten egg smell, forms when stressed yeast lacks nutrients. Light reduction, struck match, can add complexity in some whites; strong reduction is a fault.",
-      "highlight": "Rotten egg, rubber, cabbage"
+      "title": "Oxidation",
+      "body": "An oxidised wine loses its fresh fruit, smells of bruised apple or nuts and turns brownish. It comes from too much oxygen: a faulty closure, poor storage or careless winemaking. In a fresh white it's a fault; in Oloroso, a style.",
+      "highlight": "Bruised apple, browning"
     },
     {
       "type": "matchPairs",
@@ -35,11 +41,11 @@
         },
         {
           "left": "Rotten egg",
-          "right": "Hydrogen sulphide"
+          "right": "Reduction"
         },
         {
           "left": "Damp cardboard",
-          "right": "TCA"
+          "right": "Cork taint"
         },
         {
           "left": "Struck match",
@@ -50,25 +56,15 @@
     },
     {
       "type": "concept",
-      "title": "What to do",
-      "body": "Some reduction can be fixed by air: decanting or swirling may blow off struck match or rubber. Persistent rotten egg can sometimes be cleared by a clean copper coin, which binds sulphides. Oxidation can't be undone. Screw caps, which let in little oxygen, can sometimes favour reduction; corks can favour oxidation.",
-      "highlight": "Air can help reduction, not oxidation"
+      "title": "Reduction",
+      "body": "Reduction is the opposite: too little air. It smells of rotten egg, struck match, rubber or cabbage, often from yeast that lacked nutrients. Swirling or decanting can blow off mild reduction; oxidation can't be undone.",
+      "highlight": "Rotten egg; air can help"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which could be signs of oxidation in a young white?",
-      "options": [
-        "Deep gold to brown colour",
-        "Bruised apple aroma",
-        "Fresh lime and green apple",
-        "Loss of fruit"
-      ],
-      "answers": [
-        0,
-        1,
-        3
-      ],
-      "explanation": "Fresh lime and green apple are signs of a sound, youthful white."
+      "type": "trueFalse",
+      "prompt": "Decanting can sometimes fix a wine that smells of struck match.",
+      "answer": true,
+      "explanation": "Mild reduction often fades with air. Oxidation, by contrast, is permanent."
     },
     {
       "type": "summary",

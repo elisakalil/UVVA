@@ -107,6 +107,7 @@ struct MapTabView<ViewModel: MapViewModelProtocol>: View {
                 } onFinish: {
                     sharing = false
                 }
+                .environment(\.shareContent, "map")
             }
         }
     }

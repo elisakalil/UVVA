@@ -13,7 +13,7 @@ enum SensoryCue: Equatable {
     case miss
     /// "Check", answered right; also the last matchPairs pair.
     case correct
-    /// "Check", answered wrong. Softer than the right answer, never a buzz.
+    /// "Check", answered wrong.
     case wrong
     /// The Summary reached: the clink of the toast, felt when "Lesson complete" lands, after the save.
     case toast

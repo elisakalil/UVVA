@@ -9,53 +9,63 @@
   "isReview": false,
   "objectives": [
     "Describe Syrah's colour, aromas and structure",
-    "Explain its origins",
+    "Explain where its pepper comes from",
     "Recognise Syrah in the glass"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You smell a dark red and think of the pepper grinder. Which grape is the usual suspect?",
+      "options": [
+        "Syrah",
+        "Merlot",
+        "Pinot Noir",
+        "Malbec"
+      ],
+      "answer": 0,
+      "explanation": "Black pepper over dark fruit is Syrah's calling card."
+    },
+    {
       "type": "concept",
       "title": "Deep and spicy",
-      "body": "Syrah is a thick-skinned black grape giving deep purple wines with blackberry, blueberry and plum, plus black pepper, smoked meat, olive and violet. Tannins are firm but usually ripe, acidity medium to high. Ripe examples add chocolate and liquorice. It's one of the world's most planted red grapes.",
+      "body": "Syrah has thick skins and gives deep purple wines with blackberry, blueberry and plum, plus black pepper, smoked meat, olive and violet. Tannins are firm but ripe, acidity medium to high. Riper wines add chocolate and liquorice.",
       "highlight": "Blackberry, pepper, smoked meat"
     },
     {
+      "type": "trueFalse",
+      "prompt": "About one in five people can't smell Syrah's black pepper note.",
+      "answer": true,
+      "explanation": "The compound behind it, rotundone, goes unnoticed by their noses."
+    },
+    {
       "type": "concept",
-      "title": "Origins and the pepper molecule",
-      "body": "DNA shows Syrah is a natural cross of two grapes from south-east France: Dureza, from the Ardèche, and Mondeuse Blanche, from Savoie. Its black pepper aroma comes from rotundone, a compound also found in peppercorns. Rotundone forms most in cooler sites and vintages; about one in five people can't smell it at all.",
+      "title": "The pepper molecule",
+      "body": "That pepper comes from rotundone, the same compound found in peppercorns. It forms most in cooler sites and years. Syrah itself is French: DNA shows it's a natural cross of Dureza and Mondeuse Blanche, from south-east France.",
       "highlight": "Rotundone: the pepper note"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What compound gives Syrah its black pepper aroma?",
+      "type": "selectMultiple",
+      "prompt": "Which clues suggest you're tasting a Syrah?",
       "options": [
-        "Pyrazine",
-        "Rotundone",
-        "TDN",
-        "Linalool"
+        "Almost opaque purple",
+        "Black pepper",
+        "Smoked meat notes",
+        "Pale, orange-tinged colour"
       ],
-      "answer": 1,
-      "explanation": "Rotundone is the same compound found in black peppercorns. Pyrazines give green pepper, not black."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for deep purple, almost opaque colour. On the nose, dark fruit with pepper or smoky, meaty notes suggests Syrah. On the palate, firm but ripe tannins and a savoury finish. Cooler examples are peppery and medium-bodied; warmer ones are fuller, sweeter-fruited and chocolatey.",
-      "highlight": "Dark colour plus pepper or smoke"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Syrah is a cross between two grapes from south-east France.",
-      "answer": true,
-      "explanation": "Yes. Its parents are Dureza and Mondeuse Blanche, both from the area around the Rhône and the Alps."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pale and orange-tinged sounds more like Grenache."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Syrah gives dark fruit, black pepper and smoky, meaty notes",
-        "It's a cross of Dureza and Mondeuse Blanche",
-        "Rotundone gives its pepper aroma, most in cooler sites"
+        "Rotundone gives its pepper, most in cooler sites",
+        "It's a French cross of Dureza and Mondeuse Blanche"
       ]
     }
   ]

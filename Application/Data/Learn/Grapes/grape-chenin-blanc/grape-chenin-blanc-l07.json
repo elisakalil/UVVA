@@ -23,7 +23,7 @@
         },
         {
           "left": "Quarts de Chaume",
-          "right": "Sweet, botrytised"
+          "right": "Sweet, noble rot"
         },
         {
           "left": "Saumur Brut",
@@ -63,7 +63,7 @@
       "type": "trueFalse",
       "prompt": "South Africa grows more Chenin than France.",
       "answer": true,
-      "explanation": "Yes, about 17,000 hectares."
+      "explanation": "It's the world's largest Chenin grower."
     },
     {
       "type": "selectMultiple",

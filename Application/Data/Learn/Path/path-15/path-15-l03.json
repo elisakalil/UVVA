@@ -8,51 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Sort aromas into clear families",
-    "Link aromas to grapes, climate and winemaking",
-    "Describe a wine's aromas precisely"
+    "Sort aromas into families",
+    "Link aromas to climate",
+    "Link aromas to grape and winemaking"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Primary families",
-      "body": "Primary aromas come from the grape and fermentation. Group them: floral, like rose and violet; green fruit, like apple and pear; citrus; stone fruit, like peach; tropical; red fruit; black fruit; dried fruit; herbaceous, like grass and green pepper; herbal, like mint and eucalyptus; spice, like black pepper; and others, like wet stone.",
-      "highlight": "Families before specifics"
-    },
-    {
-      "type": "concept",
-      "title": "What they reveal",
-      "body": "Fruit families point to ripeness: green and citrus fruit for cool climates, tropical and jammy black fruit for warm ones. Herbaceous notes from pyrazines suggest Sauvignon Blanc or Cabernet family grapes. Black pepper from rotundone suggests Syrah. Secondary aromas, like butter or vanilla, reveal winemaking; tertiary ones reveal age.",
-      "highlight": "Aromas are evidence"
-    },
-    {
-      "type": "matchPairs",
-      "prompt": "Match each aroma to what it most likely reveals.",
-      "pairs": [
-        {
-          "left": "Green pepper",
-          "right": "Pyrazines, Cabernet family"
-        },
-        {
-          "left": "Black pepper",
-          "right": "Rotundone, Syrah"
-        },
-        {
-          "left": "Butter",
-          "right": "Malolactic conversion"
-        },
-        {
-          "left": "Pineapple and mango",
-          "right": "Warm climate"
-        }
+      "type": "multipleChoice",
+      "prompt": "You smell fruit in a red. What's the best next step to describe it?",
+      "options": [
+        "Stop there",
+        "Narrow it down: red or black fruit, fresh or jammy?",
+        "Guess the price",
+        "Smell the cork"
       ],
-      "explanation": "Each aroma is a clue about grape, place or process."
+      "answer": 1,
+      "explanation": "Going from broad to narrow turns a vague impression into evidence about grape and climate."
     },
     {
       "type": "concept",
-      "title": "Being precise",
-      "body": "Start broad, then narrow. Fruit? Black fruit? Blackcurrant or blackberry? Fresh, ripe or cooked? Precise words help: fresh blackcurrant suggests a cooler Cabernet; jammy blackberry suggests a warmer region. Note several families, not just one.",
-      "highlight": "Broad, then narrow, then ripe or fresh"
+      "title": "Broad, then narrow",
+      "body": "Group aromas into families: floral, citrus, green fruit, stone fruit, tropical, red, black and dried fruit, herbal, spice. Then narrow: black fruit, blackcurrant, fresh or jammy? Fresh, tart fruit suggests a cool climate; jammy, a warm one.",
+      "highlight": "Families first, then details"
     },
     {
       "type": "selectMultiple",
@@ -72,12 +49,41 @@
       "explanation": "Fresh, tart fruit suggests cool conditions. Jammy and dried fruit point to heat or age."
     },
     {
+      "type": "concept",
+      "title": "Aromas are evidence",
+      "body": "Green bell pepper suggests the Cabernet family; black pepper, Syrah. Butter suggests malolactic fermentation, vanilla and toast suggest oak, and leather or mushroom suggest age.",
+      "highlight": "Grape, winemaking, age"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each aroma to what it most likely reveals.",
+      "pairs": [
+        {
+          "left": "Green bell pepper",
+          "right": "Cabernet family"
+        },
+        {
+          "left": "Black pepper",
+          "right": "Syrah"
+        },
+        {
+          "left": "Butter",
+          "right": "Malolactic fermentation"
+        },
+        {
+          "left": "Pineapple and mango",
+          "right": "Warm climate"
+        }
+      ],
+      "explanation": "Each aroma is a clue about grape, place or process."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Sort aromas into families before naming specifics",
-        "Fruit families reveal ripeness; specific aromas reveal grapes",
-        "Precise words, like fresh or jammy, add evidence"
+        "Sort aromas into families, then narrow them down",
+        "Fresh fruit suggests a cool climate; jammy fruit, a warm one",
+        "Specific aromas point to grape, winemaking and age"
       ]
     }
   ]

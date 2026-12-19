@@ -10,26 +10,32 @@
   "objectives": [
     "Explain the effects of climate change on wine",
     "Describe how producers adapt",
-    "Explain sustainability in the business"
+    "Explain wine's carbon footprint"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "What's changing",
-      "body": "Harvests in many regions are two to three weeks earlier than in the 1980s. Alcohol has risen and acidity fallen. Extreme events, like frost after early budburst, hail, heatwaves, drought and wildfire, are more common. Smoke taint from fires affected California and Australia in 2020.",
-      "highlight": "Earlier harvests, extreme events"
+      "type": "multipleChoice",
+      "prompt": "Harvests in many regions now start two to three weeks earlier than in the 1980s. Why?",
+      "options": [
+        "New machines",
+        "A warming climate",
+        "Stricter laws",
+        "Consumer demand"
+      ],
+      "answer": 1,
+      "explanation": "Warmer seasons ripen grapes faster, so picking starts earlier."
     },
     {
       "type": "concept",
-      "title": "Adapting",
-      "body": "Producers plant later-ripening grapes, higher or cooler sites, change canopy management for shade, and use drought-tolerant rootstocks. Regulations are changing too: in 2021, Bordeaux approved six new grapes, including Touriga Nacional, for trial in its AOCs. New regions like southern England, Tasmania and Denmark are rising.",
-      "highlight": "New grapes, sites and rules"
+      "title": "What's changing",
+      "body": "Warmer seasons bring earlier harvests, more alcohol and less acidity. Extreme weather is more common: frost after early budding, hail, heatwaves, drought and wildfire smoke.",
+      "highlight": "Earlier harvests, extreme weather"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which are adaptations to a warming climate?",
       "options": [
-        "Planting at higher altitude",
+        "Planting higher up",
         "Using later-ripening grapes",
         "Removing all shading leaves",
         "Drought-tolerant rootstocks"
@@ -39,32 +45,26 @@
         1,
         3
       ],
-      "explanation": "In heat, growers usually keep leaves to shade grapes, not remove them."
+      "explanation": "In heat, growers keep leaves to shade the grapes, not remove them."
     },
     {
       "type": "concept",
-      "title": "Sustainability and packaging",
-      "body": "Glass bottles are the biggest part of wine's carbon footprint, often around 40%. Lighter bottles, bag-in-box, cans and paper bottles cut emissions. Shipping wine in bulk and bottling near the market also helps. Many producers now measure their footprint and seek certification.",
-      "highlight": "Glass is the largest footprint"
+      "title": "Adapting",
+      "body": "Producers plant later-ripening grapes and move to higher, cooler sites, like Santa Catarina's high vineyards. Rules change too: Bordeaux now allows Touriga Nacional on trial. Glass is often the largest part of wine's carbon footprint, so lighter bottles help.",
+      "highlight": "New grapes, higher sites, lighter glass"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is usually the largest part of wine's carbon footprint?",
-      "options": [
-        "Grape growing",
-        "Glass bottles",
-        "Corks",
-        "Labels"
-      ],
-      "answer": 1,
-      "explanation": "Heavy glass bottles account for a large share of emissions, often around 40%."
+      "type": "trueFalse",
+      "prompt": "The glass bottle is often the largest part of wine's carbon footprint.",
+      "answer": true,
+      "explanation": "Heavy glass can account for around 40% of emissions. Lighter bottles, boxes and cans cut that."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Climate change brings earlier harvests and more extreme weather",
-        "Producers adapt with new grapes, sites and rules",
+        "Climate change brings earlier harvests and extreme weather",
+        "Producers adapt with new grapes, higher sites and new rules",
         "Lighter packaging cuts wine's biggest footprint, glass"
       ]
     }

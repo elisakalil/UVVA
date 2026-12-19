@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Whites",
-      "body": "About 80% of Friuli's wine is white. Friulano, formerly Tocai Friulano, gives full, almond-scented whites; it was renamed in 2008 after the EU protected Hungary's Tokaji name. Ribolla Gialla gives crisp, citrus whites and is key to orange wines. Pinot Grigio, Sauvignon Blanc and Chardonnay are widely grown.",
-      "highlight": "Friulano, Ribolla Gialla"
+      "type": "multipleChoice",
+      "prompt": "Friuli's Tocai Friulano had to change its name in 2008. Why?",
+      "options": [
+        "It clashed with Hungary's Tokaji",
+        "It changed colour",
+        "It was banned",
+        "A producer asked"
+      ],
+      "answer": 0,
+      "explanation": "The EU protected Hungary's Tokaji, so the grape became simply Friulano."
     },
     {
       "type": "concept",
-      "title": "Reds and sweet wines",
-      "body": "Reds include Refosco dal Peduncolo Rosso, dark and tart; Schioppettino, peppery and fragrant; and Pignolo, tannic. Merlot and Cabernet Franc are also grown. Picolit, a sweet white, made from dried grapes, was once famous at European courts; Ramandolo is another sweet white, from Verduzzo.",
-      "highlight": "Refosco, Schioppettino, Picolit"
+      "title": "Whites",
+      "body": "About 80% of Friuli's wine is white. Friulano gives full, almond-scented whites. Ribolla Gialla gives crisp, citrusy whites and is the key to orange wines. Pinot Grigio and Sauvignon Blanc are widely grown.",
+      "highlight": "Friulano, Ribolla Gialla"
     },
     {
       "type": "matchPairs",
@@ -35,7 +41,7 @@
         },
         {
           "left": "Ribolla Gialla",
-          "right": "Crisp, key to orange wine"
+          "right": "Crisp; key to orange wine"
         },
         {
           "left": "Refosco",
@@ -43,34 +49,30 @@
         },
         {
           "left": "Picolit",
-          "right": "Sweet, dried grapes"
+          "right": "Sweet, from dried grapes"
         }
       ],
       "explanation": "Friuli grows native and international grapes."
     },
     {
-      "type": "tip",
-      "body": "Friulano was called Tocai until 2008. Old bottles and older Italian drinkers may still use the name."
+      "type": "concept",
+      "title": "Reds and sweet wines",
+      "body": "Reds include Refosco, dark and tart, and Schioppettino, peppery and fragrant. Picolit, a sweet white from dried grapes, was once served at European courts.",
+      "highlight": "Refosco, Schioppettino, Picolit"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why was Tocai Friulano renamed?",
-      "options": [
-        "The EU protected Hungary's Tokaji name",
-        "It changed colour",
-        "It was banned",
-        "A producer requested it"
-      ],
-      "answer": 0,
-      "explanation": "Renamed Friulano in 2008."
+      "type": "trueFalse",
+      "prompt": "Most of Friuli's wine is white.",
+      "answer": true,
+      "explanation": "About 80%."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "About 80% of Friuli's wine is white",
-        "Friulano and Ribolla Gialla are key natives",
-        "Refosco, Schioppettino and Picolit add reds and sweet wines"
+        "Friulano and Ribolla Gialla are its key natives",
+        "Refosco, Schioppettino and Picolit add reds and sweet wine"
       ]
     }
   ]

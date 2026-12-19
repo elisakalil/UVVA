@@ -14,32 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show DOC or DOCG, like Amarone della Valpolicella or Soave Classico, plus Classico for the historic zone, Superiore for higher ripeness or ageing, and Ripasso. For Prosecco, look for Superiore, Rive or Cartizze, and the sweetness: Brut, Extra Dry, which is sweeter than Brut, and Dry.",
-      "highlight": "Classico, Superiore, Ripasso"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Valpolicella suits salumi and pasta; Ripasso suits risotto and roasts; Amarone suits braised beef, game and aged cheese, and flavours risotto all'Amarone. Soave suits risotto, seafood and antipasti. Prosecco suits cicchetti, Venetian small bites, and makes the Spritz and the Bellini. Recioto suits pandoro.",
-      "highlight": "Cicchetti, risotto, Amarone with beef"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which cocktail uses Prosecco and white peach?",
+      "prompt": "Which cocktail mixes Prosecco with white peach?",
       "options": [
         "Bellini",
         "Negroni",
-        "Mojito",
+        "Caipirinha",
         "Martini"
       ],
       "answer": 0,
-      "explanation": "Invented at Harry's Bar, Venice."
+      "explanation": "Invented at Harry's Bar in Venice."
     },
     {
-      "type": "tip",
-      "body": "In Venice, a glass of Prosecco with cicchetti at a bàcaro, a small wine bar, is the local way to start an evening."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Classico marks the historic zone; Superiore, more ripeness or ageing; Ripasso, the re-passed style. For Prosecco, look for Superiore, Rive or Cartizze, and remember Extra Dry is sweeter than Brut.",
+      "highlight": "Classico, Superiore, Ripasso"
     },
     {
       "type": "selectMultiple",
@@ -56,6 +46,18 @@
         2
       ],
       "explanation": "Oysters need a crisp white."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Valpolicella suits salumi and pasta; Amarone, braised beef and aged cheese; Soave, risotto and seafood. Prosecco suits cicchetti, Venice's small bites, and goes into the Spritz.",
+      "highlight": "Cicchetti, risotto, Amarone with beef"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Prosecco Extra Dry is drier than Prosecco Brut.",
+      "answer": false,
+      "explanation": "As with Champagne, Extra Dry is sweeter than Brut."
     },
     {
       "type": "summary",

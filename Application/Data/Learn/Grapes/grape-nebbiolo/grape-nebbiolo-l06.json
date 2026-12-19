@@ -14,39 +14,41 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Autumn in Alba: a plate of tajarin, thin egg pasta in butter, gets shavings of white truffle. Which wine?",
+      "options": [
+        "A Barolo",
+        "A sweet Moscato",
+        "A Sauvignon Blanc",
+        "A rosé"
+      ],
+      "answer": 0,
+      "explanation": "Truffle and Nebbiolo share earthy aromas, and they're in season together."
+    },
+    {
       "type": "concept",
       "title": "Piedmont's table",
-      "body": "Nebbiolo suits Piedmont's rich food: tajarin pasta with butter and white truffle, brasato al Barolo, beef braised in Barolo, roast game, and aged cheeses like Castelmagno. Truffle and Nebbiolo share earthy aromas. Its tannin and acidity cut through richness.",
-      "highlight": "White truffle, brasato, game"
+      "body": "Nebbiolo suits rich food: truffle pasta, brasato al Barolo, beef braised in the wine, roast game and aged cheeses. Its tannin and acidity cut through fat. In Brazil, think porcini risotto, slow-cooked beef or a cured cheese.",
+      "highlight": "Truffle, braised beef, game"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Barolo is best served in a small glass, well chilled.",
+      "answer": false,
+      "explanation": "Serve it at 17 to 18 °C in a large glass."
     },
     {
       "type": "concept",
       "title": "Service",
-      "body": "Serve at 17 to 18 degrees in a large glass. Decant young wines for hours. Langhe Nebbiolo can be drunk young, within five years. Barbaresco often from 7 to 20 years, Barolo from 10 to 30 years or more. Choose the younger styles for everyday meals.",
+      "body": "Serve at 17 to 18 °C in a large glass, and decant young wines for hours. Langhe Nebbiolo can be drunk within five years; Barbaresco often from 7 to 20, Barolo from 10 to 30 or more. Choose younger styles for everyday meals.",
       "highlight": "Large glass, long decant"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which dish is a Piedmont classic with Barolo?",
-      "options": [
-        "Tajarin with white truffle",
-        "Sushi",
-        "Fish and chips",
-        "Lemon tart"
-      ],
-      "answer": 0,
-      "explanation": "Earthy truffle echoes Nebbiolo's aromas."
-    },
-    {
-      "type": "tip",
-      "body": "White truffles from Alba are in season from October to December, the same time Nebbiolo is harvested. That's no coincidence for Piedmont's cooking."
     },
     {
       "type": "selectMultiple",
       "prompt": "Which foods suit Nebbiolo?",
       "options": [
         "White truffle",
-        "Braised beef",
+        "Beef braised in wine",
         "Aged cheese",
         "Delicate white fish"
       ],
@@ -62,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Nebbiolo suits truffle, braised beef and aged cheese",
-        "Serve at 17 to 18 degrees in a large glass",
+        "Serve at 17 to 18 °C in a large glass",
         "Choose Langhe Nebbiolo for youth, Barolo for patience"
       ]
     }

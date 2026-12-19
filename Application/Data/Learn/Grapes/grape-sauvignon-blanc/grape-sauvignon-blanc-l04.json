@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A place with sunny days and cold nights can give ripe tropical fruit and sharp acidity at once.",
+      "answer": true,
+      "explanation": "Sun ripens the fruit; cold nights keep the acidity."
+    },
+    {
       "type": "concept",
-      "title": "Sun and cool nights",
-      "body": "Marlborough, at the north-east tip of New Zealand's South Island, has long, sunny days, high UV light and cold nights. That combination gives intensely aromatic Sauvignon with ripe tropical fruit and piercing acidity at the same time. Stony, free-draining soils in the Wairau Valley help.",
+      "title": "Sun and cold nights",
+      "body": "Marlborough, at the north-east tip of New Zealand's South Island, has long sunny days, strong UV light and cold nights. That gives intensely aromatic Sauvignon with tropical fruit and piercing acidity. Stony, free-draining soils in the Wairau Valley help.",
       "highlight": "Sun by day, cold by night"
     },
     {
-      "type": "concept",
-      "title": "The style",
-      "body": "Marlborough Sauvignon Blanc is explosive: passion fruit, gooseberry, grapefruit, cut grass and green pepper, with high acidity. Cloudy Bay's 1985 vintage made it famous worldwide. Today Sauvignon Blanc is about 60% of New Zealand's vineyards and over 80% of its exports.",
-      "highlight": "Cloudy Bay, 1985"
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Marlborough Sauvignon Blanc became world-famous with Cloudy Bay's ____ vintage.",
+      "type": "multipleChoice",
+      "prompt": "Which winery made Marlborough Sauvignon famous worldwide in the 1980s?",
       "options": [
-        "1985",
-        "1855",
-        "1976",
-        "2001"
+        "Cloudy Bay",
+        "Château d'Yquem",
+        "Robert Mondavi",
+        "Didier Dagueneau"
       ],
-      "answer": "1985",
-      "explanation": "Cloudy Bay's 1985 launched the Marlborough style."
+      "answer": 0,
+      "explanation": "Its early vintages launched the Marlborough style."
     },
     {
       "type": "concept",
-      "title": "Variations",
-      "body": "Marlborough isn't one style. The Wairau Valley gives classic tropical, aromatic wines; the Awatere Valley, cooler and windier, gives more herbal, mineral, saline wines. Some producers use barrel fermentation, wild yeast or lees ageing for more complex, textured versions.",
-      "highlight": "Wairau tropical; Awatere herbal"
+      "title": "The style and its variations",
+      "body": "Marlborough Sauvignon is explosive: passion fruit, gooseberry, grapefruit and cut grass. It's now most of New Zealand's vineyards and exports. The Wairau gives tropical wines; the cooler, windier Awatere, more herbal, saline ones.",
+      "highlight": "Wairau tropical, Awatere herbal"
     },
     {
       "type": "selectMultiple",
@@ -64,7 +64,7 @@
       "title": "What you learned",
       "points": [
         "Marlborough's sun and cold nights give intense, fresh Sauvignon",
-        "Cloudy Bay's 1985 made it world-famous",
+        "Cloudy Bay made it world-famous",
         "The Awatere gives a cooler, more herbal style"
       ]
     }

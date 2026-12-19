@@ -15,15 +15,15 @@
   "steps": [
     {
       "type": "multipleChoice",
-      "prompt": "Who identified Carmenère in Chile in 1994?",
+      "prompt": "Which grape was Carmenère mistaken for in Chile?",
       "options": [
-        "Jean-Michel Boursiquot",
-        "Robert Mondavi",
-        "Michel Rolland",
-        "Abraham Perold"
+        "Merlot",
+        "Malbec",
+        "Syrah",
+        "Cabernet Franc"
       ],
       "answer": 0,
-      "explanation": "Boursiquot, a French ampelographer, recognised it in vineyards thought to be Merlot."
+      "explanation": "The two were often planted and picked together."
     },
     {
       "type": "matchPairs",
@@ -34,8 +34,8 @@
           "right": "Crimson, for its leaves"
         },
         {
-          "left": "Merlot",
-          "right": "Grape it was mistaken for"
+          "left": "Boursiquot",
+          "right": "Identified it in Chile"
         },
         {
           "left": "Coulure",
@@ -52,11 +52,11 @@
       "type": "trueFalse",
       "prompt": "Chile grows most of the world's Carmenère.",
       "answer": true,
-      "explanation": "Yes, about 95%."
+      "explanation": "About 95%."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which describe Carmenère?",
+      "prompt": "Which traits belong to Carmenère?",
       "options": [
         "Soft tannins",
         "Peppery notes",
@@ -80,7 +80,7 @@
         "Syrah"
       ],
       "answer": "Cabernet",
-      "explanation": "It's related to Cabernet Franc."
+      "explanation": "It's a child of Cabernet Franc."
     },
     {
       "type": "summary",
@@ -88,7 +88,7 @@
       "points": [
         "Carmenère is soft, plummy and peppery",
         "It vanished from Bordeaux after phylloxera",
-        "Chile rediscovered it in 1994 and made it its own",
+        "Chile rediscovered it and made it its own",
         "It suits grilled meat and mild spice"
       ]
     }

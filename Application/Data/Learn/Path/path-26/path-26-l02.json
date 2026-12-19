@@ -9,33 +9,21 @@
   "isReview": false,
   "objectives": [
     "Explain how flor works",
-    "Explain the solera system in detail",
-    "Explain the Sherry triangle"
+    "Explain the solera system",
+    "Explain why Sanlúcar makes Manzanilla"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Sherry barrels are left partly empty on purpose.",
+      "answer": true,
+      "explanation": "The air space lets a layer of yeast, flor, grow on the wine's surface."
+    },
+    {
       "type": "concept",
       "title": "Flor",
-      "body": "Flor is a film of Saccharomyces yeasts that grows on wine in barrels filled only to about five-sixths, leaving air space. It needs 15 to 15.5% alcohol, cool, humid cellars and nutrients. It consumes oxygen, alcohol and glycerol, and produces acetaldehyde, which gives Fino its tangy, nutty, bready aroma. Flor is thickest in spring and autumn.",
-      "highlight": "Flor feeds on air, alcohol and glycerol"
-    },
-    {
-      "type": "concept",
-      "title": "The solera",
-      "body": "The solera system blends wines of different ages. Wine for bottling, the saca, is taken from the oldest scale, the solera. It is refilled from the first criadera, which is refilled from the second, and so on, an operation called rocío. By law, no more than 40% can be drawn per year. Older wine educates the younger; the average age rises over time.",
-      "highlight": "Saca, rocío, criaderas"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Flor needs barrels to be completely full to grow.",
-      "answer": false,
-      "explanation": "Not true. Barrels are left about five-sixths full so flor has air on the surface to grow."
-    },
-    {
-      "type": "concept",
-      "title": "The Sherry triangle",
-      "body": "Sherry must be aged in Jerez de la Frontera, El Puerto de Santa María or Sanlúcar de Barrameda. Sanlúcar, by the mouth of the Guadalquivir, is coolest and most humid, so flor grows thickest there; its Fino is called Manzanilla. Albariza soil, up to 40% chalk, stores winter rain for dry summers.",
-      "highlight": "Jerez, El Puerto, Sanlúcar"
+      "body": "Flor is a layer of yeast that grows on wine in barrels left about five-sixths full. It needs about 15% alcohol and cool, humid cellars. It protects the wine from air and gives Fino its tangy, bready aroma.",
+      "highlight": "A yeast blanket on the wine"
     },
     {
       "type": "multipleChoice",
@@ -47,15 +35,32 @@
         "Its barrels are bigger"
       ],
       "answer": 1,
-      "explanation": "Coastal humidity and cooler temperatures keep flor thick, giving Manzanilla its saline freshness."
+      "explanation": "Sea humidity keeps the flor thick, giving Manzanilla, Sanlúcar's Fino, its salty freshness."
+    },
+    {
+      "type": "concept",
+      "title": "The solera",
+      "body": "The solera blends wines of different ages. Wine is bottled from the oldest barrels, which are topped up from younger ones, and those from younger still. Older wine teaches the young, and the style stays the same each year.",
+      "highlight": "Oldest bottled, refilled from younger"
+    },
+    {
+      "type": "ordering",
+      "prompt": "Order the solera flow, from where new wine enters to where it is bottled.",
+      "items": [
+        "Young new wine",
+        "Second criadera",
+        "First criadera",
+        "Solera, the oldest barrels"
+      ],
+      "explanation": "Wine moves from younger to older barrels; only the oldest is bottled."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Flor needs air space, 15% alcohol and humid cellars",
-        "The solera draws from the oldest scale and refills from younger ones",
-        "Sanlúcar's sea air makes Manzanilla"
+        "Flor grows on wine in part-filled barrels and gives Fino its tang",
+        "Sanlúcar's sea air makes Manzanilla",
+        "The solera bottles from the oldest barrels and refills them from younger ones"
       ]
     }
   ]

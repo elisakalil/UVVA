@@ -9,39 +9,39 @@
   "isReview": false,
   "objectives": [
     "Describe Tavel",
-    "Describe Beaumes-de-Venise and Rasteau",
+    "Describe Beaumes-de-Venise",
     "Explain vins doux naturels"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Tavel",
-      "body": "Tavel, across the river from Châteauneuf, is France's only appellation for rosé alone. Its rosé is darker and fuller than Provence's, made from Grenache, Cinsault and others with longer skin contact. It's a rosé for food, able to age a few years. Lirac, nearby, makes red, white and rosé.",
-      "highlight": "Rosé-only appellation"
+      "type": "trueFalse",
+      "prompt": "Tavel is an appellation that makes only rosé.",
+      "answer": true,
+      "explanation": "It's France's only rosé-only appellation."
     },
     {
       "type": "concept",
-      "title": "Sweet wines",
-      "body": "Beaumes-de-Venise makes Muscat de Beaumes-de-Venise, a vin doux naturel: fermentation is stopped by adding grape spirit, keeping natural sugar, at 15% or more alcohol. It's golden, with orange blossom, peach and grape. Rasteau also makes a fortified Grenache vin doux naturel, red or amber.",
-      "highlight": "Muscat de Beaumes-de-Venise"
+      "title": "Tavel",
+      "body": "Tavel's rosé is darker and fuller than Provence's, made with longer skin contact from Grenache and Cinsault. It's a rosé for the table, able to age a few years.",
+      "highlight": "A rosé for food"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What is a vin doux naturel?",
+      "prompt": "What is a vin doux naturel, like Muscat de Beaumes-de-Venise?",
       "options": [
-        "A wine fortified during fermentation to keep sugar",
+        "A wine fortified during fermentation to keep its sugar",
         "A dry rosé",
         "A sparkling wine",
         "A wine from dried grapes"
       ],
       "answer": 0,
-      "explanation": "Spirit stops the yeast, leaving natural sweetness."
+      "explanation": "Adding grape spirit stops the yeast, leaving the grape's natural sweetness."
     },
     {
       "type": "concept",
-      "title": "The crus",
-      "body": "Besides Châteauneuf and Tavel, the southern Rhône crus include Gigondas, Vacqueyras, Rasteau, Cairanne, Vinsobres, Lirac and Beaumes-de-Venise. Below them sit Côtes du Rhône Villages, sometimes with a village name, and then Côtes du Rhône. Each step up means stricter rules and usually more character.",
-      "highlight": "Crus, Villages, Côtes du Rhône"
+      "title": "Sweet wines and crus",
+      "body": "Muscat de Beaumes-de-Venise is golden, with orange blossom and peach. Above the Côtes du Rhône sit crus like Gigondas, Vacqueyras, Rasteau and Lirac, each with stricter rules.",
+      "highlight": "Beaumes-de-Venise and the crus"
     },
     {
       "type": "selectMultiple",

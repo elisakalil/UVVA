@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Subtle and textured",
-      "body": "Sémillon gives medium to full-bodied whites with lemon, lanolin, beeswax, grass and, with age, honey, toast and nuts. Acidity is low to medium, texture waxy and oily. Young, it can seem neutral; its strength is texture and ageing. It's Bordeaux's most planted white grape.",
-      "highlight": "Lemon, lanolin, waxy texture"
-    },
-    {
-      "type": "concept",
-      "title": "Thin skins",
-      "body": "Sémillon's thin, golden skins make it prone to rot, including noble rot, Botrytis cinerea. That's a weakness in wet years but a gift for sweet wine. It's vigorous and productive. In Bordeaux it's often blended with Sauvignon Blanc, which adds acidity and aroma to Sémillon's body.",
-      "highlight": "Thin skins, prone to noble rot"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Sémillon so suited to noble rot?",
+      "prompt": "A white from Bordeaux feels waxy, almost oily, and smells of lemon and lanolin. Which grape?",
       "options": [
-        "Its thin skins",
-        "Its thick skins",
-        "Its high acidity",
-        "Its red colour"
+        "Sémillon",
+        "Sauvignon Blanc",
+        "Riesling",
+        "Albariño"
       ],
       "answer": 0,
-      "explanation": "Thin skins let Botrytis cinerea attack easily."
+      "explanation": "Waxy texture is Sémillon's signature."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale to medium lemon colour, a subtle nose of lemon, lanolin and sometimes grass, and a waxy, round palate. In blends with Sauvignon, Sémillon adds weight and texture. Aged Sémillon is unmistakable: toast, honey and lemon curd, even without oak.",
-      "highlight": "Waxy, lemony, honeyed with age"
+      "title": "Subtle and textured",
+      "body": "Sémillon gives medium to full-bodied whites with lemon, grass and lanolin, a waxy note like wool. With age come honey, toast and nuts. Acidity is low to medium. Young, it can seem neutral; its strengths are texture and ageing. It's Bordeaux's most planted white grape.",
+      "highlight": "Lemon, lanolin, waxy texture"
     },
     {
       "type": "trueFalse",
       "prompt": "Sémillon has very thick skins.",
       "answer": false,
-      "explanation": "Not true. Its thin skins make it prone to rot and noble rot."
+      "explanation": "Its thin skins make it prone to rot and noble rot."
+    },
+    {
+      "type": "concept",
+      "title": "Thin skins",
+      "body": "Sémillon's thin, golden skins let rot in easily, including noble rot, a helpful fungus called Botrytis cinerea. That's a weakness in wet years but a gift for sweet wine. In Bordeaux it's blended with Sauvignon Blanc, which adds acidity and aroma.",
+      "highlight": "Thin skins, prone to noble rot"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Sémillon?",
+      "options": [
+        "Waxy texture",
+        "Lemon and lanolin",
+        "Honey and toast with age",
+        "High tannin"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "White Sémillon has almost no tannin."
     },
     {
       "type": "summary",

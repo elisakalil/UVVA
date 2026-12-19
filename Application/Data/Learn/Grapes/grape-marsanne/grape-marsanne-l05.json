@@ -35,7 +35,7 @@
         },
         {
           "left": "Tahbilk",
-          "right": "1927 vines, Australia"
+          "right": "Very old vines, Australia"
         },
         {
           "left": "Saint-Péray",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Marsanne is known for intense, explosive aromas.",
       "answer": false,
-      "explanation": "Not true. It's subtle, more about texture."
+      "explanation": "It's subtle, more about texture."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "White Hermitage can age for 20 to ____ years.",
+      "prompt": "The best white Hermitage can age for 20 to ____ years.",
       "options": [
         "50",
         "2",
@@ -80,7 +80,7 @@
         "100"
       ],
       "answer": "50",
-      "explanation": "The best last decades."
+      "explanation": "Concentration carries it for decades."
     },
     {
       "type": "summary",
@@ -88,7 +88,7 @@
       "points": [
         "Marsanne is full, waxy and subtle",
         "It leads Rhône whites, often with Roussanne",
-        "White Hermitage ages for decades after a closed phase",
+        "White Hermitage ages for decades after a quiet phase",
         "Australia's Tahbilk shows old-vine Marsanne"
       ]
     }

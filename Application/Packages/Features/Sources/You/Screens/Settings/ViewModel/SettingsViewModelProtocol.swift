@@ -20,6 +20,9 @@ public protocol SettingsViewModelProtocol: ObservableObject {
     associatedtype TablesModel: TablesViewModelProtocol
     var tables: TablesModel { get }
     func setMapPublic(_ isPublic: Bool) async
+    /// YOU-R22a: "Share usage data", kept on this device.
+    var sharesUsageData: Bool { get }
+    func setSharesUsageData(_ shares: Bool)
     func signOut() async
     func deleteAccount() async
     func dismissDeleteFailure()

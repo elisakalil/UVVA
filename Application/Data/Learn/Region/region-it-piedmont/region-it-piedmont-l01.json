@@ -9,45 +9,55 @@
   "isReview": false,
   "objectives": [
     "Describe Piedmont's geography",
-    "Explain its continental climate and fog",
+    "Explain its climate and fog",
     "Explain why slopes matter"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In autumn, a thick fog, nebbia, rises from Piedmont's valleys. Which grape may take its name from it?",
+      "options": [
+        "Nebbiolo",
+        "Barbera",
+        "Moscato",
+        "Dolcetto"
+      ],
+      "answer": 0,
+      "explanation": "Nebbiolo, picked late in the foggy autumn, may be named after the nebbia."
+    },
+    {
       "type": "concept",
-      "title": "Surrounded by mountains",
-      "body": "Piedmont, Piemonte, means foot of the mountains. It's in north-west Italy, bordered by the Alps on the north and west and the Apennines to the south. The key wine areas are the Langhe and Roero hills around Alba, and Monferrato around Asti. Piedmont has no IGT wines: everything is DOC or DOCG, with 19 DOCGs.",
+      "title": "Foot of the mountains",
+      "body": "Piemonte means foot of the mountains: the Alps and Apennines surround it. The key hills are the Langhe and Roero, around Alba, and Monferrato, around Asti. Winters are cold, summers hot and autumns long and foggy.",
       "highlight": "Langhe, Roero, Monferrato"
     },
     {
-      "type": "concept",
-      "title": "Continental with fog",
-      "body": "The mountains create a continental climate: cold winters, hot summers and autumn fog, nebbia, rising from the Tanaro valley. Fog may give Nebbiolo its name. The Alps block cold northern winds, and a rain shadow keeps the region fairly dry. Hail is a risk. Long, cool autumns suit late-ripening grapes.",
-      "highlight": "Fog, nebbia, and long autumns"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What does Piedmont mean?",
-      "options": [
-        "Foot of the mountains",
-        "Fog valley",
-        "Hillside",
-        "Northern land"
-      ],
-      "answer": 0,
-      "explanation": "Piemonte: at the foot of the mountains."
+      "type": "trueFalse",
+      "prompt": "In the Langhe, the warmest slopes are kept for Nebbiolo.",
+      "answer": true,
+      "explanation": "Nebbiolo ripens last, so it gets the sunniest, south-facing sites."
     },
     {
       "type": "concept",
-      "title": "A hillside hierarchy",
-      "body": "In the Langhe, grape choice follows the slope. The warmest, south-facing slopes, called sorì, go to Nebbiolo, which ripens last. Cooler slopes take Barbera; the coolest, highest sites take Dolcetto or Moscato. This hierarchy is old and practical, and the vineyard landscapes of Langhe-Roero and Monferrato became a UNESCO site in 2014.",
+      "title": "A hillside order",
+      "body": "The warmest slopes go to Nebbiolo, cooler ones to Barbera, the coolest and highest to Dolcetto or Moscato. These vineyard landscapes are UNESCO World Heritage. Alba is also famous for white truffles and hazelnuts.",
       "highlight": "Best slopes for Nebbiolo"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Piedmont makes many IGT wines.",
-      "answer": false,
-      "explanation": "Not true. Piedmont has no IGT; its wines are DOC or DOCG."
+      "type": "selectMultiple",
+      "prompt": "What describes Piedmont?",
+      "options": [
+        "Surrounded by mountains",
+        "Autumn fog",
+        "Long ripening seasons",
+        "A hot coastal plain"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Piedmont is inland and hilly, with no coast."
     },
     {
       "type": "summary",

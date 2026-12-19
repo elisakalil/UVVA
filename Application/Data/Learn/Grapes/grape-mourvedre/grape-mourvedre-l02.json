@@ -14,41 +14,41 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "On a world map of Mourvèdre vines, Spain has more than France.",
+      "answer": true,
+      "explanation": "There it's Monastrell, the grape of the hot south-east."
+    },
+    {
       "type": "concept",
       "title": "Main regions",
-      "body": "Spain has the most, mainly in Jumilla, Yecla, Alicante and Valencia, as Monastrell. In France, it's the star of Bandol in Provence and a partner in the southern Rhône and Languedoc. Australia grows it in the Barossa and McLaren Vale; California in Contra Costa and Paso Robles.",
+      "body": "Spain grows the most, in Jumilla, Yecla, Alicante and Valencia. In France, it's the star of Bandol, in Provence, and a partner in the southern Rhône and Languedoc. Australia grows it in the Barossa and McLaren Vale; California in Paso Robles and Contra Costa.",
       "highlight": "Spain, Provence, Australia, California"
     },
     {
+      "type": "multipleChoice",
+      "prompt": "In a GSM blend, what does Mourvèdre bring?",
+      "options": [
+        "Tannin, dark fruit and savoury depth",
+        "Red fruit and alcohol",
+        "Floral aroma",
+        "Lighter colour"
+      ],
+      "answer": 0,
+      "explanation": "Grenache brings red fruit and alcohol; Syrah, colour and spice."
+    },
+    {
       "type": "concept",
-      "title": "Blending",
-      "body": "Mourvèdre is the M in GSM blends, with Grenache and Syrah. Grenache brings red fruit and alcohol, Syrah colour and spice, Mourvèdre tannin, dark fruit and a savoury frame that helps the blend age. In Châteauneuf-du-Pape, some estates use a high share, like Château de Beaucastel.",
+      "title": "Blends and climate",
+      "body": "Mourvèdre is the M in GSM: its tannin and savoury frame help the blend age. Some Châteauneuf estates, like Château de Beaucastel, use a lot. It needs a long, hot season, often picked in October, and likes sea breezes, which is why coastal Bandol suits it.",
       "highlight": "The M in GSM"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does Mourvèdre bring to a GSM blend?",
-      "options": [
-        "Red fruit and alcohol",
-        "Tannin, dark fruit and savouriness",
-        "Floral aroma",
-        "Lower colour"
-      ],
-      "answer": 1,
-      "explanation": "Mourvèdre adds structure and savoury depth; Grenache brings red fruit."
-    },
-    {
-      "type": "concept",
-      "title": "Climate",
-      "body": "Mourvèdre needs a long, hot season, often harvested in October. It likes sea breezes and some water near the roots, which is why coastal Bandol suits it. It's drought-tolerant once established, and resists oxidation in winemaking. On its own roots in sandy soils, it survives in parts of Spain.",
-      "highlight": "Heat, sea breeze, late harvest"
-    },
-    {
       "type": "selectMultiple",
-      "prompt": "Which describe Mourvèdre's needs?",
+      "prompt": "What does Mourvèdre need?",
       "options": [
         "A long, hot season",
-        "Late harvest",
+        "A late harvest",
         "Sea breezes help",
         "A cool, short season"
       ],
@@ -57,7 +57,7 @@
         1,
         2
       ],
-      "explanation": "In cool, short seasons it won't ripen."
+      "explanation": "In a cool, short season it won't ripen."
     },
     {
       "type": "summary",
@@ -65,7 +65,7 @@
       "points": [
         "Spain grows the most, as Monastrell",
         "Mourvèdre is the M in GSM, adding structure",
-        "It needs heat, a long season and likes the sea"
+        "It needs heat and a long season, and likes the sea"
       ]
     }
   ]

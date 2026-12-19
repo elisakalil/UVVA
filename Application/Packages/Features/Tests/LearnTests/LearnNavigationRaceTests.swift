@@ -268,9 +268,7 @@ struct LearnNavigationRaceTests {
         player.tapOption(2)
         player.primary()
         player.primary()
-        player.primary()
         player.tapOption(0)
-        player.primary()
         player.primary() // Completing the lesson saves before the Summary.
         try await waitUntil { !model.uiModel.isLoadingLesson }
         #expect(player.isSummary)

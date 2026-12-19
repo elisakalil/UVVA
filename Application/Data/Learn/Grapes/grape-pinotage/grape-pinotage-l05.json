@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "A Cape blend contains a significant share of Pinotage.",
       "answer": true,
-      "explanation": "Yes. Usually 30 to 70%, blended with Bordeaux grapes or Shiraz."
+      "explanation": "Usually 30 to 70%."
     },
     {
       "type": "selectMultiple",
@@ -61,14 +61,14 @@
         "Light and fruity",
         "Coffee style",
         "Rosé",
-        "Botrytised sweet white"
+        "Sweet botrytised white"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Pinotage is a black grape; it doesn't make botrytised white wine."
+      "explanation": "Pinotage is a black grape."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "Mendoza"
       ],
       "answer": "Stellenbosch",
-      "explanation": "Stellenbosch is home to the university where it was created, and its main region."
+      "explanation": "Home of the university where it was created."
     },
     {
       "type": "summary",

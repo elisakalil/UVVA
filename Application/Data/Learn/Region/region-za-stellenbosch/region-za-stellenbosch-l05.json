@@ -52,35 +52,35 @@
       "type": "trueFalse",
       "prompt": "Pinotage is a cross of Pinot Noir and Cabernet Sauvignon.",
       "answer": false,
-      "explanation": "Not true. It's Pinot Noir and Cinsault."
+      "explanation": "It's Pinot Noir and Cinsault."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which cool Stellenbosch's vineyards?",
+      "prompt": "Which are South African wine terms?",
       "options": [
-        "False Bay breezes",
-        "The Cape Doctor",
-        "Mountain altitude",
-        "Desert heat"
+        "Wine of Origin",
+        "Ward",
+        "Cape blend",
+        "Grand Cru"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Desert heat doesn't cool anything."
+      "explanation": "Grand Cru is French."
     },
     {
       "type": "fillBlank",
-      "prompt": "South Africa's Wine of Origin system began in ____.",
+      "prompt": "A Cape blend contains a good share of ____.",
       "options": [
-        "1973",
-        "1679",
-        "1925",
-        "2016"
+        "Pinotage",
+        "Riesling",
+        "Nebbiolo",
+        "Gamay"
       ],
-      "answer": "1973",
-      "explanation": "In 1973."
+      "answer": "Pinotage",
+      "explanation": "Usually with Bordeaux grapes or Shiraz."
     },
     {
       "type": "summary",

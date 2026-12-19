@@ -22,7 +22,7 @@
         "Premier Cru",
         "Grand Cru"
       ],
-      "explanation": "Grand Cru is the top, about 1% of production."
+      "explanation": "Grand Cru is the top, about 1% of the wine."
     },
     {
       "type": "matchPairs",
@@ -45,29 +45,29 @@
           "right": "Rounder Chardonnay"
         }
       ],
-      "explanation": "Burgundy runs north to south."
+      "explanation": "Burgundy runs from north to south."
     },
     {
       "type": "multipleChoice",
       "prompt": "Who first mapped Burgundy's climats?",
       "options": [
-        "Benedictine and Cistercian monks",
+        "Monks",
         "Napoleon",
         "Dutch merchants",
         "The English"
       ],
       "answer": 0,
-      "explanation": "Monks studied and enclosed the plots."
+      "explanation": "Benedictine and Cistercian monks studied and walled the plots."
     },
     {
       "type": "trueFalse",
       "prompt": "Burgundy usually blends many grapes in each wine.",
       "answer": false,
-      "explanation": "Not true. Wines are usually one grape from one place."
+      "explanation": "Wines are usually one grape from one place."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Burgundy's main grapes?",
+      "prompt": "Which are Burgundy's grapes?",
       "options": [
         "Pinot Noir",
         "Chardonnay",

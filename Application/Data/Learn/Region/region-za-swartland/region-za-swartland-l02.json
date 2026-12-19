@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Chenin Blanc",
-      "body": "Swartland is famous for old-vine Chenin Blanc, from dry-farmed bush vines, some over 50 years old. The wines are concentrated, textured and mineral, with quince, stone fruit, honey and fresh acidity, often fermented in old barrels or concrete. Chenin is often blended with other white grapes, like Grenache Blanc, Clairette, Roussanne and Viognier, in Cape white blends.",
-      "highlight": "Old-vine Chenin and white blends"
+      "type": "trueFalse",
+      "prompt": "Some Swartland Chenin Blanc comes from vines over 50 years old.",
+      "answer": true,
+      "explanation": "Old vines give concentrated, textured wines."
     },
     {
       "type": "concept",
-      "title": "Syrah and Grenache",
-      "body": "Rhône grapes suit the heat and drought: Syrah gives peppery, savoury reds; Grenache gives red fruit and spice; Cinsault, light, fresh reds; Mourvèdre and Carignan add structure. Blends of these, inspired by the Rhône, are a Swartland signature. Sadie Family's Columella is a famous Syrah-led blend.",
+      "title": "Chenin Blanc",
+      "body": "Old-vine Chenin is concentrated and textured, with quince, stone fruit, honey and fresh acidity, often fermented in old barrels or concrete. It's often blended with Rhône whites like Roussanne.",
+      "highlight": "Old-vine Chenin"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which grapes suit Swartland's heat and drought?",
+      "options": [
+        "Rhône grapes like Syrah and Grenache",
+        "Riesling",
+        "Pinot Noir",
+        "Müller-Thurgau"
+      ],
+      "answer": 0,
+      "explanation": "They come from France's warm south."
+    },
+    {
+      "type": "concept",
+      "title": "Rhône reds",
+      "body": "Syrah gives peppery, savoury reds; Grenache, red fruit and spice; Cinsault, light, fresh reds. Blends of these, inspired by the Rhône, are a Swartland signature, like Sadie's Columella.",
       "highlight": "Rhône-style reds"
     },
     {
@@ -49,27 +67,11 @@
       "explanation": "Swartland mixes Chenin and Rhône grapes."
     },
     {
-      "type": "tip",
-      "body": "Look for the Swartland Independent seal on the bottle. It marks wines made under the group's minimal-intervention rules."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which white grape is Swartland most famous for?",
-      "options": [
-        "Chenin Blanc",
-        "Riesling",
-        "Sauvignon Blanc",
-        "Albariño"
-      ],
-      "answer": 0,
-      "explanation": "Old-vine Chenin Blanc."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Old-vine Chenin Blanc is Swartland's white signature",
-        "Cape white blends mix Chenin with Rhône whites",
+        "White blends mix Chenin with Rhône whites",
         "Syrah, Grenache and Cinsault lead the reds"
       ]
     }

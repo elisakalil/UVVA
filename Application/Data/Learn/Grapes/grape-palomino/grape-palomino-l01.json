@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A blank page",
-      "body": "Palomino, or Palomino Fino, is a white grape with low acidity, low sugar and neutral flavours: a little apple, almond and salt. As a table wine, it's simple and soft. But as a base for Sherry, its neutrality is perfect: flor yeast, oxygen and the solera write the flavour onto it.",
-      "highlight": "Neutral, low acid, low sugar"
+      "type": "trueFalse",
+      "prompt": "A grape with almost no aroma can still make one of the world's most complex wines.",
+      "answer": true,
+      "explanation": "Palomino is a blank page; Sherry's ageing writes the flavour."
     },
     {
       "type": "concept",
-      "title": "Why neutral works",
-      "body": "Sherry's flavours come from how it's aged, not from the grape. A strongly aromatic grape would compete with flor's bready, saline notes or with the nutty notes of oxidation. Palomino's low sugar means base wines at 11 to 12.5% alcohol, easy to fortify to the levels needed for each style.",
-      "highlight": "Ageing writes the flavour"
+      "title": "A blank page",
+      "body": "Palomino is a white grape with low acidity, low sugar and neutral flavours: a little apple, almond and salt. As a table wine, it's simple and soft. As the base for Sherry, that neutrality is perfect: yeast, oxygen and time write the flavour onto it.",
+      "highlight": "Neutral, low acid, low sugar"
     },
     {
       "type": "multipleChoice",
       "prompt": "Why is Palomino's neutrality an advantage for Sherry?",
       "options": [
-        "Ageing, not the grape, creates Sherry's flavours",
+        "Ageing, not the grape, creates the flavour",
         "It makes Sherry sweet",
         "It adds colour",
         "It adds tannin"
       ],
       "answer": 0,
-      "explanation": "Flor and oxidation create the flavours; a neutral grape lets them show."
+      "explanation": "A neutral grape lets the work of ageing show."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "As an unfortified table wine, Palomino is pale, soft and neutral. In Sherry, its flavour is hidden under flor's bread, almond and salt in Fino, or the walnut and caramel of Oloroso. Palomino's real identity is the Sherry family.",
-      "highlight": "Its identity is Sherry"
+      "title": "Easy to fortify",
+      "body": "An aromatic grape would compete with Sherry's bready, salty or nutty notes. Palomino's low sugar gives base wines of 11 to 12.5% alcohol, easy to fortify, meaning to strengthen with grape spirit, to the level each style needs.",
+      "highlight": "Ageing writes the flavour"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Palomino is a highly aromatic grape.",
-      "answer": false,
-      "explanation": "Not true. It's very neutral, which is why it suits Sherry."
+      "type": "selectMultiple",
+      "prompt": "Which describe Palomino as a grape?",
+      "options": [
+        "Neutral",
+        "Low acidity",
+        "Low sugar",
+        "Highly aromatic"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its lack of aroma is the whole point."
     },
     {
       "type": "summary",

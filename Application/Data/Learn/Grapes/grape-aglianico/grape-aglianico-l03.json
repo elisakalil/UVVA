@@ -14,20 +14,38 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Taurasi",
-      "body": "Taurasi, in Irpinia, Campania, became Southern Italy's first DOCG in 1993. It must be at least 85% Aglianico and age at least three years, one in wood; Riserva needs four years, 18 months in wood. The wines are powerful, tannic and long-lived, with black fruit, tar and earth. Mastroberardino kept the tradition alive after the war.",
-      "highlight": "First southern DOCG, 1993"
+      "type": "multipleChoice",
+      "prompt": "A wine shop has Taurasi and Aglianico del Vulture. Which comes from Campania?",
+      "options": [
+        "Taurasi",
+        "Aglianico del Vulture",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "Taurasi is in Irpinia, Campania; Vulture is in Basilicata."
     },
     {
       "type": "concept",
-      "title": "Aglianico del Vulture",
-      "body": "On Monte Vulture in Basilicata, vineyards sit at 200 to 800 m on volcanic tuff. Aglianico del Vulture is the DOC; Aglianico del Vulture Superiore became DOCG in 2010, with longer ageing. The style is often slightly fresher and more mineral than Taurasi, with the same firm structure.",
-      "highlight": "Vulture: volcanic and fresh"
+      "title": "Taurasi",
+      "body": "Taurasi, in Irpinia, was the first DOCG, Italy's top category, in the south. It must be at least 85% Aglianico and age at least three years, one in wood; Riserva four. It's powerful and long-lived. Mastroberardino kept the tradition alive after the war.",
+      "highlight": "The south's first DOCG"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Taurasi must age at least three years before release.",
+      "answer": true,
+      "explanation": "One of them in wood; Riserva needs four."
+    },
+    {
+      "type": "concept",
+      "title": "Vulture",
+      "body": "On Monte Vulture, vines grow at 200 to 800 m on tuff, a rock of compacted volcanic ash. Aglianico del Vulture Superiore is the DOCG. Vulture is often leaner and more mineral; Taurasi fuller, with more oak. Both need ten years or more in bottle.",
+      "highlight": "Taurasi fuller, Vulture leaner"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each wine to its region.",
+      "prompt": "Match each name to its place or role.",
       "pairs": [
         {
           "left": "Taurasi",
@@ -49,30 +67,12 @@
       "explanation": "Aglianico's great wines come from inland hills."
     },
     {
-      "type": "concept",
-      "title": "Comparing them",
-      "body": "Both are serious, age-worthy wines. Taurasi is often fuller and more powerful, with more oak influence. Vulture can be leaner and more mineral, with high acidity. Both benefit from 10 years or more in bottle and are best decanted when young.",
-      "highlight": "Taurasi fuller; Vulture leaner"
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Taurasi became southern Italy's first ____ in 1993.",
-      "options": [
-        "DOCG",
-        "IGT",
-        "DOC",
-        "PDO"
-      ],
-      "answer": "DOCG",
-      "explanation": "Taurasi was the first DOCG of Italy's south."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Taurasi is Campania's DOCG Aglianico, powerful and long-lived",
         "Aglianico del Vulture grows on an extinct volcano",
-        "Both need years in bottle and suit decanting"
+        "Both need years in bottle"
       ]
     }
   ]

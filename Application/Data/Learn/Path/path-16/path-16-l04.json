@@ -8,54 +8,64 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Separate facts from myths about minerality",
     "Explain how soil affects water and heat",
-    "Explain the main nutrients and vigour",
-    "Separate facts from myths about minerality"
+    "Explain nitrogen and vigour"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Water and heat",
-      "body": "Soil texture controls water. Sand and gravel drain fast; clay holds water. Deep soils let roots explore. Stony surfaces radiate heat at night, as in Châteauneuf-du-Pape's galets. Dark soils absorb more heat; pale chalk reflects it. Drainage and water supply matter more for quality than chemistry.",
-      "highlight": "Water first, then heat"
+      "type": "trueFalse",
+      "prompt": "The taste of slate in a Mosel Riesling comes straight from minerals the vine absorbs.",
+      "answer": false,
+      "explanation": "Minerals in wine are far too low to taste. Slate shapes the wine through heat and drainage."
     },
     {
       "type": "concept",
-      "title": "Nutrients and vigour",
-      "body": "Vines need nitrogen, potassium, phosphorus and trace elements. Too much nitrogen gives vigour: dense leaves shade the fruit, and ripening suffers. Too little stunts the vine and can cause stuck fermentations, because yeast also needs nitrogen. Growers balance this with cover crops, compost and careful fertilising.",
+      "title": "Water first, then heat",
+      "body": "Soil shapes wine mainly through water and heat. Sand and gravel drain fast; clay holds water. Stones radiate warmth at night; pale chalk reflects light. The mineral sensation in wine probably comes from acidity, not rocks.",
+      "highlight": "Soil works through water and heat"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "How does soil really influence a wine?",
+      "options": [
+        "Through the water it holds or drains",
+        "Through the heat it stores",
+        "By passing on the taste of rocks",
+        "Through how deep roots can go"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Soil acts through water, heat and rooting depth. Rock flavour doesn't travel into the wine."
+    },
+    {
+      "type": "concept",
+      "title": "Nitrogen and vigour",
+      "body": "Vines need nitrogen, but too much gives vigour: dense leaves shade the fruit and ripening suffers. Too little stunts the vine and can stall fermentation, as yeast needs nitrogen too. Cover crops and compost keep the balance.",
       "highlight": "Too much nitrogen: leaves over fruit"
     },
     {
       "type": "multipleChoice",
       "prompt": "What problem can too much nitrogen cause in a vineyard?",
       "options": [
-        "Too little leaf growth",
-        "Excess vigour that shades the fruit",
+        "Too few leaves",
+        "Too much leaf growth that shades the fruit",
         "Higher acidity",
         "Frost damage"
       ],
       "answer": 1,
-      "explanation": "High nitrogen pushes leaf and shoot growth, shading the fruit and slowing ripening."
-    },
-    {
-      "type": "concept",
-      "title": "Minerality",
-      "body": "Many tasters describe wines as mineral, saline or stony. But vines don't transfer the taste of rocks into the wine: minerals in wine are present in tiny amounts, far below what we can taste. The sensation probably comes from high acidity, low fruit intensity, reduction compounds and sometimes salt. Soil influences wine through water and heat, not by direct flavour.",
-      "highlight": "Soil shapes wine through water, not taste"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "The flavour of slate in a Mosel Riesling comes directly from minerals absorbed by the vine.",
-      "answer": false,
-      "explanation": "Not true. Mineral levels in wine are far too low to taste. Slate influences the wine through heat and drainage, and the mineral sensation is likely linked to acidity and other compounds."
+      "explanation": "High nitrogen pushes leaves and shoots, shading the fruit and slowing ripening."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Soil matters mainly through water supply and heat",
-        "Nitrogen must be balanced: too much brings vigour, too little stresses yeast",
-        "Minerality is real as a sensation, but not a direct taste of rocks"
+        "Minerality is a real sensation, but not a direct taste of rocks",
+        "Soil matters mainly through water and heat",
+        "Nitrogen must be balanced: too much brings excess leaves"
       ]
     }
   ]

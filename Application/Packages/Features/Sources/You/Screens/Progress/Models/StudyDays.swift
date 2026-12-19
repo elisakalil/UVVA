@@ -14,6 +14,10 @@ struct StudyDays: Equatable {
     var thisWeek: [Bool] = []
     /// Today's place in `thisWeek`.
     var todayIndex: Int = 0
+    /// This week's days, at the start of each, in the same order as `thisWeek`.
+    var thisWeekDates: [Date] = []
+    /// Every day with a finished lesson, at the start of the day.
+    var studiedDates: Set<Date> = []
 }
 
 struct StudyMonth: Equatable, Identifiable {

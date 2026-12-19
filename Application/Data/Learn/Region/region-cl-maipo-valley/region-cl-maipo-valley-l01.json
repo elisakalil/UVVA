@@ -14,40 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You land in Santiago and see vineyards from the plane, right at the edge of the city. Which valley is it?",
+      "options": [
+        "The Maipo Valley",
+        "The Douro Valley",
+        "Napa Valley",
+        "The Loire Valley"
+      ],
+      "answer": 0,
+      "explanation": "Maipo surrounds Chile's capital, between the Andes and the coast."
+    },
+    {
       "type": "concept",
       "title": "Santiago's valley",
-      "body": "The Maipo Valley surrounds Chile's capital, Santiago, in the north of the Central Valley. It stretches from the Andes in the east toward the Coastal Range in the west, following the Maipo river. It's small by Chilean standards, about 11,000 hectares, but historically the most important for fine red wine.",
+      "body": "The Maipo Valley follows the Maipo river from the Andes toward the coast. Small by Chilean standards, it's historically the most important for fine red wine. Andean snowmelt irrigates the vines.",
       "highlight": "Around Santiago, along the Maipo river"
     },
     {
+      "type": "trueFalse",
+      "prompt": "Chile's vineyards have never had phylloxera.",
+      "answer": true,
+      "explanation": "Desert, mountains and ocean kept the pest out, so vines grow on their own roots."
+    },
+    {
       "type": "concept",
-      "title": "Mediterranean with Andean breezes",
-      "body": "Maipo has a warm, dry Mediterranean climate: hot summers, mild winters, rain mostly in winter. Cool air flows down from the Andes at night, giving a big day and night swing. Irrigation from the Maipo river, fed by Andean snowmelt, is essential. Like all Chile, it's free of phylloxera, so vines are ungrafted.",
+      "title": "Warm days, cold nights",
+      "body": "Summers are hot and dry; rain falls mostly in winter. At night, cold air slides down from the Andes, so the gap between day and night is large. That keeps the wines fresh.",
       "highlight": "Warm days, Andean night air"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What cools the Maipo Valley at night?",
-      "options": [
-        "Cold air flowing down from the Andes",
-        "Ocean fog",
-        "Snow",
-        "Rain"
+      "type": "matchPairs",
+      "prompt": "Match each estate to its founding year.",
+      "pairs": [
+        {
+          "left": "Cousiño Macul",
+          "right": "1856"
+        },
+        {
+          "left": "Santa Rita",
+          "right": "1880"
+        },
+        {
+          "left": "Concha y Toro",
+          "right": "1883"
+        },
+        {
+          "left": "Almaviva",
+          "right": "1997"
+        }
       ],
-      "answer": 0,
-      "explanation": "Mountain air drains into the valley."
-    },
-    {
-      "type": "concept",
-      "title": "History",
-      "body": "In the mid-19th century, wealthy Chilean families, inspired by Bordeaux, brought French grapes, mostly before phylloxera reached Europe's vineyards. They founded estates near Santiago, like Cousiño Macul, 1856, Santa Rita, 1880, and Concha y Toro, 1883, now Chile's largest wine company. Chilean Cabernet's reputation began here.",
-      "highlight": "Cousiño Macul, Santa Rita, Concha y Toro"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Chile's vineyards are free of phylloxera.",
-      "answer": true,
-      "explanation": "Yes. Its natural barriers have kept it out, so vines are ungrafted."
+      "explanation": "Rich families brought Bordeaux grapes to Maipo in the 19th century."
     },
     {
       "type": "summary",

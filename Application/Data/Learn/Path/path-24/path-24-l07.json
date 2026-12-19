@@ -10,7 +10,7 @@
   "objectives": [
     "Compare three southern hemisphere countries",
     "Link regions to grapes",
-    "Explain climate and labelling in each"
+    "Explain climate in each"
   ],
   "steps": [
     {
@@ -42,21 +42,21 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why does South Australia have very old ungrafted vines?",
+      "prompt": "Why does South Australia have very old vines on their own roots?",
       "options": [
-        "Phylloxera never arrived thanks to quarantine",
+        "Quarantine kept phylloxera out",
         "Grafting is illegal",
-        "Vines were replanted recently",
+        "The vines were replanted",
         "Its soils are volcanic"
       ],
       "answer": 0,
-      "explanation": "Strict quarantine has kept phylloxera out."
+      "explanation": "Strict quarantine kept the root pest away."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which cool influences shape South Africa's Cape?",
+      "prompt": "What cools South Africa's Cape?",
       "options": [
-        "The Benguela Current",
+        "A cold ocean current",
         "The Cape Doctor wind",
         "Altitude in places like Elgin",
         "Monsoon rains"
@@ -66,13 +66,13 @@
         1,
         2
       ],
-      "explanation": "The Cape has a Mediterranean climate with dry summers, not monsoons."
+      "explanation": "The Cape has dry summers, not monsoons."
     },
     {
       "type": "trueFalse",
       "prompt": "Central Otago has a maritime climate.",
       "answer": false,
-      "explanation": "Not true. It's New Zealand's only continental region."
+      "explanation": "It's New Zealand's only continental region."
     },
     {
       "type": "fillBlank",
@@ -90,7 +90,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Australia ranges from hot Barossa to cool Tasmania",
+        "Australia goes from hot Barossa to cool Tasmania",
         "New Zealand is maritime, except continental Central Otago",
         "South Africa is cooled by ocean winds, with Chenin and Pinotage as signatures",
         "Old vines matter in all three countries"

@@ -23,7 +23,7 @@
         "Pinot Noir and Chardonnay"
       ],
       "answer": 0,
-      "explanation": "DNA confirmed this in 1996."
+      "explanation": "DNA confirmed it in 1996."
     },
     {
       "type": "matchPairs",
@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Sunlight on the bunches helps lower pyrazine levels.",
+      "prompt": "Sun on the bunches helps lower pyrazines.",
       "answer": true,
-      "explanation": "Yes. Pyrazines break down as grapes ripen, especially when exposed to light."
+      "explanation": "They break down as grapes ripen in the light."
     },
     {
       "type": "selectMultiple",
@@ -60,15 +60,15 @@
       "options": [
         "Thick skins",
         "High tannin",
-        "Early ripening",
-        "Blackcurrant aromas"
+        "Cassis aromas",
+        "Early ripening"
       ],
       "answers": [
         0,
         1,
-        3
+        2
       ],
-      "explanation": "Cabernet ripens late, not early."
+      "explanation": "Cabernet ripens late."
     },
     {
       "type": "fillBlank",
@@ -80,13 +80,13 @@
         "volcanic ash"
       ],
       "answer": "gravel",
-      "explanation": "Gravel drains and stores heat, helping Cabernet ripen."
+      "explanation": "Gravel drains and stores heat."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Cabernet gives blackcurrant, cedar, firm tannin and acidity",
+        "Cabernet gives cassis, cedar, firm tannin and acidity",
         "Bordeaux's Left Bank is its model; Napa its New World star",
         "Pyrazines give green notes when it's not fully ripe",
         "It suits red meat and can age for decades"

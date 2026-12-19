@@ -1,3 +1,4 @@
+import Core
 import DesignSystem
 import SwiftUI
 
@@ -15,6 +16,10 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
     @State private var confirming: ConfirmKind?
 
     var body: some View {
+        screen.analyticsScreen("settings")
+    }
+
+    @ViewBuilder private var screen: some View {
         let model = viewModel.uiModel
         VStack(spacing: 14) {
             YouPanel {
@@ -59,6 +64,17 @@ struct SettingsTabView<ViewModel: SettingsViewModelProtocol>: View {
             .tint(UVVAColor.creamFill)
             .padding(.horizontal, 6)
             .padding(.top, 10)
+
+            // YOU-R22a: the same toggle as the map's, for the usage data.
+            Toggle(isOn: Binding(get: { viewModel.sharesUsageData },
+                                 set: { viewModel.setSharesUsageData($0) })) {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(viewModel.uiModel.shareUsageDataText).font(UVVAFont.sans(14))
+                    Text(viewModel.uiModel.shareUsageDataNote).font(UVVAFont.sans(12)).lineSpacing(4).opacity(0.8)
+                }
+            }
+            .tint(UVVAColor.creamFill)
+            .padding(.horizontal, 6)
 
             if let notice = viewModel.uiModel.notice {
                 Text(notice).font(UVVAFont.sans(12)).opacity(0.8).multilineTextAlignment(.center)

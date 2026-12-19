@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A Barossa grower shows you Shiraz vines planted in the 1840s, still ungrafted. How did they survive?",
+      "options": [
+        "Phylloxera never reached South Australia",
+        "They were replanted",
+        "They grow in greenhouses",
+        "They're regrafted every year"
+      ],
+      "answer": 0,
+      "explanation": "Phylloxera, an insect that attacks roots, killed vines worldwide; quarantine kept it out."
+    },
+    {
       "type": "concept",
       "title": "Ripe and rich",
-      "body": "The Barossa Valley, north-east of Adelaide, is warm and dry. Shiraz there is full-bodied, around 14.5 to 15% alcohol, with ripe blackberry, plum, chocolate, liquorice and often American oak's vanilla and coconut. Tannins are soft and ripe. It's the style that made Australian Shiraz famous worldwide.",
+      "body": "The Barossa Valley, near Adelaide, is warm and dry. Its Shiraz is full-bodied, around 14.5 to 15% alcohol, with blackberry, plum, chocolate and liquorice. American oak often adds vanilla and coconut. Tannins are soft and ripe.",
       "highlight": "Full, ripe, chocolatey"
     },
     {
-      "type": "concept",
-      "title": "Old vines",
-      "body": "Phylloxera never reached South Australia, so the Barossa has some of the oldest Shiraz vines in the world, some planted in the 1840s by Silesian settlers. Old vines give low yields and concentrated fruit. The Barossa Old Vine Charter classifies Old Vines at 35 years and Ancestor vines at 125 years or more.",
-      "highlight": "Some vines from the 1840s"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does the Barossa have such old Shiraz vines?",
-      "options": [
-        "They were imported recently",
-        "Phylloxera never reached South Australia",
-        "They were replanted in 1990",
-        "They are grafted"
-      ],
-      "answer": 1,
-      "explanation": "Strict quarantine kept phylloxera out, so the original ungrafted vines survive."
+      "type": "trueFalse",
+      "prompt": "Old vines give fewer grapes and more concentrated fruit.",
+      "answer": true,
+      "explanation": "Fewer grapes per vine means more flavour in each one."
     },
     {
       "type": "concept",
-      "title": "Grange",
-      "body": "In 1951, Max Schubert, Penfolds' chief winemaker, made an experimental Shiraz after visiting Bordeaux. Penfolds Grange, aged in new American oak, was first mocked, then celebrated. It became Australia's most famous wine and showed that Shiraz could make world-class, long-lived wines.",
-      "highlight": "Grange: first made in 1951"
+      "title": "Old vines and Grange",
+      "body": "A Barossa charter calls vines over 35 years Old and over 125 years Ancestor. In 1951, Penfolds winemaker Max Schubert made an experimental Shiraz after visiting Bordeaux. Grange was mocked, then celebrated, and proved Shiraz could age for decades.",
+      "highlight": "Grange: Australia's icon"
     },
     {
       "type": "selectMultiple",
@@ -57,15 +57,15 @@
         1,
         3
       ],
-      "explanation": "Barossa Shiraz is deeply coloured and full, not pale."
+      "explanation": "Barossa Shiraz is dark and full, never pale."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Barossa Shiraz is ripe, full and chocolatey",
-        "Old ungrafted vines date back to the 1840s",
-        "Penfolds Grange, from 1951, made Australian Shiraz world-class"
+        "Without phylloxera, ungrafted vines from the 1840s survive",
+        "Penfolds Grange made Australian Shiraz world-class"
       ]
     }
   ]

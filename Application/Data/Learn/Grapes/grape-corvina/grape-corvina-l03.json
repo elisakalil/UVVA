@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Drying for months",
-      "body": "Appassimento is the drying of grapes after harvest. Healthy, loose bunches are picked by hand and laid on bamboo racks or plastic crates in airy lofts, called fruttai. They dry for about 100 to 120 days, losing 30 to 40% of their weight. Sugar, acid and flavour concentrate.",
-      "highlight": "Three to four months in fruttai"
-    },
-    {
-      "type": "concept",
-      "title": "Not just water loss",
-      "body": "Drying is a living process. The berries keep metabolising, changing their chemistry. Some acids decrease, glycerol rises, and new aromas form. Resveratrol and other compounds increase. A little noble rot sometimes develops, adding complexity. The result is dried cherry, raisin and spice flavours.",
-      "highlight": "Grapes keep living as they dry"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How much weight do grapes typically lose during appassimento?",
+      "prompt": "After harvest, Corvina bunches rest in airy lofts for about four months. How much weight do they lose?",
       "options": [
-        "5%",
         "30 to 40%",
+        "5%",
         "80%",
         "None"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "About a third, concentrating sugar, acid and flavour."
     },
     {
       "type": "concept",
-      "title": "Modern fruttai",
-      "body": "Traditionally, grapes dried in attics with open windows, at the mercy of the weather. Today many fruttai have fans and dehumidifiers to control conditions and prevent grey rot. Some producers argue that natural drying gives more complexity; others prefer control. Both are allowed.",
-      "highlight": "Fans and dehumidifiers for control"
+      "title": "Drying for months",
+      "body": "Appassimento is drying grapes after harvest. Healthy, loose bunches are picked by hand and laid on bamboo racks or crates in airy lofts, called fruttai. They dry for about 100 to 120 days. Sugar, acid and flavour concentrate.",
+      "highlight": "Three to four months in fruttai"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Grapes are no longer alive while they dry.",
+      "answer": false,
+      "explanation": "The berries keep working, changing their own chemistry."
+    },
+    {
+      "type": "concept",
+      "title": "A living process",
+      "body": "Drying isn't just water loss: berries keep living, some acids drop, glycerol rises and new aromas form, giving dried cherry, raisin and spice. Modern fruttai use fans and dehumidifiers against grey rot; some prefer natural drying for complexity.",
+      "highlight": "Grapes keep living as they dry"
     },
     {
       "type": "selectMultiple",
@@ -50,14 +50,14 @@
         "Water evaporates",
         "Sugar concentrates",
         "New aromas form",
-        "Grapes ferment fully into wine"
+        "Grapes fully turn into wine"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Fermentation happens after drying, not during."
+      "explanation": "Fermentation comes after drying, not during."
     },
     {
       "type": "summary",

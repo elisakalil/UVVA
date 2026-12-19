@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Dry Furmint",
-      "body": "Dry Furmint's acidity and texture suit rich fish, roast chicken, pork, goose, and creamy Hungarian dishes like chicken paprikash. Its smoky, mineral side suits smoked fish and mushrooms. Serve at 10 to 12 degrees.",
-      "highlight": "Paprikash, pork, smoked fish"
+      "type": "multipleChoice",
+      "prompt": "A creamy chicken paprikash, Hungary's classic. Which wine fits best?",
+      "options": [
+        "A dry Furmint",
+        "A tannic Barolo",
+        "Eszencia by the spoon",
+        "A light Moscato d'Asti"
+      ],
+      "answer": 0,
+      "explanation": "Acidity and texture handle the cream and paprika."
     },
     {
       "type": "concept",
-      "title": "Tokaji Aszú",
-      "body": "Aszú suits foie gras, blue cheese, fruit tarts, apricot desserts and even spicy Asian food. Its acidity keeps it fresh with rich food. Serve at 10 to 12 degrees. It ages for decades: Aszú from the 18th century has been found still drinkable.",
-      "highlight": "Foie gras, blue cheese, apricot tarts"
+      "title": "Dry Furmint",
+      "body": "Dry Furmint's acidity and texture suit rich fish, roast chicken, pork, goose and creamy dishes like paprikash. Its smoky side suits smoked fish and mushrooms. In Brazil, try it with bacalhau or frango com creme. Serve at 10 to 12 °C.",
+      "highlight": "Paprikash, pork, smoked fish"
     },
     {
       "type": "matchPairs",
@@ -49,8 +55,10 @@
       "explanation": "Furmint offers a wine for many courses."
     },
     {
-      "type": "tip",
-      "body": "Louis XIV is said to have called Tokaji the wine of kings and the king of wines. It was served at European courts for centuries."
+      "type": "concept",
+      "title": "Tokaji Aszú",
+      "body": "Aszú suits foie gras, blue cheese, apricot tarts and even spicy food; in Brazil, goiabada with cheese. Serve at 10 to 12 °C. It ages for decades. Louis XIV reportedly called it the wine of kings and the king of wines.",
+      "highlight": "Wine of kings"
     },
     {
       "type": "selectMultiple",
@@ -74,7 +82,7 @@
       "points": [
         "Dry Furmint suits paprikash, pork and smoked fish",
         "Aszú suits foie gras, blue cheese and fruit desserts",
-        "Both are served at 10 to 12 degrees and age well"
+        "Both are served at 10 to 12 °C and age well"
       ]
     }
   ]

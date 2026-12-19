@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Spice and cheese",
-      "body": "Gewürztraminer's perfume and body suit mildly spiced Asian dishes, especially Thai, Indian and Moroccan food, ideally with a touch of sweetness. In Alsace, it's the classic match for Munster, a pungent washed-rind cheese. It also suits foie gras, smoked salmon and ginger.",
-      "highlight": "Munster, mild spice, foie gras"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 10 to 12 degrees, not too cold, or the aromas close up. Most dry Gewürztraminer is best within three to five years. Grand Cru wines age 10 years or more; VT and SGN can age for decades, gaining honey and dried fruit.",
-      "highlight": "10 to 12 degrees"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which cheese is Alsace's classic match for Gewürztraminer?",
+      "prompt": "In Alsace, a pungent washed-rind cheese comes out with Gewürztraminer. Which cheese?",
       "options": [
         "Munster",
         "Mozzarella",
-        "Cheddar",
+        "Minas frescal",
         "Feta"
       ],
       "answer": 0,
-      "explanation": "Munster's pungency meets Gewürztraminer's perfume."
+      "explanation": "Munster's strong smell meets Gewürztraminer's perfume."
     },
     {
-      "type": "tip",
-      "body": "Pair an off-dry Gewürztraminer with Thai green curry. The touch of sugar calms the chilli, and the ginger and lime echo the wine."
+      "type": "concept",
+      "title": "Spice and cheese",
+      "body": "Gewürztraminer suits mildly spiced Thai, Indian and Moroccan food, best with a touch of sweetness in the wine. It also suits foie gras, smoked salmon and ginger. In Brazil, try it with a vatapá or a mild curry.",
+      "highlight": "Munster, mild spice, foie gras"
     },
     {
       "type": "trueFalse",
       "prompt": "Gewürztraminer should be served ice cold to bring out its aromas.",
       "answer": false,
-      "explanation": "Not true. Too cold, its aromas close up. About 10 to 12 degrees is better."
+      "explanation": "Too cold, its aromas close up."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 10 to 12 °C. Most dry Gewürztraminer is best within three to five years. Grand Cru wines age ten years or more; VT and SGN can last decades, gaining honey and dried fruit.",
+      "highlight": "10 to 12 °C"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Gewürztraminer?",
+      "options": [
+        "Mild Thai curry",
+        "Munster cheese",
+        "Foie gras",
+        "Raw oysters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its perfume and weight overwhelm delicate oysters."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Gewürztraminer suits mild spice, Munster and foie gras",
-        "Serve at 10 to 12 degrees",
+        "Serve at 10 to 12 °C",
         "Grand Crus and sweet styles age for decades"
       ]
     }

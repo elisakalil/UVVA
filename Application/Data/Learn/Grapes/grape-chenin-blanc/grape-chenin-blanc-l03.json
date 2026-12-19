@@ -8,26 +8,14 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Name the sweetness terms on Loire labels",
-    "Explain how botrytis affects sweet Chenin",
+    "Read the sweetness terms on Loire labels",
+    "Explain how noble rot affects sweet Chenin",
     "Describe sparkling Chenin"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Sweetness terms",
-      "body": "Loire Chenin labels may say sec, dry; demi-sec, off-dry; moelleux, sweet; or doux, very sweet. Vouvray and Montlouis can be any of these, depending on the vintage: in warm years with botrytis, more sweet wine; in cool years, more dry and sparkling. If no term appears, check the back label or producer.",
-      "highlight": "Sec, demi-sec, moelleux, doux"
-    },
-    {
-      "type": "concept",
-      "title": "Botrytis",
-      "body": "In Anjou's Layon valley, autumn mists bring noble rot. Coteaux du Layon, and its top crus Bonnezeaux and Quarts de Chaume, make sweet wines from botrytised Chenin. Quarts de Chaume became the Loire's first Grand Cru in 2011. Chenin's acidity keeps them fresh, and they can age for 50 years or more.",
-      "highlight": "Quarts de Chaume: first Loire Grand Cru"
-    },
-    {
       "type": "ordering",
-      "prompt": "Order these Loire terms from driest to sweetest.",
+      "prompt": "A Loire label tells you how sweet the wine is. Order these terms from driest to sweetest.",
       "items": [
         "Sec",
         "Demi-sec",
@@ -38,13 +26,13 @@
     },
     {
       "type": "concept",
-      "title": "Sparkling",
-      "body": "Chenin's high acidity makes excellent sparkling wine. Vouvray and Montlouis make pétillant and mousseux; Saumur Brut and Crémant de Loire use Chenin with Chardonnay and Cabernet Franc. They're made by the traditional method, with honeyed, apple flavours.",
-      "highlight": "Saumur Brut, Crémant de Loire"
+      "title": "Sweetness terms",
+      "body": "Loire Chenin labels may say sec, dry; demi-sec, off-dry; moelleux, sweet; or doux, very sweet. Vouvray and Montlouis can be any of these depending on the year: warm years with noble rot give more sweet wine; cool years, more dry and sparkling.",
+      "highlight": "Sec, demi-sec, moelleux, doux"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which Loire appellation became the first Grand Cru in 2011?",
+      "prompt": "Which Loire appellation became the region's first Grand Cru?",
       "options": [
         "Quarts de Chaume",
         "Vouvray",
@@ -52,14 +40,26 @@
         "Muscadet"
       ],
       "answer": 0,
-      "explanation": "Quarts de Chaume makes sweet, botrytised Chenin."
+      "explanation": "It makes sweet Chenin touched by noble rot."
+    },
+    {
+      "type": "concept",
+      "title": "Noble rot and bubbles",
+      "body": "In Anjou's Layon valley, autumn mists bring noble rot, a helpful fungus that concentrates sugar. Coteaux du Layon, Bonnezeaux and Quarts de Chaume make sweet Chenin that ages 50 years. Its acidity also makes fine sparkling Vouvray and Crémant de Loire.",
+      "highlight": "Sweet Layon, sparkling Loire"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Vouvray can be dry, sweet or sparkling, depending on the year.",
+      "answer": true,
+      "explanation": "The vintage decides how much of each style is made."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Sec, demi-sec, moelleux and doux mark sweetness",
-        "Coteaux du Layon and Quarts de Chaume are sweet botrytis wines",
+        "Coteaux du Layon and Quarts de Chaume are sweet noble rot wines",
         "Chenin's acidity makes fine sparkling wine"
       ]
     }

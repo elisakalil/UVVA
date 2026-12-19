@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show Tokaji, the style, Aszú, Szamorodni, Eszencia or dry Furmint, sometimes puttonyos, 5 or 6, the vintage, the producer and often a vineyard, dűlő. Késői szüretelésű means late harvest, a lighter sweet style. Tokaji Aszú usually comes in a 50 cl bottle.",
-      "highlight": "Style, puttonyos, dűlő"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Tokaji Aszú suits foie gras, blue cheese, apricot tarts and fruit desserts; its acidity also works with spicy Asian food and Hungarian dishes with paprika. Dry Furmint suits fish, poultry, pork and goose. Dry Szamorodni suits nuts and aged cheese, like a Sherry. Serve sweet wines at 10 to 12 degrees.",
-      "highlight": "Foie gras, blue cheese, apricot tart"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which food suits Tokaji Aszú?",
       "options": [
@@ -38,12 +26,26 @@
       "explanation": "Rich foie gras suits Aszú's sweetness and acidity."
     },
     {
-      "type": "tip",
-      "body": "An open bottle of Tokaji Aszú keeps for weeks in the fridge, thanks to its sugar and acidity."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show Tokaji, the style, like Aszú or Szamorodni, the vintage, the producer and often a dűlő. Some Aszú still shows 5 or 6 puttonyos. Aszú usually comes in a half-litre bottle.",
+      "highlight": "Style, puttonyos, dűlő"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "An open bottle of Tokaji Aszú keeps for weeks in the fridge.",
+      "answer": true,
+      "explanation": "Its sugar and acidity protect it."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Aszú suits foie gras, blue cheese and fruit tarts, or a pudim de leite. Dry Furmint suits fish, poultry and pork. Dry Szamorodni suits nuts and aged cheese. Serve sweet wines at 10 to 12 °C.",
+      "highlight": "Foie gras, blue cheese, pudim"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Tokaj label terms?",
+      "prompt": "Which are Tokaj label words?",
       "options": [
         "Aszú",
         "Szamorodni",

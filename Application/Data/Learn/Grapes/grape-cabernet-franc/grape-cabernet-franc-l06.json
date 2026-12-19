@@ -34,7 +34,7 @@
           "right": "Famous Bordeaux estate"
         }
       ],
-      "explanation": "Cabernet Franc has French names and famous homes."
+      "explanation": "Cabernet Franc has French nicknames and famous homes."
     },
     {
       "type": "multipleChoice",
@@ -52,23 +52,23 @@
       "type": "trueFalse",
       "prompt": "Cabernet Franc ripens earlier than Cabernet Sauvignon.",
       "answer": true,
-      "explanation": "Yes, which helps in cooler places."
+      "explanation": "That helps in cooler places."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which aromas are typical of Cabernet Franc?",
+      "prompt": "Which describe Cabernet Franc?",
       "options": [
-        "Raspberry",
-        "Violet",
-        "Leafy or green pepper",
-        "Lychee"
+        "Raspberry and violet",
+        "Leafy notes",
+        "Fresh acidity",
+        "Heavy, jammy fruit"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Lychee belongs to Gewürztraminer."
+      "explanation": "It's fresh and perfumed, not jammy."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "galestro"
       ],
       "answer": "tuffeau",
-      "explanation": "Tuffeau gives structured Cabernet Franc and built the Loire's châteaux."
+      "explanation": "Tuffeau gives structured wines and built the Loire's castles."
     },
     {
       "type": "summary",

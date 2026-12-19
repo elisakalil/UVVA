@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Santorini's vines are ungrafted.",
       "answer": true,
-      "explanation": "Yes. Phylloxera can't survive in its soil."
+      "explanation": "Phylloxera can't survive in its soil."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Santorini PDO white must be at least ____% Assyrtiko.",
+      "prompt": "A white labelled Santorini must be at least ____% Assyrtiko.",
       "options": [
         "75",
         "50",

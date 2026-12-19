@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A rustic grape",
-      "body": "Carignan gives deep-coloured wines with red and black fruit, dried herbs, liquorice and earthy, sometimes meaty notes. It has high acidity, high tannin and can be rustic and astringent when young or overcropped. From old, low-yielding vines, it becomes concentrated and complex.",
-      "highlight": "Dark fruit, herbs, high acid and tannin"
+      "type": "trueFalse",
+      "prompt": "A grape known for cheap bulk wine can also make some of a country's most exciting reds.",
+      "answer": true,
+      "explanation": "That's Carignan's story: from old vines, it's transformed."
     },
     {
       "type": "concept",
-      "title": "Spanish roots",
-      "body": "Carignan comes from Aragón, in Spain, near the town of Cariñena. In Spain it's also called Mazuelo, in Rioja, and Samsó, in Catalonia. In Italy, mainly Sardinia, it's Carignano. It buds late and ripens very late, so it needs heat. It's vigorous and can yield heavily, which is why it became a bulk grape.",
-      "highlight": "From Cariñena in Aragón"
+      "title": "A rustic grape",
+      "body": "Carignan gives deep-coloured wines with red and black fruit, dried herbs, liquorice and earthy notes. It has high acidity and high tannin, and tastes harsh when young or when the vine carries too many grapes. From old, low-yielding vines, it turns concentrated and complex.",
+      "highlight": "High acid, high tannin, earthy"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Carignan buds and ripens late, and yields a lot. What does that say about where it grows?",
+      "options": [
+        "It needs a hot climate",
+        "It suits short, cold summers",
+        "It needs constant rain",
+        "It only grows in mountains"
+      ],
+      "answer": 0,
+      "explanation": "Only long, hot seasons ripen it fully."
+    },
+    {
+      "type": "concept",
+      "title": "Many names",
+      "body": "Carignan comes from Aragón, near the town of Cariñena. Rioja calls it Mazuelo, Catalonia Samsó, and Sardinia Carignano. In blends it adds colour, acidity and structure; its bright acidity sets it apart from Grenache, its usual partner.",
+      "highlight": "Cariñena, Mazuelo, Samsó"
     },
     {
       "type": "matchPairs",
@@ -49,23 +67,11 @@
       "explanation": "Carignan takes a new name in each region."
     },
     {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Carignan often appears in blends, adding colour, acidity and structure. On its own, look for deep colour, bright acidity, firm tannin and earthy, herbal notes. Old-vine examples are richer, with dark fruit and spice. Its high acidity sets it apart from Grenache, its usual partner.",
-      "highlight": "Bright acid, firm tannin, earthy"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Carignan buds and ripens early.",
-      "answer": false,
-      "explanation": "Not true. It buds and ripens late, so it needs a hot climate."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Carignan has high acidity, high tannin and earthy notes",
-        "It comes from Cariñena in Aragón and has many names",
+        "It comes from Cariñena, in Aragón, and has many names",
         "It ripens late and needs heat"
       ]
     }

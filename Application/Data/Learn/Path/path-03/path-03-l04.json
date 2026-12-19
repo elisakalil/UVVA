@@ -14,34 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Cabernet Sauvignon",
-      "body": "Cabernet Sauvignon has small, thick-skinned berries, which give deep colour, high tannin and high acidity. Its flavours are blackcurrant and black cherry, with mint, cedar and sometimes green pepper. It ripens late, so it needs a warm site. Bordeaux's Médoc made it famous, and Napa Valley made it a star of the New World.",
-      "highlight": "Cabernet: blackcurrant, high tannin"
-    },
-    {
-      "type": "concept",
-      "title": "Merlot",
-      "body": "Merlot has bigger, thinner-skinned berries and ripens about two weeks earlier than Cabernet. Its tannins are softer and its flavours are plum, red and black cherry, with a rounder feel. It suits cooler, clay soils that would leave Cabernet unripe, as on Bordeaux's Right Bank in Pomerol and Saint-Émilion.",
-      "highlight": "Merlot: plum, softer tannin, earlier ripening"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which grape is more likely to give a wine with firm tannin and blackcurrant aromas?",
+      "prompt": "Imagine two grapes side by side: one small with thick skin, the other bigger with thin skin. Which gives the firmer, more tannic wine?",
       "options": [
-        "Merlot",
-        "Cabernet Sauvignon",
-        "Pinot Grigio",
-        "Gamay"
+        "The big, thin-skinned one",
+        "The small, thick-skinned one",
+        "Both the same",
+        "Neither has tannin"
       ],
       "answer": 1,
-      "explanation": "Cabernet's small, thick-skinned berries give more tannin, and blackcurrant is its signature aroma. Merlot is softer, more plum and cherry."
+      "explanation": "Tannin and colour come from the skins, and small, thick-skinned berries have more skin per drop. That is Cabernet Sauvignon."
     },
     {
       "type": "concept",
-      "title": "Why blend them",
-      "body": "Cabernet brings structure and length; Merlot fills the middle with fleshy fruit. Together they make a more complete wine. Blending also spreads risk: if a cool year leaves Cabernet short of ripeness, Merlot, which ripens earlier, can make up the difference. That's the logic of most Bordeaux reds.",
-      "highlight": "Cabernet gives the frame; Merlot fills it in"
+      "title": "Cabernet and Merlot",
+      "body": "Cabernet Sauvignon has small, thick-skinned berries: blackcurrant, cedar, firm tannin, and it ripens late. Merlot has bigger, thinner-skinned berries: plum and cherry, softer tannin, and it ripens about two weeks earlier.",
+      "highlight": "Cabernet: firm. Merlot: soft."
     },
     {
       "type": "selectMultiple",
@@ -51,21 +39,32 @@
         "Plum and soft tannin",
         "Thick skins, high tannin",
         "Blackcurrant and cedar",
-        "Suits cool clay soils"
+        "Ripens late"
       ],
       "answers": [
         0,
-        1,
-        4
+        1
       ],
-      "explanation": "Merlot ripens earlier, is softer and plummy, and copes with cool clay. Thick skins, high tannin and blackcurrant are Cabernet's signature."
+      "explanation": "Merlot ripens earlier and is softer and plummy. Thick skins, blackcurrant and late ripening are Cabernet's."
+    },
+    {
+      "type": "concept",
+      "title": "Why blend them",
+      "body": "Cabernet gives structure; Merlot fills the middle with fleshy fruit. Blending also spreads risk: in a cool year, the earlier Merlot makes up for an unripe Cabernet. That is the logic of most Bordeaux reds.",
+      "highlight": "One frames, the other fills"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "In a cool year, a Bordeaux producer leans on Merlot because it ripens earlier.",
+      "answer": true,
+      "explanation": "Merlot ripens about two weeks before Cabernet, so it is the safer half of the blend when summer is short."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Cabernet Sauvignon gives blackcurrant, high tannin and acidity",
-        "Merlot gives plum and softer tannins, ripening earlier",
+        "Cabernet Sauvignon gives blackcurrant, firm tannin and acidity",
+        "Merlot gives plum and softer tannin, and ripens earlier",
         "Blending them balances structure and fruit, and spreads risk"
       ]
     }

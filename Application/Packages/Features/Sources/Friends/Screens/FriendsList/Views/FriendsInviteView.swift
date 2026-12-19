@@ -17,5 +17,6 @@ struct FriendsInviteView: View {
         } onFinish: {
             onFinish()
         }
+        .environment(\.shareContent, "invite")
     }
 }

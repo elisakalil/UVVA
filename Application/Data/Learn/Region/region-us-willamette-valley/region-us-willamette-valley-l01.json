@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In 1965, a young grower planted Pinot Noir in Oregon. Everyone said it was too cold and wet. What happened?",
+      "options": [
+        "His wine later rivalled Burgundy in a Paris tasting",
+        "The vines all died",
+        "He switched to Cabernet",
+        "He moved to Napa"
+      ],
+      "answer": 0,
+      "explanation": "David Lett's Eyrie Pinot Noir placed high against Burgundy in 1979."
+    },
+    {
       "type": "concept",
       "title": "Between two ranges",
-      "body": "The Willamette Valley runs about 240 km south from Portland, Oregon, between the Coast Range to the west and the Cascade Mountains to the east. It's Oregon's largest and most important wine region, with over 70% of the state's vineyards, about 11,000 hectares, and at about 45 degrees north, Burgundy's latitude.",
-      "highlight": "45 degrees north, like Burgundy"
+      "body": "The Willamette Valley runs south from Portland, Oregon, between the Coast Range and the Cascades. It holds most of Oregon's vineyards, at about 45 degrees north, Burgundy's latitude.",
+      "highlight": "Burgundy's latitude"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A gap in the coastal hills lets cool ocean wind into the valley each afternoon.",
+      "answer": true,
+      "explanation": "The Van Duzer Corridor keeps acidity fresh."
     },
     {
       "type": "concept",
       "title": "Cool and wet",
-      "body": "The climate is cool and maritime: wet, mild winters and warm, dry summers, with long, cool autumns. The Coast Range blocks much Pacific rain and cold air, but the Van Duzer Corridor, a gap in the range, lets cool ocean winds in each afternoon, preserving acidity. Autumn rain at harvest is a risk.",
-      "highlight": "Coast Range shelter, Van Duzer winds"
+      "body": "The climate is cool and maritime: wet winters, warm dry summers and long, cool autumns. Autumn rain at harvest is the big risk. In 1987, Burgundy's Joseph Drouhin bought land here: a vote of confidence.",
+      "highlight": "Cool, maritime, Drouhin"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is the Van Duzer Corridor?",
+      "type": "selectMultiple",
+      "prompt": "What describes the Willamette Valley?",
       "options": [
-        "A gap that lets cool ocean wind into the valley",
-        "A river",
-        "A grape",
-        "A winery"
+        "Cool climate",
+        "Burgundy's latitude",
+        "Small family wineries",
+        "A hot desert"
       ],
-      "answer": 0,
-      "explanation": "It cools vineyards in the afternoon."
-    },
-    {
-      "type": "concept",
-      "title": "Pioneers",
-      "body": "In 1965, David Lett planted Pinot Noir in the Dundee Hills, believing the cool climate suited it; others told him it was too cold and wet. His Eyrie Vineyards 1975 Pinot Noir placed highly in a 1979 Paris tasting against Burgundy. In 1987, Burgundy's Maison Joseph Drouhin bought land in the Dundee Hills, a vote of confidence.",
-      "highlight": "David Lett, 1965"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "The Willamette Valley lies at about the same latitude as Burgundy.",
-      "answer": true,
-      "explanation": "Yes, about 45 degrees north."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The desert is in eastern Washington."
     },
     {
       "type": "summary",

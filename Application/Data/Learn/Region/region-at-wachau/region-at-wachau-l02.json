@@ -14,20 +14,38 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Grüner Veltliner often smells of white pepper.",
+      "answer": true,
+      "explanation": "A compound called rotundone gives that note."
+    },
+    {
       "type": "concept",
       "title": "Grüner Veltliner",
-      "body": "Grüner Veltliner, Austria's signature grape, covers over half the Wachau. It grows best on deeper loess soils on lower slopes, giving full, peppery wines with citrus, green apple, white pepper and, in riper styles, stone fruit and spice. Its pepper comes from rotundone.",
+      "body": "Grüner Veltliner, Austria's signature grape, covers over half the Wachau. On deep loess, it gives full wines with citrus, green apple, white pepper and, when riper, stone fruit.",
       "highlight": "Grüner on loess"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Where is Riesling planted in the Wachau?",
+      "options": [
+        "On the steepest, stoniest terraces",
+        "On the river flats",
+        "On deep loess",
+        "In greenhouses"
+      ],
+      "answer": 0,
+      "explanation": "Rocky terraces suit Riesling."
     },
     {
       "type": "concept",
       "title": "Riesling",
-      "body": "Riesling covers about 20%, but makes many of the most prized wines. It's planted on the steepest, stoniest terraces of gneiss and granite, where Grüner would struggle. Wachau Riesling is dry, powerful and mineral, with peach, apricot and citrus. Famous vineyards include Achleiten, Kellerberg, Loibenberg and Singerriedel.",
-      "highlight": "Riesling on rock terraces"
+      "body": "Riesling covers about a fifth of the vines but makes many of the most prized wines. It's dry, powerful and mineral, with peach and apricot. Achleiten and Kellerberg are famous vineyards.",
+      "highlight": "Riesling on rock"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its soil.",
+      "prompt": "Match each grape or soil to its partner.",
       "pairs": [
         {
           "left": "Grüner Veltliner",
@@ -43,26 +61,10 @@
         },
         {
           "left": "Gneiss",
-          "right": "Primary rock"
+          "right": "Hard old rock"
         }
       ],
       "explanation": "Grape follows soil in the Wachau."
-    },
-    {
-      "type": "tip",
-      "body": "Wachau Riesling and Grüner from the same producer and vintage make a great side-by-side tasting of grape and soil."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Where is Riesling planted in the Wachau?",
-      "options": [
-        "On the steepest, stoniest terraces",
-        "On the river flats",
-        "On deep loess",
-        "In greenhouses"
-      ],
-      "answer": 0,
-      "explanation": "Rocky terraces suit Riesling."
     },
     {
       "type": "summary",

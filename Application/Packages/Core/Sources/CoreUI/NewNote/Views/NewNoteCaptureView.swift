@@ -9,7 +9,8 @@ import SwiftUI
 ///
 /// - Front: the shutter is a white disc. On the shot the screen flashes, the photo flies to a thumbnail beside the
 ///   shutter and the frame turns like the bottle does.
-/// - Back label: the shutter becomes a red dot, to record, and the frame shows the bottle turning. While recording,
+/// - Back label: the shutter becomes a red dot, to record, and the two moves sit in the frame's lower left corner, in
+///   Red Grapes and grape. While recording,
 ///   "REC" and its timer, a line sweeping the frame, the ring of the shutter filling with the lines read and a tick
 ///   for each. The scan finishes on its own once the camera reads no new word (`LabelScanSettling`): half a second
 ///   later when the label has already said what the reading needs (`isScanCovered`); otherwise the stop square beats
@@ -52,7 +53,6 @@ struct NewNoteCaptureView: View {
     /// The front photo on its way from the frame to its thumbnail.
     @State private var flying: FlyingPhoto?
     @State private var readingProgress = 0.0
-    /// The move the bottle in the back label's hint is showing.
     #if DEBUG
     /// Without a camera (the simulator), a recording that counts lines on its own, to see it.
     @State private var sampleScan: Task<Void, Never>?
@@ -183,9 +183,9 @@ struct NewNoteCaptureView: View {
                         .transition(.opacity)
                 }
             }
-            .overlay {
+            .overlay(alignment: .bottomLeading) {
                 if showsBackHint {
-                    backHint.transition(.scale(scale: 0.9).combined(with: .opacity))
+                    backHint.transition(.opacity)
                 }
             }
             .overlay(alignment: .top) {
@@ -202,22 +202,22 @@ struct NewNoteCaptureView: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { labelFrame = $0 }
     }
 
-    /// The back label is recorded, not photographed: the bottle turning, until the shutter is tapped.
+    /// The back label is recorded, not photographed: the two moves, until the shutter is tapped.
     private var showsBackHint: Bool { scansBack && !isScanning && !isTaking }
 
-    /// The two moves in order, the words still and the drawn bottle turning beside them.
+    /// The two moves in order, in the frame's lower left corner: the words alone, no box and no drawing.
     private var backHint: some View {
-        VStack(spacing: 18) {
-            CaptureBottleTurn(height: 124)
-            VStack(alignment: .leading, spacing: 10) {
-                Text("1. \(resources.backTurnHintText)")
-                Text("2. \(resources.backRecordHintText)")
-            }
-            .font(UVVAFont.sans(15))
+        VStack(alignment: .leading, spacing: 6) {
+            Text("1. \(resources.backTurnHintText)")
+            Text("2. \(resources.backRecordHintText)")
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 22)
-        .background(NotePalette.cameraGround.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+        .font(UVVAFont.redGrapes(24))
+        .textCase(.uppercase)
+        .foregroundStyle(UVVAColor.grape)
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 22)
         .accessibilityElement(children: .combine)
     }
 

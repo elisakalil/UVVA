@@ -11,6 +11,152 @@
         }
       }
     },
+    "·" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        }
+      }
+    },
+    "/%lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/%lld"
+          }
+        }
+      }
+    },
+    "%@ · %lld years" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld years"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld anos"
+          }
+        }
+      }
+    },
+    "%@ · 1 year" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 1 ano"
+          }
+        }
+      }
+    },
+    "%@ is now your friend. You are a %lld%% match." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is now your friend. You are a %2$lld%% match."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ agora é seu amigo na UVVA. Vocês têm %2$lld%% de match."
+          }
+        }
+      }
+    },
+    "%@ sent you a wine: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sent you a wine: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ enviou um vinho para você: %2$@"
+          }
+        }
+      }
+    },
+    "%@ wants to compare palates with you" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ quer comparar paladares com você"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%@, lesson %lld is waiting" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, lesson %2$lld is waiting"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, a lição %2$lld está esperando por você"
+          }
+        }
+      }
+    },
+    "%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
     "%lld bottles" : {
       "localizations" : {
         "pt-BR" : {
@@ -31,12 +177,69 @@
         }
       }
     },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld %@ wines for your choices" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld vinhos do tipo %3$@ para suas escolhas"
+          }
+        }
+      }
+    },
     "%lld regions" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld regiões"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "© %@ UVVA" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© %@ UVVA"
+          }
+        }
+      }
+    },
+    "+" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+"
           }
         }
       }
@@ -71,6 +274,16 @@
         }
       }
     },
+    "6 lessons" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 lições"
+          }
+        }
+      }
+    },
     "A grape %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -91,6 +304,121 @@
         }
       }
     },
+    "A quick\nlook around" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma visita\nrápida"
+          }
+        }
+      }
+    },
+    "A wine for each strong trait of your map" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um vinho para cada traço forte do seu mapa"
+          }
+        }
+      }
+    },
+    "Add to cellar" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar à adega"
+          }
+        }
+      }
+    },
+    "Another one" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro vinho"
+          }
+        }
+      }
+    },
+    "Any type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualquer tipo"
+          }
+        }
+      }
+    },
+    "Anywhere" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualquer lugar"
+          }
+        }
+      }
+    },
+    "Appellation" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denominação"
+          }
+        }
+      }
+    },
+    "Argentina" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argentina"
+          }
+        }
+      }
+    },
+    "Australia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Austrália"
+          }
+        }
+      }
+    },
+    "Austria" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Áustria"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
     "Bottles" : {
       "localizations" : {
         "pt-BR" : {
@@ -101,12 +429,308 @@
         }
       }
     },
+    "Brazil" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brasil"
+          }
+        }
+      }
+    },
+    "Bulgaria" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulgária"
+          }
+        }
+      }
+    },
+    "Canada" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canadá"
+          }
+        }
+      }
+    },
+    "Cheese" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queijo"
+          }
+        }
+      }
+    },
+    "Chile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chile"
+          }
+        }
+      }
+    },
+    "Choose your wine" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha seu vinho"
+          }
+        }
+      }
+    },
+    "Choose yourself" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha por conta própria"
+          }
+        }
+      }
+    },
+    "Citrus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cítrico"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "Compare palates with friends. UVVA picks the wines for dinner." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare paladares com amigos. A UVVA escolhe os vinhos do jantar."
+          }
+        }
+      }
+    },
+    "Continue  →" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar  →"
+          }
+        }
+      }
+    },
+    "Croatia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Croácia"
+          }
+        }
+      }
+    },
+    "Cyprus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chipre"
+          }
+        }
+      }
+    },
+    "Dark fruit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frutas escuras"
+          }
+        }
+      }
+    },
+    "Dessert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobremesa"
+          }
+        }
+      }
+    },
+    "Earthy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terroso"
+          }
+        }
+      }
+    },
     "Every wine you rate shows up here, where it was made." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada vinho que você avalia aparece aqui, no lugar onde foi feito."
+          }
+        }
+      }
+    },
+    "Expect a bright, tangy sip." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera um gole vivo, com aquele azedinho."
+          }
+        }
+      }
+    },
+    "Expect a firm, drying feel on the finish." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No final do gole, dá pra sentir a boca secar."
+          }
+        }
+      }
+    },
+    "Expect a strong oak character in this glass." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessa taça, o carvalho marca presença."
+          }
+        }
+      }
+    },
+    "Expect less of that mouth-drying feeling." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquela sensação de boca seca aparece bem menos."
+          }
+        }
+      }
+    },
+    "Find my wine" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar meu vinho"
+          }
+        }
+      }
+    },
+    "Find the wine" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar o vinho"
+          }
+        }
+      }
+    },
+    "Fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peixe"
+          }
+        }
+      }
+    },
+    "Floral" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floral"
+          }
+        }
+      }
+    },
+    "Food pairing" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harmonização"
+          }
+        }
+      }
+    },
+    "For my palate" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para o meu paladar"
+          }
+        }
+      }
+    },
+    "Fortified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortificado"
+          }
+        }
+      }
+    },
+    "France" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "França"
           }
         }
       }
@@ -286,17 +910,6 @@
         }
       }
     },
-    "from Douro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "do Douro"
-          }
-        }
-      }
-    },
     "from Dão" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -304,6 +917,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "do Dão"
+          }
+        }
+      }
+    },
+    "from Douro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Douro"
           }
         }
       }
@@ -583,6 +1207,17 @@
         }
       }
     },
+    "from Rías Baixas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Rías Baixas"
+          }
+        }
+      }
+    },
     "from Ribera del Duero" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -601,17 +1236,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "de Rioja"
-          }
-        }
-      }
-    },
-    "from Rías Baixas" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "de Rías Baixas"
           }
         }
       }
@@ -825,17 +1449,6 @@
         }
       }
     },
-    "from Vinho Verde" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "do Vinho Verde"
-          }
-        }
-      }
-    },
     "from Vêneto" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -847,6 +1460,17 @@
         }
       }
     },
+    "from Vinho Verde" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do Vinho Verde"
+          }
+        }
+      }
+    },
     "from Wachau" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -854,932 +1478,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "de Wachau"
-          }
-        }
-      }
-    },
-    "in %@" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "em %@"
-          }
-        }
-      }
-    },
-    "in Argentina" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Argentina"
-          }
-        }
-      }
-    },
-    "in Australia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Austrália"
-          }
-        }
-      }
-    },
-    "in Austria" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Áustria"
-          }
-        }
-      }
-    },
-    "in Chile" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no Chile"
-          }
-        }
-      }
-    },
-    "in Croatia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Croácia"
-          }
-        }
-      }
-    },
-    "in France" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na França"
-          }
-        }
-      }
-    },
-    "in Georgia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Geórgia"
-          }
-        }
-      }
-    },
-    "in Germany" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Alemanha"
-          }
-        }
-      }
-    },
-    "in Greece" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Grécia"
-          }
-        }
-      }
-    },
-    "in Hungary" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Hungria"
-          }
-        }
-      }
-    },
-    "in Italy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Itália"
-          }
-        }
-      }
-    },
-    "in New Zealand" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Nova Zelândia"
-          }
-        }
-      }
-    },
-    "in Portugal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "em Portugal"
-          }
-        }
-      }
-    },
-    "in South Africa" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na África do Sul"
-          }
-        }
-      }
-    },
-    "in Spain" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "na Espanha"
-          }
-        }
-      }
-    },
-    "in United States" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nos Estados Unidos"
-          }
-        }
-      }
-    },
-    "in Uruguay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no Uruguai"
-          }
-        }
-      }
-    },
-    "Open" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir"
-          }
-        }
-      }
-    },
-    "Opens the map full screen" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre o mapa em tela cheia"
-          }
-        }
-      }
-    },
-    "Pinch to zoom, tap a place to see its wines" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faça o gesto de pinça para ampliar e toque em um lugar para ver seus vinhos"
-          }
-        }
-      }
-    },
-    "Pinch · tap" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom · toque"
-          }
-        }
-      }
-    },
-    "Reset" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redefinir"
-          }
-        }
-      }
-    },
-    "Reset the map" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redefinir o mapa"
-          }
-        }
-      }
-    },
-    "Where your glass has been" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por onde sua taça passou"
-          }
-        }
-      }
-    },
-    "World map: %lld tasted wines" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "World map: %lld tasted wines"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mapa-múndi: %lld vinhos provados"
-          }
-        }
-      }
-    },
-    "Your first wine shows up here, at the place it was made." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu primeiro vinho aparece aqui, no lugar onde foi feito."
-          }
-        }
-      }
-    },
-    "·" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "·"
-          }
-        }
-      }
-    },
-    "/%lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "/%lld"
-          }
-        }
-      }
-    },
-    "%@ · %lld years" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld years"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$lld anos"
-          }
-        }
-      }
-    },
-    "%@ · 1 year" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · 1 ano"
-          }
-        }
-      }
-    },
-    "%@ is now your friend. You are a %lld%% match." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ is now your friend. You are a %2$lld%% match."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ agora é seu amigo na UVVA. Vocês têm %2$lld%% de match."
-          }
-        }
-      }
-    },
-    "%@ sent you a wine: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ sent you a wine: %2$@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ enviou um vinho para você: %2$@"
-          }
-        }
-      }
-    },
-    "%@ wants to compare palates with you" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ quer comparar paladares com você"
-          }
-        }
-      }
-    },
-    "%@, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, %2$@"
-          }
-        }
-      }
-    },
-    "%@, %@, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@, %3$@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, %2$@, %3$@"
-          }
-        }
-      }
-    },
-    "%@, lesson %lld is waiting" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, lesson %2$lld is waiting"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, a lição %2$lld está esperando por você"
-          }
-        }
-      }
-    },
-    "%@%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@%2$@"
-          }
-        }
-      }
-    },
-    "%lld of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld"
-          }
-        }
-      }
-    },
-    "%lld of %lld %@ wines for your choices" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld vinhos do tipo %3$@ para suas escolhas"
-          }
-        }
-      }
-    },
-    "%lld%%" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld%%"
-          }
-        }
-      }
-    },
-    "© %@ UVVA" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "© %@ UVVA"
-          }
-        }
-      }
-    },
-    "+" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+"
-          }
-        }
-      }
-    },
-    "6 lessons" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "6 lições"
-          }
-        }
-      }
-    },
-    "A quick\nlook around" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma visita\nrápida"
-          }
-        }
-      }
-    },
-    "Where to find everything in UVVA." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Onde encontrar tudo na UVVA."
-          }
-        }
-      }
-    },
-    "A wine for each strong trait of your map" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um vinho para cada traço forte do seu mapa"
-          }
-        }
-      }
-    },
-    "Compare palates with friends. UVVA picks the wines for dinner." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare paladares com amigos. A UVVA escolhe os vinhos do jantar."
-          }
-        }
-      }
-    },
-    "Add to cellar" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar à adega"
-          }
-        }
-      }
-    },
-    "Another one" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outro vinho"
-          }
-        }
-      }
-    },
-    "Any type" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qualquer tipo"
-          }
-        }
-      }
-    },
-    "Anywhere" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qualquer lugar"
-          }
-        }
-      }
-    },
-    "Appellation" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Denominação"
-          }
-        }
-      }
-    },
-    "Argentina" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Argentina"
-          }
-        }
-      }
-    },
-    "Australia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Austrália"
-          }
-        }
-      }
-    },
-    "Austria" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Áustria"
-          }
-        }
-      }
-    },
-    "Back" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar"
-          }
-        }
-      }
-    },
-    "Brazil" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Brasil"
-          }
-        }
-      }
-    },
-    "Bulgaria" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulgária"
-          }
-        }
-      }
-    },
-    "Canada" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canadá"
-          }
-        }
-      }
-    },
-    "Cheese" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Queijo"
-          }
-        }
-      }
-    },
-    "Chile" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chile"
-          }
-        }
-      }
-    },
-    "Choose your wine" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha seu vinho"
-          }
-        }
-      }
-    },
-    "Choose yourself" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha por conta própria"
-          }
-        }
-      }
-    },
-    "Citrus" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cítrico"
-          }
-        }
-      }
-    },
-    "Close" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fechar"
-          }
-        }
-      }
-    },
-    "Continue  →" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuar  →"
-          }
-        }
-      }
-    },
-    "Croatia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Croácia"
-          }
-        }
-      }
-    },
-    "Cyprus" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chipre"
-          }
-        }
-      }
-    },
-    "Dark fruit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frutas escuras"
-          }
-        }
-      }
-    },
-    "Dessert" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobremesa"
-          }
-        }
-      }
-    },
-    "Earthy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terroso"
-          }
-        }
-      }
-    },
-    "Expect a bright, tangy sip." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Espera um gole vivo, com aquele azedinho."
-          }
-        }
-      }
-    },
-    "Expect a firm, drying feel on the finish." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No final do gole, dá pra sentir a boca secar."
-          }
-        }
-      }
-    },
-    "Expect a strong oak character in this glass." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessa taça, o carvalho marca presença."
-          }
-        }
-      }
-    },
-    "Expect less of that mouth-drying feeling." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquela sensação de boca seca aparece bem menos."
-          }
-        }
-      }
-    },
-    "Find my wine" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontrar meu vinho"
-          }
-        }
-      }
-    },
-    "Find the wine" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontrar o vinho"
-          }
-        }
-      }
-    },
-    "Fish" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Peixe"
-          }
-        }
-      }
-    },
-    "Floral" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Floral"
-          }
-        }
-      }
-    },
-    "Food pairing" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Harmonização"
-          }
-        }
-      }
-    },
-    "For my palate" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para o meu paladar"
-          }
-        }
-      }
-    },
-    "Fortified" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fortificado"
-          }
-        }
-      }
-    },
-    "France" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "França"
           }
         }
       }
@@ -2039,12 +1737,187 @@
         }
       }
     },
+    "in %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em %@"
+          }
+        }
+      }
+    },
+    "in Argentina" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Argentina"
+          }
+        }
+      }
+    },
+    "in Australia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Austrália"
+          }
+        }
+      }
+    },
+    "in Austria" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Áustria"
+          }
+        }
+      }
+    },
+    "in Chile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no Chile"
+          }
+        }
+      }
+    },
     "In common" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Em comum"
+          }
+        }
+      }
+    },
+    "in Croatia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Croácia"
+          }
+        }
+      }
+    },
+    "in France" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na França"
+          }
+        }
+      }
+    },
+    "in Georgia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Geórgia"
+          }
+        }
+      }
+    },
+    "in Germany" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Alemanha"
+          }
+        }
+      }
+    },
+    "in Greece" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Grécia"
+          }
+        }
+      }
+    },
+    "in Hungary" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Hungria"
+          }
+        }
+      }
+    },
+    "in Italy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Itália"
+          }
+        }
+      }
+    },
+    "in New Zealand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Nova Zelândia"
+          }
+        }
+      }
+    },
+    "in Portugal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "em Portugal"
+          }
+        }
+      }
+    },
+    "in South Africa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na África do Sul"
+          }
+        }
+      }
+    },
+    "in Spain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na Espanha"
           }
         }
       }
@@ -2065,6 +1938,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tá a fim de um vinho frutado? Vai nesse."
+          }
+        }
+      }
+    },
+    "in United States" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nos Estados Unidos"
+          }
+        }
+      }
+    },
+    "in Uruguay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no Uruguai"
           }
         }
       }
@@ -2527,6 +2422,26 @@
         }
       }
     },
+    "Open" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
+          }
+        }
+      }
+    },
+    "Opens the map full screen" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o mapa em tela cheia"
+          }
+        }
+      }
+    },
     "Orchard fruit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2596,6 +2511,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha até três"
+          }
+        }
+      }
+    },
+    "Pinch · tap" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom · toque"
+          }
+        }
+      }
+    },
+    "Pinch to zoom, tap a place to see its wines" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faça o gesto de pinça para ampliar e toque em um lugar para ver seus vinhos"
           }
         }
       }
@@ -2675,6 +2610,26 @@
         }
       }
     },
+    "Reset" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinir"
+          }
+        }
+      }
+    },
+    "Reset the map" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinir o mapa"
+          }
+        }
+      }
+    },
     "Romania" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2712,7 +2667,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escaneie um rótulo"
+            "value" : "Escanear rótulo"
           }
         }
       }
@@ -2723,6 +2678,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escaneie um rótulo ou menu"
+          }
+        }
+      }
+    },
+    "Scan a wine for you and %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear um vinho para você e %@"
           }
         }
       }
@@ -2977,12 +2943,12 @@
         }
       }
     },
-    "Tap + and photograph a label or a wine list." : {
+    "Tap Scan and photograph a label or a wine list." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque em + e fotografe um rótulo ou um menu de vinhos."
+            "value" : "Toque em Escanear e fotografe um rótulo ou um menu de vinhos."
           }
         }
       }
@@ -3715,6 +3681,26 @@
         }
       }
     },
+    "Where to find everything in UVVA." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onde encontrar tudo na UVVA."
+          }
+        }
+      }
+    },
+    "Where your glass has been" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por onde sua taça passou"
+          }
+        }
+      }
+    },
     "White" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3732,6 +3718,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com o seu paladar"
+          }
+        }
+      }
+    },
+    "World map: %lld tasted wines" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "World map: %lld tasted wines"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa-múndi: %lld vinhos provados"
           }
         }
       }
@@ -3772,6 +3774,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dá pra sentir bem o carvalho nesse vinho."
+          }
+        }
+      }
+    },
+    "Your first wine shows up here, at the place it was made." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu primeiro vinho aparece aqui, no lugar onde foi feito."
           }
         }
       }

@@ -8,52 +8,64 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Pair dry Grenache with food",
+    "Pair Grenache with food",
     "Serve it well",
     "Know its ageing potential"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Dessert is a dark chocolate brigadeiro. Which wine stands up to it?",
+      "options": [
+        "A Banyuls",
+        "A dry Provence rosé",
+        "A light white",
+        "A brut sparkling"
+      ],
+      "answer": 0,
+      "explanation": "Sweet, fortified Grenache is one of chocolate's rare partners."
+    },
+    {
       "type": "concept",
       "title": "Warm and savoury",
-      "body": "Grenache's ripe fruit and soft tannin suit roast lamb, Provençal stews, grilled sausages, roast pork and dishes with herbs and garlic. Lighter Gredos styles suit roast chicken and mushrooms. Its sweetness of fruit handles mildly spicy food, though high alcohol can clash with chilli.",
-      "highlight": "Lamb, stews, herbs"
+      "body": "Dry Grenache's ripe fruit and soft tannin suit roast lamb, stews, grilled sausages, roast pork and dishes with herbs and garlic. Lighter Gredos styles suit roast chicken and mushrooms. Its high alcohol can clash with hot chilli.",
+      "highlight": "Lamb, pork, stews, herbs"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Grenache should be served quite warm, around 22 °C.",
+      "answer": false,
+      "explanation": "Warmth makes its high alcohol feel hot; aim for 15 to 17 °C."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 15 to 17 degrees; high alcohol feels hot if served too warm. Simple Côtes du Rhône and Garnacha are best within three years. Top Châteauneuf and Priorat age 15 to 25 years, though Grenache browns early, so colour isn't a reliable guide to age.",
-      "highlight": "Serve not too warm"
+      "body": "Serve at 15 to 17 °C. Simple Côtes du Rhône and Garnacha are best within three years. Top Châteauneuf and Priorat age 15 to 25 years. Grenache turns orange early, so colour isn't a good clue to its age.",
+      "highlight": "Not too warm"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why should Grenache not be served too warm?",
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit a young Côtes du Rhône?",
       "options": [
-        "Its high alcohol feels hot",
-        "It turns white",
-        "It loses colour",
-        "It becomes sweet"
+        "Roast pork leg",
+        "Grilled sausages",
+        "Lamb stew",
+        "Raw oysters"
       ],
-      "answer": 0,
-      "explanation": "Warmth makes high alcohol more noticeable."
-    },
-    {
-      "type": "tip",
-      "body": "A slightly cool Grenache rosé from Provence is one of the most versatile summer wines, from salads to grilled fish."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Top Châteauneuf-du-Pape can age 15 to 25 years.",
-      "answer": true,
-      "explanation": "Yes, especially from top producers and vintages."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Grenache suits lamb, stews and herby dishes",
-        "Serve at 15 to 17 degrees",
-        "Top Châteauneuf and Priorat age for decades"
+        "Dry Grenache suits lamb, pork and herby dishes",
+        "Serve at 15 to 17 °C, not too warm",
+        "Sweet Banyuls and Maury match dark chocolate"
       ]
     }
   ]

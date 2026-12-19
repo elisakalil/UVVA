@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "AVAs",
-      "body": "An AVA, American Viticultural Area, is a defined grape-growing area; a label naming one must use at least 85% of grapes from it. Napa Valley AVA was created in 1981, California's first. Within it are 16 smaller AVAs, each with distinct soils and climate. Napa County law also requires at least 75% Napa Valley grapes for wines naming a Napa sub-AVA.",
-      "highlight": "16 sub-AVAs"
+      "type": "multipleChoice",
+      "prompt": "Two Napa Cabernets: one from the valley floor, one from a mountain above the fog. Which is likely firmer and more tannic?",
+      "options": [
+        "The mountain wine",
+        "The valley floor wine",
+        "They're the same",
+        "Neither has tannin"
+      ],
+      "answer": 0,
+      "explanation": "Thin mountain soils and lower yields give more structure."
     },
     {
       "type": "concept",
-      "title": "Valley floor and mountains",
-      "body": "Valley floor AVAs include Oakville and Rutherford, with alluvial soils, famous for rich Cabernet; Rutherford is known for its dusty, earthy Rutherford dust; and Stags Leap District, with softer, elegant tannins. Mountain AVAs, like Howell Mountain, Mount Veeder, Spring Mountain and Diamond Mountain, sit above the fog, with thin, volcanic soils, giving more structured, tannic wines.",
-      "highlight": "Valley floor rich; mountains structured"
+      "title": "AVAs",
+      "body": "An AVA, American Viticultural Area, is a defined growing area. A label naming one needs at least 85% of its grapes from there. Napa Valley holds 16 smaller AVAs.",
+      "highlight": "AVA: 85% from the place"
     },
     {
       "type": "matchPairs",
@@ -31,7 +37,7 @@
       "pairs": [
         {
           "left": "Rutherford",
-          "right": "Rutherford dust, earthy"
+          "right": "Earthy Rutherford dust"
         },
         {
           "left": "Stags Leap District",
@@ -50,28 +56,28 @@
     },
     {
       "type": "concept",
-      "title": "Why it matters",
-      "body": "Napa's AVAs show that even a small valley has big differences in soil and climate. Mountain sites, above the fog line, get more sun but cooler temperatures, and lower yields. Valley floor sites are warmer and more fertile. Many top wines blend from several AVAs; others come from single vineyards, like To Kalon in Oakville.",
-      "highlight": "To Kalon, a famous vineyard"
+      "title": "Floor and mountain",
+      "body": "Valley floor AVAs, like Oakville and Rutherford, are warmer and give rich Cabernet. Mountain AVAs, like Howell Mountain and Mount Veeder, sit above the fog on thin soils and give firmer wines.",
+      "highlight": "Floor rich; mountains firm"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What must a wine contain to name an AVA on its label?",
+      "type": "fillBlank",
+      "prompt": "A label naming an AVA must use at least ____% grapes from it.",
       "options": [
-        "At least 85% grapes from that AVA",
-        "100% from that AVA",
-        "At least 50%",
-        "Any amount"
+        "85",
+        "50",
+        "100",
+        "75"
       ],
-      "answer": 0,
+      "answer": "85",
       "explanation": "The federal rule is 85%."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Napa Valley AVA, created in 1981, contains 16 sub-AVAs",
-        "Valley floor AVAs give rich wines; mountain AVAs structured ones",
+        "Napa Valley contains 16 smaller AVAs",
+        "Valley floor AVAs give rich wines; mountain AVAs, firm ones",
         "A label naming an AVA needs at least 85% of its grapes"
       ]
     }

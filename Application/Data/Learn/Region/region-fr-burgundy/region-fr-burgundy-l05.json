@@ -14,38 +14,26 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Chablis",
-      "body": "Chablis, isolated in the north, about 130 km from Dijon, is cooler than the Côte d'Or. Chardonnay grows on Kimmeridgian soil, limestone and clay full of tiny oyster fossils. Wines are lean, mineral and high in acidity. Levels: Petit Chablis, Chablis, Premier Cru and seven Grand Cru climats, like Les Clos and Valmur, on one south-west facing slope.",
-      "highlight": "Kimmeridgian soil, seven Grand Crus"
-    },
-    {
-      "type": "concept",
-      "title": "Chalonnaise and Mâconnais",
-      "body": "South of the Côte d'Or, the Côte Chalonnaise has villages like Mercurey and Givry for reds, and Rully and Montagny for whites, offering good value. The Mâconnais, further south and warmer, makes rounder Chardonnay: Mâcon-Villages, and Pouilly-Fuissé, which gained Premier Cru vineyards in 2020, and Saint-Véran.",
-      "highlight": "Mercurey, Rully, Pouilly-Fuissé"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What makes Chablis' Kimmeridgian soil distinctive?",
+      "prompt": "Chablis vineyards are full of tiny fossil shells. What were they?",
       "options": [
-        "It's full of tiny oyster fossils",
-        "It's volcanic",
-        "It's red sand",
-        "It's slate"
+        "Oysters",
+        "Snails",
+        "Fish bones",
+        "Coral"
       ],
       "answer": 0,
-      "explanation": "Kimmeridgian marl contains countless fossilised oyster shells."
+      "explanation": "Chablis' Kimmeridgian soil is limestone and clay packed with fossilised oyster shells."
     },
     {
       "type": "concept",
-      "title": "Comparing whites",
-      "body": "Chablis is lean and mineral, usually unoaked or lightly oaked. The Côte de Beaune is richer, with oak. The Mâconnais is rounder, fruitier and more affordable. All are Chardonnay, showing how much place and climate change it.",
-      "highlight": "Chablis lean; Mâcon round"
+      "title": "Chablis",
+      "body": "Chablis, far north, is cooler than the Côte d'Or. Its Chardonnay is lean, mineral and high in acidity, usually with little or no oak. Levels run from Petit Chablis to seven Grand Cru climats.",
+      "highlight": "Lean, mineral Chardonnay"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Mâconnais or Chalonnaise wines?",
+      "prompt": "Which are Mâconnais or Côte Chalonnaise wines?",
       "options": [
         "Pouilly-Fuissé",
         "Mercurey",
@@ -60,12 +48,24 @@
       "explanation": "Pauillac is in Bordeaux."
     },
     {
+      "type": "concept",
+      "title": "Further south",
+      "body": "The Côte Chalonnaise, with Mercurey and Rully, offers good value. The warmer Mâconnais makes rounder, fruitier Chardonnay, like Mâcon-Villages and Pouilly-Fuissé. Same grape, very different wines.",
+      "highlight": "Chablis lean; Mâcon round"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Mâconnais Chardonnay is usually rounder and fruitier than Chablis.",
+      "answer": true,
+      "explanation": "The warmer south gives riper fruit; Chablis stays lean and mineral."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Chablis is lean and mineral on Kimmeridgian soil",
+        "Chablis is lean and mineral, on fossil-rich soil",
         "The Côte Chalonnaise and Mâconnais offer value",
-        "Pouilly-Fuissé gained Premier Crus in 2020"
+        "The same Chardonnay changes from north to south"
       ]
     }
   ]

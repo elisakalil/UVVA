@@ -23,6 +23,10 @@ struct HomeContent: View {
     var onOpenMapHistory: () -> Void = {}
 
     @State private var scroll = HeaderScrollModel()
+    /// Where, on screen, the middle of the scan at the top of the list and the foot of the header are: once the scan
+    /// slides under the header, the header shows its own (HOME-R03).
+    @State private var scanMiddle = CGFloat.infinity
+    @State private var headerBottom: CGFloat = 0
     static let topID = "home.top"
     /// HOME-R10c: a read that brings a card, takes one away or changes the size of one reflows the page gently,
     /// while the curtains are still up; they lift once every card is in its place (`HomeViewModel.reflowDuration`).
@@ -55,6 +59,7 @@ struct HomeContent: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: UVVASpace.card) {
                         Color.clear.frame(height: HomeHeader.fullHeight + HomeHeader.cardsGap).id(Self.topID)
+                        scanButton
                         ForEach(rows, id: \.[0].kind) { row in
                             if row[0].isHalfWidth {
                                 HStack(spacing: 14) {
@@ -98,7 +103,9 @@ struct HomeContent: View {
             }
 
             if case let .header(greeting, _) = model.cards.first {
-                HomeHeader(resources: resources, greeting: greeting, scroll: scroll, onScan: onScan)
+                HomeHeader(resources: resources, greeting: greeting, scroll: scroll, onScan: onScan,
+                           showsScan: scanMiddle < headerBottom)
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { headerBottom = $0 }
             }
         }
         .foregroundStyle(Color.white)
@@ -156,6 +163,21 @@ struct HomeContent: View {
             .glassPaneID(card.kind)
             .id(card.spotlightID ?? card.kind)
             .modifier(SpotlightModifier(id: card.spotlightID))
+    }
+
+    /// HOME-R03: the Home's scan, first in the list, above every card.
+    private var scanButton: some View {
+        PillButton(tint: .white, action: onScan) {
+            HStack(spacing: 9) {
+                ScanIcon()
+                    .stroke(style: StrokeStyle(lineWidth: 1.1, lineCap: .round, lineJoin: .round))
+                    .frame(width: 17, height: 17)
+                    .accessibilityHidden(true)
+                Text(resources.homeHeaderScanLabel)
+            }
+        }
+        .spotlightAnchor(HomeSpotlightID.scan)
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midY } action: { scanMiddle = $0 }
     }
 }
 

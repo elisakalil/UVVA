@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Sicily has many DOCGs.",
       "answer": false,
-      "explanation": "Not true. Cerasuolo di Vittoria is its only DOCG."
+      "explanation": "Cerasuolo di Vittoria is its only DOCG."
     },
     {
       "type": "selectMultiple",
@@ -88,7 +88,7 @@
       "points": [
         "Sicily is hot, dry and windy, with native grapes",
         "Etna's volcanic slopes make its finest wines",
-        "Marsala and Pantelleria are its historic sweet wines",
+        "Marsala and Pantelleria are its historic sweet and fortified wines",
         "Sicily moved from bulk to quality"
       ]
     }

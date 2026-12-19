@@ -9,21 +9,27 @@
   "isReview": false,
   "objectives": [
     "Describe each noble grape's style",
-    "Explain Madeira's age categories",
-    "Explain Frasqueira and Colheita"
+    "Explain Madeira's age statements",
+    "Explain Colheita and Frasqueira"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Four styles",
-      "body": "Sercial, grown at higher, cooler sites, gives dry, high-acid wines with citrus and almonds. Verdelho gives medium dry wines, with dried fruit and smoke. Boal gives medium sweet wines, with caramel and raisin. Malvasia, or Malmsey, gives rich, sweet wines, with toffee, coffee and orange peel. All keep high acidity.",
-      "highlight": "Dry to rich, always acidic"
+      "type": "multipleChoice",
+      "prompt": "A Madeira with toffee, coffee and orange peel, rich and sweet. Which grape is it?",
+      "options": [
+        "Malvasia",
+        "Sercial",
+        "Verdelho",
+        "Tinta Roriz"
+      ],
+      "answer": 0,
+      "explanation": "Malvasia, or Malmsey, is the richest of the four."
     },
     {
       "type": "concept",
-      "title": "Age categories",
-      "body": "Madeira labels show age: 3 years, Finest; 5 years, Reserve; 10 years, Special Reserve; 15 years, Extra Reserve; and 20, 30, 40, 50 years and over. Colheita, or Harvest, comes from a single year, aged at least five years. Frasqueira, or Vintage, comes from a single noble grape and year, aged at least 20 years in cask.",
-      "highlight": "Frasqueira: at least 20 years"
+      "title": "Four styles",
+      "body": "Sercial is dry, with citrus and almonds. Verdelho is medium dry, with dried fruit and smoke. Boal is medium sweet, with caramel and raisin. Malvasia is rich, with toffee and coffee.",
+      "highlight": "Dry to rich"
     },
     {
       "type": "matchPairs",
@@ -50,9 +56,9 @@
     },
     {
       "type": "concept",
-      "title": "Old Madeira",
-      "body": "Some of the oldest wines still drinkable come from Madeira: Frasqueiras from the 19th century appear at auction and are often still vibrant. Producers like Blandy's, Barbeito, Henriques & Henriques and D'Oliveiras keep stocks of old wine. Rainwater, a lighter style, was popular in the US.",
-      "highlight": "19th century wines still alive"
+      "title": "Ages",
+      "body": "Labels can show age: 5, 10, 15 or more years. Colheita comes from a single year, aged at least five years. Frasqueira comes from one noble grape and one year, aged at least 20 years in cask.",
+      "highlight": "Frasqueira: at least 20 years"
     },
     {
       "type": "fillBlank",
@@ -71,8 +77,8 @@
       "title": "What you learned",
       "points": [
         "Sercial, Verdelho, Boal and Malvasia run from dry to rich",
-        "Labels show age from 3 years to Frasqueira",
-        "Old Madeira can stay vibrant for centuries"
+        "Labels show age, from 5 years to Frasqueira",
+        "Frasqueira ages at least 20 years"
       ]
     }
   ]

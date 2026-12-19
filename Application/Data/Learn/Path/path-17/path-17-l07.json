@@ -8,40 +8,40 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Explain protein and tartrate stability",
     "Compare fining and filtration",
-    "Explain tartrate and protein stability",
     "Explain bottling choices"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Fining and filtration",
-      "body": "Fining agents bind unwanted particles or compounds, then settle out: bentonite clay removes proteins; egg white or gelatin softens tannins; PVPP removes browning compounds. Filtration physically removes particles; a sterile filter removes yeast and bacteria. Some producers avoid both, arguing they strip flavour.",
-      "highlight": "Fining binds; filtering strains"
+      "type": "multipleChoice",
+      "prompt": "A white turns hazy after an afternoon in a hot car. What happened?",
+      "options": [
+        "It turned into vinegar",
+        "Unstable proteins clumped together",
+        "The cork leaked",
+        "Sugar crystallised"
+      ],
+      "answer": 1,
+      "explanation": "Heat makes unstable proteins clump into haze. Winemakers remove them with a clay called bentonite."
     },
     {
       "type": "concept",
       "title": "Stability",
-      "body": "Whites can turn hazy in warm conditions if proteins are unstable; bentonite fixes it. Tartrate crystals form in cold; cold stabilisation chills the wine to about minus 4 degrees so crystals drop out before bottling. Microbial stability matters most for wines with sugar or no malolactic, which are usually sterile filtered.",
-      "highlight": "Bentonite for protein; cold for tartrates"
+      "body": "Whites can turn hazy in heat if proteins are unstable; bentonite clay removes them. In cold, tartrate crystals can form; chilling the wine before bottling makes them drop out in the tank instead.",
+      "highlight": "Bentonite for haze; cold for crystals"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does bentonite remove from white wine?",
-      "options": [
-        "Tartrates",
-        "Unstable proteins",
-        "Sulphur",
-        "Alcohol"
-      ],
-      "answer": 1,
-      "explanation": "Bentonite, a clay, binds proteins that could otherwise cause haze in warm conditions."
+      "type": "trueFalse",
+      "prompt": "Tartrate crystals in a bottle are a dangerous fault.",
+      "answer": false,
+      "explanation": "They are harmless salts of the wine's own acid. They only show the wine wasn't chilled before bottling."
     },
     {
       "type": "concept",
-      "title": "Bottling",
-      "body": "Bottling is a risky moment: wine can pick up oxygen or microbes. Lines are sterilised, bottles flushed with inert gas, and dissolved oxygen measured. The closure is chosen for the wine's life: natural cork, technical cork, screw cap or glass. Many wines then rest in bottle before release.",
-      "highlight": "Protect from oxygen and microbes"
+      "title": "Fining, filtering, bottling",
+      "body": "Fining agents bind particles that then settle; filtering strains them out, and a sterile filter removes yeast and bacteria. Some producers skip both. At bottling, oxygen and microbes are kept out.",
+      "highlight": "Fining binds; filtering strains"
     },
     {
       "type": "selectMultiple",
@@ -56,15 +56,15 @@
         0,
         1
       ],
-      "explanation": "Residual sugar and malic acid could feed microbes in the bottle. Dry reds after malolactic are more stable."
+      "explanation": "Sugar and malic acid could feed microbes in the bottle. Dry reds after malolactic are more stable."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Fining binds particles; filtration removes them",
-        "Bentonite fixes protein haze; cold stabilisation drops tartrates",
-        "Bottling must avoid oxygen and microbes"
+        "Bentonite prevents protein haze; chilling drops tartrates",
+        "Fining binds particles; filtering removes them",
+        "Bottling must keep out oxygen and microbes"
       ]
     }
   ]

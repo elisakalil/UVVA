@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Jerez",
-      "body": "Palomino is about 95% of the vineyards of Jerez, in Andalusia, around Jerez de la Frontera, El Puerto de Santa María and Sanlúcar de Barrameda, the Sherry triangle. The climate is hot, with over 300 sunny days a year, and two winds: the humid Poniente from the Atlantic and the hot, dry Levante from the east.",
-      "highlight": "About 95% of Jerez"
+      "type": "multipleChoice",
+      "prompt": "The best Jerez vineyards sit on a dazzling white soil. What does it do through the dry summer?",
+      "options": [
+        "Gives back water stored from winter rain",
+        "Heats the roots",
+        "Salts the grapes",
+        "Turns the grapes red"
+      ],
+      "answer": 0,
+      "explanation": "That chalky soil is called albariza."
     },
     {
       "type": "concept",
-      "title": "Albariza",
-      "body": "The best vineyards are on albariza, a brilliant white soil with up to 40% chalk, formed from marine diatoms. It absorbs winter rain like a sponge and holds it for the dry summer, then forms a hard crust that reduces evaporation. Its white surface reflects sunlight. Pagos, named vineyard areas, like Macharnudo and Carrascal, sit on albariza.",
-      "highlight": "Albariza: chalky, water-holding"
+      "title": "Jerez",
+      "body": "Palomino covers about 95% of Jerez's vineyards, in Andalusia, between Jerez de la Frontera, El Puerto de Santa María and Sanlúcar de Barrameda: the Sherry triangle. It's hot, with over 300 sunny days a year, and two winds blow: the humid Poniente and the hot, dry Levante.",
+      "highlight": "About 95% of Jerez"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Albariza is a dark volcanic soil.",
+      "answer": false,
+      "explanation": "It's a white soil with up to 40% chalk."
+    },
+    {
+      "type": "concept",
+      "title": "Albariza and beyond",
+      "body": "Albariza, up to 40% chalk, soaks up winter rain like a sponge and forms a crust that slows evaporation. Named vineyards, called pagos, like Macharnudo, sit on it. In the Canary Islands, Palomino is Listán Blanco, making dry whites on volcanic soil.",
+      "highlight": "Albariza holds water"
     },
     {
       "type": "matchPairs",
@@ -47,24 +65,6 @@
         }
       ],
       "explanation": "Jerez has its own vocabulary of land and wind."
-    },
-    {
-      "type": "concept",
-      "title": "Elsewhere",
-      "body": "Palomino is also grown in the Canary Islands, as Listán Blanco, where it makes dry table wines on volcanic soil. Galicia, South Africa, Australia and California grow some, once for fortified wines. Today, a few Jerez producers make unfortified Palomino table wines, showing the albariza in a new way.",
-      "highlight": "Listán Blanco in the Canaries"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is special about albariza soil?",
-      "options": [
-        "It stores winter rain for summer",
-        "It's volcanic",
-        "It's red clay",
-        "It's pure sand"
-      ],
-      "answer": 0,
-      "explanation": "Its chalky structure holds water deep for the dry summer."
     },
     {
       "type": "summary",

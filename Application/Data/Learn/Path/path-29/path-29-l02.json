@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "On a cheap bottle, most of what you pay is for the wine itself.",
+      "answer": false,
+      "explanation": "Taxes, bottle, transport and margins cost about the same on any bottle, so on cheap wine they take most of the price."
+    },
+    {
       "type": "concept",
       "title": "Building a price",
-      "body": "A bottle's price includes grapes, winemaking, packaging, transport, duty, tax, and the margins of each seller. In the UK, duty on a 750 ml bottle at 11 to 14.5% was about 2.67 pounds in 2023, plus 20% VAT. On a 6 pound bottle, the wine itself may be worth less than 1 pound. Fixed costs weigh most on cheap wine.",
+      "body": "A price includes grapes, winemaking, bottle, transport, taxes and each seller's margin. Many of these costs are the same on any bottle, so on cheap wine they swallow most of the price. In Brazil, taxes weigh heavily, especially on imports.",
       "highlight": "Fixed costs weigh on cheap wine"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why does spending a little more often buy much better wine?",
+      "options": [
+        "The bottle is heavier",
+        "Fixed costs stay the same, so more goes to the wine",
+        "Taxes are lower",
+        "Shops lose money"
+      ],
+      "answer": 1,
+      "explanation": "Once fixed costs are covered, each extra real goes mostly into what's in the glass."
     },
     {
       "type": "concept",
       "title": "Why some wine costs more",
-      "body": "Higher prices reflect lower yields, hand labour, steep slopes, oak barrels, long ageing and scarcity. Above a certain level, prices follow reputation and demand rather than cost. A Grand Cru Burgundy costs hundreds of pounds because the vineyard is tiny and global demand is high, not because it costs that much to make.",
+      "body": "Low yields, hand harvesting, steep slopes, oak and long ageing raise costs. But above a certain point, price follows fame and scarcity, not cost: a Grand Cru Burgundy is dear because the vineyard is tiny and the world wants it.",
       "highlight": "Cost up to a point, then scarcity"
     },
     {
-      "type": "trueFalse",
-      "prompt": "On a cheap bottle, most of the price is the wine itself.",
-      "answer": false,
-      "explanation": "Not true. Duty, tax, packaging and margins are fixed or proportional, so on cheap bottles they make up most of the price."
-    },
-    {
-      "type": "tip",
-      "body": "Spending a little more often buys a lot more wine. Moving from 6 to 12 pounds can more than triple the value of the liquid in the bottle, since fixed costs stay the same."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What mainly drives the price of the most expensive wines?",
+      "type": "selectMultiple",
+      "prompt": "Which raise the cost of making a wine?",
       "options": [
-        "Production costs",
-        "Scarcity and demand",
-        "Bottle weight",
-        "Transport"
+        "Hand harvesting",
+        "Ageing in new oak",
+        "High yields from flat land",
+        "Steep slopes"
       ],
-      "answer": 1,
-      "explanation": "At the top, prices follow reputation, scarcity and demand."
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "High yields on flat, easy land make wine cheaper, not dearer."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Price includes grapes, making, packaging, duty, tax and margins",
-        "Fixed costs dominate the price of cheap wine",
+        "Price includes grapes, winemaking, bottle, taxes and margins",
+        "Fixed costs take most of the price of cheap wine",
         "Top prices follow scarcity and demand"
       ]
     }

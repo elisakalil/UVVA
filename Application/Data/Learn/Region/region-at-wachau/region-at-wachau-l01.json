@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In the Wachau, vines grow on narrow stone steps above the Danube. Who built most of these terraces?",
+      "options": [
+        "Monks and farmers, over centuries",
+        "A modern machine",
+        "The Roman army in one year",
+        "Nobody: they're natural"
+      ],
+      "answer": 0,
+      "explanation": "Dry-stone walls, built by hand, hold the slopes."
+    },
+    {
       "type": "concept",
       "title": "A river valley",
-      "body": "The Wachau is a narrow, 30 km stretch of the Danube valley in Lower Austria, about 80 km west of Vienna, between Melk and Krems. Vineyards climb steep, mostly south-facing slopes on stone terraces. It's small, about 1,300 hectares. Its landscape is a UNESCO World Heritage Site since 2000.",
+      "body": "The Wachau is a narrow 30 km stretch of the Danube, west of Vienna, between Melk and Krems. Its terraced landscape has been a UNESCO World Heritage Site since 2000.",
       "highlight": "30 km of the Danube"
     },
     {
-      "type": "concept",
-      "title": "Two climates meet",
-      "body": "The Wachau sits where cool air from the west, the Waldviertel forest, meets warm Pannonian air from the east. Cool nights from the forest keep acidity and aroma; warm days ripen the grapes. The Danube moderates temperatures. The result: ripe, powerful wines with fresh acidity.",
-      "highlight": "Cool forest air meets Pannonian warmth"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What gives the Wachau's wines both ripeness and freshness?",
-      "options": [
-        "Warm Pannonian days and cool forest nights",
-        "Sea breezes",
-        "Very high altitude only",
-        "Irrigation"
-      ],
-      "answer": 0,
-      "explanation": "Two air masses meet over the valley."
-    },
-    {
-      "type": "concept",
-      "title": "Terraces",
-      "body": "The terraces, held by dry-stone walls, were built over centuries, many by monks. They prevent erosion and create flat strips on slopes too steep to work otherwise. Soils on the terraces are primary rock, gneiss and granite, while lower slopes have loess. Maintaining them is costly; work is by hand.",
-      "highlight": "Dry-stone walls, gneiss and loess"
-    },
-    {
       "type": "trueFalse",
-      "prompt": "The Wachau's landscape is a UNESCO World Heritage Site.",
+      "prompt": "In the Wachau, cool forest air meets warm air from the east.",
       "answer": true,
-      "explanation": "Yes, since 2000."
+      "explanation": "Cool nights keep acidity; warm days ripen the grapes."
+    },
+    {
+      "type": "concept",
+      "title": "Stone and loess",
+      "body": "The terraces stop erosion and create flat strips on very steep slopes. High up, soils are hard rock, gneiss and granite; lower down, loess, a fine wind-blown silt. Work is by hand.",
+      "highlight": "Gneiss above, loess below"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes the Wachau?",
+      "options": [
+        "Stone terraces",
+        "UNESCO landscape",
+        "On the Danube",
+        "Flat, sandy plain"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The Wachau is steep."
     },
     {
       "type": "summary",

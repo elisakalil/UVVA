@@ -8,51 +8,63 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe the Central Coast's climate",
-    "Explain the transverse valleys of Santa Barbara",
+    "Explain Santa Barbara's east-west valleys",
+    "Describe the Central Coast's range",
     "Describe Paso Robles"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A long coast",
-      "body": "The Central Coast runs from San Francisco Bay to Santa Barbara. Monterey's Salinas Valley is cool and windy, good for Chardonnay and Pinot Noir. Paso Robles is warmer, with large day and night swings, making Cabernet Sauvignon, Zinfandel and Rhône grapes, a movement known as the Rhône Rangers.",
-      "highlight": "Cool coast, warm Paso Robles"
+      "type": "trueFalse",
+      "prompt": "In Santa Barbara, some valleys run east to west, letting ocean air flow straight in.",
+      "answer": true,
+      "explanation": "Most coastal valleys run north to south. These open to the Pacific, so cold air pours in."
     },
     {
       "type": "concept",
-      "title": "Transverse valleys",
-      "body": "In Santa Barbara County, the Santa Ynez Valley runs east to west, unusual on the American coast. This lets cold Pacific air flow straight in. The Sta. Rita Hills, near the sea, are cool enough for fine Pinot Noir and Chardonnay; further inland, Happy Canyon is warm enough for Bordeaux grapes.",
+      "title": "Ocean air",
+      "body": "In Santa Barbara, valleys open straight to the Pacific, so cold ocean air flows inland. Near the sea, the Sta. Rita Hills are cool enough for fine Pinot Noir and Chardonnay. Further inland, it gets warmer.",
       "highlight": "East-west valleys bring in the ocean"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Santa Barbara's valleys run east to west, letting ocean air flow inland.",
-      "answer": true,
-      "explanation": "Yes. That orientation brings cool Pacific air deep into the valleys, making them ideal for Pinot Noir."
-    },
-    {
-      "type": "tip",
-      "body": "The film Sideways, set in Santa Barbara County in 2004, made Pinot Noir sales jump in the US, and hurt Merlot's reputation for years."
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which grapes are associated with the Rhône Rangers in Paso Robles?",
+      "prompt": "Why is Sta. Rita Hills good for Pinot Noir?",
       "options": [
-        "Syrah and Grenache",
-        "Riesling and Gewürztraminer",
-        "Nebbiolo and Barbera",
-        "Pinot Noir and Chardonnay"
+        "It's very hot",
+        "Cold ocean air keeps it cool",
+        "It's high in the mountains",
+        "It rains a lot"
       ],
-      "answer": 0,
-      "explanation": "Rhône Rangers grow Rhône grapes like Syrah, Grenache, Mourvèdre and Viognier."
+      "answer": 1,
+      "explanation": "Pinot Noir likes cool conditions, and the ocean air provides them."
+    },
+    {
+      "type": "concept",
+      "title": "Monterey and Paso Robles",
+      "body": "Up the coast, Monterey is cool and windy, good for Chardonnay and Pinot Noir. Inland, Paso Robles is warmer, making Cabernet, Zinfandel and Rhône grapes like Syrah and Grenache. Their fans call themselves the Rhône Rangers.",
+      "highlight": "Cool Monterey, warm Paso Robles"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which grapes do the Rhône Rangers of Paso Robles grow?",
+      "options": [
+        "Syrah",
+        "Grenache",
+        "Mourvèdre",
+        "Riesling"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "They grow grapes from France's Rhône valley. Riesling isn't one of them."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "The Central Coast runs from cool Monterey to Santa Barbara",
         "Santa Barbara's east-west valleys let in cool Pacific air",
+        "Monterey is cool; Paso Robles is warm",
         "Paso Robles grows Rhône grapes, Zinfandel and Cabernet"
       ]
     }

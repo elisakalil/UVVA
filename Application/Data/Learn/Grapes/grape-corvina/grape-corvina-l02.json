@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Valpolicella is usually a blend, not pure Corvina.",
+      "answer": true,
+      "explanation": "It must be 45 to 95% Corvina, with partners."
+    },
+    {
       "type": "concept",
       "title": "Verona's hills",
-      "body": "Corvina grows almost only in the Veneto, around Verona. Valpolicella lies north of the city, in valleys running down from the Lessini mountains. The Classico zone, the historic heart, has valleys like Fumane, Marano and Negrar. Valpantena and the eastern zone extend it. Bardolino, on Lake Garda, also uses Corvina.",
+      "body": "Corvina grows almost only around Verona. Valpolicella lies north of the city, in valleys running down from the Lessini mountains; the Classico zone, with Fumane, Marano and Negrar, is the historic heart. Bardolino, on Lake Garda, uses Corvina for light reds and Chiaretto rosé.",
       "highlight": "Valpolicella Classico and Lake Garda"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which grape can replace up to half of the Corvina in Valpolicella?",
+      "options": [
+        "Corvinone",
+        "Nebbiolo",
+        "Sangiovese",
+        "Merlot"
+      ],
+      "answer": 0,
+      "explanation": "Corvinone is a separate grape with bigger berries."
     },
     {
       "type": "concept",
       "title": "Blending partners",
-      "body": "Valpolicella wines must be 45 to 95% Corvina, with Corvinone, a separate, larger-berried grape, allowed to replace up to half of it. Rondinella adds colour and resistance; Molinara, once common, adds acidity but is now less used. Oseleta, an old local grape, is being revived for its colour and tannin.",
-      "highlight": "Corvinone, Rondinella, Molinara"
+      "body": "Valpolicella must be 45 to 95% Corvina; Corvinone, a separate grape with bigger berries, can replace up to half. Rondinella adds colour and resistance; Molinara, once common, adds acidity. Oseleta, an old local grape, is being revived for colour and tannin.",
+      "highlight": "Corvinone, Rondinella, Oseleta"
     },
     {
       "type": "matchPairs",
@@ -35,7 +53,7 @@
         },
         {
           "left": "Corvinone",
-          "right": "Larger berries, separate grape"
+          "right": "Bigger berries, separate grape"
         },
         {
           "left": "Rondinella",
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Valpolicella is a blend led by Corvina."
-    },
-    {
-      "type": "tip",
-      "body": "Bardolino, from Corvina on Lake Garda's shores, is lighter than Valpolicella. Its rosé, Chiaretto, is one of Italy's best pink wines."
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Valpolicella must contain between 45 and ____% Corvina.",
-      "options": [
-        "95",
-        "60",
-        "100",
-        "20"
-      ],
-      "answer": "95",
-      "explanation": "Producers can use 45 to 95% Corvina, with Corvinone replacing up to half."
     },
     {
       "type": "summary",

@@ -8,44 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Rioja's sub-zones and grapes",
     "Compare traditional and modern Rioja",
+    "Describe Rioja's sub-zones and grapes",
     "Describe Navarra"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Three sub-zones",
-      "body": "Rioja runs along the Ebro river in northern Spain. It has three sub-zones: Rioja Alta and Rioja Alavesa, cooler and higher, with Atlantic influence, and Rioja Oriental, formerly Rioja Baja, warmer and Mediterranean. Tempranillo leads, with Garnacha, Graciano and Mazuelo, which is Carignan. Whites use Viura.",
-      "highlight": "Alta, Alavesa, Oriental"
+      "type": "multipleChoice",
+      "prompt": "An old-style Rioja smells of vanilla, coconut and dried fruit. What gives it those notes?",
+      "options": [
+        "Added flavourings",
+        "Long ageing in American oak",
+        "A sweet grape",
+        "Very hot vintages"
+      ],
+      "answer": 1,
+      "explanation": "American oak gives vanilla and coconut, and long ageing turns fresh fruit into dried fruit."
     },
     {
       "type": "concept",
       "title": "Traditional and modern",
-      "body": "Traditional Rioja blends grapes from across sub-zones and ages them long in used American oak, giving pale, mellow wines with vanilla and dried fruit. Since the 1990s, modern producers have used French oak, riper fruit, shorter ageing and single vineyards, giving darker, fruitier wines. Both styles thrive today.",
+      "body": "Traditional Rioja ages long in used American oak, giving pale, mellow wines with vanilla and dried fruit. Since the 1990s, modern producers have used French oak and riper fruit for darker, fruitier wines. Both styles thrive.",
       "highlight": "American oak and time, or French oak and fruit"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which sub-zone of Rioja is warmest and most Mediterranean?",
-      "options": [
-        "Rioja Alta",
-        "Rioja Alavesa",
-        "Rioja Oriental",
-        "All are the same"
-      ],
-      "answer": 2,
-      "explanation": "Rioja Oriental, to the east, is warmer and drier, suiting Garnacha."
+      "type": "trueFalse",
+      "prompt": "American oak tends to give more vanilla and coconut than French oak.",
+      "answer": true,
+      "explanation": "Compounds in American oak give those sweet notes; French oak is subtler."
     },
     {
       "type": "concept",
-      "title": "Navarra",
-      "body": "Navarra, just north-east of Rioja, was long known for Garnacha rosado. Today it makes reds from Tempranillo, Garnacha and Bordeaux grapes, and fresh whites. Its climate runs from Atlantic in the north to dry Mediterranean in the south.",
-      "highlight": "Navarra: rosado and flexible blends"
+      "title": "Sub-zones and grapes",
+      "body": "Rioja follows the Ebro river. Rioja Alta and Alavesa are cooler and higher; Rioja Oriental is warmer. Tempranillo leads, with Garnacha and Graciano. Next door, Navarra was long known for Garnacha rosé.",
+      "highlight": "Tempranillo leads"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which grapes are permitted in red Rioja?",
+      "prompt": "Which grapes are used in red Rioja?",
       "options": [
         "Tempranillo",
         "Garnacha",
@@ -57,15 +57,15 @@
         1,
         2
       ],
-      "explanation": "Nebbiolo is a Piedmont grape. Rioja's reds use Tempranillo, Garnacha, Graciano and Mazuelo."
+      "explanation": "Nebbiolo belongs to Piedmont."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Rioja has three sub-zones and is led by Tempranillo",
-        "Traditional Rioja uses American oak and long ageing; modern uses French oak",
-        "Navarra moved from rosado to varied reds and whites"
+        "Traditional Rioja ages long in American oak; modern Rioja uses French oak",
+        "Rioja is led by Tempranillo, with Garnacha and Graciano",
+        "Navarra, next door, is known for Garnacha rosé"
       ]
     }
   ]

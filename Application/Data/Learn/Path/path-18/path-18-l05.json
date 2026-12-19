@@ -8,22 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Alsace's location and climate",
-    "Name its noble grapes",
-    "Explain its grand cru and sweet wine rules"
+    "Explain Alsace's dry climate",
+    "Explain its labels",
+    "Name its noble grapes and special wines"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Rain shadow",
-      "body": "Alsace lies between the Vosges mountains and the Rhine, on France's border with Germany. The Vosges block rain from the west, so Colmar is one of France's driest cities. Long, sunny, dry autumns let grapes ripen fully. The region switched between France and Germany several times, which shaped its grapes and bottles.",
-      "highlight": "Vosges rain shadow, dry and sunny"
+      "type": "multipleChoice",
+      "prompt": "Colmar, in Alsace, is one of France's driest cities, despite the mountains around it. Why?",
+      "options": [
+        "It's near the sea",
+        "The Vosges mountains block the rain from the west",
+        "It's very far south",
+        "It's at high altitude"
+      ],
+      "answer": 1,
+      "explanation": "The mountains catch the rain, leaving Alsace in a dry, sunny rain shadow, ideal for long ripening."
     },
     {
       "type": "concept",
-      "title": "Grapes on the label",
-      "body": "Unlike most of France, Alsace labels name the grape. The four noble grapes are Riesling, Gewürztraminer, Pinot Gris and Muscat. Most wines are single-variety and unoaked, or aged in old foudres. Pinot Noir is the only red. Alsace is one of the few French regions that uses a tall, slim bottle called a flûte, by law.",
-      "highlight": "Grapes on the label, tall bottles"
+      "title": "Dry, sunny and labelled by grape",
+      "body": "Alsace lies between the Vosges and the Rhine, on the border with Germany. The mountains block the rain, giving long, dry autumns. Unlike most of France, its labels name the grape, and wines are usually single-grape.",
+      "highlight": "Rain shadow; grape on the label"
     },
     {
       "type": "fillBlank",
@@ -32,16 +38,16 @@
         "grape",
         "village",
         "barrel",
-        "winemaker's family"
+        "harvest date"
       ],
       "answer": "grape",
       "explanation": "Alsace names the variety, a habit shared with Germany."
     },
     {
       "type": "concept",
-      "title": "Grand crus and late harvests",
-      "body": "Alsace has 51 Grand Cru vineyards, mostly limited to the four noble grapes. Late harvest wines are labelled Vendanges Tardives; wines from noble rot berries are Sélection de Grains Nobles, with higher minimum sugar. Crémant d'Alsace is France's most produced crémant.",
-      "highlight": "51 Grand Crus; VT and SGN"
+      "title": "Noble grapes and special wines",
+      "body": "The four noble grapes are Riesling, Gewürztraminer, Pinot Gris and Muscat. Alsace has 51 Grand Crus. Late harvest wines say Vendanges Tardives; those from noble rot, Sélection de Grains Nobles.",
+      "highlight": "Four noble grapes, 51 Grand Crus"
     },
     {
       "type": "selectMultiple",
@@ -58,15 +64,15 @@
         1,
         4
       ],
-      "explanation": "The four noble grapes are Riesling, Gewürztraminer, Pinot Gris and Muscat. Chardonnay is grown in Alsace, mainly for Crémant, but isn't one of them, and Sauvignon Blanc plays almost no role."
+      "explanation": "The noble four are Riesling, Gewürztraminer, Pinot Gris and Muscat."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Alsace is dry and sunny in the rain shadow of the Vosges",
-        "Labels name the grape; Riesling, Gewürztraminer, Pinot Gris and Muscat are noble",
-        "51 Grand Crus, plus VT and SGN for late harvest and noble rot"
+        "Alsace is dry and sunny in the shelter of the Vosges",
+        "Its labels name the grape",
+        "Riesling, Gewürztraminer, Pinot Gris and Muscat are the noble grapes"
       ]
     }
   ]

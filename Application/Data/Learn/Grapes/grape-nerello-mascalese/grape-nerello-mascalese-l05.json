@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Many Etna vines are ungrafted.",
       "answer": true,
-      "explanation": "Yes, volcanic sand limits phylloxera."
+      "explanation": "Volcanic sand holds back phylloxera."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "20"
       ],
       "answer": "80",
-      "explanation": "At least 80%, with Nerello Cappuccio allowed."
+      "explanation": "Nerello Cappuccio can make up the rest."
     },
     {
       "type": "summary",

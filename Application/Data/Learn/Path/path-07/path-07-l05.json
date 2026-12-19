@@ -9,21 +9,27 @@
   "isReview": false,
   "objectives": [
     "Explain what soil does for the vine",
-    "Describe the effect of drainage and heat retention",
+    "Describe how soils store heat and water",
     "Explain why slopes are prized"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "What soil does",
-      "body": "Soil anchors the vine and supplies water and nutrients. The best vineyard soils are often poor, which limits vigour so the vine puts energy into fruit, not leaves. Drainage matters most: vines hate standing water, which suffocates roots and dilutes berries.",
-      "highlight": "Poor, well-drained soils are prized"
+      "type": "multipleChoice",
+      "prompt": "Two vineyards: one on a deep, fertile valley floor, one on a poor, stony slope. Which usually gives better wine?",
+      "options": [
+        "The fertile valley",
+        "The stony slope",
+        "Both the same",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Poor, well-drained soil makes the vine put its energy into fruit, and slopes catch sun and escape frost."
     },
     {
       "type": "concept",
-      "title": "Warm and cool soils",
-      "body": "Stony and gravel soils drain fast and store heat, releasing it at night, which helps ripening in cooler areas like the Médoc. Clay soils hold water and stay cool, which suits early-ripening grapes like Merlot. Dark slate in the Mosel absorbs warmth. Chalk drains well yet stores water deep, ideal for Champagne.",
-      "highlight": "Gravel warms; clay cools"
+      "title": "Poor and well drained",
+      "body": "The best vineyard soils are often poor and well drained, so the vine grows fruit, not leaves. Gravel and slate store heat, clay stays cool and wet, and chalk drains yet keeps water deep down.",
+      "highlight": "Poor, well-drained soils are prized"
     },
     {
       "type": "matchPairs",
@@ -39,19 +45,19 @@
         },
         {
           "left": "Chalk",
-          "right": "Drains but holds deep water"
+          "right": "Drains, keeps water deep"
         },
         {
           "left": "Slate",
-          "right": "Absorbs and releases heat"
+          "right": "Absorbs and gives back heat"
         }
       ],
-      "explanation": "Each soil changes water and heat around the roots, and so the ripening."
+      "explanation": "Each soil changes the water and heat around the roots, and so the ripening."
     },
     {
       "type": "concept",
       "title": "Why slopes matter",
-      "body": "Slopes drain well and catch more sunlight when they face the sun: south or south-east in the northern hemisphere, north in the southern. Cold air flows downhill, so slopes avoid the frost that settles in valley floors. That's why Burgundy's best vineyards lie on the middle of the slope, and the Mosel's on steep south-facing banks.",
+      "body": "Slopes drain well and, facing the sun, catch more light: south in the northern hemisphere, north in the southern. Cold air slides downhill, so slopes escape the frost that settles on valley floors.",
       "highlight": "Slopes: drainage, sun and less frost"
     },
     {
@@ -59,8 +65,8 @@
       "prompt": "Why are slopes often better vineyard sites than valley floors?",
       "options": [
         "Better drainage",
-        "More sunlight when well oriented",
-        "Less frost risk",
+        "More sun when facing it",
+        "Less frost",
         "More fertile soil"
       ],
       "answers": [
@@ -68,7 +74,7 @@
         1,
         2
       ],
-      "explanation": "Slopes drain, catch the sun and let cold air flow away. Valley floors usually have deeper, more fertile soils, which can lead to too much vigour."
+      "explanation": "Slopes drain, catch the sun and let cold air flow away. Fertile valley soil pushes the vine to grow leaves."
     },
     {
       "type": "summary",

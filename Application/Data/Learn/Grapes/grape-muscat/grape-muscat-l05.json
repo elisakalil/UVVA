@@ -14,45 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Match the style",
-      "body": "Dry Muscat suits asparagus, a classic in Alsace, and aperitifs. Moscato d'Asti suits fruit salads, panettone and light desserts, even brunch. Beaumes-de-Venise suits fruit tarts and melon. Rutherglen Muscat suits sticky toffee pudding, chocolate, coffee desserts and blue cheese.",
-      "highlight": "Asparagus to sticky toffee pudding"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve Moscato d'Asti and dry Muscat at 6 to 8 degrees, sweet fortified Muscat at 12 to 16. Moscato d'Asti and dry Muscat are best within a year or two; their aroma fades. Fortified Muscats, already aged, keep for weeks once opened.",
-      "highlight": "Moscato fresh; fortified keeps"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which dish suits Rutherglen Muscat?",
+      "prompt": "A pudim de leite with dark caramel sauce. Which Muscat fits best?",
       "options": [
-        "Sticky toffee pudding",
-        "Raw oysters",
-        "Green salad",
-        "Grilled fish"
+        "Rutherglen Muscat",
+        "A dry Alsace Muscat",
+        "A light Moscato d'Asti",
+        "A young Muskateller"
       ],
       "answer": 0,
-      "explanation": "Its toffee and raisin notes match rich desserts."
+      "explanation": "Toffee and raisin notes meet the caramel."
     },
     {
-      "type": "tip",
-      "body": "Dry Alsace Muscat with white asparagus in spring is one of the few successful asparagus pairings."
+      "type": "concept",
+      "title": "Match the style",
+      "body": "Dry Muscat suits asparagus and aperitifs. Moscato d'Asti suits fruit salad, panettone and brunch. Beaumes-de-Venise suits fruit tarts and melon. Rutherglen suits toffee desserts, chocolate, coffee and blue cheese; in Brazil, try brigadeiro or doce de leite.",
+      "highlight": "Asparagus to toffee"
     },
     {
       "type": "trueFalse",
       "prompt": "Moscato d'Asti is best drunk young.",
       "answer": true,
-      "explanation": "Yes. Its fresh grape aroma is its charm, and it fades with time."
+      "explanation": "Its fresh grape aroma fades with time."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve Moscato d'Asti and dry Muscat at 6 to 8 °C, and fortified Muscat at 12 to 16 °C. Light Muscats are best within a year or two. Fortified Muscats, already aged, keep for weeks once opened.",
+      "highlight": "Moscato fresh; fortified keeps"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Moscato d'Asti?",
+      "options": [
+        "Fruit salad",
+        "Panettone",
+        "Brunch",
+        "Grilled steak"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Steak needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Dry Muscat suits asparagus; Moscato suits fruit desserts",
-        "Rutherglen Muscat suits toffee and chocolate",
+        "Rutherglen suits toffee and chocolate",
         "Drink Moscato young; fortified Muscat keeps"
       ]
     }

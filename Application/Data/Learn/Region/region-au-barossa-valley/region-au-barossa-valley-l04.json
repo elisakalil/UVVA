@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Eden Valley, in the hills above the Barossa, is warmer than the valley floor.",
+      "answer": false,
+      "explanation": "At 400 to 600 m, it's cooler, windier and wetter."
+    },
+    {
       "type": "concept",
       "title": "Eden Valley",
-      "body": "Eden Valley lies in the hills east of the Barossa Valley, at about 400 to 600 m. It's cooler, windier and wetter, with granite and schist soils. It's part of the Barossa zone but a separate GI. Its wines are fresher and more elegant than the valley floor's.",
+      "body": "Eden Valley lies in the hills east of the Barossa Valley, on granite and schist. Its wines are fresher and more elegant. Its Shiraz is more peppery than the valley floor's.",
       "highlight": "Higher, cooler, granite"
     },
     {
-      "type": "concept",
-      "title": "Riesling and Shiraz",
-      "body": "Eden Valley is famous for dry Riesling: lime, lemon and floral when young, developing toast and honey with age. Its Shiraz is more peppery and elegant than Barossa Valley Shiraz. Henschke's Hill of Grace, from Shiraz vines planted around 1860, is one of Australia's most famous wines.",
-      "highlight": "Riesling and elegant Shiraz"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What makes Eden Valley cooler than the Barossa Valley?",
+      "prompt": "Which white is Eden Valley famous for?",
       "options": [
-        "Higher altitude in the hills",
-        "Ocean fog",
-        "Snow",
-        "Lake effect"
+        "Dry Riesling",
+        "Oaky Chardonnay",
+        "Sweet Muscat",
+        "Sparkling Pinot"
       ],
       "answer": 0,
-      "explanation": "Altitude of 400 to 600 m."
+      "explanation": "Lime and lemon when young, toast and honey with age."
     },
     {
-      "type": "tip",
-      "body": "Hill of Grace takes its name from the Lutheran church across the road, Gnadenberg, meaning hill of grace."
+      "type": "concept",
+      "title": "Hill of Grace",
+      "body": "Henschke's Hill of Grace, from Shiraz vines planted around 1860, is one of Australia's most famous wines. Its name comes from the Lutheran church across the road.",
+      "highlight": "Hill of Grace, from 1860 vines"
     },
     {
       "type": "selectMultiple",

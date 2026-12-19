@@ -16,11 +16,15 @@ public struct StepDots: View {
     var ink: Color
     var style: Current
     var accessibilityLabel: String
+    /// How far the current step is toward the next, 0...1: the line after the current dot fills that much.
+    var fraction: Double
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var breathing = false
 
-    public init(current: Int, total: Int, ink: Color, style: Current = .grape, accessibilityLabel: String) {
+    public init(current: Int, total: Int, ink: Color, style: Current = .grape, fraction: Double = 0,
+                accessibilityLabel: String) {
+        self.fraction = min(max(fraction, 0), 1)
         self.current = current
         self.total = total
         self.ink = ink
@@ -35,6 +39,12 @@ public struct StepDots: View {
                 if index < total - 1 {
                     Rectangle()
                         .fill(ink.opacity(index < current ? 0.85 : 0.28))
+                        .overlay(alignment: .leading) {
+                            if index == current, fraction > 0 {
+                                Rectangle().fill(ink.opacity(0.85))
+                                    .scaleEffect(x: fraction, anchor: .leading)
+                            }
+                        }
                         .frame(minWidth: 4, maxWidth: .infinity)
                         .frame(height: 1)
                 }
@@ -42,6 +52,7 @@ public struct StepDots: View {
         }
         .frame(height: 14)
         .animation(.spring(duration: 0.45, bounce: 0.2), value: current)
+        .animation(.easeOut(duration: 0.6), value: fraction)
         .accessibilityElement()
         .accessibilityLabel(Text(accessibilityLabel))
     }

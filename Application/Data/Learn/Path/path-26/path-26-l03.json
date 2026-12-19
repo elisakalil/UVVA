@@ -8,51 +8,40 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe biological and oxidative Sherries",
+    "Compare flor and air ageing",
     "Explain Amontillado and Palo Cortado",
-    "Explain sweet and blended styles"
+    "Explain the sweet styles"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Two dry Sherries: one pale and tangy, the other dark brown with walnut notes. What made them so different?",
+      "options": [
+        "Different grapes",
+        "One aged under flor, the other with air",
+        "One is sweet",
+        "Different bottles"
+      ],
+      "answer": 1,
+      "explanation": "Fino aged under flor stays pale; Oloroso, without flor, darkens and turns nutty with oxygen. Both are dry."
+    },
+    {
       "type": "concept",
-      "title": "Biological and oxidative",
-      "body": "Fino and Manzanilla age under flor, biological ageing, giving pale, dry, tangy wines at 15%. Oloroso is fortified to 17%, never has flor and ages oxidatively, turning dark brown with walnut, toffee and spice, yet stays dry. As water evaporates, Olorosos concentrate, reaching 20% or more.",
+      "title": "Under flor or with air",
+      "body": "Fino and Manzanilla age under flor: pale, dry and tangy, at 15%. Oloroso is fortified to 17%, never grows flor and ages with air, turning dark brown with walnut and toffee notes, yet stays dry.",
       "highlight": "Fino under flor; Oloroso with air"
     },
     {
+      "type": "trueFalse",
+      "prompt": "A dark brown Oloroso is always sweet.",
+      "answer": false,
+      "explanation": "Oloroso is naturally dry. Its colour comes from oxygen, not sugar."
+    },
+    {
       "type": "concept",
-      "title": "Between the two",
-      "body": "Amontillado starts as Fino under flor, then the flor dies or is killed by fortifying to about 17%, and the wine ages oxidatively. It combines Fino's tang with Oloroso's nuttiness. Palo Cortado is rare: it starts under flor but loses it early, then ages oxidatively, giving Amontillado's aroma with Oloroso's body.",
+      "title": "In between, and sweet",
+      "body": "Amontillado starts under flor, then loses it and ages with air: Fino's tang with Oloroso's nuttiness. Pedro Ximénez grapes are dried in the sun almost to raisins, giving black, syrupy wines. Cream blends Oloroso with sweet wine.",
       "highlight": "Amontillado: flor, then air"
-    },
-    {
-      "type": "matchPairs",
-      "prompt": "Match each Sherry to its ageing.",
-      "pairs": [
-        {
-          "left": "Fino",
-          "right": "Under flor only"
-        },
-        {
-          "left": "Oloroso",
-          "right": "Oxidative only"
-        },
-        {
-          "left": "Amontillado",
-          "right": "Flor, then oxidative"
-        },
-        {
-          "left": "Pedro Ximénez",
-          "right": "Sun-dried, very sweet"
-        }
-      ],
-      "explanation": "Biological and oxidative ageing create the range of dry Sherries."
-    },
-    {
-      "type": "concept",
-      "title": "Sweet Sherries",
-      "body": "Pedro Ximénez grapes are dried in the sun until almost raisins, then fortified, giving black, syrupy wines with over 400 g/l of sugar. Moscatel is made similarly. Cream Sherry blends Oloroso with sweet wine; Pale Cream blends Fino with sweetening. These blends are sweet; the dry styles are not.",
-      "highlight": "PX: over 400 g/l"
     },
     {
       "type": "selectMultiple",
@@ -75,8 +64,8 @@
       "title": "What you learned",
       "points": [
         "Fino and Manzanilla age under flor; Oloroso ages with air",
-        "Amontillado and Palo Cortado combine both",
-        "Pedro Ximénez and Cream are sweet styles"
+        "Amontillado starts under flor and finishes with air",
+        "Pedro Ximénez and Cream are the sweet styles"
       ]
     }
   ]

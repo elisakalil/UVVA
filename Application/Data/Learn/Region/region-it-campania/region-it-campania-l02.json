@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Aglianico",
-      "body": "Aglianico is Campania's great red: dark, with high tannin and high acidity, black cherry, smoke and earth. It ripens very late. It makes Taurasi DOCG, often called the Barolo of the south, which must be at least 85% Aglianico and age three years, one in wood; Riserva four years. Mastroberardino kept the tradition alive after the Second World War.",
-      "highlight": "Taurasi: Aglianico, three years"
+      "type": "multipleChoice",
+      "prompt": "Which red is often called the Barolo of the south?",
+      "options": [
+        "Taurasi",
+        "Greco di Tufo",
+        "Fiano di Avellino",
+        "Lacryma Christi"
+      ],
+      "answer": 0,
+      "explanation": "Taurasi, from Aglianico, has Barolo's tannin, acidity and long life."
     },
     {
       "type": "concept",
-      "title": "Fiano and Greco",
-      "body": "Fiano di Avellino DOCG gives textured, nutty whites with pear, hazelnut, honey and smoke, that can age 10 years or more. Greco di Tufo DOCG, from sulphur-rich volcanic soils around Tufo, gives firmer, mineral whites with peach and almond. Falanghina, near Naples and Benevento, gives fresh, floral whites; Piedirosso a light red.",
-      "highlight": "Fiano nutty; Greco mineral"
+      "title": "Aglianico",
+      "body": "Aglianico is Campania's great red: dark, with high tannin and high acidity, black cherry, smoke and earth. It makes Taurasi, aged at least three years, one in wood.",
+      "highlight": "Taurasi: Aglianico, three years"
     },
     {
       "type": "matchPairs",
@@ -46,23 +52,19 @@
           "right": "Falanghina"
         }
       ],
-      "explanation": "Campania's three DOCGs are all in Irpinia."
+      "explanation": "Campania's grapes are ancient natives."
     },
     {
-      "type": "tip",
-      "body": "Fiano di Avellino gains honey and smoky notes with age. A five-year-old bottle is often better than a young one."
+      "type": "concept",
+      "title": "Fiano and Greco",
+      "body": "Fiano di Avellino gives textured whites with pear, hazelnut and honey that can age ten years. Greco di Tufo, from volcanic soils, is firmer and more mineral. Falanghina gives fresh, floral whites.",
+      "highlight": "Fiano nutty; Greco mineral"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which DOCG is often called the Barolo of the south?",
-      "options": [
-        "Taurasi",
-        "Greco di Tufo",
-        "Fiano di Avellino",
-        "Lacryma Christi"
-      ],
-      "answer": 0,
-      "explanation": "For Aglianico's tannin, acidity and ageing potential."
+      "type": "trueFalse",
+      "prompt": "Fiano di Avellino is best drunk within a year.",
+      "answer": false,
+      "explanation": "It gains honey and smoky notes with age; a five-year-old bottle is often better."
     },
     {
       "type": "summary",
@@ -70,7 +72,7 @@
       "points": [
         "Aglianico makes Taurasi, structured and long-lived",
         "Fiano is nutty; Greco is mineral",
-        "Falanghina and Piedirosso complete Campania's grapes"
+        "Falanghina adds fresh, floral whites"
       ]
     }
   ]

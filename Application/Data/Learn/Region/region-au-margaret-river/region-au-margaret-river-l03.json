@@ -14,39 +14,41 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape or blend, Margaret River GI, and vintage, with Australia's 85% rules. Blends list grapes by share, like Cabernet Merlot. SBS or SSB indicates which white grape dominates. Screw caps are standard. Some producers name single vineyards or sub-regions, like Wilyabrup, an informal area home to several founding estates.",
-      "highlight": "GI, blends by share, screw caps"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Margaret River Cabernet suits lamb, beef and kangaroo; Chardonnay suits marron, a local freshwater crayfish, lobster and roast chicken; SBS suits oysters, fish and salads. The region is also known for surf, forests and seafood. Serve Cabernet at 16 to 18 degrees, Chardonnay at 10 to 12, SBS at 7 to 9.",
-      "highlight": "Marron, lamb, oysters"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is marron?",
+      "prompt": "Marron is a Western Australian delicacy. What is it?",
       "options": [
-        "A local freshwater crayfish",
+        "A freshwater crayfish",
         "A grape",
         "A wine style",
         "A wind"
       ],
       "answer": 0,
-      "explanation": "A Western Australian delicacy that suits Chardonnay."
+      "explanation": "It pairs beautifully with Margaret River Chardonnay."
     },
     {
-      "type": "tip",
-      "body": "Margaret River Cabernet and Chardonnay age well: good examples develop for 10 to 20 years."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape or blend, Margaret River and the vintage, under Australia's 85% rules. Blends list grapes by share, like Cabernet Merlot. Screw caps are standard.",
+      "highlight": "Blends by share, screw caps"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Good Margaret River Cabernet and Chardonnay can age 10 to 20 years.",
+      "answer": true,
+      "explanation": "Both develop beautifully in bottle."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Cabernet suits lamb and beef; Chardonnay suits marron, lobster, prawns and roast chicken; SBS suits oysters, fish and salads. Serve Cabernet at 16 to 18 °C and SBS well chilled.",
+      "highlight": "Marron, lamb, oysters"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which foods suit Margaret River Chardonnay?",
+      "prompt": "Which suit Margaret River Chardonnay?",
       "options": [
-        "Marron",
         "Lobster",
+        "Grilled prawns",
         "Roast chicken",
         "Chocolate cake"
       ],
@@ -61,8 +63,8 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show the GI and blend by share",
-        "Cabernet suits lamb; Chardonnay suits marron; SBS suits oysters",
+        "Labels show the region and blends by share",
+        "Cabernet suits lamb; Chardonnay, seafood; SBS, oysters",
         "Top wines age 10 to 20 years"
       ]
     }

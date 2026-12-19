@@ -8,22 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Name the national terms for PDO and PGI",
-    "Explain the extra tiers in Italy and Spain",
-    "Explain Germany's ripeness-based system"
+    "Explain why European labels name the place",
+    "Name the national terms",
+    "Explain Germany's ripeness levels"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "National names",
-      "body": "Each EU country names its levels. France: AOC or AOP for PDO, IGP or Vin de Pays for PGI. Italy: DOCG and DOC for PDO, IGT for PGI. Spain: DOCa or DOQ and DO for PDO, Vino de la Tierra for PGI. Portugal: DOC for PDO, Vinho Regional for PGI.",
-      "highlight": "AOC, DOC, DO: the PDO family"
+      "type": "multipleChoice",
+      "prompt": "An Italian label says only Barolo, with no grape on it. Which grape is it?",
+      "options": [
+        "Sangiovese",
+        "Nebbiolo",
+        "Barbera",
+        "It could be any grape"
+      ],
+      "answer": 1,
+      "explanation": "In Europe, the place's rules set the grape: Barolo must be Nebbiolo. Learn the rule once and you know it for life."
     },
     {
       "type": "concept",
-      "title": "Extra steps",
-      "body": "Italy's DOCG is a top tier, with stricter rules and tasting approval; Barolo and Chianti Classico are DOCG. Spain's DOCa, for Rioja and Priorat, works similarly. Germany's PDO wines are graded partly by sugar in the grapes at harvest: Qualitätswein, then Prädikatswein with six levels, from Kabinett to Trockenbeerenauslese.",
-      "highlight": "DOCG and DOCa sit above DOC and DO"
+      "title": "Each country, its own words",
+      "body": "European labels lead with the place, and its rules set the grape. Each country names its levels: France uses AOC, Italy DOC and DOCG, Spain DO and DOCa, Portugal DOC. DOCG and DOCa are top tiers, as for Barolo and Rioja.",
+      "highlight": "AOC, DOC, DO: the PDO family"
     },
     {
       "type": "matchPairs",
@@ -50,15 +56,17 @@
           "right": "Portugal"
         }
       ],
-      "explanation": "Every EU country uses its own words for the same two levels, sometimes with extra tiers."
+      "explanation": "Every EU country uses its own words for the same levels, sometimes with extra tiers."
     },
     {
-      "type": "tip",
-      "body": "When a label from Europe names a region and nothing else, it's usually a PDO. Look up the rules once and you'll know the grape for life: Chablis is Chardonnay, Sancerre is Sauvignon Blanc, Barolo is Nebbiolo."
+      "type": "concept",
+      "title": "Germany grades ripeness",
+      "body": "Germany grades its best wines by how ripe the grapes were at harvest. The levels go from Kabinett, light and delicate, to Trockenbeerenauslese, made from shrivelled berries and intensely sweet.",
+      "highlight": "From Kabinett to Trockenbeerenauslese"
     },
     {
       "type": "ordering",
-      "prompt": "Order Germany's Prädikat levels from least to most ripe.",
+      "prompt": "Order Germany's ripeness levels from least to most ripe.",
       "items": [
         "Kabinett",
         "Spätlese",
@@ -66,15 +74,15 @@
         "Beerenauslese",
         "Trockenbeerenauslese"
       ],
-      "explanation": "Eiswein sits beside Beerenauslese in required ripeness, but is made from frozen grapes."
+      "explanation": "Each level needs riper grapes, from light Kabinett to the rare, sweet Trockenbeerenauslese."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Each EU country has its own names for PDO and PGI",
+        "European labels name the place, and its rules set the grape",
         "Italy's DOCG and Spain's DOCa are top tiers",
-        "Germany grades Prädikatswein by ripeness at harvest"
+        "Germany grades its best wines by ripeness at harvest"
       ]
     }
   ]

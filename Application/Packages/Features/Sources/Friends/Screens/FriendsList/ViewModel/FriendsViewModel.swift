@@ -75,6 +75,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private let onHasFriends: () -> Void
     /// FRI-R20: "Cancel" on a choice opened from the Home: the app goes back to the Home tab.
     private let onBackToHome: () -> Void
+    private let analytics: any Analytics
     private let logger = Logger(subsystem: "app.uvva", category: "friends")
 
     init(loadUser: any LoadUserUseCaseProtocol, refreshFriends: any RefreshFriendsUseCaseProtocol,
@@ -92,7 +93,8 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
          toastDuration: Duration = .seconds(3), now: @escaping () -> Date = Date.init,
          onFriendsChange: @escaping () -> Void = {}, onAddFriends: @escaping () -> Void = {},
          onAddToCellar: @escaping (Wine) -> Void = { _ in }, onHasFriends: @escaping () -> Void = {},
-         onBackToHome: @escaping () -> Void = {}) {
+         onBackToHome: @escaping () -> Void = {}, analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         self.loadUser = loadUser
         self.refreshFriends = refreshFriends
         self.findQuickAdd = findQuickAdd
@@ -125,6 +127,22 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     public func prefetch() async {
         guard lastRefresh == nil else { return }
         await update(force: false)
+    }
+
+    /// Only what the phone keeps (the user and the friends of the last read), so the Splash waits for no network:
+    /// the tab is built with these, and `prefetch()` then brings the requests and the rest. Run it before
+    /// `prefetch()`, never alongside it, or the friends just read could be put back to the kept ones.
+    public func prefetchKept() async {
+        guard lastRefresh == nil, updating == nil else { return }
+        do {
+            content.user = try await loadUser.execute()
+        } catch {
+            logger.error("Friends: profile did not load: \(error.localizedDescription, privacy: .public)")
+        }
+        guard content.user != nil, lastRefresh == nil else { return }
+        content.snapshot.friends = await refreshFriends.cached()
+        if !content.snapshot.friends.isEmpty { content.isReady = true }
+        content.contactsAccess = contacts.current()
     }
 
     public func reload() async { await update(force: true) }
@@ -301,6 +319,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
                                                photo: request.photo, handle: request.handle))
         do {
             try await sendRequest.execute(from: user.id, to: id)
+            analytics.track(.friendRequestAnswered(accepted: true))
             showNewFriend(request.name)
             onFriendsChange()
         } catch {
@@ -314,6 +333,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         content.snapshot.incoming.removeAll { $0.id == id }
         do {
             try await declineRequest.execute(id)
+            analytics.track(.friendRequestAnswered(accepted: false))
         } catch {
             logger.error("Decline was not kept: \(error.localizedDescription, privacy: .public)")
         }
@@ -325,12 +345,15 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         guard let user = content.user, !content.snapshot.requested.contains(id) else { return }
         content.snapshot.requested.insert(id)
         // FRI-R07c: someone found by their handle waits, faded, at the end of the list, by the name they go by.
+        let foundByHandle: Bool
+        if case let .found(match) = content.handleSearch, match.id == id { foundByHandle = true } else { foundByHandle = false }
         if case let .found(match) = content.handleSearch, match.id == id {
             content.snapshot.requestedNames[id] = match.name
             content.snapshot.requestedPhotos[id] = match.photo
         }
         do {
             try await sendRequest.execute(from: user.id, to: id)
+            analytics.track(.friendRequestSent(via: foundByHandle ? .handle : .quickAdd))
         } catch {
             logger.error("Request was not sent: \(error.localizedDescription, privacy: .public)")
             content.snapshot.requested.remove(id)

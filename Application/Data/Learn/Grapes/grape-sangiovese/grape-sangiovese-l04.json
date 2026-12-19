@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Two Tuscan reds: a young Chianti Classico and a Brunello from warmer Montalcino, aged five years. Which is likely fuller and more powerful?",
+      "options": [
+        "The Brunello",
+        "The Chianti Classico",
+        "Both the same",
+        "Impossible to tell"
+      ],
+      "answer": 0,
+      "explanation": "More warmth and longer ageing give more power."
+    },
+    {
       "type": "concept",
       "title": "Brunello di Montalcino",
-      "body": "Montalcino, a hill town south of Siena, is warmer and drier than Chianti. Brunello di Montalcino, DOCG since 1980, must be 100% Sangiovese and age at least five years, two in oak, before release; Riserva six years. The Biondi-Santi family created the style in the late 19th century. Rosso di Montalcino is the younger, cheaper version.",
-      "highlight": "100% Sangiovese, five years' ageing"
+      "body": "Montalcino, south of Siena, is warmer and drier than Chianti. Brunello must be 100% Sangiovese and age at least five years, two in oak; Riserva six. The Biondi-Santi family created the style in the late 1800s. Rosso di Montalcino is the younger version.",
+      "highlight": "100% Sangiovese, five years"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Vino Nobile di Montepulciano is made from the Montepulciano grape.",
+      "answer": false,
+      "explanation": "It's mainly Sangiovese, called Prugnolo Gentile there."
     },
     {
       "type": "concept",
       "title": "Vino Nobile",
-      "body": "Montepulciano, east of Montalcino, makes Vino Nobile di Montepulciano DOCG from at least 70% Sangiovese, locally called Prugnolo Gentile. It ages at least two years. It's often softer than Brunello and more structured than Chianti. Not to be confused with Montepulciano d'Abruzzo, a different grape and region.",
-      "highlight": "At least 70% Prugnolo Gentile"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What does Brunello di Montalcino require?",
-      "options": [
-        "100% Sangiovese and five years' ageing",
-        "At least 70% Sangiovese",
-        "Cabernet blending",
-        "One year's ageing"
-      ],
-      "answer": 0,
-      "explanation": "Brunello is pure Sangiovese, aged at least five years before release."
-    },
-    {
-      "type": "concept",
-      "title": "Comparing",
-      "body": "Chianti Classico is often the freshest, with sour cherry and violet. Brunello, from a warmer place and with longer ageing, is fuller, more powerful and long-lived. Vino Nobile sits between them. All three show Sangiovese's acidity and tannin.",
-      "highlight": "Chianti fresh; Brunello powerful"
+      "body": "Vino Nobile di Montepulciano, from the Tuscan town of that name, is at least 70% Sangiovese, called Prugnolo Gentile, aged at least two years. Chianti Classico is often freshest, with cherry and violet; Brunello fullest; Vino Nobile sits between them.",
+      "highlight": "Between Chianti and Brunello"
     },
     {
       "type": "matchPairs",

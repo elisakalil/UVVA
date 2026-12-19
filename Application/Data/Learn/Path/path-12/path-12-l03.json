@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "How it works",
-      "body": "In the tank method, also called Charmat or Martinotti, the base wine goes into a sealed, pressurised tank with sugar and yeast. The second fermentation takes days or weeks. The wine is then filtered under pressure and bottled. The whole process can take as little as a month.",
-      "highlight": "Second fermentation in a pressurised tank"
+      "type": "trueFalse",
+      "prompt": "A sparkling wine made in a tank is always worse than one made in the bottle.",
+      "answer": false,
+      "explanation": "The tank method keeps fresh fruit and flowers, perfect for aromatic grapes. It is a different style, not a lesser one."
     },
     {
       "type": "concept",
-      "title": "Why aromatic grapes suit it",
-      "body": "Glera, Muscat and similar grapes have delicate floral and fruit aromas. Long contact with yeast would cover them with bready notes. The tank method keeps them fresh. It is also cheaper and faster, so the wines are affordable, made to drink young, and usually show larger, softer bubbles than Champagne.",
-      "highlight": "Tank: fresh fruit, made to drink young"
+      "title": "How it works",
+      "body": "In the tank method, also called Charmat, the base wine goes into a sealed, pressurised tank with sugar and yeast. The second fermentation takes days or weeks, then the wine is filtered and bottled. Many Brazilian espumantes say Charmat on the label.",
+      "highlight": "Second fermentation in a sealed tank"
     },
     {
       "type": "multipleChoice",
@@ -35,11 +35,13 @@
         "Franciacorta"
       ],
       "answer": 2,
-      "explanation": "Prosecco is made by the tank method. Champagne, Cava and Franciacorta use the traditional method."
+      "explanation": "Prosecco is made in tanks. Champagne, Cava and Franciacorta use the traditional method."
     },
     {
-      "type": "tip",
-      "body": "Keep tank-method wines in a cool place and drink them within a year or two. Their charm is freshness, and it doesn't last."
+      "type": "concept",
+      "title": "Why aromatic grapes suit it",
+      "body": "Grapes like Glera and Muscat have delicate fruit and flower aromas. Long contact with yeast would cover them with bread notes. The tank keeps them fresh, and it is faster and cheaper, so the wines are made to drink young.",
+      "highlight": "Tank: fresh fruit, drink young"
     },
     {
       "type": "selectMultiple",
@@ -55,15 +57,15 @@
         2,
         3
       ],
-      "explanation": "Bread and biscuit notes come from long ageing on lees in bottle, typical of the traditional method."
+      "explanation": "Bread and biscuit notes come from long ageing on the lees in bottle, typical of the traditional method."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "The tank method ferments in sealed tanks, often in weeks",
-        "It preserves fresh fruit and floral aromas",
-        "It's faster and cheaper, and the wines are best young"
+        "It keeps fresh fruit and floral aromas",
+        "It is faster and cheaper, and the wines are best young"
       ]
     }
   ]

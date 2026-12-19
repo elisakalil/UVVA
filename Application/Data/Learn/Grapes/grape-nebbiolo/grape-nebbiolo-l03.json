@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Eleven villages",
-      "body": "Barolo DOCG covers 11 villages south-west of Alba. Two soil types matter: Tortonian marl, in the west around La Morra and Barolo, gives more perfumed, softer wines; Serravallian sandstone and marl, in the east around Serralunga and Monforte, gives more powerful, tannic wines. Barolo must be 100% Nebbiolo.",
-      "highlight": "Tortonian: perfumed. Serravallian: powerful."
-    },
-    {
-      "type": "concept",
-      "title": "Ageing and vineyards",
-      "body": "Barolo must age at least 38 months, 18 in wood; Riserva 62 months. Since 2010, labels can name 181 MGAs, Menzioni Geografiche Aggiuntive, the officially defined vineyard areas, like Cannubi, Brunate and Monprivato. They work like Burgundy's crus.",
-      "highlight": "38 months; 181 MGAs"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which part of Barolo gives the most powerful, tannic wines?",
+      "prompt": "Two Barolos: one from La Morra, in the west, one from Serralunga, in the east. Which is likely more powerful and tannic?",
       "options": [
-        "Serralunga and Monforte, in the east",
-        "La Morra, in the west",
-        "Roero",
-        "Asti"
+        "Serralunga",
+        "La Morra",
+        "Both the same",
+        "Impossible to tell"
       ],
       "answer": 0,
-      "explanation": "Serravallian soils in the east give more structure."
+      "explanation": "Eastern sandstone and marl give more structure."
     },
     {
       "type": "concept",
-      "title": "The Barolo wars",
-      "body": "From the 1980s, modernists, like Elio Altare, used short maceration and new French barriques for softer, fruitier Barolo. Traditionalists, like Bartolo Mascarello, kept long maceration and large old Slavonian casks, called botti. The debate split the region. Today many producers blend both approaches.",
+      "title": "Eleven villages",
+      "body": "Barolo, a DOCG, Italy's top wine category, covers 11 villages south-west of Alba and must be 100% Nebbiolo. Western soils, around La Morra, give more perfumed, softer wines; eastern ones, around Serralunga and Monforte, give more powerful, tannic wines.",
+      "highlight": "West perfumed, east powerful"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Barolo must age at least 38 months before release.",
+      "answer": true,
+      "explanation": "18 of them in wood; Riserva needs 62."
+    },
+    {
+      "type": "concept",
+      "title": "Crus and the Barolo wars",
+      "body": "Labels can name 181 MGAs, officially defined vineyard areas, like Cannubi and Brunate. From the 1980s, modernists used short skin contact and new French barriques; traditionalists kept long skin contact and large old casks, called botti. Today many blend both.",
       "highlight": "Barriques versus botti"
     },
     {
@@ -70,7 +70,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Barolo's 11 villages split into Tortonian and Serravallian soils",
+        "Barolo's west is more perfumed, its east more powerful",
         "It ages at least 38 months; labels can name 181 MGAs",
         "The Barolo wars pitted barriques against botti"
       ]

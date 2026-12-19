@@ -14,46 +14,46 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Two Australian bottles: one says Shiraz, the other Syrah. What does the Syrah label most likely signal?",
+      "options": [
+        "A cooler, more peppery style",
+        "A white wine",
+        "A sweet wine",
+        "A different grape"
+      ],
+      "answer": 0,
+      "explanation": "Same grape; the name hints at the style."
+    },
+    {
       "type": "concept",
       "title": "The names",
-      "body": "Syrah and Shiraz are the same grape. Shiraz is the name used in Australia and South Africa, possibly from an old local spelling. A popular legend links it to the Persian city of Shiraz, but DNA proves the grape is French. James Busby brought cuttings to Australia in 1832.",
-      "highlight": "Same grape, different names"
+      "body": "Syrah and Shiraz are the same grape. Australia and South Africa use Shiraz. A legend links it to the Persian city of Shiraz, but DNA proves the grape is French. James Busby brought cuttings to Australia in 1832.",
+      "highlight": "Same grape, two names"
     },
     {
-      "type": "concept",
-      "title": "Names as style signals",
-      "body": "Today, many producers choose the name to signal style. Syrah suggests a cooler, Rhône-like wine: peppery, savoury, medium-bodied. Shiraz suggests a riper, fuller, fruit-forward wine. Some cool-climate Australian producers now label their wines Syrah for this reason.",
-      "highlight": "Syrah: peppery. Shiraz: ripe."
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "James Busby brought Syrah cuttings to Australia in ____.",
-      "options": [
-        "1832",
-        "1756",
-        "1951",
-        "1976"
-      ],
-      "answer": "1832",
-      "explanation": "Busby's collection in 1832 included Syrah, which became Australia's Shiraz."
+      "type": "trueFalse",
+      "prompt": "The Syrah grape came from the Persian city of Shiraz.",
+      "answer": false,
+      "explanation": "That's a legend. DNA places its birth in south-east France."
     },
     {
       "type": "concept",
       "title": "Cool-climate Shiraz",
-      "body": "Australia isn't only warm. The Yarra Valley, Canberra District, Great Southern and Adelaide Hills make lighter, peppery Shiraz. Canberra is known for Shiraz co-fermented with Viognier, inspired by Côte-Rôtie. These wines show that Australia's Shiraz can be elegant as well as powerful.",
-      "highlight": "Yarra, Canberra, Adelaide Hills"
+      "body": "Syrah suggests a Rhône-like wine: peppery, savoury, medium-bodied. Shiraz suggests riper, fuller fruit. Australia's cooler regions, like the Yarra Valley, Adelaide Hills and Canberra, make lighter, peppery wines. In Canberra, Shiraz and Viognier ferment together, as in Côte-Rôtie.",
+      "highlight": "Syrah: peppery. Shiraz: ripe."
     },
     {
-      "type": "multipleChoice",
-      "prompt": "An Australian wine is labelled Syrah instead of Shiraz. What does this most likely signal?",
+      "type": "fillBlank",
+      "prompt": "In Canberra, Shiraz is often ____ with Viognier, as in Côte-Rôtie.",
       "options": [
-        "It's a white wine",
-        "A cooler, more peppery style",
-        "A sweet wine",
-        "A blend with Cabernet"
+        "co-fermented",
+        "aged",
+        "bottled",
+        "confused"
       ],
-      "answer": 1,
-      "explanation": "Many producers use Syrah to signal a cooler, Rhône-like style."
+      "answer": "co-fermented",
+      "explanation": "The two grapes ferment together in the same tank."
     },
     {
       "type": "summary",

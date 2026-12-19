@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Margaret River makes about 3% of Australia's wine but around 20% of its premium wine.",
+      "prompt": "Margaret River makes a small share of Australia's wine but a big share of its premium wine.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "About 3% of the vines, around a fifth of the premium wine."
     },
     {
       "type": "selectMultiple",

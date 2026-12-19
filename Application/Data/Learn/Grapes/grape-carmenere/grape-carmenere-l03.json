@@ -8,39 +8,39 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain the 1994 rediscovery",
-    "Explain why it was confused with Merlot",
-    "Explain how this changed Chilean wine"
+    "Explain the rediscovery",
+    "Explain the mix-up with Merlot",
+    "Explain how it changed Chilean wine"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Mistaken identity",
-      "body": "For over a century, Chilean growers thought much of their Merlot was Merlot. Vineyards often mixed the two. The wines tasted different, and some vines ripened weeks later. In 1994, French ampelographer Jean-Michel Boursiquot, studying vine leaves and shapes, identified many of these vines as Carmenère.",
-      "highlight": "1994: Boursiquot identified it"
+      "type": "multipleChoice",
+      "prompt": "For a century, Chileans thought some of their vines were Merlot, though they ripened weeks later. What were they?",
+      "options": [
+        "Carmenère",
+        "Malbec",
+        "Syrah",
+        "Pinot Noir"
+      ],
+      "answer": 0,
+      "explanation": "In 1994, French vine expert Jean-Michel Boursiquot identified them by their leaves."
     },
     {
       "type": "concept",
       "title": "Why the confusion",
-      "body": "Carmenère and Merlot have similar leaves and bunches. But Carmenère ripens two to three weeks later. When the two were picked together, the Carmenère was often unripe, giving the green, vegetal notes that marked some Chilean Merlot. Separating them improved both wines.",
+      "body": "Carmenère and Merlot have similar leaves and bunches, but Carmenère ripens two to three weeks later. Picked together, the Carmenère was unripe and gave the green notes of some Chilean Merlot.",
       "highlight": "Picked too early with Merlot"
     },
     {
-      "type": "fillBlank",
-      "prompt": "Carmenère was rediscovered in Chile in ____.",
-      "options": [
-        "1994",
-        "1855",
-        "1976",
-        "2010"
-      ],
-      "answer": "1994",
-      "explanation": "Jean-Michel Boursiquot identified it in 1994."
+      "type": "trueFalse",
+      "prompt": "Separating Carmenère from Merlot improved both wines.",
+      "answer": true,
+      "explanation": "Each could finally be picked at its own ripeness."
     },
     {
       "type": "concept",
       "title": "A new identity",
-      "body": "Chile adopted Carmenère as its signature grape. Producers learned to pick it later, manage the canopy to expose bunches to sun and reduce pyrazines, and lower yields. In 1998, Chile officially recognised it. Today many premium Chilean wines are Carmenère or blends with Cabernet Sauvignon.",
+      "body": "Chile adopted Carmenère as its signature grape. Producers learned to pick later, expose bunches to the sun and lower yields. Many premium Chilean wines now use it alone or with Cabernet.",
       "highlight": "Later picking, more sun"
     },
     {
@@ -57,13 +57,13 @@
         1,
         2
       ],
-      "explanation": "Picking with Merlot, earlier, caused the green notes in the first place."
+      "explanation": "Picking it with Merlot caused the green notes in the first place."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Chile's Merlot was often Carmenère, identified in 1994",
+        "Some of Chile's Merlot was really Carmenère, identified in 1994",
         "Carmenère ripens later, so early picking gave green notes",
         "Chile adopted it as its signature grape"
       ]

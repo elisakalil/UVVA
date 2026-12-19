@@ -8,22 +8,28 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe the Mosel's slopes and soils",
-    "Explain the Mosel style",
-    "Name the Saar and Ruwer"
+    "Explain how the Mosel ripens grapes",
+    "Describe the Mosel style",
+    "Explain why its slopes are costly"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Steep slate",
-      "body": "The Mosel winds through western Germany at about 50 degrees north, one of the coolest regions for quality wine. The best vineyards rise on steep, south-facing slopes above the river, some over 60 degrees, like the Bremmer Calmont. Dark slate soils absorb heat and the river reflects light, helping Riesling ripen.",
-      "highlight": "Slopes, slate and the river"
+      "type": "multipleChoice",
+      "prompt": "The Mosel is one of the coldest places for quality wine. How does Riesling ripen there?",
+      "options": [
+        "Greenhouses",
+        "Steep, south-facing slate slopes above the river",
+        "Irrigation",
+        "A summer harvest"
+      ],
+      "answer": 1,
+      "explanation": "The slopes face the sun, dark slate holds heat, and the river reflects light onto the vines."
     },
     {
       "type": "concept",
-      "title": "The Mosel style",
-      "body": "Mosel Riesling is light, often 7.5 to 10% alcohol, with high acidity, green apple, peach and floral notes. Many are off-dry or sweet, with sugar balancing fierce acidity. They age for decades. Working these slopes is mostly by hand and costs several times more than on flat land.",
-      "highlight": "Light, high acid, often off-dry"
+      "title": "Steep slate",
+      "body": "The Mosel winds through western Germany. Its best vineyards climb steep, south-facing slopes above the river, some steeper than 60 degrees. Dark slate soil absorbs heat, and the river reflects light, helping Riesling ripen.",
+      "highlight": "Slopes, slate and the river"
     },
     {
       "type": "matchPairs",
@@ -31,7 +37,7 @@
       "pairs": [
         {
           "left": "Steep slopes",
-          "right": "More sun, by hand"
+          "right": "More sun"
         },
         {
           "left": "Slate soil",
@@ -39,7 +45,7 @@
         },
         {
           "left": "The river",
-          "right": "Reflects light, moderates"
+          "right": "Reflects light"
         },
         {
           "left": "High acidity",
@@ -49,28 +55,24 @@
       "explanation": "Every feature helps a cool region ripen Riesling."
     },
     {
-      "type": "tip",
-      "body": "A Mosel Kabinett at 8% alcohol is one of the best lunchtime wines in the world. Light, refreshing and great with spicy food."
+      "type": "concept",
+      "title": "The Mosel style",
+      "body": "Mosel Riesling is light, often 7.5 to 10% alcohol, with high acidity and notes of green apple, peach and flowers. Many are off-dry, with a touch of sugar balancing the acidity, and they age for decades.",
+      "highlight": "Light, high acid, often off-dry"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why can Riesling ripen in a region as cool as the Mosel?",
-      "options": [
-        "It is irrigated",
-        "Steep south-facing slate slopes capture heat and light",
-        "It is harvested in summer",
-        "The region is very dry"
-      ],
-      "answer": 1,
-      "explanation": "Slope, aspect, slate and the river all add warmth and light."
+      "type": "trueFalse",
+      "prompt": "A Mosel Riesling often has less alcohol than most wines.",
+      "answer": true,
+      "explanation": "Many sit between 7.5 and 10%, so they are light and refreshing."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "The Mosel's steep slate slopes help Riesling ripen at 50 degrees north",
+        "Steep slate slopes help Riesling ripen in a cold place",
         "Mosel Riesling is light, high in acidity and often off-dry",
-        "Its tributaries, the Saar and Ruwer, are even cooler"
+        "The best ones age for decades"
       ]
     }
   ]

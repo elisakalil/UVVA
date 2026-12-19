@@ -9,53 +9,59 @@
   "isReview": false,
   "objectives": [
     "Explain what an AVA is",
-    "Explain US labelling rules",
+    "Read US label rules",
     "Explain the effect of Prohibition"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A Napa Valley label names a place, but unlike France, no rule says which grapes to use. What does the place name guarantee?",
+      "options": [
+        "The grapes",
+        "Where the grapes grew",
+        "The ageing time",
+        "The yield"
+      ],
+      "answer": 1,
+      "explanation": "An American Viticultural Area, AVA, only draws a boundary. Grapes and methods are free."
+    },
+    {
       "type": "concept",
-      "title": "AVAs",
-      "body": "An American Viticultural Area, or AVA, is a defined grape-growing area with distinct geography. There are over 270. AVAs set boundaries only, not grapes, yields or methods. They can nest: Oakville sits inside Napa Valley, which sits inside the larger North Coast AVA.",
+      "title": "AVAs and labels",
+      "body": "An AVA is a defined growing area, like Napa Valley, and it sets only the boundary. A label naming an AVA needs 85% of its grapes from there; naming a grape needs at least 75% of it, and Oregon asks 90%.",
       "highlight": "AVA: boundaries only"
     },
     {
-      "type": "concept",
-      "title": "Labelling",
-      "body": "A wine naming an AVA needs at least 85% of grapes from it. A varietal name needs 75% of that grape, though Oregon requires 90% for most varieties. A vintage needs 95% from that year when an AVA is named. A state name, like California, needs 100% from that state.",
-      "highlight": "AVA 85%, grape 75%, vintage 95%"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What does an AVA control?",
+      "type": "fillBlank",
+      "prompt": "A US wine labelled Cabernet Sauvignon must contain at least ____ of that grape.",
       "options": [
-        "Grape varieties",
-        "Maximum yields",
-        "The geographic boundary",
-        "Minimum ageing"
+        "75%",
+        "50%",
+        "100%",
+        "25%"
       ],
-      "answer": 2,
-      "explanation": "An AVA only defines where the grapes grow. Producers choose grapes and methods freely."
+      "answer": "75%",
+      "explanation": "75% is the federal minimum. Oregon is stricter, asking 90% for most grapes."
     },
     {
       "type": "concept",
       "title": "After Prohibition",
-      "body": "From 1920 to 1933, Prohibition banned the sale of alcohol in the US. Most wineries closed, vineyards were replanted with table grapes or thick-skinned varieties for home winemaking. The industry restarted slowly. Modern fine wine in California really grew from the 1960s, with Robert Mondavi founding his Napa winery in 1966.",
+      "body": "From 1920 to 1933, Prohibition banned selling alcohol in the US, and most wineries closed. The industry restarted slowly. Fine wine really grew from the 1960s, with pioneers like Robert Mondavi in Napa.",
       "highlight": "Prohibition, 1920 to 1933"
     },
     {
       "type": "trueFalse",
-      "prompt": "In Oregon, a wine labelled Pinot Noir must contain at least 90% of that grape.",
+      "prompt": "Prohibition set American wine back by decades.",
       "answer": true,
-      "explanation": "Yes. Oregon sets a stricter rule than the federal 75% for most varieties."
+      "explanation": "Most wineries closed, and fine wine only really took off again in the 1960s."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "An AVA defines a place, not grapes or methods",
-        "Labels need 85% from an AVA and 75% of a named grape",
-        "Prohibition set American wine back by decades"
+        "Labels need 85% from a named AVA and 75% of a named grape",
+        "Prohibition, 1920 to 1933, set American wine back by decades"
       ]
     }
   ]

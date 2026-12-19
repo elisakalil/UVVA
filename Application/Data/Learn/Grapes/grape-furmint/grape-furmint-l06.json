@@ -31,11 +31,11 @@
       "pairs": [
         {
           "left": "Aszú",
-          "right": "Botrytised berries"
+          "right": "Shrivelled, noble rot berries"
         },
         {
           "left": "Puttony",
-          "right": "25 kg basket"
+          "right": "Basket of berries"
         },
         {
           "left": "Eszencia",
@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Since 2013, Tokaji Aszú needs at least 120 g/l of sugar.",
+      "prompt": "Tokaji Aszú is made from berries touched by noble rot.",
       "answer": true,
-      "explanation": "Yes, equal to the old 5 puttonyos."
+      "explanation": "Shrivelled, concentrated berries."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Tokaj's vineyards were first classified from ____.",
+      "prompt": "Eszencia can contain over 450 g/l of ____.",
       "options": [
-        "1730",
-        "1855",
-        "1935",
-        "2013"
+        "sugar",
+        "alcohol",
+        "tannin",
+        "salt"
       ],
-      "answer": "1730",
-      "explanation": "Among the earliest vineyard classifications."
+      "answer": "sugar",
+      "explanation": "It's among the sweetest wines in the world."
     },
     {
       "type": "summary",

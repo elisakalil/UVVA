@@ -20,7 +20,7 @@ import json, os, re, sys, glob
 
 SCRATCH = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(SCRATCH, "src")
-OUT = "/Users/elisaelias/Documents/UVVA/Data/Learn"
+OUT = os.path.dirname(SCRATCH)  # Data/Learn
 KIND_DIR = {"path": "Path", "grape": "Grapes", "region": "Region"}
 LESSONS_BY_C = {"path": {"A": 8, "B": 7, "C": 6, "D": 5},
                 "grape": {"A": 7, "B": 6, "C": 5, "D": 4},
@@ -132,11 +132,24 @@ def build(path, write=True):
             if not 3 <= len(steps[5][1]) <= 4:
                 err("review summary needs 3-4 points")
         else:
-            if len(kinds) == 6 and not (kinds[0] == "c" and kinds[1] == "c" and kinds[2] in QUESTIONS
-                                        and kinds[3] in ("c", "t") and kinds[4] in QUESTIONS and kinds[5] == "s"):
+            legacy = len(kinds) == 6 and kinds[0] == "c" and kinds[1] == "c" and kinds[2] in QUESTIONS \
+                and kinds[3] in ("c", "t") and kinds[4] in QUESTIONS and kinds[5] == "s"
+            # Question first (LESSON-R09, 2026-12-11): hook, short concept, check, short concept, scenario, summary.
+            hook = len(kinds) == 6 and kinds[0] in QUESTIONS and kinds[1] == "c" and kinds[2] in QUESTIONS \
+                and kinds[3] in ("c", "t") and kinds[4] in QUESTIONS and kinds[5] == "s"
+            if not (legacy or hook):
                 err(f"lesson shape {kinds}")
             if len(kinds) == 6 and kinds[2] == kinds[4]:
                 err("questions 3 and 5 must differ")
+            if hook:
+                if len({kinds[0], kinds[2], kinds[4]}) != 3:
+                    err("hook lesson needs 3 different question types")
+                for s in steps:
+                    if s[0] in ("c", "t") and len((s[2] if s[0] == "c" else s[1]).split()) > 50:
+                        err("hook lesson concepts stay under 50 words")
+                    # The tip is set in Red Grapes on cream, whose full stop is too faint to part two sentences.
+                    if s[0] == "t" and len(re.findall(r"[.!?](\s|$)", s[1].strip())) > 1:
+                        err("hook lesson tip is one sentence")
             if len(steps) == 6 and len(steps[5][1]) != 3:
                 err("summary needs 3 points")
         for s in steps:

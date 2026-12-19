@@ -14,32 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape, Salta or Calchaquí Valleys, and often Cafayate and the vineyard's altitude. Many producers print altitude prominently, as it's central to the style. Argentina's 85% rule for named grapes applies.",
-      "highlight": "Grape, valley, altitude"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Torrontés suits Salta's empanadas salteñas, small, juicy beef pastries, as well as spicy food, ceviche, Thai and Indian dishes. Salta's reds suit grilled meat, goat, llama and humita, a corn dish. Serve Torrontés at 7 to 10 degrees, young; reds at 16 to 18.",
-      "highlight": "Empanadas salteñas with Torrontés"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish is a classic with Torrontés in Salta?",
       "options": [
         "Empanadas salteñas",
-        "Steak frites",
+        "Feijoada",
         "Lasagne",
         "Chocolate cake"
       ],
       "answer": 0,
-      "explanation": "Salta's juicy beef empanadas."
+      "explanation": "Salta's juicy little beef pastries are made for Torrontés."
     },
     {
-      "type": "tip",
-      "body": "Torrontés is best young, within one or two years, while its floral perfume is fresh."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Torrontés suits empanadas, ceviche and spicy food, from Thai to Indian. Salta's reds suit grilled meat and goat. Serve Torrontés cold, at 7 to 10 °C, and young; reds at 16 to 18 °C.",
+      "highlight": "Empanadas with Torrontés"
     },
     {
       "type": "selectMultiple",
@@ -55,7 +45,19 @@
         1,
         2
       ],
-      "explanation": "Beef stew needs a red."
+      "explanation": "A beef stew calls for a red."
+    },
+    {
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape, Salta or Calchaquí Valleys, often Cafayate, and the vineyard's altitude. Many producers print the altitude large, because it defines the style.",
+      "highlight": "Grape, valley, altitude"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Torrontés is best drunk young.",
+      "answer": true,
+      "explanation": "Within a year or two, while its floral perfume is fresh."
     },
     {
       "type": "summary",

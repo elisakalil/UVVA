@@ -8,62 +8,69 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain how dosage is decided",
+    "Explain dosage",
     "Read sweetness terms",
-    "Explain blanc de blancs, blanc de noirs and rosé"
+    "Explain Blanc de Blancs, Blanc de Noirs and rosé"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Dosage",
-      "body": "After disgorgement, the liqueur d'expédition, wine with sugar, tops up the bottle. It balances acidity and adds to the flavour development over time through Maillard reactions between sugar and amino acids. The trend is towards lower dosage, but very low dosage can taste austere in a young, high-acid wine.",
-      "highlight": "Dosage balances acidity"
+      "type": "multipleChoice",
+      "prompt": "Which is drier: an Extra Brut or an Extra Dry?",
+      "options": [
+        "Extra Dry",
+        "Extra Brut",
+        "The same",
+        "Neither has sugar"
+      ],
+      "answer": 1,
+      "explanation": "Confusingly, Extra Dry is sweeter. Extra Brut has very little sugar."
     },
     {
       "type": "concept",
-      "title": "Styles",
-      "body": "Brut Nature has 0 to 3 g/l; Extra Brut up to 6; Brut up to 12; Extra Dry 12 to 17; Dry or Sec 17 to 32; Demi-Sec 32 to 50; Doux over 50. Blanc de Blancs is made only from white grapes, usually Chardonnay. Blanc de Noirs is white wine from black grapes. Rosé can be blended, with still red wine, or saignée.",
-      "highlight": "Blanc de Blancs, Blanc de Noirs, Rosé"
+      "title": "Dosage",
+      "body": "After disgorgement, a little wine with sugar, the dosage, tops up the bottle. It balances acidity. From driest to sweetest: Brut Nature, Extra Brut, Brut, Extra Dry, Sec, Demi-Sec and Doux.",
+      "highlight": "Brut Nature to Doux"
+    },
+    {
+      "type": "ordering",
+      "prompt": "Order these from driest to sweetest.",
+      "items": [
+        "Brut Nature",
+        "Brut",
+        "Extra Dry",
+        "Demi-Sec"
+      ],
+      "explanation": "Brut is dry; Extra Dry has a little more sugar; Demi-Sec is clearly sweet."
+    },
+    {
+      "type": "concept",
+      "title": "Grapes and colour",
+      "body": "Blanc de Blancs means white from white grapes, usually Chardonnay. Blanc de Noirs is white wine from black grapes, pressed gently so the skins don't colour it. Rosé often blends in a little still red wine.",
+      "highlight": "Blanc de Blancs, Blanc de Noirs, rosé"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which are true about Blanc de Noirs?",
       "options": [
-        "It's a white wine made from black grapes",
-        "It can use Pinot Noir and Meunier",
+        "It's a white wine from black grapes",
+        "It can use Pinot Noir",
         "It's always sweet",
-        "Its colour comes from gentle pressing"
+        "Gentle pressing keeps it pale"
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "Blanc de Noirs can be any sweetness level. Its pale colour comes from gentle pressing of black grapes."
-    },
-    {
-      "type": "tip",
-      "body": "A Demi-Sec Champagne is underrated with fruit tarts and spicy food. Extra Brut and Brut Nature shine with oysters and raw fish."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which dosage term is drier: Extra Brut or Extra Dry?",
-      "options": [
-        "Extra Dry",
-        "Extra Brut",
-        "Both are the same",
-        "Neither has sugar"
-      ],
-      "answer": 1,
-      "explanation": "Extra Brut has up to 6 g/l; Extra Dry has 12 to 17 g/l."
+      "explanation": "Blanc de Noirs can be any sweetness level."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Dosage balances acidity and helps flavour develop",
-        "Sweetness terms run from Brut Nature to Doux",
-        "Blanc de Blancs, Blanc de Noirs and Rosé describe grapes and colour"
+        "Dosage balances acidity and sets sweetness",
+        "Sweetness runs from Brut Nature to Doux; Extra Dry is sweeter than Brut",
+        "Blanc de Blancs, Blanc de Noirs and rosé describe grapes and colour"
       ]
     }
   ]

@@ -10,20 +10,26 @@
   "objectives": [
     "Name the Veneto's main grapes",
     "Explain each grape's role",
-    "Name its international grapes"
+    "Know its other grapes"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reds",
-      "body": "Corvina is the main grape of Valpolicella and Bardolino, giving sour cherry and almond, with thick skins ideal for drying. Corvinone, a separate, larger-berried grape, and Rondinella, which adds colour, are its partners. Molinara was once common; Oseleta is being revived.",
-      "highlight": "Corvina, Corvinone, Rondinella"
+      "type": "multipleChoice",
+      "prompt": "Which grape is the backbone of Valpolicella and Amarone?",
+      "options": [
+        "Corvina",
+        "Glera",
+        "Garganega",
+        "Merlot"
+      ],
+      "answer": 0,
+      "explanation": "Corvina, with its thick skins, is ideal for drying."
     },
     {
       "type": "concept",
-      "title": "Whites",
-      "body": "Garganega makes Soave, with lemon, almond and minerality. Glera makes Prosecco, light and floral. Turbiana makes Lugana on Lake Garda. The Veneto also produces huge amounts of Pinot Grigio, mostly under the Delle Venezie DOC, and international grapes like Merlot and Chardonnay.",
-      "highlight": "Garganega, Glera, Turbiana"
+      "title": "Reds",
+      "body": "Corvina gives sour cherry and almond, with thick skins that suit drying. Corvinone and Rondinella, which adds colour, are its partners in Valpolicella and Bardolino.",
+      "highlight": "Corvina, Corvinone, Rondinella"
     },
     {
       "type": "matchPairs",
@@ -49,20 +55,16 @@
       "explanation": "Native grapes make the Veneto's signature wines."
     },
     {
-      "type": "tip",
-      "body": "Look for Lugana, from Turbiana on Lake Garda's southern shore. It's a textured, age-worthy white, less known than Soave."
+      "type": "concept",
+      "title": "Whites",
+      "body": "Garganega makes Soave, with lemon, almond and a mineral touch. Glera makes Prosecco, light and floral. Turbiana makes Lugana on Lake Garda. The Veneto also makes oceans of Pinot Grigio.",
+      "highlight": "Garganega, Glera, Turbiana"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which grape is the backbone of Valpolicella?",
-      "options": [
-        "Corvina",
-        "Glera",
-        "Garganega",
-        "Merlot"
-      ],
-      "answer": 0,
-      "explanation": "Corvina leads Valpolicella and Amarone."
+      "type": "trueFalse",
+      "prompt": "Lugana is a white wine from the shores of Lake Garda.",
+      "answer": true,
+      "explanation": "From Turbiana; textured and age-worthy, less known than Soave."
     },
     {
       "type": "summary",

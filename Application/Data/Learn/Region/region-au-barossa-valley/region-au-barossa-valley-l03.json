@@ -14,45 +14,45 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Some Barossa Shiraz vines were planted in the 1840s, when Dom Pedro II ruled Brazil, and still give grapes. How did they survive?",
+      "options": [
+        "Phylloxera never reached South Australia",
+        "They were replanted each year",
+        "Grafting is banned",
+        "It never rains there"
+      ],
+      "answer": 0,
+      "explanation": "Strict quarantine kept the root pest out, so the original vines live on."
+    },
+    {
       "type": "concept",
       "title": "Phylloxera-free",
-      "body": "South Australia has never had phylloxera, thanks to strict quarantine laws. So the Barossa has some of the world's oldest producing vines, ungrafted, on their own roots. Some Shiraz vines were planted in the 1840s, like at Langmeil's Freedom vineyard and Turkey Flat; Grenache and Mourvèdre vines are similarly old.",
+      "body": "South Australia has never had phylloxera. So the Barossa keeps some of the world's oldest producing vines, on their own roots, at places like Langmeil and Turkey Flat.",
       "highlight": "Vines from the 1840s"
     },
     {
-      "type": "concept",
-      "title": "The Old Vine Charter",
-      "body": "In 2009, the Barossa created the Old Vine Charter to register and protect old vineyards. It has four levels: Old Vine, at least 35 years; Survivor Vine, 70 years; Centenarian Vine, 100 years; and Ancestor Vine, 125 years or more. Producers can show these on labels.",
-      "highlight": "35, 70, 100, 125 years"
-    },
-    {
       "type": "ordering",
-      "prompt": "Order the Barossa Old Vine Charter levels from youngest to oldest.",
+      "prompt": "Order the Old Vine Charter levels from youngest to oldest.",
       "items": [
         "Old Vine",
         "Survivor Vine",
         "Centenarian Vine",
         "Ancestor Vine"
       ],
-      "explanation": "Each level marks older vines."
+      "explanation": "From 35 years to 125 years or more."
     },
     {
       "type": "concept",
       "title": "Why they matter",
-      "body": "Old vines have deep roots that find water in drought, so many are dry-grown. They give low yields of small, concentrated berries, with balance and complexity. They're also a living record of 19th century viticulture, and valuable genetic material, since Europe's original vines were mostly lost to phylloxera.",
+      "body": "Old vines have deep roots that survive drought and give few, concentrated berries. Since 2009, the Old Vine Charter registers them from 35 to 125 years and more, and labels can show it.",
       "highlight": "Deep roots, low yields, history"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does the Barossa have such old vines?",
-      "options": [
-        "Phylloxera never reached South Australia",
-        "Vines were imported recently",
-        "Grafting is banned",
-        "It never rains"
-      ],
-      "answer": 0,
-      "explanation": "Quarantine kept phylloxera out."
+      "type": "trueFalse",
+      "prompt": "Old vines usually give more grapes than young ones.",
+      "answer": false,
+      "explanation": "They give fewer, smaller, more concentrated berries."
     },
     {
       "type": "summary",

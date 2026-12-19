@@ -21,4 +21,7 @@ struct WelcomeUIModel {
     var appleButton = AppleButtonUIModel()
     var googleButton = GoogleButtonUIModel()
     var agreement = LegalAgreementUIModel()
+    /// ONB-R31a: off until the user ticks it.
+    var sharesUsageData = false
+    var shareUsageDataText = String(localized: "Share anonymous usage data to help improve UVVA", bundle: .module)
 }

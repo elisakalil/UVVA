@@ -58,11 +58,14 @@ final class SharedWinePushes: NSObject, UNUserNotificationCenterDelegate {
     }
 }
 
-/// The app delegate, for the pushes alone.
+/// The app delegate: the pushes, and analytics set up before anything is tracked (PLANO-ANALYTICS §9.2).
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        MainActor.assumeIsolated { SharedWinePushes.shared.start() }
+        MainActor.assumeIsolated {
+            AppAnalytics.start()
+            SharedWinePushes.shared.start()
+        }
         return true
     }
 }

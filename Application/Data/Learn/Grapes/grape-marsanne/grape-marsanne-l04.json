@@ -14,32 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Camarão na moranga, creamy and rich, comes to the table. Which wine fits best?",
+      "options": [
+        "A rich Rhône white, like Marsanne",
+        "A light Pinot Grigio",
+        "A tannic red",
+        "A sweet Moscato"
+      ],
+      "answer": 0,
+      "explanation": "A creamy dish wants a full, textured white."
+    },
+    {
       "type": "concept",
       "title": "Rich dishes",
-      "body": "Marsanne's body and texture suit rich dishes: roast chicken, veal in cream sauce, lobster, crab, scallops, and dishes with butter or almonds. Aged white Hermitage suits truffle, mushrooms and hard cheeses like Comté. Avoid very acidic or very spicy food.",
+      "body": "Marsanne's body suits rich dishes: roast chicken, veal in cream sauce, lobster, scallops, and food with butter or almonds. Aged white Hermitage suits mushrooms, truffle and hard cheeses like Comté. Very acidic or very spicy food clashes.",
       "highlight": "Lobster, veal, Comté"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "An older white Hermitage can benefit from decanting.",
+      "answer": true,
+      "explanation": "Like a red, it opens up with air."
     },
     {
       "type": "concept",
       "title": "Service and age",
-      "body": "Serve at 11 to 13 degrees, not too cold. Simple Marsanne is good young. White Hermitage is best either within two to three years or after ten. Tahbilk's aged Marsanne shows how unoaked versions develop too.",
+      "body": "Serve at 11 to 13 °C, not too cold. Simple Marsanne is good young. White Hermitage is best within two or three years, or after ten, skipping its quiet phase. Unoaked versions, like Tahbilk's, also gain a lot with age.",
       "highlight": "Young, or after ten years"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which dish suits an aged white Hermitage?",
-      "options": [
-        "Roast chicken with mushrooms",
-        "Lemon sorbet",
-        "Spicy Thai curry",
-        "Raw oysters"
-      ],
-      "answer": 0,
-      "explanation": "Rich, earthy dishes match its honeyed, nutty development."
-    },
-    {
-      "type": "tip",
-      "body": "Decant an older white Hermitage. Like a red, it benefits from air, opening its nutty, honeyed aromas."
     },
     {
       "type": "selectMultiple",
@@ -48,21 +50,21 @@
         "Lobster",
         "Veal in cream sauce",
         "Comté cheese",
-        "Very acidic vinaigrette"
+        "Sharp vinaigrette"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Acidic dressings make low-acid wines taste flat."
+      "explanation": "Sharp dressings make low-acid wines taste flat."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Marsanne suits lobster, veal and Comté",
-        "Serve at 11 to 13 degrees",
+        "Serve at 11 to 13 °C",
         "Drink white Hermitage young or after ten years"
       ]
     }

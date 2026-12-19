@@ -10,20 +10,20 @@
   "objectives": [
     "Name Cabernet's main regions",
     "Explain the climate it needs",
-    "Explain how it adapts to different places"
+    "Explain why it travels well"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Everywhere warm enough",
-      "body": "Cabernet's classic home is Bordeaux's Left Bank. It's the leading red in Napa Valley, Chile's Maipo, Australia's Coonawarra and Margaret River, Washington State and South Africa's Stellenbosch. In Italy it's key to Bolgheri's Super Tuscans. It also grows in Argentina, China and Spain.",
-      "highlight": "Bordeaux, Napa, Maipo, Coonawarra"
+      "type": "trueFalse",
+      "prompt": "Cabernet Sauvignon ripens early, so it suits cold places.",
+      "answer": false,
+      "explanation": "It ripens late and needs a long, warm season."
     },
     {
       "type": "concept",
-      "title": "Needing warmth",
-      "body": "As a late ripener, Cabernet needs a long, warm season. In cool places it can taste green, from pyrazines that only break down when fully ripe. Warm, dry sites with well-drained soils suit it best. That's why it does so well on gravel and in sunny, irrigated New World regions.",
-      "highlight": "Late ripener: warm, well-drained sites"
+      "title": "Everywhere warm enough",
+      "body": "Its classic home is Bordeaux's Left Bank, west of the river. It leads in Napa, Chile's Maipo, Coonawarra, Margaret River, Washington and Stellenbosch. In Tuscany's Bolgheri it makes Super Tuscans, reds that broke Italy's old rules. In Brazil, it grows in the Campanha and Serra Gaúcha.",
+      "highlight": "Bordeaux, Napa, Maipo, Coonawarra"
     },
     {
       "type": "matchPairs",
@@ -51,20 +51,20 @@
     {
       "type": "concept",
       "title": "Why it travels well",
-      "body": "Cabernet's thick skins resist rot, its late budding avoids frost, and it keeps its character in many soils and climates. Growers find it reliable, and consumers recognise the name. That's how it became the world's most planted wine grape, overtaking others in the 1990s.",
+      "body": "Thick skins resist rot and late budding avoids spring frost. It keeps its character in many soils, and drinkers know the name. That's how it became the world's most planted grape.",
       "highlight": "Reliable and recognisable"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why can Cabernet taste green in cool climates?",
+      "prompt": "Which soils suit Cabernet best?",
       "options": [
-        "Too much oak",
-        "Pyrazines that only break down with full ripeness",
-        "Too much sugar",
-        "Malolactic conversion"
+        "Warm, well-drained soils like gravel",
+        "Cold, wet clay",
+        "Peat bogs",
+        "Heavy, waterlogged soils"
       ],
-      "answer": 1,
-      "explanation": "Pyrazines give green pepper notes; full ripeness reduces them."
+      "answer": 0,
+      "explanation": "Drainage and warmth help a late ripener."
     },
     {
       "type": "summary",
@@ -72,7 +72,7 @@
       "points": [
         "Cabernet grows in almost every wine country",
         "It needs warmth and drainage to ripen fully",
-        "Its resistance and recognisability made it the most planted grape"
+        "Its toughness and famous name made it the most planted grape"
       ]
     }
   ]

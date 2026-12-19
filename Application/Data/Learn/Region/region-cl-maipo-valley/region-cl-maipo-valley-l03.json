@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Foothills of the Andes",
-      "body": "Alto Maipo, upper Maipo, is the eastern part of the valley, in the Andean foothills, at about 600 to 900 m. Areas include Puente Alto, Pirque and Buin. It's cooler than the valley floor, with strong mountain breezes and a big day and night swing.",
-      "highlight": "Andean foothills, 600 to 900 m"
-    },
-    {
-      "type": "concept",
-      "title": "Soils and style",
-      "body": "Soils are alluvial, with stones, gravel and clay, washed down from the Andes by the Maipo river. They drain well and limit vigour. Alto Maipo Cabernet is more structured and elegant than the valley floor's, with blackcurrant, mint, graphite and fine tannins. It's often compared with Bordeaux's Left Bank.",
-      "highlight": "Stony alluvium, structured wines"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Alto Maipo Cabernet more structured than valley floor Cabernet?",
+      "prompt": "In 2004, in a blind tasting in Berlin, a Chilean Cabernet beat top Bordeaux. Where did it come from?",
       "options": [
-        "Cooler foothill sites and stony soils",
-        "More rain",
-        "Volcanic ash",
-        "Sea breezes"
+        "Puente Alto, in the Andean foothills",
+        "The Atacama Desert",
+        "Patagonia",
+        "Easter Island"
       ],
       "answer": 0,
-      "explanation": "Altitude and drainage give structure."
+      "explanation": "Viñedo Chadwick, from Alto Maipo."
     },
     {
       "type": "concept",
-      "title": "Puente Alto",
-      "body": "Puente Alto, on an ancient river terrace, is home to some of Chile's most famous Cabernet vineyards: Don Melchor's vineyard, Almaviva and Viñedo Chadwick. Viñedo Chadwick topped a 2004 Berlin tasting, a Chilean version of the Judgment of Paris, ahead of top Bordeaux.",
-      "highlight": "Berlin tasting, 2004"
+      "title": "Foothills of the Andes",
+      "body": "Alto Maipo, the upper Maipo, sits in the Andean foothills, at 600 to 900 m, around Puente Alto and Pirque. It's cooler than the valley floor, with strong mountain breezes.",
+      "highlight": "Andean foothills"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Alto Maipo soils are stony and drain well.",
+      "answer": true,
+      "explanation": "Stones washed down from the Andes by the river."
+    },
+    {
+      "type": "concept",
+      "title": "Structured Cabernet",
+      "body": "Poor, stony soils and cool air give a more structured, elegant Cabernet, with cassis, mint, graphite and fine tannins. It's often compared with Bordeaux. Don Melchor and Almaviva grow here too.",
+      "highlight": "Stony soils, structured wines"
     },
     {
       "type": "selectMultiple",

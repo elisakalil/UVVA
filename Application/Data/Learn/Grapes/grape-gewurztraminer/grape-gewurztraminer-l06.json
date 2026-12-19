@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Gewürztraminer has high natural acidity.",
       "answer": false,
-      "explanation": "Not true. Its low acidity is its main challenge."
+      "explanation": "Its low acidity is its main challenge."
     },
     {
       "type": "selectMultiple",
@@ -61,14 +61,14 @@
         "Cis-rose oxide",
         "Geraniol",
         "Linalool",
-        "Pyrazines"
+        "Tannin"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Pyrazines are typical of Sauvignon Blanc and Cabernet."
+      "explanation": "Tannin gives texture, not aroma."
     },
     {
       "type": "fillBlank",
@@ -80,7 +80,7 @@
         "Rouges"
       ],
       "answer": "Tardives",
-      "explanation": "Vendanges Tardives, VT."
+      "explanation": "VT for short."
     },
     {
       "type": "summary",

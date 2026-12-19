@@ -9,21 +9,39 @@
   "isReview": false,
   "objectives": [
     "Explain Carmenère's history in Bordeaux",
-    "Explain why it almost disappeared",
+    "Explain why it almost vanished",
     "Name its main regions today"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A Bordeaux grape",
-      "body": "Carmenère was once widely planted in Bordeaux, especially in the Médoc, and valued for its colour. But it suffered from coulure, poor fruit set in cool, wet springs, giving low and irregular yields. After phylloxera destroyed Bordeaux's vineyards in the late 19th century, growers didn't replant it. It almost vanished from France.",
-      "highlight": "Lost from Bordeaux after phylloxera"
+      "type": "multipleChoice",
+      "prompt": "Carmenère was once common in Bordeaux. Today one country grows about 95% of it. Which?",
+      "options": [
+        "Chile",
+        "France",
+        "Argentina",
+        "Italy"
+      ],
+      "answer": 0,
+      "explanation": "Colchagua, Cachapoal, Maipo and Peumo are key."
     },
     {
       "type": "concept",
-      "title": "Chile today",
-      "body": "In the mid-19th century, Chilean growers brought Bordeaux cuttings, including Carmenère, before phylloxera struck. Chile's dry, warm climate suited it better than Bordeaux's. Today Chile grows about 95% of the world's Carmenère, around 10,000 hectares, especially in Colchagua, Cachapoal, Maipo and Peumo.",
-      "highlight": "Chile grows about 95%"
+      "title": "A Bordeaux grape",
+      "body": "Carmenère was valued in the Médoc for its colour, but suffered from coulure, flowers that fail to become grapes in cool, wet springs. When phylloxera, a vine-killing insect, struck, growers didn't replant it.",
+      "highlight": "Lost from Bordeaux after phylloxera"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Chile received Bordeaux cuttings, including Carmenère, before phylloxera arrived in Europe's vineyards.",
+      "answer": true,
+      "explanation": "Chile's dry, warm climate suited it better than Bordeaux."
+    },
+    {
+      "type": "concept",
+      "title": "Elsewhere",
+      "body": "Small plantings remain in Bordeaux. Some vines in northern Italy turned out to be Carmenère mistaken for Cabernet Franc, and China's Cabernet Gernischt is probably Carmenère too.",
+      "highlight": "Italy and China too"
     },
     {
       "type": "matchPairs",
@@ -46,25 +64,7 @@
           "right": "Mistaken for Cabernet Franc"
         }
       ],
-      "explanation": "Carmenère's map shifted from France to Chile."
-    },
-    {
-      "type": "concept",
-      "title": "Elsewhere",
-      "body": "Small plantings remain in Bordeaux, and some were rediscovered in northern Italy, where they had been mistaken for Cabernet Franc. China also grows a grape called Cabernet Gernischt, now thought to be Carmenère. Some is planted in California and Washington.",
-      "highlight": "Italy and China too"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why did Carmenère almost disappear from Bordeaux?",
-      "options": [
-        "It was banned",
-        "Poor fruit set and phylloxera led growers not to replant it",
-        "It was too productive",
-        "It turned white"
-      ],
-      "answer": 1,
-      "explanation": "Coulure made yields unreliable, so after phylloxera growers replanted other grapes."
+      "explanation": "Carmenère's map moved from France to Chile."
     },
     {
       "type": "summary",

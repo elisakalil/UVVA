@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Every autumn, before they fall, this grape's leaves turn a bright red. What did that give it?",
+      "options": [
+        "Its name, from carmin, crimson",
+        "Its red pulp",
+        "A pink wine",
+        "A sweet style"
+      ],
+      "answer": 0,
+      "explanation": "Carmin is the French word for crimson."
+    },
+    {
       "type": "concept",
       "title": "Soft and spicy",
-      "body": "Carmenère gives deep purple-red wines with blackberry, plum and red pepper, plus spice, paprika, tobacco and sometimes chocolate. Tannins are soft and acidity moderate, so it feels round and smooth. When not fully ripe, it shows a strong green pepper note.",
-      "highlight": "Plum, red pepper, soft tannin"
-    },
-    {
-      "type": "concept",
-      "title": "Crimson leaves",
-      "body": "Its name comes from carmin, the French for crimson, because its leaves turn bright red in autumn before falling. Carmenère is part of the Cabernet family; DNA shows it's a cross of Cabernet Franc and Gros Cabernet. Like its relatives, it has methoxypyrazines, which give green notes when grapes aren't fully ripe.",
-      "highlight": "Named for crimson autumn leaves"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Where does Carmenère's name come from?",
-      "options": [
-        "A Chilean town",
-        "The crimson colour of its autumn leaves",
-        "A French winemaker",
-        "Its red pulp"
-      ],
-      "answer": 1,
-      "explanation": "Carmin means crimson; the leaves turn red in autumn."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Carmenère is deep coloured with a purple rim. On the nose, ripe plum and blackberry with a distinctive spicy, green or red pepper note. On the palate, it's smoother and softer than Cabernet Sauvignon, with less grip. That combination of soft tannin and peppery spice is the clue.",
-      "highlight": "Soft tannin plus pepper"
+      "body": "Carmenère gives deep purple-red wines with blackberry, plum, red pepper, paprika and tobacco. Tannins, the drying feel in your mouth, are soft and acidity moderate, so it feels round and smooth.",
+      "highlight": "Plum, pepper, soft tannin"
     },
     {
       "type": "trueFalse",
       "prompt": "Carmenère usually has firmer tannins than Cabernet Sauvignon.",
       "answer": false,
-      "explanation": "Not true. Carmenère is softer and rounder, with gentler tannins."
+      "explanation": "It's softer and rounder, with gentler tannins."
+    },
+    {
+      "type": "concept",
+      "title": "Family and clues",
+      "body": "Carmenère belongs to the Cabernet family, so it has pyrazines, compounds that smell of green pepper: when it isn't fully ripe, it shows a strong green pepper note. Soft tannin plus peppery spice is the clue.",
+      "highlight": "Soft tannin plus pepper"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which describe Carmenère?",
+      "options": [
+        "Plum",
+        "Peppery spice",
+        "Soft tannins",
+        "Very high acidity"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Its acidity is moderate."
     },
     {
       "type": "summary",

@@ -14,24 +14,30 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "You got a nice bottle and want to open it in a few months. Which of these spots at home keeps it best?",
+      "options": [
+        "On top of the fridge",
+        "In a closed cupboard away from the stove",
+        "On a sunny shelf",
+        "Next to the oven"
+      ],
+      "answer": 1,
+      "explanation": "A closed cupboard is dark, still and stays cooler. The top of the fridge vibrates and gets warm."
+    },
+    {
       "type": "concept",
       "title": "Cool, dark, still, steady",
-      "body": "Wine keeps best somewhere cool, ideally 10 to 15 degrees Celsius, dark, free of vibration and with a steady temperature. A cupboard away from the oven is better than the top of the fridge or a sunny shelf. Strong light, especially sunlight, can damage wine in days.",
+      "body": "Wine keeps best cool, ideally 10 to 15 °C, in the dark, without vibration and at a steady temperature. Heat ages it too fast, swings push air past the cork, and sunlight can spoil it in days.",
       "highlight": "Cool, dark, still, steady"
     },
     {
-      "type": "concept",
-      "title": "Why heat and swings hurt",
-      "body": "Heat speeds up the chemistry of ageing, so a wine kept at 25 degrees ages several times faster and can taste cooked. Swings in temperature make the wine expand and contract, pushing air past the cork. Light, especially ultraviolet, breaks down compounds in the wine and causes a fault called light strike, which smells of cabbage.",
-      "highlight": "Heat and light age wine too fast"
-    },
-    {
       "type": "selectMultiple",
-      "prompt": "Which of these are good conditions for storing wine?",
+      "prompt": "Which of these are good places for a wine to wait?",
       "options": [
-        "A steady 12 degrees",
+        "A steady 12 °C",
         "A sunny windowsill",
-        "Darkness",
+        "Somewhere dark",
         "Above the oven",
         "Little vibration"
       ],
@@ -45,22 +51,22 @@
     {
       "type": "concept",
       "title": "Side or standing",
-      "body": "Bottles with natural cork are stored on their side so the wine keeps the cork moist; a dry cork shrinks and lets air in. Screw caps can stand up. And most wine is made to drink within a year or two. Only a small share, such as good Bordeaux or vintage Port, improves for decades.",
+      "body": "Bottles with natural cork lie on their side, so the wine keeps the cork moist; a dry cork shrinks and lets air in. Screw caps can stand. And most wine is made to drink within a year or two.",
       "highlight": "Cork on its side; screw cap any way"
     },
     {
       "type": "trueFalse",
-      "prompt": "Most wines improve if you keep them for ten years.",
+      "prompt": "Most wines get better if you keep them for ten years.",
       "answer": false,
-      "explanation": "Not true. Most wine is made to be drunk young, within a year or two. Only wines with enough concentration, acidity or tannin improve over many years."
+      "explanation": "Most wine is made to drink young, within a year or two. Only concentrated, acidic or tannic wines improve for years."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Store wine cool, dark, still and at a steady temperature",
-        "Heat, light and temperature swings damage wine",
-        "Lay corked bottles on their side, and drink most wines young"
+        "Lay corked bottles on their side",
+        "Most wines are made to drink young"
       ]
     }
   ]

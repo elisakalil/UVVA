@@ -10,42 +10,30 @@
   "objectives": [
     "Explain Italy's quality levels",
     "Explain why IGT matters",
-    "Read Classico, Superiore and Riserva"
+    "Read Classico and Riserva"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In the 1970s, a famous Tuscan red was sold as simple table wine, yet cost more than any Chianti. Why?",
+      "options": [
+        "It was a mistake",
+        "It broke the local rules by using Cabernet Sauvignon",
+        "It was made abroad",
+        "It had no label"
+      ],
+      "answer": 1,
+      "explanation": "Wines like Sassicaia used grapes the rules didn't allow, so they lost the right to the regional name."
+    },
+    {
       "type": "concept",
       "title": "Four levels",
-      "body": "Italy's system has DOCG at the top, with 77 wines, then DOC, then IGT, Indicazione Geografica Tipica, then Vino. DOCG wines must pass a tasting panel and carry a numbered strip on the neck. Italy has wine in all 20 regions and hundreds of native grapes, more than any other country.",
+      "body": "Italy ranks its wines as DOCG, the strictest, then DOC, then IGT, then Vino. The rule-breaking reds of the 1970s, the Super Tuscans, led to IGT in 1992: a regional category with more freedom for quality wines.",
       "highlight": "DOCG, DOC, IGT, Vino"
     },
     {
-      "type": "concept",
-      "title": "Why IGT matters",
-      "body": "In the 1970s, some Tuscan producers made wines with Cabernet Sauvignon or in small new barrels, which broke DOC rules. They had to sell them as simple table wine, yet charged more than any Chianti. These Super Tuscans, like Sassicaia and Tignanello, led to the IGT category in 1992, giving room for wines outside the rules.",
-      "highlight": "Super Tuscans created IGT"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why was the IGT category created?",
-      "options": [
-        "To protect old DOCs",
-        "To give a home to quality wines outside DOC rules",
-        "To replace DOCG",
-        "To label sparkling wine"
-      ],
-      "answer": 1,
-      "explanation": "Super Tuscans broke DOC rules, so IGT gave them, and similar wines, a proper category."
-    },
-    {
-      "type": "concept",
-      "title": "Label words",
-      "body": "Classico marks the historic heart of a zone, like Chianti Classico or Soave Classico. Superiore usually means higher minimum alcohol and sometimes longer ageing. Riserva means longer minimum ageing, set for each wine; Barolo Riserva needs at least 62 months. These words have legal meaning in each DOC.",
-      "highlight": "Classico: historic core. Riserva: longer ageing."
-    },
-    {
       "type": "ordering",
-      "prompt": "Order Italy's quality levels from highest to lowest.",
+      "prompt": "Order Italy's quality levels from strictest to most open.",
       "items": [
         "DOCG",
         "DOC",
@@ -55,12 +43,24 @@
       "explanation": "DOCG is the strictest, Vino the most open."
     },
     {
+      "type": "concept",
+      "title": "Label words",
+      "body": "Classico marks the historic heart of a zone, like Chianti Classico. Riserva means longer minimum ageing, set for each wine. Superiore usually means a little more alcohol. These words have legal meaning.",
+      "highlight": "Classico: historic core. Riserva: longer ageing."
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Riserva on an Italian label is just marketing, with no rules behind it.",
+      "answer": false,
+      "explanation": "Each wine's rules set a minimum ageing for Riserva. Barolo Riserva, for example, needs over five years."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Italy has DOCG, DOC, IGT and Vino",
-        "Super Tuscans led to the IGT category",
-        "Classico, Superiore and Riserva carry legal meaning"
+        "The Super Tuscans led to the IGT category",
+        "Classico and Riserva have legal meaning"
       ]
     }
   ]

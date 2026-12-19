@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "A pale colour in Nebbiolo means low tannin.",
       "answer": false,
-      "explanation": "Not true. Nebbiolo is pale yet very tannic."
+      "explanation": "Nebbiolo is pale yet very tannic."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "DOC"
       ],
       "answer": "MGA",
-      "explanation": "Menzioni Geografiche Aggiuntive, since 2010."
+      "explanation": "Menzioni Geografiche Aggiuntive."
     },
     {
       "type": "summary",

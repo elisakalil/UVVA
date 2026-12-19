@@ -9,58 +9,58 @@
   "isReview": false,
   "objectives": [
     "Explain autolysis",
-    "Explain riddling methods",
-    "Explain disgorgement timing"
+    "Explain riddling",
+    "Explain why the disgorgement date matters"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A good Champagne smells of brioche and toast, but no bread went into it. Where do those notes come from?",
+      "options": [
+        "From the oak",
+        "From dead yeast slowly breaking down in the bottle",
+        "From burnt sugar",
+        "From the cork"
+      ],
+      "answer": 1,
+      "explanation": "As the dead yeast breaks down over months and years, it releases bready, creamy flavours: autolysis."
+    },
+    {
       "type": "concept",
       "title": "Autolysis",
-      "body": "After the second fermentation, the dead yeast cells slowly break down, releasing amino acids, mannoproteins and other compounds into the wine. This is autolysis. It begins after a few months and continues for years, adding bread, brioche, biscuit and nutty flavours, and a creamy texture, while the yeast also absorbs oxygen.",
+      "body": "After the second fermentation, the dead yeast stays in the bottle and slowly breaks down. This is autolysis. Over months and years it adds bread, brioche and nut flavours, and a creamy texture.",
       "highlight": "Dead yeast gives brioche and cream"
     },
     {
-      "type": "concept",
-      "title": "Riddling",
-      "body": "Riddling moves the sediment into the neck. By hand, on wooden racks called pupitres, a remueur turns and tilts thousands of bottles a day, over several weeks. Gyropalettes, invented in Spain in the 1970s, do the same for 500 bottles at once in about a week. Some yeasts are encapsulated in beads to make it faster still.",
-      "highlight": "Pupitres by hand or gyropalettes"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What do gyropalettes do?",
-      "options": [
-        "Add sugar",
-        "Riddle many bottles at once",
-        "Disgorge the wine",
-        "Press the grapes"
-      ],
-      "answer": 1,
-      "explanation": "Gyropalettes turn and tilt hundreds of bottles at once, replacing manual riddling."
+      "type": "trueFalse",
+      "prompt": "The longer a sparkling wine stays on its lees, the more bready and creamy it can become.",
+      "answer": true,
+      "explanation": "Autolysis keeps working for years, which is why long-aged Champagnes taste of brioche."
     },
     {
       "type": "concept",
-      "title": "When to disgorge",
-      "body": "Disgorgement ends lees ageing and starts a new phase. Before it, the wine is protected and evolves slowly. After it, oxygen enters, and the wine develops more toasty, nutty notes. Many producers now print the disgorgement date. Recently disgorged, or RD, wines are disgorged after long lees ageing, just before release.",
-      "highlight": "Disgorgement date matters"
+      "title": "Riddling and disgorging",
+      "body": "Riddling slowly turns and tilts the bottles, by hand or by machine, moving the yeast into the neck. Then it's frozen and shot out: disgorgement. Some labels print its date, since the wine evolves differently afterwards.",
+      "highlight": "Riddle, then disgorge"
     },
     {
       "type": "ordering",
       "prompt": "Put these steps in order.",
       "items": [
         "Second fermentation",
-        "Autolysis on lees",
+        "Ageing on the lees",
         "Riddling",
         "Disgorgement",
         "Dosage"
       ],
-      "explanation": "The lees age the wine, are moved to the neck, removed, and the wine is topped up."
+      "explanation": "The lees age the wine, are moved to the neck and removed, then the bottle is topped up."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Autolysis releases bready, creamy notes from dead yeast",
-        "Riddling, by hand or gyropalette, moves sediment to the neck",
+        "Riddling moves the yeast to the neck; disgorgement removes it",
         "The disgorgement date changes how the wine develops"
       ]
     }

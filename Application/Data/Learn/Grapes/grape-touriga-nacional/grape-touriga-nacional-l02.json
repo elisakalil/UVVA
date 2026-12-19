@@ -14,20 +14,38 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "In 2021, Bordeaux approved Touriga Nacional for trial in its vineyards.",
+      "answer": true,
+      "explanation": "It handles heat and drought, useful as summers get warmer."
+    },
+    {
       "type": "concept",
-      "title": "The Douro and Dão",
-      "body": "Touriga Nacional is planted in most Portuguese regions, but the Douro and the Dão are its heartlands. In the hot, dry Douro, on schist, it gives powerful, concentrated wines. In the Dão, cooler and granite-based, it gives more elegant, floral wines with fresher acidity. It also grows in Alentejo, Lisboa and Bairrada.",
+      "title": "Douro and Dão",
+      "body": "The Douro and the Dão are its heartlands. In the hot, dry Douro, on schist, a rock that splits into flakes, it gives powerful, concentrated wines. In the cooler, granite Dão, it gives more elegant, floral ones. It also grows in Alentejo, Lisboa and Bairrada.",
       "highlight": "Douro power, Dão elegance"
     },
     {
+      "type": "multipleChoice",
+      "prompt": "Why is Touriga Nacional interesting in a warming world?",
+      "options": [
+        "It handles heat and drought well",
+        "It ripens in winter",
+        "It's a white grape",
+        "It needs lots of rain"
+      ],
+      "answer": 0,
+      "explanation": "Deep roots and small berries help it cope."
+    },
+    {
       "type": "concept",
-      "title": "Climate",
-      "body": "Touriga Nacional handles heat and drought well thanks to deep roots and small berries. Strong sun develops its colour. In very hot sites it can lose some aromatic finesse, so higher or north-facing vineyards are valued. Its vigorous growth needs careful canopy management.",
-      "highlight": "Heat-tolerant, needs canopy care"
+      "title": "Abroad and in Brazil",
+      "body": "Deep roots and small berries help it cope with heat, though very hot sites can cost it some finesse. Beyond Portugal, it grows in Spain, Australia, South Africa, California and Brazil, including the Vale do São Francisco.",
+      "highlight": "From Bordeaux to Brazil"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each Portuguese region to its Touriga style.",
+      "prompt": "Match each place to its Touriga.",
       "pairs": [
         {
           "left": "Douro",
@@ -42,29 +60,11 @@
           "right": "Ripe, in blends"
         },
         {
-          "left": "Bairrada",
-          "right": "Minor partner to Baga"
+          "left": "Bordeaux",
+          "right": "Trial grape since 2021"
         }
       ],
-      "explanation": "Portugal's regions bring out different sides of the grape."
-    },
-    {
-      "type": "concept",
-      "title": "Abroad",
-      "body": "With warmer summers, other countries are interested. Bordeaux approved Touriga Nacional for trial in its AOCs in 2021, as a heat-tolerant option. It also grows in Spain, Australia, South Africa, where it's used for fortified wines, and California.",
-      "highlight": "Approved for trial in Bordeaux, 2021"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why did Bordeaux approve Touriga Nacional for trial in 2021?",
-      "options": [
-        "It ripens very early",
-        "It handles heat and drought well",
-        "It's a white grape",
-        "It's cheap to buy"
-      ],
-      "answer": 1,
-      "explanation": "Bordeaux is looking for grapes adapted to a warming climate."
+      "explanation": "Each region shows a different side of the grape."
     },
     {
       "type": "summary",
@@ -72,7 +72,7 @@
       "points": [
         "The Douro and Dão are Touriga Nacional's heartlands",
         "It handles heat and drought well",
-        "Bordeaux, Spain, Australia and South Africa grow it too"
+        "It now grows from Bordeaux to Brazil"
       ]
     }
   ]

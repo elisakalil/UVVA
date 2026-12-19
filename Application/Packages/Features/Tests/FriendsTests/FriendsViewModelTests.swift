@@ -26,6 +26,30 @@ struct FriendsViewModelTests {
         social.request(name.lowercased(), me)
     }
 
+    // MARK: Splash · só o que o telefone guarda
+
+    @Test func prefetchKept_showsTheKeptFriends_withoutTheNetwork_thenPrefetchBringsTheRest() async {
+        repository.state.withLock { $0.friends = [Friend(id: "bia", name: "Bia", map: marinaMap, addedAt: .now)] }
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel()
+
+        await viewModel.prefetchKept()
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Bia"])
+
+        await viewModel.prefetch()
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
+    }
+
+    @Test func prefetchKept_afterARead_keepsWhatWasRead() async {
+        repository.state.withLock { $0.friends = [Friend(id: "bia", name: "Bia", map: marinaMap, addedAt: .now)] }
+        friends(of: "elisa", "Marina")
+        let viewModel = makeViewModel()
+
+        await viewModel.prefetch()
+        await viewModel.prefetchKept()
+        #expect(viewModel.uiModel.friends.map(\.name) == ["Marina"])
+    }
+
     // MARK: FRI-R04 · Lista
 
     @Test func FRI_R04_byName_withCount() async {
@@ -118,12 +142,12 @@ struct FriendsViewModelTests {
         #expect(wentHome == 0)
     }
 
-    @Test func FRI_R04_row_showsSignatureAndCompatibility() async {
+    @Test func FRI_R04_row_showsNameAndCompatibility() async {
         friends(of: "elisa", "Marina", map: PalateMap([.acidity: 7, .fruit: 6]))
         let viewModel = makeViewModel()
         await viewModel.load()
         let row = viewModel.uiModel.friends.first
-        #expect(row?.signature == row?.signature.uppercased())
+        #expect(row?.name == "Marina")
         #expect(row?.compatibilityText == "100%")
     }
 

@@ -52,11 +52,11 @@
       "type": "trueFalse",
       "prompt": "Amarone means the big bitter one.",
       "answer": true,
-      "explanation": "Yes, compared with sweet Recioto."
+      "explanation": "Compared with sweet Recioto."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which grapes are used in Valpolicella blends?",
+      "prompt": "Which grapes go into Valpolicella blends?",
       "options": [
         "Corvina",
         "Corvinone",

@@ -40,9 +40,20 @@ final class AppCoordinator {
     private var friendsChangedWhileLoading = false
     /// The user has friends, found under the Splash: notifications are asked for once it has faded out.
     private var pushesAwaitReveal = false
-    
+    /// The Splash is on screen or still fading out (`splashRevealed()`): the network reads now end behind it as often
+    /// as after it, so what asks the user checks this, not the route.
+    private var splashCovers = true
+    /// FRI-R12a: the label photos of each wine scanned with a friend, until "Add to cellar" hands them to the note.
+    @ObservationIgnored private var scannedPhotos: [String: (front: Data?, back: Data?)] = [:]
+
     var launchError: String?
-    var selectedTab: AppTab = .home
+    var selectedTab: AppTab = .home {
+        didSet {
+            // Only a tab the user sees: not the tabs built one after the other under the Splash (`warmTabs`).
+            guard selectedTab != oldValue, !isWarmingTabs, case .tabs = route else { return }
+            analytics.track(.tabOpened(selectedTab.rawValue))
+        }
+    }
     /// The tabs are drawn under the Splash, before they are shown, so each one is built while the Splash waits
     /// instead of on its first tap (`warmTabs()`).
     private(set) var mountsTabs = false
@@ -71,11 +82,13 @@ final class AppCoordinator {
     private let catalogSync: CatalogSync
     private let logger = Logger(subsystem: "app.uvva", category: "app")
     private let content: ContentLoader
+    /// PLANO-ANALYTICS §9.
+    private let analytics: any Analytics = AppAnalytics.shared
 
     static let minimumSplash = Duration.milliseconds(1260)
-    /// The longest the Splash waits for what depends on the network (friends, the day's catalog changes, the
-    /// contributions); past it they finish behind the tabs. What is read from the phone is always waited for.
-    static let networkWaitLimit = Duration.seconds(8)
+    /// The longest a tab's build waits for its read from the phone (`warmTabs`); past it, the tab is built with what
+    /// it has. The network is never waited for under the Splash.
+    static let tabReadWaitLimit = Duration.seconds(3)
     static let signedOutKey = "session.signedOut"
 
     init(stores: AppStores, content: ContentLoader) {
@@ -184,7 +197,8 @@ final class AppCoordinator {
     private func openOnboarding() {
         onboarding = OnboardingFactory(auth: auth, profiles: profiles, maps: maps, social: social, cloud: cloud,
                                        accountLookup: accountLookup, contacts: DeviceContacts(),
-                                       friends: friendsStore).makeModule { [weak self] result in
+                                       friends: friendsStore, analytics: analytics,
+                                       consent: AppAnalytics.consent).makeModule { [weak self] result in
             self?.finishOnboarding(result)
         }
         route = .onboarding
@@ -199,10 +213,12 @@ final class AppCoordinator {
         }
         switch result {
         case let .newAccount(profile):
+            analytics.track(.login(profile.authProvider, isReturning: false))
             self.profile = profile
             openFirstQuiz()
         case let .existingAccount(profile, hasMap):
             self.profile = profile
+            analytics.track(.login(profile.authProvider, isReturning: true))
             restoreReminder()
             if hasMap { openTabs(after: nil) } else { openQuiz(.firstMap) }
         }
@@ -235,7 +251,8 @@ final class AppCoordinator {
     private func prepareQuiz(_ entry: QuizEntry) async throws {
         try await content.waitForQuestions()
 
-        let model = QuizFactory(questions: questions, maps: maps, catalog: catalog).makeViewModel(
+        let model = QuizFactory(questions: questions, maps: maps, catalog: catalog,
+                                analytics: analytics).makeViewModel(
             entry: entry, firstName: profile?.firstName,
             coordinator: QuizCoordinator(entry: entry) { [weak self] exit in
                 self?.finishQuiz(exit)
@@ -278,23 +295,38 @@ final class AppCoordinator {
             sharing: social as? any WineSharingService
         ).makeViewModel(coordinator: HomeCoordinator(
             onOpenCourse: { [weak self] id in
+                self?.analytics.track(.homeCardTapped(.course))
                 self?.openCourse(id, overHome: true)
             },
             onOpenLearn: { [weak self] kind in
                 self?.openLearn(kind)
             },
             onOpenLesson: { [weak self] suggestion in
+                self?.analytics.track(.homeCardTapped(.course))
                 self?.openCourse(suggestion.courseID, lessonID: suggestion.lessonID, overHome: true)
             },
-            onScan: { [weak self] in self?.openNewNote(from: .home, readsWineList: true) },
+            onScan: { [weak self] in
+                self?.analytics.track(.scanOpened(from: .home))
+                self?.openNewNote(from: .home, readsWineList: true)
+            },
             onOpenCellarNote: { [weak self] wine, ratedVerdict in
+                self?.analytics.track(.noteStarted(from: .home))
                 self?.openNewNote(from: .home, for: wine, ratedVerdict: ratedVerdict)
             },
             onOpenCellarEntry: { [weak self] wineKey in self?.openCellarNote(wineKey) },
-            onOpenFriends: { [weak self] in self?.openFriendsSelection() },
+            onOpenFriends: { [weak self] in
+                self?.analytics.track(.homeCardTapped(.table))
+                self?.openFriendsSelection()
+            },
             onOpenFriendMatch: { [weak self] id in self?.openFriendMatch(id) },
-            onOpenFriend: { [weak self] id in self?.openFriendProfile(id) },
-            onOpenMapHistory: { [weak self] in self?.openMapHistory() },
+            onOpenFriend: { [weak self] id in
+                self?.analytics.track(.homeCardTapped(.pinnedFriend))
+                self?.openFriendProfile(id)
+            },
+            onOpenMapHistory: { [weak self] in
+                self?.analytics.track(.homeCardTapped(.map))
+                self?.openMapHistory()
+            },
             onOpenFriendRequests: { [weak self] in self?.openFriendRequests() },
             onOpenReceivedWine: { [weak self] id in self?.openSharedWine(id) },
             onWineAddedToCellar: { [weak self] wineKey in self?.cellarTab?.refreshEntry(wineKey) }
@@ -303,7 +335,10 @@ final class AppCoordinator {
         you = you ?? makeYou()
 
         cellarTab = cellarTab ?? cellarFactory.makeViewModel(
-            onAdd: { [weak self] in self?.openNewNote(from: .cellar) },
+            onAdd: { [weak self] in
+                self?.analytics.track(.scanOpened(from: .cellar))
+                self?.openNewNote(from: .cellar)
+            },
             onNoteChange: { [weak self] in self?.noteChanged() },
             // CELLAR-R27: Edit on a saved note opens it in the new note.
             onEditNote: { [weak self] entry, wine in self?.openNewNote(from: .cellar, for: wine, editing: entry) })
@@ -311,13 +346,17 @@ final class AppCoordinator {
         friends = friends ?? FriendsFactory(profiles: profiles, maps: maps, friends: friendsStore, catalog: catalog,
                                             social: social, contacts: DeviceContacts(), cellar: cellar,
                                             sharing: social as? any WineSharingService, wines: catalog,
-                                            makeWineScan: { [cellar, maps, catalog] onScanned in
-                                                // FRI-R12a: the new note's camera and reading, scan only.
+                                            makeWineScan: { [weak self, cellar, maps, catalog] onScanned in
+                                                // FRI-R12a: the new note's camera and reading, scan only. The
+                                                // label photos are kept for "Add to cellar" on the wine read.
                                                 Self.makeWineScan(cellar: cellar, maps: maps, catalog: catalog,
-                                                                  onScanned: onScanned)
+                                                                  onScanned: onScanned,
+                                                                  onPhotos: { wineID, front, back in
+                                                                      self?.scannedPhotos[wineID] = (front, back)
+                                                                  })
                                             },
                                             // FRI-R15a: why each wine of a table goes with its dish.
-                                            explainer: DevicePairingExplainer())
+                                            explainer: DevicePairingExplainer(), analytics: analytics)
             .makeViewModel(onFriendsChange: { [weak self] in
                 guard let self, let home = self.home else { return }
                 if self.isLoadingTabs {
@@ -327,25 +366,33 @@ final class AppCoordinator {
                 }
             }, onAddFriends: { [weak self] in self?.openAddFriends() },
             // FRI-R11c: "Add to cellar" on a wine a friend sent opens the same new note as the Home.
-            onAddToCellar: { [weak self] wine in self?.openNewNote(from: .friends, for: wine) },
+            onAddToCellar: { [weak self] wine in
+                self?.analytics.track(.noteStarted(from: .friend))
+                self?.openNewNote(from: .friends, for: wine)
+            },
             onHasFriends: { [weak self] in self?.friendsFound() },
             // FRI-R20: "Cancel" on the choice the Home opened goes back to the Home.
             onBackToHome: { [weak self] in self?.selectedTab = .home })
         // FRI-R11c: a tapped push opens the wine in the Friends tab, now or once it is there.
-        SharedWinePushes.shared.onOpen = { [weak self] id in self?.openSharedWine(id) }
+        SharedWinePushes.shared.onOpen = { [weak self] id in
+            self?.analytics.track(.notificationOpened(.sharedWine))
+            self?.openSharedWine(id)
+        }
 
         learn = learn ?? LearnFactory(
             catalog: courses,
             learning: learning,
-            profiles: profiles
+            profiles: profiles,
+            analytics: analytics
         ).makeViewModel(onProgressChange: { [weak self] in
                 self?.learningChanged()
             }
         )
 
-        // ONB-R01: everything the tabs show loads under the Splash, at once and off the main thread, so the Home is
-        // usable as soon as it is seen: the Home itself, the Cellar, You and Friends, the day's catalog changes and the
-        // contributions. Nothing of it is left to start behind the Home.
+        // ONB-R01: what the tabs show from the phone loads under the Splash, at once and off the main thread, so the
+        // Home and every tab are complete and built as soon as they are seen. What comes from the network (the
+        // friends' requests, the notifications, the day's catalog changes, the contributions) only updates them: it
+        // starts under the Splash but the Splash never waits for it, whatever the network.
         isLoadingTabs = true
         friendsChangedWhileLoading = false
         defer { isLoadingTabs = false }
@@ -353,9 +400,15 @@ final class AppCoordinator {
         let reads: [AppTab: Task<Void, Never>] = [
             .cellar: Task { await cellar?.prefetch() },
             .you: Task { await you?.prefetch() },
-            .friends: Task { await friends?.prefetch() }
+            .friends: Task { await friends?.prefetchKept() }
         ]
-        let others = Task { await self.loadOtherTabs(reads: Array(reads.values)) }
+        let keptFriends = reads[.friends]
+        let others = Task {
+            await self.loadOtherTabs(reads: Array(reads.values), afterKeptFriends: {
+                await keptFriends?.value
+                await friends?.prefetch()
+            })
+        }
         prefetchTask = others
         // Meanwhile each tab is built under the Splash as its data comes in, while the main thread mostly waits.
         async let warmed: Void = warmTabs(after: reads)
@@ -365,14 +418,11 @@ final class AppCoordinator {
             others.cancel()
         }
         try Task.checkCancellation()
-        await Self.wait(for: others, atMost: Self.networkWaitLimit)
-        try Task.checkCancellation()
         // A friend came or left while the Home was read: it is read again, still under the Splash.
         if friendsChangedWhileLoading {
             friendsChangedWhileLoading = false
             await home?.load()
         }
-        await home?.refreshNotifications()
         try Task.checkCancellation()
 
         // Done before a tab is chosen for the user.
@@ -393,6 +443,7 @@ final class AppCoordinator {
             seenTours: profile?.seenTours ?? []
         )
 
+        if showTour { analytics.track(.tourBegan(GuidedTour.tourID)) }
         tour = showTour
             ? GuidedTourViewModel(
                 firstName: profile?.firstName ?? ""
@@ -404,6 +455,7 @@ final class AppCoordinator {
         onboarding = nil
         quiz = nil
         route = .tabs(showTour: showTour)
+        updateUserProperties()
     }
 
     /// Builds every tab but the Home under the Splash, so none is built on its first tap. The system's tabs only
@@ -411,7 +463,7 @@ final class AppCoordinator {
     /// types and of its shaders) held the tap for a third of a second. Each tab is built once its data is in: a tab
     /// out of sight is not drawn again, so a list that came in after it was built would still be built on the tap.
     /// The tab with nothing to read goes first, the others as their reads end, one at a time, so the Home's reads
-    /// coming back are never held long; a read the Splash stops waiting for is not waited for here either. The Home
+    /// coming back are never held long; a read past `tabReadWaitLimit` is not waited for. The Home
     /// is built last, as before, once its data is in.
     private func warmTabs(after reads: [AppTab: Task<Void, Never>]) async {
         let tabs = AppTab.allCases.filter { $0 != .home }
@@ -423,7 +475,7 @@ final class AppCoordinator {
             guard !Task.isCancelled else { return }
             await DisplayFrame.next()
         }
-        let limit = Self.networkWaitLimit
+        let limit = Self.tabReadWaitLimit
         await withTaskGroup(of: AppTab.self) { group in
             for tab in tabs {
                 group.addTask {
@@ -451,6 +503,7 @@ final class AppCoordinator {
     /// The Splash has faded out over the next screen. Only what asks the user waits for this (the notifications);
     /// over the Onboarding, the catalog import starts, as the Onboarding has nothing to wait for it.
     func splashRevealed() {
+        splashCovers = false
         content.screenRevealed()
         if pushesAwaitReveal, route != .launching {
             pushesAwaitReveal = false
@@ -460,29 +513,33 @@ final class AppCoordinator {
 
     /// FRI-R11c: with a friend, notifications are asked for; never over the Splash.
     private func friendsFound() {
-        if route == .launching || isLoadingTabs {
+        updateUserProperties()
+        if splashCovers || route == .launching || isLoadingTabs {
             pushesAwaitReveal = true
         } else {
             prepareSharedWinePushes()
         }
     }
 
-    /// The Cellar, You and Friends read their data under the Splash, alongside the Home, so each opens complete on
-    /// the first visit; the day's catalog changes and the contributions go then too. The reads run on the stores'
-    /// own queues; only their results come back to the main thread.
+    /// The Cellar, You and Friends read what the phone keeps under the Splash, alongside the Home, so each opens
+    /// complete on the first visit. What needs the network starts then too, but nothing waits for it: Friends' own
+    /// refresh (`afterKeptFriends`, once its kept friends are in), the day's catalog changes, the contributions and
+    /// the public profile. The reads run on the stores' own queues; only their results come back to the main thread.
     /// `reads` are the tabs' own reads, started apart so each tab can be built as soon as its read ends; they are
     /// cancelled with the rest.
-    private func loadOtherTabs(reads: [Task<Void, Never>]) async {
+    private func loadOtherTabs(reads: [Task<Void, Never>],
+                               afterKeptFriends: @escaping @MainActor () async -> Void) async {
         let content = content
         async let syncCatalog: Void = content.waitForDailySync()
         async let contribute: Void = contributions()
         async let republish: Void = republishIfStale()
+        async let refreshFriends: Void = afterKeptFriends()
         await withTaskCancellationHandler {
             for read in reads { await read.value }
         } onCancel: {
             for read in reads { read.cancel() }
         }
-        _ = await (syncCatalog, contribute, republish)
+        _ = await (syncCatalog, contribute, republish, refreshFriends)
     }
 
     /// Waits for `work` or for `limit`, whichever comes first; the work goes on after.
@@ -502,7 +559,8 @@ final class AppCoordinator {
     }
 
     private var cellarFactory: CellarFactory {
-        CellarFactory(cellar: cellar, maps: maps, rewriter: maps, wines: catalog, labelCatalog: catalog)
+        CellarFactory(cellar: cellar, maps: maps, rewriter: maps, wines: catalog, labelCatalog: catalog,
+                      analytics: analytics)
     }
 
     /// CELLAR-R14: the same new note from the Home and the Cellar. With a wine, from the Home's wine sheet, it opens
@@ -512,13 +570,16 @@ final class AppCoordinator {
                              editing: CellarEntry? = nil, readsWineList: Bool = false) {
         guard newNote == nil else { return }
         wineList = readsWineList ? makeWineList() : nil
+        // FRI-R12a: a wine read by a scan with a friend keeps the label photos taken there.
+        let photos = wine.flatMap { scannedPhotos.removeValue(forKey: $0.id) }
         let model = NewNoteViewModel(
             wine: wine, ratedVerdict: ratedVerdict, editing: editing,
             cellar: cellar, maps: maps, labelCatalog: catalog, reader: VisionLabelReader(),
             structurer: DeviceLabelStructurer(), pairer: DevicePairingSuggester(),
             wordChecker: DeviceChipWordChecker(), camera: DeviceCamera(),
             rewriter: maps, wines: catalog,
-            onSaved: { [weak self] wineKey in self?.newNoteSaved(wineKey) })
+            photoFront: editing == nil ? photos?.front : nil, photoBack: editing == nil ? photos?.back : nil,
+            onSaved: { [weak self] wineKey in self?.newNoteSaved(wineKey) }, analytics: analytics)
         newNote = (origin, model)
     }
 
@@ -526,12 +587,13 @@ final class AppCoordinator {
     private func makeWineList() -> WineListViewModel {
         WineListViewModel(maps: maps, friends: friendsStore, recipes: catalog, labelCatalog: catalog,
                           reader: VisionWineListReader(), camera: DeviceCamera(),
-                          onAddToCellar: { [weak self] wine in self?.wineListOrdered(wine) })
+                          onAddToCellar: { [weak self] wine in self?.wineListOrdered(wine) }, analytics: analytics)
     }
 
     /// WINELIST-R08: the wine ordered from the list goes to a new note, on paper, as from the Home's wine sheet. The
     /// scan's sheet closes first, as it was; the note opens once it is gone. Each `+` makes the list anew.
     private func wineListOrdered(_ wine: Wine) {
+        analytics.track(.noteStarted(from: .winelist))
         newNote = nil
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .milliseconds(450))
@@ -557,21 +619,25 @@ final class AppCoordinator {
 
     /// FRI-R12a: the new note's camera and label reading, handing over the wine it reads instead of saving a note.
     private static func makeWineScan(cellar: CellarStore, maps: PalateMapStore, catalog: CatalogStore,
-                                     onScanned: @escaping (Wine) -> Void) -> NewNoteViewModel {
+                                     onScanned: @escaping (Wine) -> Void,
+                                     onPhotos: @escaping (String, Data?, Data?) -> Void) -> NewNoteViewModel {
         NewNoteViewModel(
             cellar: cellar, maps: maps, labelCatalog: catalog, reader: VisionLabelReader(),
             structurer: DeviceLabelStructurer(), pairer: DevicePairingSuggester(),
             wordChecker: DeviceChipWordChecker(), camera: DeviceCamera(),
-            rewriter: maps, wines: catalog, onScanned: onScanned, onSaved: { _ in })
+            rewriter: maps, wines: catalog, onScanned: onScanned, onScannedPhotos: onPhotos, onSaved: { _ in })
     }
 
     func closeNewNote(from origin: AppTab) {
         guard newNote?.origin == origin else { return }
+        // Closed without saving: a save clears `newNote` before the sheet goes (CELLAR-R25).
+        analytics.track(.noteDiscarded())
         newNote = nil
     }
 
     /// Both tabs refresh after a save, while the note closes over its originating tab.
     private func newNoteSaved(_ wineKey: String) {
+        updateUserProperties()
         newNote = nil
         cellarTab?.newNoteSaved(wineKey)
         homeFollowsMap()
@@ -658,7 +724,8 @@ final class AppCoordinator {
 
     private func makeYou() -> YouViewModel {
         YouFactory(profiles: profiles, maps: maps, catalog: catalog, courses: courses, learning: learning, social: social,
-                     reminders: reminders, scheduler: scheduler, cellar: cellar, friends: friendsStore)
+                     reminders: reminders, scheduler: scheduler, cellar: cellar, friends: friendsStore,
+                     consent: AppAnalytics.consent, analytics: analytics)
             .makeViewModel(coordinator: YouCoordinator(
                      onRedoMap: { [weak self] in self?.openQuiz(.redo) },
                      onOpenLearn: { [weak self] in self?.selectedTab = .learn },
@@ -700,6 +767,7 @@ final class AppCoordinator {
     private func openCourse(_ id: String, lessonID: String? = nil, overHome: Bool = false) {
         guard let learn, !isOpeningCourse else { return }
         isOpeningCourse = true
+        analytics.track(.courseOpened(id))
         courseOpensOverHome = overHome
         Task {
             await learn.openCourse(id: id, lessonID: lessonID)
@@ -721,6 +789,7 @@ final class AppCoordinator {
     /// A note rated, edited or deleted in the Cellar moved the map (CELLAR-R29): friends read it from the public
     /// profile, so it goes there too (FRI-R01a).
     private func noteChanged() {
+        updateUserProperties()
         publishPublicProfile()
         homeFollowsMap()
     }
@@ -739,6 +808,7 @@ final class AppCoordinator {
     }
 
     private func learningChanged() {
+        updateUserProperties()
         Task { await home?.load() }
         // You reloads on entry. Refresh immediately if it is already visible.
         if selectedTab == .you, let you {
@@ -772,7 +842,24 @@ final class AppCoordinator {
         Task { await scheduler.schedule(try? await reminders.reminder()) }
     }
 
+    /// PLANO-ANALYTICS §5.2: what is known of the user, in ranges, kept on every later event.
+    private func updateUserProperties() {
+        let (cellar, friends, learning, reminders, maps, analytics) = (cellar, friendsStore, learning, reminders,
+                                                                       maps, analytics)
+        Task {
+            if let entries = try? await cellar.entrySummaries() { analytics.set(.cellarCount(entries.count)) }
+            if let list = try? await friends.friends() { analytics.set(.friendsCount(list.count)) }
+            if let progress = try? await learning.progress() {
+                analytics.set(.lessonsCompleted(progress.values.filter { $0.completedAt != nil }.count))
+            }
+            // `try?` would fold "no reminder" into "not read": each is read on its own.
+            if let reminder = try? await reminders.reminder() as Reminder?? { analytics.set(.reminderOn(reminder != nil)) }
+            if let map = try? await maps.currentMap() as PalateMap?? { analytics.set(.hasMap(map != nil)) }
+        }
+    }
+
     private func finishTour() {
+        analytics.track(.tourCompleted(GuidedTour.tourID))
         tour = nil
         profile?.seenTours.insert(GuidedTour.tourID)
         let profiles = profiles
@@ -839,6 +926,7 @@ final class AppCoordinator {
 
         launchError = nil
         route = .launching
+        splashCovers = true
         mountsTabs = false
         // The Splash fades in now: the root view says when it covers the screen.
         canBuildTabs = false

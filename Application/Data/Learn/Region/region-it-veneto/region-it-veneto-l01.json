@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Mountains, lake and lagoon",
-      "body": "The Veneto, in north-east Italy, runs from the Dolomites and the Lessini mountains down to the plains and the Venetian lagoon. Lake Garda borders it on the west. Key areas: Valpolicella and Soave, near Verona; Conegliano and Valdobbiadene, north of Venice, for Prosecco.",
-      "highlight": "Verona and the Prosecco hills"
-    },
-    {
-      "type": "concept",
-      "title": "Climate",
-      "body": "The climate is moderate continental, with warm summers and cold winters. Lake Garda moderates the west, and the Alps protect from northern winds. Hillsides give cooler nights and better drainage than the fertile, flat plains, where much simple wine is made.",
-      "highlight": "Hills for quality, plains for volume"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why do the Veneto's best wines come from hills?",
+      "prompt": "From 1875, thousands of Italian immigrants settled in the Serra Gaúcha and planted vines. Where did most of them come from?",
       "options": [
-        "Cooler nights and better drainage",
-        "More fertile soil",
-        "More rain",
-        "More shade"
+        "The Veneto",
+        "Sicily",
+        "Tuscany",
+        "Piedmont"
       ],
       "answer": 0,
-      "explanation": "Hills give freshness and drainage; plains favour volume."
+      "explanation": "Most came from the Veneto, which is why Brazilian wine country still speaks Talian, a Venetian dialect."
     },
     {
       "type": "concept",
-      "title": "Volume and quality",
-      "body": "The Veneto is Italy's largest wine region by volume, thanks to Prosecco and Pinot Grigio. But it also makes some of Italy's most distinctive wines. Venice's merchants traded wine for centuries, and the tradition of drying grapes, appassimento, has ancient roots here.",
-      "highlight": "Italy's largest producer"
+      "title": "Mountains, lake and lagoon",
+      "body": "The Veneto runs from the Dolomites down to the plains and the Venetian lagoon, with Lake Garda to the west. Key areas are Valpolicella and Soave, near Verona, and the Prosecco hills north of Venice.",
+      "highlight": "Verona and the Prosecco hills"
     },
     {
       "type": "trueFalse",
       "prompt": "The Veneto is Italy's largest wine region by volume.",
       "answer": true,
-      "explanation": "Yes, thanks largely to Prosecco and Pinot Grigio."
+      "explanation": "Largely thanks to Prosecco and Pinot Grigio."
+    },
+    {
+      "type": "concept",
+      "title": "Hills and plains",
+      "body": "Summers are warm and winters cold; the Alps block northern winds. Hillsides give cooler nights and better drainage, so the best wines come from them. The flat, fertile plains make large volumes of simple wine.",
+      "highlight": "Hills for quality, plains for volume"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are Veneto wine areas?",
+      "options": [
+        "Valpolicella",
+        "Soave",
+        "Conegliano Valdobbiadene",
+        "Chianti"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chianti is in Tuscany."
     },
     {
       "type": "summary",

@@ -1,3 +1,4 @@
+import DesignSystem
 import Core
 import Foundation
 
@@ -34,24 +35,70 @@ struct ProgressPresentationBuilder {
                 : (content.recommendationStatus == .unavailable ? String(localized: "Explore Learn", bundle: .module) : nil)
         )
         model.level = LevelReading().build(path: content.catalogCourses.filter { $0.kind == .path },
-                                           completed: content.completedModuleIDs.union(certificates.map(\.courseID)))
-        model.weekGoal = weekGoal(studyDays.build(from: completed))
+                                           completed: content.completedModuleIDs.union(certificates.map(\.courseID)),
+                                           lessonsDone: Set(completed.map(\.lessonID)))
+        model.weekGoal = weekGoal(studyDays.build(from: completed), tasted: content.tasted)
         return model
     }
 
-    private func weekGoal(_ days: StudyDays) -> WeekGoalUIModel? {
-        guard days.thisWeek.count == 7 else { return nil }
+    private func weekGoal(_ days: StudyDays, tasted: [CellarEntry]) -> WeekGoalUIModel? {
+        guard days.thisWeek.count == 7, days.thisWeekDates.count == 7 else { return nil }
+        let calendar = studyDays.calendar
+        let today = calendar.startOfDay(for: studyDays.now)
+        // The newest photographed wine of each day, to fill that day's tile.
+        let photos = Dictionary(tasted.compactMap { entry in
+            entry.photoFront.map { (calendar.startOfDay(for: entry.createdAt), (entry.createdAt, $0)) }
+        }, uniquingKeysWith: { $0.0 >= $1.0 ? $0 : $1 }).mapValues(\.1)
+        let names = calendar.shortStandaloneWeekdaySymbols
+        let first = calendar.firstWeekday - 1
+        let shortNames = Array(names[first...] + names[..<first])
+            .map { $0.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) }
+        let week = Set(days.thisWeekDates)
+
+        func tile(_ date: Date, id: Int, otherMonth: Bool = false) -> WeekGoalDay {
+            let column = (calendar.component(.weekday, from: date) - calendar.firstWeekday + 7) % 7
+            let number = calendar.component(.day, from: date)
+            let studied = days.studiedDates.contains(date)
+            return WeekGoalDay(id: id, initial: days.weekdays.indices.contains(column) ? days.weekdays[column] : "",
+                               name: shortNames.indices.contains(column) ? shortNames[column] : "",
+                               number: "\(number)", studied: studied, photo: studied ? photos[date] : nil,
+                               grape: (number - 1) % UVVAIllustration.grapeCount + 1,
+                               isToday: date == today, isFuture: date > today,
+                               inThisWeek: week.contains(date), otherMonth: otherMonth)
+        }
+
         let goal = min(max(weeklyGoal, Self.goalRange.lowerBound), Self.goalRange.upperBound)
         let studied = days.thisWeek.filter { $0 }.count
         let caption = goal == 1 ? String(localized: "of 1 day", bundle: .module)
             : String(localized: "of \(goal) days", bundle: .module)
-        let week = days.thisWeek.enumerated().map { index, studied in
-            WeekGoalDay(id: index, initial: days.weekdays.indices.contains(index) ? days.weekdays[index] : "",
-                        studied: studied, isToday: index == days.todayIndex, isFuture: index > days.todayIndex)
-        }
-        return WeekGoalUIModel(goal: goal, days: week, value: "\(studied)", caption: caption,
+        let month = monthCells(today: today, week: week, tile: tile)
+        var format = Date.FormatStyle.dateTime.month(.wide)
+        format.calendar = calendar
+        format.timeZone = calendar.timeZone
+        return WeekGoalUIModel(goal: goal, days: days.thisWeekDates.enumerated().map { tile($1, id: $0) },
+                               value: "\(studied)", caption: caption,
                                goalLabel: String(localized: "\(goal) days a week", bundle: .module),
-                               canDecrease: goal > Self.goalRange.lowerBound, canIncrease: goal < Self.goalRange.upperBound)
+                               canDecrease: goal > Self.goalRange.lowerBound, canIncrease: goal < Self.goalRange.upperBound,
+                               reached: studied >= goal,
+                               monthTitle: today.formatted(format).lowercased(), weekdays: shortNames, cells: month)
+    }
+
+    /// This month in whole weeks: blanks before day 1 and after the last day, except the days of this week, which are
+    /// always shown, so the week the goal counts is whole even when it crosses into another month.
+    private func monthCells(today: Date, week: Set<Date>,
+                            tile: (Date, Int, Bool) -> WeekGoalDay) -> [WeekGoalDay?] {
+        let calendar = studyDays.calendar
+        guard let interval = calendar.dateInterval(of: .month, for: today),
+              let dayCount = calendar.range(of: .day, in: .month, for: today)?.count else { return [] }
+        let start = interval.start
+        let leading = (calendar.component(.weekday, from: start) - calendar.firstWeekday + 7) % 7
+        let total = Int((Double(leading + dayCount) / 7).rounded(.up)) * 7
+        return (0..<total).map { index in
+            guard let date = calendar.date(byAdding: .day, value: index - leading, to: start) else { return nil }
+            let inMonth = (leading..<(leading + dayCount)).contains(index)
+            guard inMonth || week.contains(date) else { return nil }
+            return tile(date, index, !inMonth)
+        }
     }
 
     private func emptySuggestion(_ status: YouContentModel.RecommendationStatus) -> String? {

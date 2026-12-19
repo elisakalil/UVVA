@@ -14,48 +14,58 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "For years Zinfandel was thought to be American. Where did DNA show it really came from?",
+      "options": [
+        "Croatia",
+        "California",
+        "Spain",
+        "Greece"
+      ],
+      "answer": 0,
+      "explanation": "Dr Carole Meredith of UC Davis confirmed it in 2001."
+    },
+    {
       "type": "concept",
       "title": "The DNA story",
-      "body": "For years, Zinfandel was thought to be an American grape. In the 1970s, a professor noticed Primitivo in Puglia looked similar; in 1994, DNA showed they were identical. Dr Carole Meredith of UC Davis then searched Croatia; in 2001 she confirmed Crljenak Kaštelanski as the same grape, and later found an older name, Tribidrag, recorded in the 15th century.",
-      "highlight": "DNA confirmed in 1994 and 2001"
-    },
-    {
-      "type": "concept",
-      "title": "Labelling",
-      "body": "Since the EU and the US recognised them as the same, Italian producers can label Primitivo as Zinfandel when exporting to the US, and US producers can call theirs Primitivo. Still, the two are made in different styles: Puglian Primitivo tends to be softer and more rustic; Californian Zinfandel bolder and fruitier.",
-      "highlight": "Same grape, different styles"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Who confirmed Zinfandel's Croatian origin?",
-      "options": [
-        "Robert Parker",
-        "Carole Meredith",
-        "Abraham Perold",
-        "Michel Aimé Pouget"
-      ],
-      "answer": 1,
-      "explanation": "Dr Carole Meredith of UC Davis led the DNA research in Croatia."
-    },
-    {
-      "type": "concept",
-      "title": "Tribidrag",
-      "body": "Tribidrag was mentioned in Croatian documents from the 1400s. Phylloxera and neglect almost wiped it out there. Since the DNA discovery, Croatian producers have replanted it on the Dalmatian coast. It's a reminder that wine grapes travel and change names along the way.",
-      "highlight": "Documented in the 1400s"
+      "body": "DNA first showed that Zinfandel and Puglia's Primitivo are the same grape. Then a search in Croatia found it there, under an old name, Tribidrag, recorded in the 15th century.",
+      "highlight": "Same grape, Croatian roots"
     },
     {
       "type": "trueFalse",
-      "prompt": "Zinfandel was originally an American grape.",
-      "answer": false,
-      "explanation": "Not true. DNA shows it came from Croatia, where it was known as Tribidrag."
+      "prompt": "An Italian producer may label Primitivo as Zinfandel for the US market.",
+      "answer": true,
+      "explanation": "Both names are recognised for the same grape."
+    },
+    {
+      "type": "concept",
+      "title": "Same grape, different styles",
+      "body": "Puglian Primitivo tends to be softer and more rustic; Californian Zinfandel bolder and fruitier. In Croatia, producers have replanted Tribidrag since the discovery.",
+      "highlight": "Softer in Puglia, bolder in California"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What did DNA research reveal about Zinfandel?",
+      "options": [
+        "It's identical to Primitivo",
+        "It came from Croatia",
+        "Its old name is Tribidrag",
+        "It's a cross made in California"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It wasn't created in California; it arrived there."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "DNA showed Zinfandel and Primitivo are identical in 1994",
+        "DNA showed Zinfandel and Primitivo are the same grape",
         "Its Croatian origin, Tribidrag, was confirmed in 2001",
-        "Labelling rules allow both names, though styles differ"
+        "Both names are allowed, though styles differ"
       ]
     }
   ]

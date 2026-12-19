@@ -8,39 +8,39 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Mendoza's climate and irrigation",
     "Explain the effect of altitude",
-    "Name Mendoza's main sub-regions"
+    "Describe Mendoza's desert and hail",
+    "Name Mendoza's key areas"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A desert at the foot of the Andes",
-      "body": "Mendoza produces about 70% of Argentina's wine. It is a high desert with under 250 mm of rain a year, sitting in the Andes' rain shadow. Irrigation comes from rivers fed by snowmelt, historically through channels built by the Huarpe people and later the Spanish. Hail is a constant threat; nets protect many vineyards.",
-      "highlight": "Desert, snowmelt irrigation, hail"
+      "type": "multipleChoice",
+      "prompt": "A Malbec from 1,200 m in Mendoza is dark and ripe, yet fresh. What does altitude add?",
+      "options": [
+        "More rain",
+        "Cool nights and strong sunlight",
+        "Sea breezes",
+        "Lower alcohol by law"
+      ],
+      "answer": 1,
+      "explanation": "Cool nights keep acidity; strong light thickens the skins, giving colour and tannin."
     },
     {
       "type": "concept",
-      "title": "Altitude",
-      "body": "Mendoza's vineyards lie from about 700 to 1,500 m. Higher sites have cooler nights, preserving acidity, and stronger ultraviolet light, which thickens skins for more colour and tannin. That's why Malbec there is dark and ripe yet fresh. The Zonda, a hot, dry wind, can harm flowering in spring.",
+      "title": "Desert and altitude",
+      "body": "Mendoza makes about 70% of Argentina's wine. It's a high desert, irrigated by Andean snowmelt, with vineyards from about 700 to 1,500 m. Higher means cooler nights and stronger light. Summer hail is a threat; nets protect the vines.",
       "highlight": "Altitude: freshness and colour"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What protects many Mendoza vineyards from a frequent hazard?",
-      "options": [
-        "Frost fans",
-        "Hail nets",
-        "Sea walls",
-        "Greenhouses"
-      ],
-      "answer": 1,
-      "explanation": "Summer hailstorms are common in Mendoza; nets shield the grapes."
+      "type": "trueFalse",
+      "prompt": "Many Mendoza vineyards are covered with nets against hail.",
+      "answer": true,
+      "explanation": "Summer hailstorms are common, so nets protect the grapes."
     },
     {
       "type": "concept",
-      "title": "Sub-regions",
-      "body": "Luján de Cuyo, south of Mendoza city, was the first DOC in Argentina, in 1989, known for old-vine Malbec. Maipú is nearby and historic. The Valle de Uco, at 900 to 1,500 m, has Argentina's most acclaimed new sites, like Gualtallary, Paraje Altamira and Los Chacayes, now recognised as geographical indications.",
+      "title": "Key areas",
+      "body": "Luján de Cuyo, near Mendoza city, is known for old-vine Malbec. The Valle de Uco, higher, at 900 to 1,500 m, holds Argentina's most acclaimed new sites, like Gualtallary and Paraje Altamira.",
       "highlight": "Luján de Cuyo and the Valle de Uco"
     },
     {
@@ -49,15 +49,15 @@
       "pairs": [
         {
           "left": "Luján de Cuyo",
-          "right": "Argentina's first DOC"
+          "right": "Old-vine Malbec"
         },
         {
           "left": "Valle de Uco",
-          "right": "High, acclaimed new sites"
+          "right": "High, acclaimed sites"
         },
         {
           "left": "Gualtallary",
-          "right": "High-altitude Uco GI"
+          "right": "High site in Uco"
         },
         {
           "left": "Maipú",
@@ -70,9 +70,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Mendoza is a high, irrigated desert making 70% of Argentina's wine",
-        "Altitude gives cool nights and strong light",
-        "Luján de Cuyo and the Valle de Uco are key sub-regions"
+        "Altitude gives Mendoza Malbec cool nights and strong light",
+        "Mendoza is an irrigated desert making 70% of Argentina's wine",
+        "Luján de Cuyo and the Valle de Uco are its key areas"
       ]
     }
   ]

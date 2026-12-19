@@ -14,11 +14,17 @@ public struct YouFactory: YouFactoryProtocol {
     private let cellar: any CellarRepository
     /// FRI-R15b: where the tables kept with "Save for later" are.
     private let friends: (any FriendsRepository)?
+    /// YOU-R22a: "Share usage data".
+    private let consent: (any AnalyticsConsent)?
+    private let analytics: any Analytics
 
     public init(profiles: any ProfileRepository, maps: any PalateMapRepository, catalog: any CatalogRepository,
                 courses: any CourseCatalog, learning: any LearningRepository, social: any SocialService,
                 reminders: any ReminderRepository, scheduler: any ReminderScheduling, cellar: any CellarRepository,
-                friends: (any FriendsRepository)? = nil) {
+                friends: (any FriendsRepository)? = nil, consent: (any AnalyticsConsent)? = nil,
+                analytics: any Analytics = NoopAnalytics()) {
+        self.consent = consent
+        self.analytics = analytics
         self.profiles = profiles
         self.maps = maps
         self.catalog = catalog
@@ -67,10 +73,16 @@ public struct YouFactory: YouFactoryProtocol {
             editPhoto: EditPhotoViewModel(readModel: readModel, onProfileSaved: onProfileSaved,
                                            savePhotoUseCase: SavePhotoUseCase(saveProfile: saveProfile)),
             reminder: ReminderViewModel(readModel: readModel,
-                                          onReminderSaved: { [weak owner] in owner?.reminderSaved($0) },
+                                          onReminderSaved: { [weak owner, analytics] reminder in
+                                              analytics.track(reminder.map { .reminderSaved(weekdays: $0.weekdays.count) }
+                                                              ?? .reminderTurnedOff())
+                                              analytics.set(.reminderOn(reminder != nil))
+                                              owner?.reminderSaved(reminder)
+                                          },
                                           saveReminderUseCase: SaveReminderUseCase(reminders: reminders, scheduler: scheduler)),
             certificates: CertificatesViewModel(readModel: readModel, coordinator: coordinator),
-            tables: TablesViewModel(readModel: readModel, coordinator: coordinator)
+            tables: TablesViewModel(readModel: readModel, coordinator: coordinator),
+            consent: consent ?? InMemoryAnalyticsConsent()
         )
     }
 }

@@ -9,39 +9,21 @@
   "isReview": false,
   "objectives": [
     "Describe Pinot Noir in Burgundy",
-    "Name its key New World regions",
-    "Explain why Pinot needs a cool climate"
+    "Explain why Pinot needs a cool climate",
+    "Name its key regions elsewhere"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A pale, almost see-through red is always a weak wine.",
+      "answer": false,
+      "explanation": "Pinot Noir is often pale yet intense in aroma and can be among the world's greatest reds."
+    },
+    {
       "type": "concept",
       "title": "Burgundy",
-      "body": "Pinot Noir is Burgundy's red grape. On the Côte d'Or's limestone and marl slopes, it gives wines that can be light in colour yet intense in aroma: red cherry, raspberry, and with age, earth, game and forest floor. Gevrey-Chambertin, Vosne-Romanée and Pommard are famous villages.",
+      "body": "Pinot Noir is Burgundy's red. On the Côte d'Or's limestone slopes it gives pale wines with intense aroma: red cherry, raspberry and, with age, earth and forest floor. Gevrey-Chambertin and Vosne-Romanée are famous villages.",
       "highlight": "Côte d'Or: Pinot's home"
-    },
-    {
-      "type": "concept",
-      "title": "Why cool climates",
-      "body": "Pinot's thin skins and early ripening make it fragile. In heat, it ripens too fast, losing its delicate aromas and acidity, and turns jammy. In cool places, the long, slow season builds complexity. It is also prone to rot, frost and virus, and mutates easily; Pinot Gris and Pinot Blanc are colour mutations of it.",
-      "highlight": "Thin skins, early ripening, cool sites"
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Pinot Gris and Pinot Blanc are colour ____ of Pinot Noir.",
-      "options": [
-        "mutations",
-        "crosses",
-        "clones of Gamay",
-        "blends"
-      ],
-      "answer": "mutations",
-      "explanation": "They arose as natural mutations of the skin colour. Genetically, they are almost identical to Pinot Noir."
-    },
-    {
-      "type": "concept",
-      "title": "Beyond Burgundy",
-      "body": "Pinot thrives in Oregon's Willamette Valley, California's Sonoma Coast and Santa Barbara, New Zealand's Central Otago and Martinborough, Germany, where it's called Spätburgunder, and in Champagne as part of the blend. Each gives a different balance of fruit, earth and spice.",
-      "highlight": "Willamette, Sonoma, Central Otago, Germany"
     },
     {
       "type": "multipleChoice",
@@ -53,7 +35,25 @@
         "Sonoma Coast"
       ],
       "answer": 2,
-      "explanation": "The Barossa is hot and best known for Shiraz. The others are cool regions famous for Pinot Noir."
+      "explanation": "The Barossa is hot and best known for Shiraz. The others are cool regions famous for Pinot."
+    },
+    {
+      "type": "concept",
+      "title": "Why cool climates",
+      "body": "Pinot has thin skins and ripens early. In heat it ripens too fast, losing aroma and acidity. In cool places, like Oregon, Central Otago or Germany, the slow season builds complexity. It also mutates easily.",
+      "highlight": "Thin skins, cool sites"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Pinot Gris and Pinot Blanc are colour ____ of Pinot Noir.",
+      "options": [
+        "mutations",
+        "crosses",
+        "blends",
+        "clones of Gamay"
+      ],
+      "answer": "mutations",
+      "explanation": "They arose as natural changes in skin colour and are almost identical to Pinot Noir."
     },
     {
       "type": "summary",
@@ -61,7 +61,7 @@
       "points": [
         "Burgundy's Côte d'Or is Pinot Noir's benchmark",
         "Thin skins and early ripening need a cool climate",
-        "Oregon, Sonoma, Central Otago and Germany grow fine Pinot"
+        "Oregon, Central Otago, Sonoma and Germany grow fine Pinot"
       ]
     }
   ]

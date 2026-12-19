@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Syrah only",
-      "body": "Syrah is the only red grape allowed in the northern Rhône. It gives deep, peppery wines with blackberry, violet, olive and smoked meat. Some appellations let small amounts of white grapes be co-fermented with it: up to 20% Viognier in Côte-Rôtie, 15% Marsanne and Roussanne in Hermitage, though most use much less.",
-      "highlight": "Syrah only for reds"
+      "type": "multipleChoice",
+      "prompt": "Which is the only red grape allowed in the northern Rhône?",
+      "options": [
+        "Syrah",
+        "Grenache",
+        "Mourvèdre",
+        "Pinot Noir"
+      ],
+      "answer": 0,
+      "explanation": "Every northern Rhône red is Syrah."
     },
     {
       "type": "concept",
-      "title": "White grapes",
-      "body": "Viognier makes Condrieu and Château-Grillet: rich, apricot and violet. Marsanne and Roussanne make white Hermitage, Crozes-Hermitage, Saint-Joseph and Saint-Péray, where they also make sparkling wine. Marsanne gives body; Roussanne gives aroma and freshness.",
-      "highlight": "Viognier, Marsanne, Roussanne"
+      "title": "Syrah",
+      "body": "Syrah gives deep, peppery reds with blackberry, violet, olive and smoked meat. In Côte-Rôtie, a little white Viognier may be fermented with it, which brightens the colour and adds a floral lift.",
+      "highlight": "Syrah only for reds"
     },
     {
       "type": "matchPairs",
@@ -49,28 +55,24 @@
       "explanation": "The northern Rhône has a short grape list."
     },
     {
-      "type": "tip",
-      "body": "Co-fermenting a little Viognier with Syrah helps fix colour and adds a floral lift. In Côte-Rôtie, it's typically 2 to 5%."
+      "type": "concept",
+      "title": "The whites",
+      "body": "Viognier makes Condrieu: rich, with apricot and violet. Marsanne and Roussanne make white Hermitage and other whites; Marsanne brings body, Roussanne aroma and freshness.",
+      "highlight": "Viognier, Marsanne, Roussanne"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which is the only red grape allowed in the northern Rhône?",
-      "options": [
-        "Syrah",
-        "Grenache",
-        "Mourvèdre",
-        "Pinot Noir"
-      ],
-      "answer": 0,
-      "explanation": "Syrah alone."
+      "type": "trueFalse",
+      "prompt": "A red Côte-Rôtie may contain a little white grape.",
+      "answer": true,
+      "explanation": "Up to 20% Viognier is allowed, though most use only a few percent."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Syrah is the northern Rhône's only red grape",
-        "Viognier makes Condrieu; Marsanne and Roussanne white Hermitage",
-        "Small amounts of white grapes can be co-fermented with Syrah"
+        "Viognier makes Condrieu; Marsanne and Roussanne, white Hermitage",
+        "A little white grape can be fermented with Syrah"
       ]
     }
   ]

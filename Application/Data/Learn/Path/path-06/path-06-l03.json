@@ -3,7 +3,7 @@
   "moduleId": "path-06",
   "order": 3,
   "title": "Acid, salt and bitterness",
-  "subtitle": "The elements that make wine softer",
+  "subtitle": "What softens wine, and what hardens it",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
@@ -14,20 +14,44 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Acid in the food",
-      "body": "Acidic food, like a tomato salad or a dish with lemon, makes a wine taste less acidic, richer and fruitier. But if the wine has lower acidity than the dish, it can taste flat and flabby. So acidic food needs a wine with at least as much acidity, like Sauvignon Blanc or Chianti.",
-      "highlight": "Acidic food, acidic wine"
+      "type": "multipleChoice",
+      "prompt": "A tomato salad with a lemony dressing. Which wine stays fresh next to it?",
+      "options": [
+        "A soft, low-acid white",
+        "A crisp Sauvignon Blanc",
+        "A sweet dessert wine",
+        "A heavy oaked red"
+      ],
+      "answer": 1,
+      "explanation": "Acidic food makes a wine seem less acidic, so it needs a crisp, high-acid wine to keep from tasting flat."
     },
     {
       "type": "concept",
-      "title": "Salt and bitterness",
-      "body": "Salt makes wine feel softer and fruitier, which is why salty cheeses and charcuterie are so easy to pair. Bitterness works the other way: bitter food adds to bitterness in the wine. Grilled radicchio or very charred meat can make a tannic red taste harsh, because tannin itself tastes slightly bitter.",
-      "highlight": "Salt softens; bitter adds bitter"
+      "title": "Acid and salt",
+      "body": "Acidic food makes a wine seem less acidic and fruitier, so it needs a crisp wine to match. Salt is wine's friend: it softens and lifts the fruit, which is why salty cheese and cold cuts pair so easily.",
+      "highlight": "Acidic food, acidic wine; salt softens"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Salty cheese and cold cuts make a wine seem ____.",
+      "options": [
+        "softer",
+        "harsher",
+        "more bitter",
+        "more alcoholic"
+      ],
+      "answer": "softer",
+      "explanation": "Salt lowers our sense of bitterness and acidity, so the wine seems softer and fruitier."
+    },
+    {
+      "type": "concept",
+      "title": "Bitter adds bitter",
+      "body": "Bitterness works the other way: bitter food adds to the bitterness in a wine. Charred meat or grilled radicchio can make a tannic red taste harsh, because tannin itself is a little bitter.",
+      "highlight": "Bitter food, harsher tannin"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each food element to its effect on wine.",
+      "prompt": "Match each food element to what it does to wine.",
       "pairs": [
         {
           "left": "Salt",
@@ -43,33 +67,17 @@
         },
         {
           "left": "Sweetness",
-          "right": "Wine seems more acidic"
+          "right": "Wine seems more sour"
         }
       ],
       "explanation": "Salt and acidity soften a wine. Sweetness and bitterness harden it."
     },
     {
-      "type": "tip",
-      "body": "Salty blue cheese with a sweet wine, like Roquefort with Sauternes, is one of the great pairings. Salt softens, sweetness balances salt, and the wine's acidity cuts the fat."
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "A tomato salad with lemon dressing needs a wine with high ____.",
-      "options": [
-        "acidity",
-        "tannin",
-        "alcohol",
-        "sweetness"
-      ],
-      "answer": "acidity",
-      "explanation": "Acidic food makes a wine seem less acidic, so the wine needs plenty of acidity to stay fresh."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Acidic food needs wine with at least as much acidity",
-        "Salt is wine-friendly, softening and lifting fruit",
+        "Acidic food needs a wine with at least as much acidity",
+        "Salt is wine's friend, softening and lifting fruit",
         "Bitter food adds to the bitterness of tannic wines"
       ]
     }

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Along the Haardt",
-      "body": "The Pfalz, the Palatinate, lies in south-west Germany, a strip about 85 km long between the Haardt mountains, a continuation of France's Vosges, and the Rhine plain. It borders Alsace to the south. With about 23,700 hectares, it's Germany's second largest wine region. The German Wine Route, Deutsche Weinstrasse, runs through it.",
-      "highlight": "Haardt mountains, German Wine Route"
-    },
-    {
-      "type": "concept",
-      "title": "Warm and dry",
-      "body": "The Haardt shelters the Pfalz from westerly rain, as the Vosges do for Alsace. It's one of Germany's sunniest and driest regions, with almonds, figs and even lemons growing. That warmth gives riper grapes and fuller wines than further north. Soils vary: sandstone, limestone, loess, basalt and clay.",
-      "highlight": "Rain shadow, figs and almonds"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What shelters the Pfalz from rain?",
+      "prompt": "In the Pfalz, in Germany, figs, almonds and even lemons grow. How?",
       "options": [
-        "The Haardt mountains",
-        "The Alps",
-        "The Taunus",
-        "The Black Forest"
+        "Mountains block the rain, making it sunny and dry",
+        "Greenhouses everywhere",
+        "A warm sea current",
+        "Volcanic heat"
       ],
       "answer": 0,
-      "explanation": "The Haardt, a continuation of the Vosges."
+      "explanation": "The Haardt mountains shelter the Pfalz, as the Vosges shelter Alsace."
     },
     {
       "type": "concept",
-      "title": "Mittelhaardt and Südpfalz",
-      "body": "The Pfalz has two areas. The Mittelhaardt, in the north, has the most famous villages: Forst, Deidesheim, Wachenheim and Bad Dürkheim, home of historic estates like Bürklin-Wolf, von Buhl and Bassermann-Jordan. The Südliche Weinstrasse, in the south, near Alsace, is a source of exciting Pinot Noir and whites.",
-      "highlight": "Mittelhaardt and the south"
+      "title": "Along the Haardt",
+      "body": "The Pfalz is a strip about 85 km long between the Haardt mountains and the Rhine plain, bordering Alsace. It's Germany's second largest wine region, crossed by the German Wine Route.",
+      "highlight": "Second largest, next to Alsace"
     },
     {
       "type": "trueFalse",
       "prompt": "The Pfalz is one of Germany's sunniest regions.",
       "answer": true,
-      "explanation": "Yes. Figs and almonds grow there."
+      "explanation": "Its rain shadow makes it warm and dry."
+    },
+    {
+      "type": "concept",
+      "title": "Two areas",
+      "body": "The Mittelhaardt, in the north, has the famous villages of Forst and Deidesheim and historic estates like Bürklin-Wolf. The south, near Alsace, is exciting for Pinot Noir and whites.",
+      "highlight": "Mittelhaardt and the south"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes the Pfalz?",
+      "options": [
+        "Sunny and dry",
+        "Next to Alsace",
+        "Germany's second largest wine region",
+        "Steep slate cliffs"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Steep slate is the Mosel."
     },
     {
       "type": "summary",

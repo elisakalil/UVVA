@@ -8,38 +8,50 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Compare Pinot Grigio and Pinot Gris styles",
+    "Compare Pinot Grigio and Pinot Gris",
     "Describe Gewürztraminer's aromas",
-    "Explain the challenges of aromatic grapes"
+    "Explain the challenge of aromatic grapes"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "An Italian Pinot Grigio and a Pinot Gris from Alsace: are they different grapes?",
+      "options": [
+        "Yes, completely different",
+        "No, it's the same grape in two styles",
+        "Pinot Grigio is a red grape",
+        "Pinot Gris is a blend"
+      ],
+      "answer": 1,
+      "explanation": "It is the same pink-skinned grape. The Italian name usually signals a light style; the French one, a richer style."
+    },
+    {
       "type": "concept",
-      "title": "Pinot Grigio and Pinot Gris",
-      "body": "Pinot Gris has pinkish-grey skin. In north-east Italy it is picked early for light, neutral, crisp Pinot Grigio, one of the world's best-selling whites. In Alsace it is picked riper for fuller, richer wines with pear, honey and spice, sometimes off-dry. Oregon makes a middle style. The name on the label usually signals the style.",
+      "title": "Same grape, two styles",
+      "body": "Pinot Gris has pinkish-grey skin. In north-east Italy it is picked early for light, neutral, crisp Pinot Grigio. In Alsace it is picked riper for fuller wines with pear, honey and spice.",
       "highlight": "Grigio: crisp. Gris: rich."
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What do you expect from a typical Italian Pinot Grigio?",
+      "options": [
+        "Light body",
+        "Neutral aromas",
+        "Crisp acidity",
+        "Rich honey and spice"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Picked early, Pinot Grigio is light, neutral and crisp. Honey and spice belong to Alsace Pinot Gris."
     },
     {
       "type": "concept",
       "title": "Gewürztraminer",
-      "body": "Gewürztraminer, from the Traminer family of north Italy, has pink skin and intense aromas of lychee, rose and ginger, from compounds called terpenes. It ripens to high sugar and often reaches 14% alcohol with low acidity, which can make it feel heavy. Alsace is its home, from dry to late-harvest sweet.",
-      "highlight": "Lychee and rose, low acidity, high alcohol"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which aroma is most typical of Gewürztraminer?",
-      "options": [
-        "Gooseberry",
-        "Lychee and rose",
-        "Green apple",
-        "Blackcurrant"
-      ],
-      "answer": 1,
-      "explanation": "Lychee and rose are Gewürztraminer's signature, from terpenes. Gooseberry points to Sauvignon Blanc."
-    },
-    {
-      "type": "tip",
-      "body": "Gewürztraminer is a classic with Munster cheese in Alsace, and its exotic perfume suits mildly spiced dishes, especially when a touch of sweetness balances the heat."
+      "body": "Gewürztraminer has pink skin and an intense perfume of lychee, rose and ginger. It ripens to high sugar, often 14% alcohol, but with low acidity, which can make it feel heavy. Alsace is its home.",
+      "highlight": "Lychee and rose, low acidity"
     },
     {
       "type": "fillBlank",
@@ -51,7 +63,7 @@
         "sugar"
       ],
       "answer": "acidity",
-      "explanation": "It ripens to high sugar and alcohol but loses acidity, so growers must pick carefully to keep balance."
+      "explanation": "It ripens to high sugar and alcohol but loses acidity, so growers must pick at the right moment."
     },
     {
       "type": "summary",

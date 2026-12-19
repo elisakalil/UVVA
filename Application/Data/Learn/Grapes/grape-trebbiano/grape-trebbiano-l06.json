@@ -46,13 +46,13 @@
         "Deep red"
       ],
       "answer": 0,
-      "explanation": "Distillers want neutral, acidic base wine."
+      "explanation": "Distillers want a neutral, acidic base."
     },
     {
       "type": "trueFalse",
-      "prompt": "XO Cognac must age at least 10 years since 2018.",
+      "prompt": "Ugni Blanc covers almost all of Cognac's vineyards.",
       "answer": true,
-      "explanation": "Yes, raised from 6 years."
+      "explanation": "It's the region's grape."
     },
     {
       "type": "selectMultiple",

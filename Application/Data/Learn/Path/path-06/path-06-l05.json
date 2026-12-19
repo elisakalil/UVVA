@@ -8,58 +8,68 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Analyse a dish before choosing a wine",
+    "Read a dish before choosing a wine",
     "Use matching and contrasting",
     "Pair with confidence for a full meal"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Start with the dish",
-      "body": "Look at the dominant elements, not the main ingredient. Chicken in cream sauce is about fat and richness; chicken with lemon and herbs is about acidity. The sauce, the cooking method and the seasoning often matter more than the meat or fish itself.",
-      "highlight": "Pair the sauce, not the protein"
-    },
-    {
-      "type": "concept",
-      "title": "Match or contrast",
-      "body": "You can match, like a rich oaked Chardonnay with lobster in butter, or contrast, like a crisp Champagne cutting through fried food. High acidity and bubbles act like a squeeze of lemon, cleaning the palate of fat and salt. Tannin works similarly with fatty red meat, which softens it.",
-      "highlight": "Acid and bubbles cut fat; tannin loves fat"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does a tannic red work well with a fatty steak?",
+      "prompt": "Two chicken dishes: one in a creamy sauce, one with lemon and herbs. Do they need the same wine?",
       "options": [
-        "Fat makes tannin feel softer",
-        "Steak adds sugar",
-        "Tannin adds salt",
-        "Fat raises alcohol"
+        "Yes, chicken is chicken",
+        "No, the sauce decides",
+        "Only if both are white meat",
+        "Only red wine goes with chicken"
       ],
-      "answer": 0,
-      "explanation": "Fat coats the mouth and tannin binds with protein and fat, so each softens the other."
+      "answer": 1,
+      "explanation": "The sauce sets the dominant flavours: cream asks for a rich white, lemon and herbs for a crisp one."
     },
     {
-      "type": "tip",
-      "body": "When in doubt, ask where the dish comes from. Regional pairings grew up together over centuries, like Muscadet with oysters or Chianti with tomato-based pasta."
+      "type": "concept",
+      "title": "Pair the sauce",
+      "body": "Look at what dominates the plate, not the main ingredient. The sauce, the cooking and the seasoning matter more than the meat or fish. Then match the weight, and check for sugar, umami and chilli.",
+      "highlight": "Pair the sauce, not the protein"
     },
     {
       "type": "ordering",
       "prompt": "Put the steps of choosing a wine for a dish in order.",
       "items": [
-        "Identify the dominant elements",
-        "Check sweetness and umami",
+        "Look at the sauce and seasoning",
+        "Check for sugar, umami and chilli",
         "Match the weight",
-        "Decide to match or contrast",
         "Choose the wine"
       ],
-      "explanation": "Start with what's on the plate, rule out clashes, then fine-tune the style."
+      "explanation": "Start with what is on the plate, rule out the clashes, then fit the weight."
+    },
+    {
+      "type": "concept",
+      "title": "Match or contrast",
+      "body": "You can match, like a rich oaked Chardonnay with lobster in butter, or contrast, like crisp sparkling wine with fried food. Acidity and bubbles cut fat like lemon. Tannin and fatty red meat soften each other.",
+      "highlight": "Acid and bubbles cut fat; tannin loves fat"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "You are serving fried snacks to friends. Which wines cut through the oil?",
+      "options": [
+        "A crisp sparkling wine",
+        "A high-acid white",
+        "A sweet, heavy dessert wine",
+        "A soft, low-acid white"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Bubbles and acidity clean the palate of fat and salt, like a squeeze of lemon."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Pair the dominant elements, especially the sauce",
-        "Match richness or contrast with acidity and bubbles",
-        "Regional pairings are a safe starting point"
+        "Match richness, or contrast it with acidity and bubbles",
+        "Tannin and fat soften each other"
       ]
     }
   ]

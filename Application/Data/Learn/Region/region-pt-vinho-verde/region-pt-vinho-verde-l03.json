@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "On the Minho",
-      "body": "Monção e Melgaço is the northernmost sub-region, along the south bank of the Minho river, facing Spain's Rías Baixas. Hills to the west shelter it from Atlantic winds and rain, so it's warmer and drier in summer than the rest of Vinho Verde. Granite and alluvial soils dominate.",
-      "highlight": "Sheltered from the Atlantic"
-    },
-    {
-      "type": "concept",
-      "title": "Alvarinho",
-      "body": "Monção e Melgaço is Alvarinho's heartland. Until 2021, it was the only sub-region allowed to label a wine Alvarinho on the front. The wines are fuller, riper and more aromatic than typical Vinho Verde, around 12.5 to 13.5%, with peach, citrus, tropical fruit and minerality, rarely spritzy. They can age five to ten years.",
-      "highlight": "Fuller, riper, age-worthy"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Monção e Melgaço warmer than the rest of Vinho Verde?",
+      "prompt": "In Monção e Melgaço, summers are warmer and drier than in the rest of Vinho Verde. Why?",
       "options": [
-        "Hills shelter it from Atlantic winds",
+        "Hills to the west shelter it from the Atlantic",
         "It's at high altitude",
         "It's near the Mediterranean",
         "It's in the Douro"
       ],
       "answer": 0,
-      "explanation": "Shelter makes it warmer and drier."
+      "explanation": "Shelter from wind and rain makes it warmer and drier."
     },
     {
       "type": "concept",
-      "title": "Styles",
-      "body": "Producers make Alvarinho in several styles: fresh and unoaked, lees-aged for texture, oak-fermented, and even sparkling, Espumante. Soalheiro, founded in 1974, was a pioneer of quality Alvarinho here. Alvarinho Superior and single-vineyard wines show its potential.",
-      "highlight": "Fresh, lees-aged, oaked, sparkling"
+      "title": "On the Minho",
+      "body": "Monção e Melgaço is the northernmost sub-region, on the Minho river, facing Spain's Rías Baixas. It's Alvarinho's heartland in Portugal.",
+      "highlight": "Alvarinho's heartland"
     },
     {
       "type": "trueFalse",
-      "prompt": "Monção e Melgaço Alvarinho is usually light and spritzy.",
+      "prompt": "Monção e Melgaço Alvarinho is usually light and fizzy.",
       "answer": false,
-      "explanation": "Not true. It's fuller, riper and rarely spritzy."
+      "explanation": "It's fuller and riper, around 12.5 to 13.5%, and rarely fizzy."
+    },
+    {
+      "type": "concept",
+      "title": "Fuller wines",
+      "body": "Here Alvarinho is riper and more aromatic, with peach, citrus and a mineral edge. Some is aged on its lees or in oak. Soalheiro was a pioneer. The best can age five to ten years.",
+      "highlight": "Fuller, riper, age-worthy"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which describe Monção e Melgaço Alvarinho?",
+      "options": [
+        "Fuller",
+        "Aromatic",
+        "Can age",
+        "Very sweet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It's dry."
     },
     {
       "type": "summary",

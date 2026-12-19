@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "multipleChoice",
-      "prompt": "Where is Montepulciano the grape mainly grown?",
+      "prompt": "Where is the Montepulciano grape mainly grown?",
       "options": [
         "Abruzzo and the Marche",
         "Piedmont",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Montepulciano has soft, ripe tannins.",
       "answer": true,
-      "explanation": "Yes. That gives it a round, generous feel."
+      "explanation": "That gives it a round, generous feel."
     },
     {
       "type": "selectMultiple",
@@ -60,34 +60,34 @@
       "options": [
         "Deep colour",
         "Ripens late",
-        "Very high acidity",
-        "Good value"
+        "Good value",
+        "Very high acidity"
       ],
       "answers": [
         0,
         1,
-        3
+        2
       ],
       "explanation": "Its acidity is moderate."
     },
     {
       "type": "fillBlank",
-      "prompt": "Montepulciano d'Abruzzo Colline Teramane became DOCG in ____.",
+      "prompt": "Abruzzo's DOCG for Montepulciano is Colline ____.",
       "options": [
-        "2003",
-        "1963",
-        "1993",
-        "2020"
+        "Teramane",
+        "Senesi",
+        "Pavese",
+        "Euganei"
       ],
-      "answer": "2003",
-      "explanation": "2003, with stricter rules."
+      "answer": "Teramane",
+      "explanation": "In northern Abruzzo, with stricter rules."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Montepulciano is deep, ripe and soft",
-        "It's unrelated to the Tuscan town",
+        "It has nothing to do with the Tuscan town",
         "Abruzzo and Conero make its best wines",
         "It's an excellent everyday food wine"
       ]

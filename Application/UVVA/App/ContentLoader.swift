@@ -13,8 +13,8 @@ final class ContentLoader {
     /// which the tabs wait for; after, the day's changes, which they do not wait for (ARCHITECTURE §4.1).
     /// Returns whether it already synced the public catalog (the first time, when the phone has none).
     private nonisolated let catalogTask: Task<Bool, Error>
-    /// The day's changes of the public catalog, once the phone has one. The tabs wait for them under the Splash, up
-    /// to a limit, so they are not fetched and written while the Home is in use.
+    /// The day's changes of the public catalog, once the phone has one. They start under the Splash, which does not
+    /// wait for them: they are written off the main thread, behind the Home.
     private nonisolated let dailySyncTask: Task<Void, Never>
     /// Lets the catalog import go. It waits for this, so it doesn't compete with opening the stores, the glass
     /// textures and the first reads while the Splash is on screen (ONB-R01).

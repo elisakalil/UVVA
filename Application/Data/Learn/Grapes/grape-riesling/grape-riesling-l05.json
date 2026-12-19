@@ -14,38 +14,46 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "An aged Riesling smells a little of petrol. What causes it?",
+      "options": [
+        "TDN, a compound formed in the grape skins",
+        "Cork taint",
+        "New oak",
+        "A winemaking fault"
+      ],
+      "answer": 0,
+      "explanation": "It's a natural part of Riesling's ageing."
+    },
+    {
       "type": "concept",
       "title": "TDN",
-      "body": "Aged Riesling often smells of petrol, kerosene or rubber. The compound is TDN, 1,1,6-trimethyl-1,2-dihydronaphthalene. It forms from carotenoids in the grape skins, more so with strong sunlight, heat, drought and low yields. Australian Riesling, under intense sun, often shows it early. Some love it; others find it a flaw in excess.",
-      "highlight": "TDN: the petrol molecule"
+      "body": "That petrol or kerosene note comes from TDN, a compound formed from pigments in the skins. Strong sun, heat and drought increase it. Some people love it; others find too much a flaw. If you prefer less, choose cooler regions like the Mosel.",
+      "highlight": "TDN: the petrol note"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Riesling from sunny Australia often shows petrol notes earlier than Riesling from the Mosel.",
+      "answer": true,
+      "explanation": "More sun on the grapes means more TDN."
     },
     {
       "type": "concept",
       "title": "How it ages",
-      "body": "Young Riesling shows fresh lime, apple and flowers. With 5 to 10 years, it gains honey, toast, beeswax and dried apricot, and colour deepens to gold. High acidity preserves it: good dry Riesling ages 15 to 20 years; sweet Auslese and TBA can age 50 years or more.",
+      "body": "Young Riesling shows fresh lime, apple and flowers. After five to ten years, it gains honey, toast, beeswax and dried apricot, and turns gold. Acidity preserves it: good dry Riesling ages 15 to 20 years; sweet Auslese and TBA, much longer.",
       "highlight": "Honey, toast, gold"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What favours the formation of TDN in Riesling?",
+      "type": "fillBlank",
+      "prompt": "Good sweet Riesling can age ____ years or more.",
       "options": [
-        "Strong sunlight on the grapes",
-        "Shade and cold",
-        "Oak barrels",
-        "Early picking"
+        "50",
+        "2",
+        "5",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Sun exposure increases carotenoids, which become TDN."
-    },
-    {
-      "type": "tip",
-      "body": "If you dislike strong petrol notes, look for Riesling from cooler sites, like the Mosel. Hotter, sunnier regions tend to show more TDN."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Good sweet Riesling can age for 50 years or more.",
-      "answer": true,
-      "explanation": "Yes. Sugar and high acidity preserve it."
+      "answer": "50",
+      "explanation": "Sugar and high acidity preserve it."
     },
     {
       "type": "summary",

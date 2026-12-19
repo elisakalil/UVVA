@@ -14,40 +14,46 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pungent and fresh",
-      "body": "Sauvignon Blanc gives crisp, aromatic whites with gooseberry, lime, grapefruit, passion fruit, cut grass, green pepper, elderflower and sometimes a flinty or smoky note. Acidity is high, body light to medium. Most is unoaked and drunk young. It's one of the most recognisable white grapes.",
-      "highlight": "Gooseberry, grass, passion fruit"
-    },
-    {
-      "type": "concept",
-      "title": "Origins",
-      "body": "Sauvignon Blanc probably comes from the Loire or Bordeaux; its name may come from sauvage, wild, for its vigorous growth. DNA shows a close link to Savagnin, of the Traminer family. Crossed with Cabernet Franc, it gave Cabernet Sauvignon in 17th century Bordeaux. It buds late and ripens early.",
-      "highlight": "Parent of Cabernet Sauvignon"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which famous red grape is Sauvignon Blanc a parent of?",
+      "prompt": "A crisp white smells of passion fruit, gooseberry and freshly cut grass. Which grape?",
       "options": [
-        "Cabernet Sauvignon",
-        "Merlot",
-        "Pinot Noir",
-        "Syrah"
+        "Sauvignon Blanc",
+        "Chardonnay",
+        "Viognier",
+        "Marsanne"
       ],
       "answer": 0,
-      "explanation": "Sauvignon Blanc crossed with Cabernet Franc gave Cabernet Sauvignon."
+      "explanation": "Green, zesty and tropical at once: Sauvignon Blanc."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for pale lemon-green colour, an intense nose of gooseberry, grass and citrus, sometimes tropical fruit, and a crisp, mouth-watering palate. Compared with Riesling, it's more green and herbal, less floral; compared with Chardonnay, much more aromatic and usually unoaked.",
-      "highlight": "Green, herbal, zesty"
+      "title": "Pungent and fresh",
+      "body": "Sauvignon Blanc gives crisp whites with gooseberry, lime, grapefruit, passion fruit, cut grass, green pepper and elderflower, sometimes a flinty note. Acidity is high, body light to medium. Next to Riesling it's greener and more herbal; next to Chardonnay, far more aromatic.",
+      "highlight": "Gooseberry, grass, passion fruit"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Sauvignon Blanc is aged in new oak.",
       "answer": false,
-      "explanation": "Not true. Most is unoaked, to keep its fresh aromas."
+      "explanation": "Most is unoaked, to keep its fresh aromas."
+    },
+    {
+      "type": "concept",
+      "title": "Wild and influential",
+      "body": "Sauvignon Blanc probably comes from the Loire or Bordeaux; the name may come from sauvage, wild, for its vigorous growth. Crossed with Cabernet Franc in Bordeaux, it gave one of the world's most famous red grapes.",
+      "highlight": "Parent of a famous red"
+    },
+    {
+      "type": "fillBlank",
+      "prompt": "Crossed with Cabernet Franc, Sauvignon Blanc gave Cabernet ____.",
+      "options": [
+        "Sauvignon",
+        "Franc",
+        "Gernischt",
+        "Dorsa"
+      ],
+      "answer": "Sauvignon",
+      "explanation": "Cabernet Sauvignon is Sauvignon Blanc's child."
     },
     {
       "type": "summary",

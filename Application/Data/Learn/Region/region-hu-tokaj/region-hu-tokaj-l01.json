@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "North-east Hungary",
-      "body": "Tokaj lies in north-east Hungary, near the Slovak and Ukrainian borders, in the foothills of the Zemplén mountains. The region covers about 27 villages and roughly 5,500 hectares of vines. A small part extends into Slovakia, which also uses the name Tokaj. The town of Tokaj sits where the Bodrog river meets the Tisza.",
-      "highlight": "27 villages, two rivers"
-    },
-    {
-      "type": "concept",
-      "title": "Mist and sun",
-      "body": "Tokaj has a continental climate: cold winters and warm summers, with long, dry, sunny autumns. The Bodrog and Tisza create autumn mists in the mornings, which burn off into warm afternoons. That combination is perfect for noble rot, Botrytis cinerea, which shrivels grapes and concentrates sugar and acidity.",
-      "highlight": "Morning mist, afternoon sun"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What creates Tokaj's ideal conditions for noble rot?",
+      "prompt": "In Tokaj, every autumn morning starts with river mist and ends with warm sun. Why do winemakers love that?",
       "options": [
-        "River mists in the morning and sunny afternoons",
-        "Constant rain",
-        "Sea breezes",
-        "Snow"
+        "It's the perfect recipe for noble rot",
+        "It stops the grapes ripening",
+        "It makes red wine darker",
+        "It keeps tourists away"
       ],
       "answer": 0,
-      "explanation": "The Bodrog and Tisza bring mist; the autumn sun dries the grapes."
+      "explanation": "Noble rot shrivels the grapes and concentrates sugar and acidity."
     },
     {
       "type": "concept",
-      "title": "Volcanic soils",
-      "body": "Tokaj's hills are extinct volcanoes. Soils include rhyolite, andesite, tuff and clay, often covered with loess. Volcanic soils drain well and give mineral, smoky wines. Different hills have different soils, which is why Tokaj's vineyards were classified so early. Its cellars, cut into volcanic rock, are lined with a black mould.",
-      "highlight": "Rhyolite, andesite, loess"
+      "title": "North-east Hungary",
+      "body": "Tokaj lies in north-east Hungary, near Slovakia and Ukraine. The town of Tokaj sits where the Bodrog river meets the Tisza. The region covers about 27 villages.",
+      "highlight": "Two rivers, 27 villages"
     },
     {
       "type": "trueFalse",
       "prompt": "Tokaj's hills are extinct volcanoes.",
       "answer": true,
-      "explanation": "Yes, giving volcanic soils."
+      "explanation": "Their soils give mineral, smoky wines."
+    },
+    {
+      "type": "concept",
+      "title": "Volcanic soils and cellars",
+      "body": "Soils are volcanic rock and clay, often under loess, a wind-blown silt. Each hill differs, so sites were ranked early. Cellars dug into the rock are lined with a black mould.",
+      "highlight": "Volcanic rock, black-mould cellars"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes Tokaj?",
+      "options": [
+        "Volcanic hills",
+        "Autumn river mists",
+        "Long, sunny autumns",
+        "Hot, dry summers by the sea"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tokaj is inland and continental."
     },
     {
       "type": "summary",

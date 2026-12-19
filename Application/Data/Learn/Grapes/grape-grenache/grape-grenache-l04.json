@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Two Garnachas: one from 1,000 m in the granite hills west of Madrid, one from a hot plain. Which is likely paler and fresher?",
+      "options": [
+        "The mountain one",
+        "The plain one",
+        "Both the same",
+        "Impossible to say"
+      ],
+      "answer": 0,
+      "explanation": "Altitude and granite give freshness and perfume: that's the Sierra de Gredos."
+    },
+    {
       "type": "concept",
       "title": "Aragón",
-      "body": "In Aragón, Garnacha's likely birthplace, Campo de Borja, Calatayud and Cariñena have many old bush vines on poor, stony soils. Campo de Borja calls itself the empire of Garnacha. These areas once made bulk wine but now offer concentrated, good-value Garnacha.",
+      "body": "In Aragón, Garnacha's likely birthplace, Campo de Borja, Calatayud and Cariñena have old bush vines on poor, stony soils. Campo de Borja calls itself the empire of Garnacha. Once cheap bulk-wine areas, they now give concentrated, good-value reds.",
       "highlight": "Campo de Borja, Calatayud"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Priorat Garnacha is known for being light and delicate.",
+      "answer": false,
+      "explanation": "On llicorella, the local dark slate, old vines give powerful, mineral wines."
     },
     {
       "type": "concept",
       "title": "Priorat and Gredos",
-      "body": "In Priorat, old Garnacha and Cariñena on llicorella slate make powerful, mineral wines. In the Sierra de Gredos, west of Madrid, old Garnacha vines on granite at 600 to 1,200 m were rediscovered in the 2000s. Gredos Garnacha is pale, fragrant and fresh, often compared with Burgundy.",
-      "highlight": "Priorat power; Gredos elegance"
+      "body": "In Priorat, old Garnacha and Cariñena on llicorella, a dark slate, make powerful, mineral wines. In the Sierra de Gredos, old vines on granite at 600 to 1,200 m were rediscovered in the 2000s. Their pale, fragrant wines recall Burgundy.",
+      "highlight": "Priorat power, Gredos elegance"
     },
     {
       "type": "matchPairs",
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Spain shows every side of Garnacha."
-    },
-    {
-      "type": "tip",
-      "body": "Gredos Garnacha shows a lighter, more elegant face of the grape. Try one next to a Châteauneuf to see how much altitude and granite change it."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Gredos Garnacha often fresher than other Garnachas?",
-      "options": [
-        "High altitude and granite soils",
-        "It's picked unripe",
-        "It's blended with white",
-        "It's from the coast"
-      ],
-      "answer": 0,
-      "explanation": "Altitude up to 1,200 m and granite give freshness and perfume."
     },
     {
       "type": "summary",

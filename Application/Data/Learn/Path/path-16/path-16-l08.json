@@ -23,15 +23,15 @@
         "Moving vineyards uphill"
       ],
       "answer": 1,
-      "explanation": "American rootstocks resist the root-eating aphid."
+      "explanation": "American rootstocks resist the root-eating insect."
     },
     {
       "type": "matchPairs",
       "prompt": "Match each site factor to its effect.",
       "pairs": [
         {
-          "left": "South-facing slope",
-          "right": "More sun in the north"
+          "left": "Sun-facing slope",
+          "right": "More light"
         },
         {
           "left": "Valley floor",
@@ -39,10 +39,10 @@
         },
         {
           "left": "Nearby river",
-          "right": "Moderates temperature"
+          "right": "Milder temperatures"
         },
         {
-          "left": "High diurnal range",
+          "left": "Big day-night swing",
           "right": "Keeps acidity"
         }
       ],
@@ -50,46 +50,46 @@
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are common responses to downy mildew?",
+      "prompt": "Which help against downy mildew?",
       "options": [
         "Copper sprays",
         "Open canopies for airflow",
         "Adding nitrogen",
-        "Weather-based spray timing"
+        "Spraying when the weather brings risk"
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "Extra nitrogen would increase vigour and dampness, making disease worse."
+      "explanation": "Extra nitrogen would mean more leaves and more damp, making disease worse."
     },
     {
       "type": "trueFalse",
-      "prompt": "Organic wines in the EU have lower maximum sulphite levels than conventional ones.",
+      "prompt": "Organic wines in the EU have lower sulphite limits than conventional ones.",
       "answer": true,
-      "explanation": "Yes. For dry reds, the limit is 100 mg/l instead of 150 mg/l."
+      "explanation": "For dry reds, the limit is 100 mg/l instead of 150 mg/l."
     },
     {
       "type": "fillBlank",
-      "prompt": "Pruning that leaves short spurs of two or three buds is called ____ pruning.",
+      "prompt": "In the southern hemisphere, the sunniest slopes face ____.",
       "options": [
-        "spur",
-        "cane",
-        "bush",
-        "cordon"
+        "north",
+        "south",
+        "east",
+        "west"
       ],
-      "answer": "spur",
-      "explanation": "Spur pruning leaves short spurs on a permanent arm. Cane pruning keeps long canes."
+      "answer": "north",
+      "explanation": "South of the equator, the sun is to the north."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Grafting saves vines from phylloxera; old vines give concentration",
-        "Continentality, diurnal range and site shape ripening",
-        "Fungal diseases need sulphur, copper and good canopies",
-        "Organic, biodynamic and sustainable farming each set different rules"
+        "Climate type, day-night swing and site shape ripening",
+        "Fungal diseases need copper, sulphur and airy canopies",
+        "Organic, biodynamic and sustainable farming set different rules"
       ]
     }
   ]

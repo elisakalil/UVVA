@@ -8,64 +8,64 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Compare Rhine wines with the Mosel",
     "Describe the Rheingau",
-    "Describe the Pfalz and Rheinhessen",
-    "Compare their styles with the Mosel"
+    "Describe the Pfalz and Rheinhessen"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Compared with a delicate Mosel Riesling, a Riesling from the warmer Rhine regions is usually…",
+      "options": [
+        "Lighter and sweeter",
+        "Fuller and more often dry",
+        "Red",
+        "Sparkling"
+      ],
+      "answer": 1,
+      "explanation": "Warmer sites give riper grapes, so Rhine Rieslings are fuller and more often dry."
+    },
+    {
       "type": "concept",
       "title": "The Rheingau",
-      "body": "Where the Rhine turns west for about 30 km, the Rheingau faces south across the river, sheltered by the Taunus hills. Riesling covers about 80% of plantings, with Spätburgunder, Germany's Pinot Noir, at Assmannshausen. The wines are fuller and drier than the Mosel's. Schloss Johannisberg claims the discovery of Spätlese in 1775, when the harvest messenger arrived late.",
-      "highlight": "South-facing, Riesling, fuller"
+      "body": "Where the Rhine turns west, the Rheingau faces south across the river, sheltered by hills. Riesling covers most of it, making fuller, drier wines than the Mosel. Legend says Spätlese was born here, when a harvest messenger arrived late.",
+      "highlight": "South-facing, fuller Riesling"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Legend says Spätlese, late harvest, was discovered in the Rheingau.",
+      "answer": true,
+      "explanation": "In 1775, the messenger with permission to harvest arrived late, and the riper grapes made a better wine."
     },
     {
       "type": "concept",
       "title": "Pfalz and Rheinhessen",
-      "body": "The Pfalz, south of Rheinhessen, is Germany's warmest and sunniest region, sheltered by the Haardt mountains, an extension of the Vosges. It makes rich dry Rieslings, Pinot Noir and many other grapes. Rheinhessen is Germany's largest region, once known for cheap Liebfraumilch, now a source of exciting dry wines from young producers.",
-      "highlight": "Pfalz: warm and dry. Rheinhessen: large and reborn."
+      "body": "The Pfalz is Germany's warmest and sunniest region, sheltered by mountains that continue from Alsace. It makes rich dry Riesling and Pinot Noir. Rheinhessen, the largest region, now makes exciting dry wines.",
+      "highlight": "Pfalz: warm. Rheinhessen: reborn."
     },
     {
       "type": "selectMultiple",
       "prompt": "Which statements about the Pfalz are true?",
       "options": [
         "It is one of Germany's warmest regions",
-        "It is sheltered by the Haardt mountains",
+        "It is sheltered by mountains",
         "It makes mainly sweet Riesling",
-        "It continues the Alsace landscape north"
+        "It sits just north of Alsace"
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "The Pfalz makes mainly dry wines; its mountains are an extension of the Vosges."
-    },
-    {
-      "type": "concept",
-      "title": "Compared with the Mosel",
-      "body": "Rhine wines are generally riper and fuller than Mosel wines, with more alcohol and more often dry. The Mosel's slate gives a lighter, more delicate style; the Rheingau and Pfalz, with warmer sites and varied soils, give broader wines. Pinot Noir is increasingly important in the Pfalz and Baden.",
-      "highlight": "Rhine: fuller and drier"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which region claims the discovery of Spätlese?",
-      "options": [
-        "Pfalz",
-        "Rheingau",
-        "Mosel",
-        "Rheinhessen"
-      ],
-      "answer": 1,
-      "explanation": "Schloss Johannisberg in the Rheingau tells the story of the late messenger in 1775."
+      "explanation": "The Pfalz makes mainly dry wines."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "The Rheingau makes fuller Riesling on south-facing slopes",
-        "The Pfalz is warm and dry; Rheinhessen is large and revived",
-        "Rhine wines are generally riper and drier than the Mosel's"
+        "Rhine wines are riper, fuller and more often dry than the Mosel's",
+        "The Rheingau faces south and is mostly Riesling",
+        "The Pfalz is warm and dry; Rheinhessen is large and reborn"
       ]
     }
   ]

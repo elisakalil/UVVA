@@ -9,21 +9,39 @@
   "isReview": false,
   "objectives": [
     "Name Sauvignon Blanc's main regions",
-    "Explain the climates it needs",
-    "Compare styles by climate"
+    "Explain how climate shapes it",
+    "Explain pyrazines and thiols"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A wide map",
-      "body": "Sauvignon Blanc's French homes are the Loire, especially Sancerre and Pouilly-Fumé, and Bordeaux, blended with Sémillon. New Zealand's Marlborough made it world-famous. Chile's coastal valleys, like Casablanca and Leyda, South Africa's Elgin and Durbanville, California, Austria's Styria and north-east Italy also grow it.",
-      "highlight": "Loire, Bordeaux, Marlborough, Chile"
+      "type": "multipleChoice",
+      "prompt": "Two Sauvignons: one from a cool site, one from a warmer one. Which is likely greener and grassier?",
+      "options": [
+        "The cool-site wine",
+        "The warm-site wine",
+        "Both the same",
+        "Neither has green notes"
+      ],
+      "answer": 0,
+      "explanation": "Cool sites keep green notes; warmth brings tropical fruit."
     },
     {
       "type": "concept",
-      "title": "Climate",
-      "body": "Sauvignon Blanc needs a cool or moderate climate to keep its acidity and aromas. Cool sites give green, grassy, citrus styles; warmer ones give tropical, passion fruit and melon. Too much heat makes it flat and loses its aromas. Coastal influence and altitude help in warmer countries.",
-      "highlight": "Cool for green; warmer for tropical"
+      "title": "A wide map",
+      "body": "Sauvignon's French homes are the Loire, with Sancerre and Pouilly-Fumé, and Bordeaux. New Zealand's Marlborough made it world-famous. Chile's coast, South Africa, Austria's Styria and north-east Italy grow it too, and so does Brazil's high Serra Catarinense.",
+      "highlight": "Loire, Bordeaux, Marlborough"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Sauvignon's grassy notes are strongest in cool sites and shaded fruit.",
+      "answer": true,
+      "explanation": "That's where green-smelling compounds stay high."
+    },
+    {
+      "type": "concept",
+      "title": "Green and tropical",
+      "body": "Green notes come from pyrazines, compounds that smell of grass and green pepper, highest in cool, shaded fruit. Tropical notes come from thiols, which smell of passion fruit and grapefruit and are released during fermentation. Too much heat flattens both.",
+      "highlight": "Pyrazines green, thiols tropical"
     },
     {
       "type": "matchPairs",
@@ -47,24 +65,6 @@
         }
       ],
       "explanation": "Climate and tradition shape each style."
-    },
-    {
-      "type": "concept",
-      "title": "Pyrazines and thiols",
-      "body": "Sauvignon's green notes come from methoxypyrazines, highest in cool sites and shaded fruit. Its tropical notes come from thiols, like 3MH, smelling of passion fruit and grapefruit, released from precursors during fermentation. Winemakers can boost thiols with machine harvesting, skin contact and specific yeasts.",
-      "highlight": "Pyrazines green; thiols tropical"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which compounds give Sauvignon's passion fruit aroma?",
-      "options": [
-        "Thiols",
-        "Pyrazines",
-        "Terpenes",
-        "Tannins"
-      ],
-      "answer": 0,
-      "explanation": "Thiols like 3MH, released during fermentation."
     },
     {
       "type": "summary",

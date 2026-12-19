@@ -8,21 +8,27 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Open sparkling wine safely",
     "Choose a glass that helps a wine show well",
-    "Open still and sparkling wines safely",
     "Decide when to decant"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The right glass",
-      "body": "A good glass has a bowl that narrows at the top, to gather aromas, and a stem so your hand doesn't warm the wine. Fill to about a third so you can swirl. Larger bowls suit aromatic reds; narrower ones keep whites cool. A tall flute keeps bubbles but hides aroma, so many prefer a white wine glass for Champagne.",
-      "highlight": "Bowl that narrows, a stem, a third full"
+      "type": "multipleChoice",
+      "prompt": "At a party, you are handed a sparkling wine to open. What is the safest way?",
+      "options": [
+        "Pull the cork out fast for the pop",
+        "Hold the cork and twist the bottle slowly",
+        "Shake it first for more bubbles",
+        "Take the cage off and wait"
+      ],
+      "answer": 1,
+      "explanation": "The bottle holds about 6 atmospheres, and a loose cork can fly at over 40 km/h. Hold it and let the gas out with a sigh."
     },
     {
       "type": "concept",
-      "title": "Why a sparkling cork flies",
-      "body": "A bottle of Champagne holds about 6 atmospheres of pressure. If the cork is released fast, it can leave at over 40 km/h. Keep a thumb on the cork, point it away from people, and twist the bottle, not the cork, letting the gas out with a sigh rather than a pop.",
+      "title": "Opening bubbles",
+      "body": "A sparkling bottle holds about three times the pressure of a car tyre. Keep your thumb on the cork from the moment you loosen the cage, point it away from people, and twist the bottle, not the cork.",
       "highlight": "Twist the bottle, not the cork"
     },
     {
@@ -30,31 +36,31 @@
       "prompt": "Put the steps for opening a sparkling wine in order.",
       "items": [
         "Remove the foil",
-        "Loosen the wire cage, thumb on the cork",
+        "Loosen the cage, thumb on the cork",
         "Tilt the bottle away from people",
         "Twist the bottle slowly",
         "Let the cork ease out with a sigh"
       ],
-      "explanation": "Keeping the thumb on the cork from the moment the cage loosens is the key safety step."
+      "explanation": "The thumb stays on the cork from the moment the cage loosens: that is the key safety step."
     },
     {
       "type": "concept",
-      "title": "Decanting",
-      "body": "Pouring a wine into a decanter does two jobs. It separates an old red or vintage Port from its sediment, the solids that form with age. And it gives a young, tight wine air, which can open up its aromas. Pour slowly in front of a light and stop when you see sediment reach the neck.",
+      "title": "Glass and decanter",
+      "body": "The ideal wine glass is narrower at the rim, so the aromas stay inside. Hold it by the stem, so your hand doesn't warm the wine, and fill it a third. A decanter leaves an old wine's sediment in the bottle, or gives a young red air.",
       "highlight": "Decant for sediment or for air"
     },
     {
       "type": "trueFalse",
       "prompt": "Decanting is only useful for very old wines.",
       "answer": false,
-      "explanation": "Not true. Old wines are decanted for sediment, but young, tannic reds are often decanted for air, which helps their aromas open."
+      "explanation": "Old wines are decanted for sediment, but young, tannic reds are decanted for air, which opens their aromas."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "A bowl that narrows, a stem and a third full help any wine",
         "Open sparkling wine by holding the cork and twisting the bottle",
+        "Use a glass narrower at the rim, hold it by the stem and fill it a third",
         "Decant old wines for sediment and young ones for air"
       ]
     }

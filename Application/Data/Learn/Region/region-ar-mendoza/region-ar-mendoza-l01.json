@@ -10,52 +10,62 @@
   "objectives": [
     "Describe Mendoza's geography",
     "Explain its desert climate",
-    "Explain irrigation"
+    "Explain why it needs irrigation"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Mendoza gets about as much rain in a year as São Paulo gets in one summer month. How do vines survive?",
+      "options": [
+        "They don't need water",
+        "Irrigation from Andean snowmelt",
+        "Morning fog",
+        "Underground seawater"
+      ],
+      "answer": 1,
+      "explanation": "Mendoza is a desert. Rivers fed by melting Andean snow water the vines."
+    },
+    {
       "type": "concept",
-      "title": "At the foot of Aconcagua",
-      "body": "Mendoza lies in western Argentina, at the foot of the Andes, near Aconcagua, the highest mountain outside Asia, at 6,961 m. It makes about 70% of Argentina's wine, with around 150,000 hectares of vines. Vineyards range from about 600 to 1,600 m in altitude.",
+      "title": "A high desert",
+      "body": "Mendoza lies at the foot of the Andes, near Aconcagua, the highest peak in the Americas. It makes about 70% of Argentina's wine, at 600 to 1,600 m. Rain is scarce, days are sunny and nights are cool.",
       "highlight": "About 70% of Argentina's wine"
     },
     {
-      "type": "concept",
-      "title": "High desert",
-      "body": "Mendoza is a high desert, with about 200 to 250 mm of rain a year, in the Andes' rain shadow. Summers are hot and sunny, nights cool, with a large day and night swing. Low humidity means little disease. Hail is the biggest threat; many vineyards use hail nets. The Zonda, a hot, dry wind, can damage vines in spring.",
-      "highlight": "Dry, sunny, hail and Zonda"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What is the biggest weather threat in Mendoza?",
-      "options": [
-        "Hail",
-        "Constant rain",
-        "Fog",
-        "Snow in summer"
-      ],
-      "answer": 0,
-      "explanation": "Summer hailstorms can destroy crops; nets protect vines."
-    },
-    {
-      "type": "concept",
-      "title": "Irrigation",
-      "body": "Without irrigation, Mendoza couldn't grow vines. Snowmelt from the Andes feeds rivers like the Mendoza and Tunuyán. The Huarpe people built channels before the Spanish arrived; the Spanish expanded them. Today, flood, furrow and drip irrigation all draw on this water. Water rights are precious, and drought years are a growing concern.",
-      "highlight": "Andean snowmelt, ancient channels"
-    },
-    {
       "type": "trueFalse",
-      "prompt": "Mendoza's vineyards depend on irrigation from Andean snowmelt.",
+      "prompt": "Without irrigation, Mendoza couldn't grow vines.",
       "answer": true,
-      "explanation": "Yes. It's a desert without it."
+      "explanation": "Channels first built by the Huarpe people, before the Spanish, still carry snowmelt to the vineyards."
+    },
+    {
+      "type": "concept",
+      "title": "Hail and Zonda",
+      "body": "Dry air means little disease. The great threat is hail: summer storms can wipe out a crop in minutes, so many vineyards use nets. The Zonda, a hot, dry wind from the mountains, can also damage vines in spring.",
+      "highlight": "Hail is the biggest threat"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What do Mendoza's vineyards face?",
+      "options": [
+        "Summer hail",
+        "The Zonda, a hot wind",
+        "Constant rain",
+        "Very dry air"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Rain is scarce in Mendoza; that's why irrigation matters."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Mendoza makes about 70% of Argentina's wine, under the Andes",
-        "It's a high, dry desert; hail is the main threat",
-        "Snowmelt irrigation, via ancient channels, makes it possible"
+        "It's a high desert watered by Andean snowmelt",
+        "Hail is the main threat; the Zonda wind is another"
       ]
     }
   ]

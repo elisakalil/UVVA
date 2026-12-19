@@ -71,7 +71,10 @@ final class LearnCoordinator: LearnCoordinatorProtocol {
         await open(course, lessonID: lessonID, stacking: stacking, showsLoading: true)
     }
 
-    private func open(_ course: Course, lessonID: String?, stacking: Bool, showsLoading: Bool) async {
+    /// `skipsCover`: the next lesson, opened from a Summary, starts on its first step: "Next lesson" is already the
+    /// decision to begin, so its cover would only ask again.
+    private func open(_ course: Course, lessonID: String?, stacking: Bool, showsLoading: Bool,
+                      skipsCover: Bool = false) async {
         openGeneration += 1
         let generation = openGeneration
         if showsLoading { beginLoading() }
@@ -106,6 +109,7 @@ final class LearnCoordinator: LearnCoordinatorProtocol {
                 onCompleted: { [weak self] in await self?.lessonCompleted(in: course) },
                 onExit: { [weak self] exit in self?.leave(course, exit) }
             )
+            if skipsCover, player.playerState == .cover, !player.isReview { player.begin() }
             onProgressUpdated(refreshed)
             players = isFirst ? [player] : players + [player]
             isLoading = false
@@ -115,7 +119,9 @@ final class LearnCoordinator: LearnCoordinatorProtocol {
             guard generation == openGeneration else { return }
             loadError = String(localized: "Couldn't load the lesson. Please try again.", bundle: .module)
             isLoading = false
-            retryAction = { [weak self] in await self?.open(course, lessonID: lessonID, stacking: stacking) }
+            retryAction = { [weak self] in
+                await self?.open(course, lessonID: lessonID, stacking: stacking, showsLoading: true, skipsCover: skipsCover)
+            }
         }
     }
 
@@ -173,7 +179,7 @@ final class LearnCoordinator: LearnCoordinatorProtocol {
                 await open(course, lessonID: lessonID, stacking: !players.isEmpty, showsLoading: showsLoading)
             }
         case let .open(lesson):
-            await open(course, lessonID: lesson.id, stacking: true, showsLoading: showsLoading)
+            await open(course, lessonID: lesson.id, stacking: true, showsLoading: showsLoading, skipsCover: true)
         case .checkpoint, .finish: break
         }
     }

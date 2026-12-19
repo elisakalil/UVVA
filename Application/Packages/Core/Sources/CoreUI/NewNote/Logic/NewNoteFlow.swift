@@ -234,11 +234,14 @@ struct NewNoteFlow: Equatable {
 
 extension NewNoteFlow {
     /// CELLAR-R14a: a wine from the Home's Hero or wine sheet opens on paper, with no photos, asking "Have you had
-    /// this wine?"; one rated before (`ratedVerdict`) is asked "Rate it again?" instead.
-    init(wine: Wine, ratedVerdict: Verdict? = nil) {
+    /// this wine?"; one rated before (`ratedVerdict`) is asked "Rate it again?" instead. A wine read by a scan
+    /// elsewhere (FRI-R12a) brings the label photos taken there.
+    init(wine: Wine, ratedVerdict: Verdict? = nil, photoFront: Data? = nil, photoBack: Data? = nil) {
         self.wine = wine
         originalWine = wine
         self.ratedVerdict = ratedVerdict
+        self.photoFront = photoFront
+        self.photoBack = photoBack
         step = .note
     }
 

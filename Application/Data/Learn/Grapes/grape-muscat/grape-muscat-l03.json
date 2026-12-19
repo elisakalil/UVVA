@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "fillBlank",
+      "prompt": "Moscato d'Asti usually has only about ____% alcohol.",
+      "options": [
+        "5.5",
+        "13",
+        "18",
+        "9"
+      ],
+      "answer": "5.5",
+      "explanation": "Fermentation is stopped early, leaving sugar."
+    },
+    {
       "type": "concept",
-      "title": "Moscato d'Asti and Asti",
-      "body": "In Piedmont, Moscato Bianco makes Moscato d'Asti, lightly sparkling, frizzante, sweet and about 5.5% alcohol, and Asti, fully sparkling, around 7%. Fermentation in a pressure tank is stopped by chilling, leaving sugar and trapped bubbles. They smell of peach, grape and orange blossom.",
-      "highlight": "5.5% frizzante Moscato d'Asti"
+      "title": "Moscato d'Asti",
+      "body": "In Piedmont, Moscato Bianco makes Moscato d'Asti, frizzante, lightly sparkling, sweet and about 5.5%, and Asti, fully sparkling, around 7%. Fermentation in a sealed tank is stopped by chilling, keeping sugar and bubbles. Brazil's Moscatel espumante works the same way.",
+      "highlight": "Sweet, frizzante, low alcohol"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A Muscat can smell sweet and still taste completely dry.",
+      "answer": true,
+      "explanation": "Dry Alsace Muscat is the classic example."
     },
     {
       "type": "concept",
       "title": "Dry and sweet",
-      "body": "Alsace makes dry Muscat, intensely aromatic yet dry, a classic aperitif. Muscat de Beaumes-de-Venise and Muscat de Rivesaltes, in southern France, are fortified, sweet vins doux naturels. Samos, in Greece, makes sweet Muscats, some from sun-dried grapes. Austria makes dry Muskateller.",
+      "body": "Alsace makes dry Muscat, a classic aperitif; Austria makes dry Muskateller. Beaumes-de-Venise and Rivesaltes make vins doux naturels: spirit is added during fermentation, keeping natural sweetness. Samos, in Greece, makes sweet Muscat too.",
       "highlight": "Dry Alsace, sweet Beaumes-de-Venise"
     },
     {
@@ -49,30 +67,12 @@
       "explanation": "Muscat covers almost every style."
     },
     {
-      "type": "concept",
-      "title": "Moscato's boom",
-      "body": "Since the 2000s, Moscato has become hugely popular worldwide, especially in the US, where sweet, light, fruity Moscatos from California and Australia are widely sold. They're often made in Asti's style but from Muscat of Alexandria or other varieties.",
-      "highlight": "A global sweet, light trend"
-    },
-    {
-      "type": "fillBlank",
-      "prompt": "Moscato d'Asti usually has about ____% alcohol.",
-      "options": [
-        "5.5",
-        "13",
-        "18",
-        "9"
-      ],
-      "answer": "5.5",
-      "explanation": "Low alcohol and sweetness come from stopping fermentation early."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Moscato d'Asti is sweet, frizzante and about 5.5%",
         "Alsace makes dry Muscat; southern France fortified sweet Muscat",
-        "Moscato has become a global trend"
+        "Brazil's Moscatel espumante follows the Asti idea"
       ]
     }
   ]

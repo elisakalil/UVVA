@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The Saar",
-      "body": "The Saar joins the Mosel near Trier. It's cooler and windier than the Middle Mosel, and for centuries grapes ripened fully only in good years. In warm years, its Rieslings are among the most precise and electric in the world, with steely acidity. Scharzhofberg, owned largely by Egon Müller, is its most famous vineyard.",
-      "highlight": "Scharzhofberg and Egon Müller"
+      "type": "trueFalse",
+      "prompt": "For centuries, grapes in the Saar ripened fully only in good years.",
+      "answer": true,
+      "explanation": "It's cooler and windier than the Middle Mosel."
     },
     {
       "type": "concept",
-      "title": "The Ruwer",
-      "body": "The Ruwer is a small tributary near Trier, with only a few estates. Its wines are delicate, floral and racy. Maximin Grünhaus and Karthäuserhofberg are famous estates, both former monastic properties. Like the Saar, it was officially part of the Mosel-Saar-Ruwer region until 2007, when the region was renamed simply Mosel.",
-      "highlight": "Maximin Grünhaus, Karthäuserhof"
+      "title": "The Saar",
+      "body": "The Saar, a tributary that joins the Mosel near Trier, gives some of the world's most precise, electric Rieslings. Scharzhofberg, owned largely by Egon Müller, is its most famous vineyard.",
+      "highlight": "Scharzhofberg and Egon Müller"
     },
     {
       "type": "multipleChoice",
@@ -35,19 +35,36 @@
         "They grow mainly red grapes"
       ],
       "answer": 0,
-      "explanation": "Cooler conditions give steely, precise Riesling."
+      "explanation": "Cooler conditions give sharp, precise Riesling."
     },
     {
       "type": "concept",
-      "title": "Climate change",
-      "body": "Warmer summers since the 1990s have helped the Saar and Ruwer ripen grapes more reliably. What was once a marginal climate now gives balanced wines more often. This has made these cool tributaries even more prized for freshness.",
-      "highlight": "Warmer summers help"
+      "title": "The Ruwer and the climate",
+      "body": "The Ruwer is tiny, with delicate, floral wines from estates like Maximin Grünhaus. Warmer summers since the 1990s help both tributaries ripen more often.",
+      "highlight": "Small, floral, now riper"
     },
     {
-      "type": "trueFalse",
-      "prompt": "The region was renamed from Mosel-Saar-Ruwer to Mosel in 2007.",
-      "answer": true,
-      "explanation": "Yes."
+      "type": "matchPairs",
+      "prompt": "Match each name to its place.",
+      "pairs": [
+        {
+          "left": "Scharzhofberg",
+          "right": "Famous Saar vineyard"
+        },
+        {
+          "left": "Egon Müller",
+          "right": "Saar estate"
+        },
+        {
+          "left": "Maximin Grünhaus",
+          "right": "Ruwer estate"
+        },
+        {
+          "left": "Trier",
+          "right": "Where they meet the Mosel"
+        }
+      ],
+      "explanation": "Two small valleys with big reputations."
     },
     {
       "type": "summary",

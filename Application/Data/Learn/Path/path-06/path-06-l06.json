@@ -38,7 +38,7 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Which wine is best with a sweet dessert?",
+      "prompt": "Dessert is a very sweet chocolate truffle. Which wine do you pour?",
       "options": [
         "A brut Champagne",
         "A wine at least as sweet as the dessert",
@@ -46,13 +46,13 @@
         "A dry white"
       ],
       "answer": 1,
-      "explanation": "Sweet food makes dry wine taste thin and sour."
+      "explanation": "Sweet food makes a dry wine taste thin and sour, so the wine has to be at least as sweet."
     },
     {
       "type": "trueFalse",
       "prompt": "High acidity and bubbles help cut through fried and fatty food.",
       "answer": true,
-      "explanation": "Yes. They work like a squeeze of lemon, refreshing the palate."
+      "explanation": "They work like a squeeze of lemon, refreshing the palate."
     },
     {
       "type": "selectMultiple",
@@ -67,11 +67,11 @@
         0,
         1
       ],
-      "explanation": "Aromatic, off-dry, lower-alcohol whites calm heat. Big, tannic, high-alcohol reds burn."
+      "explanation": "Aromatic, off-dry, lower-alcohol whites calm the heat. Big, tannic, strong reds burn."
     },
     {
       "type": "fillBlank",
-      "prompt": "When choosing a wine, focus on the sauce more than the ____.",
+      "prompt": "When choosing a wine, look at the sauce more than the ____.",
       "options": [
         "protein",
         "plate",
@@ -87,7 +87,7 @@
       "points": [
         "Sweetness and umami harden wine; salt and acidity soften it",
         "Chilli needs lower alcohol and a touch of sugar",
-        "Match weight, then match or contrast the dominant elements",
+        "Match the weight, then match or contrast what dominates",
         "Tannin and fat, acidity and frying, sweet and salty work well together"
       ]
     }

@@ -50,9 +50,9 @@
     },
     {
       "type": "trueFalse",
-      "prompt": "Cinsault is a parent of Pinotage.",
+      "prompt": "Cinsault is one of Pinotage's parents.",
       "answer": true,
-      "explanation": "Yes, with Pinot Noir."
+      "explanation": "The other is Pinot Noir."
     },
     {
       "type": "selectMultiple",
@@ -72,7 +72,7 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Cinsault is best served slightly ____.",
+      "prompt": "Red Cinsault is best served slightly ____.",
       "options": [
         "cool",
         "hot",
@@ -80,7 +80,7 @@
         "warm"
       ],
       "answer": "cool",
-      "explanation": "About 13 to 15 degrees for reds."
+      "explanation": "About 13 to 15 °C."
     },
     {
       "type": "summary",

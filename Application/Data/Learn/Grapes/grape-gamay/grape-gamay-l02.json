@@ -14,15 +14,43 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A wine list shows Morgon, Fleurie and Moulin-à-Vent. What do they have in common?",
+      "options": [
+        "They're Beaujolais crus, made from Gamay",
+        "They're Bordeaux châteaux",
+        "They're white wines",
+        "They're Champagne houses"
+      ],
+      "answer": 0,
+      "explanation": "The ten crus rarely say Beaujolais on the label."
+    },
+    {
       "type": "concept",
       "title": "Beaujolais",
-      "body": "Beaujolais, just south of Burgundy, grows almost all of the world's Gamay. In the south, on clay and limestone, it makes simple Beaujolais. In the north, on pink granite and schist, it makes Beaujolais-Villages and the ten crus. Granite drains well and is poor, giving Gamay its best structure and perfume.",
+      "body": "Beaujolais, just south of Burgundy, grows almost all the world's Gamay. In the south, on clay and limestone, it makes simple Beaujolais. In the north, on pink granite, it makes Beaujolais-Villages and the ten crus, often great value.",
       "highlight": "Granite in the north"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Why does granite suit Gamay?",
+      "options": [
+        "It drains well",
+        "It's poor, limiting vigour",
+        "It gives structure and perfume",
+        "It's very fertile"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Granite is poor, not fertile, and that helps."
     },
     {
       "type": "concept",
       "title": "Elsewhere",
-      "body": "Gamay grows in the Loire, in Touraine and Anjou, often for light reds and rosés, and in the Côte Roannaise. Switzerland blends it with Pinot Noir to make Dôle. It's appearing in Oregon, Canada's Niagara and Australia. Burgundy's Coteaux Bourguignons can include it.",
+      "body": "Gamay grows in the Loire, in Touraine and Anjou, for light reds and rosés. Switzerland blends it with Pinot Noir to make Dôle. It's appearing in Oregon, Canada's Niagara and Australia.",
       "highlight": "Loire, Switzerland, Oregon"
     },
     {
@@ -49,30 +77,11 @@
       "explanation": "Beaujolais dominates, but Gamay travels."
     },
     {
-      "type": "tip",
-      "body": "Look for cru Beaujolais rather than plain Beaujolais. The ten crus, on granite, show what Gamay can really do, often at modest prices."
-    },
-    {
-      "type": "selectMultiple",
-      "prompt": "Why does granite suit Gamay?",
-      "options": [
-        "It drains well",
-        "It's poor, limiting vigour",
-        "It retains heat",
-        "It's very fertile"
-      ],
-      "answers": [
-        0,
-        1
-      ],
-      "explanation": "Granite is poor, not fertile, and that helps."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Beaujolais grows almost all the world's Gamay",
-        "Northern granite gives the best wines",
+        "Northern granite gives the best wines, the ten crus",
         "The Loire, Switzerland and Oregon grow some too"
       ]
     }

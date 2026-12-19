@@ -9,43 +9,43 @@
   "isReview": false,
   "objectives": [
     "Compare Syrah in the Rhône and Australia",
-    "Describe Grenache and its regions",
+    "Describe Grenache",
     "Explain the GSM blend"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Syrah",
-      "body": "In the northern Rhône, Syrah grows on steep granite slopes in Côte-Rôtie and Hermitage, giving firm, peppery, blackberry wines. In Australia it's Shiraz, the country's most planted grape. The Barossa makes ripe, full wines with chocolate and spice; cooler sites, like the Yarra or Canberra, give peppery styles closer to the Rhône.",
-      "highlight": "Rhône: pepper. Barossa: chocolate and ripe fruit."
-    },
-    {
-      "type": "concept",
-      "title": "Grenache",
-      "body": "Grenache, from Spain, where it's called Garnacha, loves heat and drought. Its thin skins give paler wines with red fruit, spice and high alcohol, often 15%. Grown as bush vines on poor soils, it can live over 100 years. It is the main grape of Châteauneuf-du-Pape, Priorat and many rosés, and part of sweet fortified wines like Banyuls.",
-      "highlight": "Grenache: heat, red fruit, high alcohol"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which feature best describes Grenache?",
+      "prompt": "You smell freshly ground black pepper in a dark red. Which grape is it most likely?",
       "options": [
-        "Thick skins and deep colour",
-        "Thin skins, red fruit and high alcohol",
-        "High acidity and low alcohol",
-        "Green pepper aromas"
+        "Pinot Noir",
+        "Syrah",
+        "Merlot",
+        "Gamay"
       ],
       "answer": 1,
-      "explanation": "Grenache has thin skins and reaches high sugar levels. It's paler than Syrah but strong in alcohol."
+      "explanation": "Black pepper is Syrah's signature, especially from the northern Rhône."
     },
     {
       "type": "concept",
-      "title": "GSM blends",
-      "body": "Grenache, Syrah and Mourvèdre, often called GSM, are blended across the southern Rhône and in Australia. Grenache brings red fruit and alcohol, Syrah brings colour and structure, Mourvèdre brings tannin, meaty notes and dark fruit. Châteauneuf-du-Pape allows 13 varieties, but most wines are led by Grenache.",
+      "title": "Syrah, or Shiraz",
+      "body": "In the northern Rhône, on steep granite slopes in Côte-Rôtie and Hermitage, Syrah gives firm, peppery wines with blackberry. In Australia it is called Shiraz: the Barossa makes it ripe and full, with chocolate and spice.",
+      "highlight": "Rhône: pepper. Barossa: ripe and rich."
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Shiraz and Syrah are the same grape.",
+      "answer": true,
+      "explanation": "Shiraz is Syrah's name in Australia. The style is usually riper there, but the grape is the same."
+    },
+    {
+      "type": "concept",
+      "title": "Grenache and GSM",
+      "body": "Grenache loves heat: thin skins, red fruit, spice and high alcohol. In the southern Rhône, as in Châteauneuf-du-Pape, it leads the GSM blend: Grenache, Syrah and Mourvèdre, each bringing something.",
       "highlight": "Grenache, Syrah, Mourvèdre"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to what it brings to a GSM blend.",
+      "prompt": "Match each name to its role in the southern Rhône.",
       "pairs": [
         {
           "left": "Grenache",
@@ -60,11 +60,11 @@
           "right": "Tannin and meaty notes"
         },
         {
-          "left": "Viognier",
-          "right": "Floral lift, in Côte-Rôtie"
+          "left": "Châteauneuf-du-Pape",
+          "right": "Grenache-led blend"
         }
       ],
-      "explanation": "Each grape fills a gap in the blend. Viognier belongs to the northern Rhône, co-fermented with Syrah."
+      "explanation": "Each grape fills a gap: fruit, structure and depth."
     },
     {
       "type": "summary",

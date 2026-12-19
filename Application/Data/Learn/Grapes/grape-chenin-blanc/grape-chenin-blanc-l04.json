@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Savennières is best known for sweet wines.",
+      "answer": false,
+      "explanation": "Savennières is famous for powerful, dry Chenin."
+    },
+    {
       "type": "concept",
       "title": "Vouvray",
-      "body": "Vouvray, near Tours, grows Chenin on tuffeau limestone and flint-clay, perruches, above the Loire. It makes every style, from sparkling to sweet. Vineyards with aubuis, clay-limestone, give rich wines. Producers like Huet, biodynamic since 1990, made it famous. Montlouis, across the river, is similar but often slightly lighter.",
+      "body": "Vouvray, near Tours, grows Chenin on tuffeau limestone and perruches, flinty clay, above the Loire. It makes every style, from sparkling to sweet. Huet, a biodynamic estate, farming by natural cycles, made it famous. Montlouis, across the river, is similar but often lighter.",
       "highlight": "Every style, on tuffeau"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "La Coulée de Serrant is a monopole. What does that mean?",
+      "options": [
+        "A vineyard with a single owner",
+        "A sweet wine",
+        "A barrel type",
+        "A grape variety"
+      ],
+      "answer": 0,
+      "explanation": "It belongs to Nicolas Joly, a biodynamic pioneer."
     },
     {
       "type": "concept",
       "title": "Savennières",
-      "body": "Savennières, west of Angers, on schist and volcanic rock, is famous for dry Chenin: powerful, austere, mineral and long-lived. It has two famous crus: La Coulée de Serrant, a monopole of Nicolas Joly, a biodynamic pioneer, and La Roche aux Moines. Young Savennières can be closed; it needs 10 years to open.",
+      "body": "Savennières, west of Angers, on schist and volcanic rock, makes dry Chenin: powerful, austere, mineral and long-lived. Its famous crus are La Coulée de Serrant and La Roche aux Moines. Young, it can be closed; decant it or wait ten years.",
       "highlight": "Dry, austere, on schist"
     },
     {
@@ -35,7 +53,7 @@
         },
         {
           "left": "Perruches",
-          "right": "Flint-clay soils"
+          "right": "Flinty clay soils"
         },
         {
           "left": "Coulée de Serrant",
@@ -47,16 +65,6 @@
         }
       ],
       "explanation": "Each appellation has its own soils and names."
-    },
-    {
-      "type": "tip",
-      "body": "Decant a young Savennières. Like a red wine, it opens with air, revealing quince, honey and chamomile."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Savennières is best known for sweet wines.",
-      "answer": false,
-      "explanation": "Not true. Savennières is famous for powerful, dry Chenin."
     },
     {
       "type": "summary",

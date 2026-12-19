@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A thin slope",
-      "body": "The Côte d'Or, the golden slope, is a narrow strip of east and south-east facing vineyards about 50 km long, from Dijon to Santenay. The north, the Côte de Nuits, is mostly Pinot Noir. The south, the Côte de Beaune, makes both reds and Chardonnay. Limestone and marl soils, and mid-slope positions, give the best wines.",
-      "highlight": "Côte de Nuits and Côte de Beaune"
-    },
-    {
-      "type": "concept",
-      "title": "The hierarchy",
-      "body": "Burgundy ranks vineyards: Grand Cru at the top, then Premier Cru, then village wines, then regional Bourgogne. Grand Crus like Romanée-Conti, Chambertin and Musigny name only the vineyard on the label. Of Burgundy's 33 Grand Crus, most of the reds are in the Côte de Nuits. Each climat has its own character.",
-      "highlight": "Grand Cru, Premier Cru, village, regional"
-    },
-    {
       "type": "ordering",
-      "prompt": "Order Burgundy's levels from broadest to most precise.",
+      "prompt": "Burgundy ranks its vineyards. Order the levels from broadest to most precise.",
       "items": [
         "Bourgogne",
         "Village",
@@ -38,9 +26,27 @@
     },
     {
       "type": "concept",
+      "title": "Slope and hierarchy",
+      "body": "The Côte d'Or, the golden slope, runs about 50 km from Dijon to Santenay: the Côte de Nuits, mostly Pinot Noir, then the Côte de Beaune. Each climat, a precisely mapped plot, has its own character. Grand Crus like Chambertin name only the vineyard.",
+      "highlight": "Côte de Nuits and Côte de Beaune"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which half of the Côte d'Or is mostly Pinot Noir?",
+      "options": [
+        "Côte de Nuits",
+        "Côte de Beaune",
+        "Mâconnais",
+        "Chablis"
+      ],
+      "answer": 0,
+      "explanation": "Most red Grand Crus are there."
+    },
+    {
+      "type": "concept",
       "title": "The villages",
-      "body": "Gevrey-Chambertin gives powerful, structured reds; Chambolle-Musigny elegant, perfumed ones; Vosne-Romanée rich, spicy and silky, home to Romanée-Conti. In the Côte de Beaune, Pommard is firm, Volnay delicate. Same grape, different soils and slopes, distinct wines.",
-      "highlight": "Gevrey, Chambolle, Vosne, Pommard, Volnay"
+      "body": "Gevrey-Chambertin gives powerful reds; Chambolle-Musigny elegant, perfumed ones; Vosne-Romanée rich and silky, home to Romanée-Conti. In the Côte de Beaune, Pommard is firm, Volnay delicate. Same grape; different soils and slopes.",
+      "highlight": "Gevrey, Chambolle, Vosne, Volnay"
     },
     {
       "type": "matchPairs",
@@ -71,7 +77,7 @@
       "points": [
         "The Côte d'Or runs from Dijon to Santenay",
         "Burgundy ranks climats from regional to Grand Cru",
-        "Each village, like Gevrey or Chambolle, has its own style"
+        "Each village has its own style"
       ]
     }
   ]

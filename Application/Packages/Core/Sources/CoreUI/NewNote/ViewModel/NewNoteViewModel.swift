@@ -27,8 +27,11 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private let saveNewNote: any SaveNewNoteUseCaseProtocol
     /// The note was kept: the Cellar refreshes the saved wine and says "Note saved".
     private let onSaved: (String) -> Void
+    private let analytics: any Analytics
     /// Scan only (FRI-R12a): the wine read from the label is handed over instead of opening on paper.
     private let onScanned: ((Wine) -> Void)?
+    /// Scan only: the label photos taken for the wine handed over, so a note saved from it keeps them.
+    private let onScannedPhotos: ((_ wineID: String, _ front: Data?, _ back: Data?) -> Void)?
     private var hasScanned = false
     /// The full-size copies of the label photos, held only until they are read.
     private var readingFront: Data?
@@ -71,12 +74,16 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
          maps: (any PalateMapRepository)? = nil, cellar: (any CellarRepository)? = nil,
          catalog: LabelCatalogCache? = nil, readingLog: LabelReadingLog? = nil, readingSettle: Duration = .milliseconds(450),
          wordChecker: any ChipWordChecking = NoChipWordChecker(), learnedWords: LearnedChipWords = LearnedChipWords(),
-         onScanned: ((Wine) -> Void)? = nil, onSaved: @escaping (String) -> Void) {
+         photoFront: Data? = nil, photoBack: Data? = nil,
+         onScanned: ((Wine) -> Void)? = nil,
+         onScannedPhotos: ((_ wineID: String, _ front: Data?, _ back: Data?) -> Void)? = nil,
+         onSaved: @escaping (String) -> Void, analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         if let wine, let entry = editing {
             flow = NewNoteFlow(editing: wine, verdict: entry.verdict, score: entry.score, note: entry.note,
                                photoFront: entry.photoFront, photoBack: entry.photoBack)
         } else if let wine {
-            flow = NewNoteFlow(wine: wine, ratedVerdict: ratedVerdict)
+            flow = NewNoteFlow(wine: wine, ratedVerdict: ratedVerdict, photoFront: photoFront, photoBack: photoBack)
         }
         self.readingLog = readingLog
         self.wordChecker = wordChecker
@@ -91,6 +98,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         self.saveNewNote = saveNewNote
         self.onSaved = onSaved
         self.onScanned = onScanned
+        self.onScannedPhotos = onScannedPhotos
         refresh()
     }
 
@@ -102,8 +110,10 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
                             camera: any CameraAuthorizing,
                             rewriter: any PalateHistoryRewriting, wines: any WineLookup,
                             now: @escaping () -> Date = Date.init,
+                            photoFront: Data? = nil, photoBack: Data? = nil,
                             onScanned: ((Wine) -> Void)? = nil,
-                            onSaved: @escaping (String) -> Void) {
+                            onScannedPhotos: ((_ wineID: String, _ front: Data?, _ back: Data?) -> Void)? = nil,
+                            onSaved: @escaping (String) -> Void, analytics: any Analytics = NoopAnalytics()) {
         let catalog = LabelCatalogCache(catalog: labelCatalog)
         #if DEBUG
         let readingLog: LabelReadingLog? = LabelReadingLog()
@@ -120,7 +130,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
             saveNewNote: SaveNewNoteUseCase(cellar: cellar, catalog: labelCatalog, maps: maps,
                                             recalculate: recalculate, now: now),
             maps: maps, cellar: cellar, catalog: catalog, readingLog: readingLog, wordChecker: wordChecker,
-            onScanned: onScanned, onSaved: onSaved)
+            photoFront: photoFront, photoBack: photoBack,
+            onScanned: onScanned, onScannedPhotos: onScannedPhotos, onSaved: onSaved, analytics: analytics)
     }
 
     public func start() async {
@@ -175,6 +186,13 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         }
         var found = CellarMatch()
         if case let .read(wine) = result { found = await lookUp(wine) }
+        let labelResult: AnalyticsEvent.LabelResult = switch result {
+        case .read: .ok
+        case .incomplete: .incomplete
+        case .failed: .unreadable
+        case .notWine: .notAWine
+        }
+        analytics.track(.labelRead(labelResult))
         flow.labelRead(result)
         show(found)
         readingStage = nil
@@ -348,6 +366,9 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         defer { isWorking = false }
         do {
             try await saveNewNote.execute(draft)
+            analytics.track(.noteSaved(verdict: draft.verdict,
+                                       hasPhoto: draft.photoFront != nil || draft.photoBack != nil,
+                                       hasText: !(draft.note ?? "").isEmpty, isUpdate: draft.replacesNote))
             onSaved(draft.wine.id)
         } catch {
             logger.error("New note not saved: \(error.localizedDescription, privacy: .public)")
@@ -407,6 +428,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private func handOverIfScanned() {
         guard let onScanned, !hasScanned, flow.step == .note, let wine = flow.wine else { return }
         hasScanned = true
+        onScannedPhotos?(wine.id, flow.photoFront, flow.photoBack)
         onScanned(wine)
     }
 

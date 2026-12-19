@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "In a 2004 film, the main character refuses to drink Merlot, and sales in the US slowed.",
+      "answer": true,
+      "explanation": "The film was Sideways."
+    },
+    {
       "type": "concept",
       "title": "A boom",
-      "body": "In the 1990s, Merlot became the fashionable red in the US: soft, fruity and easy to pronounce. Plantings grew fast, often in hot, high-yield sites, giving bland, simple wines. Quality became uneven, and the name grew associated with mass-market wine.",
+      "body": "In the 1990s, Merlot became America's fashionable red: soft, fruity, easy to say. It was planted fast, often in hot, high-yield sites, and many wines turned bland.",
       "highlight": "1990s boom, uneven quality"
     },
     {
-      "type": "concept",
-      "title": "Sideways",
-      "body": "In the 2004 film Sideways, the main character declares he won't drink Merlot. US Merlot sales growth slowed, while Pinot Noir sales rose. Ironically, his treasured bottle is a 1961 Cheval Blanc, a Saint-Émilion with a large share of Merlot alongside Cabernet Franc.",
-      "highlight": "Sideways hurt Merlot's image"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What wine does the main character of Sideways treasure?",
+      "prompt": "In Sideways, which wine does the Merlot-hating character treasure?",
       "options": [
+        "A 1961 Cheval Blanc, with lots of Merlot",
         "A Napa Cabernet",
-        "A 1961 Cheval Blanc, partly Merlot",
-        "A Burgundy Pinot Noir",
-        "A Barolo"
+        "A Barolo",
+        "A Burgundy"
       ],
-      "answer": 1,
-      "explanation": "The irony is that Cheval Blanc contains a large share of Merlot."
+      "answer": 0,
+      "explanation": "The irony: his dream wine contains a large share of Merlot."
     },
     {
       "type": "concept",
       "title": "Great Merlot endures",
-      "body": "Merlot makes some of the world's most expensive wines: Pétrus, Le Pin, Masseto in Tuscany. Washington State, Hawke's Bay and parts of Chile make excellent, fresh Merlot. Quality depends on site, yield and picking time, like any grape. The backlash was about overproduction, not the grape.",
+      "body": "Merlot makes some of the world's priciest wines: Pétrus, Le Pin, Masseto in Tuscany. Washington and Hawke's Bay make fresh, excellent Merlot. The problem was overproduction, not the grape.",
       "highlight": "Pétrus, Masseto, Washington"
     },
     {

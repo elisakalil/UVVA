@@ -23,7 +23,7 @@
         "Lychee"
       ],
       "answer": 0,
-      "explanation": "Violet and plum are Malbec's signature."
+      "explanation": "Violet and plum are its signature."
     },
     {
       "type": "matchPairs",
@@ -34,12 +34,12 @@
           "right": "French name"
         },
         {
-          "left": "1853",
-          "right": "Arrived in Argentina"
+          "left": "Mendoza",
+          "right": "Argentine heartland"
         },
         {
           "left": "Cahors",
-          "right": "French home"
+          "right": "French birthplace"
         },
         {
           "left": "April 17",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "High altitude gives Malbec paler colour.",
       "answer": false,
-      "explanation": "Not true. Stronger UV makes skins thicker and darker."
+      "explanation": "Stronger UV makes skins thicker and darker."
     },
     {
       "type": "selectMultiple",
@@ -60,19 +60,19 @@
       "options": [
         "High desert",
         "Irrigated",
-        "Very wet summers",
-        "Malbec country"
+        "Malbec country",
+        "Very wet summers"
       ],
       "answers": [
         0,
         1,
-        3
+        2
       ],
       "explanation": "Mendoza is dry, which keeps Malbec healthy."
     },
     {
       "type": "ordering",
-      "prompt": "Order these places from lowest to highest typical vineyard altitude.",
+      "prompt": "Order these from lowest to highest typical vineyard altitude.",
       "items": [
         "Cahors",
         "Luján de Cuyo",

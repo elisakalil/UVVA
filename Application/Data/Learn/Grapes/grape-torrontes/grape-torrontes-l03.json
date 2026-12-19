@@ -14,36 +14,26 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Aromatic food",
-      "body": "Torrontés suits aromatic, lightly spiced food: Thai, Indian, Vietnamese dishes, ceviche, and Argentine empanadas from Salta, filled with spiced beef. Its floral perfume and freshness suit coriander, ginger and lemongrass. Avoid heavy, rich sauces.",
-      "highlight": "Empanadas, ceviche, Asian food"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 7 to 10 degrees. Torrontés is best young, within one to two years, while its aromas are fresh. With age, it can turn bitter and lose its perfume.",
-      "highlight": "Cold and young"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which dish is a classic match for Torrontés in Salta?",
+      "prompt": "You're having Thai food and want an aromatic but dry white. Why does Torrontés work?",
       "options": [
-        "Spiced beef empanadas",
-        "Steak with red wine sauce",
-        "Chocolate cake",
-        "Blue cheese"
+        "Its perfume suits herbs and spice, and it's dry",
+        "It's very sweet",
+        "It's heavily oaked",
+        "It has firm tannin"
       ],
       "answer": 0,
-      "explanation": "Salta's empanadas and Torrontés are a regional pairing."
+      "explanation": "Coriander, ginger and lemongrass love its floral side."
     },
     {
-      "type": "tip",
-      "body": "Torrontés is a good choice for sushi or Thai food at a restaurant, when you want something aromatic but dry."
+      "type": "concept",
+      "title": "Aromatic food",
+      "body": "Torrontés suits lightly spiced food: Thai, Indian, Vietnamese, sushi, ceviche, Salta's spiced empanadas, a Brazilian bobó de camarão. Heavy cream sauces drown it.",
+      "highlight": "Asian food, ceviche, empanadas"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which flavours in food suit Torrontés?",
+      "prompt": "Which flavours suit Torrontés?",
       "options": [
         "Coriander",
         "Ginger",
@@ -58,11 +48,23 @@
       "explanation": "Heavy cream overwhelms its freshness."
     },
     {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve at 7 to 10 °C. Drink it young, within one to two years, while the perfume is fresh. With age it can turn bitter and lose its aroma.",
+      "highlight": "Cold and young"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Torrontés improves with many years in the cellar.",
+      "answer": false,
+      "explanation": "It's best young, while the perfume is fresh."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Torrontés suits empanadas, ceviche and Asian food",
-        "Serve at 7 to 10 degrees",
+        "Serve at 7 to 10 °C",
         "Drink it within one to two years"
       ]
     }

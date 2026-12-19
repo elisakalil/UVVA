@@ -19,6 +19,7 @@ struct InvitePalateView: View {
         } onFinish: {
             onFinish()
         }
+        .environment(\.shareContent, "invite")
 
     }
 }

@@ -1,3 +1,4 @@
+import Core
 import DesignSystem
 import SwiftUI
 
@@ -5,16 +6,15 @@ import SwiftUI
 struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
     private var resources: LearnResourcesUIModel { viewModel.uiModel.resources }
     @ObservedObject var viewModel: ViewModel
-    /// "Lesson complete", over the Summary for a moment after it opens.
-    @State private var showsCompleteNote = false
-
-    @State private var clink = ToastClink()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    /// How long "Lesson complete" stays.
-    private static var completeNoteTime: Duration { .seconds(2.5) }
+    /// The concept steps whose text has all arrived, in this opening.
+    @State private var readConcepts: Set<Int> = []
 
     var body: some View {
+        screen.analyticsScreen("lesson")
+    }
+
+    @ViewBuilder private var screen: some View {
         let ink = viewModel.uiModel.isTip ? LessonPalette.wine : LessonPalette.ink
         ZStack {
             if viewModel.uiModel.isTip {
@@ -26,7 +26,7 @@ struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
                 if !viewModel.uiModel.isCover {
                     LessonTopBar(resources: resources, model: viewModel.uiModel.header, ink: ink, onBack: viewModel.back)
                         .padding(.horizontal, 22)
-                        .padding(.top, 6)
+                        .padding(.top, 24)
                 }
                 ScrollView {
                     content
@@ -38,17 +38,12 @@ struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
                 // A step that fits does not stretch under the drag that lowers the sheet.
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollEdgeFade(16)
-                // Each step opens at its top.
+                // Each step opens at its top, coming in from the right as the last one leaves to the left.
                 .id(viewModel.uiModel.stepIndex ?? -1)
+                .transition(reduceMotion ? .opacity : .asymmetric(
+                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                    removal: .move(edge: .leading).combined(with: .opacity)))
                 footer
-            }
-            if showsCompleteNote, case let .summary(model)? = viewModel.uiModel.stepModel {
-                LessonCompleteNote(text: model.completion)
-                    .padding(.top, 64)
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .transition(reduceMotion ? .opacity : .asymmetric(
-                        insertion: .offset(y: -28).combined(with: .opacity),
-                        removal: .offset(y: -16).combined(with: .opacity)))
             }
             if let certificate = viewModel.uiModel.certificate {
                 ShareScreen(title: resources.shareWhatYouLearnedText, message: certificate.message,
@@ -57,23 +52,13 @@ struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
                 } onFinish: {
                     viewModel.closeCertificate()
                 }
+                .environment(\.shareContent, "certificate")
                 .transition(.opacity)
             }
         }
-        .animation(.easeOut(duration: 0.25), value: viewModel.uiModel.stepIndex)
-        .task(id: viewModel.uiModel.isSummary) {
-            guard viewModel.uiModel.isSummary else { showsCompleteNote = false; return }
-            // The Summary is saved first, behind the grapes; this runs once it is really on screen. It settles, the
-            // note comes down slowly, and the glasses touch as it lands.
-            do {
-                try await Task.sleep(for: .milliseconds(200))
-                withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .smooth(duration: 0.7)) { showsCompleteNote = true }
-                try await Task.sleep(for: .milliseconds(260))
-                clink.play()
-                try await Task.sleep(for: Self.completeNoteTime)
-            } catch { return }
-            withAnimation(.easeIn(duration: 0.45)) { showsCompleteNote = false }
-        }
+        .animation(reduceMotion ? .easeOut(duration: 0.25) : .spring(duration: 0.45, bounce: 0.15),
+                   value: viewModel.uiModel.stepIndex)
+        .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0.2), value: isShowingFeedback)
         .animation(.easeOut(duration: 0.3), value: viewModel.uiModel.certificate != nil)
         .lessonSensory(viewModel.uiModel.sensory)
         .accessibilityAction(.escape, viewModel.close)
@@ -87,7 +72,11 @@ struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
         case nil:
             LessonCoverView(resources: resources, model: viewModel.uiModel.cover)
         case let .concept(title, body, highlight)?:
-            ConceptStepView(title: title, bodyText: body, highlight: highlight)
+            let step = viewModel.uiModel.stepIndex
+            ConceptStepView(title: title, bodyText: body, highlight: highlight,
+                            startsRead: step.map(readConcepts.contains) ?? false,
+                            onRead: { if let step { readConcepts.insert(step) } })
+                .id(step)
         case let .tip(body)?:
             TipStepView(bodyText: body)
         case let .choice(model)?:
@@ -95,20 +84,35 @@ struct LessonPlayerView<ViewModel: LessonPlayerViewModelProtocol>: View {
         case let .fillBlank(model)?:
             FillBlankStepView(model: model, onTap: viewModel.tapWord)
         case let .ordering(model)?:
-            OrderingStepView(model: model, onTap: viewModel.tapRow)
+            OrderingStepView(model: model, onTap: viewModel.tapOrderItem)
         case let .matchPairs(model)?:
             MatchPairsStepView(resources: resources, model: model, onTapLeft: viewModel.tapLeft, onTapRight: viewModel.tapRight)
         case let .summary(model)?:
-            SummaryStepView(resources: resources, model: model)
+            // The celebration plays, then the player moves on by itself.
+            SummaryStepView(resources: resources, model: model, onCelebrated: viewModel.autoContinue)
         }
+    }
+
+    private var isShowingFeedback: Bool {
+        if case .feedback = viewModel.uiModel.footer { true } else { false }
+    }
+
+    /// A concept's "Continue" waits for its last part to arrive; a tap on the text brings it sooner.
+    private var conceptIsRead: Bool {
+        guard case .concept? = viewModel.uiModel.stepModel, let step = viewModel.uiModel.stepIndex else { return true }
+        return readConcepts.contains(step)
     }
 
     @ViewBuilder private var footer: some View {
         switch viewModel.uiModel.footer {
         case let .feedback(model):
             FeedbackPanel(resources: resources, model: model, onContinue: viewModel.primary)
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+        case .hidden:
+            EmptyView()
         case let .button(title, isEnabled):
-            LessonButton(title: title, style: viewModel.uiModel.isTip ? .onTip : .filled, isEnabled: isEnabled) {
+            LessonButton(title: title, style: viewModel.uiModel.isTip ? .onTip : .filled,
+                         isEnabled: isEnabled && conceptIsRead) {
                 if viewModel.uiModel.isCover { viewModel.begin() } else { viewModel.primary() }
             }
             .padding(.horizontal, 24)

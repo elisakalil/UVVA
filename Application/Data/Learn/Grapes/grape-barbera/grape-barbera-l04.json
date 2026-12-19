@@ -31,7 +31,7 @@
       "pairs": [
         {
           "left": "Nizza",
-          "right": "Top DOCG subzone"
+          "right": "Top DOCG area"
         },
         {
           "left": "Giacomo Bologna",
@@ -42,8 +42,8 @@
           "right": "Piedmont pairing"
         },
         {
-          "left": "Most planted",
-          "right": "Piedmont's red"
+          "left": "Serra Gaúcha",
+          "right": "Brought by Italian immigrants"
         }
       ],
       "explanation": "Barbera's story is one of transformation."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Barbera d'Asti is a DOCG.",
       "answer": true,
-      "explanation": "Yes, since 2008."
+      "explanation": "Italy's top wine category."
     },
     {
       "type": "selectMultiple",

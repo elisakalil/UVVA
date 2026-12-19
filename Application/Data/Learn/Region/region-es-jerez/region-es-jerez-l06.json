@@ -14,34 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Sherry labels name the style: Fino, Manzanilla, Amontillado, Oloroso, Palo Cortado, Cream or PX. Look for en rama, an age statement like VOS or VORS, or 12 or 15 year old Sherry. Manzanilla always comes from Sanlúcar. Most Sherry has no vintage, being a solera blend; añada Sherries are rare single vintages.",
-      "highlight": "Style, age statement, en rama"
-    },
-    {
-      "type": "concept",
-      "title": "Serving",
-      "body": "Serve Fino and Manzanilla well chilled, 6 to 8 degrees, in a white wine glass; keep open bottles in the fridge and finish within a week. Amontillado and Palo Cortado at 12 to 14; Oloroso at 14 to 16; PX slightly cool. Oxidative styles keep for weeks once open.",
-      "highlight": "Fino cold; Oloroso cool"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "How should Fino be served?",
+      "prompt": "Which is the best way to serve a Fino?",
       "options": [
-        "Well chilled, and finished within a week",
+        "Well chilled, in a wine glass",
         "Warm, at room temperature",
         "With ice and lemonade",
-        "After years in an open bottle"
+        "In a big brandy glass"
       ],
       "answer": 0,
-      "explanation": "Fino is delicate; serve it cold and fresh."
+      "explanation": "Serve it at 6 to 8 °C, like a crisp white."
     },
     {
       "type": "concept",
-      "title": "At the table",
-      "body": "Fino and Manzanilla suit tapas: olives, almonds, jamón, fried fish, prawns. Amontillado suits soups, mushrooms and tricky vegetables like artichokes and asparagus. Oloroso suits stews, game and hard cheese. PX suits vanilla ice cream, blue cheese and chocolate.",
-      "highlight": "Tapas, soups, game, ice cream"
+      "title": "Reading and serving",
+      "body": "Labels name the style: Fino, Manzanilla, Amontillado, Oloroso, Cream or PX. Serve Fino and Manzanilla well chilled; Amontillado and Oloroso cooler than room temperature. The oxidative styles keep for weeks once open.",
+      "highlight": "Fino cold; Oloroso cool"
     },
     {
       "type": "selectMultiple",
@@ -60,12 +48,24 @@
       "explanation": "Chocolate cake suits PX."
     },
     {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Fino suits tapas: olives, almonds, jamón, fried fish, or a Brazilian coxinha. Amontillado suits soups and mushrooms. Oloroso suits stews and hard cheese. PX suits vanilla ice cream.",
+      "highlight": "Tapas, soups, stews, ice cream"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Most Sherry has no vintage on the label.",
+      "answer": true,
+      "explanation": "The solera blends many years, so most Sherry shows a style, not a year."
+    },
+    {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Labels name the style and sometimes an age",
         "Serve Fino cold and fresh; Oloroso cool",
-        "Fino with tapas, Amontillado with soups, PX with ice cream"
+        "Fino with tapas, Oloroso with stews, PX with ice cream"
       ]
     }
   ]

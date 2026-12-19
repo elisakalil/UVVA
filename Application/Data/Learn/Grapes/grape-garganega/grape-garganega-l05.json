@@ -34,8 +34,8 @@
           "right": "Historic hill zone"
         },
         {
-          "left": "Recioto di Soave",
-          "right": "Sweet, dried grapes"
+          "left": "Gambellara",
+          "right": "Neighbouring zone"
         },
         {
           "left": "Grecanico",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Garganega is the same grape as Grecanico.",
       "answer": true,
-      "explanation": "Yes. DNA confirmed it."
+      "explanation": "DNA confirmed it."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "Recioto di Soave became a DOCG in ____.",
+      "prompt": "Soave's sweet wine from dried Garganega is called Recioto di ____.",
       "options": [
-        "1998",
-        "1855",
-        "2019",
-        "1970"
+        "Soave",
+        "Valpolicella",
+        "Barolo",
+        "Asti"
       ],
-      "answer": "1998",
-      "explanation": "It was Soave's first DOCG."
+      "answer": "Soave",
+      "explanation": "Recioto della Valpolicella is its red cousin, made from Corvina."
     },
     {
       "type": "summary",

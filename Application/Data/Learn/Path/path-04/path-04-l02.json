@@ -3,58 +3,75 @@
   "moduleId": "path-04",
   "order": 2,
   "title": "Look",
-  "subtitle": "What the colour tells you",
+  "subtitle": "Colour is a clue to age",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Judge a wine's clarity and intensity",
-    "Read age from colour",
-    "Explain what tears in the glass mean"
+    "Read a wine's age from its colour",
+    "Judge clarity, depth and colour",
+    "Explain what legs in the glass really mean"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Clarity, intensity, colour",
-      "body": "Tilt the glass over a white surface. Check that the wine is clear, not hazy. Then judge intensity, from pale to deep, by looking at the core. Finally name the colour: lemon, gold or amber for whites; purple, ruby, garnet or tawny for reds.",
-      "highlight": "Clear? How deep? What colour?"
-    },
-    {
-      "type": "concept",
-      "title": "Colour changes with age",
-      "body": "Young reds look purple, because their pigments are fresh. With time, pigments bind with tannins and drop out, so the wine turns ruby, then garnet with an orange rim, and finally tawny. Whites go the other way: they deepen from pale lemon to gold and amber as they oxidise slowly.",
-      "highlight": "Reds lose colour with age; whites gain it"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "A red wine has a garnet core and an orange-brown rim. What does this suggest?",
+      "prompt": "Two reds side by side: one is bright purple, the other brick orange at the rim. Which is older?",
       "options": [
-        "It's very young",
-        "It has some age",
-        "It's a rosé",
-        "It's faulty"
+        "The purple one",
+        "The brick orange one",
+        "Same age, different grapes",
+        "There is no way to tell"
       ],
       "answer": 1,
-      "explanation": "Purple means youth. Garnet with an orange rim shows years of development, when pigments slowly change and drop out."
+      "explanation": "The brick orange one. Like a cut apple turning brown, red wine changes colour with time: purple when young, then ruby, garnet and finally tawny."
     },
     {
       "type": "concept",
-      "title": "Legs mean alcohol, not quality",
-      "body": "After swirling, drops called legs or tears run down the glass. They form because alcohol evaporates faster than water at the edge, changing surface tension. More and slower legs usually mean more alcohol or sugar. They tell you nothing about quality.",
+      "title": "Clear, deep, what colour",
+      "body": "Tilt the glass over a white napkin. Is it clear or hazy? Pale or deep? Then name the colour. Reds fade with age, from purple to tawny. Whites go the other way and turn golden with age or oak.",
+      "highlight": "Reds fade with age; whites turn golden"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each colour to what it suggests.",
+      "pairs": [
+        {
+          "left": "Purple",
+          "right": "Young red"
+        },
+        {
+          "left": "Tawny",
+          "right": "Old red"
+        },
+        {
+          "left": "Pale lemon",
+          "right": "Young white"
+        },
+        {
+          "left": "Deep gold",
+          "right": "Aged or oaked white"
+        }
+      ],
+      "explanation": "Colour moves in opposite directions: reds lose it with time, whites gain it."
+    },
+    {
+      "type": "concept",
+      "title": "Legs are physics, not quality",
+      "body": "After a swirl, drops called legs run down the glass. They come from alcohol evaporating faster than water. Thicker, slower legs mean more alcohol or sugar. They say nothing about quality.",
       "highlight": "Legs show alcohol or sugar, not quality"
     },
     {
       "type": "trueFalse",
-      "prompt": "Thick, slow legs on the glass show that a wine is of high quality.",
+      "prompt": "Your uncle swirls his glass and says the thick legs prove it is a great wine. He is right.",
       "answer": false,
-      "explanation": "Not true. Legs are physics: they come mostly from alcohol and sugar. A cheap, strong wine can have thicker legs than a great, lighter one."
+      "explanation": "He is not. Legs show alcohol and sugar. A cheap, strong wine can have thicker legs than a great, lighter one."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Look for clarity, intensity and colour",
-        "Reds fade from purple to tawny; whites deepen to gold and amber",
+        "Colour is a clue to age",
+        "Reds fade from purple to tawny; whites turn golden",
         "Legs show alcohol or sugar, never quality"
       ]
     }

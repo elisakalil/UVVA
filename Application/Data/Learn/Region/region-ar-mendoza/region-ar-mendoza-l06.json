@@ -15,11 +15,11 @@
   "steps": [
     {
       "type": "matchPairs",
-      "prompt": "Match each term to Mendoza.",
+      "prompt": "Match each term to its meaning.",
       "pairs": [
         {
           "left": "Aconcagua",
-          "right": "Highest mountain outside Asia"
+          "right": "Highest peak in the Americas"
         },
         {
           "left": "Zonda",
@@ -42,17 +42,17 @@
       "options": [
         "Andean snowmelt",
         "The Atlantic",
-        "Rainfall",
-        "Underground seawater"
+        "Heavy rain",
+        "Seawater"
       ],
       "answer": 0,
-      "explanation": "Rivers fed by snowmelt."
+      "explanation": "Rivers fed by melting snow."
     },
     {
       "type": "trueFalse",
       "prompt": "Valle de Uco vineyards are lower than Luján de Cuyo's.",
       "answer": false,
-      "explanation": "Not true. They're higher, up to 1,600 m."
+      "explanation": "They're higher, up to over 1,600 m."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "1990"
       ],
       "answer": "1989",
-      "explanation": "In 1989."
+      "explanation": "In 1989, for Malbec."
     },
     {
       "type": "summary",

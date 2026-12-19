@@ -14,55 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Tapas and seafood",
-      "body": "Verdejo suits tapas, grilled fish, prawns, salads, goat's cheese and dishes with herbs. Its herbal notes match green sauces and fennel; its acidity handles fried food like calamari. In Castilla, it's the everyday white with lunch.",
-      "highlight": "Tapas, prawns, herbs"
+      "type": "multipleChoice",
+      "prompt": "At a beach kiosk: a portion of fried squid with lemon. Which wine fits?",
+      "options": [
+        "A chilled Verdejo",
+        "A tannic Tannat",
+        "A sweet Port",
+        "A Rioja Gran Reserva"
+      ],
+      "answer": 0,
+      "explanation": "Its acidity cuts through fried food, and its citrus loves the lemon."
     },
     {
       "type": "concept",
-      "title": "Service and age",
-      "body": "Serve at 7 to 9 degrees. Most Verdejo is best within one to two years. Oak- or lees-aged versions, and Rueda Dorado, a traditional oxidative fortified style, can age longer.",
+      "title": "Tapas and seafood",
+      "body": "Verdejo suits tapas, grilled fish, shrimp, salads, goat's cheese and dishes with herbs. Its herbal notes match green sauces and fennel; its acidity handles fried food like squid or pastel de camarão. In Castile, it's the everyday lunch white.",
+      "highlight": "Tapas, shrimp, herbs"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Most Verdejo is best within one or two years.",
+      "answer": true,
+      "explanation": "Freshness is its charm; oaked versions and Rueda Dorado last longer."
+    },
+    {
+      "type": "concept",
+      "title": "Service and Dorado",
+      "body": "Serve at 7 to 9 °C. Oak or lees-aged versions keep longer. Rueda Dorado, a rare traditional style, ages in glass jars in the sun and then in barrel, showing Verdejo's oxidative past.",
       "highlight": "Cold and young"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Which dish suits Verdejo?",
-      "options": [
-        "Fried calamari",
-        "Beef stew",
-        "Chocolate tart",
-        "Roast lamb"
-      ],
-      "answer": 0,
-      "explanation": "Its acidity cuts through fried food."
-    },
-    {
-      "type": "tip",
-      "body": "Rueda Dorado, a rare traditional style aged in glass demijohns in the sun and then in barrel, shows Verdejo's oxidative past."
-    },
-    {
       "type": "selectMultiple",
-      "prompt": "Which describe Verdejo's food matches?",
+      "prompt": "Which dishes suit Verdejo?",
       "options": [
-        "Seafood",
-        "Herbs",
-        "Goat's cheese",
-        "Rich red meat"
+        "Grilled fish",
+        "Goat's cheese salad",
+        "Pastel de camarão",
+        "Roast lamb"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "Rich red meat needs a red."
+      "explanation": "Roast lamb needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Verdejo suits tapas, seafood and herbal dishes",
-        "Serve at 7 to 9 degrees",
+        "Serve at 7 to 9 °C",
         "Most is best within two years"
       ]
     }

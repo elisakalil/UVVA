@@ -14,47 +14,56 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A dry, brut sparkling wine is a perfect match for a very sweet chocolate cake.",
+      "answer": false,
+      "explanation": "The cake's sugar makes the dry wine taste sour and thin. The wine should be at least as sweet as the dessert."
+    },
+    {
       "type": "concept",
-      "title": "Sweet food, dry wine",
-      "body": "Sweetness in food makes a dry wine taste more acidic, more bitter and less fruity. A dry Champagne with a sweet dessert often tastes thin and sour. The rule: the wine should be at least as sweet as the food. That's why sweet wines are served with dessert.",
+      "title": "Sweet food, sweet wine",
+      "body": "Sweet food makes a dry wine taste sour, bitter and thin. The rule: the wine should be at least as sweet as the food. That is why dessert goes with Sauternes, Tokaji or tawny Port.",
       "highlight": "Wine at least as sweet as the food"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which wine would you pour with a sweet dessert?",
+      "options": [
+        "A brut Champagne",
+        "A tawny Port",
+        "A dry Sauvignon Blanc",
+        "A tannic young red"
+      ],
+      "answer": 1,
+      "explanation": "Tawny Port is sweet enough to stand up to dessert. Dry wines would taste sour next to it."
     },
     {
       "type": "concept",
       "title": "Umami, the savoury taste",
-      "body": "Umami is the savoury taste of glutamates, found in mushrooms, ripe tomatoes, aged cheese, soy sauce and cured meat. Like sweetness, it makes wine taste more bitter, astringent and acidic, and less fruity. Asparagus and eggs are tricky for the same reason. Salt counteracts it, which is why salty umami dishes are easier to match.",
+      "body": "Umami is the savoury taste of mushrooms, ripe tomatoes, aged cheese and soy sauce. Like sweet food, it makes wine taste more bitter and astringent. Fruity, low-tannin reds like Pinot Noir cope best, and a pinch of salt helps.",
       "highlight": "Umami hardens wine; salt helps"
     },
     {
-      "type": "trueFalse",
-      "prompt": "A dry sparkling wine is the ideal match for a very sweet chocolate dessert.",
-      "answer": false,
-      "explanation": "Not true. The sweetness of the dessert makes the dry wine taste sour and thin. A wine at least as sweet as the dessert works far better."
-    },
-    {
-      "type": "concept",
-      "title": "Fixing it",
-      "body": "With sweet dishes, choose wines like Sauternes, Tokaji or tawny Port. With umami, reach for fruity, lower-tannin wines, such as Pinot Noir, and add salt or acidity to the dish, like a squeeze of lemon or a little soy. The dish and the wine can both be adjusted.",
-      "highlight": "Sweet wine for sweet; salt for umami"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "You're serving mushroom risotto. Which wine is the safest choice?",
+      "type": "selectMultiple",
+      "prompt": "You are serving mushroom risotto. Which wines are safe choices?",
       "options": [
+        "A fruity Pinot Noir",
         "A very tannic young Cabernet",
-        "A fruity, low-tannin Pinot Noir",
-        "A very dry, light Muscadet",
-        "A dry fino Sherry served warm"
+        "A juicy Beaujolais",
+        "A big, oaky 15% red"
       ],
-      "answer": 1,
-      "explanation": "Umami in mushrooms makes tannin feel harsher, so a fruity, low-tannin red like Pinot Noir handles it best."
+      "answers": [
+        0,
+        2
+      ],
+      "explanation": "Umami makes tannin harsher, so fruity, low-tannin reds like Pinot Noir and Beaujolais handle mushrooms best."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Sweet food needs a wine at least as sweet",
-        "Umami makes wine more bitter and astringent",
+        "Umami makes wine taste more bitter and astringent",
         "Fruity, low-tannin wines and a little salt help with umami"
       ]
     }

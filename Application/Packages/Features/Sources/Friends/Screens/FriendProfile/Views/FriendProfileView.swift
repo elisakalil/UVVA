@@ -1,3 +1,4 @@
+import Core
 import CoreUI
 import DesignSystem
 import SwiftUI
@@ -22,6 +23,10 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
     private var resources: FriendProfileResourcesUIModel { model.resources }
 
     var body: some View {
+        profile.analyticsScreen("friend_profile")
+    }
+
+    @ViewBuilder private var profile: some View {
         ZStack(alignment: .top) {
             PageBackground(photo: UVVAPhoto.hills, veiled: true)
             VStack(spacing: 0) {

@@ -14,47 +14,57 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "On a wine list: Montepulciano d'Abruzzo and Vino Nobile di Montepulciano. Which is made from the Montepulciano grape?",
+      "options": [
+        "Montepulciano d'Abruzzo",
+        "Vino Nobile di Montepulciano",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "Vino Nobile is Sangiovese, named after a Tuscan town."
+    },
+    {
       "type": "concept",
       "title": "Generous and dark",
-      "body": "Montepulciano gives deep-coloured reds with ripe black cherry, plum, blackberry and dried herbs, sometimes liquorice. Tannins are plentiful but soft and ripe, acidity moderate. It's one of Italy's most planted red grapes and often offers good value.",
+      "body": "Montepulciano gives deep-coloured reds with ripe black cherry, plum, blackberry, dried herbs and sometimes liquorice. Tannins are plentiful but soft, acidity moderate, often with a slightly bitter, herbal finish. It's one of Italy's most planted reds, often great value.",
       "highlight": "Black cherry, soft tannin, deep colour"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Montepulciano's tannins are plentiful but soft.",
+      "answer": true,
+      "explanation": "That gives it a round, generous feel."
     },
     {
       "type": "concept",
       "title": "Not the town",
-      "body": "Montepulciano the grape has nothing to do with Montepulciano the Tuscan town, which makes Vino Nobile di Montepulciano from Sangiovese. The grape is grown mainly on the Adriatic side of central Italy. The confusion is so common that it's worth remembering: grape plus region, as in Montepulciano d'Abruzzo.",
-      "highlight": "Grape in Abruzzo; town in Tuscany"
+      "body": "The grape has nothing to do with Montepulciano, the Tuscan town that makes Vino Nobile from Sangiovese. The grape grows on the Adriatic side of central Italy. Remember: grape plus region, as in Montepulciano d'Abruzzo.",
+      "highlight": "Grape in Abruzzo, town in Tuscany"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What is Vino Nobile di Montepulciano made from?",
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Montepulciano?",
       "options": [
-        "Montepulciano grape",
-        "Mainly Sangiovese",
-        "Nebbiolo",
-        "Aglianico"
+        "Deep purple-ruby colour",
+        "Soft, round tannin",
+        "Slightly bitter, herbal finish",
+        "Pale colour, sharp acidity"
       ],
-      "answer": 1,
-      "explanation": "Vino Nobile is a Tuscan wine made mainly from Sangiovese, named after the town."
-    },
-    {
-      "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for deep purple-ruby colour, ripe dark fruit and a soft, round texture with plenty of gentle tannin. It's less acidic than Sangiovese, rounder than Aglianico. A slightly bitter, herbal finish is common.",
-      "highlight": "Round, ripe, slightly bitter finish"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Montepulciano d'Abruzzo is made in the Tuscan town of Montepulciano.",
-      "answer": false,
-      "explanation": "Not true. It's made from the Montepulciano grape in Abruzzo, on the Adriatic coast."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It's dark and round, less acidic than Sangiovese."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Montepulciano gives deep, ripe, soft reds",
-        "The grape is unrelated to the Tuscan town",
+        "The grape has nothing to do with the Tuscan town",
         "It's rounder and less acidic than Sangiovese"
       ]
     }

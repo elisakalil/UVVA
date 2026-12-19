@@ -10,42 +10,42 @@
   "objectives": [
     "Describe Monastrell's main Spanish regions",
     "Explain how heat and drought shape it",
-    "Describe modern Monastrell styles"
+    "Describe Fondillón"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A Jumilla vineyard gets about 300 mm of rain a year, a fifth of São Paulo's. What does that do to the grapes?",
+      "options": [
+        "Small, concentrated berries",
+        "Big, watery berries",
+        "Constant rot",
+        "Pale wines"
+      ],
+      "answer": 0,
+      "explanation": "Drought keeps berries small and full of flavour."
+    },
+    {
       "type": "concept",
       "title": "Jumilla, Yecla, Alicante",
-      "body": "In Spain, Monastrell dominates the hot, dry south-east. Jumilla, Yecla and Alicante are its main DOs. Vineyards sit at 400 to 800 m on poor, limestone soils, often as old bush vines, many ungrafted because phylloxera struggles in sandy soils. Rainfall is low, often 300 mm a year.",
+      "body": "Monastrell rules Spain's hot, dry south-east. Jumilla, Yecla and Alicante are its main DOs, Spain's protected wine areas. Vines sit at 400 to 800 m on poor limestone, often as old bush vines. Altitude brings cooler nights and some freshness.",
       "highlight": "Old bush vines in the dry south-east"
     },
     {
-      "type": "concept",
-      "title": "Heat and drought",
-      "body": "The heat gives ripe, dark fruit and high alcohol, often 14.5 to 15.5%. Drought keeps berries small and concentrated. Altitude brings cooler nights, preserving some freshness. Once known for bulk wines, these regions now make concentrated reds at good prices, and some powerful, oaked premium wines.",
-      "highlight": "Ripe, dark, often good value"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why are many Monastrell vines in south-east Spain ungrafted?",
-      "options": [
-        "Phylloxera struggles in sandy soils",
-        "Grafting is banned",
-        "They were planted recently",
-        "They are white grapes"
-      ],
-      "answer": 0,
-      "explanation": "Sandy soils make it hard for phylloxera to move, so some old vines grow on their own roots."
+      "type": "trueFalse",
+      "prompt": "Some old Monastrell vines grow ungrafted because phylloxera struggles in sandy soils.",
+      "answer": true,
+      "explanation": "The insect can't spread well through sand, so those vines never needed grafting."
     },
     {
       "type": "concept",
-      "title": "Sweet Fondillón",
-      "body": "Alicante also makes Fondillón, a historic sweet wine from overripe Monastrell, fermented naturally and aged for at least 10 years in old casks, often in a solera. It reaches 16 to 18% alcohol without fortification. It was famous in the 17th and 18th centuries and is now a protected rarity.",
-      "highlight": "Fondillón: aged, naturally strong"
+      "title": "Value and Fondillón",
+      "body": "Heat gives ripe, dark fruit and 14.5 to 15.5% alcohol. Once bulk-wine country, the area now offers concentrated reds at good prices. Alicante also makes Fondillón, a rare sweet wine of overripe Monastrell, aged at least 10 years, reaching 16 to 18% without added spirit.",
+      "highlight": "Fondillón: naturally strong"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each Spanish term to its meaning.",
+      "prompt": "Match each term to its meaning.",
       "pairs": [
         {
           "left": "Monastrell",
@@ -60,8 +60,8 @@
           "right": "Aged sweet Alicante wine"
         },
         {
-          "left": "Bush vines",
-          "right": "Free-standing old vines"
+          "left": "Bush vine",
+          "right": "Free-standing, no wires"
         }
       ],
       "explanation": "South-east Spain is Monastrell's home ground."
@@ -71,8 +71,8 @@
       "title": "What you learned",
       "points": [
         "Jumilla, Yecla and Alicante are Monastrell's heartland",
-        "Heat and drought give ripe, dark, powerful reds",
-        "Fondillón is Alicante's historic aged sweet wine"
+        "Heat and drought give ripe, dark, good-value reds",
+        "Fondillón is Alicante's rare aged sweet wine"
       ]
     }
   ]

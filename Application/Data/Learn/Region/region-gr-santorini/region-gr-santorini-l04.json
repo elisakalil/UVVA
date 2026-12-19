@@ -14,44 +14,56 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "Grilled octopus with olive oil, by the sea. Which wine?",
+      "options": [
+        "A dry Santorini Assyrtiko",
+        "A heavy red",
+        "A sweet Vinsanto",
+        "A tannic amber wine"
+      ],
+      "answer": 0,
+      "explanation": "Its acidity and saltiness cut through the oil."
+    },
+    {
       "type": "concept",
-      "title": "Labels and Vinsanto",
-      "body": "Labels show Santorini PDO, the producer and sometimes Nykteri or a single vineyard. Vinsanto, Santorini's sweet wine, is made from at least 51% Assyrtiko with Aidani, from grapes sun-dried for about 12 to 14 days, then fermented and aged at least two years in oak, often much longer. It's amber, with raisin, apricot, coffee and spice, balanced by acidity.",
-      "highlight": "Vinsanto: sun-dried, oak-aged"
+      "title": "Vinsanto",
+      "body": "Vinsanto, Santorini's sweet wine, is made mostly from Assyrtiko dried in the sun for about two weeks, then aged years in oak. It's amber, with raisin, apricot, coffee and fresh acidity.",
+      "highlight": "Sun-dried, oak-aged"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Good Santorini Assyrtiko can age 10 to 15 years.",
+      "answer": true,
+      "explanation": "It gains smoky, honeyed notes but keeps its acidity."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Dry Assyrtiko suits Greek seafood: grilled octopus, sea bass, squid, shellfish, and local dishes like fava, a yellow split pea purée, tomatokeftedes, tomato fritters, and feta. Its acidity cuts through olive oil. Vinsanto suits dried fruit, nuts, blue cheese and chocolate. Serve Assyrtiko at 8 to 11 degrees.",
+      "body": "Assyrtiko suits octopus, sea bass, squid, feta and fava, a yellow pea purée, or a casquinha de siri. Vinsanto suits dried fruit, nuts and blue cheese. Serve Assyrtiko at 8 to 11 °C.",
       "highlight": "Octopus, fava, feta"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "How is Santorini's Vinsanto made?",
+      "type": "selectMultiple",
+      "prompt": "Which suit Vinsanto?",
       "options": [
-        "From sun-dried grapes, aged in oak",
-        "From frozen grapes",
-        "By adding spirit",
-        "From red grapes only"
+        "Dried fruit",
+        "Nuts",
+        "Blue cheese",
+        "Raw oysters"
       ],
-      "answer": 0,
-      "explanation": "Sun-drying concentrates the grapes."
-    },
-    {
-      "type": "tip",
-      "body": "Top Santorini Assyrtiko ages well for 10 to 15 years, gaining smoky, honeyed notes while keeping its acidity."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Dry Assyrtiko is a good match for grilled octopus.",
-      "answer": true,
-      "explanation": "Yes. Its acidity and saltiness suit grilled seafood."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a dry white."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels show Santorini PDO and sometimes Nykteri",
+        "Labels show Santorini and sometimes Nykteri",
         "Vinsanto is sun-dried and oak-aged",
         "Assyrtiko suits octopus, fava and feta"
       ]

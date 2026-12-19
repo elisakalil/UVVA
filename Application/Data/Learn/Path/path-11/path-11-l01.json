@@ -8,54 +8,64 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "List the information most labels must show",
-    "Explain what the vintage means",
-    "Explain allergen and sulphite warnings"
+    "Explain the sulphite warning",
+    "List what most labels must show",
+    "Explain what the vintage means"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The essentials",
-      "body": "Most wine labels must show the producer or bottler, the country of origin, the alcohol by volume, the volume of the bottle and allergen warnings. Wines with a geographical indication must name it. Since December 2023, EU labels must also give nutrition and ingredient information, often through a QR code.",
-      "highlight": "Producer, origin, abv, volume, allergens"
-    },
-    {
-      "type": "concept",
-      "title": "Vintage and sulphites",
-      "body": "The vintage is the year the grapes were picked. In the EU, if it is stated, at least 85% of the grapes must be from that year. Wines with over 10 mg/l of sulphur dioxide must say contains sulphites. Almost all wines do, since sulphur dioxide protects against oxygen and bacteria, and yeast makes a little naturally.",
-      "highlight": "Vintage: at least 85% from that year in the EU"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does the vintage on a European label mean?",
+      "prompt": "On the back label of almost every wine sold in Brazil you read contains sulphites, or INS 220. What does it tell you?",
       "options": [
-        "The year the wine was bottled",
-        "The year at least 85% of the grapes were harvested",
-        "The year the vineyard was planted",
-        "The year the wine was released"
+        "The wine has unusual chemicals",
+        "A common preservative, present in almost every wine",
+        "The wine is low quality",
+        "The wine is sweet"
       ],
       "answer": 1,
-      "explanation": "Vintage is the harvest year. In the EU, at least 85% of the grapes must come from the stated year."
+      "explanation": "Sulphur dioxide protects wine from air and bacteria, and yeast even makes a little itself."
     },
     {
       "type": "concept",
-      "title": "Allergens",
-      "body": "Wines fined with egg or milk products must say so if any residue remains. Many vegans look for wines fined with bentonite clay or pea protein instead, or unfined wines. Some producers now state vegan on the label, but that term isn't regulated everywhere.",
-      "highlight": "Egg and milk fining must be declared"
+      "title": "The essentials",
+      "body": "Most labels must show the producer, the country, the alcohol, the bottle's volume and allergens, like sulphites or egg used to clarify. Above 10 mg/l of sulphur dioxide, the warning is required, which covers almost every wine.",
+      "highlight": "Producer, origin, alcohol, volume, allergens"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which of these must most wine labels show?",
+      "options": [
+        "The producer or bottler",
+        "The alcohol content",
+        "The bottle's volume",
+        "Tasting notes"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tasting notes are optional. Producer, alcohol, volume, origin and allergens are required."
+    },
+    {
+      "type": "concept",
+      "title": "Vintage",
+      "body": "The vintage is the year the grapes were picked, not the year of bottling. In the EU, a stated vintage means at least 85% of the grapes come from that year.",
+      "highlight": "Vintage: the harvest year"
     },
     {
       "type": "trueFalse",
-      "prompt": "A wine labelled contains sulphites has had unusually large amounts of chemicals added.",
+      "prompt": "The vintage on a label is the year the wine was bottled.",
       "answer": false,
-      "explanation": "Not true. The warning applies above 10 mg/l, which covers almost every wine. Yeast produces some sulphur dioxide itself."
+      "explanation": "The vintage is the harvest year. A wine can spend years in barrel before bottling."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels must show producer, origin, abv, volume and allergens",
-        "In the EU, a stated vintage means at least 85% of grapes from that year",
-        "Contains sulphites applies to almost all wines"
+        "Labels must show producer, origin, alcohol, volume and allergens",
+        "Contains sulphites applies to almost every wine",
+        "The vintage is the harvest year: in the EU, at least 85% from that year"
       ]
     }
   ]

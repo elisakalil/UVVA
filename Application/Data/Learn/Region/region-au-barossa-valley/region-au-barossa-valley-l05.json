@@ -14,38 +14,50 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A label says Shiraz Cabernet. Which grape is there more of?",
+      "options": [
+        "Shiraz",
+        "Cabernet",
+        "Equal amounts",
+        "Impossible to tell"
+      ],
+      "answer": 0,
+      "explanation": "Australian blends list grapes in order of share, largest first."
+    },
+    {
       "type": "concept",
       "title": "Reading the label",
-      "body": "Australian labels show the grape, the GI, like Barossa Valley or Eden Valley, and the vintage, each at least 85%. Blends list grapes in order of share, like GSM or Shiraz Cabernet. The Barossa zone covers both valleys. Old Vine Charter levels may appear. Wines are often sealed with screw caps.",
-      "highlight": "GI, 85% rules, screw caps"
+      "body": "Australian labels show the grape, the region and the vintage, each at least 85%. Blends list grapes by share. Screw caps are common on both whites and reds.",
+      "highlight": "85% rules, screw caps"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Sparkling red Shiraz is an Australian tradition.",
+      "answer": true,
+      "explanation": "Often served at Christmas with ham or turkey."
     },
     {
       "type": "concept",
       "title": "At the table",
-      "body": "Barossa Shiraz suits barbecued meat, lamb, beef, kangaroo and rich stews. Its ripe fruit handles sweet, smoky sauces. GSM suits roast lamb and game. Eden Valley Riesling suits seafood, Asian dishes and salads. Barossa's German heritage dishes, like mettwurst, a smoked sausage, suit Shiraz too. Serve Shiraz at 16 to 18 degrees.",
-      "highlight": "Barbecue, lamb, mettwurst"
+      "body": "Barossa Shiraz suits barbecue, lamb, beef and rich stews; its ripe fruit handles sweet, smoky sauces, or a picanha off the grill. Eden Valley Riesling suits seafood and Asian food. Serve Shiraz at 16 to 18 °C.",
+      "highlight": "Barbecue, lamb, picanha"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "How do Australian blend labels list the grapes?",
+      "type": "selectMultiple",
+      "prompt": "Which suit Barossa Shiraz?",
       "options": [
-        "In order of share, largest first",
-        "Alphabetically",
-        "Smallest first",
-        "Randomly"
+        "Barbecued ribs",
+        "Lamb",
+        "Picanha",
+        "Raw oysters"
       ],
-      "answer": 0,
-      "explanation": "Shiraz Cabernet means more Shiraz than Cabernet."
-    },
-    {
-      "type": "tip",
-      "body": "Sparkling Shiraz, a deep red sparkling wine, is an Australian tradition, often served at Christmas with turkey or ham."
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Many Australian wines use screw caps.",
-      "answer": true,
-      "explanation": "Yes, very common for both whites and reds."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Oysters need a crisp white."
     },
     {
       "type": "summary",
@@ -53,7 +65,7 @@
       "points": [
         "Labels follow 85% rules and list blends by share",
         "Shiraz suits barbecue and lamb; Riesling suits seafood",
-        "Serve Shiraz at 16 to 18 degrees"
+        "Serve Shiraz at 16 to 18 °C"
       ]
     }
   ]

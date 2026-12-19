@@ -57,13 +57,13 @@
         "Green pepper"
       ],
       "answer": 0,
-      "explanation": "American oak's lactones give coconut and vanilla."
+      "explanation": "Compounds in American oak give coconut and vanilla."
     },
     {
       "type": "trueFalse",
       "prompt": "Ribera del Duero is usually darker and more powerful than Rioja.",
       "answer": true,
-      "explanation": "Yes. Altitude and pure Tinto Fino give it depth."
+      "explanation": "Altitude and pure Tinto Fino give it depth."
     },
     {
       "type": "selectMultiple",
@@ -88,7 +88,7 @@
         "Tempranillo gives red fruit, leather and tobacco",
         "Rioja, Ribera and Toro are its Spanish homes; Tinta Roriz its Portuguese name",
         "Spain's ageing ladder shapes its style",
-        "It suits lamb, jamón and Manchego"
+        "It suits lamb, jamón and cured cheese"
       ]
     }
   ]

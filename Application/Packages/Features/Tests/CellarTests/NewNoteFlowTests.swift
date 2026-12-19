@@ -45,6 +45,15 @@ struct NewNoteFlowTests {
         #expect(flow.draft == NewNoteDraft(wine: Labels.pontoForte, status: .wantToTry))
     }
 
+    @Test func FRI_R12a_aWineScannedWithAFriend_keepsTheLabelPhotosInTheNote() {
+        let flow = NewNoteFlow(wine: Labels.pontoForte, photoFront: front, photoBack: back)
+        #expect(flow.step == .note)
+        #expect(flow.photoFront == front)
+        #expect(flow.photoBack == back)
+        #expect(flow.draft == NewNoteDraft(wine: Labels.pontoForte, status: .wantToTry,
+                                           photoFront: front, photoBack: back))
+    }
+
     @Test func CELLAR_R14a_aWineRatedBefore_asksToRateItAgain_yesGivesANewVerdict() {
         var flow = NewNoteFlow(wine: Labels.pontoForte, ratedVerdict: .no)
         #expect(flow.tasting == .asking)

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "North of Sydney",
-      "body": "The Hunter Valley lies about 160 km north of Sydney, in New South Wales, along the Hunter River. It's divided into the Lower Hunter, around Pokolbin, the main wine area, and the Upper Hunter. It has about 2,500 hectares of vines. Soils include sandy alluvial flats, good for Sémillon, and red clay on slopes, for Shiraz.",
-      "highlight": "Lower Hunter around Pokolbin"
-    },
-    {
-      "type": "concept",
-      "title": "Hot and humid",
-      "body": "The Hunter is one of Australia's hottest, most humid wine regions, and unusually, much rain falls in summer and at harvest, from February to March. Afternoon cloud and sea breezes moderate the heat. The risk of rot at harvest is high, so grapes are often picked early. It's a challenging, sub-tropical climate for vines.",
-      "highlight": "Summer rain, rot risk"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is unusual about the Hunter's rainfall?",
+      "prompt": "In the Hunter Valley, it often rains right at harvest time. What do growers do?",
       "options": [
-        "Much of it falls in summer and at harvest",
-        "It never rains",
-        "It rains only in winter",
-        "It snows"
+        "Pick early, before the rain and rot",
+        "Pick in winter",
+        "Cover the valley with a roof",
+        "Never pick"
       ],
       "answer": 0,
-      "explanation": "Harvest rain brings rot risk."
+      "explanation": "Early picking avoids rot and keeps acidity high."
+    },
+    {
+      "type": "concept",
+      "title": "North of Sydney",
+      "body": "The Hunter Valley lies about 160 km north of Sydney. Its main area is the Lower Hunter, around Pokolbin. It's one of Australia's hottest, most humid regions, with much of its rain in summer.",
+      "highlight": "Hot, humid, summer rain"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "The Hunter is Australia's oldest wine region still in operation.",
+      "answer": true,
+      "explanation": "Vines have grown there since the 1820s."
     },
     {
       "type": "concept",
       "title": "History",
-      "body": "The Hunter is Australia's oldest continuously operating wine region. James Busby, the father of Australian wine, planted vines there in the 1820s and brought hundreds of cuttings from Europe in 1832. Families like Tyrrell, Tulloch and McWilliam's, with Mount Pleasant, have made wine for generations.",
+      "body": "James Busby, called the father of Australian wine, planted vines here in the 1820s and brought hundreds of European cuttings in 1832. Families like Tyrrell and Tulloch have made wine for generations.",
       "highlight": "Vines since the 1820s"
     },
     {
-      "type": "trueFalse",
-      "prompt": "The Hunter Valley is Australia's oldest wine region still in operation.",
-      "answer": true,
-      "explanation": "Yes, with vines since the 1820s."
+      "type": "selectMultiple",
+      "prompt": "What describes the Hunter's climate?",
+      "options": [
+        "Hot",
+        "Humid",
+        "Rain at harvest",
+        "Cold and dry"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It's hot and humid."
     },
     {
       "type": "summary",

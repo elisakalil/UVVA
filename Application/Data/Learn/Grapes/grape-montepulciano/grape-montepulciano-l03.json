@@ -9,25 +9,13 @@
   "isReview": false,
   "objectives": [
     "Describe Montepulciano d'Abruzzo and its DOCG",
-    "Describe Rosso Cònero and Conero",
+    "Describe Rosso Cònero",
     "Describe Cerasuolo d'Abruzzo"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Abruzzo",
-      "body": "Montepulciano d'Abruzzo DOC is huge, from cheap and cheerful to serious. Montepulciano d'Abruzzo Colline Teramane became DOCG in 2003, requiring at least 90% Montepulciano and longer ageing. Producers like Valentini and Emidio Pepe have shown how long-lived it can be.",
-      "highlight": "Colline Teramane DOCG since 2003"
-    },
-    {
-      "type": "concept",
-      "title": "Conero",
-      "body": "Monte Conero is a limestone headland on the Adriatic, near Ancona in the Marche. Rosso Cònero DOC must be at least 85% Montepulciano. Conero DOCG, the Riserva, since 2004, requires two years of ageing. Sea breezes and limestone give structured, fresh, dark wines.",
-      "highlight": "Conero: limestone by the sea"
-    },
-    {
       "type": "selectMultiple",
-      "prompt": "Which wines are based on Montepulciano?",
+      "prompt": "On an Italian wine shelf, which bottles are made from Montepulciano?",
       "options": [
         "Montepulciano d'Abruzzo",
         "Conero",
@@ -43,13 +31,13 @@
     },
     {
       "type": "concept",
-      "title": "Cerasuolo d'Abruzzo",
-      "body": "Cerasuolo d'Abruzzo is a deep cherry-pink rosé from Montepulciano, its own DOC since 2010. Cerasuolo means cherry-like. Short skin contact with this deeply coloured grape gives a darker, fuller rosé than most, with cherry, strawberry and a savoury edge.",
-      "highlight": "Cerasuolo: cherry-coloured rosé"
+      "title": "Abruzzo",
+      "body": "Montepulciano d'Abruzzo is a huge DOC, from cheap and cheerful to serious. Colline Teramane is a DOCG, Italy's top category, with at least 90% Montepulciano and longer ageing. Producers like Valentini and Emidio Pepe have shown how long it can age.",
+      "highlight": "Colline Teramane: the DOCG"
     },
     {
       "type": "multipleChoice",
-      "prompt": "What does Cerasuolo mean?",
+      "prompt": "Cerasuolo d'Abruzzo is a rosé so deep it looks like a light red. What does Cerasuolo mean?",
       "options": [
         "Cherry-like",
         "Sea breeze",
@@ -57,14 +45,26 @@
         "Old vine"
       ],
       "answer": 0,
-      "explanation": "Its deep cherry colour gives Cerasuolo d'Abruzzo its name."
+      "explanation": "Its cherry colour gives it its name."
+    },
+    {
+      "type": "concept",
+      "title": "Conero and Cerasuolo",
+      "body": "Rosso Cònero, from a limestone headland by the sea near Ancona, is at least 85% Montepulciano; sea breezes give fresh, structured wines. Cerasuolo d'Abruzzo is a deep cherry-pink rosé: brief skin contact with this dark grape gives a fuller rosé, with a savoury edge.",
+      "highlight": "Conero by the sea, cherry rosé"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Cerasuolo d'Abruzzo is a full-bodied red.",
+      "answer": false,
+      "explanation": "It's a deep, cherry-coloured rosé."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Colline Teramane is Abruzzo's DOCG Montepulciano",
-        "Conero, by the sea, makes structured Montepulciano",
+        "Conero, by the sea, makes fresh, structured Montepulciano",
         "Cerasuolo d'Abruzzo is a deep cherry rosé"
       ]
     }

@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Chile's Maule Valley, a grower shows you Carignan vines that have never been irrigated. How do they find water?",
+      "options": [
+        "Deep roots",
+        "Rainwater tanks",
+        "Morning fog only",
+        "Grafting"
+      ],
+      "answer": 0,
+      "explanation": "Decades-old roots reach water far below the surface."
+    },
+    {
       "type": "concept",
       "title": "Priorat",
-      "body": "In Priorat, Carignan, called Cariñena or Samsó, grows on steep slopes of llicorella, dark slate. Old vines, many over 80 years, give tiny yields and concentrated, mineral wines. When producers revived Priorat in the late 1980s, old Cariñena with Garnacha was their raw material.",
+      "body": "In Priorat, Carignan, called Cariñena or Samsó, grows on steep slopes of llicorella, a dark slate. Old vines, many over 80 years, give tiny yields and concentrated, mineral wines. When Priorat was revived in the late 1980s, old Cariñena and Garnacha were the raw material.",
       "highlight": "Old vines on llicorella"
     },
     {
+      "type": "trueFalse",
+      "prompt": "Young, high-yield Carignan is usually rich and complex.",
+      "answer": false,
+      "explanation": "It's harsh and thin; old vines bring balance."
+    },
+    {
       "type": "concept",
-      "title": "Maule",
-      "body": "In Chile's Maule Valley, old, dry-farmed Carignan vines, some planted after the 1939 Chillán earthquake, were rediscovered. In 2009, producers founded VIGNO, Vignadores de Carignan, requiring at least 65% Carignan from dry-farmed vines over 30 years old, and two years' ageing. It became one of Chile's most exciting wines.",
+      "title": "Maule and VIGNO",
+      "body": "In Maule, old dry-farmed Carignan, grown without irrigation, was rediscovered. Growers founded VIGNO, Vignadores de Carignan: at least 65% Carignan from dry-farmed vines over 30 years old, and two years of ageing. It's now one of Chile's most exciting wines.",
       "highlight": "VIGNO: old, dry-farmed Carignan"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What does VIGNO require?",
-      "options": [
-        "Irrigated young vines",
-        "At least 65% Carignan from dry-farmed vines over 30 years old",
-        "Only white grapes",
-        "Sparkling wine"
-      ],
-      "answer": 1,
-      "explanation": "VIGNO is a growers' association protecting old, dry-farmed Maule Carignan."
-    },
-    {
-      "type": "concept",
-      "title": "Why old vines",
-      "body": "Old vines have deep roots that find water in dry soils, so they cope with drought without irrigation. Their naturally low yields concentrate the fruit, balancing Carignan's acidity and tannin. Young, high-yield Carignan is harsh and thin; old-vine Carignan is rich and complex.",
-      "highlight": "Deep roots, low yields, balance"
     },
     {
       "type": "matchPairs",
@@ -72,7 +72,7 @@
       "points": [
         "Priorat's old Cariñena on llicorella makes concentrated wines",
         "Maule's VIGNO protects old, dry-farmed Carignan",
-        "Old vines balance Carignan's acidity and tannin"
+        "Deep roots and low yields balance its acidity and tannin"
       ]
     }
   ]

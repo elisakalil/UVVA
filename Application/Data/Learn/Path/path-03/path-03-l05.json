@@ -14,45 +14,64 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pinot Noir",
-      "body": "Pinot Noir has thin skins, so it gives pale, low-tannin reds with red cherry, raspberry and, with age, earthy and mushroom notes. It needs a cool climate; in heat it loses its delicacy. It is fragile in the vineyard, prone to rot and sensitive to frost. Burgundy is its home, and it is also a key grape of Champagne.",
-      "highlight": "Pinot Noir: pale, red fruit, cool climate"
+      "type": "multipleChoice",
+      "prompt": "Picture two reds against a window: through one you could read a newspaper, the other is almost black. Which is likely Pinot Noir?",
+      "options": [
+        "The almost black one",
+        "The one you can see through",
+        "Both of them",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Pinot Noir's thin skins give a pale wine. Thick-skinned grapes like Syrah are nearly opaque."
     },
     {
       "type": "concept",
-      "title": "Syrah and Shiraz",
-      "body": "Syrah is a thick-skinned grape from the northern Rhône, giving deep colour, firm tannin and flavours of blackberry, black pepper and smoked meat. In Australia it is called Shiraz, and the warmer climate of places like the Barossa gives riper, sweeter fruit, chocolate and more alcohol. The pepper note comes from rotundone, more common in cooler sites.",
-      "highlight": "Syrah: black fruit and black pepper"
+      "title": "Pale and dark",
+      "body": "Pinot Noir has thin skins: pale, silky reds with raspberry and red cherry, from cool places like Burgundy. Syrah has thick skins: dark, firm reds with blackberry and black pepper, from the northern Rhône.",
+      "highlight": "Pinot: pale and red. Syrah: dark and peppery."
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each one to what it is known for.",
+      "pairs": [
+        {
+          "left": "Pinot Noir",
+          "right": "Raspberry, red cherry"
+        },
+        {
+          "left": "Syrah",
+          "right": "Blackberry, black pepper"
+        },
+        {
+          "left": "Burgundy",
+          "right": "Home of Pinot Noir"
+        },
+        {
+          "left": "Northern Rhône",
+          "right": "Home of Syrah"
+        }
+      ],
+      "explanation": "Pinot Noir is the pale, red-fruited one from Burgundy; Syrah the dark, peppery one from the Rhône."
+    },
+    {
+      "type": "concept",
+      "title": "Syrah or Shiraz",
+      "body": "In Australia, Syrah is called Shiraz. The warm sun of places like the Barossa gives riper fruit, chocolate and more alcohol. Cooler places keep the black pepper note. The name often hints at the style.",
+      "highlight": "Same grape: Shiraz riper, Syrah more peppery"
     },
     {
       "type": "trueFalse",
       "prompt": "Syrah and Shiraz are two different grape varieties.",
       "answer": false,
-      "explanation": "Not true. They are the same grape. The name often hints at style: Syrah for a cooler, peppery wine, Shiraz for a riper, fuller one."
-    },
-    {
-      "type": "tip",
-      "body": "Hold the glass over a white page. If you can read print through a red wine, you're likely looking at Pinot Noir or another thin-skinned grape. If it's nearly opaque, think Syrah or Cabernet."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "A red is pale, with raspberry and a light earthiness, and gentle tannin. Which grape is most likely?",
-      "options": [
-        "Syrah",
-        "Cabernet Sauvignon",
-        "Pinot Noir",
-        "Shiraz"
-      ],
-      "answer": 2,
-      "explanation": "Pale colour, red fruit and low tannin point to Pinot Noir. Syrah, Shiraz and Cabernet are all deeply coloured and more tannic."
+      "explanation": "They are the same grape. Shiraz usually means a riper, fuller wine; Syrah a cooler, more peppery one."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Pinot Noir is pale, low in tannin and needs a cool climate",
-        "Syrah gives deep colour, black fruit and pepper; in Australia it's Shiraz",
+        "Syrah gives deep colour, black fruit and pepper; in Australia it is Shiraz",
         "Colour and tannin help you tell the two apart"
       ]
     }

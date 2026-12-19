@@ -2,28 +2,38 @@
   "id": "path-30-l04",
   "moduleId": "path-30",
   "order": 4,
-  "title": "Pairing under pressure",
-  "subtitle": "Fast decisions at the table",
+  "title": "Pairing on the spot",
+  "subtitle": "Quick decisions at the table",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Apply pairing principles quickly",
-    "Pair difficult dishes",
-    "Choose wines for a full menu"
+    "Apply pairing rules quickly",
+    "Pair tricky dishes",
+    "Choose a wine for a mixed menu"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The quick rules",
-      "body": "When in doubt: match weight; wine as sweet as the food; acidic food needs acidic wine; salt and fat love acidity and bubbles; tannin needs fat or protein; chilli needs low alcohol and a touch of sugar; umami needs fruity, low-tannin wines. These rules cover most dishes.",
-      "highlight": "Weight, sweetness, acidity, tannin, heat"
+      "type": "selectMultiple",
+      "prompt": "A dinner has sushi, feijoada and roast chicken. Which wines are versatile enough for all of it?",
+      "options": [
+        "Dry sparkling wine",
+        "Pinot Noir",
+        "Dry Riesling",
+        "A very tannic young Barolo"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Bubbles and acidity forgive a lot. Very tannic reds clash with fish and many other foods."
     },
     {
       "type": "concept",
-      "title": "Difficult dishes",
-      "body": "Artichokes and asparagus contain compounds that make wine taste sweet or metallic; choose crisp, unoaked whites like Grüner Veltliner or Sauvignon Blanc. Eggs coat the palate; try Champagne. Chocolate needs sweet, fortified wine, like Banyuls or tawny Port. Very spicy curries suit off-dry Riesling.",
-      "highlight": "Hard dishes, specific answers"
+      "title": "The quick rules",
+      "body": "Match weight. Wine at least as sweet as the food. Acidic food needs acidic wine. Salt and fat love acidity and bubbles. Tannin needs fat or protein. Chilli needs low alcohol and a touch of sugar.",
+      "highlight": "Weight, sweetness, acidity, tannin, heat"
     },
     {
       "type": "matchPairs",
@@ -35,46 +45,44 @@
         },
         {
           "left": "Dark chocolate",
-          "right": "Banyuls"
+          "right": "Tawny Port"
         },
         {
           "left": "Spicy Thai curry",
           "right": "Off-dry Riesling"
         },
         {
-          "left": "Grilled steak",
+          "left": "Grilled picanha",
           "right": "Tannic red"
         }
       ],
-      "explanation": "These pairings follow the core principles."
+      "explanation": "These pairings follow the core rules."
     },
     {
-      "type": "tip",
-      "body": "For a menu with many dishes, a versatile wine like dry Champagne, Pinot Noir or a dry Riesling will rarely clash. Bubbles and acidity forgive a lot."
+      "type": "concept",
+      "title": "Tricky dishes",
+      "body": "Artichokes and asparagus make wine taste odd; choose crisp, unoaked whites. Eggs coat the mouth; try sparkling wine. Chocolate needs sweet fortified wine. Very spicy food suits off-dry Riesling.",
+      "highlight": "Hard dishes, specific answers"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which wines are generally versatile across many dishes?",
+      "type": "fillBlank",
+      "prompt": "Spicy food pairs best with wines low in ____.",
       "options": [
-        "Dry Champagne",
-        "Pinot Noir",
-        "Dry Riesling",
-        "Very tannic young Barolo"
+        "alcohol",
+        "acidity",
+        "fruit",
+        "sugar"
       ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Very tannic reds clash with many foods, especially fish, umami and chilli."
+      "answer": "alcohol",
+      "explanation": "Alcohol makes chilli burn hotter, so lighter wines work better."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Remember the core rules: weight, sweetness, acidity, tannin, heat",
-        "Difficult dishes have specific answers",
-        "Versatile wines like Champagne and Pinot Noir suit mixed menus"
+        "Tricky dishes have specific answers",
+        "Sparkling wine, Pinot Noir and dry Riesling suit mixed menus"
       ]
     }
   ]

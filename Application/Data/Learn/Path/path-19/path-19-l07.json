@@ -8,38 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Sicily's key grapes and areas",
+    "Describe Sicily's key grapes",
     "Explain the rise of Etna",
     "Describe Sardinia's grapes"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Sicily",
-      "body": "Sicily is Italy's largest island and one of its largest wine regions. Nero d'Avola is its signature red, dark and ripe. Grillo and Catarratto are its main whites, once used for Marsala, the fortified wine of the west. Since 2011, the Sicilia DOC covers the whole island, and Cerasuolo di Vittoria is its only DOCG.",
-      "highlight": "Nero d'Avola, Grillo, Marsala"
+      "type": "multipleChoice",
+      "prompt": "Some of Sicily's most elegant reds grow on the slopes of an active volcano. Which one?",
+      "options": [
+        "Etna",
+        "Vesuvius",
+        "Stromboli",
+        "Vulture"
+      ],
+      "answer": 0,
+      "explanation": "Mount Etna's vineyards reach over 1,000 m, with cool nights and black volcanic soils."
     },
     {
       "type": "concept",
-      "title": "Etna",
-      "body": "Mount Etna is an active volcano, with vineyards from 400 to over 1,000 m. Altitude gives cool nights, and black volcanic soils, often with ungrafted old vines, give fine, savoury wines. Nerello Mascalese makes pale, elegant reds often compared with Pinot Noir and Nebbiolo; Carricante makes taut, citrus whites. Etna was among Italy's first DOCs, in 1968.",
-      "highlight": "Altitude and volcanic soil"
+      "title": "Sicily and Etna",
+      "body": "Nero d'Avola is Sicily's signature red, dark and ripe, and Grillo its main white. On Etna, altitude and volcanic soil give something else: Nerello Mascalese, a pale, elegant red often compared with Pinot Noir.",
+      "highlight": "Nero d'Avola; Etna's Nerello"
     },
     {
       "type": "trueFalse",
       "prompt": "Etna's reds are mainly made from Nero d'Avola.",
       "answer": false,
-      "explanation": "Not true. Etna's reds are based on Nerello Mascalese, a paler, more elegant grape. Nero d'Avola belongs to the warmer south-east."
+      "explanation": "They are based on Nerello Mascalese, paler and more elegant. Nero d'Avola belongs to the warmer south-east."
     },
     {
       "type": "concept",
       "title": "Sardinia",
-      "body": "Sardinia's wines show Spanish influence from centuries of rule. Cannonau is Grenache, giving ripe, warm reds. Vermentino di Gallura, the island's only DOCG, is a crisp, salty white from granite soils in the north-east. Carignano del Sulcis comes from old Carignan vines near the sea.",
+      "body": "Sardinia was ruled by Spain for centuries, and it shows in the grapes. Cannonau is Grenache, giving ripe, warm reds. Vermentino di Gallura is a crisp, salty white from granite soils in the north-east.",
       "highlight": "Cannonau is Grenache"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its island.",
+      "prompt": "Match each grape to its home.",
       "pairs": [
         {
           "left": "Nero d'Avola",
@@ -64,9 +70,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Sicily grows Nero d'Avola, Grillo and Catarratto",
-        "Etna's altitude gives fine Nerello Mascalese and Carricante",
-        "Sardinia's Cannonau is Grenache; Vermentino di Gallura its DOCG"
+        "Sicily grows Nero d'Avola and Grillo",
+        "Etna's altitude gives elegant Nerello Mascalese",
+        "Sardinia's Cannonau is Grenache; Vermentino is its white"
       ]
     }
   ]

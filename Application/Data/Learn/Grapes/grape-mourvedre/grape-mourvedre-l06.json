@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Mourvèdre ripens early and suits cool regions.",
       "answer": false,
-      "explanation": "Not true. It needs heat and ripens very late."
+      "explanation": "It needs heat and ripens very late."
     },
     {
       "type": "selectMultiple",

@@ -9,25 +9,13 @@
   "isReview": false,
   "objectives": [
     "Name Sangiovese's main regions",
-    "Explain the climate and soils it needs",
+    "Explain the sites and soils it needs",
     "Name its regional names"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Tuscany and beyond",
-      "body": "Sangiovese is the soul of Tuscany: Chianti, Montalcino, Montepulciano, Carmignano and Morellino di Scansano. It also grows in Umbria, Romagna, the Marche and Lazio. Outside Italy, it's planted in Corsica, as Nielluccio, California, Argentina and Australia, but rarely with the same success.",
-      "highlight": "Tuscany is its soul"
-    },
-    {
-      "type": "concept",
-      "title": "Site-sensitive",
-      "body": "Sangiovese ripens late and needs warmth, but too much heat makes it flat and jammy. It shows best on hillsides at 250 to 600 m, with good sun and cool nights. Galestro, a crumbly marl schist, and alberese, a hard limestone, give its finest wines. It's prone to rot in wet autumns because of its thin skins.",
-      "highlight": "Hillsides, galestro and alberese"
-    },
-    {
       "type": "matchPairs",
-      "prompt": "Match each regional name to its place.",
+      "prompt": "Sangiovese changes its name in Tuscany's best zones. Match each name to its place.",
       "pairs": [
         {
           "left": "Brunello",
@@ -46,13 +34,13 @@
           "right": "Corsica"
         }
       ],
-      "explanation": "Sangiovese takes local names in its best zones."
+      "explanation": "Same grape, local names."
     },
     {
       "type": "concept",
-      "title": "Romagna",
-      "body": "Across the Apennines, Romagna makes Sangiovese di Romagna, now Romagna Sangiovese DOC, often fruitier and softer. Its sub-zones, like Predappio and Modigliana, are making more serious wines. It shows that Sangiovese isn't only Tuscan.",
-      "highlight": "Romagna Sangiovese"
+      "title": "Tuscany and beyond",
+      "body": "Sangiovese is the soul of Tuscany: Chianti, Montalcino, Montepulciano, Carmignano and Scansano. It also grows across central Italy, notably in Romagna, where it's often fruitier and softer. In Corsica it's Nielluccio; elsewhere it rarely matches Tuscany.",
+      "highlight": "Tuscany is its soul"
     },
     {
       "type": "multipleChoice",
@@ -64,13 +52,25 @@
         "Slate"
       ],
       "answer": 0,
-      "explanation": "Galestro marl and alberese limestone are prized in Chianti Classico."
+      "explanation": "Both are prized in Chianti Classico."
+    },
+    {
+      "type": "concept",
+      "title": "Hills and stones",
+      "body": "Sangiovese ripens late and needs warmth, but too much heat makes it jammy. It shines on hillsides at 250 to 600 m, with cool nights. Galestro, a crumbly marl schist, and alberese, a hard limestone, give its finest wines. Thin skins make it prone to rot.",
+      "highlight": "Hillsides, galestro, alberese"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Good Sangiovese is made only in Tuscany.",
+      "answer": false,
+      "explanation": "Romagna, Umbria and the Marche make good Sangiovese too."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Sangiovese is the soul of Tuscany, also grown across central Italy",
+        "Sangiovese is the soul of Tuscany, grown across central Italy",
         "It needs warm hillsides and cool nights",
         "Galestro and alberese give its finest wines"
       ]

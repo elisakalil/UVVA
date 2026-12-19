@@ -8,26 +8,32 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain Malbec's role",
-    "Name Mendoza's other grapes",
-    "Explain Malbec's history in Argentina"
+    "Describe Mendoza's Malbec",
+    "Name its other grapes",
+    "Know where Malbec came from"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Malbec",
-      "body": "Malbec is Mendoza's signature, with about 70% of Argentina's Malbec. It gives deep purple wines with plum, blackberry, violet and cocoa, and soft, ripe tannins. It arrived in 1853 with French agronomist Michel Aimé Pouget, hired to found an agricultural school. April 17, the date of the school's founding law, is now World Malbec Day.",
-      "highlight": "Malbec arrived in 1853"
+      "type": "multipleChoice",
+      "prompt": "Malbec is Argentina's grape, but where did it come from?",
+      "options": [
+        "Italy",
+        "France",
+        "Spain",
+        "Chile"
+      ],
+      "answer": 1,
+      "explanation": "Malbec came from France in 1853, brought by the agronomist Michel Aimé Pouget."
     },
     {
       "type": "concept",
-      "title": "Others",
-      "body": "Bonarda, the same as Douce Noir from Savoie, not Italy's Bonarda, is Argentina's second most planted red, giving fruity, soft wines. Cabernet Sauvignon is important, often blended with Malbec. Cabernet Franc has become a rising star. Whites include Chardonnay, Torrontés and Sémillon. Criolla Grande and Cereza, pink-skinned, make bulk wine.",
-      "highlight": "Bonarda, Cabernet, Cabernet Franc"
+      "title": "Malbec",
+      "body": "Malbec arrived from France in 1853 and found its second home in Mendoza. It gives deep purple wines with plum, blackberry, violet and soft, ripe tannins. April 17 is World Malbec Day.",
+      "highlight": "Plum, violet, soft tannins"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its role.",
+      "prompt": "Match each grape to its role in Mendoza.",
       "pairs": [
         {
           "left": "Malbec",
@@ -35,40 +41,42 @@
         },
         {
           "left": "Bonarda",
-          "right": "Second red, fruity"
+          "right": "Fruity, soft red"
         },
         {
           "left": "Cabernet Franc",
           "right": "Rising star"
         },
         {
-          "left": "Criolla Grande",
-          "right": "Bulk wine grape"
+          "left": "Torrontés",
+          "right": "Aromatic white"
         }
       ],
       "explanation": "Malbec leads, with partners."
     },
     {
-      "type": "tip",
-      "body": "Argentine Bonarda is not the same as Italian Bonarda. DNA shows it's Douce Noir, from France's Savoie."
+      "type": "concept",
+      "title": "The partners",
+      "body": "Bonarda, Argentina's second red, gives fruity, easy wines; it's not Italy's Bonarda, but a French grape. Cabernet Sauvignon often blends with Malbec. Cabernet Franc is the rising star.",
+      "highlight": "Bonarda, Cabernet, Cabernet Franc"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "When is World Malbec Day?",
+      "type": "fillBlank",
+      "prompt": "World Malbec Day is celebrated on April ____.",
       "options": [
-        "April 17",
-        "July 4",
-        "December 25",
-        "January 1"
+        "17",
+        "1",
+        "25",
+        "30"
       ],
-      "answer": 0,
-      "explanation": "Marking the 1853 founding of Mendoza's agricultural school."
+      "answer": "17",
+      "explanation": "It marks the founding of Mendoza's farming school, where Malbec's story began in 1853."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Malbec, from 1853, is Mendoza's signature",
+        "Malbec came from France in 1853 and is Mendoza's signature",
         "Bonarda, Cabernet Sauvignon and Cabernet Franc follow",
         "World Malbec Day is April 17"
       ]

@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pink from the skins",
-      "body": "Rosé is made from black grapes whose juice touches the skins only briefly, usually from 2 to 20 hours. That's enough for a little colour and fruit, but very little tannin. Most rosé is dry, like those of Provence, though some, like White Zinfandel, are sweet.",
-      "highlight": "Rosé: black grapes, short skin contact"
+      "type": "trueFalse",
+      "prompt": "Most rosé is made by mixing red wine with white wine.",
+      "answer": false,
+      "explanation": "Most rosé comes from black grapes whose juice touches the skins for just a few hours. Mixing is banned for most European wines."
     },
     {
       "type": "concept",
-      "title": "Three methods",
-      "body": "Direct pressing squeezes black grapes gently, giving the palest rosés. Short maceration leaves the juice on the skins for some hours, then runs it off to ferment like a white. Saignée, French for bleeding, draws juice off a red wine tank early; the rosé is a by-product and the remaining red becomes more concentrated.",
-      "highlight": "Direct press, short maceration, saignée"
+      "title": "Three ways to pink",
+      "body": "Rosé comes from black grapes, with very little skin contact. Direct press squeezes them gently, giving the palest rosés. Short maceration leaves the juice on the skins for some hours. Saignée, French for bleeding, draws pink juice off a red wine tank.",
+      "highlight": "Direct press, maceration, saignée"
     },
     {
       "type": "matchPairs",
@@ -46,17 +46,23 @@
           "right": "Pale, dry rosé"
         }
       ],
-      "explanation": "All three methods limit skin contact. Provence is the region most associated with pale, dry rosé."
+      "explanation": "All three methods keep skin contact short. Provence is the home of pale, dry rosé."
     },
     {
       "type": "tip",
-      "body": "Mixing red and white wine to make rosé is banned for most European wines. Rosé Champagne is the famous exception, where a little red wine is often blended in."
+      "body": "Mixing red and white to make rosé is banned for most European wines, except rosé Champagne."
     },
     {
-      "type": "trueFalse",
-      "prompt": "In saignée, the main goal of the producer is often the red wine, not the rosé.",
-      "answer": true,
-      "explanation": "Yes. Bleeding off some juice leaves a higher ratio of skins to juice in the tank, so the red becomes deeper. The rosé is a useful by-product."
+      "type": "multipleChoice",
+      "prompt": "A producer bleeds some juice off a red wine tank. Besides the rosé, what do they gain?",
+      "options": [
+        "A lighter red",
+        "A deeper, more concentrated red",
+        "A sparkling wine",
+        "A sweeter red"
+      ],
+      "answer": 1,
+      "explanation": "Less juice on the same skins makes the red left in the tank deeper and more concentrated."
     },
     {
       "type": "summary",

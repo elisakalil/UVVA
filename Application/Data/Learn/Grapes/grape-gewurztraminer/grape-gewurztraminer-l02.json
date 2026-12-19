@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Alsace",
-      "body": "Gewürztraminer's most famous home is Alsace, where it's about 20% of plantings and one of the four noble grapes allowed in Grand Cru wines. Alsace's dry, sunny autumns, in the rain shadow of the Vosges, ripen it fully. Germany, Alto Adige, Austria, New Zealand and Oregon also grow it.",
-      "highlight": "Alsace: one of four noble grapes"
+      "type": "trueFalse",
+      "prompt": "In Alsace, a dry and a sweet Gewürztraminer can look identical on the shelf.",
+      "answer": true,
+      "explanation": "Some producers put a sweetness scale on the back label; check it."
     },
     {
       "type": "concept",
-      "title": "Cool climate needed",
-      "body": "Gewürztraminer needs a cool climate: in heat, it ripens too fast, losing what little acidity it has and becoming flabby and oily. It buds early, so it's sensitive to spring frost, and it's prone to disease. Picking time is critical: too early, the aromas are weak; too late, the acidity disappears.",
-      "highlight": "Picking time is critical"
+      "title": "Alsace",
+      "body": "Gewürztraminer's most famous home is Alsace, where it's one of the four noble grapes allowed in Grand Cru wines. Dry, sunny autumns, sheltered from rain by the Vosges mountains, ripen it fully. Germany, Alto Adige, Austria and New Zealand grow it too.",
+      "highlight": "Alsace: one of four noble grapes"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why must Gewürztraminer be picked at exactly the right moment?",
+      "options": [
+        "Too early, weak aroma; too late, no acidity",
+        "It's frost-proof",
+        "It never ripens",
+        "It's always sweet"
+      ],
+      "answer": 0,
+      "explanation": "The window between perfume and flabbiness is narrow."
+    },
+    {
+      "type": "concept",
+      "title": "A cool climate",
+      "body": "Gewürztraminer needs a cool climate: in heat, it ripens too fast and loses what little acidity it has, turning flabby. It buds early, so spring frost is a risk, and it's prone to disease.",
+      "highlight": "Cool climate, narrow window"
     },
     {
       "type": "matchPairs",
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Gewürztraminer thrives in cool regions."
-    },
-    {
-      "type": "tip",
-      "body": "In Alsace, a dry Gewürztraminer and a sweet one can look identical. Some producers use a sweetness scale on the back label; check it before you buy."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why must Gewürztraminer be picked at exactly the right time?",
-      "options": [
-        "Too early, aromas are weak; too late, acidity disappears",
-        "It's frost-proof",
-        "It never ripens",
-        "It's always sweet"
-      ],
-      "answer": 0,
-      "explanation": "The window between aromatic ripeness and flabbiness is narrow."
     },
     {
       "type": "summary",

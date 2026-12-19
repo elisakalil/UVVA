@@ -103,7 +103,7 @@ struct LessonProgress { lessonId; currentStep; completedAt?; lastOpenedAt; answe
 
 **LEARN-R13 · Progresso.** O topo mostra um segmento por passo; os passos até o atual ficam preenchidos.
 
-**LEARN-R14 · Sair e retomar.** Sair da lição a qualquer momento guarda o passo atual e as respostas dadas. Ao voltar, a lição abre nesse passo.
+**LEARN-R14 · Sair e retomar.** Sair da lição a qualquer momento guarda o passo atual e as respostas dadas. Ao voltar, a lição abre nesse passo. O botão voltar sempre leva ao passo anterior, mesmo numa lição retomada no meio (aberta pela Home, por exemplo), e do primeiro passo leva à capa. Ele nunca fecha a lição: sair é puxar a folha para baixo (2026-12-11). A próxima lição, aberta pelo botão do Resumo, começa direto no primeiro passo, sem a capa. O Resumo não mostra quantas perguntas a pessoa acertou. O Resumo é uma comemoração, sempre positiva: o brinde, o XP contando com vibração a cada número, a barra do módulo enchendo e a melhor sequência de acertos (a partir de 2). Depois de tudo, ele segue sozinho para a próxima lição (ou o certificado), uma vez só; o botão continua para quem quer ir antes.
 
 **Critérios**
 - Dada a lição 3 parada no passo 5, quando o usuário a abre de novo, então ela começa no passo 5.

@@ -10,66 +10,61 @@
   "objectives": [
     "Describe Maipo Cabernet Sauvignon",
     "Explain Carmenère's story",
-    "Name other grapes"
+    "Name the icon wines"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "For over a century, Chileans thought their Carmenère vines were Merlot.",
+      "answer": true,
+      "explanation": "A French expert identified the grape in 1994."
+    },
+    {
       "type": "concept",
       "title": "Cabernet Sauvignon",
-      "body": "Cabernet Sauvignon is Maipo's signature: ripe blackcurrant and cherry, often with a distinctive mint or eucalyptus note, firm but ripe tannins and fresh acidity. Many Chilean icon wines, like Almaviva, a Concha y Toro and Mouton Rothschild partnership, and Don Melchor, are Maipo Cabernets.",
-      "highlight": "Blackcurrant with mint"
+      "body": "Cabernet is Maipo's signature: ripe cassis and cherry, often with a mint or eucalyptus note, firm but ripe tannins. Icons like Don Melchor and Almaviva are Maipo Cabernets.",
+      "highlight": "Cassis with mint"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "What does Carmenère taste like when it isn't fully ripe?",
+      "options": [
+        "Green pepper",
+        "Banana",
+        "Honey",
+        "Chocolate"
+      ],
+      "answer": 0,
+      "explanation": "It needs a long, warm season to lose that green note."
     },
     {
       "type": "concept",
       "title": "Carmenère",
-      "body": "Carmenère, brought from Bordeaux in the 19th century, was mixed with Merlot for over a century. In 1994, French ampelographer Jean-Michel Boursiquot identified it. It needs a long, warm season; in Maipo it gives dark fruit, spice and soft tannins, with a green pepper note if unripe. Merlot, Syrah and Cabernet Franc are also grown.",
-      "highlight": "Carmenère, identified in 1994"
+      "body": "Carmenère came from Bordeaux in the 19th century and almost vanished in France. In Chile it gives dark fruit, spice and soft tannins. Merlot, Syrah and Cabernet Franc also grow.",
+      "highlight": "Carmenère, found again in 1994"
     },
     {
-      "type": "matchPairs",
-      "prompt": "Match each name to Maipo.",
-      "pairs": [
-        {
-          "left": "Almaviva",
-          "right": "Franco-Chilean icon"
-        },
-        {
-          "left": "Don Melchor",
-          "right": "Maipo Cabernet icon"
-        },
-        {
-          "left": "Carmenère",
-          "right": "Identified in 1994"
-        },
-        {
-          "left": "Concha y Toro",
-          "right": "Chile's largest wine company"
-        }
-      ],
-      "explanation": "Maipo's icons are mostly Cabernet."
-    },
-    {
-      "type": "tip",
-      "body": "The mint note in Maipo Cabernet is linked by some to eucalyptus trees nearby and by others to the grape's own compounds."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Which grape is Maipo's signature?",
+      "type": "selectMultiple",
+      "prompt": "Which describe Maipo Cabernet?",
       "options": [
-        "Cabernet Sauvignon",
-        "Pinot Noir",
-        "Riesling",
-        "Torrontés"
+        "Cassis",
+        "Mint",
+        "Firm tannins",
+        "Very pale colour"
       ],
-      "answer": 0,
-      "explanation": "Its Cabernet built Chile's reputation."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "It's deeply coloured."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Cabernet Sauvignon is Maipo's signature, often minty",
-        "Carmenère was identified in 1994",
+        "Carmenère, long mistaken for Merlot, was identified in 1994",
         "Icons like Almaviva and Don Melchor are Maipo Cabernets"
       ]
     }

@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Santorini's vines are mostly ungrafted.",
       "answer": true,
-      "explanation": "Yes. Phylloxera can't survive in its volcanic sand."
+      "explanation": "Phylloxera can't survive in its volcanic sand."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "20"
       ],
       "answer": "75",
-      "explanation": "At least 75%."
+      "explanation": "Athiri and Aidani can fill the rest."
     },
     {
       "type": "summary",

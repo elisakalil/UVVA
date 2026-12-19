@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Greek seafood",
-      "body": "Dry Assyrtiko suits Greek food: grilled octopus, sea bass, shellfish, fava, Santorini's yellow split pea purée, tomato fritters and feta. Its acidity cuts through olive oil and fried food. Its saline edge suits oysters and sushi too.",
-      "highlight": "Octopus, fava, grilled fish"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve dry Assyrtiko at 8 to 11 degrees. It ages surprisingly well thanks to its acidity: top Santorini wines develop over 10 to 15 years, gaining smoky, honeyed notes. Vinsanto, served at 12 to 14, suits dried fruit, nuts, blue cheese and chocolate.",
-      "highlight": "Ages 10 to 15 years"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which dish suits Santorini Assyrtiko?",
+      "prompt": "Which dish suits a dry Santorini Assyrtiko?",
       "options": [
         "Grilled octopus",
         "Beef stew",
@@ -35,11 +23,25 @@
         "Spicy curry"
       ],
       "answer": 0,
-      "explanation": "Its acidity and salinity suit grilled seafood."
+      "explanation": "Acidity and salt suit grilled seafood."
     },
     {
-      "type": "tip",
-      "body": "Fava, Santorini's yellow split pea purée with olive oil and onions, is a local classic with Assyrtiko."
+      "type": "concept",
+      "title": "Greek seafood",
+      "body": "Dry Assyrtiko suits grilled octopus, sea bass, shellfish, feta and fava, Santorini's yellow split pea purée. Its acidity cuts through olive oil and fried food. In Brazil, try it with polvo grelhado or peixe na brasa.",
+      "highlight": "Octopus, fava, grilled fish"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Top Santorini Assyrtiko can age 10 years or more.",
+      "answer": true,
+      "explanation": "Its acidity carries it, adding smoky, honeyed notes."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve dry Assyrtiko at 8 to 11 °C. Thanks to its acidity, top Santorini wines develop over 10 to 15 years. Vinsanto, served at 12 to 14 °C, suits dried fruit, nuts, blue cheese and chocolate.",
+      "highlight": "Ages 10 to 15 years"
     },
     {
       "type": "selectMultiple",

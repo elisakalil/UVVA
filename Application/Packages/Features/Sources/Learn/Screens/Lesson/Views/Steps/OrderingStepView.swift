@@ -1,46 +1,95 @@
 import DesignSystem
 import SwiftUI
 
-/// ordering: tap one item, then the place it should go, to swap the two.
+/// ordering, like building a sentence: numbered empty places on top, the shuffled tiles in a bank below. Tapping a
+/// tile flies it to the next empty place and the bank closes up behind it; tapping a placed tile flies it back to its
+/// spot in the bank. Placing the last tile checks the answer at once: each place
+/// turns green or coral, and a wrong one shakes.
 struct OrderingStepView: View {
     var model: OrderingUIModel
     var onTap: (Int) -> Void
+
+    @Namespace private var tiles
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let radius: CGFloat = 14
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            QuestionPrompt(prompt: model.prompt, hint: model.hint)
+            QuestionPrompt(prompt: model.prompt)
             VStack(spacing: 8) {
-                ForEach(model.rows, id: \.key) { row in item(row) }
+                ForEach(0..<model.total, id: \.self) { position in place(position) }
             }
-            .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.42, bounce: 0.12), value: model.rows.map(\.key))
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 24)
+
+            FlowLayout(spacing: 8) {
+                ForEach(model.bank.filter { !model.placedKeys.contains($0.key) }) { tile in
+                    tileButton(tile, fill: false)
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 36)
+        }
+        .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.38, bounce: 0.25), value: model.placed)
+    }
+
+    /// A numbered place of the answer: an empty soft well, or holding its tile.
+    private func place(_ position: Int) -> some View {
+        HStack(spacing: 12) {
+            Text(String(format: "%02d", position + 1))
+                .font(UVVAFont.sans(11).monospacedDigit())
+                .foregroundStyle(position <= model.placed.count ? LessonPalette.ink.opacity(0.85) : LessonPalette.dim)
+                .frame(width: 20, alignment: .leading)
+            if position < model.placed.count {
+                let tile = model.placed[position]
+                tileButton(tile, fill: true)
+                    .lessonBreath(tile.state == .correct)
+                    .lessonShake(tile.state == .wrong)
+            } else {
+                emptyPlace(isNext: position == model.placed.count)
+            }
         }
     }
 
-    private func item(_ row: OptionUIModel) -> some View {
-        let tone = LessonPalette.tone(row.state)
-        let isPicked = row.state == .selected
-        return Button { onTap(row.id) } label: {
-            HStack(spacing: 12) {
-                Text(row.number)
-                    .font(UVVAFont.sans(12).monospacedDigit())
-                    .foregroundStyle(isPicked ? LessonPalette.wine : row.state == .idle ? LessonPalette.dim : tone)
-                    .frame(width: 22, alignment: .leading)
-                Text(row.label)
-                    .font(UVVAFont.sans(15))
-                    .foregroundStyle(isPicked ? LessonPalette.wine : tone)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .frame(minHeight: 56)
-            .background(PairCell.background(row.state, pickedFill: LessonPalette.ink))
-            .offset(x: isPicked ? 6 : 0)
-            .animation(.easeOut(duration: 0.18), value: row.state)
-            .lessonBreath(row.state == .correct)
-            .contentShape(Rectangle())
+    /// A quiet, filled well with no outline. The next place to fill gets a solid hairline and a little more light,
+    /// so the eye knows where the tapped tile will land; the highlight moves down with the spring as tiles are placed.
+    private func emptyPlace(isNext: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
+        return shape
+            .fill(LessonPalette.ink.opacity(isNext ? 0.08 : 0.04))
+            .overlay(shape.strokeBorder(LessonPalette.ink.opacity(isNext ? 0.35 : 0), lineWidth: 1))
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .accessibilityHidden(true)
+    }
+
+    private func tileButton(_ tile: OptionUIModel, fill: Bool) -> some View {
+        Button { onTap(tile.key) } label: {
+            label(tile)
+                .frame(maxWidth: fill ? .infinity : nil, alignment: .leading)
+                .background(background(tile.state))
+                .matchedGeometryEffect(id: tile.key, in: tiles)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LessonPressStyle(scale: 0.94))
+        .disabled(model.isChecked)
+    }
+
+    private func label(_ tile: OptionUIModel) -> some View {
+        Text(tile.label)
+            .font(UVVAFont.sans(16))
+            .foregroundStyle(tile.state == .idle || tile.state == .selected ? LessonPalette.ink : LessonPalette.tone(tile.state))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 13)
+            .frame(minHeight: 50)
+    }
+
+    /// Clear with a hairline in the bank and while placed; green or coral once checked.
+    private func background(_ state: OptionState) -> some View {
+        let shape = RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
+        let isMarked = state == .correct || state == .wrong
+        let tone = LessonPalette.tone(state)
+        return shape
+            .fill(isMarked ? tone.opacity(0.16) : .clear)
+            .overlay(shape.strokeBorder(isMarked ? tone : LessonPalette.ink.opacity(state == .selected ? 0.5 : 0.3),
+                                        lineWidth: isMarked ? 1.5 : 1))
     }
 }

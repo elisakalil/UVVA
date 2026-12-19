@@ -8,54 +8,63 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain why hygiene matters in the winery",
+    "Explain why hygiene matters",
     "Explain what sulphur dioxide does",
-    "Explain free and total sulphur"
+    "Explain free sulphur and pH"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Clean first",
-      "body": "Most wine faults start with poor hygiene. Bacteria and wild yeasts like Brettanomyces live in dirty pipes, pumps and barrels. Wineries clean with hot water, steam, ozone and food-safe chemicals. Barrels are hardest to clean because microbes hide in the wood, which is one reason they are replaced every few years.",
-      "highlight": "Most faults start with dirty equipment"
-    },
-    {
-      "type": "concept",
-      "title": "Sulphur dioxide",
-      "body": "Sulphur dioxide, SO2, has been used since Roman times. It is an antioxidant, binding oxygen and preventing browning. It is antimicrobial, stopping unwanted bacteria and yeasts. Part of it binds to other compounds and stops working; the active part is called free SO2. The total, bound plus free, is regulated: in the EU 150 mg/l for dry reds and 200 mg/l for dry whites.",
-      "highlight": "Antioxidant and antimicrobial"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why do winemakers measure free SO2 rather than total SO2 to judge protection?",
+      "prompt": "A winery spends more time cleaning than making wine. Why?",
       "options": [
-        "Free SO2 is the active, protective part",
-        "Free SO2 has no smell",
-        "Total SO2 is always zero",
-        "Free SO2 is added later"
+        "To impress visitors",
+        "Most wine faults start with dirty equipment",
+        "Because the law says so",
+        "To cool the cellar"
       ],
-      "answer": 0,
-      "explanation": "Bound SO2 no longer protects. Free SO2 is what fights oxygen and microbes."
+      "answer": 1,
+      "explanation": "Bacteria and spoilage yeasts hide in pipes, pumps and barrels. Cleanliness prevents most faults."
     },
     {
       "type": "concept",
-      "title": "pH and dose",
-      "body": "Sulphur's effect depends on pH. At low pH, more acidic wines, a much larger share of free SO2 is in its active molecular form. So a high-pH wine needs much more sulphur for the same protection. This is one reason low-acid wines from hot climates can be more fragile.",
-      "highlight": "Lower pH, more effective SO2"
+      "title": "Clean, then protect",
+      "body": "Most faults start with poor hygiene, so wineries clean with hot water, steam and ozone. Then sulphur dioxide, SO2, protects the wine: it binds oxygen, preventing browning, and stops unwanted bacteria and yeasts.",
+      "highlight": "Hygiene first, then SO2"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What does sulphur dioxide do for a wine?",
+      "options": [
+        "Protects it from oxygen",
+        "Stops unwanted bacteria and yeasts",
+        "Adds sweetness",
+        "Adds colour"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "SO2 is an antioxidant and an antimicrobial. It adds no sweetness or colour."
+    },
+    {
+      "type": "concept",
+      "title": "Free SO2 and pH",
+      "body": "Part of the SO2 binds to other compounds and stops working; the active part is called free SO2. It works far better in acidic, low-pH wines, so low-acid wines from hot places need more to stay protected.",
+      "highlight": "Free SO2 does the work"
     },
     {
       "type": "trueFalse",
-      "prompt": "A wine with higher pH needs more SO2 for the same level of protection.",
+      "prompt": "A less acidic wine, with higher pH, needs more SO2 for the same protection.",
       "answer": true,
-      "explanation": "Yes. At higher pH less free SO2 is in the active molecular form, so more must be added."
+      "explanation": "At higher pH, less of the free SO2 is in its active form, so more must be added."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Clean equipment prevents most faults",
-        "SO2 is both antioxidant and antimicrobial",
-        "Free SO2 is the active part, and works better at low pH"
+        "SO2 protects against oxygen and microbes",
+        "Free SO2 is the active part, and works better in acidic wines"
       ]
     }
   ]

@@ -41,7 +41,7 @@
       "prompt": "What leads most Châteauneuf-du-Pape blends?",
       "options": [
         "Grenache",
-        "Cabernet",
+        "Cabernet Sauvignon",
         "Pinot Noir",
         "Merlot"
       ],
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Gredos Garnacha is known for being heavy and jammy.",
       "answer": false,
-      "explanation": "Not true. Altitude and granite make it fragrant and fresh."
+      "explanation": "Altitude and granite make it fragrant and fresh."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "mousseux"
       ],
       "answer": "naturels",
-      "explanation": "Vins doux naturels: fortified sweet wines."
+      "explanation": "Vins doux naturels: sweet wines fortified during fermentation."
     },
     {
       "type": "summary",

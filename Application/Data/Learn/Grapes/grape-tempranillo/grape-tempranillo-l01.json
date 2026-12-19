@@ -14,47 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Red fruit and leather",
-      "body": "Tempranillo gives medium to full-bodied wines with red cherry, strawberry, plum and dried fig, plus tobacco, leather and earth with age. Tannin is medium to high, acidity medium. Its fruit is fairly neutral, so oak and ageing shape it a lot. It's the third or fourth most planted red grape in the world.",
-      "highlight": "Cherry, leather, tobacco"
-    },
-    {
-      "type": "concept",
-      "title": "The early one",
-      "body": "Tempranillo comes from temprano, Spanish for early, because it ripens earlier than other Spanish grapes. DNA shows it's a cross of Albillo Mayor and Benedicto, probably from the Ebro valley. It has thick skins, giving deep colour, but naturally modest acidity, so it suits places with cool nights.",
-      "highlight": "Temprano: early"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does Tempranillo's name refer to?",
+      "prompt": "Tempranillo's name comes from temprano, Spanish for early. Early at what?",
       "options": [
-        "Its early ripening",
-        "Its red colour",
-        "Its tannin",
-        "A town"
+        "Ripening",
+        "Being bottled",
+        "Being drunk",
+        "Budding in winter"
       ],
       "answer": 0,
-      "explanation": "Temprano means early in Spanish."
+      "explanation": "It ripens earlier than most Spanish red grapes."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Young Tempranillo is ruby, with red fruit and soft tannin. Aged Rioja is paler, garnet, with dried fruit, leather, and vanilla, coconut or dill from American oak. Ribera del Duero is darker and more powerful. The combination of red fruit with leather and oak is a classic clue.",
-      "highlight": "Red fruit plus leather and oak"
+      "title": "Red fruit and leather",
+      "body": "Tempranillo gives medium to full-bodied reds with red cherry, strawberry, plum and dried fig, and with age tobacco, leather and earth. Tannin is medium to high, acidity medium. Its fruit is fairly neutral, so oak and time shape it a lot.",
+      "highlight": "Cherry, leather, tobacco"
     },
     {
       "type": "trueFalse",
       "prompt": "Tempranillo has naturally very high acidity.",
       "answer": false,
-      "explanation": "Not true. Its acidity is medium to modest, which is why cool nights or high sites help."
+      "explanation": "Its acidity is moderate, so cool nights help a lot."
+    },
+    {
+      "type": "concept",
+      "title": "Origins and clues",
+      "body": "DNA shows Tempranillo is a cross of Albillo Mayor and Benedicto, probably from the Ebro valley. Thick skins give deep colour. In the glass, look for red fruit with leather and, in aged Rioja, the vanilla, coconut or dill of American oak.",
+      "highlight": "Red fruit plus leather and oak"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "An aged Rioja Gran Reserva: which clues do you expect?",
+      "options": [
+        "Garnet colour",
+        "Leather and tobacco",
+        "Vanilla and coconut",
+        "Bright purple rim"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A purple rim belongs to young wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Tempranillo gives red fruit, leather and tobacco",
-        "Its name means early; it's a cross from the Ebro valley",
+        "Its name means early; its acidity is moderate",
         "Oak and ageing shape its style"
       ]
     }

@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels show the grape and Valle de Casablanca, often with Costa, the coastal descriptor added in 2011. Casablanca is part of the larger Aconcagua region. Chile's 85% rules apply. Many large Chilean wineries have Casablanca vineyards for their whites.",
-      "highlight": "Valle de Casablanca, Costa"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Casablanca Sauvignon Blanc suits Chilean seafood: ceviche, machas, razor clams, congrio, conger eel, and goat's cheese and salads. Chardonnay suits crab, chicken and creamy fish; Pinot Noir suits salmon and duck. Serve whites at 7 to 10 degrees, Pinot at 14 to 15.",
-      "highlight": "Ceviche and Chilean seafood"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish suits Casablanca Sauvignon Blanc?",
       "options": [
@@ -35,18 +23,32 @@
         "Roast lamb"
       ],
       "answer": 0,
-      "explanation": "Citrus and acidity match the lime-cured fish."
+      "explanation": "Citrus and acidity match lime-cured fish."
     },
     {
-      "type": "tip",
-      "body": "Valparaíso, near Casablanca, is famous for seafood, a natural pairing with the valley's crisp whites."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Labels show the grape and Valle de Casablanca, often with Costa, the word for coastal vineyards. Chile's 85% rules apply. Many big Chilean wineries grow their whites here.",
+      "highlight": "Valle de Casablanca, Costa"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Costa on a Chilean label means the vineyard is near the coast.",
+      "answer": true,
+      "explanation": "One of three position words."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Sauvignon suits ceviche, clams, conger eel and goat's cheese, or a moqueca. Chardonnay suits crab and creamy fish; Pinot Noir, salmon and duck. Serve whites at 7 to 10 °C.",
+      "highlight": "Ceviche and seafood"
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which foods suit Casablanca whites?",
+      "prompt": "Which suit Casablanca whites?",
       "options": [
         "Ceviche",
-        "Razor clams",
+        "Clams",
         "Goat's cheese",
         "Grilled steak"
       ],

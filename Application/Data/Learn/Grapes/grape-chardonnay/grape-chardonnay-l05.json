@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Champagne",
-      "body": "Chardonnay is about 30% of Champagne's vineyards, concentrated in the Côte des Blancs, on chalk. It brings finesse, acidity, citrus and floral notes, and the ability to age long. Grand Cru villages like Cramant, Avize, Le Mesnil-sur-Oger and Oger give some of its finest sparkling wines.",
-      "highlight": "Côte des Blancs, chalk"
-    },
-    {
-      "type": "concept",
-      "title": "Blanc de Blancs",
-      "body": "Blanc de Blancs, white from whites, is Champagne made only from white grapes, almost always Chardonnay. It's lean and citrus when young, developing brioche, hazelnut and toast with age. Salon, which makes only vintage Blanc de Blancs from Le Mesnil, and Krug's Clos du Mesnil are famous examples.",
-      "highlight": "Blanc de Blancs: white from whites"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Blanc de Blancs Champagne made from?",
+      "prompt": "A Champagne label says Blanc de Blancs. What's in the bottle?",
       "options": [
         "Only white grapes, usually Chardonnay",
         "Only Pinot Noir",
@@ -39,9 +27,21 @@
     },
     {
       "type": "concept",
+      "title": "The Côte des Blancs",
+      "body": "Chardonnay is about 30% of Champagne's vineyards, concentrated on the chalk of the Côte des Blancs, in villages like Cramant, Avize and Le Mesnil-sur-Oger. It brings finesse, acidity, citrus and flowers, and lets the wine age for a long time.",
+      "highlight": "Côte des Blancs, chalk"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Blanc de Blancs is lean when young and gains brioche and toast with age.",
+      "answer": true,
+      "explanation": "Long lees ageing and time in bottle bring those notes."
+    },
+    {
+      "type": "concept",
       "title": "Beyond Champagne",
-      "body": "Chardonnay is key in traditional method wines worldwide: Franciacorta, Trentodoc, Crémant de Bourgogne, English sparkling wine, Tasmania and California. Its high acidity in cool climates and neutral fruit take on the bready, toasty notes of lees ageing well.",
-      "highlight": "Franciacorta, England, Tasmania"
+      "body": "Chardonnay is key to traditional method sparkling wines worldwide: Franciacorta, Crémant de Bourgogne, England, Tasmania, California and Brazil's Serra Gaúcha, famous for its espumantes. Its acidity and neutral fruit take on bready lees notes beautifully.",
+      "highlight": "Franciacorta, England, Serra Gaúcha"
     },
     {
       "type": "selectMultiple",
@@ -49,7 +49,7 @@
       "options": [
         "Côte des Blancs",
         "Franciacorta",
-        "Tasmania",
+        "Serra Gaúcha",
         "Mosel"
       ],
       "answers": [
@@ -65,7 +65,7 @@
       "points": [
         "Chardonnay is about 30% of Champagne, mostly in the Côte des Blancs",
         "Blanc de Blancs is made only from white grapes",
-        "Franciacorta, England and Tasmania also use it"
+        "Franciacorta, England and the Serra Gaúcha use it too"
       ]
     }
   ]

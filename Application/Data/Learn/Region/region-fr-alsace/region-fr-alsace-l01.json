@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A narrow strip",
-      "body": "Alsace lies in north-east France, a narrow strip about 120 km long between the Vosges mountains to the west and the Rhine river to the east, on the border with Germany. Vineyards run along the lower slopes of the Vosges, from 200 to 450 m. Soils are a mosaic: granite, limestone, schist, sandstone, volcanic and marl.",
-      "highlight": "Vosges foothills, many soils"
-    },
-    {
-      "type": "concept",
-      "title": "Rain shadow",
-      "body": "The Vosges block wet westerly winds, so Alsace is one of France's driest regions; Colmar gets only about 500 mm of rain a year. Summers are warm and sunny, autumns long and dry. That lets grapes ripen fully in a northern latitude, around 48 degrees, giving ripe, aromatic wines with good acidity.",
-      "highlight": "One of France's driest regions"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why is Alsace so dry and sunny for its latitude?",
+      "prompt": "Alsace is in the far north-east of France, yet it's one of the country's driest, sunniest regions. Why?",
       "options": [
-        "The Vosges block rain from the west",
+        "The Vosges mountains block the rain",
         "It's on the Mediterranean",
-        "It's at high altitude",
+        "It's very high up",
         "It's irrigated"
       ],
       "answer": 0,
-      "explanation": "The mountains cast a rain shadow."
+      "explanation": "Wet westerly winds drop their rain on the Vosges before reaching Alsace."
     },
     {
       "type": "concept",
-      "title": "Between two countries",
-      "body": "Alsace changed hands between France and Germany several times: German from 1871 to 1918, and occupied again in 1940 to 1944. Its culture, architecture and grape names show both influences. It uses the tall, slim flûte bottle, required by law, and names grapes on labels, unlike most of France.",
+      "title": "Between mountain and river",
+      "body": "Alsace is a narrow strip between the Vosges mountains and the Rhine, on the German border. Long, dry, sunny autumns let grapes ripen fully this far north, giving ripe, aromatic whites with good acidity.",
+      "highlight": "Dry, sunny, aromatic"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Alsace has a single, uniform soil type.",
+      "answer": false,
+      "explanation": "It's a mosaic: granite, limestone, schist, sandstone, volcanic rock and marl."
+    },
+    {
+      "type": "concept",
+      "title": "Two countries",
+      "body": "Alsace changed hands between France and Germany several times. That shows in its villages and its wine: grape names on labels, unlike most of France, and the tall, slim flûte bottle, required by law.",
       "highlight": "French and German heritage"
     },
     {
@@ -57,7 +57,7 @@
         1,
         2
       ],
-      "explanation": "Blending 13 grapes is a southern Rhône practice."
+      "explanation": "Blending many grapes is a southern Rhône habit."
     },
     {
       "type": "summary",

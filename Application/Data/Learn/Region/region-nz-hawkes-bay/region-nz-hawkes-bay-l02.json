@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Chardonnay is Hawke's Bay's most planted grape overall.",
+      "answer": true,
+      "explanation": "Merlot is the most planted red."
+    },
+    {
       "type": "concept",
       "title": "Bordeaux grapes",
-      "body": "Merlot is the most planted red, with Cabernet Sauvignon, Cabernet Franc and Malbec, mostly in Bordeaux-style blends. They give medium to full-bodied wines with blackcurrant, plum, cedar and fresh acidity, more elegant than warmer New World examples. Merlot ripens more reliably than Cabernet here.",
-      "highlight": "Merlot-led Bordeaux blends"
+      "body": "Merlot leads, with Cabernet Sauvignon, Cabernet Franc and Malbec, mostly in blends like Bordeaux's. They give cassis, plum and cedar with fresh acidity, more elegant than warmer New World reds.",
+      "highlight": "Merlot-led blends"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "How is Hawke's Bay Syrah usually described?",
+      "options": [
+        "Peppery and medium-bodied",
+        "Very sweet",
+        "Jammy and heavy",
+        "White"
+      ],
+      "answer": 0,
+      "explanation": "Closer to France's northern Rhône than to Barossa Shiraz."
     },
     {
       "type": "concept",
       "title": "Syrah and Chardonnay",
-      "body": "Syrah does very well: peppery, floral and medium-bodied, closer to the northern Rhône than to Barossa Shiraz. Chardonnay is Hawke's Bay's most planted grape overall, giving ripe yet fresh wines with stone fruit and citrus, often barrel-fermented. Sauvignon Blanc and Pinot Gris also grow.",
+      "body": "Syrah is peppery and floral, with violets. Chardonnay is ripe yet fresh, with stone fruit and citrus, often fermented in barrel.",
       "highlight": "Peppery Syrah, rich Chardonnay"
     },
     {
@@ -35,7 +53,7 @@
         },
         {
           "left": "Syrah",
-          "right": "Peppery, Rhône-like"
+          "right": "Peppery, floral"
         },
         {
           "left": "Chardonnay",
@@ -43,33 +61,17 @@
         },
         {
           "left": "Cabernet Sauvignon",
-          "right": "Blackcurrant, in blends"
+          "right": "Cassis, in blends"
         }
       ],
       "explanation": "Hawke's Bay is New Zealand's red heartland."
     },
     {
-      "type": "tip",
-      "body": "Hawke's Bay Syrah is a good alternative to northern Rhône Syrah, with similar black pepper and violet."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "How is Hawke's Bay Syrah usually described?",
-      "options": [
-        "Peppery and medium-bodied, Rhône-like",
-        "Very sweet",
-        "Jammy and 16% alcohol",
-        "White"
-      ],
-      "answer": 0,
-      "explanation": "Its moderate climate gives a cooler style."
-    },
-    {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Merlot leads Bordeaux-style blends",
-        "Syrah is peppery and Rhône-like",
+        "Merlot leads blends in the Bordeaux style",
+        "Syrah is peppery and floral",
         "Chardonnay is the most planted grape overall"
       ]
     }

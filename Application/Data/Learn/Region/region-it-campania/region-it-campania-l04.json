@@ -46,13 +46,13 @@
         "Primitivo"
       ],
       "answer": 0,
-      "explanation": "At least 85% Aglianico."
+      "explanation": "Aglianico."
     },
     {
       "type": "trueFalse",
       "prompt": "Irpinia has a hot, coastal climate.",
       "answer": false,
-      "explanation": "Not true. Altitude makes it cool, almost continental."
+      "explanation": "Altitude makes it cool, almost continental."
     },
     {
       "type": "selectMultiple",
@@ -68,7 +68,7 @@
         1,
         2
       ],
-      "explanation": "It's a white wine with little tannin."
+      "explanation": "It's a white with little tannin."
     },
     {
       "type": "fillBlank",

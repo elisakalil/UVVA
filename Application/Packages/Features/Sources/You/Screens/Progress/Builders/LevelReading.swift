@@ -7,7 +7,8 @@ import Foundation
 struct LevelReading {
     private static let order = ["Essentials", "Intermediate", "Advanced", "Expert"]
 
-    func build(path: [Course], completed: Set<String>) -> ProgressLevel? {
+    /// `lessonsDone`: the lessons finished, so the bar moves with every lesson, not only when a level is done.
+    func build(path: [Course], completed: Set<String>, lessonsDone: Set<String> = []) -> ProgressLevel? {
         let byLevel = Dictionary(grouping: path.filter { $0.level != nil }, by: { $0.level ?? "" })
         let levels = Self.order.compactMap { level in
             byLevel[level].map { (level: level, courses: $0.sorted { ($0.order, $0.id) < ($1.order, $1.id) }) }
@@ -18,6 +19,13 @@ struct LevelReading {
         let done = current.courses.filter { completed.contains($0.id) }
         let left = current.courses.filter { !completed.contains($0.id) }
         let name = Self.name(current.level)
+        // The lessons of the level: a finished module counts all of its own.
+        let lessons = current.courses.reduce(0) { $0 + $1.lessons.count }
+        let lessonsFinished = current.courses.reduce(0) { total, course in
+            total + (completed.contains(course.id) ? course.lessons.count
+                : course.lessons.filter { lessonsDone.contains($0.id) }.count)
+        }
+        let fraction = left.isEmpty ? 1 : (lessons > 0 ? Double(lessonsFinished) / Double(lessons) : 0)
 
         let count = String(localized: "\(done.count) of \(current.courses.count) modules", bundle: .module)
         let line: String = if left.isEmpty {
@@ -33,7 +41,9 @@ struct LevelReading {
         let items = left.map { ProgressStatItem(id: $0.id, title: $0.title, detail: "", group: leftGroup, chips: [], courseID: $0.id) }
             + done.map { ProgressStatItem(id: $0.id, title: $0.title, detail: "", group: doneGroup, chips: []) }
         return ProgressLevel(name: name, levels: levels.map { Self.name($0.level) }, index: left.isEmpty ? levels.count : index,
-                             line: line,
+                             line: line, fraction: fraction,
+                             lessonsLine: left.isEmpty ? line
+                                : String(localized: "\(lessonsFinished) of \(lessons) lessons in this level", bundle: .module),
                              sheet: ProgressStat(value: "", label: name, items: items, note: line, groupOrder: [leftGroup, doneGroup]))
     }
 

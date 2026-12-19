@@ -30,7 +30,7 @@
           "right": "Vouvray and Chinon"
         },
         {
-          "left": "Central Vineyards",
+          "left": "The Centre",
           "right": "Sancerre"
         }
       ],
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Saumur makes traditional method sparkling wine.",
       "answer": true,
-      "explanation": "Yes, Saumur Brut, mainly from Chenin Blanc."
+      "explanation": "Saumur Brut, mainly from Chenin Blanc."
     },
     {
       "type": "selectMultiple",
@@ -80,7 +80,7 @@
         "avec"
       ],
       "answer": "sur",
-      "explanation": "Sur lie."
+      "explanation": "Sur lie, on the lees."
     },
     {
       "type": "summary",

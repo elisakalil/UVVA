@@ -14,43 +14,34 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Lebanon's Bekaa Valley, a famous estate blends Cinsault with Cabernet and Carignan into reds that last decades. Which one?",
+      "options": [
+        "Château Musar",
+        "Château Margaux",
+        "Penfolds Grange",
+        "Vega Sicilia"
+      ],
+      "answer": 0,
+      "explanation": "Château Musar is a rare chance to taste aged Cinsault."
+    },
+    {
       "type": "concept",
       "title": "France and beyond",
-      "body": "Cinsault grows across the Languedoc, Provence and the southern Rhône, mainly as a blending grape and in rosé. It was widely planted in Algeria and Morocco, and Lebanon's Bekaa Valley uses it, notably at Château Musar. South Africa and Chile's Itata Valley have old plantings.",
+      "body": "Cinsault grows across the Languedoc, Provence and southern Rhône, mostly in blends and rosé. It was widely planted in Algeria and Morocco. Lebanon's Bekaa Valley, South Africa and Chile's Itata Valley have old plantings.",
       "highlight": "Languedoc, Lebanon, South Africa, Chile"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Cinsault is one of the 13 grapes allowed in Châteauneuf-du-Pape.",
+      "answer": true,
+      "explanation": "It adds perfume and softness to Grenache and Syrah."
     },
     {
       "type": "concept",
       "title": "In blends",
-      "body": "In Châteauneuf-du-Pape and Côtes du Rhône, Cinsault adds perfume and softness to Grenache and Syrah. In the Languedoc, it softens Carignan. Its low tannin and freshness make blends more approachable. It's one of 13 grapes allowed in Châteauneuf.",
-      "highlight": "Softness and perfume in blends"
-    },
-    {
-      "type": "matchPairs",
-      "prompt": "Match each place to its Cinsault.",
-      "pairs": [
-        {
-          "left": "Provence",
-          "right": "Rosé blends"
-        },
-        {
-          "left": "Bekaa Valley",
-          "right": "Château Musar"
-        },
-        {
-          "left": "Itata",
-          "right": "Chilean old vines"
-        },
-        {
-          "left": "Châteauneuf-du-Pape",
-          "right": "One of 13 grapes"
-        }
-      ],
-      "explanation": "Cinsault spread around the Mediterranean and beyond."
-    },
-    {
-      "type": "tip",
-      "body": "Chile's Itata Valley has old, dry-farmed Cinsault vines planted long ago. Young producers there now make light, fresh, affordable reds from them."
+      "body": "In the Rhône, Cinsault adds perfume and softness to Grenache and Syrah. In the Languedoc, it softens Carignan. In Chile's Itata, old dry-farmed vines now give young producers light, fresh, affordable reds.",
+      "highlight": "Softness and perfume"
     },
     {
       "type": "selectMultiple",
@@ -72,9 +63,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Cinsault grows across the south of France and beyond",
+        "Cinsault grows across southern France and beyond",
         "It softens and perfumes blends",
-        "Lebanon, South Africa and Chile have notable plantings"
+        "Lebanon, South Africa and Chile have old plantings"
       ]
     }
   ]

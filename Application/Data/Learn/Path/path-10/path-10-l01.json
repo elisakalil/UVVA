@@ -8,44 +8,44 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
+    "Explain why Cabernet needs warmth",
     "Describe Cabernet in Bordeaux's Left Bank",
-    "Compare Napa, Chile and Australia",
-    "Explain why Cabernet needs warmth"
+    "Compare Napa, Chile and Australia"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The Left Bank",
-      "body": "Cabernet Sauvignon is a cross of Cabernet Franc and Sauvignon Blanc, born in Bordeaux in the 17th century. On the gravel soils of the Médoc, which drain well and store heat, it leads the blend in wines like Pauillac and Margaux. The style: blackcurrant, cedar, high tannin and acidity, built to age.",
-      "highlight": "Gravel plus Cabernet: the Médoc"
+      "type": "multipleChoice",
+      "prompt": "A Cabernet Sauvignon from a cold year smells of green bell pepper. Why?",
+      "options": [
+        "It was aged in the wrong barrel",
+        "The grapes didn't fully ripen",
+        "It is a fault in the cork",
+        "Bell pepper was added"
+      ],
+      "answer": 1,
+      "explanation": "Cabernet ripens late. In cool years its green notes don't break down, so the wine smells of bell pepper."
     },
     {
       "type": "concept",
-      "title": "Late ripening",
-      "body": "Cabernet buds and ripens late. In cool years it can keep a green pepper note, from pyrazines that only break down with full ripeness. That's why it needs warm, well-drained sites. Warm regions like Napa Valley give riper blackcurrant, softer tannins and 14.5% alcohol or more.",
+      "title": "A late ripener",
+      "body": "Cabernet buds and ripens late, so it needs warmth. In Bordeaux's Médoc, on the Left Bank, it grows on gravel, which drains and stores heat. The result: blackcurrant, cedar, firm tannin, wines like Pauillac built to age.",
       "highlight": "Late ripener: needs warmth"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why does Cabernet Sauvignon thrive on the gravel of the Médoc?",
-      "options": [
-        "Gravel is very fertile",
-        "Gravel drains and stores heat, helping a late ripener",
-        "Gravel keeps vines cool",
-        "Gravel adds sugar to grapes"
-      ],
-      "answer": 1,
-      "explanation": "Gravel warms the roots and drains water, both helping a late-ripening grape in a moderate climate."
+      "type": "trueFalse",
+      "prompt": "Gravel helps Cabernet ripen in the Médoc.",
+      "answer": true,
+      "explanation": "Gravel drains water and stores the day's heat, both helping a late-ripening grape."
     },
     {
       "type": "concept",
       "title": "Napa, Chile and Australia",
-      "body": "Napa Valley made Cabernet famous in the New World after the Judgment of Paris in 1976. Chile's Maipo gives ripe blackcurrant with a minty note. Australia's Coonawarra, on red terra rossa soil, gives eucalyptus and mint; Margaret River gives an elegant, Bordeaux-like style.",
-      "highlight": "Napa, Maipo, Coonawarra, Margaret River"
+      "body": "Napa Valley made Cabernet famous in the New World: ripe, rich, often 14.5% alcohol. Chile's Maipo gives ripe blackcurrant with a minty note. Australia's Coonawarra, on red soil, gives mint and eucalyptus.",
+      "highlight": "Napa, Maipo, Coonawarra"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each region to its Cabernet character.",
+      "prompt": "Match each place to its Cabernet.",
       "pairs": [
         {
           "left": "Pauillac",
@@ -64,15 +64,15 @@
           "right": "Ripe fruit, minty note"
         }
       ],
-      "explanation": "Cabernet keeps its blackcurrant core while place changes the rest."
+      "explanation": "Cabernet keeps its blackcurrant core while the place changes the rest."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Cabernet leads the blends of Bordeaux's gravelly Left Bank",
-        "As a late ripener it needs warmth, or it tastes green",
-        "Napa, Maipo, Coonawarra and Margaret River each give a distinct style"
+        "Cabernet ripens late and tastes green without warmth",
+        "It leads the blends of Bordeaux's gravelly Left Bank",
+        "Napa, Maipo and Coonawarra each give a distinct style"
       ]
     }
   ]

@@ -10,20 +10,26 @@
   "objectives": [
     "Judge quality with clear criteria",
     "Decide whether a wine is ready to drink",
-    "Write a full conclusion"
+    "Write a conclusion with reasons"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "BLIC",
-      "body": "Quality can be judged with four criteria, often remembered as BLIC: balance, length, intensity and complexity. A wine with all four is outstanding; with three, very good; two, good; one, acceptable. Faulty wines are poor. This avoids judging by personal taste alone.",
-      "highlight": "Balance, length, intensity, complexity"
+      "type": "multipleChoice",
+      "prompt": "You love a wine; an expert finds it short and simple. How can quality be judged beyond personal taste?",
+      "options": [
+        "By the price",
+        "With fixed criteria: balance, length, intensity, complexity",
+        "By the label",
+        "By the colour"
+      ],
+      "answer": 1,
+      "explanation": "Fixed criteria let two people agree on quality, even if they like different wines."
     },
     {
       "type": "concept",
-      "title": "Readiness",
-      "body": "Readiness asks whether the wine will improve. A wine with high concentration, firm tannin or acidity and youthful aromas may gain complexity with time. A wine already fully developed, or light and fruity, should be drunk now. Wines past their best are too old. Grape, region and vintage help you decide.",
-      "highlight": "Structure plus concentration means potential"
+      "title": "BLIC",
+      "body": "Quality can be judged by four criteria, remembered as BLIC: balance, length, intensity and complexity. All four: outstanding. Three: very good. Two: good. One: acceptable. A faulty wine is poor.",
+      "highlight": "Balance, length, intensity, complexity"
     },
     {
       "type": "matchPairs",
@@ -46,13 +52,13 @@
           "right": "How many different flavours?"
         }
       ],
-      "explanation": "Together they judge quality without relying on personal taste."
+      "explanation": "Together they judge quality without relying on personal taste alone."
     },
     {
       "type": "concept",
-      "title": "Writing the conclusion",
-      "body": "A full conclusion states quality and readiness, with reasons. For example: Very good. Balanced, with high acidity matched by intense fruit, a long finish, but limited complexity. Can drink now, but has potential for ageing. Reasons make your conclusion useful to others and to your future self.",
-      "highlight": "Verdict plus reasons"
+      "title": "Readiness",
+      "body": "Will the wine improve? High concentration with firm tannin or acidity and youthful aromas suggests potential. Light, fruity or fully developed wines should be drunk now. State the verdict with reasons.",
+      "highlight": "Structure plus concentration means potential"
     },
     {
       "type": "selectMultiple",

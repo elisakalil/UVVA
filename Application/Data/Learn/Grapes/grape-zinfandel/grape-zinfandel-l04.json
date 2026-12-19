@@ -10,20 +10,26 @@
   "objectives": [
     "Explain why old Zinfandel vines matter",
     "Describe field blends",
-    "Name the Historic Vineyard Society"
+    "Know who protects old vineyards"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Old vines",
-      "body": "Some Californian Zinfandel vineyards date from the 1880s, having survived phylloxera and Prohibition. During Prohibition, from 1920 to 1933, Zinfandel was popular with home winemakers, so many vines were kept. Old, head-trained vines give low yields and concentrated, balanced fruit. Lodi and Sonoma have many.",
-      "highlight": "Vines from the 1880s survived"
+      "type": "multipleChoice",
+      "prompt": "Some Californian Zinfandel vines date from the 1880s. During Prohibition, what kept many of them alive?",
+      "options": [
+        "People making wine at home",
+        "Government subsidies",
+        "Tourism",
+        "Grape juice factories alone"
+      ],
+      "answer": 0,
+      "explanation": "Home winemaking was allowed, and Zinfandel was popular for it."
     },
     {
       "type": "concept",
-      "title": "Field blends",
-      "body": "Many old Zinfandel vineyards are field blends: Zinfandel interplanted with Petite Sirah, Carignan, Alicante Bouschet, Mourvèdre and others. Grapes are picked and fermented together. Petite Sirah adds colour and tannin, Carignan acidity. These mixed vineyards reflect how 19th century immigrants planted.",
-      "highlight": "Interplanted, co-fermented"
+      "title": "Old vines",
+      "body": "Old, head-trained vines, free-standing without a trellis, give low yields and concentrated, balanced fruit. Lodi and Sonoma have many.",
+      "highlight": "Free-standing old vines"
     },
     {
       "type": "selectMultiple",
@@ -43,9 +49,9 @@
     },
     {
       "type": "concept",
-      "title": "Heritage",
-      "body": "The Historic Vineyard Society, founded in 2011, records Californian vineyards planted at least 50 years ago that still produce. It has helped protect old Zinfandel vineyards from being replanted with more profitable grapes. Producers like Ridge, Turley and Bedrock champion them.",
-      "highlight": "Historic Vineyard Society, 2011"
+      "title": "Field blends",
+      "body": "Many old vineyards are field blends: Zinfandel planted together with Petite Sirah, Carignan and others, picked and fermented together. The Historic Vineyard Society, founded in 2011, protects them.",
+      "highlight": "Planted together, fermented together"
     },
     {
       "type": "matchPairs",

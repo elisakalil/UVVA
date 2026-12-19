@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Most of Casablanca's vineyards are white grapes, unusual in red-loving Chile.",
+      "answer": true,
+      "explanation": "About three-quarters are white."
+    },
+    {
       "type": "concept",
       "title": "Sauvignon Blanc",
-      "body": "Sauvignon Blanc is Casablanca's leading grape, giving crisp wines with citrus, grapefruit, passion fruit, cut grass and a herbal, saline note. The cool climate keeps acidity high and green aromas fresh. It's often compared with New Zealand's style, though usually a little less pungent.",
+      "body": "Sauvignon Blanc leads: crisp, with citrus, grapefruit, passion fruit, cut grass and a salty, herbal note. It's often compared with New Zealand's, a little less intense, and often great value.",
       "highlight": "Crisp, citrus, herbal"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why do white grapes dominate Casablanca?",
+      "options": [
+        "The cool climate keeps them fresh",
+        "Red grapes are banned",
+        "They're required by law",
+        "The soil is chalk"
+      ],
+      "answer": 0,
+      "explanation": "Cool conditions suit whites."
     },
     {
       "type": "concept",
       "title": "Chardonnay and Pinot Noir",
-      "body": "Chardonnay gives fresh, citrus and stone fruit wines, often with some oak and lees. Pinot Noir gives light, fresh reds with red cherry and strawberry. Syrah, from cooler sites, gives peppery wines. About three-quarters of Casablanca's vineyards are white, which is unusual in red-dominated Chile.",
-      "highlight": "About three-quarters white"
+      "body": "Chardonnay is fresh, with citrus and stone fruit, sometimes with some oak. Pinot Noir gives light reds with cherry and strawberry; Syrah from cool sites is peppery.",
+      "highlight": "Chardonnay, Pinot, cool Syrah"
     },
     {
       "type": "matchPairs",
@@ -35,7 +53,7 @@
         },
         {
           "left": "Chardonnay",
-          "right": "Fresh, citrus, some oak"
+          "right": "Fresh, some oak"
         },
         {
           "left": "Pinot Noir",
@@ -47,22 +65,6 @@
         }
       ],
       "explanation": "Casablanca focuses on cool-climate grapes."
-    },
-    {
-      "type": "tip",
-      "body": "Casablanca Sauvignon Blanc is often great value, with fresh, zesty fruit similar to New Zealand's."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why do white grapes dominate Casablanca?",
-      "options": [
-        "The cool climate suits them",
-        "They're required by law",
-        "Red grapes are banned",
-        "The soil is chalk"
-      ],
-      "answer": 0,
-      "explanation": "Cool conditions keep whites fresh."
     },
     {
       "type": "summary",

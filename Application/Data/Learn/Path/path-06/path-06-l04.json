@@ -14,34 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Heat and wine",
-      "body": "Chilli heat, from capsaicin, is not a taste but a feeling of burning. In the mouth it makes alcohol feel hotter, and it makes tannin and bitterness more aggressive. A high-alcohol, tannic red with a hot curry can feel like fire. The wine also loses fruit.",
-      "highlight": "Chilli amplifies alcohol, tannin, bitterness"
-    },
-    {
-      "type": "concept",
-      "title": "Why sugar helps",
-      "body": "Sugar and low alcohol calm the burn. Capsaicin dissolves in alcohol and fat, so strong drinks spread it around the mouth. A touch of sweetness and moderate alcohol soothe instead. An off-dry Riesling at 9 or 10% alcohol is a classic match for spicy Thai or Sichuan food.",
-      "highlight": "Off-dry and low alcohol calm the heat"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which wine is the best match for a hot Thai curry?",
+      "prompt": "Imagine a hot Thai curry with a 15% red full of tannin. What happens in your mouth?",
       "options": [
-        "A 15% Zinfandel",
-        "A tannic young Barolo",
-        "An off-dry Riesling at 10%",
-        "A high-alcohol oaked Chardonnay"
+        "The heat calms down",
+        "The burn gets stronger",
+        "The wine tastes sweeter",
+        "Nothing changes"
       ],
-      "answer": 2,
-      "explanation": "Lower alcohol and a touch of sugar calm chilli heat. High alcohol and tannin make it burn more."
+      "answer": 1,
+      "explanation": "Chilli makes alcohol feel hotter and tannin more aggressive, so a strong, tannic red turns the curry into fire."
     },
     {
       "type": "concept",
-      "title": "Other good options",
-      "body": "Fruity, aromatic whites like Gewürztraminer handle spice well. Among reds, choose low-tannin, juicy wines served slightly cool, such as Beaujolais. Fruity rosé also works. Avoid big oak, high alcohol and firm tannin.",
-      "highlight": "Fruity, aromatic, low tannin, moderate alcohol"
+      "title": "Chilli turns things up",
+      "body": "Chilli heat is a burning feeling, not a taste. It makes alcohol feel hotter and tannin and bitterness more aggressive. Sugar and lower alcohol calm it: an off-dry Riesling at 9 or 10% is a classic match.",
+      "highlight": "Off-dry and low alcohol calm the heat"
     },
     {
       "type": "selectMultiple",
@@ -59,6 +47,18 @@
         3
       ],
       "explanation": "High alcohol, firm tannin and heavy oak all clash with heat. Sugar and lower alcohol help."
+    },
+    {
+      "type": "concept",
+      "title": "Other good options",
+      "body": "Fruity, aromatic whites like Gewürztraminer handle spice well. Among reds, pick juicy, low-tannin wines served slightly cool, like Beaujolais. Fruity rosé works too. Avoid big oak, high alcohol and firm tannin.",
+      "highlight": "Fruity, aromatic, low tannin, moderate alcohol"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "A juicy Beaujolais served slightly cool can work with spicy food.",
+      "answer": true,
+      "explanation": "It is fruity, low in tannin and moderate in alcohol, so it refreshes instead of adding to the burn."
     },
     {
       "type": "summary",

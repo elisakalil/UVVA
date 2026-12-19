@@ -14,20 +14,8 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Alto Adige labels are often bilingual: Alto Adige or Südtirol, Pinot Grigio or Ruländer, Lagrein or Lagrein Dunkel. Most wines are varietal, named by grape. Trentino labels name the grape or Trentodoc. Kellerei or Cantina means a winery, often a co-operative.",
-      "highlight": "Bilingual, varietal labels"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "The region's food blends Italian and Austrian: speck, smoked ham; canederli, bread dumplings; strudel; polenta; and mountain cheeses. Pinot Bianco and Pinot Grigio suit speck and light dishes; Gewürztraminer suits spicy food and cheese; Lagrein suits game, goulash and grilled meat; Trentodoc suits aperitifs and fried food.",
-      "highlight": "Speck, canederli, mountain cheese"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which wine suits speck and light dishes?",
+      "prompt": "A plate of speck, the region's smoked ham. Which wine?",
       "options": [
         "Pinot Bianco",
         "Amarone",
@@ -38,20 +26,51 @@
       "explanation": "A crisp Alpine white suits the smoky ham."
     },
     {
-      "type": "tip",
-      "body": "Try Lagrein with goulash, a dish of Austrian heritage still common in Alto Adige."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "Alto Adige labels are often bilingual: Alto Adige or Südtirol. Most wines are named by grape. Kellerei or Cantina means winery, often a co-operative.",
+      "highlight": "Bilingual, grape-named labels"
     },
     {
       "type": "trueFalse",
       "prompt": "Most Alto Adige wines are named by grape.",
       "answer": true,
-      "explanation": "Yes, most are varietal wines."
+      "explanation": "Most are single-grape wines."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "The food mixes Italy and Austria: speck, bread dumplings, strudel, polenta and mountain cheese. Gewürztraminer suits spicy food; Lagrein suits game and goulash; Trentodoc suits aperitifs and fried food.",
+      "highlight": "Speck, dumplings, mountain cheese"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each dish to a wine.",
+      "pairs": [
+        {
+          "left": "Speck",
+          "right": "Pinot Bianco"
+        },
+        {
+          "left": "Goulash",
+          "right": "Lagrein"
+        },
+        {
+          "left": "Spicy Asian food",
+          "right": "Gewürztraminer"
+        },
+        {
+          "left": "Fried snacks",
+          "right": "Trentodoc"
+        }
+      ],
+      "explanation": "Alpine wines for Alpine food."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels are often bilingual and varietal",
+        "Labels are often bilingual and named by grape",
         "Pinot Bianco suits speck; Lagrein suits game",
         "Trentodoc suits aperitifs"
       ]

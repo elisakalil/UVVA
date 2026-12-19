@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Grapey and floral",
-      "body": "Muscat is one of the few wine grapes whose wine smells of fresh grapes. Add orange blossom, rose, elderflower, peach and orange peel. Muscat wines can be dry, sweet, sparkling or fortified, from light Moscato d'Asti to rich Rutherglen Muscat. It's one of the oldest known grape families.",
-      "highlight": "Fresh grapes and orange blossom"
-    },
-    {
-      "type": "concept",
-      "title": "Terpenes",
-      "body": "Muscat's aroma comes from high levels of terpenes, especially linalool, floral and citrus, and geraniol, rose. These compounds are present in the grape itself, which is why the wine smells like eating the fruit. Many Muscats are also table grapes and raisins.",
-      "highlight": "Linalool and geraniol"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which compounds give Muscat its grapey, floral aroma?",
+      "prompt": "Which wine smells exactly like biting into a fresh, sweet grape?",
       "options": [
-        "Terpenes, like linalool and geraniol",
-        "Pyrazines",
-        "Tannins",
-        "Rotundone"
+        "Muscat",
+        "Cabernet Sauvignon",
+        "Chardonnay",
+        "Sauvignon Blanc"
       ],
       "answer": 0,
-      "explanation": "Terpenes, abundant in Muscat, give floral and grape aromas."
+      "explanation": "Muscat is one of the few grapes whose wine smells of grapes."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "If a wine smells exactly like fresh grapes, with orange blossom, it's almost certainly Muscat. Dry Muscat is a surprise: aromatic like a sweet wine, but dry on the palate. Compared with Gewürztraminer, Muscat is more grapey and floral, less lychee and spice.",
-      "highlight": "Smells like grapes"
+      "title": "Grapey and floral",
+      "body": "Muscat wine smells of fresh grapes, orange blossom, rose, peach and orange peel. It's made dry, sweet, sparkling or fortified, from light Moscato d'Asti to rich Rutherglen. In Brazil, the Serra Gaúcha's sparkling Moscatel is a favourite.",
+      "highlight": "Fresh grapes and orange blossom"
     },
     {
       "type": "trueFalse",
       "prompt": "All Muscat wines are sweet.",
       "answer": false,
-      "explanation": "Not true. Muscat is made dry, for example in Alsace, as well as sweet and fortified."
+      "explanation": "Alsace and Austria make dry Muscat."
+    },
+    {
+      "type": "concept",
+      "title": "Terpenes",
+      "body": "Muscat's aroma comes from terpenes, especially linalool, floral and citrus, and geraniol, rose. They're in the grape itself, so the wine smells like eating the fruit. Next to Gewürztraminer, Muscat is more grapey, with less lychee and spice.",
+      "highlight": "Linalool and geraniol"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which aromas point to Muscat?",
+      "options": [
+        "Fresh grape",
+        "Orange blossom",
+        "Rose",
+        "Green pepper"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Green pepper suggests Cabernet or Sauvignon Blanc."
     },
     {
       "type": "summary",

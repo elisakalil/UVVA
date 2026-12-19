@@ -10,44 +10,49 @@
   "objectives": [
     "Describe white Hermitage",
     "Explain how it ages",
-    "Explain the role of oak"
+    "Explain what keeps it alive"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "A great white wine can go quiet for years and then open up again.",
+      "answer": true,
+      "explanation": "White Hermitage is famous for it."
+    },
+    {
       "type": "concept",
       "title": "The hill",
-      "body": "Hermitage is a single granite hill above Tain-l'Hermitage, facing south. About a quarter of its wine is white, mostly Marsanne with some Roussanne. The granite and loess, with full southern sun, give rich, powerful whites. Chapoutier and Jean-Louis Chave are famous producers.",
+      "body": "Hermitage is a single south-facing granite hill above Tain-l'Hermitage. About a quarter of its wine is white, mostly Marsanne with some Roussanne. Granite and full southern sun give rich, powerful whites. Chapoutier and Jean-Louis Chave are famous names.",
       "highlight": "Mostly Marsanne on granite"
     },
     {
-      "type": "concept",
-      "title": "A strange ageing curve",
-      "body": "White Hermitage is rich and fruity when young, then often closes up for several years, from about year 3 to 10, showing little aroma. After that, it opens again with honey, nuts, beeswax and dried fruit. The best can age 20 to 50 years, despite modest acidity, thanks to their concentration and phenolics.",
-      "highlight": "Closes, then reopens"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "White Hermitage often goes through a closed, quiet phase before opening again with age.",
-      "answer": true,
-      "explanation": "Yes. Many go quiet for several years, then develop honey and nutty complexity."
-    },
-    {
-      "type": "concept",
-      "title": "Oak and style",
-      "body": "Producers make white Hermitage in different ways: some ferment and age in oak barrels for richness; others use old wood or steel to keep purity. Some sweet vin de paille, from dried grapes, is made in tiny amounts. Crozes-Hermitage whites are lighter and more affordable.",
-      "highlight": "Oaked or pure; sweet vin de paille"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why can white Hermitage age for decades?",
+      "prompt": "White Hermitage has only modest acidity. What lets it age for decades?",
       "options": [
         "Concentration and phenolics",
         "Very high acidity",
         "Added sugar",
-        "Sparkling pressure"
+        "Bubbles"
       ],
       "answer": 0,
-      "explanation": "Its acidity is modest; concentration and phenolic structure carry it."
+      "explanation": "Phenolics are compounds from the skins that give structure."
+    },
+    {
+      "type": "concept",
+      "title": "A strange ageing curve",
+      "body": "Young white Hermitage is rich and fruity, then often closes up from about year 3 to 10. Then it reopens with honey, nuts and beeswax; the best last 20 to 50 years. A tiny amount of sweet vin de paille, from dried grapes, is also made.",
+      "highlight": "Closes, then reopens"
+    },
+    {
+      "type": "ordering",
+      "prompt": "Order the life of a great white Hermitage.",
+      "items": [
+        "Rich and fruity",
+        "Quiet and closed",
+        "Honey and nuts appear",
+        "Beeswax and dried fruit"
+      ],
+      "explanation": "It closes for a few years, then reopens with more complexity."
     },
     {
       "type": "summary",

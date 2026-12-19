@@ -14,44 +14,56 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "A ten-year-old Hunter Valley Sémillon smells of toast and honey, yet it never saw oak. Where do those notes come from?",
+      "options": [
+        "Years of ageing in bottle",
+        "Hidden oak chips",
+        "Added honey",
+        "Noble rot"
+      ],
+      "answer": 0,
+      "explanation": "Bottle age alone builds them."
+    },
+    {
       "type": "concept",
       "title": "Picked early",
-      "body": "The Hunter Valley, north of Sydney, is hot and humid, with rain often at harvest. Growers pick Sémillon early, at around 10 to 11% alcohol, before the rain and rot. The wines are fermented in steel, without oak or malolactic, and bottled early. Young, they're lean, lemony and grassy, with high acidity.",
-      "highlight": "Picked early at 10 to 11%"
+      "body": "The Hunter Valley, north of Sydney, is hot and humid, with rain often at harvest. Growers pick Sémillon early, at about 10 to 11% alcohol, before rain and rot. It's made in steel, without oak, and bottled early. Young, it's lean, lemony and grassy.",
+      "highlight": "Picked early, unoaked"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Hunter Valley Sémillon is picked very ripe, with high alcohol.",
+      "answer": false,
+      "explanation": "It's picked early, at about 10 to 11%."
     },
     {
       "type": "concept",
       "title": "The transformation",
-      "body": "With 5 to 10 years in bottle, often under screw cap, Hunter Sémillon transforms: it develops toast, honey, lanolin, lemon curd and nutty notes, as if it had been oaked. It isn't: these flavours come from bottle ageing. The best can age 20 years or more.",
+      "body": "After five to ten years in bottle, often under screw cap, Hunter Sémillon transforms: toast, honey, lanolin and lemon curd appear, as if it had been oaked. It wasn't. The best age 20 years or more. Try a young and an old one side by side.",
       "highlight": "Toast and honey without oak"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Hunter Valley Sémillon's toasty notes come from oak ageing.",
-      "answer": false,
-      "explanation": "Not true. It's usually unoaked; toast and honey develop with bottle age."
-    },
-    {
-      "type": "tip",
-      "body": "If you find a 10-year-old Hunter Valley Sémillon, open it next to a young one. The difference shows how far bottle ageing can take a simple, unoaked wine."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Hunter Sémillon picked so early?",
+      "type": "selectMultiple",
+      "prompt": "Which describe a young Hunter Sémillon?",
       "options": [
-        "To avoid harvest rain and rot, and keep acidity",
-        "To make it sweet",
-        "To raise alcohol",
-        "Because it's a red grape"
+        "Lean",
+        "Lemony",
+        "High acidity",
+        "Toasty from new oak"
       ],
-      "answer": 0,
-      "explanation": "Early picking keeps freshness and avoids the region's harvest rains."
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Young Hunter Sémillon is unoaked."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Hunter Sémillon is picked early, at 10 to 11%, unoaked",
+        "Hunter Sémillon is picked early and made without oak",
         "Young, it's lean and lemony",
         "With age it gains toast and honey, without oak"
       ]

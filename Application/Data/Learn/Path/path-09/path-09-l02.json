@@ -9,47 +9,47 @@
   "isReview": false,
   "objectives": [
     "Compare Loire and Marlborough Sauvignon Blanc",
-    "Explain where green and tropical aromas come from",
-    "Describe oaked Sauvignon from Bordeaux"
+    "Explain its green and tropical aromas",
+    "Describe Sauvignon blended with Sémillon"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The Loire",
-      "body": "Sauvignon Blanc's classic home is the Loire's Central Vineyards, mainly Sancerre and Pouilly-Fumé. Their cool climate and chalky or flinty soils give high acidity, citrus, green apple and a smoky, stony character. The wines are usually unoaked and restrained.",
-      "highlight": "Sancerre: citrus, stone, restraint"
-    },
-    {
-      "type": "concept",
-      "title": "Marlborough and the aroma chemistry",
-      "body": "Marlborough, in New Zealand, put Sauvignon on the world map in the 1980s with intense passion fruit, gooseberry and cut grass. Sunny days and cold nights give ripe fruit and high acidity together. The green notes come from pyrazines; the tropical notes from thiols, released during fermentation. Machine harvesting and skin contact can increase them.",
-      "highlight": "Pyrazines: green. Thiols: tropical."
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which compounds give Sauvignon Blanc its green, grassy aromas?",
+      "prompt": "A white smells of passion fruit and freshly cut grass. Which grape is it most likely?",
       "options": [
-        "Thiols",
-        "Pyrazines",
-        "Terpenes",
-        "Tannins"
+        "Chardonnay",
+        "Sauvignon Blanc",
+        "Viognier",
+        "Gewürztraminer"
       ],
       "answer": 1,
-      "explanation": "Pyrazines give grass and green pepper. Thiols give passion fruit and grapefruit. Terpenes are the floral compounds of Muscat and Riesling."
+      "explanation": "Passion fruit and cut grass are Sauvignon Blanc's signature, especially from New Zealand."
+    },
+    {
+      "type": "concept",
+      "title": "Loire and Marlborough",
+      "body": "Sauvignon's classic home is the Loire: Sancerre and Pouilly-Fumé give restrained wines with lemon and a stony, smoky touch. Marlborough, in New Zealand, gives intense passion fruit and cut grass, thanks to sunny days and cold nights.",
+      "highlight": "Sancerre: restrained. Marlborough: intense."
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Sancerre is made from Sauvignon Blanc.",
+      "answer": true,
+      "explanation": "Sancerre and Pouilly-Fumé, in the Loire, are the classic homes of Sauvignon Blanc."
     },
     {
       "type": "concept",
       "title": "Bordeaux and Fumé Blanc",
-      "body": "In Bordeaux, Sauvignon is blended with Sémillon for dry whites, sometimes in oak, as in Pessac-Léognan. That gives fuller, waxy wines that can age. In California, Robert Mondavi named his oaked Sauvignon Fumé Blanc in the 1960s, borrowing from Pouilly-Fumé. Chile and South Africa also make fine examples from coastal sites.",
+      "body": "In Bordeaux, Sauvignon is blended with Sémillon, sometimes in oak, for fuller whites that can age, as in Pessac-Léognan. In California, an oaked style is called Fumé Blanc. Chile and South Africa make fine versions near the cool coast.",
       "highlight": "Bordeaux blends it with Sémillon"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each region to its Sauvignon Blanc style.",
+      "prompt": "Match each place to its Sauvignon Blanc.",
       "pairs": [
         {
           "left": "Sancerre",
-          "right": "Citrus, flint, restrained"
+          "right": "Citrus, stone, restrained"
         },
         {
           "left": "Marlborough",
@@ -57,21 +57,21 @@
         },
         {
           "left": "Pessac-Léognan",
-          "right": "Oaked, blended with Sémillon"
+          "right": "Oaked, with Sémillon"
         },
         {
-          "left": "California Fumé Blanc",
-          "right": "Oaked, fuller style"
+          "left": "Fumé Blanc",
+          "right": "Californian, oaked"
         }
       ],
-      "explanation": "The same grape gives very different wines, from restrained to exuberant."
+      "explanation": "The same grape goes from restrained to exuberant, depending on the place."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "The Loire gives restrained, mineral Sauvignon",
-        "Marlborough gives intense passion fruit and grass",
+        "Marlborough gives intense passion fruit and cut grass",
         "Bordeaux blends it with Sémillon, sometimes in oak"
       ]
     }

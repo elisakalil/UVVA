@@ -19,11 +19,14 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
     private let recipes: (any CatalogRepository)?
     /// The wine ordered goes to a new note, on paper (WINELIST-R08).
     private let onAddToCellar: (Wine) -> Void
+    private let analytics: any Analytics
     private let logger = Logger(subsystem: "app.uvva", category: "winelist")
 
     init(prepareCamera: any PrepareCameraUseCaseProtocol, readWineList: any ReadWineListUseCaseProtocol,
          maps: (any PalateMapRepository)? = nil, friends: (any FriendsRepository)? = nil,
-         recipes: (any CatalogRepository)? = nil, onAddToCellar: @escaping (Wine) -> Void = { _ in }) {
+         recipes: (any CatalogRepository)? = nil, onAddToCellar: @escaping (Wine) -> Void = { _ in },
+         analytics: any Analytics = NoopAnalytics()) {
+        self.analytics = analytics
         self.prepareCamera = prepareCamera
         self.readWineList = readWineList
         self.maps = maps
@@ -37,11 +40,11 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
                             recipes: any CatalogRepository, labelCatalog: any LabelCatalogRepository,
                             reader: any WineListReading, camera: any CameraAuthorizing,
                             now: @escaping () -> Date = Date.init,
-                            onAddToCellar: @escaping (Wine) -> Void) {
+                            onAddToCellar: @escaping (Wine) -> Void, analytics: any Analytics = NoopAnalytics()) {
         self.init(prepareCamera: PrepareCameraUseCase(camera: camera),
                   readWineList: ReadWineListUseCase(reader: reader, catalog: LabelCatalogCache(catalog: labelCatalog),
                                                     now: now),
-                  maps: maps, friends: friends, recipes: recipes, onAddToCellar: onAddToCellar)
+                  maps: maps, friends: friends, recipes: recipes, onAddToCellar: onAddToCellar, analytics: analytics)
     }
 
     public func start() async {
@@ -74,6 +77,7 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
         do {
             let page = try await readWineList.execute(photo)
             guard page.isWineList else {
+                analytics.track(.wineListReadFailed(.notAList))
                 state.pageMessage = uiModel.resources.notWineListText
                 return
             }
@@ -82,12 +86,15 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
             state.currency = state.currency ?? page.currency
             state.pagesRead += 1
             guard state.wines.count > before else {
+                analytics.track(.wineListReadFailed(.noWines))
                 state.pageMessage = uiModel.resources.noWinesText
                 return
             }
+            analytics.track(.wineListRead(pages: state.pagesRead, winesFound: state.wines.count))
             // Wines read: straight to "What's on the table?", no button between (WINELIST-R03).
             state.step = .questions
         } catch {
+            analytics.track(.wineListReadFailed(.unreadable))
             logger.error("Wine list not read: \(error.localizedDescription, privacy: .public)")
             state.pageMessage = uiModel.resources.readFailedText
         }
@@ -129,11 +136,14 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
         state.picks = WineListRanking.rank(state.wines, palates: state.palates, dishes: state.dishes,
                                            recipes: state.recipes, budget: state.budget,
                                            types: state.type.map { [$0] } ?? [])
+        analytics.track(.wineListSuggestionsShown(count: state.picks.count, forTwo: !state.people.isEmpty))
         state.step = .results
     }
 
     public func addToCellar(_ id: String) {
-        guard state.step == .results, let pick = state.picks.first(where: { $0.id == id }) else { return }
+        guard state.step == .results, let index = state.picks.firstIndex(where: { $0.id == id }) else { return }
+        let pick = state.picks[index]
+        analytics.track(.wineListWineChosen(rank: index + 1))
         onAddToCellar(pick.wine.wine)
     }
 

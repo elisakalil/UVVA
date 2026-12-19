@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "The Dão is a hot, flat plain.",
       "answer": false,
-      "explanation": "Not true. It's a granite plateau ringed by mountains."
+      "explanation": "It's a granite plateau ringed by mountains."
     },
     {
       "type": "selectMultiple",
@@ -72,15 +72,15 @@
     },
     {
       "type": "fillBlank",
-      "prompt": "The Dão was demarcated in ____.",
+      "prompt": "Red Dão must include at least ____% Touriga Nacional.",
       "options": [
-        "1908",
-        "1756",
-        "1986",
-        "2010"
+        "20",
+        "5",
+        "50",
+        "100"
       ],
-      "answer": "1908",
-      "explanation": "In 1908."
+      "answer": "20",
+      "explanation": "At least 20%."
     },
     {
       "type": "summary",

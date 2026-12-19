@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "selectMultiple",
-      "prompt": "Which conditions damage a stored wine?",
+      "prompt": "Which of these damage a stored wine?",
       "options": [
         "Strong light",
         "High heat",
@@ -31,7 +31,7 @@
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each wine to its best temperature.",
+      "prompt": "Match each wine to how cold it should be.",
       "pairs": [
         {
           "left": "Sparkling",
@@ -54,32 +54,32 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why are corked bottles stored on their side?",
+      "prompt": "Someone keeps their corked bottles standing up for years. What is the risk?",
       "options": [
-        "To save space",
-        "To keep the cork moist",
-        "To mix the sediment",
-        "To show the label"
+        "None at all",
+        "The cork dries, shrinks and lets air in",
+        "The label fades",
+        "The wine turns sweet"
       ],
       "answer": 1,
       "explanation": "A moist cork stays tight. A dry one shrinks and lets air in."
     },
     {
       "type": "trueFalse",
-      "prompt": "Young, tannic reds can benefit from decanting.",
+      "prompt": "Young, tannic reds can gain from decanting.",
       "answer": true,
-      "explanation": "Yes. Air helps a tight young red open up. Old wines are decanted mainly for sediment."
+      "explanation": "Air helps a tight young red open up. Old wines are decanted mainly for sediment."
     },
     {
       "type": "ordering",
-      "prompt": "Order these opened wines from shortest to longest life in the fridge.",
+      "prompt": "Order these open wines from the shortest life in the fridge to the longest.",
       "items": [
         "Sparkling",
         "Light white",
         "Red",
         "Madeira"
       ],
-      "explanation": "Bubbles fade first, then light whites. Tannin helps reds, and Madeira's making leaves it almost immune to air."
+      "explanation": "Bubbles fade first, then light whites. Tannin helps reds, and Madeira barely minds the air."
     },
     {
       "type": "summary",
@@ -88,7 +88,7 @@
         "Store wine cool, dark, still and steady",
         "Serve sparkling coldest and full reds warmest",
         "Decant for sediment or for air",
-        "Recork and refrigerate leftovers; fortified wines last longest"
+        "Close and refrigerate leftovers; fortified wines last longest"
       ]
     }
   ]

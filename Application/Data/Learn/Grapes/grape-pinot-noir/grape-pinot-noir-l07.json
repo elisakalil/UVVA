@@ -23,7 +23,7 @@
         "It has very thick skins"
       ],
       "answer": 0,
-      "explanation": "Its thin skins and tight bunches invite rot, and early budding risks frost."
+      "explanation": "Thin skins and tight bunches invite rot; early budding risks frost."
     },
     {
       "type": "matchPairs",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Pinot Noir is a parent of Chardonnay.",
       "answer": true,
-      "explanation": "Yes, crossed with Gouais Blanc."
+      "explanation": "Crossed with Gouais Blanc."
     },
     {
       "type": "selectMultiple",
@@ -85,7 +85,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Pinot Noir is pale, silky, with red fruit and earth",
+        "Pinot Noir is pale and silky, with red fruit and earth",
         "It needs cool climates; Burgundy is its home",
         "It's key in Champagne and thrives in Germany, Oregon and New Zealand",
         "It's one of the most food-friendly reds"

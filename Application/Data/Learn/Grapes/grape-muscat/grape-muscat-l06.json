@@ -35,7 +35,7 @@
         },
         {
           "left": "Moscatel",
-          "right": "Spain and Portugal"
+          "right": "Spain, Portugal and Brazil"
         },
         {
           "left": "Zibibbo",
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Rutherglen Muscat is a light, sparkling wine.",
       "answer": false,
-      "explanation": "Not true. It's dark, rich and fortified."
+      "explanation": "It's dark, rich and fortified."
     },
     {
       "type": "selectMultiple",

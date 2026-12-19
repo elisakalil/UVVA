@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Pinot Noir and Chardonnay",
-      "body": "Burgundy's two great grapes are Pinot Noir, for reds, and Chardonnay, for whites. Unlike Bordeaux, Burgundy rarely blends: each wine is usually a single grape from a single place. The idea is that the climat, not the blend, gives the wine its character.",
-      "highlight": "Single grape, single place"
+      "type": "trueFalse",
+      "prompt": "Burgundy usually blends several grapes in each wine.",
+      "answer": false,
+      "explanation": "Most Burgundy is a single grape from a single place, so the site can speak."
     },
     {
       "type": "concept",
-      "title": "Aligoté and Gamay",
-      "body": "Aligoté, a sibling of Chardonnay, makes crisp, lemony whites; Bouzeron, in the Côte Chalonnaise, is its own appellation. Aligoté is the traditional base of the Kir, with blackcurrant liqueur. Gamay, banned from the Côte d'Or in 1395, grows mainly in Beaujolais, though it's allowed in some Burgundy blends like Coteaux Bourguignons.",
-      "highlight": "Aligoté: Bouzeron and the Kir"
+      "title": "Pinot Noir and Chardonnay",
+      "body": "Burgundy's two great grapes are Pinot Noir for reds and Chardonnay for whites. Unlike Bordeaux, it rarely blends: the climat, not the blend, gives the wine its character.",
+      "highlight": "One grape, one place"
     },
     {
       "type": "matchPairs",
@@ -39,7 +39,7 @@
         },
         {
           "left": "Aligoté",
-          "right": "Crisp white, Bouzeron"
+          "right": "Crisp, lemony white"
         },
         {
           "left": "Gamay",
@@ -49,20 +49,22 @@
       "explanation": "Burgundy is a land of single grapes."
     },
     {
-      "type": "tip",
-      "body": "Order a Kir in Burgundy and you'll get Aligoté with crème de cassis, named after Félix Kir, a mayor of Dijon."
+      "type": "concept",
+      "title": "Aligoté and Gamay",
+      "body": "Aligoté makes crisp, lemony whites and is the base of the Kir, with blackcurrant liqueur. Gamay was banned from the best slopes in 1395 and grows mainly in neighbouring Beaujolais.",
+      "highlight": "Aligoté, the Kir's white"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why does Burgundy rarely blend grapes?",
+      "prompt": "Order a Kir in Burgundy. Which wine goes into it?",
       "options": [
-        "It aims to show the character of each climat",
-        "Blending is too expensive",
-        "It only has one grape",
-        "It's illegal everywhere in France"
+        "Aligoté",
+        "Pinot Noir",
+        "Chablis Grand Cru",
+        "Gamay"
       ],
       "answer": 0,
-      "explanation": "A single grape lets the site speak."
+      "explanation": "Aligoté with crème de cassis, named after a mayor of Dijon."
     },
     {
       "type": "summary",

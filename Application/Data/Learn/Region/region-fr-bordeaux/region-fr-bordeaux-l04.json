@@ -10,38 +10,26 @@
   "objectives": [
     "Explain the 1855 classification",
     "Name the First Growths",
-    "Name Bordeaux's other classifications"
+    "Know Bordeaux's other rankings"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "For a world fair",
-      "body": "For the 1855 Exposition Universelle in Paris, Napoleon III asked Bordeaux's brokers to rank the region's wines. They used prices. The red list ranked 61 châteaux, all from the Médoc except Haut-Brion in Graves, into five growths, or crus. Sauternes and Barsac were ranked separately, with Yquem on top.",
-      "highlight": "Ranked by price in 1855"
-    },
-    {
-      "type": "concept",
-      "title": "Almost unchanged",
-      "body": "The 1855 classification has changed only twice: Cantemerle was added soon after in 1856, and in 1973 Mouton Rothschild was promoted from Second to First Growth. The five First Growths are Lafite Rothschild, Latour, Margaux, Haut-Brion and Mouton Rothschild. Some Fifth Growths now sell for more than some Seconds.",
-      "highlight": "Only changed in 1856 and 1973"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which château was promoted to First Growth in 1973?",
+      "prompt": "In 1855, Bordeaux's brokers ranked the best châteaux for a world fair in Paris. What did they use?",
       "options": [
-        "Mouton Rothschild",
-        "Lafite Rothschild",
-        "Pétrus",
-        "Cheval Blanc"
+        "Prices",
+        "A blind tasting",
+        "Vineyard size",
+        "The age of the estate"
       ],
       "answer": 0,
-      "explanation": "Baron Philippe de Rothschild campaigned for decades for the promotion."
+      "explanation": "They ranked by the prices each wine fetched, the market's verdict."
     },
     {
       "type": "concept",
-      "title": "Other rankings",
-      "body": "Graves has its own classification, from 1953 and 1959. Saint-Émilion's classification, from 1955, is revised about every ten years and has been controversial. Pomerol has no official classification. The Crus Bourgeois of the Médoc, re-established in 2020, rank hundreds of other estates.",
-      "highlight": "Graves, Saint-Émilion, Crus Bourgeois"
+      "title": "Five growths",
+      "body": "The 1855 list ranked 61 red châteaux into five growths, or crus, almost all from the Médoc. It has changed only once at the top: in 1973, Mouton Rothschild rose to First Growth. Sauternes was ranked separately.",
+      "highlight": "Ranked by price in 1855"
     },
     {
       "type": "selectMultiple",
@@ -57,14 +45,26 @@
         1,
         2
       ],
-      "explanation": "Pétrus, in Pomerol, was never classified; Pomerol has no classification."
+      "explanation": "Pétrus is in Pomerol, which has no official classification."
+    },
+    {
+      "type": "concept",
+      "title": "Other rankings",
+      "body": "Graves and Saint-Émilion have their own classifications; Saint-Émilion's is revised about every ten years. Pomerol has none, yet Pétrus is among the world's priciest wines. The Crus Bourgeois rank hundreds of Médoc estates.",
+      "highlight": "Graves, Saint-Émilion, Crus Bourgeois"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Mouton Rothschild was promoted to First Growth in 1973.",
+      "answer": true,
+      "explanation": "After decades of campaigning by Baron Philippe de Rothschild."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "The 1855 classification ranked Médoc reds and Sauternes by price",
-        "It has changed only twice, in 1856 and 1973",
+        "Only Mouton Rothschild has since risen to First Growth",
         "Graves, Saint-Émilion and the Crus Bourgeois have their own rankings"
       ]
     }

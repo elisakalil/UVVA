@@ -38,12 +38,12 @@
     },
     {
       "type": "multipleChoice",
-      "prompt": "What does the Mistral bring?",
+      "prompt": "What is the Mistral?",
       "options": [
-        "Cold, dry wind",
+        "A cold, dry wind",
         "Tropical rain",
         "Fog",
-        "Snow"
+        "A grape"
       ],
       "answer": 0,
       "explanation": "A cold, dry wind from the north."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "The southern Rhône makes most of the Rhône's wine.",
       "answer": true,
-      "explanation": "Yes, over 90%."
+      "explanation": "Over 90%."
     },
     {
       "type": "selectMultiple",
@@ -87,7 +87,7 @@
       "title": "What you learned",
       "points": [
         "The southern Rhône is sunny, windy and Grenache-led",
-        "Châteauneuf-du-Pape uses galets and 13 grapes",
+        "Châteauneuf-du-Pape has its stones and 13 grapes",
         "Tavel and Beaumes-de-Venise add rosé and sweet styles",
         "Côtes du Rhône Villages offer great value"
       ]

@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Châteauneuf-du-Pape",
-      "body": "Châteauneuf-du-Pape, near Avignon, was named after the 14th century popes' summer castle. It allows 13 grape varieties, but Grenache usually leads, often 70% or more. Its famous galets roulés, large round stones, store heat and reflect light. In 1923, Baron Le Roy's rules there helped inspire France's AOC system.",
-      "highlight": "Galets, 13 grapes, Grenache-led"
-    },
-    {
-      "type": "concept",
-      "title": "The southern Rhône",
-      "body": "Gigondas and Vacqueyras, nearby, make powerful Grenache-led reds. Côtes du Rhône and Côtes du Rhône Villages offer more affordable versions. Château Rayas is a famous Châteauneuf made almost entirely from Grenache, on sandy soil, showing the grape's elegance.",
-      "highlight": "Gigondas, Vacqueyras, Côtes du Rhône"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What are the galets roulés of Châteauneuf-du-Pape?",
+      "prompt": "In Châteauneuf-du-Pape, the vineyards are covered with big round stones. What do they do for the vines?",
       "options": [
-        "Large round stones that store heat",
-        "A type of barrel",
-        "A grape",
-        "A local cheese"
+        "Store heat by day and release it at night",
+        "Keep animals away",
+        "Add sugar to the soil",
+        "Block the sun"
       ],
       "answer": 0,
-      "explanation": "These river stones store heat by day and release it at night."
+      "explanation": "They're called galets roulés, river stones rounded by water."
     },
     {
       "type": "concept",
-      "title": "Rosé",
-      "body": "Grenache is the main grape of many rosés: Provence, Tavel and Navarra's rosado. Its thin skins give pale colour quickly, and its red fruit and body suit dry rosé. Tavel, in the southern Rhône, is a rosé-only appellation, fuller and darker than Provence.",
-      "highlight": "Provence, Tavel, Navarra"
+      "title": "Châteauneuf-du-Pape",
+      "body": "The name recalls the popes' summer castle near Avignon in the 14th century. Thirteen grapes are allowed, but Grenache usually leads, often 70% or more. Rules set there in 1923 inspired France's AOC, the system of protected wine names.",
+      "highlight": "13 grapes, Grenache-led"
     },
     {
       "type": "trueFalse",
-      "prompt": "Châteauneuf-du-Pape allows only Grenache.",
+      "prompt": "Châteauneuf-du-Pape may only use Grenache.",
       "answer": false,
-      "explanation": "Not true. It allows 13 varieties, though Grenache usually leads."
+      "explanation": "Thirteen grapes are allowed, though Grenache usually leads."
+    },
+    {
+      "type": "concept",
+      "title": "The south and rosé",
+      "body": "Gigondas and Vacqueyras make powerful Grenache-led reds; Côtes du Rhône offers affordable ones. Grenache also leads many dry rosés: Provence, Navarra and Tavel, a rosé-only appellation, fuller and darker than Provence.",
+      "highlight": "Gigondas, Côtes du Rhône, Tavel"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which are Grenache-led wines from southern France?",
+      "options": [
+        "Gigondas",
+        "Côtes du Rhône",
+        "Tavel",
+        "Hermitage"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Hermitage is northern Rhône Syrah."
     },
     {
       "type": "summary",
@@ -55,7 +65,7 @@
       "points": [
         "Châteauneuf-du-Pape is Grenache-led, with galets and 13 grapes",
         "Gigondas, Vacqueyras and Côtes du Rhône follow",
-        "Grenache is key to Provence, Tavel and Navarra rosé"
+        "Grenache leads Provence, Tavel and Navarra rosé"
       ]
     }
   ]

@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Versatile",
-      "body": "Grüner is famous for being food-friendly. It handles tricky vegetables like asparagus and artichokes, and suits Wiener Schnitzel, a Viennese classic, fried chicken, sushi, Vietnamese and Thai dishes, salads and fresh cheeses. Its pepper suits peppery food.",
-      "highlight": "Schnitzel, asparagus, Asian food"
-    },
-    {
-      "type": "concept",
-      "title": "Service and age",
-      "body": "Serve light Grüner at 7 to 9 degrees, richer styles at 10 to 12. Light styles are best within two years. Smaragd and Reserve can age 10 to 20 years. In Vienna, young Grüner is drunk in Heurigen, wine taverns serving the latest vintage.",
-      "highlight": "Heurigen: Vienna's taverns"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which Viennese dish is a classic match for Grüner?",
       "options": [
@@ -38,21 +26,45 @@
       "explanation": "Breaded veal and Grüner's freshness are a Vienna staple."
     },
     {
-      "type": "tip",
-      "body": "Grüner Veltliner is a safe choice at a restaurant when the table orders very different dishes. It rarely clashes."
+      "type": "concept",
+      "title": "Versatile",
+      "body": "Grüner is famous for being food-friendly. It handles tricky vegetables like asparagus and artichokes, and suits schnitzel, fried chicken, sushi and Vietnamese food. In Brazil, try it with pastel de feira or frango à passarinho. It rarely clashes with anything.",
+      "highlight": "Schnitzel, asparagus, fried food"
     },
     {
       "type": "trueFalse",
       "prompt": "Grüner Veltliner handles asparagus well.",
       "answer": true,
-      "explanation": "Yes. It's one of the few wines that does."
+      "explanation": "It's one of the few wines that does."
+    },
+    {
+      "type": "concept",
+      "title": "Service and age",
+      "body": "Serve light Grüner at 7 to 9 °C and richer ones at 10 to 12 °C. Light styles are best within two years; Smaragd and Reserve age 10 to 20 years. In Vienna, young Grüner is poured in Heurigen, taverns serving the newest wine.",
+      "highlight": "Heurigen: Vienna's taverns"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which dishes suit Grüner?",
+      "options": [
+        "Wiener Schnitzel",
+        "Asparagus",
+        "Sushi",
+        "Braised lamb in red wine"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Braised lamb needs a red."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Grüner suits schnitzel, asparagus and Asian food",
-        "Serve light styles at 7 to 9 degrees",
+        "Grüner suits schnitzel, asparagus and fried food",
+        "Serve light styles at 7 to 9 °C",
         "Smaragd and Reserve age 10 to 20 years"
       ]
     }

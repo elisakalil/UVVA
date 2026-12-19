@@ -34,7 +34,7 @@
           "right": "Dry whites"
         }
       ],
-      "explanation": "Bordeaux's sub-regions each have a role."
+      "explanation": "Each part of Bordeaux has its role."
     },
     {
       "type": "multipleChoice",
@@ -52,11 +52,11 @@
       "type": "trueFalse",
       "prompt": "Merlot is Bordeaux's most planted grape.",
       "answer": true,
-      "explanation": "Yes, about 60% of red vines."
+      "explanation": "About 60% of red vines."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which are Left Bank communes?",
+      "prompt": "Which are Left Bank villages?",
       "options": [
         "Pauillac",
         "Margaux",
@@ -76,18 +76,18 @@
       "options": [
         "tries",
         "crus",
-        "sacas",
+        "clos",
         "rives"
       ],
       "answer": "tries",
-      "explanation": "Each trie picks only the botrytised berries."
+      "explanation": "Each trie picks only the berries touched by noble rot."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Bordeaux is maritime, built on rivers and blends",
-        "The Left Bank favours Cabernet; the Right Bank Merlot",
+        "The Left Bank favours Cabernet; the Right Bank, Merlot",
         "The 1855 classification still shapes prices",
         "Sauternes is its noble rot gold"
       ]

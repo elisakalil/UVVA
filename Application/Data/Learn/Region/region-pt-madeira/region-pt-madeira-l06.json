@@ -57,7 +57,7 @@
         "It's sealed with wax"
       ],
       "answer": 0,
-      "explanation": "Further air does little harm."
+      "explanation": "More air does little harm."
     },
     {
       "type": "selectMultiple",
@@ -79,7 +79,7 @@
       "type": "trueFalse",
       "prompt": "Tinta Negra makes most Madeira.",
       "answer": true,
-      "explanation": "Yes, about 80%."
+      "explanation": "About 80%."
     },
     {
       "type": "summary",

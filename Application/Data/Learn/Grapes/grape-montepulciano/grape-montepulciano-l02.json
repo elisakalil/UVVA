@@ -14,15 +14,33 @@
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Montepulciano thrives in cool northern Italy.",
+      "answer": false,
+      "explanation": "It ripens late and needs warmth."
+    },
+    {
       "type": "concept",
       "title": "Abruzzo and the Marche",
-      "body": "Montepulciano dominates Abruzzo, between the Apennines and the Adriatic. It's also important in the Marche, Molise and Puglia. In Abruzzo, the hills between mountains and sea give warm days and cool breezes. Vines are often trained on high pergolas, called tendone, which shade the fruit.",
+      "body": "Montepulciano dominates Abruzzo, between the Apennines and the Adriatic, and is important in the Marche, Molise and Puglia. Hills between mountains and sea give warm days and cool breezes. Vines often grow on tendone, high pergolas that shade the fruit.",
       "highlight": "Abruzzo, Marche, Molise"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Why is Montepulciano rarely grown in northern Italy?",
+      "options": [
+        "It ripens late and needs warmth",
+        "It's banned there",
+        "It's a white grape",
+        "It needs heavy rain"
+      ],
+      "answer": 0,
+      "explanation": "In cool places it stays unripe and harsh."
     },
     {
       "type": "concept",
       "title": "Late and warm",
-      "body": "Montepulciano ripens late and needs warmth; in cooler years it can taste green and harsh. That's why it's rarely grown further north. Its thick skins give deep colour and resist disease. High yields are possible, so quality depends on controlling them.",
+      "body": "Montepulciano ripens late; in cool years it tastes green and harsh. Thick skins give deep colour and resist disease. It can give big yields, so quality depends on keeping them low. Colline Teramane, in northern Abruzzo, makes its most structured wines.",
       "highlight": "Late, warm, thick skins"
     },
     {
@@ -43,26 +61,10 @@
         },
         {
           "left": "Rosso Piceno",
-          "right": "Marche blend with Sangiovese"
+          "right": "Marche, with Sangiovese"
         }
       ],
-      "explanation": "Montepulciano anchors the Adriatic side of central Italy."
-    },
-    {
-      "type": "tip",
-      "body": "In Abruzzo, look for Colline Teramane, a DOCG zone in the north of the region, for more structured Montepulciano."
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Montepulciano rarely grown in northern Italy?",
-      "options": [
-        "It ripens late and needs warmth",
-        "It's banned there",
-        "It's a white grape",
-        "It needs very high rainfall"
-      ],
-      "answer": 0,
-      "explanation": "Cool climates leave it unripe and harsh."
+      "explanation": "Montepulciano anchors the Adriatic side."
     },
     {
       "type": "summary",
@@ -70,7 +72,7 @@
       "points": [
         "Montepulciano dominates Abruzzo and the Marche",
         "It ripens late and needs warmth",
-        "Yield control decides quality"
+        "Low yields decide quality"
       ]
     }
   ]

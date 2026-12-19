@@ -54,6 +54,6 @@ struct FillBlankStepView: View {
                 .lessonBreath(option.state == .correct)
                 .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LessonPressStyle())
     }
 }

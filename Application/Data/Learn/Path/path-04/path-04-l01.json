@@ -3,43 +3,33 @@
   "moduleId": "path-04",
   "order": 1,
   "title": "Why taste with a method",
-  "subtitle": "Drinking versus tasting",
+  "subtitle": "Most of what you taste, you smell",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Explain why a method helps you taste",
-    "Name the three steps of tasting",
-    "Set up good conditions for tasting"
+    "Explain why the nose comes before the sip",
+    "Put the steps of tasting in order",
+    "Set up good conditions to taste"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Tasting is paying attention",
-      "body": "Drinking is enjoying. Tasting is noticing what you're enjoying, in an order that lets you compare. The method is simple: look, smell, taste. Doing it the same way each time builds a memory of wines you can draw on later.",
-      "highlight": "Look, smell, taste"
-    },
-    {
-      "type": "concept",
-      "title": "Why the order matters",
-      "body": "Each step prepares the next. The look hints at age and body. The nose works before the palate because most of what we call flavour is smell: the tongue senses only sweet, sour, salty, bitter and umami. When you sip, aromas travel up the back of the throat to the nose, a route called retronasal smell.",
-      "highlight": "Most flavour is smell"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why do you smell a wine before you taste it?",
+      "prompt": "Remember the last time you had a blocked nose from a cold. What happened to the taste of food?",
       "options": [
-        "The tongue detects most flavours",
-        "Most of what we call flavour is smell",
-        "Smelling cools the wine",
-        "It's only a tradition"
+        "It stayed exactly the same",
+        "It went flat: only salty, sweet or sour was left",
+        "Everything got sweeter",
+        "Everything got spicier"
       ],
       "answer": 1,
-      "explanation": "The tongue registers five basic tastes. Everything else, from cherry to vanilla, is detected by smell, before and during the sip."
+      "explanation": "It went flat. The tongue only senses sweet, sour, salty, bitter and umami. Everything else is smell, which is why tasters smell before they sip."
     },
     {
-      "type": "tip",
-      "body": "Taste in daylight or under white light, against a white background, with a clean, plain glass. Avoid perfume, coffee and toothpaste just before. Small changes like these make a bigger difference than expensive gear."
+      "type": "concept",
+      "title": "Look, swirl, smell, taste",
+      "body": "Drinking is enjoying. Tasting is noticing, always in the same order: look, swirl, smell, taste, then conclude. The nose comes before the sip because most of what we call flavour is smell.",
+      "highlight": "Same order, every glass"
     },
     {
       "type": "ordering",
@@ -51,15 +41,38 @@
         "Taste",
         "Conclude"
       ],
-      "explanation": "Swirling releases aromas between looking and smelling. The conclusion comes once you've taken everything in."
+      "explanation": "Swirling wakes up the aromas just before you smell. The conclusion comes only after you have taken everything in."
+    },
+    {
+      "type": "concept",
+      "title": "Set the stage",
+      "body": "Taste in daylight or white light, over a white napkin, with a plain clear glass. Skip perfume, coffee and toothpaste right before. These small things matter more than expensive gear.",
+      "highlight": "Good light, plain glass, no strong smells"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "You and a friend are about to taste a wine at home. What helps?",
+      "options": [
+        "Daylight",
+        "A clear, plain glass",
+        "Fresh perfume",
+        "An espresso right before",
+        "A white napkin"
+      ],
+      "answers": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Light, a clear glass and a white background let you see the colour. Perfume and coffee cover the wine's aromas."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "A method turns drinking into tasting you can compare",
-        "Most flavour is smell, so the nose comes before the palate",
-        "White light, a plain glass and no strong smells help"
+        "Most flavour is smell, so the nose comes before the sip",
+        "Look, swirl, smell, taste and conclude, every time",
+        "Good light, a plain glass and no strong smells help"
       ]
     }
   ]

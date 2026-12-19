@@ -14,34 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Whole berries",
-      "body": "In carbonic maceration, whole, uncrushed bunches go into a tank filled with carbon dioxide. Without oxygen, enzymes inside each berry start fermenting sugar into alcohol, up to about 2%, and create aromas like banana, bubblegum and kirsch. Then berries burst, and yeast finishes the job. Colour comes out, but little tannin.",
-      "highlight": "Fermentation starts inside the berry"
+      "type": "trueFalse",
+      "prompt": "A wine can start fermenting inside whole, uncrushed grapes.",
+      "answer": true,
+      "explanation": "That's carbonic maceration."
     },
     {
       "type": "concept",
-      "title": "Semi-carbonic",
-      "body": "Most Beaujolais uses semi-carbonic maceration. Whole bunches go into the tank; the weight crushes the bottom ones, which ferment normally, producing CO2 that fills the tank. The upper berries undergo carbonic maceration. The result: fruity, soft wines with low tannin. Some crus use traditional crushing for more structure.",
-      "highlight": "Bottom crushed, top whole"
+      "title": "Whole berries",
+      "body": "In carbonic maceration, whole bunches go into a tank full of carbon dioxide. Without oxygen, each berry starts fermenting inside, creating banana, bubblegum and kirsch aromas. Then the berries burst and yeast finishes the job: colour, little tannin.",
+      "highlight": "Fermentation inside the berry"
     },
     {
       "type": "multipleChoice",
       "prompt": "What does carbonic maceration typically produce?",
       "options": [
+        "Fruity, soft wines with banana notes",
         "Very tannic wines",
-        "Fruity, soft wines with banana or bubblegum notes",
         "Sweet wines",
         "Oxidised wines"
       ],
-      "answer": 1,
-      "explanation": "Intracellular fermentation gives fruity aromas and little tannin."
+      "answer": 0,
+      "explanation": "Fermenting inside the berry gives fruit and little tannin."
     },
     {
       "type": "concept",
-      "title": "Beaujolais Nouveau",
-      "body": "Beaujolais Nouveau is made fast, by semi-carbonic maceration, and released on the third Thursday of November, weeks after harvest. It's light, fruity and meant for immediate drinking. Its fame in the 1980s and 1990s made Beaujolais a household name, but also hurt its reputation for serious wine.",
-      "highlight": "Third Thursday of November"
+      "title": "Semi-carbonic and Nouveau",
+      "body": "Most Beaujolais is semi-carbonic: bunches at the bottom are crushed by the weight above and ferment normally, releasing CO2 for those above. Beaujolais Nouveau, made this way, is released weeks after harvest, light and fruity, to drink at once.",
+      "highlight": "Bottom crushed, top whole"
     },
     {
       "type": "fillBlank",
@@ -53,14 +53,14 @@
         "Sunday"
       ],
       "answer": "Thursday",
-      "explanation": "The third Thursday of November, weeks after harvest."
+      "explanation": "Just weeks after harvest."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Carbonic maceration ferments whole berries in CO2",
-        "It gives fruity, soft wines with banana and bubblegum notes",
+        "It gives fruity, soft wines with banana notes",
         "Beaujolais Nouveau is released on the third Thursday of November"
       ]
     }

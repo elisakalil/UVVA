@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Bright and savoury",
-      "body": "Sangiovese gives medium-bodied reds with sour cherry, red plum, tomato leaf, dried herbs and, with age, leather and earth. Acidity is high, tannins firm and often slightly drying, like strong tea. Colour is medium ruby, fading early to garnet. It's Italy's most planted grape.",
-      "highlight": "Sour cherry, high acidity, tea-like tannin"
-    },
-    {
-      "type": "concept",
-      "title": "Blood of Jupiter",
-      "body": "Sangiovese may come from sanguis Jovis, Latin for the blood of Jupiter. DNA shows it's a cross of Ciliegiolo and Calabrese di Montenuovo, linking Tuscany and the south. It's genetically unstable, with many clones: Sangiovese Grosso, with bigger berries, is used in Montalcino, where it's called Brunello.",
-      "highlight": "Blood of Jupiter; many clones"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What does Sangiovese's name possibly mean?",
+      "prompt": "A medium-bodied red smells of sour cherry, has drying, tea-like tannin and makes you crave tomato pasta. Which grape?",
       "options": [
-        "Blood of Jupiter",
-        "Little sweet one",
-        "The early one",
-        "Black grape"
+        "Sangiovese",
+        "Malbec",
+        "Merlot",
+        "Zinfandel"
       ],
       "answer": 0,
-      "explanation": "Sanguis Jovis, Latin for the blood of Jupiter."
+      "explanation": "Sour cherry, high acidity and tea-like tannin are Sangiovese's signature."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for medium ruby or garnet colour, often with an orange tint even when quite young. On the nose, sour cherry, herbs and earth. On the palate, high acidity and grainy, drying tannin. That combination of sour cherry and tea-like tannin, plus the urge to eat something with tomato, is the clue.",
-      "highlight": "Sour cherry plus drying tannin"
+      "title": "Bright and savoury",
+      "body": "Sangiovese gives medium-bodied reds with sour cherry, red plum, tomato leaf and dried herbs; with age, leather and earth. Acidity is high, tannin firm and slightly drying, like strong tea. Colour is medium ruby, turning garnet early. It's Italy's most planted grape.",
+      "highlight": "Sour cherry, high acidity, tea-like tannin"
     },
     {
       "type": "trueFalse",
       "prompt": "Sangiovese is usually deeply coloured and low in acidity.",
       "answer": false,
-      "explanation": "Not true. It's medium in colour and high in acidity."
+      "explanation": "It's medium in colour and high in acidity."
+    },
+    {
+      "type": "concept",
+      "title": "Blood of Jupiter",
+      "body": "The name may come from sanguis Jovis, Latin for blood of Jupiter. DNA shows it's a cross of Ciliegiolo and Calabrese di Montenuovo, linking Tuscany and the south. It has many clones; Sangiovese Grosso, with bigger berries, is Montalcino's Brunello.",
+      "highlight": "Blood of Jupiter, many clones"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which clues point to Sangiovese?",
+      "options": [
+        "Garnet tint even when young",
+        "Sour cherry and herbs",
+        "Grainy, drying tannin",
+        "Inky purple colour"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sangiovese is never inky."
     },
     {
       "type": "summary",

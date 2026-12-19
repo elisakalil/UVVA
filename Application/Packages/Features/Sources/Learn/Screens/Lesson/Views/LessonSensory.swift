@@ -2,18 +2,18 @@ import CoreHaptics
 import SwiftUI
 import UIKit
 
-/// How each moment of the lesson feels, tuned in one place, like `LessonPalette` for colour. Quiet by design: a right
-/// answer is a soft tap, a wrong one softer still, and only the toast at the end has a pattern of its own.
+/// How each moment of the lesson feels, tuned in one place, like `LessonPalette` for colour. A right answer is the
+/// system's success, a wrong one its error, and only the toast at the end has a pattern of its own.
 enum LessonSensory {
     /// The system feedback for a cue; nil for the toast, which `ToastClink` plays as "Lesson complete" lands.
     static func feedback(_ cue: SensoryCue) -> SensoryFeedback? {
         switch cue {
         case .select: .selection
         case .swap: .impact(flexibility: .soft, intensity: 0.35)
-        case .pair: .impact(flexibility: .soft, intensity: 0.4)
-        case .miss: .impact(flexibility: .solid, intensity: 0.2)
-        case .correct: .impact(flexibility: .soft, intensity: 0.55)
-        case .wrong: .impact(flexibility: .solid, intensity: 0.25)
+        case .pair: .impact(flexibility: .soft, intensity: 0.75)
+        case .miss: .impact(flexibility: .rigid, intensity: 0.6)
+        case .correct: .success
+        case .wrong: .error
         case .toast: nil
         }
     }

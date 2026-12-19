@@ -42,8 +42,8 @@
           "right": "Pioneering dry red"
         },
         {
-          "left": "2021",
-          "right": "Approved for Bordeaux trial"
+          "left": "Bordeaux",
+          "right": "Trial grape against heat"
         }
       ],
       "explanation": "Its story runs from Portugal to Bordeaux."
@@ -52,22 +52,23 @@
       "type": "trueFalse",
       "prompt": "Touriga Nacional is the most planted grape in the Douro.",
       "answer": false,
-      "explanation": "Not true. Touriga Franca is more planted, partly because Touriga Nacional has low yields."
+      "explanation": "Touriga Franca is more planted, partly because Touriga Nacional yields little."
     },
     {
       "type": "selectMultiple",
-      "prompt": "Which regions are Touriga Nacional's heartlands?",
+      "prompt": "Which describe Touriga Nacional?",
       "options": [
-        "Douro",
-        "Dão",
-        "Rioja",
-        "Mosel"
+        "Violet aroma",
+        "Low yields",
+        "Firm tannin",
+        "Pale colour"
       ],
       "answers": [
         0,
-        1
+        1,
+        2
       ],
-      "explanation": "Rioja and the Mosel grow Tempranillo and Riesling."
+      "explanation": "It gives deeply coloured wines."
     },
     {
       "type": "fillBlank",

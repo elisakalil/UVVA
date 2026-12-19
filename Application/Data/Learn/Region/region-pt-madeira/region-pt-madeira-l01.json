@@ -14,47 +14,57 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "A steep island",
-      "body": "Madeira is a Portuguese volcanic island in the Atlantic, about 700 km off Morocco. Its mountains rise to over 1,800 m. Vineyards are small, on steep terraces called poios, mostly on the north and south coasts, from sea level to about 800 m. Volcanic basalt soils are fertile and acidic. There are only about 500 hectares of vines.",
-      "highlight": "Steep terraces, volcanic soil"
-    },
-    {
-      "type": "concept",
-      "title": "Subtropical and humid",
-      "body": "The climate is subtropical and humid, with mild temperatures all year. The south coast is warmer and drier; the north coast cooler and wetter. Humidity brings disease, so vines are often trained on low pergolas, latadas. Water is channelled from the mountains through levadas, ancient irrigation canals.",
-      "highlight": "Pergolas and levadas"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What are Madeira's levadas?",
+      "prompt": "Centuries ago, barrels of Madeira sailed to India and back as ship's ballast. How did the wine taste on return?",
       "options": [
-        "Irrigation canals from the mountains",
-        "A grape",
-        "A barrel",
-        "A wine style"
+        "Better: the tropical heat improved it",
+        "Spoiled",
+        "Exactly the same",
+        "Like seawater"
       ],
       "answer": 0,
-      "explanation": "Levadas bring water from the mountains to the terraces."
+      "explanation": "Heat and movement transformed it, and producers now recreate that on purpose."
     },
     {
       "type": "concept",
-      "title": "Shipped across the tropics",
-      "body": "From the 15th century, Madeira was a stop for ships to the Americas and India. Wine loaded as ballast crossed the tropics and came back improved by heat and movement, called vinho da roda, round-trip wine. Spirit was added to protect it. Madeira became the toast of the American colonies; it was used to toast the Declaration of Independence in 1776.",
-      "highlight": "Vinho da roda"
+      "title": "A steep island",
+      "body": "Madeira is a Portuguese volcanic island in the Atlantic, off the coast of Morocco. Vines grow on small, steep terraces, often on low pergolas, watered by levadas, old canals that bring water from the mountains.",
+      "highlight": "Terraces, pergolas, levadas"
     },
     {
       "type": "trueFalse",
-      "prompt": "Madeira improved after crossing the tropics by ship.",
+      "prompt": "Madeira was used to toast the American Declaration of Independence in 1776.",
       "answer": true,
-      "explanation": "Yes. Heat and movement transformed it, which producers now recreate."
+      "explanation": "It was the favourite wine of the American colonies."
+    },
+    {
+      "type": "concept",
+      "title": "Vinho da roda",
+      "body": "From the 15th century, ships to the Americas and India stopped at Madeira and took wine on board. Wine that crossed the tropics and came back, vinho da roda, was richer. Spirit was added to protect it.",
+      "highlight": "The round-trip wine"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "What describes Madeira?",
+      "options": [
+        "A volcanic island",
+        "Steep terraces",
+        "A humid, mild climate",
+        "Cold, snowy winters"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Madeira is mild all year."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Madeira is a steep, volcanic Atlantic island",
-        "Its humid, subtropical climate needs pergolas and levadas",
+        "Pergolas and levadas tame its humid slopes",
         "Ship voyages through the tropics shaped its style"
       ]
     }

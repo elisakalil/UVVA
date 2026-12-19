@@ -14,20 +14,20 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Palomino",
-      "body": "Palomino Fino is about 95% of the vineyards. It's neutral, low in acidity and sugar, giving base wines of about 11 to 12.5%. Its neutrality is a strength: Sherry's flavours come from ageing, flor and oxygen, not from the grape.",
-      "highlight": "Palomino: neutral base"
+      "type": "trueFalse",
+      "prompt": "Sherry's main grape is very aromatic.",
+      "answer": false,
+      "explanation": "Palomino is neutral. Sherry's flavours come from ageing, not from the grape."
     },
     {
       "type": "concept",
-      "title": "Sweet grapes",
-      "body": "Pedro Ximénez, PX, and Moscatel are used for sweet wines and for sweetening blends. They're often dried in the sun on mats, asoleo, for one to three weeks, becoming almost raisins. Much PX comes from nearby Montilla-Moriles, which is allowed in Sherry. Fermentation is stopped early by fortification, keeping huge sugar levels.",
-      "highlight": "PX and Moscatel, sun-dried"
+      "title": "Palomino",
+      "body": "Palomino fills about 95% of the vineyards. It's neutral, low in acidity and sugar. That neutrality is a strength: the flavour comes from the yeast, oxygen and years in barrel.",
+      "highlight": "Palomino: a blank page"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each grape to its use.",
+      "prompt": "Match each grape or term to its use.",
       "pairs": [
         {
           "left": "Palomino",
@@ -49,20 +49,22 @@
       "explanation": "Three grapes, many styles."
     },
     {
-      "type": "tip",
-      "body": "Pedro Ximénez is one of the sweetest wines in the world, often over 400 g/l of sugar. Pour it over vanilla ice cream."
+      "type": "concept",
+      "title": "Sweet grapes",
+      "body": "Pedro Ximénez, PX, and Moscatel make the sweet wines. They're dried in the sun on mats for one to three weeks, a process called asoleo, until they're almost raisins.",
+      "highlight": "PX and Moscatel, sun-dried"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why is Palomino ideal for Sherry?",
+      "prompt": "Which is one of the sweetest wines in the world?",
       "options": [
-        "Its neutrality lets ageing create the flavours",
-        "It's very aromatic",
-        "It's very sweet",
-        "It's red"
+        "Pedro Ximénez",
+        "Fino",
+        "Manzanilla",
+        "Amontillado"
       ],
       "answer": 0,
-      "explanation": "Flor and oxygen write the flavour."
+      "explanation": "PX can pass 400 g of sugar per litre. Try it over vanilla ice cream."
     },
     {
       "type": "summary",

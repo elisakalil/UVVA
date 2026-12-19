@@ -16,6 +16,7 @@ struct TableShareView: View {
         } onFinish: {
             onFinish()
         }
+        .environment(\.shareContent, "table")
     }
 }
 

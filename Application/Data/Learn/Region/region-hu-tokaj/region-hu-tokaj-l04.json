@@ -14,16 +14,22 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Szamorodni",
-      "body": "Szamorodni, a Polish word meaning as it comes, is made from whole bunches with some botrytised berries, not separated. It can be édes, sweet, or száraz, dry. Dry Szamorodni ages under a film of yeast, like Sherry's flor, in barrels not completely filled, giving nutty, oxidative notes. Sweet Szamorodni is lighter than Aszú.",
-      "highlight": "As it comes: sweet or dry"
+      "type": "multipleChoice",
+      "prompt": "Eszencia is so sweet it's traditionally served by the spoon. What is it?",
+      "options": [
+        "The juice that drips from aszú berries under their own weight",
+        "A grape spirit",
+        "Honey mixed with wine",
+        "A syrup made in the kitchen"
+      ],
+      "answer": 0,
+      "explanation": "It can have 450 to 800 g/l of sugar and only 3 to 5% alcohol."
     },
     {
       "type": "concept",
-      "title": "Eszencia",
-      "body": "Eszencia, or Esszencia, is the free-run juice that drips from aszú berries under their own weight, before soaking. It's extraordinarily sweet, often 450 to 800 g/l of sugar, and ferments for years, reaching only 3 to 5% alcohol. Tiny quantities are made. It's traditionally served by the spoon and was believed to have healing powers.",
-      "highlight": "Free-run juice, up to 800 g/l"
+      "title": "Szamorodni",
+      "body": "Szamorodni, a Polish word meaning as it comes, uses whole bunches with some rotten berries. It can be sweet or dry. Dry Szamorodni ages under a film of yeast, like Sherry, with nutty notes.",
+      "highlight": "As it comes: sweet or dry"
     },
     {
       "type": "matchPairs",
@@ -35,7 +41,7 @@
         },
         {
           "left": "Szamorodni",
-          "right": "Whole bunches, as it comes"
+          "right": "Whole bunches, as they come"
         },
         {
           "left": "Eszencia",
@@ -43,7 +49,7 @@
         },
         {
           "left": "Dry Furmint",
-          "right": "Healthy grapes, no botrytis"
+          "right": "Healthy grapes, no rot"
         }
       ],
       "explanation": "Tokaj makes several wines from one harvest."
@@ -51,24 +57,14 @@
     {
       "type": "concept",
       "title": "Dry Furmint",
-      "body": "Since the 2000s, Tokaj has made more dry wine, mainly from Furmint, from healthy grapes. It's mineral, smoky, with quince and citrus, and can be rich and textured, often compared with white Burgundy. Single-vineyard dry Furmint is now a major part of Tokaj's identity, especially as botrytis doesn't come every year.",
+      "body": "Since the 2000s, Tokaj makes more dry Furmint from healthy grapes: mineral, smoky, with quince and citrus, often compared with white Burgundy. It matters more, as noble rot doesn't come every year.",
       "highlight": "Dry Furmint since the 2000s"
     },
     {
-      "type": "selectMultiple",
-      "prompt": "Which are Tokaj wines?",
-      "options": [
-        "Szamorodni",
-        "Eszencia",
-        "Dry Furmint",
-        "Amarone"
-      ],
-      "answers": [
-        0,
-        1,
-        2
-      ],
-      "explanation": "Amarone is Italian."
+      "type": "trueFalse",
+      "prompt": "Eszencia reaches high alcohol, around 15%.",
+      "answer": false,
+      "explanation": "So much sugar slows the yeast; it reaches only 3 to 5%."
     },
     {
       "type": "summary",

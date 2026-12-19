@@ -14,16 +14,34 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Soave",
-      "body": "Garganega grows mainly in the Veneto, east of Verona, around Soave. Soave DOC must be at least 70% Garganega, with Trebbiano di Soave or Chardonnay. Soave Classico, in the hills around Soave and Monteforte d'Alpone, is the historic core. Gambellara, next door, also uses it.",
-      "highlight": "Soave Classico in the hills"
+      "type": "trueFalse",
+      "prompt": "Soave Classico's hills include volcanic soil.",
+      "answer": true,
+      "explanation": "Dark basalt, with limestone, gives structure and a salty edge."
     },
     {
       "type": "concept",
-      "title": "Volcanic hills",
-      "body": "Soave Classico's hills have volcanic basalt soils, dark and mineral-rich, as well as limestone. Volcanic soils give wines with more structure, saline notes and ageing potential. Vineyards are traditionally trained on pergolas, called pergola veronese, which shade the fruit. Flat land below makes simpler Soave.",
-      "highlight": "Basalt and limestone hills"
+      "title": "Soave",
+      "body": "Garganega grows mainly east of Verona, around Soave. Soave must be at least 70% Garganega, with Trebbiano di Soave or Chardonnay. Soave Classico, in the hills around Soave and Monteforte d'Alpone, is the historic core; flat land below makes simpler wine.",
+      "highlight": "Soave Classico in the hills"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "What soils give Soave Classico its structure?",
+      "options": [
+        "Volcanic basalt and limestone",
+        "Pure sand",
+        "Slate",
+        "Peat"
+      ],
+      "answer": 0,
+      "explanation": "Basalt and limestone give mineral, structured wines."
+    },
+    {
+      "type": "concept",
+      "title": "Volcanic hills and crus",
+      "body": "Dark basalt soils give more structure, salinity and ageing potential. Vines are traditionally trained on pergola veronese, which shades the fruit. Since 2019, Soave names 33 sub-areas, like Foscarino and Calvarino. Pieropan and Inama helped show its potential.",
+      "highlight": "Basalt, pergolas, 33 sub-areas"
     },
     {
       "type": "matchPairs",
@@ -47,24 +65,6 @@
         }
       ],
       "explanation": "Soave's hills give its best wines."
-    },
-    {
-      "type": "concept",
-      "title": "Crus",
-      "body": "Since 2019, Soave recognises 33 Unità Geografiche Aggiuntive, named sub-areas, like Foscarino, Calvarino and Monte Fiorentine. These help consumers find the best sites. Producers like Pieropan and Inama helped show Soave's potential.",
-      "highlight": "33 named sub-areas"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "What soils give Soave Classico its structure?",
-      "options": [
-        "Volcanic basalt and limestone",
-        "Pure sand",
-        "Slate",
-        "Peat"
-      ],
-      "answer": 0,
-      "explanation": "Basalt and limestone give mineral, structured wines."
     },
     {
       "type": "summary",

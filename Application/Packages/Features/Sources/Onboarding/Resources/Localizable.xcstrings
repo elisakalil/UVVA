@@ -11,27 +11,6 @@
         }
       }
     },
-    "‹" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‹"
-          }
-        }
-      }
-    },
-    "›" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "›"
-          }
-        }
-      }
-    },
     "%lld of your contacts are on UVVA" : {
       "localizations" : {
         "pt-BR" : {
@@ -442,6 +421,16 @@
         }
       }
     },
+    "Share anonymous usage data to help improve UVVA" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partilhar dados de uso anônimos para melhorar a UVVA"
+          }
+        }
+      }
+    },
     "Sharing" : {
       "localizations" : {
         "pt-BR" : {
@@ -543,16 +532,6 @@
         }
       }
     },
-    "UVVA keeps your account in iCloud. Sign in to iCloud in Settings, then come back." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O UVVA guarda sua conta no iCloud. Entre no iCloud nos Ajustes e volte para cá."
-          }
-        }
-      }
-    },
     "UVVA gives you wine lessons, a map of your palate and a place to keep tasting notes." : {
       "localizations" : {
         "pt-BR" : {
@@ -569,6 +548,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A UVVA fica melhor com amigos. Adicione seus amigos agora. Quando aceitarem, vocês vão descobrir o que têm em comum e qual vinho abrir juntos."
+          }
+        }
+      }
+    },
+    "UVVA keeps your account in iCloud. Sign in to iCloud in Settings, then come back." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O UVVA guarda sua conta no iCloud. Entre no iCloud nos Ajustes e volte para cá."
           }
         }
       }
@@ -729,6 +718,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu telefone"
+          }
+        }
+      }
+    },
+    "‹" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‹"
+          }
+        }
+      }
+    },
+    "›" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "›"
           }
         }
       }

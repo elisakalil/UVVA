@@ -14,18 +14,6 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "Labels name the appellation, like Côte-Rôtie or Crozes-Hermitage, the producer and sometimes a lieu-dit, a named vineyard. Grapes aren't usually named, but every red is Syrah. Négociants like Guigal, Chapoutier and Jaboulet are important, alongside small domaines.",
-      "highlight": "Appellation means Syrah"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Northern Rhône Syrah suits lamb with herbs and black pepper, game, duck and grilled beef; its pepper echoes peppercorn sauces. Condrieu suits lobster, crab and dishes with apricot or mild spice. White Hermitage suits rich fish and truffles. Serve reds at 16 to 18 degrees; decant young Hermitage and Cornas.",
-      "highlight": "Lamb, game, peppercorn sauce"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which dish suits a Cornas or Hermitage?",
       "options": [
@@ -35,23 +23,47 @@
         "Green salad"
       ],
       "answer": 0,
-      "explanation": "Rich game and pepper suit Syrah's power and spice."
+      "explanation": "Rich game and pepper match Syrah's power and spice."
     },
     {
-      "type": "tip",
-      "body": "Crozes-Hermitage and Saint-Joseph from good producers offer a taste of northern Rhône Syrah at a fraction of Hermitage prices."
+      "type": "concept",
+      "title": "At the table",
+      "body": "Northern Rhône Syrah suits lamb with herbs, game, duck and grilled beef; its pepper echoes peppercorn sauce. Condrieu suits lobster, crab and mildly spiced dishes. Decant young Hermitage and Cornas.",
+      "highlight": "Lamb, game, peppercorn sauce"
     },
     {
       "type": "trueFalse",
-      "prompt": "Great Hermitage can age for decades.",
-      "answer": true,
-      "explanation": "Yes, both red and white."
+      "prompt": "Northern Rhône labels usually name the grape.",
+      "answer": false,
+      "explanation": "They name the appellation; you just need to know every red is Syrah."
+    },
+    {
+      "type": "concept",
+      "title": "Ageing",
+      "body": "Great Hermitage, red and white, can age for decades. Côte-Rôtie and Cornas also improve for years, gaining notes of leather and game. Serve the reds at 16 to 18 °C.",
+      "highlight": "Hermitage ages for decades"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Condrieu?",
+      "options": [
+        "Lobster",
+        "Crab",
+        "Mildly spiced dishes",
+        "Very sweet chocolate"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sweet chocolate needs a sweet wine."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Labels name the appellation; reds are Syrah",
+        "Labels name the appellation; the reds are Syrah",
         "Syrah suits lamb, game and peppercorn sauce",
         "Hermitage and Cornas benefit from decanting and age"
       ]

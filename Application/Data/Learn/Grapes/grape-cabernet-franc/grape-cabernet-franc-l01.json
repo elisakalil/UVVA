@@ -14,40 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Aromatic and fresh",
-      "body": "Cabernet Franc gives medium-bodied reds with raspberry, red currant, violet, graphite and a leafy or green pepper note. Tannins are finer and lighter than Cabernet Sauvignon's, acidity fresh. It's more aromatic and lighter, with a characteristic herbal edge.",
-      "highlight": "Raspberry, violet, leaf"
-    },
-    {
-      "type": "concept",
-      "title": "A parent",
-      "body": "DNA shows Cabernet Franc is a parent of Cabernet Sauvignon, with Sauvignon Blanc, of Merlot, with Magdeleine Noire des Charentes, and of Carmenère. It probably came from the Basque Country. It buds and ripens earlier than Cabernet Sauvignon, so it suits cooler places, but it still carries pyrazines, which give green notes when unripe.",
-      "highlight": "Parent of Cabernet Sauvignon and Merlot"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Which grape is Cabernet Franc a parent of?",
+      "prompt": "Cabernet Sauvignon and Merlot share one parent. Which grape is it?",
       "options": [
+        "Cabernet Franc",
         "Pinot Noir",
-        "Cabernet Sauvignon",
         "Syrah",
         "Tempranillo"
       ],
-      "answer": 1,
-      "explanation": "Cabernet Franc crossed with Sauvignon Blanc to give Cabernet Sauvignon."
+      "answer": 0,
+      "explanation": "Cabernet Franc is a parent of both, and of Carmenère too."
     },
     {
       "type": "concept",
-      "title": "Spotting it",
-      "body": "Look for medium ruby colour, red fruit with violet and a leafy, pencil-shaving or green pepper note. On the palate, fresh acidity and fine, medium tannins. It's lighter than Cabernet Sauvignon and less plummy than Merlot. A leafy, perfumed red with red fruit often means Cabernet Franc.",
-      "highlight": "Leafy, perfumed, red fruit"
+      "title": "Aromatic and fresh",
+      "body": "Cabernet Franc gives medium-bodied reds with raspberry, violet, graphite, like pencil lead, and a leafy note. Its tannins, the drying feel in your mouth, are finer than Cabernet Sauvignon's and its acidity fresh.",
+      "highlight": "Raspberry, violet, leaf"
     },
     {
       "type": "trueFalse",
       "prompt": "Cabernet Franc ripens later than Cabernet Sauvignon.",
       "answer": false,
-      "explanation": "Not true. It ripens earlier, which is why it suits cooler places like the Loire."
+      "explanation": "It ripens earlier, so it suits cooler places like the Loire."
+    },
+    {
+      "type": "concept",
+      "title": "Spotting it",
+      "body": "Look for red fruit, violet and a leafy or green pepper note, with fresh acidity and fine tannin. It's lighter than Cabernet Sauvignon and less plummy than Merlot.",
+      "highlight": "Leafy, perfumed, red fruit"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which aromas are typical of Cabernet Franc?",
+      "options": [
+        "Raspberry",
+        "Violet",
+        "Leafy notes",
+        "Lychee"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lychee belongs to Gewürztraminer."
     },
     {
       "type": "summary",

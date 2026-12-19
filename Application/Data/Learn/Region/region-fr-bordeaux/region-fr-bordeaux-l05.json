@@ -14,40 +14,46 @@
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Sauternes, autumn mornings are misty and afternoons sunny. Why does that matter?",
+      "options": [
+        "It favours noble rot",
+        "It stops the grapes ripening",
+        "It makes red wine",
+        "It keeps birds away"
+      ],
+      "answer": 0,
+      "explanation": "Morning mist lets noble rot grow; afternoon sun dries the grapes and stops bad rot."
+    },
+    {
       "type": "concept",
-      "title": "The Ciron's mist",
-      "body": "Sauternes and Barsac lie in southern Graves, where the cold Ciron river flows into the warmer Garonne. On autumn mornings, the difference in temperature creates mist, ideal for noble rot, Botrytis cinerea. Sunny afternoons dry the grapes, stopping grey rot. The fungus shrivels berries and concentrates their sugar and acidity.",
+      "title": "Mist and sun",
+      "body": "The cold Ciron river meets the warmer Garonne here, creating autumn mist. Noble rot shrivels the grapes and concentrates sugar and acidity. Sémillon leads, with Sauvignon Blanc for freshness.",
       "highlight": "Mist in the morning, sun in the afternoon"
     },
     {
-      "type": "concept",
-      "title": "Making it",
-      "body": "Sémillon, about 80%, is the main grape, with Sauvignon Blanc and a little Muscadelle. Pickers pass through the vines several times, called tries, picking only botrytised berries. Yields are tiny. The wines ferment and age in oak, often new, reaching about 14% alcohol with 100 to 150 g/l of sugar.",
-      "highlight": "Sémillon, several tries, oak"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why does the Ciron river matter for Sauternes?",
-      "options": [
-        "Its cold water creates autumn mist that favours noble rot",
-        "It irrigates the vines",
-        "It freezes the grapes",
-        "It brings salt"
-      ],
-      "answer": 0,
-      "explanation": "Mist plus afternoon sun is the recipe for noble rot."
+      "type": "trueFalse",
+      "prompt": "Sauternes is harvested in a single pass through the vineyard.",
+      "answer": false,
+      "explanation": "Pickers pass several times, called tries, taking only the berries touched by noble rot."
     },
     {
       "type": "concept",
       "title": "Barsac",
-      "body": "Barsac, on flatter, limestone-based land next to Sauternes, can label its wines Barsac or Sauternes. Its wines are often slightly lighter and fresher. Climens and Coutet are famous Barsac estates. Nearby Cadillac, Loupiac and Sainte-Croix-du-Mont make lighter, cheaper sweet wines.",
+      "body": "Barsac, next door, on flatter limestone, may label its wines Barsac or Sauternes. They're often slightly lighter and fresher. Both suit foie gras, blue cheese and fruit tarts.",
       "highlight": "Barsac: lighter, on limestone"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Barsac producers may label their wines as Sauternes.",
-      "answer": true,
-      "explanation": "Yes. Barsac can use either name."
+      "type": "fillBlank",
+      "prompt": "In Sauternes, the main grape is ____.",
+      "options": [
+        "Sémillon",
+        "Merlot",
+        "Muscat",
+        "Chardonnay"
+      ],
+      "answer": "Sémillon",
+      "explanation": "Sémillon makes up about 80% of the vineyards."
     },
     {
       "type": "summary",
@@ -55,7 +61,7 @@
       "points": [
         "The Ciron's mists bring noble rot to Sauternes",
         "Sémillon leads; pickers make several tries",
-        "Barsac is lighter and can use either name"
+        "Barsac is lighter and may use either name"
       ]
     }
   ]

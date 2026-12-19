@@ -30,8 +30,8 @@
           "right": "Basalt Riesling village"
         },
         {
-          "left": "Dubbeglas",
-          "right": "Dimpled wine glass"
+          "left": "Saumagen",
+          "right": "Regional dish"
         }
       ],
       "explanation": "The Pfalz has a strong local identity."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "The Pfalz is Germany's second largest wine region.",
       "answer": true,
-      "explanation": "Yes, about 23,700 hectares."
+      "explanation": "Only Rheinhessen is bigger."
     },
     {
       "type": "selectMultiple",

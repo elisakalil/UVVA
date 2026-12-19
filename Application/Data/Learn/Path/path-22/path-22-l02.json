@@ -8,47 +8,47 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Napa Valley's climate and sub-AVAs",
-    "Describe Sonoma's diversity",
-    "Explain the role of fog"
+    "Explain the role of fog",
+    "Describe Napa Valley",
+    "Describe Sonoma"
   ],
   "steps": [
     {
+      "type": "multipleChoice",
+      "prompt": "In Napa, summer mornings are often foggy and grey, and afternoons hot and sunny. Why does that help?",
+      "options": [
+        "It doesn't, fog causes rot",
+        "Cool mornings keep acidity; sun ripens the grapes",
+        "Fog waters the vines",
+        "It stops birds eating grapes"
+      ],
+      "answer": 1,
+      "explanation": "Ocean fog keeps mornings cool, then burns off so the sun can ripen the grapes: ripe but balanced."
+    },
+    {
       "type": "concept",
       "title": "Napa Valley",
-      "body": "Napa Valley, north of San Francisco, is about 50 km long. Cool air and fog come in from San Pablo Bay in the south, so the south, Carneros, is cool, and the north, Calistoga, is hot. Cabernet Sauvignon is the star. Sub-AVAs include Oakville, Rutherford and Stags Leap District on the valley floor, and Howell Mountain and Spring Mountain in the hills.",
+      "body": "Napa, north of San Francisco, is cooled by fog from the bay. Carneros, in the south, is cool; Calistoga, in the north, is hot. Cabernet Sauvignon is the star. In 1976, a Napa Cabernet beat top Bordeaux in a Paris tasting.",
       "highlight": "Cool south, hot north, Cabernet"
     },
     {
-      "type": "concept",
-      "title": "Fog",
-      "body": "The cold California Current chills the Pacific. As inland valleys heat up, they draw cool, damp air and fog in through gaps in the coastal hills. Fog keeps mornings cool and preserves acidity; it burns off later, letting the sun ripen grapes. It explains why North Coast wines can be ripe yet balanced.",
-      "highlight": "Ocean fog cools the valleys"
-    },
-    {
-      "type": "multipleChoice",
-      "prompt": "Why is Carneros cooler than Calistoga?",
-      "options": [
-        "Higher altitude",
-        "Closer to the cool bay and fog",
-        "More rain",
-        "Different soils"
-      ],
-      "answer": 1,
-      "explanation": "Carneros, at the southern end, gets more cool air and fog from San Pablo Bay."
+      "type": "trueFalse",
+      "prompt": "Carneros, at the southern end of Napa, is cooler than Calistoga, in the north.",
+      "answer": true,
+      "explanation": "Carneros sits by the bay and gets more cool air and fog."
     },
     {
       "type": "concept",
       "title": "Sonoma",
-      "body": "Sonoma, west of Napa, is larger and more varied. The Russian River Valley and Sonoma Coast, cooled by fog, make Pinot Noir and Chardonnay. Dry Creek Valley and Alexander Valley, warmer, make Zinfandel and Cabernet. Old-vine Zinfandel is a Sonoma speciality.",
-      "highlight": "Cool coast to warm inland valleys"
+      "body": "Sonoma, west of Napa, is bigger and more varied. Its foggy, cooler areas, like the Russian River Valley, make Pinot Noir and Chardonnay. Warmer valleys, like Dry Creek, make Zinfandel, often from very old vines.",
+      "highlight": "Cool coast to warm valleys"
     },
     {
       "type": "matchPairs",
-      "prompt": "Match each AVA to its signature grape.",
+      "prompt": "Match each area to its signature grape.",
       "pairs": [
         {
-          "left": "Oakville",
+          "left": "Oakville, Napa",
           "right": "Cabernet Sauvignon"
         },
         {
@@ -70,9 +70,9 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
+        "Pacific fog keeps North Coast wines ripe yet balanced",
         "Napa runs from cool Carneros to hot Calistoga, with Cabernet the star",
-        "Pacific fog keeps North Coast wines fresh",
-        "Sonoma ranges from cool Pinot Noir to warm Zinfandel"
+        "Sonoma goes from cool Pinot Noir to warm Zinfandel"
       ]
     }
   ]

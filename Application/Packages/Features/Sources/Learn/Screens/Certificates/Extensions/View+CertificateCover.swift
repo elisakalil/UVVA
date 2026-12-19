@@ -22,6 +22,7 @@ private struct LearnCertificateCover<ViewModel: LearnViewModelProtocol>: ViewMod
                             isCertificate: true, background: { AnyView(LessonBackground()) }) { format in
                     CertificateCard(model: certificate, format: format)
                 } onFinish: { viewModel.closeCertificate() }
+                .environment(\.shareContent, "certificate")
             }
         }
     }

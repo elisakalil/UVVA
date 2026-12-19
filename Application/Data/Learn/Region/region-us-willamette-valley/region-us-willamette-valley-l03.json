@@ -14,34 +14,51 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "The Dundee Hills",
-      "body": "The Dundee Hills AVA, created in 2005, is the Willamette Valley's historic heart, where David Lett and others first planted. The hills rise to about 300 m, facing south and east, above the valley's fog and frost. Famous producers include Eyrie, Domaine Drouhin Oregon, Domaine Serene and Archery Summit.",
-      "highlight": "The historic heart, since 2005 AVA"
-    },
-    {
-      "type": "concept",
-      "title": "Jory soil",
-      "body": "The Dundee Hills' soil is Jory, a deep, red, iron-rich clay loam formed from ancient volcanic basalt. It drains well and holds moderate water. Its Pinot Noir is known for red fruit, elegance and silky texture. Other AVAs have different soils: marine sediments in Yamhill-Carlton give darker fruit, and loess in Chehalem Mountains.",
-      "highlight": "Jory: red volcanic clay"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What is Jory soil?",
+      "prompt": "The Dundee Hills' soil is a deep, rusty red. What is it?",
       "options": [
-        "A red, iron-rich clay from volcanic basalt",
+        "Iron-rich clay from ancient volcanic rock",
         "White chalk",
-        "Slate",
-        "Sand"
+        "Black slate",
+        "Beach sand"
       ],
       "answer": 0,
-      "explanation": "It gives the Dundee Hills' elegant Pinot."
+      "explanation": "It's called Jory, and it gives elegant, silky Pinot Noir."
+    },
+    {
+      "type": "concept",
+      "title": "The historic heart",
+      "body": "The Dundee Hills, where David Lett first planted, rise above the valley's fog and frost. Eyrie, Domaine Drouhin and Domaine Serene are here. Their Pinot is known for red fruit and a silky texture.",
+      "highlight": "Where it all began"
+    },
+    {
+      "type": "matchPairs",
+      "prompt": "Match each AVA or soil to its feature.",
+      "pairs": [
+        {
+          "left": "Dundee Hills",
+          "right": "Red volcanic Jory soil"
+        },
+        {
+          "left": "Eola-Amity Hills",
+          "right": "Cooled by ocean wind"
+        },
+        {
+          "left": "Yamhill-Carlton",
+          "right": "Marine soils, darker fruit"
+        },
+        {
+          "left": "Chehalem Mountains",
+          "right": "Wind-blown silt"
+        }
+      ],
+      "explanation": "Each AVA has its own soil and style."
     },
     {
       "type": "concept",
       "title": "Other AVAs",
-      "body": "The Willamette Valley has 11 nested AVAs, including Eola-Amity Hills, cooled by the Van Duzer winds, Yamhill-Carlton, Ribbon Ridge, McMinnville, Chehalem Mountains and Laurelwood District. Each has distinct soils, volcanic, marine sediment or loess, giving different Pinot styles.",
-      "highlight": "11 nested AVAs"
+      "body": "The valley holds 11 smaller AVAs. Eola-Amity Hills, cooled by the ocean wind, gives taut wines; Yamhill-Carlton, on marine soils, gives darker fruit.",
+      "highlight": "Eleven nested AVAs"
     },
     {
       "type": "selectMultiple",

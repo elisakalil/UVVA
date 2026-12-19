@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Eden Valley is warmer than the Barossa Valley.",
       "answer": false,
-      "explanation": "Not true. It's higher and cooler."
+      "explanation": "It's higher and cooler."
     },
     {
       "type": "selectMultiple",
@@ -68,19 +68,19 @@
         1,
         2
       ],
-      "explanation": "GSM is Grenache, Shiraz, Mourvèdre."
+      "explanation": "GSM is Grenache, Shiraz and Mourvèdre."
     },
     {
       "type": "fillBlank",
-      "prompt": "The Barossa's Old Vine Charter was created in ____.",
+      "prompt": "The Barossa has very old vines because ____ never reached South Australia.",
       "options": [
-        "2009",
-        "1840",
-        "1951",
-        "1860"
+        "phylloxera",
+        "frost",
+        "rain",
+        "oak"
       ],
-      "answer": "2009",
-      "explanation": "In 2009."
+      "answer": "phylloxera",
+      "explanation": "Strict quarantine kept it out."
     },
     {
       "type": "summary",

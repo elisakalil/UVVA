@@ -65,7 +65,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 
 **HOME-R02 · Saudação.** Mostra "Welcome back, [primeiro nome]".
 
-**HOME-R03 · Botão +.** Sempre visível. Abre o scan com dois modos no topo: **Label**, o fluxo de nova nota do Cellar (câmera: frente, contrarrótulo, leitura; ver `CELLAR.md`), e **Wine list**, a carta de vinhos do restaurante (ver [`WINELIST.md`](WINELIST.md)).
+**HOME-R03 · Scan (2026-12-13).** O scan nunca sai da tela: é o primeiro item da lista, entre a saudação e "Where your glass has been", um botão branco da largura da página, "Scan a label" (pt-BR "Escanear rótulo"), com o ícone de scan (os quatro cantos de um visor e uma linha de leitura, em traço fino, como o sino). Quando ele passa por baixo do header, aparece no header um círculo creme com o mesmo ícone, alinhado ao logo, e some de novo quando o botão volta. Substitui o `+`. Abre o scan com dois modos no topo: **Label**, o fluxo de nova nota do Cellar (câmera: frente, contrarrótulo, leitura; ver `CELLAR.md`), e **Wine list**, a carta de vinhos do restaurante (ver [`WINELIST.md`](WINELIST.md)).
 
 **HOME-R04 · Sino.**
 - O sino está sempre visível.
@@ -108,7 +108,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - **Subtítulo:** de quantas regiões e de quantos países vieram os vinhos provados (os do Cellar com veredito): "8 regions · 5 countries" (pt-BR "8 regiões · 5 países"). Cada nome conta uma vez, sem diferença entre maiúsculas e minúsculas; um vinho sem região conta só no país. 1 região e 1 país vão no singular.
 - **Miniatura:** o mapa-múndi parado, sem legenda. Só os vinhos provados contam: eles aparecem pintados na terra em **branco**, numa mancha que esmaece a partir do lugar; quanto mais garrafas de um lugar, maior a mancha. No card, o desenho é mais forte que na tela cheia, para ler de relance sobre o vidro: terra mais preenchida, contorno quase opaco e mais grosso, e a mancha já branca cheia com 1 garrafa, mais larga e esmaecendo mais devagar (2026-11-29). A mancha de um lugar nunca sai do continente dele: um vinho de Portugal pinta no máximo a Europa, nunca o norte da África. Como o atlas tem Europa, África e Ásia num bloco só de terra (e as Américas noutro), os continentes são separados por linhas pelo mar: Gibraltar, Mediterrâneo, Suez e mar Vermelho, Bósforo, Cáucaso, Urais, Panamá e Timor. Chipre, a Geórgia e a Turquia ficam na Ásia. A miniatura é desenhada uma vez e não se mexe, para não pesar na rolagem da Home.
 - **Toque:** tocar em qualquer parte do card abre o mapa em tela cheia (HOME-R06a).
-- **Vazio:** sem nenhum vinho provado, o card continua lá, com o mundo em branco, o texto "Your first wine shows up here, at the place it was made." (pt-BR "Seu primeiro vinho aparece aqui, no lugar onde foi feito.") e o botão "Scan a label", que abre o scan do `+` (HOME-R03). Tocar no card também abre o scan.
+- **Vazio:** sem nenhum vinho provado, o card continua lá, com o mundo em branco, o texto "Your first wine shows up here, at the place it was made." (pt-BR "Seu primeiro vinho aparece aqui, no lugar onde foi feito."). Tocar no card abre o scan (HOME-R03). Tocar no card também abre o scan.
 - **Quando muda:** com a Home inteira, sob a cortina, depois de uma nota nova, avaliada, editada ou apagada (HOME-R10c). A miniatura fica sob a cortina até o mapa novo estar desenhado: o mapa antigo nunca aparece sem cortina depois da leitura (2026-12-08).
 
 **HOME-R06a · O mapa em tela cheia (2026-11-29).** O mapa ocupa a tela, sobre a foto das colinas, com as manchas em burgundy (o vinho das lições), com "Back" à esquerda e o título à direita, por cima do mapa. A legenda fica no pé, direto sobre o mapa, sem fundo: "BOTTLES 1 ━━ 8+", do vinho transparente (1 garrafa) ao cheio (8 ou mais).
@@ -181,7 +181,7 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 | Amigos | Variante | Texto | Ação |
 | --- | --- | --- | --- |
 | 0 | Convite | "Invite friends to discover their taste and find the wine you'll both love" | Abre o convite: mapa do paladar e o link `uvva.app/invite/[id do usuário]`, com Story, WhatsApp e Save image (SHARED-R20), ou "Not now" |
-| 1 | Match | "X% match with [nome do amigo]" (a % vem de `match.md`) | Abre a mesa para dois com esse amigo |
+| 1 | Match | "X% match with [nome do amigo]" (a % vem de `match.md`) | Abre o perfil do amigo com o scanner por cima (HOME-R11a) |
 | 2 ou mais | Mesa | "Set a table with your friends" | Abre Friends em modo de seleção |
 
 **Critérios**
@@ -190,6 +190,8 @@ HomeCardsBuilder.build(from: HomeState, now: Date, calendar: Calendar) -> [HomeC
 - Dados 2 amigos, então aparece `.friends(.setTable)`.
 - Dado um amigo fixado (FRI-R10a), então o match é com ele, mesmo que outro amigo tenha mais compatibilidade; sem amigo fixado, ou se ele já não é amigo, o match é com o amigo de maior compatibilidade.
 - Dados 0 amigos, quando o usuário toca no card, então abre a folha de convite com o link `uvva.app/invite/[id do usuário]`.
+
+**HOME-R11a · Scan para os dois (2026-12-13).** Na variante Match, tocar no card abre o perfil do amigo, sem mesa, e logo que ele está na tela o scanner sobe por cima (o mesmo do `+` do perfil, FRI-R12a); o vinho lido abre em Friend Wine, nos dois mapas. Fechar o scanner deixa o perfil; "Back" volta à Home. O card não tem botão: VoiceOver diz "Scan a wine for you and [nome]" como dica.
 
 ### 4.4 Continuar lição
 
@@ -319,7 +321,7 @@ func shouldShowTour(quizExit: QuizExit?, seenTours: Set<String>) -> Bool
 | # | Passo | Título | Texto | Área destacada |
 | --- | --- | --- | --- | --- |
 | 1 | Mapa | Where your glass has been | Every wine you rate shows up here, where it was made. | Por onde sua taça passou (4.2) |
-| 2 | Scan | Scan a label or wine list | Tap + and photograph a label or a wine list. | Botão + (HOME-R03) |
+| 2 | Scan | Scan a label or wine list | Tap Scan and photograph a label or a wine list. | Botão "Scan a label" no topo da lista (HOME-R03) |
 | 3 | Learn | Learn about wine | Short lessons on regions, grapes and tasting. | Aba Learn |
 | 4 | Friends | Set a table | Compare palates with friends. UVVA picks the wines for dinner. | Aba Friends |
 

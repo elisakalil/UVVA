@@ -8,29 +8,29 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe Galicia's climate and wines",
+    "Explain the north-west's wet climate",
     "Describe Rías Baixas and Albariño",
     "Name other green Spain wines"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Wet and green",
-      "body": "North-west Spain, Galicia and the Basque Country, is Atlantic, with rainfall over 1,500 mm a year in places. It's called green Spain. Vines are often trained high on granite pergolas, called parras, to keep grapes away from damp ground. Wines are fresh, light and aromatic.",
-      "highlight": "Rain, granite and pergolas"
+      "type": "trueFalse",
+      "prompt": "There is a rainy, green corner of Spain where vines grow on high pergolas.",
+      "answer": true,
+      "explanation": "In Galicia, rain is heavy, so vines are trained high to keep grapes away from the damp ground."
     },
     {
       "type": "concept",
-      "title": "Rías Baixas",
-      "body": "Rías Baixas, on Galicia's coast, is built on Albariño, about 96% of plantings. Thick skins resist mildew. The wines have peach, citrus and a saline edge, usually unoaked. There are five sub-zones, including Val do Salnés, the coolest and wettest, and O Rosal, along the Miño river border with Portugal.",
-      "highlight": "Albariño: thick skins, saline edge"
+      "title": "Wet and green",
+      "body": "North-west Spain, around Galicia, is Atlantic and rainy, so it is called green Spain. Vines grow high on granite pergolas. Rías Baixas, on the coast, is built on Albariño: peach, citrus and a salty edge.",
+      "highlight": "Rain, pergolas and Albariño"
     },
     {
       "type": "multipleChoice",
-      "prompt": "Why is Albariño well suited to Rías Baixas?",
+      "prompt": "Why does Albariño suit rainy Rías Baixas?",
       "options": [
         "It has thin skins",
-        "Its thick skins resist mildew in the damp climate",
+        "Its thick skins resist mould in the damp",
         "It needs drought",
         "It ripens very late"
       ],
@@ -40,15 +40,15 @@
     {
       "type": "concept",
       "title": "Other wines",
-      "body": "Ribeira Sacra grows Mencía on steep, terraced slopes above the Sil river, giving fresh, floral reds. Valdeorras makes Godello, a textured, mineral white. In the Basque Country, Txakoli is a light, slightly sparkling white from Hondarrabi Zuri, traditionally poured from a height.",
+      "body": "Ribeira Sacra grows Mencía on steep terraces above a river, giving fresh, floral reds. Valdeorras makes Godello, a textured white. In the Basque Country, Txakoli is a light, slightly fizzy white, poured from a height.",
       "highlight": "Mencía, Godello, Txakoli"
     },
     {
       "type": "selectMultiple",
       "prompt": "Which wines come from green Spain?",
       "options": [
-        "Ribeira Sacra Mencía",
-        "Valdeorras Godello",
+        "Mencía",
+        "Godello",
         "Txakoli",
         "Priorat"
       ],
@@ -63,7 +63,7 @@
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Green Spain is wet and Atlantic, with high-trained vines",
+        "Green Spain is rainy and Atlantic, with high-trained vines",
         "Rías Baixas is built on thick-skinned Albariño",
         "Mencía, Godello and Txakoli complete the north-west"
       ]

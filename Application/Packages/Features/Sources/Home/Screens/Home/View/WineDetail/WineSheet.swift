@@ -7,6 +7,7 @@ import SwiftUI
 /// "Add to cellar" leaves it for the Cellar's new note, which asks whether the wine was had and how it was
 /// (CELLAR-R14a).
 struct WineSheet: View {
+    @Environment(\.analytics) private var analytics
     var resources = HomeResourcesUIModel()
     var sheet: WineSheetModel
     var palateMap: PalateMap
@@ -60,6 +61,7 @@ struct WineSheet: View {
     }
 
     private func showAnother() {
+        analytics.track(.findMyWineAnother(index: resultIndex + 1))
         withAnimation(.smooth) { resultIndex += 1 }
     }
 

@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Gravel",
-      "body": "The Médoc and Graves, on the left bank of the Gironde and Garonne, have deep gravel soils left by ancient rivers. Gravel drains well and stores the sun's heat, releasing it at night. That helps Cabernet ripen in Bordeaux's moderate, maritime climate. The best châteaux sit on gravel mounds close to the estuary.",
-      "highlight": "Gravel drains and warms"
+      "type": "multipleChoice",
+      "prompt": "Bordeaux is cool and rainy for a late grape like Cabernet. How does the Médoc ripen it?",
+      "options": [
+        "Gravel soils drain fast and store the sun's heat",
+        "Greenhouses",
+        "Irrigation",
+        "Picking it in winter"
+      ],
+      "answer": 0,
+      "explanation": "The best châteaux sit on gravel mounds near the estuary."
     },
     {
       "type": "concept",
       "title": "The blend",
-      "body": "Left Bank reds are usually led by Cabernet Sauvignon, often 60 to 80%, with Merlot to add flesh, and smaller amounts of Cabernet Franc and Petit Verdot. Blending also spreads risk: in a cool year, Merlot ripens when Cabernet struggles. The result is structured, cedar-scented wine that can age for decades.",
+      "body": "In Bordeaux, red wine is a blend of grapes. Left Bank reds are usually led by Cabernet, often 60 to 80%, with Merlot for flesh and some Cabernet Franc and Petit Verdot. In a cool year, Merlot ripens when Cabernet struggles.",
       "highlight": "Cabernet-led, with Merlot"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "Why is Merlot blended with Cabernet on the Left Bank?",
-      "options": [
-        "To add tannin",
-        "To add flesh and reduce risk in cool years",
-        "To add sweetness",
-        "To make it white"
-      ],
-      "answer": 1,
-      "explanation": "Merlot fills Cabernet's mid-palate and ripens earlier, which helps in cool vintages."
+      "type": "trueFalse",
+      "prompt": "Blending in Bordeaux also spreads the risk of a bad vintage.",
+      "answer": true,
+      "explanation": "Grapes that ripen at different times protect the harvest."
     },
     {
       "type": "concept",
       "title": "The appellations",
-      "body": "Pauillac, home to three of the five First Growths, makes powerful, cedar-scented wines. Margaux is more perfumed and elegant. Saint-Julien sits between them. Saint-Estèphe, further north, is firmer, with more clay. Pessac-Léognan, in the Graves, makes both reds and whites, including Haut-Brion.",
+      "body": "Pauillac, home of three First Growths, the top estates of the 1855 ranking, is powerful and cedary. Margaux is perfumed and elegant. Saint-Julien sits between them. Saint-Estèphe, with more clay, is firmer.",
       "highlight": "Pauillac, Margaux, Saint-Julien, Saint-Estèphe"
     },
     {

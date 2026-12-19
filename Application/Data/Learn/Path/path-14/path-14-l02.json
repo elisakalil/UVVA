@@ -8,59 +8,59 @@
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
-    "Describe where Sherry is made and from what",
     "Explain the role of flor",
+    "Describe where Sherry is made",
     "Explain how the solera works"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Jerez and Palomino",
-      "body": "Sherry comes from the area around Jerez de la Frontera, Sanlúcar de Barrameda and El Puerto de Santa María, in Andalusia. The main grape is Palomino, which makes a neutral, low-acid base wine. The chalky white soil, called albariza, holds water through hot, dry summers. Sweet styles use Pedro Ximénez and Moscatel.",
-      "highlight": "Palomino on albariza"
+      "type": "multipleChoice",
+      "prompt": "Picture a barrel of wine with a layer of yeast floating on top, like cream on milk. What is it for?",
+      "options": [
+        "It makes the wine sweet",
+        "It protects the wine from air and adds flavour",
+        "It colours the wine red",
+        "It's a fault to be removed"
+      ],
+      "answer": 1,
+      "explanation": "This layer, called flor, shields the wine from oxygen and adds notes of bread, almonds and salt."
     },
     {
       "type": "concept",
-      "title": "Flor and the solera",
-      "body": "After fermentation the wine is fortified. Wines for Fino are taken to about 15%; at this level a layer of yeast called flor grows on the surface, protecting the wine from oxygen and adding notes of bread, almonds and salt. Wines for Oloroso go to 17%, which stops flor, so they age with oxygen. Most Sherry ages in a solera, a system of barrels where young wine tops up older wine.",
+      "title": "Jerez and flor",
+      "body": "Sherry comes from around Jerez, in southern Spain, mostly from the Palomino grape on white chalky soil. Fino is fortified to about 15%, where flor grows and protects it. Oloroso goes to 17%, which stops flor, so it ages with air.",
       "highlight": "Flor at 15%; none at 17%"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "What does flor do to a Fino Sherry?",
-      "options": [
-        "Makes it sweet",
-        "Protects it from oxygen and adds bready, salty notes",
-        "Gives it red colour",
-        "Raises its alcohol to 20%"
-      ],
-      "answer": 1,
-      "explanation": "Flor is a layer of yeast that shields the wine from air and adds its own distinctive flavours."
+      "type": "trueFalse",
+      "prompt": "Fino Sherry is a sweet wine.",
+      "answer": false,
+      "explanation": "Fino is fortified after a dry fermentation and stays dry, with a salty, bready taste from flor."
     },
     {
       "type": "concept",
-      "title": "How a solera works",
-      "body": "A solera is a set of barrels in tiers. Wine for bottling is drawn from the oldest tier, called the solera, but never more than about a third at a time. That tier is topped up from the next oldest, called the first criadera, and so on, with new wine entering at the youngest tier. The blend keeps a steady style and gains average age.",
-      "highlight": "Old tier drawn, refilled from younger"
+      "title": "The solera",
+      "body": "Most Sherry ages in a solera: barrels in tiers. Wine is bottled from the oldest tier, never all of it, which is refilled from the next younger tier, and so on, with new wine entering at the top. So the style stays steady.",
+      "highlight": "Oldest tier drawn, refilled from younger"
     },
     {
       "type": "ordering",
       "prompt": "Put the solera's movements in order, starting with bottling.",
       "items": [
         "Draw wine from the oldest tier",
-        "Refill it from the first criadera",
-        "Refill that from the second criadera",
+        "Refill it from the next younger tier",
+        "Refill that from the tier above",
         "Add new wine to the youngest tier"
       ],
-      "explanation": "Each tier passes some of its wine to the older one, so the style stays consistent year after year."
+      "explanation": "Each tier passes some wine to the older one, so the style stays the same year after year."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Sherry is made from Palomino on the albariza soils of Jerez",
         "Flor protects Fino from air; Oloroso ages without it",
-        "The solera blends wines of many ages for consistency"
+        "Sherry is made mostly from Palomino around Jerez",
+        "The solera blends wines of many ages for a steady style"
       ]
     }
   ]

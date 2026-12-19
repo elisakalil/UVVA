@@ -27,11 +27,11 @@
         },
         {
           "left": "Te Mata",
-          "right": "Coleraine blend"
+          "right": "Pioneer of serious reds"
         },
         {
           "left": "Napier",
-          "right": "Art Deco town"
+          "right": "Main town"
         }
       ],
       "explanation": "Hawke's Bay mixes history and terroir."
@@ -52,7 +52,7 @@
       "type": "trueFalse",
       "prompt": "Gimblett Gravels is defined by soil type.",
       "answer": true,
-      "explanation": "Yes, since 2001."
+      "explanation": "Since 2001."
     },
     {
       "type": "selectMultiple",
@@ -61,26 +61,26 @@
         "Merlot",
         "Syrah",
         "Chardonnay",
-        "Riesling from the Mosel"
+        "Nebbiolo"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "The Mosel is in Germany."
+      "explanation": "Nebbiolo isn't a key grape there."
     },
     {
       "type": "fillBlank",
-      "prompt": "The Ngaruroro River changed course after a flood in ____.",
+      "prompt": "Hawke's Bay is New Zealand's ____ largest wine region.",
       "options": [
-        "1867",
-        "1931",
-        "1851",
-        "2001"
+        "second",
+        "first",
+        "fifth",
+        "tenth"
       ],
-      "answer": "1867",
-      "explanation": "Leaving the Gimblett Gravels."
+      "answer": "second",
+      "explanation": "After Marlborough."
     },
     {
       "type": "summary",

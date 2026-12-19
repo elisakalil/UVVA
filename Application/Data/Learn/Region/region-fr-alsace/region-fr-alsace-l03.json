@@ -14,16 +14,16 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "51 Grand Crus",
-      "body": "Alsace has 51 Grand Cru vineyards, classified from 1975 to 2007. They cover about 4% of production. Most are limited to the four noble grapes, though some allow Sylvaner or Pinot Noir. Each has its own soil, exposure and rules. Labels show the Grand Cru's name and the grape.",
-      "highlight": "51 sites, about 4%"
+      "type": "trueFalse",
+      "prompt": "In Alsace, the Grand Cru name is given to a vineyard, not to a producer.",
+      "answer": true,
+      "explanation": "There are 51 Grand Cru vineyards, each with its own soil and rules."
     },
     {
       "type": "concept",
-      "title": "Soils and sites",
-      "body": "Each Grand Cru has a distinct soil: Rangen, on steep volcanic rock, gives powerful wines; Schlossberg, on granite, gives fine Riesling; Hengst and Zotzenberg on marl and limestone; Brand, granite. Producers argue that site matters more than grape, as in Burgundy, and some top estates don't use the Grand Cru label.",
-      "highlight": "Rangen, Schlossberg, Brand"
+      "title": "51 Grand Crus",
+      "body": "Alsace has 51 Grand Cru vineyards, about 4% of its wine. Most allow only the four noble grapes. Labels show the vineyard's name and the grape. Since 2021, village and Premier Cru levels have begun to appear too.",
+      "highlight": "51 sites, about 4%"
     },
     {
       "type": "multipleChoice",
@@ -39,23 +39,40 @@
     },
     {
       "type": "concept",
-      "title": "Premier Cru",
-      "body": "In 2021, Alsace began recognising communal and Premier Cru levels, aiming to create a Burgundy-style pyramid. Communal appellations, like Bergheim or Ottrott, sit between regional Alsace and the Grand Crus. The system is still developing.",
-      "highlight": "A new pyramid is forming"
+      "title": "Soils and sites",
+      "body": "Each Grand Cru has its own soil: Rangen, on steep volcanic rock, gives powerful wines; Schlossberg and Brand, on granite, give fine Riesling. As in Burgundy, many producers say the site matters more than the grape.",
+      "highlight": "Rangen, Schlossberg, Brand"
     },
     {
-      "type": "trueFalse",
-      "prompt": "Most Alsace Grand Crus are limited to the four noble grapes.",
-      "answer": true,
-      "explanation": "Yes, with a few exceptions."
+      "type": "matchPairs",
+      "prompt": "Match each Grand Cru to its soil.",
+      "pairs": [
+        {
+          "left": "Rangen",
+          "right": "Volcanic rock"
+        },
+        {
+          "left": "Schlossberg",
+          "right": "Granite"
+        },
+        {
+          "left": "Zotzenberg",
+          "right": "Marl and limestone"
+        },
+        {
+          "left": "Kastelberg",
+          "right": "Schist"
+        }
+      ],
+      "explanation": "Each Grand Cru has its own geology."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Alsace has 51 Grand Crus, about 4% of production",
+        "Alsace has 51 Grand Crus, about 4% of its wine",
         "Each Grand Cru has its own soil and character",
-        "A communal and Premier Cru level is emerging"
+        "Village and Premier Cru levels are emerging"
       ]
     }
   ]

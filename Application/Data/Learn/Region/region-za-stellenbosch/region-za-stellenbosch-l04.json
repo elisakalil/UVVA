@@ -14,38 +14,50 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Reading the label",
-      "body": "South Africa's Wine of Origin system, since 1973, has regions, districts and wards. Stellenbosch is a district; wards include Simonsberg-Stellenbosch, Jonkershoek Valley and Banghoek. A certification seal on the bottle guarantees origin, grape and vintage, each at least 85%. Estate wine must be grown and made on one property.",
-      "highlight": "Wine of Origin, wards, seal"
-    },
-    {
-      "type": "concept",
-      "title": "At the table",
-      "body": "Stellenbosch Cabernet suits steak, lamb and game like springbok. Pinotage suits the braai, South African barbecue, especially boerewors sausage, and bobotie, a spiced Cape Malay mince dish. Chenin Blanc suits seafood, chicken and mild curries. Serve reds at 16 to 18 degrees.",
-      "highlight": "Braai, bobotie, game"
-    },
-    {
       "type": "multipleChoice",
       "prompt": "Which South African dish suits Pinotage?",
       "options": [
-        "Boerewors from the braai",
+        "Boerewors sausage from the braai",
         "Sushi",
         "Lemon tart",
         "Oysters"
       ],
       "answer": 0,
-      "explanation": "Smoky grilled sausage suits Pinotage's fruit and smoke."
+      "explanation": "Braai is South African barbecue; its smoky sausage suits Pinotage."
     },
     {
-      "type": "tip",
-      "body": "Bobotie, a spiced, baked minced meat dish with a custard topping, also suits off-dry Chenin Blanc."
+      "type": "concept",
+      "title": "Reading the label",
+      "body": "South Africa's Wine of Origin system, since 1973, has regions, districts and smaller areas called wards. A seal on the bottle guarantees origin, grape and vintage, each at least 85%.",
+      "highlight": "Wine of Origin, wards, seal"
     },
     {
       "type": "trueFalse",
-      "prompt": "South Africa's Wine of Origin seal certifies origin, grape and vintage.",
+      "prompt": "Bobotie, a spiced, baked mince dish, also suits off-dry Chenin Blanc.",
       "answer": true,
-      "explanation": "Yes."
+      "explanation": "Its sweetness and acidity match the spice."
+    },
+    {
+      "type": "concept",
+      "title": "At the table",
+      "body": "Cabernet suits steak, lamb and game. Pinotage suits the braai, or a Brazilian churrasco with linguiça. Chenin suits seafood, chicken and mild curries. Serve reds at 16 to 18 °C.",
+      "highlight": "Braai, churrasco, game"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which suit Stellenbosch Cabernet?",
+      "options": [
+        "Steak",
+        "Lamb",
+        "Game",
+        "Lemon sorbet"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Sorbet needs a sweet wine."
     },
     {
       "type": "summary",

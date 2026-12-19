@@ -14,33 +14,33 @@
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Champagne",
-      "body": "Meunier is about 30% of Champagne's vineyards, mainly in the Vallée de la Marne, where clay soils and frost-prone valleys suit it. It's also grown in the Aisne and the Aube. Outside Champagne, it's found in England, Germany, Australia's Great Western and California, mostly for sparkling wine.",
-      "highlight": "About 30% of Champagne"
-    },
-    {
-      "type": "concept",
-      "title": "Frost and cold",
-      "body": "Meunier buds late, after the main spring frost risk, and ripens early. On cold, clay soils and in frost pockets, where Chardonnay and Pinot Noir struggle, Meunier gives reliable crops. That's why growers in the Marne valley rely on it.",
-      "highlight": "Late budding avoids frost"
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "Why does Meunier suit Champagne's Vallée de la Marne?",
+      "prompt": "In the Vallée de la Marne, cold valleys get spring frost. Why do growers there rely on Meunier?",
       "options": [
-        "It buds late, avoiding frost",
+        "It buds late, after most frosts",
         "It needs heat",
-        "It thrives on chalk only",
+        "It grows only on chalk",
         "It ripens very late"
       ],
       "answer": 0,
-      "explanation": "Late budding avoids spring frost in the valley's cold pockets."
+      "explanation": "Late budding dodges the frost; early ripening beats the autumn."
+    },
+    {
+      "type": "concept",
+      "title": "Champagne",
+      "body": "Meunier is about 30% of Champagne's vineyards, mainly in the Vallée de la Marne, where clay soils and frost-prone valleys trouble Chardonnay and Pinot Noir. It's also grown in the Aisne and the Aube, and abroad in England and Australia, mostly for sparkling wine.",
+      "highlight": "About 30% of Champagne"
+    },
+    {
+      "type": "trueFalse",
+      "prompt": "Meunier is related to Riesling.",
+      "answer": false,
+      "explanation": "Despite a German name, it's a mutation of Pinot Noir."
     },
     {
       "type": "concept",
       "title": "Germany",
-      "body": "In Germany, Meunier is called Schwarzriesling, black Riesling, or Müllerrebe, though it's unrelated to Riesling. It's grown mainly in Württemberg, for light reds and rosés. Some German producers also make sparkling Sekt with it.",
+      "body": "In Germany, Meunier is called Schwarzriesling, black Riesling, or Müllerrebe, though it has nothing to do with Riesling. It grows mainly in Württemberg, for light reds, rosés and sparkling Sekt.",
       "highlight": "Schwarzriesling in Württemberg"
     },
     {

@@ -9,33 +9,39 @@
   "isReview": false,
   "objectives": [
     "Explain how the Super Tuscans began",
-    "Name key Super Tuscan wines",
+    "Name key Super Tuscans",
     "Explain their effect on Italian law"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "In the 1970s, some of Tuscany's most expensive wines carried the lowest label category.",
+      "answer": true,
+      "explanation": "Breaking the rules meant they could only be sold as table wine."
+    },
+    {
       "type": "concept",
       "title": "The rebels",
-      "body": "In the 1960s and 1970s, Chianti rules required white grapes in the blend and limited international grapes. Some producers wanted to make the best wine they could instead. Sassicaia, first sold in 1971, used Cabernet Sauvignon. Tignanello, in 1971, blended Sangiovese with Cabernet in small barrels, with no white grapes.",
-      "highlight": "Sassicaia and Tignanello, 1971"
+      "body": "In the 1960s and 1970s, Chianti rules required white grapes in the blend. Some producers wanted to make the best wine they could instead. Sassicaia used Cabernet Sauvignon; Tignanello blended Sangiovese with Cabernet, aged in small barrels, with no white grapes.",
+      "highlight": "Sassicaia and Tignanello"
+    },
+    {
+      "type": "multipleChoice",
+      "prompt": "Which category did Italy create to give these wines a home?",
+      "options": [
+        "IGT",
+        "DOCG",
+        "Riserva",
+        "Vino da Tavola"
+      ],
+      "answer": 0,
+      "explanation": "IGT sits between table wine and DOC."
     },
     {
       "type": "concept",
-      "title": "Table wine prices",
-      "body": "Because they broke DOC rules, these wines had to be sold as Vino da Tavola, the lowest category, yet sold for more than any Chianti. The press named them Super Tuscans. In 1992, Italy created IGT to give them a category; Sassicaia got its own DOC in 2013. Chianti Classico's rules changed too.",
-      "highlight": "IGT created in 1992"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "The first Super Tuscans had to be labelled as simple table wine.",
-      "answer": true,
-      "explanation": "Yes. Breaking DOC rules meant they could only be sold as Vino da Tavola."
-    },
-    {
-      "type": "concept",
-      "title": "Today",
-      "body": "Super Tuscans include Sangiovese-based wines, like Flaccianello and Pergole Torte, which is pure Sangiovese, and Bordeaux blends from Bolgheri, like Ornellaia. Many use small French oak. Since Chianti Classico now allows 100% Sangiovese, some producers have returned to the DOCG.",
-      "highlight": "Sangiovese and Bordeaux styles"
+      "title": "Table wine, top prices",
+      "body": "Breaking the rules, they were sold as Vino da Tavola, table wine, yet cost more than any Chianti. The press called them Super Tuscans. Italy created IGT, a broader regional category, in 1992. Today they include pure Sangiovese and Bolgheri's Bordeaux blends, like Ornellaia.",
+      "highlight": "IGT gave them a home"
     },
     {
       "type": "selectMultiple",
@@ -51,14 +57,14 @@
         1,
         2
       ],
-      "explanation": "Barolo is a Piedmont DOCG made from Nebbiolo."
+      "explanation": "Barolo is Nebbiolo, from Piedmont."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
-        "Super Tuscans broke DOC rules in the 1970s",
-        "They led to the IGT category in 1992",
+        "Super Tuscans broke the rules in the 1970s",
+        "They led Italy to create the IGT category",
         "They include Sangiovese and Bordeaux-style wines"
       ]
     }

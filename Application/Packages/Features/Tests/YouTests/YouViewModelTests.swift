@@ -266,6 +266,25 @@ struct YouViewModelTests {
         #expect(level.line == "You finished The Path.")
     }
 
+    @Test func progress_level_barGrowsWithEachLessonOfTheLevel() throws {
+        func module(_ number: Int, _ level: String, lessons: Int) -> Course {
+            var course = pathModule(number, level)
+            course.lessons = (1...lessons).map {
+                LessonSummary(id: "path-\(number)-l\($0)", courseID: course.id, order: $0, title: "", subtitle: "", xp: 15,
+                              minutes: 5, isReview: false, objectives: [])
+            }
+            return course
+        }
+        // Intermediate: module 2 finished (4 lessons) and one lesson of module 3 (of 4): 5 of 8.
+        let path = [module(1, "Essentials", lessons: 2), module(2, "Intermediate", lessons: 4),
+                    module(3, "Intermediate", lessons: 4), module(4, "Advanced", lessons: 2)]
+        let level = try #require(LevelReading().build(path: path, completed: ["path-1", "path-2"],
+                                                      lessonsDone: ["path-3-l1", "path-4-l1"]))
+        #expect(level.index == 1)
+        #expect(level.fraction == 5.0 / 8.0)
+        #expect(level.lessonsLine == "5 of 8 lessons in this level")
+    }
+
     // MARK: Progress · Weekly goal
 
     @Test func progress_weekGoal_countsTheDaysStudiedThisWeek() throws {
@@ -287,6 +306,57 @@ struct YouViewModelTests {
         let single = try #require(builder.build(from: content).weekGoal)
         #expect(single.caption == "of 1 day")
         #expect(!single.canDecrease)
+    }
+
+    @Test func progress_weekGoal_tilesCarryTheDayAndTheDaysWine() throws {
+        // The week of Sunday 6 December: a lesson today and on Tuesday 8; a wine photographed today, another on a day
+        // without a lesson.
+        let builder = ProgressPresentationBuilder(studyDays: StudyDaysBuilder(now: studyNow.addingTimeInterval(2 * 86_400),
+                                                                              calendar: studyCalendar))
+        var content = YouContentModel()
+        content.lessons = ["a": finished("a", daysAgo: 0), "b": finished("b", daysAgo: -2)]
+        let label = Data([1, 2, 3])
+        content.tasted = [
+            CellarEntry(id: "w1", name: "One", status: .tasted, photoFront: label, createdAt: studyNow),
+            CellarEntry(id: "w2", name: "Two", status: .tasted, photoFront: Data([9]),
+                        createdAt: studyNow.addingTimeInterval(86_400))
+        ]
+        let week = try #require(builder.build(from: content).weekGoal)
+        #expect(week.days.map(\.number) == ["6", "7", "8", "9", "10", "11", "12"])
+        #expect(week.days.allSatisfy { !$0.name.isEmpty })
+        #expect(week.days[0].photo == label)
+        // Monday had a wine but no lesson: its tile stays empty.
+        #expect(week.days[1].photo == nil)
+        #expect(week.days[2].studied && week.days[2].photo == nil)
+        #expect(week.days.allSatisfy { (1...UVVAIllustration.grapeCount).contains($0.grape) })
+    }
+
+    @Test func progress_weekGoal_showsTheMonthWithThisWeekWhole() throws {
+        // Tuesday 1 December: this week began on Sunday 29 November, so those two days show before day 1.
+        let builder = ProgressPresentationBuilder(studyDays: StudyDaysBuilder(now: studyNow.addingTimeInterval(-5 * 86_400),
+                                                                              calendar: studyCalendar))
+        var content = YouContentModel()
+        content.lessons = ["a": finished("a", daysAgo: 7)]
+        let week = try #require(builder.build(from: content).weekGoal)
+        #expect(week.monthTitle == "december")
+        #expect(week.weekdays.count == 7)
+        #expect(week.cells.count == 35)
+        #expect(week.cells[0]?.number == "29" && week.cells[0]?.otherMonth == true && week.cells[0]?.studied == true)
+        #expect(week.cells[2]?.number == "1" && week.cells[2]?.isToday == true)
+        #expect(week.cells.compactMap { $0 }.filter(\.inThisWeek).count == 7)
+        #expect(week.cells.suffix(4).allSatisfy { $0 == nil })
+    }
+
+    @Test func progress_weekGoal_isReachedOnceTheDaysAreStudied() throws {
+        // Tuesday 8 December, goal of 2 days.
+        var builder = ProgressPresentationBuilder(studyDays: StudyDaysBuilder(now: studyNow.addingTimeInterval(2 * 86_400),
+                                                                              calendar: studyCalendar))
+        builder.weeklyGoal = 2
+        var content = YouContentModel()
+        content.lessons = ["a": finished("a", daysAgo: 0)]
+        #expect(try #require(builder.build(from: content).weekGoal).reached == false)
+        content.lessons["b"] = finished("b", daysAgo: -2)
+        #expect(try #require(builder.build(from: content).weekGoal).reached)
     }
 
     // MARK: Progress · Study days
@@ -466,29 +536,41 @@ struct YouViewModelTests {
         #expect(map.snapshots.last?.map[.fruit] == 6.01)
     }
 
-    @Test func YOU_R10_magnifiesSmallMovementsOnlyInTheHistoryChart() async throws {
-        // 0.27 of a position apart on fruit.
+    @Test func YOU_R10_historyChart_endsOnTheCurrentMapAsDrawnAtTheTop() async throws {
         let ratings = [6.0, 6.135].enumerated().map { index, fruit in
             MapChange(date: quiz.date.addingTimeInterval(Double(index)), cause: .rating(wineKey: "w", verdict: .yes),
                       values: [.acidity: 7, .fruit: fruit, .body: 5, .sweetness: 1.2])
         }
         let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
-        let fruit = try #require(PalateAxis.allCases.firstIndex(of: .fruit))
-        let coordinates = model.historyChartValues
-        #expect(abs(coordinates[2][fruit] - coordinates[1][fruit] - 0.3) < 0.000001)
-        #expect(model.snapshots.map { $0.map[.fruit] } == [6, 6, 6.135])
+        #expect(model.historyChartValues.last == model.map.chartValues)
     }
 
-    @Test func YOU_R10_fitsLargeMovementsWithoutCollapsingDistinctCoordinates() async throws {
+    @Test func YOU_R10_historyChart_magnifiesEveryAxisByOneFactor() async throws {
+        let ratings = [6.0, 6.135].enumerated().map { index, fruit in
+            MapChange(date: quiz.date.addingTimeInterval(Double(index)), cause: .rating(wineKey: "w", verdict: .yes),
+                      values: [.acidity: 7, .fruit: fruit, .body: 5, .sweetness: 1.2])
+        }
+        let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
+        let real = model.snapshots.map(\.map.chartValues)
+        let drawn = model.historyChartValues
+        let latest = try #require(real.last)
+        let fruit = try #require(PalateAxis.allCases.firstIndex(of: .fruit))
+        let sweetness = try #require(PalateAxis.allCases.firstIndex(of: .sweetness))
+        // The first map moved on fruit and sweetness: both are drawn away from today by the same factor.
+        let fruitZoom = (drawn[0][fruit] - latest[fruit]) / (real[0][fruit] - latest[fruit])
+        let sweetnessZoom = (drawn[0][sweetness] - latest[sweetness]) / (real[0][sweetness] - latest[sweetness])
+        #expect(fruitZoom > 1)
+        #expect(abs(fruitZoom - sweetnessZoom) < 0.000001)
+    }
+
+    @Test func YOU_R10_historyChart_keepsLargeMovementsOnTheRadar() async throws {
         let ratings = [4.0, 7.0, 9.0].map { fruit in
-            MapChange(date: quiz.date, cause: .rating(wineKey: "w", verdict: .yes),
-                      values: [.fruit: fruit])
+            MapChange(date: quiz.date, cause: .rating(wineKey: "w", verdict: .yes), values: [.fruit: fruit])
         }
         let model = try #require(await make(history: [quiz] + ratings).map.uiModel.content)
         let fruit = try #require(PalateAxis.allCases.firstIndex(of: .fruit))
         let coordinates = model.historyChartValues.map { $0[fruit] }
-        // The first map (fruit 6) sits between the ratings of 4 and 7.
-        #expect(coordinates[1] >= -0.000001 && coordinates[3] <= 1.000001)
+        #expect(coordinates.allSatisfy { $0 >= -0.000001 && $0 <= 1.000001 })
         #expect(coordinates[1] < coordinates[0] && coordinates[0] < coordinates[2] && coordinates[2] < coordinates[3])
     }
 

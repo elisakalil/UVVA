@@ -2,28 +2,34 @@
   "id": "path-30-l03",
   "moduleId": "path-30",
   "order": 3,
-  "title": "Identifying regions",
+  "title": "Recognising regions",
   "subtitle": "Place in the glass",
   "xp": 15,
   "estimatedMinutes": 3,
   "isReview": false,
   "objectives": [
     "Link styles to regions",
-    "Use climate clues to identify regions",
-    "Use labels and winemaking clues"
+    "Use climate clues",
+    "Use winemaking clues"
   ],
   "steps": [
     {
-      "type": "concept",
-      "title": "Climate clues",
-      "body": "Regions leave marks through climate. Chablis Chardonnay is lean and steely; Californian Chardonnay is riper with more oak. Mosel Riesling is light and off-dry; Clare Valley Riesling is dry with lime. Bordeaux Cabernet is cedar and restraint; Napa is ripe and powerful.",
-      "highlight": "Same grape, different place"
+      "type": "multipleChoice",
+      "prompt": "A Sauvignon Blanc bursts with passion fruit and grass, with very high acidity and no oak. Where is it likely from?",
+      "options": [
+        "Sancerre",
+        "Marlborough",
+        "Napa Valley",
+        "Rioja"
+      ],
+      "answer": 1,
+      "explanation": "Intense passion fruit and grass is classic Marlborough. Sancerre is more restrained and flinty."
     },
     {
       "type": "concept",
-      "title": "Winemaking clues",
-      "body": "Winemaking traditions also point to regions. American oak's coconut and vanilla suggest traditional Rioja. Long lees ageing and toast suggest Champagne. Carbonic maceration's banana suggests Beaujolais. Dried grape character with high alcohol suggests Amarone. Flor's tangy, nutty character means Fino or Manzanilla.",
-      "highlight": "Traditions leave fingerprints"
+      "title": "Climate clues",
+      "body": "The same grape changes with place. Chablis Chardonnay is lean and steely; Californian is riper and oakier. Bordeaux Cabernet is restrained; Napa is ripe and powerful. Cool places give freshness; warm places, ripeness.",
+      "highlight": "Same grape, different place"
     },
     {
       "type": "matchPairs",
@@ -42,29 +48,23 @@
           "right": "Amarone"
         },
         {
-          "left": "Tangy, nutty, saline",
-          "right": "Manzanilla"
+          "left": "Sweet, grapey, light sparkling",
+          "right": "Moscatel from Serra Gaúcha"
         }
       ],
-      "explanation": "Regional traditions shape flavour as much as grape."
+      "explanation": "Regional traditions shape flavour as much as the grape."
     },
     {
       "type": "concept",
-      "title": "Putting it together",
-      "body": "A lean, mineral, unoaked Chardonnay at 12.5% points to Chablis. A powerful, ripe Cabernet at 14.5% with sweet oak points to Napa. A Sauvignon Blanc with pronounced passion fruit points to Marlborough; with restraint and flint, to Sancerre. Use every clue: climate, grape, winemaking and structure.",
-      "highlight": "Combine every clue"
+      "title": "Winemaking clues",
+      "body": "Traditions leave fingerprints too. American oak's coconut points to Rioja. Banana from whole-bunch fermentation points to Beaujolais. Raisined fruit and high alcohol point to Amarone. Toast from long ageing on lees points to Champagne.",
+      "highlight": "Traditions leave fingerprints"
     },
     {
-      "type": "multipleChoice",
-      "prompt": "A Sauvignon Blanc with intense passion fruit and grass, very high acidity and no oak. Which region is most likely?",
-      "options": [
-        "Sancerre",
-        "Marlborough",
-        "Pessac-Léognan",
-        "Napa Valley"
-      ],
-      "answer": 1,
-      "explanation": "Pronounced passion fruit and grass with high acidity is classic Marlborough. Sancerre is more restrained; Pessac-Léognan is often oaked."
+      "type": "trueFalse",
+      "prompt": "To pin down a region, aroma alone is enough.",
+      "answer": false,
+      "explanation": "Combine every clue: climate, grape, winemaking and structure."
     },
     {
       "type": "summary",

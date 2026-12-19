@@ -9,51 +9,63 @@
   "isReview": false,
   "objectives": [
     "Explain how a vintage is declared",
-    "Compare Vintage, single quinta and LBV",
-    "Explain how to serve Vintage Port"
+    "Compare Vintage and LBV",
+    "Serve Vintage Port"
   ],
   "steps": [
     {
+      "type": "trueFalse",
+      "prompt": "Every Port house makes a Vintage Port every year.",
+      "answer": false,
+      "explanation": "Vintage Port is declared only in exceptional years, roughly three times a decade."
+    },
+    {
       "type": "concept",
       "title": "Declaring a vintage",
-      "body": "Vintage Port is made only in exceptional years, declared by each house, typically about three times a decade. The wine must be approved by the IVDP, the Port institute, and bottled after two to three years. It then ages in bottle for decades. Classic declared years include 1963, 1977, 1994, 2011 and 2017.",
+      "body": "In exceptional years, a house declares a vintage. The wine is bottled after just two to three years and then ages in the bottle for decades, keeping dark colour and fruit and throwing a heavy sediment.",
       "highlight": "Declared only in great years"
     },
     {
-      "type": "concept",
-      "title": "Single quinta and LBV",
-      "body": "In good but not great years, houses may release single quinta vintage Ports from one estate, like Quinta do Vesuvio. Late Bottled Vintage, LBV, comes from a single year, bottled after 4 to 6 years in wood, so it's ready earlier. Unfiltered LBV can age further and throw a sediment.",
-      "highlight": "Single quinta and LBV"
-    },
-    {
-      "type": "trueFalse",
-      "prompt": "Vintage Port is bottled after two to three years and ages mainly in bottle.",
-      "answer": true,
-      "explanation": "Yes. That's why it keeps dark colour and fruit for decades and throws a heavy sediment."
-    },
-    {
-      "type": "tip",
-      "body": "Stand a Vintage Port upright for a day, then decant it slowly. Young vintages benefit from a few hours of air; very old ones should be drunk soon after decanting."
-    },
-    {
       "type": "multipleChoice",
-      "prompt": "What distinguishes LBV from Vintage Port?",
+      "prompt": "Why does a Vintage Port need decanting?",
       "options": [
-        "LBV comes from several years",
-        "LBV spends 4 to 6 years in wood before bottling",
-        "LBV is a white Port",
-        "LBV is never filtered"
+        "It's too sweet",
+        "It throws a heavy sediment as it ages in bottle",
+        "It's fizzy",
+        "It's too cold"
       ],
       "answer": 1,
-      "explanation": "Longer time in wood makes LBV ready earlier, unlike Vintage, which ages in bottle."
+      "explanation": "Ageing in bottle leaves a sediment; stand it upright, then pour slowly off it."
+    },
+    {
+      "type": "concept",
+      "title": "LBV and single quinta",
+      "body": "Late Bottled Vintage, LBV, comes from one year but spends four to six years in wood, so it's ready sooner and cheaper. In good but not great years, houses release single quinta Ports from one estate.",
+      "highlight": "LBV: longer in wood, ready sooner"
+    },
+    {
+      "type": "selectMultiple",
+      "prompt": "Which statements about LBV are true?",
+      "options": [
+        "It comes from a single year",
+        "It spends 4 to 6 years in wood",
+        "It's ready sooner than Vintage",
+        "It's a white Port"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "LBV is red, like Vintage, but aged longer in wood."
     },
     {
       "type": "summary",
       "title": "What you learned",
       "points": [
         "Vintage Port is declared only in exceptional years",
-        "Single quinta Ports come from one estate in good years",
-        "LBV is aged longer in wood and ready earlier"
+        "It ages in bottle for decades and needs decanting",
+        "LBV spends longer in wood and is ready sooner"
       ]
     }
   ]
