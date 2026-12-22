@@ -21,13 +21,14 @@ final class MockNewNoteViewModel: NewNoteViewModelProtocol {
         case .checkingCamera: break
         case .cameraDenied: flow.cameraChecked(.denied)
         case .front: flow.cameraChecked(.authorized)
-        case .back, .reading, .readFailed, .notWine, .manual, .note:
+        case .back, .reading, .manual, .note:
             flow.cameraChecked(.authorized)
             flow.capture(Data())
             if step != .back { flow.capture(Data()) }
-            if step == .readFailed { flow.labelRead(.failed) }
-            if step == .notWine { flow.labelRead(.notWine) }
-            if step == .manual { flow.labelRead(.incomplete(LabelFacts(producer: "Ravasqueira", vintage: 2024))) }
+            if step == .manual {
+                flow.labelRead(.incomplete(LabelFacts(producer: "Ravasqueira", vintage: 2024)))
+                flow.fillInByHand()
+            }
             if step == .note { flow.labelRead(.read(Self.wine)) }
         }
         refresh()
@@ -47,7 +48,12 @@ final class MockNewNoteViewModel: NewNoteViewModelProtocol {
         flow.labelRead(.read(Self.wine))
     }
     func scanned(_ lines: [LabelLine]) {}
-    func tryAgain() { flow.tryAgain() }
+    func scannedFront(_ lines: [LabelLine]) {}
+    func frontAttempted() {}
+    func imageMeasured(_ summary: String) {}
+    func toggleCompanion(_ id: String) {}
+    func confirmProducer(_ producer: String) async { flow.confirmProducer(producer) }
+    func confirmName(_ name: String) async { flow.confirmName(name) }
     func fillInByHand() { flow.fillInByHand() }
     func updateManual(_ field: NewNoteField, text: String) { flow.manual[field] = text }
     func pickType(_ type: String) { flow.manual.type = type }

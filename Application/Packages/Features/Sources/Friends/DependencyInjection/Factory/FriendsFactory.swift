@@ -82,7 +82,9 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                 FriendProfileViewModel(friend: friend, user: user, setsTable: setsTable, buildTable: buildTable,
                                        explainer: explainer, savedTables: savedTables,
                                        lastTable: lastTable, removeFriend: remove, shareWine: shareWine,
-                                       makeWineScan: makeWineScan, cellarWines: cellarWines,
+                                       makeWineScan: makeWineScan,
+                                       allFriends: { [weak owner] in owner?.allFriends ?? [] },
+                                       cellarWines: cellarWines,
                                        // FRI-R10a: the Home's match card follows the pin.
                                        pinnedFriend: pinnedFriend, onPinChange: onFriendsChange,
                                        onAddToCellar: onAddToCellar,
@@ -93,7 +95,9 @@ public struct FriendsFactory: FriendsFactoryProtocol {
                 GroupTableViewModel(friends: members, user: user, buildTable: buildTable, explainer: explainer,
                                     savedTables: savedTables,
                                     lastTable: lastTable,
-                                    shareWine: shareWine, makeWineScan: makeWineScan, cellarWines: cellarWines,
+                                    shareWine: shareWine, makeWineScan: makeWineScan,
+                                    allFriends: { [weak owner] in owner?.allFriends ?? [] },
+                                    cellarWines: cellarWines,
                                     onAddToCellar: onAddToCellar,
                                     onClose: { [weak owner] in owner?.closeGroupTable() })
             },

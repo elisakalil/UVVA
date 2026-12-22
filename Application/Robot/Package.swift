@@ -12,6 +12,8 @@ let package = Package(
         .target(name: "CatalogRobot", dependencies: [.product(name: "Core", package: "Core"),
                                                      .product(name: "Match", package: "Core")]),
         .executableTarget(name: "catalog-robot", dependencies: ["CatalogRobot"]),
+        // The label catalog the app ships (ARCHITECTURE §4.7).
+        .executableTarget(name: "label-pack", dependencies: [.product(name: "Core", package: "Core")]),
         .testTarget(name: "CatalogRobotTests", dependencies: ["CatalogRobot",
                                                               .product(name: "Core", package: "Core"),
                                                               .product(name: "Match", package: "Core")])

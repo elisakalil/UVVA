@@ -31,8 +31,8 @@ struct NewNoteManualView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(resources.fillInByHandText)
-                        .font(UVVAFont.sans(30, .ultraLight))
-                        .tracking(-0.6)
+                        .font(UVVAFont.redGrapes(30))
+                        .foregroundStyle(.black)
                         .accessibilityAddTraits(.isHeader)
                     Text(resources.manualBodyText)
                         .font(UVVAFont.sans(12.5))
@@ -74,21 +74,7 @@ struct NewNoteManualView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .scrollIndicators(.hidden)
-            VStack(spacing: 10) {
-                if let hint = model.mapBasisHint {
-                    Text(hint)
-                        .font(UVVAFont.sans(11.5))
-                        .multilineTextAlignment(.center)
-                        .opacity(0.7)
-                }
-                NewNotePill(title: resources.continueText, style: .filled, ink: NotePalette.ink,
-                            ground: UVVAColor.creamFill, isEnabled: model.canContinue && !model.isWorking) {
-                    focus = nil
-                    onContinue()
-                }
-            }
-            .padding(.horizontal, 26)
-            .padding(.bottom, 20)
+            .safeAreaInset(edge: .bottom) { footer }
         }
         .foregroundStyle(NotePalette.ink)
         .background(NotePalette.paper.ignoresSafeArea())
@@ -111,6 +97,36 @@ struct NewNoteManualView: View {
                               currentYear: Calendar(identifier: .gregorian).component(.year, from: Date()),
                               onAdd: onAddAward)
         }
+    }
+
+    // MARK: Footer
+
+    /// "Continue" over the paper, the form fading out under it instead of being cut by it.
+    private var footer: some View {
+        VStack(spacing: 10) {
+            if let hint = model.mapBasisHint {
+                Text(hint)
+                    .font(UVVAFont.sans(11.5))
+                    .multilineTextAlignment(.center)
+                    .opacity(0.7)
+            }
+            NewNotePill(title: resources.continueText, style: .filled, ink: NotePalette.ink,
+                        ground: UVVAColor.creamFill, isEnabled: model.canContinue && !model.isWorking) {
+                focus = nil
+                onContinue()
+            }
+        }
+        .padding(.horizontal, 26)
+        .padding(.top, 12)
+        .padding(.bottom, 20)
+        .background(alignment: .top) {
+            LinearGradient(colors: [NotePalette.paper.opacity(0), NotePalette.paper],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: 36)
+                .offset(y: -36)
+                .allowsHitTesting(false)
+        }
+        .background(NotePalette.paper)
     }
 
     // MARK: Typed

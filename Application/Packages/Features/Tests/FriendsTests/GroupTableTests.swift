@@ -69,7 +69,7 @@ struct GroupTableTests {
         let list = await loadedList(["Marina", "Bia", "Rui"])
         list.startSelecting()
         for id in ["marina", "bia", "rui"] { list.toggle(id) }
-        #expect(list.uiModel.selectButtonText == "Find a bottle for these 3")
+        #expect(list.uiModel.selectButtonText == "Find the wine for these 3")
         #expect(list.uiModel.canFindBottle)
     }
 
@@ -267,5 +267,34 @@ struct GroupTableTests {
         await list.openLastTable()
         #expect(list.groupTable?.id == "bia+rui")
         #expect(list.profile == nil)
+    }
+}
+
+// MARK: CELLAR-R16c · Para quem é o vinho
+
+@MainActor
+struct ScanCompanionsTests {
+    private let userMap = PalateMap.positions([.acidity: 6])
+    private let marina = Friend(id: "marina", name: "Marina Lopes", map: .positions([.tannin: 8]), addedAt: .now)
+    private let bia = Friend(id: "bia", name: "Bia", map: .positions([.oak: 7]), addedAt: .now)
+
+    @Test func theFriendOpenedFrom_isOffered_evenOutsideTheList() {
+        let offered = ScanCompanions.offer([bia], selected: [marina])
+        #expect(offered.map(\.id) == ["bia", "marina"])
+        #expect(offered.last?.name == "Marina Lopes")
+    }
+
+    @Test func theFriendsChosen_keepTheOrderChosen() {
+        #expect(ScanCompanions.friends(["bia", "nobody", "marina"], in: [marina, bia]).map(\.id) == ["bia", "marina"])
+    }
+
+    @Test func oneFriendChosen_readsTheWineOnTheTwoMaps_moreOnEveryMap() {
+        let wine = CatalogStub.wines[1]
+        let two = ScanCompanions.friendWine(wine, for: [marina], userMap: userMap, sending: .idle, isInCellar: false)
+        #expect(two.content.palate == TableMatch.crossed([userMap, marina.map]))
+        let three = ScanCompanions.friendWine(wine, for: [marina, bia], userMap: userMap, sending: .idle,
+                                              isInCellar: false)
+        #expect(three.content.palate == TableMatch.crossed([userMap, marina.map, bia.map]))
+        #expect(three.strings.comparison == "This wine and the 3 of you")
     }
 }

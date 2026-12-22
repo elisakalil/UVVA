@@ -42,7 +42,7 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
                             now: @escaping () -> Date = Date.init,
                             onAddToCellar: @escaping (Wine) -> Void, analytics: any Analytics = NoopAnalytics()) {
         self.init(prepareCamera: PrepareCameraUseCase(camera: camera),
-                  readWineList: ReadWineListUseCase(reader: reader, catalog: LabelCatalogCache(catalog: labelCatalog),
+                  readWineList: ReadWineListUseCase(reader: reader, catalog: LabelCatalogCache.shared(for: labelCatalog),
                                                     now: now),
                   maps: maps, friends: friends, recipes: recipes, onAddToCellar: onAddToCellar, analytics: analytics)
     }
@@ -124,6 +124,14 @@ public final class WineListViewModel: WineListViewModelProtocol, Identifiable {
     public func togglePerson(_ id: String) {
         guard state.friends.contains(where: { $0.id == id }) else { return }
         if state.people.contains(id) { state.people.remove(id) } else { state.people.insert(id) }
+    }
+
+    /// The friends chosen, by id.
+    public var peopleIDs: Set<String> { state.people }
+
+    /// The friends chosen on the scan's camera (CELLAR-R16c), there before the page is read.
+    public func choosePeople(_ ids: Set<String>) {
+        if state.people != ids { state.people = ids }
     }
 
     public func showPicks() {

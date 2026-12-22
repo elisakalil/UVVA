@@ -48,6 +48,49 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private var pendingScanLines: [LabelLine]?
     private var isCheckingScan = false
     private var scanNumber = 0
+    /// CELLAR-R16b: what the recording has read of the wine so far, shown on the label while it goes on, and the
+    /// printed line of the texts the label writes another way.
+    private var liveTexts: (values: [String], sources: [String: String]) = ([], [:]) { didSet { refresh() } }
+    /// CELLAR-R16f: when the front's texts were first shown: they stay in view for `frontShowing` at least.
+    private var frontShownSince: Date?
+    private let frontShowing: Duration
+    /// The front has all it needs and only waits for its texts to be seen.
+    private var isFrontClosing = false
+    /// The front label's lines hold the wine's name: the front photo can be taken.
+    private var isFrontFound = false { didSet { refresh() } }
+    /// CELLAR-R16e: the front's text shows a sign of a wine label: the line says it is reading one.
+    private var isFrontWineLike = false { didSet { if isFrontWineLike != oldValue { refresh() } } }
+    private var pendingFrontLines: [LabelLine]?
+    /// CELLAR-R16c: the friends the wine can be read for, and those it is read for, in the order chosen. Empty when
+    /// the scanner is not for friends.
+    private var companions: [ScanCompanion] = [] { didSet { refresh() } }
+    private var isLoadingCompanions = false { didSet { refresh() } }
+    public private(set) var companionIDs: [String] = [] { didSet { refresh() } }
+    /// Opened from a friend or a table, one friend at least stays chosen; from the Home, none may be.
+    private var keepsOneCompanion = true
+    /// From the Home: with friends chosen, the wine read is handed over for them, with its label photos, instead of
+    /// opening on paper (CELLAR-R16c).
+    private var onReadForCompanions: ((_ wine: Wine, _ friendIDs: [String], _ front: Data?, _ back: Data?) -> Void)?
+    private var isCheckingFront = false
+    /// CELLAR-R16b: the name the front's lines gave, and when it was first given: the front is found once the same
+    /// name holds for `frontConfirmation`, so a word the fast reading got wrong for a frame is never taken for it.
+    private var frontCandidate: (name: String, since: Date)?
+    /// The front's latest lines, to look again once the name has held long enough.
+    private var lastFrontLines: [LabelLine] = []
+    private let frontConfirmation: Duration
+    private var frontScanNumber = 0
+    /// CELLAR-R17: the accurate reads the front gets at most once its name holds, to fill what else it says; 0 finds
+    /// the front as soon as the name holds.
+    private let frontAttempts: Int
+    /// The accurate reads in a row with nothing new that end the front's filling.
+    static let quietFrontAttempts = 2
+    /// However the reads go, the longest the front's filling takes.
+    static let longestFrontFill: Duration = .seconds(3)
+    /// The front being filled: the most it has said, the attempts made and those in a row
+    /// with nothing new, whether the last check said something new, and the attempts not counted yet (they wait for
+    /// the check of their lines).
+    private var frontFill: (facts: LabelFacts, attempts: Int, quiet: Int, gained: Bool)?
+    private var pendingFrontAttempts = 0
     /// The model's dishes for the wine read, asked once the note shows it (CELLAR-R17).
     private(set) var pairingSuggestion: Task<Void, Never>?
     /// The step "Reading your label" is at, and whether it has come to an end (CELLAR-R17).
@@ -63,6 +106,13 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     private let learnedWords: LearnedChipWords
     private var readingDebugText: String? { didSet { refresh() } }
     private var readingExport: LabelScanExport? { didSet { refresh() } }
+    /// The OCR's lines of the last reading, front and back, and where the wine shown came from.
+    private var readingOCR: (front: [String], back: [String], changes: [String])? { didSet { refresh() } }
+    private var readingSource: String?
+    private var producerProof: ProducerProof?
+    private var nameProof: NameProof?
+    /// CELLAR-R16h: the light and the sharpness of each side, for the debug table.
+    private var imageMeasures: [String] = []
     private let logger = Logger(subsystem: "app.uvva", category: "cellar")
 
     /// `wine` is one the app already knows: the note opens on paper, asking "Rate it again?" when it was rated before
@@ -73,6 +123,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
          readManual: any ReadManualUseCaseProtocol, saveNewNote: any SaveNewNoteUseCaseProtocol,
          maps: (any PalateMapRepository)? = nil, cellar: (any CellarRepository)? = nil,
          catalog: LabelCatalogCache? = nil, readingLog: LabelReadingLog? = nil, readingSettle: Duration = .milliseconds(450),
+         frontConfirmation: Duration = .milliseconds(800), frontAttempts: Int = 4,
+         frontShowing: Duration = .milliseconds(1500),
          wordChecker: any ChipWordChecking = NoChipWordChecker(), learnedWords: LearnedChipWords = LearnedChipWords(),
          photoFront: Data? = nil, photoBack: Data? = nil,
          onScanned: ((Wine) -> Void)? = nil,
@@ -89,6 +141,9 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         self.wordChecker = wordChecker
         self.learnedWords = learnedWords
         self.readingSettle = readingSettle
+        self.frontShowing = frontShowing
+        self.frontConfirmation = frontConfirmation
+        self.frontAttempts = frontAttempts
         self.maps = maps
         self.cellar = cellar
         self.catalog = catalog
@@ -114,7 +169,7 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
                             onScanned: ((Wine) -> Void)? = nil,
                             onScannedPhotos: ((_ wineID: String, _ front: Data?, _ back: Data?) -> Void)? = nil,
                             onSaved: @escaping (String) -> Void, analytics: any Analytics = NoopAnalytics()) {
-        let catalog = LabelCatalogCache(catalog: labelCatalog)
+        let catalog = LabelCatalogCache.shared(for: labelCatalog)
         #if DEBUG
         let readingLog: LabelReadingLog? = LabelReadingLog()
         #else
@@ -135,6 +190,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     }
 
     public func start() async {
+        // The catalog made ready while the camera starts: the first lines read are checked at once.
+        if flow.step == .checkingCamera || flow.step == .front { catalog?.prepare() }
         if flow.step == .checkingCamera {
             flow.cameraChecked(await prepareCamera.execute())
         }
@@ -185,20 +242,25 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
             try? await Task.sleep(for: readingSettle)
         }
         var found = CellarMatch()
-        if case let .read(wine) = result { found = await lookUp(wine) }
+        if let wine = result.wine { found = await lookUp(wine) }
         let labelResult: AnalyticsEvent.LabelResult = switch result {
-        case .read: .ok
+        case .read, .readUnsure: .ok
         case .incomplete: .incomplete
         case .failed: .unreadable
         case .notWine: .notAWine
         }
         analytics.track(.labelRead(labelResult))
+        // CELLAR-R21: no wine: the scanner reads the front again from scratch, with the notice.
+        if result.wine == nil {
+            self.frontLines = []
+            scannedFront([])
+        }
         flow.labelRead(result)
         show(found)
         readingStage = nil
         isReadingDone = false
         handOverIfScanned()
-        if case let .read(wine) = result { suggestPairings(for: wine) }
+        if let wine = result.wine { suggestPairings(for: wine) }
     }
 
     public func scanned(_ lines: [LabelLine]) {
@@ -208,7 +270,6 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
             isScanCovered = false
             return
         }
-        guard !isScanCovered else { return }
         pendingScanLines = lines
         guard !isCheckingScan else { return }
         isCheckingScan = true
@@ -218,32 +279,223 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     /// One check at a time, each on the scan's latest lines: those that came during a check wait for it to end.
     private func checkScan() async {
         defer { isCheckingScan = false }
-        while let lines = pendingScanLines, !isScanCovered {
+        while let lines = pendingScanLines {
             pendingScanLines = nil
             let scan = scanNumber
             let front = await frontReading?.value ?? []
-            let covered = await readLabel.covers(front: front, back: lines)
-            if covered, scan == scanNumber { isScanCovered = true }
+            if !isScanCovered {
+                let covered = await readLabel.covers(front: front, back: lines)
+                if covered, scan == scanNumber { isScanCovered = true }
+            }
+            // The chips grow with what the back label adds (CELLAR-R16b).
+            if let facts = await readLabel.identify(front + lines), scan == scanNumber {
+                let texts = NewNoteLiveChips.build(facts)
+                let sources = await readLabel.sources(of: texts, in: front + lines)
+                if scan == scanNumber { liveTexts = (texts, sources) }
+            }
         }
+    }
+
+    /// CELLAR-R16c: the friends are being read and `offerCompanions` will bring them: the row shows at once, loading.
+    public func awaitCompanions() { isLoadingCompanions = true }
+
+    /// CELLAR-R16c: the friends the scanned wine can be read for, `selected` already chosen (the friend or the table
+    /// the scanner was opened from).
+    /// `keepsOne`: from a friend or a table, the last friend chosen stays; from the Home, all may be taken out.
+    /// `onReadFor`: from the Home, where the wine goes when friends are chosen.
+    public func offerCompanions(_ all: [ScanCompanion], selected: [String], keepsOne: Bool = true,
+                                onReadFor: ((_ wine: Wine, _ friendIDs: [String], _ front: Data?, _ back: Data?) -> Void)? = nil) {
+        keepsOneCompanion = keepsOne
+        onReadForCompanions = onReadFor
+        var all = all
+        // The ones chosen are always offered, even when the list does not have them.
+        for id in selected where !all.contains(where: { $0.id == id }) {
+            all.append(ScanCompanion(id: id, name: id))
+        }
+        companions = all
+        companionIDs = selected.filter { id in all.contains { $0.id == id } }
+        isLoadingCompanions = false
+    }
+
+    /// The friends chosen elsewhere in the scan (WINELIST-R06): those already chosen keep their order.
+    public func chooseCompanions(_ ids: Set<String>) {
+        let kept = companionIDs.filter(ids.contains)
+        let chosen = kept + companions.map(\.id).filter { ids.contains($0) && !kept.contains($0) }
+        guard chosen != companionIDs, !chosen.isEmpty || !keepsOneCompanion else { return }
+        companionIDs = chosen
+    }
+
+    /// Chooses a friend, or takes them out; the last one stays: a wine for friends is read for one at least.
+    public func toggleCompanion(_ id: String) {
+        guard companions.contains(where: { $0.id == id }) else { return }
+        if let index = companionIDs.firstIndex(of: id) {
+            guard companionIDs.count > 1 || !keepsOneCompanion else { return }
+            companionIDs.remove(at: index)
+        } else {
+            companionIDs.append(id)
+        }
+    }
+
+    public func scannedFront(_ lines: [LabelLine]) {
+        guard !lines.isEmpty else {
+            frontScanNumber += 1
+            imageMeasures = []
+            pendingFrontLines = nil
+            frontCandidate = nil
+            frontFill = nil
+            pendingFrontAttempts = 0
+            lastFrontLines = []
+            isFrontFound = false
+            isFrontWineLike = false
+            liveTexts = ([], [:])
+            frontShownSince = nil
+            isFrontClosing = false
+            return
+        }
+        guard !isFrontFound else { return }
+        pendingFrontLines = lines
+        lastFrontLines = lines
+        guard !isCheckingFront else { return }
+        isCheckingFront = true
+        Task { await checkFront() }
+    }
+
+    /// As the back label's checks: one at a time, on the latest lines. The front is found once its lines name the
+    /// wine and prove it is one.
+    private func checkFront() async {
+        defer { isCheckingFront = false }
+        while let lines = pendingFrontLines, !isFrontFound {
+            pendingFrontLines = nil
+            let scan = frontScanNumber
+            // One reading of the lines for every check: what they say, a sign of a label, a named wine.
+            guard let check = await readLabel.checkFront(lines), scan == frontScanNumber else { continue }
+            isFrontWineLike = check.hasSign
+            // CELLAR-R16f: the name and one field that proves a wine, known to the catalog or not; nothing is shown of
+            // the front before, and all it says from then on.
+            guard check.facts.hasName, check.isLabel else {
+                frontCandidate = nil
+                continue
+            }
+            let sources = await readLabel.sources(of: check.texts, in: lines)
+            guard scan == frontScanNumber, !isFrontFound else { continue }
+            liveTexts = (check.texts, sources)
+            if frontShownSince == nil { frontShownSince = .now }
+            if isFrontClosing { continue }
+            // CELLAR-R16b: and only once the name holds: the same name read again a moment later (by then the
+            // accurate reading has gone over the frame too).
+            guard isConfirmed(check.facts) else { continue }
+            if frontAttempts == 0 || Self.isFrontComplete(check.facts) {
+                findFront()
+                continue
+            }
+            // CELLAR-R17: the name holds; a few accurate reads more fill what else the front says.
+            if var fill = frontFill {
+                if Self.filled(check.facts) > Self.filled(fill.facts) {
+                    fill.facts = check.facts
+                    fill.gained = true
+                }
+                frontFill = fill
+            } else {
+                frontFill = (check.facts, 0, 0, false)
+                let scan = frontScanNumber
+                Task { [weak self] in
+                    try? await Task.sleep(for: Self.longestFrontFill)
+                    guard let self, scan == self.frontScanNumber, self.frontFill != nil, !self.isFrontFound else { return }
+                    self.findFront()
+                }
+            }
+        }
+        countFrontAttempts()
+    }
+
+    public func imageMeasured(_ summary: String) { imageMeasures.append(summary) }
+
+    public func frontAttempted() {
+        guard frontFill != nil, !isFrontFound else { return }
+        pendingFrontAttempts += 1
+        // An attempt that brought lines is counted once they are checked.
+        if !isCheckingFront { countFrontAttempts() }
+    }
+
+    /// CELLAR-R17: the attempts made: the front is found once it is complete, two in a row said nothing new, or all
+    /// of them are spent.
+    private func countFrontAttempts() {
+        while pendingFrontAttempts > 0, var fill = frontFill, !isFrontFound {
+            pendingFrontAttempts -= 1
+            fill.attempts += 1
+            fill.quiet = fill.gained ? 0 : fill.quiet + 1
+            fill.gained = false
+            frontFill = fill
+            if fill.attempts >= frontAttempts || fill.quiet >= Self.quietFrontAttempts { findFront() }
+        }
+        pendingFrontAttempts = 0
+    }
+
+    /// The front is read: found at once, or as soon as its texts have been in view long enough to be seen.
+    private func findFront() {
+        guard !isFrontFound, !isFrontClosing else { return }
+        frontFill = nil
+        pendingFrontAttempts = 0
+        let shown = Duration.seconds(Date.now.timeIntervalSince(frontShownSince ?? .now))
+        guard shown < frontShowing else {
+            isFrontFound = true
+            return
+        }
+        isFrontClosing = true
+        let scan = frontScanNumber
+        Task { [weak self, frontShowing] in
+            try? await Task.sleep(for: frontShowing - shown)
+            guard let self, scan == self.frontScanNumber else { return }
+            self.isFrontClosing = false
+            self.isFrontFound = true
+        }
+    }
+
+    /// What a front can say in full: the name, the producer, the vintage and where it is from.
+    static func isFrontComplete(_ facts: LabelFacts) -> Bool {
+        facts.hasName && facts.producer != nil && facts.vintage != nil
+            && (facts.appellation != nil || facts.region != nil)
+    }
+
+    /// How much the facts say: the fields filled.
+    static func filled(_ facts: LabelFacts) -> Int {
+        [facts.name != nil, facts.producer != nil, facts.vintage != nil, facts.appellation != nil,
+         facts.region != nil, facts.country != nil, !facts.grapes.isEmpty, facts.alcohol != nil,
+         facts.designation != nil, facts.type != nil].filter { $0 }.count
+    }
+
+    /// The same name as the last check, given `frontConfirmation` ago; otherwise it is kept as the one to confirm,
+    /// and the lines are looked at again once that time has passed, new lines or not.
+    private func isConfirmed(_ facts: LabelFacts) -> Bool {
+        guard frontConfirmation > .zero else { return true }
+        let name = WineText.tokens([facts.name, facts.producerProof?.isGuess == true ? nil : facts.producer].compactMap { $0 }.joined(separator: " "))
+            .joined(separator: " ")
+        let now = Date.now
+        if let candidate = frontCandidate, candidate.name == name {
+            let held = Duration.seconds(now.timeIntervalSince(candidate.since))
+            if held >= frontConfirmation { return true }
+        } else {
+            frontCandidate = (name, now)
+        }
+        let scan = frontScanNumber
+        Task { [weak self, frontConfirmation] in
+            try? await Task.sleep(for: frontConfirmation)
+            guard let self, scan == self.frontScanNumber, !self.isFrontFound, !self.lastFrontLines.isEmpty else { return }
+            self.scannedFront(self.lastFrontLines)
+        }
+        return false
     }
 
     /// The note shows the wine at once; the model's dishes join its pairings when they come. Not for a scan only,
     /// which keeps nothing.
     private func suggestPairings(for wine: Wine) {
-        guard onScanned == nil, flow.step == .note else { return }
+        guard onScanned == nil, !readsForCompanions, flow.step == .note else { return }
         pairingSuggestion = Task { [weak self, readLabel] in
             let dishes = await readLabel.suggestPairings(for: wine)
             guard let self else { return }
             flow.addSuggestedPairings(dishes, to: wine.id)
             refreshDiagnostics()
         }
-    }
-
-    public func tryAgain() {
-        frontReading?.cancel()
-        frontReading = nil
-        frontLines = []
-        flow.tryAgain()
     }
 
     public func fillInByHand() {
@@ -366,6 +618,8 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         defer { isWorking = false }
         do {
             try await saveNewNote.execute(draft)
+            // The wine may be new to the catalog: the next scanner reads it.
+            catalog?.invalidate()
             analytics.track(.noteSaved(verdict: draft.verdict,
                                        hasPhoto: draft.photoFront != nil || draft.photoBack != nil,
                                        hasText: !(draft.note ?? "").isEmpty, isUpdate: draft.replacesNote))
@@ -416,6 +670,23 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
                            photoBack: flow.photoBack ?? entry.photoBack)
     }
 
+    public func confirmProducer(_ producer: String) async {
+        await settle { $0.confirmProducer(producer) }
+    }
+
+    public func confirmName(_ name: String) async { await settle { $0.confirmName(name) } }
+
+    private func settle(_ change: (inout NewNoteFlow) -> Void) async {
+        let read = flow.wine?.id
+        change(&flow)
+        // Another name or producer, another wine: the Cellar may have this one (CELLAR-R13).
+        guard let wine = flow.wine, wine.id != read else { return }
+        otherVintage = nil
+        let found = await lookUp(wine)
+        guard flow.wine?.id == wine.id else { return }
+        show(found)
+    }
+
     public func answerSameWine(_ isSame: Bool) async {
         guard let entry = otherVintage else { return }
         otherVintage = nil
@@ -425,17 +696,70 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
     }
 
     /// Scan only: once the label (or the form) gives a wine, it goes to whoever asked, once.
+    /// The wine read for friends chosen at the Home goes to them (CELLAR-R16c), as a scan only would.
+    private var readsForCompanions: Bool { onReadForCompanions != nil && !companionIDs.isEmpty }
+
     private func handOverIfScanned() {
+        if readsForCompanions, let onReadForCompanions, !hasScanned, flow.step == .note, let wine = flow.wine {
+            hasScanned = true
+            onReadForCompanions(wine, companionIDs, flow.photoFront, flow.photoBack)
+            return
+        }
         guard let onScanned, !hasScanned, flow.step == .note, let wine = flow.wine else { return }
         hasScanned = true
         onScannedPhotos?(wine.id, flow.photoFront, flow.photoBack)
         onScanned(wine)
     }
 
+    /// What the note shows of the wine, field by field, for the "considered" table.
+    private static func consideredRows(_ wine: Wine, source: String?, proof: ProducerProof?,
+                                       nameProof: NameProof?) -> [NewNoteReadingRow] {
+        let rows: [(String, String?)] = [
+            ("Origem", source), ("Nome", wine.name),
+            ("Nome por", nameProof.map(Self.proofText)), ("Produtor", wine.producer),
+            ("Produtor por", proof.map(Self.proofText)),
+            ("Safra", wine.vintage.map(String.init)), ("Tipo", wine.type), ("Denominação", wine.appellation),
+            ("Região", wine.region), ("País", wine.country), ("Castas", wine.grapes.joined(separator: ", ")),
+            ("Teor", wine.alcohol.map { "\($0)%" }), ("Classificação", wine.classification),
+            ("Designação", wine.designation), ("Prêmios", wine.awards.map(\.text).joined(separator: ", ")),
+            ("Madeira", wine.oakAging.map(\.rawValue)), ("Harmonizações", wine.pairings.joined(separator: ", ")),
+            ("Notas", wine.note)
+        ]
+        return rows.map { NewNoteReadingRow(label: $0.0, value: ($0.1?.isEmpty ?? true) ? "—" : $0.1!) }
+    }
+
+    /// CELLAR-R17c: how the producer was told, for the debug table.
+    private static func proofText(_ proof: ProducerProof) -> String {
+        switch proof {
+        case .bottledBy: "\"engarrafado por\" no rótulo"
+        case .catalog: "produtor do catálogo escrito no rótulo"
+        case .site: "site no rótulo"
+        case .company: "nome da empresa no verso"
+        case .brand: "marca de um só produtor no catálogo, a confirmar"
+        case .likely: "palpite, a confirmar"
+        }
+    }
+
+    private static func proofText(_ proof: NameProof) -> String {
+        switch proof {
+        case .own: "texto próprio do rótulo"
+        case .doubtful: "dois textos possíveis, a confirmar"
+        case .grape: "casta (sem nome próprio)"
+        case .place: "lugar (sem nome próprio)"
+        case .producer: "produtor (sem nome próprio)"
+        }
+    }
+
     /// The last reading, as text, for the debug section of the note.
     private func refreshDiagnostics() {
         readingDebugText = readingLog?.last.map(LabelReadingLog.text)
         readingExport = readingLog?.last?.export
+        if let entry = readingLog?.last {
+            producerProof = entry.producerProof
+            nameProof = entry.nameProof
+            readingSource = entry.match.map { "Catálogo: \($0)" } ?? "Lido do rótulo (fora do catálogo)"
+            readingOCR = (entry.ocrFront, entry.ocrBack, entry.wordChanges)
+        }
     }
 
     /// CELLAR-R13d: "Your cellar already has Ponto Forte 2022. Is it the same wine?", on the note of the wine read.
@@ -447,6 +771,19 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
                                              otherText: resources.otherVintageText(String(read)))
     }
 
+    /// The chosen first, in the order chosen; then the others, by name.
+    private static func companionRows(_ all: [ScanCompanion], selected: [String]) -> [NewNoteCompanionUIModel] {
+        let chosen = selected.compactMap { id in all.first { $0.id == id } }
+        let others = all.filter { !selected.contains($0.id) }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        return (chosen + others).map { companion in
+            let initials = companion.name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init)
+                .joined().uppercased()
+            return NewNoteCompanionUIModel(id: companion.id, name: companion.name, initials: initials,
+                                           photo: companion.photo, isSelected: selected.contains(companion.id))
+        }
+    }
+
     private func refresh() {
         var model = uiModel
         NewNotePresentationBuilder(flow: flow, palate: palate, history: history, resources: model.resources)
@@ -455,10 +792,28 @@ public final class NewNoteViewModel: NewNoteViewModelProtocol, Identifiable {
         model.readingStage = readingStage
         model.isReadingDone = isReadingDone
         model.isScanCovered = isScanCovered
+        model.isFrontFound = isFrontFound
+        model.isFrontWineLike = isFrontWineLike || isFrontFound
+        model.isNotIdentified = flow.isNotIdentified
+        model.liveChips = liveTexts.values
+        model.liveSources = liveTexts.sources
+        model.companions = Self.companionRows(companions, selected: companionIDs)
+        model.isLoadingCompanions = isLoadingCompanions
         model.frontLines = frontLines
-        model.isScanOnly = onScanned != nil
+        model.isScanOnly = onScanned != nil || readsForCompanions
         model.vintageQuestion = vintageQuestion(model.resources)
         model.readingDebugText = readingDebugText
+        if flow.step == .note, let readingOCR, let wine = flow.wine {
+            model.readingOCRRows = [
+                NewNoteReadingRow(label: "Frente", value: readingOCR.front.isEmpty ? "—" : readingOCR.front.joined(separator: "\n")),
+                NewNoteReadingRow(label: "Verso", value: readingOCR.back.isEmpty ? "—" : readingOCR.back.joined(separator: "\n")),
+                // CELLAR-R17: the words put right (→) and the lines dropped as noise (✕) before the parser.
+                NewNoteReadingRow(label: "Palavras", value: readingOCR.changes.isEmpty ? "—" : readingOCR.changes.joined(separator: "\n")),
+                NewNoteReadingRow(label: "Imagem", value: imageMeasures.isEmpty ? "—" : imageMeasures.joined(separator: "\n"))
+            ]
+            model.readingConsideredRows = Self.consideredRows(wine, source: readingSource, proof: producerProof,
+                                                             nameProof: nameProof)
+        }
         model.readingExport = readingExport
         model.errorText = errorText
         uiModel = model

@@ -2,9 +2,8 @@
 import DesignSystem
 import SwiftUI
 
-/// The modes of the scan just above the shutter, as the camera's own (WINELIST-R01): "LABEL · WINE LIST" in a row
-/// whose chosen word sits centred over the shutter, in cream with a grape dot under it, the other one faded beside
-/// it. A tap on the other word, or a sideways swipe over the camera, slides the row to it.
+/// The modes of the scan at the foot of the screen, as the camera's own (WINELIST-R01): "LABEL · WINE LIST" in a row
+/// whose chosen word sits centred, in cream with a white dot under it, the other one faded beside it. A tap on the other word, or a sideways swipe over the camera, slides the row to it.
 struct ScanModeBar: View {
     struct Option: Identifiable, Equatable {
         var id: String
@@ -17,7 +16,7 @@ struct ScanModeBar: View {
     var onSelect: (String) -> Void
 
     private static let spacing: CGFloat = 8
-    /// Each word's width, to line the chosen one up under the shutter.
+    /// Each word's width, to centre the chosen one.
     @State private var widths: [String: CGFloat] = [:]
 
     var body: some View {
@@ -34,7 +33,7 @@ struct ScanModeBar: View {
                             .lineLimit(1)
                             .fixedSize()
                         Circle()
-                            .fill(UVVAColor.grape)
+                            .fill(.white)
                             .frame(width: 4, height: 4)
                             .opacity(isSelected ? 1 : 0)
                     }
@@ -74,15 +73,11 @@ private extension ScanModeBar {
     }
 }
 
-/// The foot both cameras of the scan share, so the shutter and the modes over it stay put when the mode changes.
+/// The foot both cameras of the scan share, and where the modes sit on it: near the edge of the screen.
 enum ScanLayout {
     static let footHeight: CGFloat = 96
     static let footBottom: CGFloat = 24
     static let modesHeight: CGFloat = 44
-}
-
-extension EnvironmentValues {
-    /// In the Home's scan the cameras keep room above the shutter for the modes, which the scan draws over them.
-    @Entry var reservesScanModes = false
+    static let modesBottom: CGFloat = 24
 }
 #endif

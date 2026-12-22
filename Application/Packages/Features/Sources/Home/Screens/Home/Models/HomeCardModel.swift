@@ -10,7 +10,6 @@ enum HomeCardModel: Equatable, Sendable {
     case continueLesson(CourseProgress)
     case changedMapCard(axis: PalateAxis, delta: Double)
     case learnShortcuts([HomeLessonSuggestion])
-    case winesForPalate([PalateWineSuggestion])
     case chooseYourWine(WineList)
 
     enum FriendsCardState: Equatable, Sendable {
@@ -29,7 +28,6 @@ enum HomeCardModel: Equatable, Sendable {
         case .continueLesson: "continueLesson"
         case .changedMapCard: "changedMapCard"
         case .learnShortcuts: "learnShortcuts"
-        case .winesForPalate: "winesForPalate"
         case .chooseYourWine: "chooseYourWine"
         }
     }
@@ -48,36 +46,6 @@ enum HomeCardModel: Equatable, Sendable {
         case .friends(.hasFriends): nil
         case .friends: HomeSpotlightID.friends
         default: nil
-        }
-    }
-}
-
-struct PalateWineSuggestion: Equatable, Sendable {
-    let wine: Wine
-    let axis: PalateAxis
-    let level: Level
-    /// The wine's match with the user's map, 0…100, the same number as on its sheet (HOME-R22).
-    let match: Int
-
-    enum Level: Equatable, Sendable {
-        case low, high
-
-        private static let lowThreshold = 4.0
-        private static let highThreshold = 7.0
-
-        init?(_ score: Double) {
-            if score <= Self.lowThreshold { self = .low }
-            else if score >= Self.highThreshold { self = .high }
-            else { return nil }
-        }
-
-        func matches(_ score: Double, target: Double) -> Bool {
-            switch self {
-            case .low:
-                target < Self.lowThreshold ? score < Self.lowThreshold : score <= Self.lowThreshold
-            case .high:
-                score >= Self.highThreshold
-            }
         }
     }
 }

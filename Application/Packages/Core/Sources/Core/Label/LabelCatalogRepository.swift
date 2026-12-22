@@ -13,9 +13,13 @@ public protocol LabelCatalogRepository: Sendable {
     /// A note deleted (CELLAR-R28): a wine only its scan brought leaves the phone with every reading of it, and
     /// nothing read of the wine is sent to the public catalog any more. A catalog wine stays.
     func forgetScanned(_ wineKey: String) async throws
+    /// What the phone's catalog is now, in a word: it changes when a sync or a scan changes the wines. A prepared
+    /// label catalog (`LabelCatalogPack`) of another revision is read again.
+    func catalogRevision() async throws -> String
 }
 
 public extension LabelCatalogRepository {
     func publicWines(sharing tokens: Set<String>) async throws -> [Wine] { [] }
     func forgetScanned(_ wineKey: String) async throws {}
+    func catalogRevision() async throws -> String { "" }
 }

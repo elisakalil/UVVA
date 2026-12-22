@@ -178,4 +178,53 @@ struct LabelMatchTests {
         let facts = LabelFacts(name: "Esporão", producer: "Esporão", type: "White", titleLines: ["Esporão"])
         #expect(LabelMatch.best(for: facts, in: oneWordIndex)?.isConfident != true)
     }
+
+    // MARK: CELLAR-R17d · O catálogo só reconhece o mesmo vinho
+
+    private func recognized(_ facts: LabelFacts, grapes: [String: String] = ["Alvarinho": "White", "Syrah": "Red"]) -> Wine? {
+        var alvarinho = wine("Casa Nova", "Pedra Fria Alvarinho", 2022, type: "White")
+        alvarinho.grapes = ["Alvarinho"]
+        var varietal = wine("Casa Nova", "Alvarinho", nil, type: "White")
+        varietal.grapes = ["Alvarinho"]
+        let index = LabelCatalogIndex(wines: [
+            alvarinho, varietal, wine("Casa Nova", "Pedra Fria Reserva", 2020), wine("Outra Casa", "Vento Solto", 2020)
+        ])
+        let vocabulary = LabelVocabulary(grapeTypes: grapes, appellationRegions: ["Douro": "Douro"],
+                                         appellationTypes: [:], regionCountries: ["Douro": "Portugal"],
+                                         countries: ["Portugal"])
+        return LabelMatch.recognized(facts, in: index, words: WineNameWords(vocabulary: vocabulary))?.wine
+    }
+
+    @Test func CELLAR_R17d_aNewName_ofTheSameProducerGrapeAndPlace_isAnotherWine() {
+        #expect(recognized(LabelFacts(name: "Vento Solto", producer: "Casa Nova", region: "Douro",
+                                      grapes: ["Alvarinho"])) == nil)
+        #expect(recognized(LabelFacts(name: "Vento Solto ALVARINHO", producer: "Casa Nova", region: "Douro",
+                                      grapes: ["Alvarinho"])) == nil)
+    }
+
+    @Test func CELLAR_R17d_theSameName_isTheSameWine_itsGrapeSaidOrNot() {
+        #expect(recognized(LabelFacts(name: "PEDRA FRIA", producer: "Casa Nova", grapes: ["Alvarinho"]))?.name
+                == "Pedra Fria Alvarinho")
+        // A letter misread.
+        #expect(recognized(LabelFacts(name: "PEDRO FRIA", producer: "Casa Nova"))?.name == "Pedra Fria Alvarinho")
+    }
+
+    @Test func CELLAR_R17d_anotherTerm_isAnotherWine() {
+        #expect(recognized(LabelFacts(name: "Pedra Fria", producer: "Casa Nova", designation: "Reserva"))?.name
+                == "Pedra Fria Reserva")
+        #expect(recognized(LabelFacts(name: "Pedra Fria", producer: "Casa Nova", designation: "Grande Reserva")) == nil)
+    }
+
+    @Test func CELLAR_R17d_withoutANameOfItsOwn_grapeAndProducerMustAgree() {
+        let facts = LabelFacts(name: "Alvarinho", producer: "Casa Nova", type: "White", grapes: ["Alvarinho"])
+        #expect(recognized(facts)?.name == "Alvarinho")
+        var other = facts
+        other.producer = "Outra Casa"
+        #expect(recognized(other) == nil)
+    }
+
+    @Test func CELLAR_R17d_withoutTheProducer_aNameOnlyOneHas() {
+        #expect(recognized(LabelFacts(name: "Vento Solto"))?.producer == "Outra Casa")
+        #expect(recognized(LabelFacts(name: "Vento Solto", producer: "Terceira Casa")) == nil)
+    }
 }

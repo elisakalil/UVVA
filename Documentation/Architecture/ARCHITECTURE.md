@@ -219,6 +219,16 @@ Depois de consolidar as contribuições, o robô envia à API somente as notas d
 
 Com o app em pt-BR no iOS, sincronize o catálogo e abra uma ficha com textos do catálogo traduzido. Confirme que os textos aparecem em português e continuam disponíveis offline ao reabrir o app. Valide também a exibição dos textos originais em inglês e dos textos sem tradução.
 
+### 4.7 O catálogo do scanner
+
+O scanner não procura vinho a vinho no SwiftData: usa o catálogo preparado para ler rótulos (`LabelCatalogPack`, Core), que traz os vinhos e o vocabulário de castas, lugares e produtores já montado a partir deles. Abrir o pacote é ler um arquivo; montá-lo de novo a cada abertura do app fazia o primeiro scanner esperar.
+
+1. **No app.** `Packages/Core/Sources/CoreUI/Resources/LabelCatalogPack.zlib` é feito do `Data/UVVAWines.json` por `Scripts/pack_label_catalog.sh` (o `pack_content.py --seed` e o `label-pack` do pacote `Robot`). Corra-o sempre que os vinhos de `Data/` mudarem. É o catálogo do scanner logo na primeira abertura, antes de qualquer sync, e sem rede.
+2. **Na abertura.** Debaixo do Splash, `LabelRecognition.warm` abre o pacote fora da main thread (o do aparelho, ou o do app se ainda não houver). O primeiro scanner já o encontra pronto.
+3. **Atualizado por trás.** A revisão do catálogo do aparelho (`catalogRevision`: a última mudança do sync, o snapshot, e quantos vinhos há e quantos foram escaneados) diz se ele mudou desde o pacote. Se mudou, depois do sync do dia, de um scan ou de uma nota, a app monta um pacote novo em segundo plano, troca-o, e guarda-o em Application Support. O scanner usa o que tem enquanto isso.
+
+O formato tem versão (`LabelCatalogPack.format`); um pacote de outro formato é ignorado e montado de novo.
+
 ## 5. Notificações
 
 | Notificação | Quem envia |

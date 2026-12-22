@@ -6,10 +6,12 @@ struct FriendProfileResourcesUIModel {
     var closeIcon = "xmark"
     var readingByReadingText = String(localized: "Reading by reading", bundle: .module)
     var youText = String(localized: "You", bundle: .module)
-    var scanButtonText = String(localized: "Scan a wine", bundle: .module)
     var pinButtonText = String(localized: "Pin to Home", bundle: .module)
     var unpinButtonText = String(localized: "Unpin from Home", bundle: .module)
     var dinner = DinnerResourcesUIModel()
+
+    /// FRI-R12a: the scan pill under the friend: the wine is read for the two of them.
+    var scanButtonText = String(localized: "Scan a wine for you two", bundle: .module)
 
     var removeText = String(localized: "Remove friend", bundle: .module)
     var cancelText = String(localized: "Cancel", bundle: .module)

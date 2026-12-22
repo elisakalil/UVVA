@@ -74,10 +74,31 @@ public extension LabelVocabulary {
         return close.count == 1 ? close.first?.value : nil
     }
 
-    /// What was read, with the notes that are no aroma left out and the producer as the catalog writes it.
+    /// The grape a reading names, as it is written (`GrapeVocabulary`): the same word ("ALVARINHO" is Alvarinho), or
+    /// a letter or two the camera got wrong. Nil for a word that is no grape: "var", a word the on-device model cut
+    /// short, or a line of the label taken for a grape. Nil too when two grapes are that close.
+    func knownGrape(_ grape: String) -> String? {
+        let key = GrapeVocabulary.key(grape)
+        guard key.filter(\.isLetter).count >= 3 else { return nil }
+        if let same = grapes[key] { return same }
+        guard key.count >= 5 else { return nil }
+        let close = Set(grapes.filter { LabelScan.isSameLine($0.key, key) }.values)
+        return close.count == 1 ? close.first : nil
+    }
+
+    /// The grapes that are grapes, each once, as the catalog writes them.
+    func grapes(in read: [String]) -> [String] {
+        read.compactMap(knownGrape).reduce(into: []) { kept, grape in
+            if !kept.contains(grape) { kept.append(grape) }
+        }
+    }
+
+    /// What was read, with the notes that are no aroma and the grapes that are no grape left out, and the producer as
+    /// the catalog writes it.
     func cleaning(_ facts: LabelFacts) -> LabelFacts {
         var cleaned = facts
         cleaned.notes = aromas(in: facts.notes)
+        cleaned.grapes = grapes(in: facts.grapes)
         if let producer = facts.producer, let known = knownProducer(producer) { cleaned.producer = known }
         return cleaned
     }

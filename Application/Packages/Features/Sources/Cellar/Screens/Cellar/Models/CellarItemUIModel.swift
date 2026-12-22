@@ -10,12 +10,13 @@ public struct CellarItemUIModel: Identifiable, Equatable {
     var match: String
     /// "82%", large by the name on a cover; empty as `match` is.
     var percent: String = ""
+    /// 82, for the size of its card in the grid; nil as `match` is empty.
+    var matchPercent: Int?
     /// The region, or the country when there is no region.
     var place: String
     /// Yes, Maybe, No or Not yet.
     var tag: String
     var photo: Data?
     var updatedAt: Date = .distantPast
-    var cover: CellarCoverStyle
     var accessibilityLabel: String
 }

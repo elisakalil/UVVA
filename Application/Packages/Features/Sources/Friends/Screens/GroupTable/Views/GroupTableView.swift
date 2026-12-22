@@ -24,7 +24,7 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
         ZStack(alignment: .top) {
             PageBackground(photo: UVVAPhoto.hills, veiled: true)
             VStack(spacing: 0) {
-                // As on a friend, "Back", `+` and who sits at the table stay at the top; only the page scrolls.
+                // As on a friend, "Back", who sits at the table and the scan stay at the top; only the page scrolls.
                 topBar
                 header.padding(.horizontal, 26)
                 FriendsHairline().padding(.top, 26)
@@ -72,26 +72,14 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
         }
     }
 
-    /// "Back" in a pill and, on the right, `+` to scan a wine, as on a friend.
+    /// "Back" in a pill. The scan is the pill under who sits at the table, as on a friend (FRI-R12a).
     private var topBar: some View {
-        FriendsTopBar(caption: nil, backText: resources.table.backText, onBack: viewModel.close) {
-            if model.canScan {
-                Button(action: viewModel.scanWine) {
-                    Text(verbatim: "+")
-                        .font(UVVAFont.sans(38, .ultraLight))
-                        .frame(width: 52, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(resources.scanButtonText)
-                .padding(.trailing, -14)
-            }
-        }
-        .padding(.horizontal, 26)
-        .padding(.top, 8)
+        FriendsTopBar(caption: nil, backText: resources.table.backText, onBack: viewModel.close) { EmptyView() }
+            .padding(.horizontal, 26)
+            .padding(.top, 8)
     }
 
-    /// Everyone's face, "The table" and "4 maps · one bottle".
+    /// Everyone's face, "4 maps · one bottle" and the scan for everyone.
     private var header: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
@@ -100,16 +88,18 @@ struct GroupTableView<ViewModel: GroupTableViewModelProtocol>: View {
                 }
             }
             .accessibilityHidden(true)
-            Text(resources.tableText)
-                .font(UVVAFont.sans(27, .ultraLight))
-                .tracking(-0.4)
-                .padding(.top, 16)
-                .accessibilityAddTraits(.isHeader)
+            // No title under the faces (2026-12-19): who sits there and "4 maps · one bottle" say what this is.
             Text(model.mapsText.uppercased())
                 .font(UVVAFont.sans(10))
                 .tracking(2.6)
                 .opacity(0.7)
-                .padding(.top, 12)
+                .padding(.top, 16)
+                .accessibilityAddTraits(.isHeader)
+            // FRI-R12a: a wine read on every map at the table, one tap away, drawn as the Home's scan.
+            if model.canScan {
+                FriendsScanPill(title: resources.scanButtonText, action: viewModel.scanWine)
+                    .padding(.top, 20)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 26)

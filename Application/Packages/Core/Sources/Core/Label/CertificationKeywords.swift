@@ -41,6 +41,11 @@ public enum CertificationKeywords {
     // MARK: Appellation categories
 
     /// Folded phrase → the category as written on the card, and its tier.
+    /// The categories, the longest phrase first, with its words: sorted once, not on every label or wine.
+    private static let longestFirst: [(phrase: String, words: [String], category: String, tier: AppellationTier)] =
+        categories.sorted { $0.phrase.count > $1.phrase.count }
+            .map { ($0.phrase, $0.phrase.split(separator: " ").map(String.init), $0.category, $0.tier) }
+
     static let categories: [(phrase: String, category: String, tier: AppellationTier)] = [
         ("denominazione di origine controllata e garantita", "DOCG", .top),
         ("docg", "DOCG", .top), ("d o c g", "DOCG", .top),
@@ -87,9 +92,8 @@ public enum CertificationKeywords {
             words.remove(at: index)
             return (clean(words.joined(separator: " ")), "DO", .protected)
         }
-        for entry in categories.sorted(by: { $0.phrase.count > $1.phrase.count }) {
-            let phrase = entry.phrase.split(separator: " ").map(String.init)
-            guard let range = window(of: phrase, in: folded) else { continue }
+        for entry in longestFirst {
+            guard let range = window(of: entry.words, in: folded) else { continue }
             words.removeSubrange(range)
             return (clean(words.joined(separator: " ")), entry.category, entry.tier)
         }
@@ -102,7 +106,7 @@ public enum CertificationKeywords {
         if folded.range(of: #" appellation( [a-z0-9]+){1,4} (controlee|protegee) "#, options: .regularExpression) != nil {
             return folded.contains(" controlee ") ? ("AOC", .protected) : ("AOP", .protected)
         }
-        return categories.sorted { $0.phrase.count > $1.phrase.count }
+        return longestFirst
             .first { folded.contains(" \($0.phrase) ") }
             .map { ($0.category, $0.tier) }
     }
@@ -142,9 +146,15 @@ public enum CertificationKeywords {
     // MARK: Legal terms
 
     /// Folded phrase → the term as written on the card, longest first.
+    /// Every word of the categories, legal terms and medals, folded: words a label says (`LabelLexicon`).
+    static var allWords: Set<String> {
+        Set((categories.map(\.phrase) + designations.map(\.phrase) + medals.map(\.phrase))
+            .flatMap { WineText.tokens($0) })
+    }
+
     static let designations: [(phrase: String, designation: String)] = [
         ("grande reserva", "Grande Reserva"), ("gran reserva", "Gran Reserva"), ("riserva", "Riserva"),
-        ("reserva", "Reserva"), ("crianza", "Crianza"), ("reserve", "Reserve")
+        ("reserva", "Reserva"), ("crianza", "Crianza"), ("reserve", "Reserve"), ("superior", "Superior")
     ]
 
     /// The legal terms, as the card writes them, for choosing one by hand (CELLAR-R23).

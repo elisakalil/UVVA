@@ -309,7 +309,7 @@ public final class CellarViewModel: CellarViewModelProtocol {
         var model = uiModel
         model.viewMode = preferences.viewMode
         model.state = readFailed && !isLoaded ? .failed : builder.state
-        model.items = builder.items
+        model.items = builder.items(for: model.viewMode)
         model.chips = builder.chips
         model.areFiltersEnabled = !entries.isEmpty
         model.isFiltered = !filters.isEmpty

@@ -7,6 +7,9 @@ import Foundation
 @MainActor
 final class LabelReadingLog {
     struct Entry: Equatable {
+        /// What the OCR gave on each side, before any cleaning: the "OCR data" table of the note.
+        var ocrFront: [String] = []
+        var ocrBack: [String] = []
         var front: [String] = []
         var back: [String] = []
         /// How sure the reading is of each back line, 0...1, in the same order.
@@ -18,6 +21,8 @@ final class LabelReadingLog {
         var backScanBlurred = 0
         /// The lines left out as saying nothing of the wine: allergens, nutrition, codes, repeats.
         var droppedLines = 0
+        /// CELLAR-R17: the words put right and the lines dropped as noise ("ARRAIOLQS → ARRAIOLOS", "✕ ¥ ilt").
+        var wordChanges: [String] = []
         /// What the camera gave, frame by frame, to replay the reading in a test.
         var export: LabelScanExport?
         var parsed: LabelFacts?
@@ -28,6 +33,10 @@ final class LabelReadingLog {
         var modelContext: String?
         /// The catalog wine the label was taken for, if any.
         var match: String?
+        /// CELLAR-R17c: how the producer read was told; nil with a catalog wine.
+        var producerProof: ProducerProof?
+        /// CELLAR-R17d: how the name was told; nil with a catalog wine.
+        var nameProof: NameProof?
         /// The pairings of the wine before the model was asked: the catalog's and the label's.
         var pairingsFound: [String] = []
         /// What the model added to them; nil when it was not asked.
@@ -103,7 +112,7 @@ final class LabelReadingLog {
 
     private static func facts(_ facts: LabelFacts) -> String {
         let rows: [(String, String?)] = [
-            ("name", facts.name), ("producer", facts.producer), ("vintage", facts.vintage.map(String.init)),
+            ("name", facts.name), ("name proof", facts.nameProof?.rawValue), ("producer", facts.producer), ("producer proof", facts.producerProof?.rawValue), ("vintage", facts.vintage.map(String.init)),
             ("type", facts.type), ("appellation", facts.appellation), ("region", facts.region),
             ("country", facts.country), ("grapes", list(facts.grapes)),
             ("alcohol", facts.alcohol.map { "\($0)%" }), ("notes", list(facts.notes)),

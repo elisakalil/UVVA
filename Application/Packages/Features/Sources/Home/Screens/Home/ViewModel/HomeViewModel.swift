@@ -97,11 +97,11 @@ public final class HomeViewModel: HomeViewModelProtocol {
         if uiModel.content != nil { uiModel.isReloading = true }
     }
 
-    /// HOME-R10c: reads again only what follows the map ("Wines for your palate" and the map the other cards are drawn
-    /// on), under the curtain, and the tasted wines of "Where your glass has been" (HOME-R06). The rest of the Home is
+    /// HOME-R10c: reads again only what follows the map (the ranking of "Choose yourself" and the map the other cards
+    /// are drawn on), and the tasted wines of "Where your glass has been" (HOME-R06). The rest of the Home is
     /// not read. If nothing those cards follow has changed (a note that only changed its text), there is no curtain
     /// and the catalog is not ranked; if only the Cellar's wines changed, the cards are built again without the
-    /// curtain (HOME-R23).
+    /// curtain (HOME-R08a).
     public func refreshMatches() async {
         // A read in flight may have started before the change: wait for it, then read on the new map.
         if let pending = loadTask { try? await pending.value }
@@ -130,7 +130,7 @@ public final class HomeViewModel: HomeViewModelProtocol {
         // A wine that left the Cellar is new again (HOME-R08a): only a new ranking brings it back.
         let cellarLostWines = !state.cellarWineKeys.isSuperset(of: result.model.cellarWineKeys)
 
-        // A wine that only went to the Cellar or left it changes the list (HOME-R23) and nothing else: no curtain.
+        // A wine that only went to the Cellar or left it changes the list (HOME-R08a) and nothing else: no curtain.
         let showsCurtain = mapMoved || ratingsChanged
         if showsCurtain { uiModel.isRefreshingMatches = true }
         let clock = ContinuousClock()
@@ -183,8 +183,8 @@ public final class HomeViewModel: HomeViewModelProtocol {
         try Task.checkCancellation()
     }
 
-    /// The map moved (a note saved, rated, edited or deleted): the match of every wine, "A wine for each strong trait",
-    /// the axis that changed, the friends' match and both maps may all have moved, so the whole Home is read again,
+    /// The map moved (a note saved, rated, edited or deleted): the match of every wine, the axis that changed,
+    /// the friends' match and both maps may all have moved, so the whole Home is read again,
     /// under the curtain of every card. The cards keep their place meanwhile; the new ones come in as the curtains
     /// lift.
     public func reload() async {
@@ -335,7 +335,7 @@ public final class HomeViewModel: HomeViewModelProtocol {
         coordinator.wineAddedToCellar(wine.id)
         uiModel.cellarWineKeys.insert(wine.id)
         show(uiModel.resources.savedToCellarNotice(wine))
-        // HOME-R23: a wine in the Cellar leaves "Wines for your palate".
+        // HOME-R08a: a wine in the Cellar leaves the suggestions.
         await refreshMatches()
     }
 

@@ -42,7 +42,7 @@ struct NewNotePresentationBuilder {
     private func buildManual(into model: inout NewNoteUIModel) {
         let form = flow.manual
         let labels: [NewNoteField: (String, String)] = [
-            .name: (resources.wineFieldText, ""), .producer: (resources.producerFieldText, ""),
+            .name: (resources.nameFieldText, ""), .producer: (resources.producerFieldText, ""),
             .vintage: (resources.vintageFieldText, ""), .alcohol: (resources.alcoholFieldText, resources.alcoholPromptText)
         ]
         let hints = ([
@@ -88,6 +88,7 @@ struct NewNotePresentationBuilder {
         model.draftNote = flow.note
         model.canSave = flow.canSave
         model.isEditing = flow.isEditing
+        model.doubt = [LabelDoubt.name, .producer].first(where: flow.doubts.contains)
         model.photoFront = flow.photoFront
         model.photoBack = flow.photoBack
         guard let wine = flow.wine else { return }

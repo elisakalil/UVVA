@@ -82,30 +82,52 @@ enum GrapeCurtainField {
     /// How far a bunch drifts to either side as it goes down.
     static let sway: CGFloat = 2.5
 
-    static func grapes(in size: CGSize, at time: TimeInterval) -> [Grape] {
+    /// One bunch's way down: it runs `cycle` points at `speed`, then starts again at the top.
+    struct Fall: Equatable {
+        var x: CGFloat
+        /// Where it is in its cycle at time zero, in points.
+        var start: CGFloat
+        var cycle: CGFloat
+        var speed: CGFloat
+        var swayPhase: Double
+        var height: CGFloat
+        var opacity: Double
+        var sprite: Int
+    }
+
+    static let swayRate = 0.5
+
+    static func falls(in size: CGSize) -> [Fall] {
         guard size.width > 0, size.height > 0 else { return [] }
         let strands = max(1, Int((size.width / strandSpacing).rounded()))
         let spacing = size.width / CGFloat(strands)
-        var grapes: [Grape] = []
+        var falls: [Fall] = []
         for strand in 0..<strands {
             let x = (CGFloat(strand) + 0.5) * spacing + (unit(strand, 1) - 0.5) * spacing * 0.5
             let speed = lerp(Self.speed, unit(strand, 2))
             let gap = lerp(Self.gap, unit(strand, 3))
             let count = Int(((size.height + 2 * margin) / gap).rounded(.up))
             let cycle = CGFloat(count) * gap
-            let travelled = CGFloat(time) * speed + unit(strand, 4) * cycle
             for index in 0..<count {
                 let depth = unit(strand, 100 + index)
                 let offset = CGFloat(index) * gap + (unit(strand, 200 + index) - 0.5) * gap * 0.4
-                let y = (offset + travelled).truncatingRemainder(dividingBy: cycle) - margin
-                let drift = CGFloat(sin(time * 0.5 + Double(strand) * 1.7 + Double(index) * 2.3)) * sway
-                grapes.append(Grape(center: CGPoint(x: x + drift, y: y),
-                                    height: lerp(Self.height, depth),
-                                    opacity: opacity.lowerBound + (opacity.upperBound - opacity.lowerBound) * Double(depth),
-                                    sprite: Int(unit(strand, 300 + index) * 7_000)))
+                falls.append(Fall(x: x, start: offset + unit(strand, 4) * cycle, cycle: cycle, speed: speed,
+                                  swayPhase: Double(strand) * 1.7 + Double(index) * 2.3,
+                                  height: lerp(Self.height, depth),
+                                  opacity: opacity.lowerBound + (opacity.upperBound - opacity.lowerBound) * Double(depth),
+                                  sprite: Int(unit(strand, 300 + index) * 7_000)))
             }
         }
-        return grapes
+        return falls
+    }
+
+    static func grapes(in size: CGSize, at time: TimeInterval) -> [Grape] {
+        falls(in: size).map { fall in
+            let y = (fall.start + CGFloat(time) * fall.speed).truncatingRemainder(dividingBy: fall.cycle) - margin
+            let drift = CGFloat(sin(time * swayRate + fall.swayPhase)) * sway
+            return Grape(center: CGPoint(x: fall.x + drift, y: y), height: fall.height, opacity: fall.opacity,
+                         sprite: fall.sprite)
+        }
     }
 
     private static func lerp(_ range: ClosedRange<CGFloat>, _ t: CGFloat) -> CGFloat {

@@ -5,11 +5,12 @@ import Foundation
 /// use cases and tells the flow what came back.
 ///
 /// ```
-/// checkingCamera → front → back → reading ─┬ read ────→ note
-///      └ denied → cameraDenied             ├ incomplete → manual (filled) ─ Continue → note
-///                                          ├ failed ──→ readFailed
-///                                          └ notWine ─→ notWine
+/// checkingCamera → front → back → reading ─┬ read ──────────────────────────→ note
+///      └ denied → cameraDenied             └ no wine (incomplete, failed, notWine) → front, "not identified"
+///                                              └ "Fill in by hand" → manual (filled with what was read)
 /// ```
+/// CELLAR-R21: a reading that finds no wine never opens "Fill in by hand" on its own: the scanner comes back, live,
+/// saying so, with the button in the middle of the screen; a wine pointed at again is read as any other.
 /// A wine the app already knows, from the Home's wine sheet, starts at `note` (CELLAR-R14a). The sheet is dragged
 /// down to close at any step, and nothing is kept (CELLAR-R25).
 struct NewNoteFlow: Equatable {
@@ -19,6 +20,10 @@ struct NewNoteFlow: Equatable {
     /// The wine read on the label or typed by hand.
     private(set) var wine: Wine?
     private var originalWine: Wine?
+    /// CELLAR-R17c, R17d: the name or the producer is only the likeliest text of the label: the note asks about it.
+    private(set) var doubts: Set<LabelDoubt> = []
+    /// The wine's id as it was read, before its producer was put right.
+    private var readID: String?
     var manual = NewNoteManualForm()
     private(set) var tasting = NewNoteTasting.asking
     private(set) var verdict: Verdict?
@@ -31,6 +36,9 @@ struct NewNoteFlow: Equatable {
     var note = ""
     /// A saved note opened to be edited (CELLAR-R27): its note is replaced as written when saved.
     private(set) var isEditing = false
+    /// CELLAR-R21: the last reading found no wine: the scanner says so, with "Fill in by hand", until a front is
+    /// taken again.
+    private(set) var isNotIdentified = false
 
     // MARK: Camera (CELLAR-R15, R22)
 
@@ -51,6 +59,7 @@ struct NewNoteFlow: Equatable {
         switch step {
         case .front:
             photoFront = photo
+            isNotIdentified = false
             step = .back
         case .back:
             photoBack = photo
@@ -63,25 +72,53 @@ struct NewNoteFlow: Equatable {
         guard step == .reading else { return }
         switch result {
         case let .read(wine): show(wine)
-        case let .incomplete(facts):
-            manual = NewNoteManualForm(facts)
-            step = .manual
-        case .failed: step = .readFailed
-        case .notWine: step = .notWine
+        case let .readUnsure(wine, doubts):
+            show(wine)
+            self.doubts = doubts
+        // CELLAR-R21: no wine: back to the scanner, never to "Fill in by hand" on its own. What was read waits in
+        // the form, for the button.
+        case let .incomplete(facts): notIdentified(NewNoteManualForm(facts))
+        case .failed, .notWine: notIdentified(NewNoteManualForm())
         }
     }
 
-    /// "Try again" (CELLAR-R21, R21a): back to the front photo, without the old ones.
-    mutating func tryAgain() {
-        guard step == .readFailed || step == .notWine else { return }
+    private mutating func notIdentified(_ form: NewNoteManualForm) {
         startOver()
+        manual = form
+        isNotIdentified = true
     }
 
-    /// "Fill in by hand" from a failed reading or with the camera off (CELLAR-R21, R22).
+    /// "Fill in by hand", with the camera off (CELLAR-R22), or from the scanner (CELLAR-R16b, R21): after a reading
+    /// that found no wine, the form keeps what it read.
     mutating func fillInByHand() {
-        guard step == .readFailed || step == .notWine || step == .cameraDenied else { return }
-        manual = NewNoteManualForm()
+        guard [.cameraDenied, .front, .back].contains(step) else { return }
+        if !isNotIdentified { manual = NewNoteManualForm() }
+        isNotIdentified = false
         step = .manual
+    }
+
+    /// CELLAR-R17c: the producer guessed is the right one, or here is the right one; empty for none.
+    mutating func confirmProducer(_ producer: String) {
+        guard step == .note, doubts.remove(.producer) != nil else { return }
+        settle(\.producer, producer)
+    }
+
+    /// CELLAR-R17d: the same for the name; a wine always has one.
+    mutating func confirmName(_ name: String) {
+        guard step == .note, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              doubts.remove(.name) != nil else { return }
+        settle(\.name, name)
+    }
+
+    /// It is part of what was read, not a change to the wine: the wine's key follows it.
+    private mutating func settle(_ field: WritableKeyPath<Wine, String>, _ value: String) {
+        let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard var wine, wine[keyPath: field] != value else { return }
+        wine[keyPath: field] = value
+        wine.id = WineKey.make(producer: wine.producer, name: wine.name, vintage: wine.vintage)
+        self.wine = wine
+        originalWine?[keyPath: field] = value
+        originalWine?.id = wine.id
     }
 
     // MARK: By hand (CELLAR-R23)
@@ -156,7 +193,7 @@ struct NewNoteFlow: Equatable {
     /// those added meanwhile included, without repeating any. They are part of what was read, not a change the
     /// person made. Nothing changes on another wine, or on a saved note opened again.
     mutating func addSuggestedPairings(_ dishes: [String], to wineID: String) {
-        guard step == .note, !isEditing, var wine, wine.id == wineID else { return }
+        guard step == .note, !isEditing, var wine, wine.id == wineID || readID == wineID else { return }
         let new = dishes.filter { dish in
             !wine.pairings.contains { $0.caseInsensitiveCompare(dish) == .orderedSame }
         }
@@ -211,6 +248,8 @@ struct NewNoteFlow: Equatable {
     private mutating func show(_ wine: Wine) {
         self.wine = wine
         originalWine = wine
+        readID = wine.id
+        doubts = []
         tasting = .asking
         verdict = nil
         score = nil
@@ -223,6 +262,8 @@ struct NewNoteFlow: Equatable {
         photoBack = nil
         wine = nil
         originalWine = nil
+        readID = nil
+        doubts = []
         note = ""
         manual = NewNoteManualForm()
         tasting = .asking

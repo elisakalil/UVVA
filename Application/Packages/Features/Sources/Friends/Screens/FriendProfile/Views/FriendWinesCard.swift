@@ -1,8 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// A friend's card of wines, "Picks for [name]" (FRI-R11) and "Open this together" (FRI-R12), as the Home's
-/// "Wines for your palate": the title in the brush lettering, then each wine and its producer, and under it only the
+/// A friend's card of wines, "Picks for [name]" (FRI-R11) and "Open this together" (FRI-R12): the title in the brush lettering, then each wine and its producer, and under it only the
 /// reading and how strong. Each wine opens Friend Wine. While the wines are worked out, the card keeps the room of
 /// about three wines under the grape curtain, as the Home's cards (HOME-R10c).
 struct FriendWinesCard: View {
@@ -69,7 +68,7 @@ struct FriendWinesCard: View {
                 Text(row.title)
                     .font(UVVAFont.sans(14.5, .medium))
                     .fixedSize(horizontal: false, vertical: true)
-                // Lighter than the Home's caption: the wine leads, the reading follows.
+                // A light caption: the wine leads, the reading follows.
                 Text(row.axisText.uppercased())
                     .font(UVVAFont.sans(8, .regular))
                     .tracking(2.6)

@@ -101,14 +101,14 @@ Os testes do Friends usam versões falsas destas funções, com valores fixos. O
 
 ## 5. Um amigo
 
-**FRI-R10 · Duas tabs.** Tocar num amigo abre o perfil, na tab Compatibility. No topo, "Back" numa cápsula com contorno fino (o mesmo desenho do "Expand" da mesa de grupo) e, à direita, o pin para fixar o amigo no Início (FRI-R10a) e `+` para escanear um vinho (FRI-R12a), como o `+` da Cellar; por baixo, ao centro, o avatar, o nome e a assinatura, e as tabs Compatibility e Map, nessa ordem. Tudo isso fica fixo, como no You: só a página da tab rola, e cada tab abre no seu topo. "Remove friend" fica no fim da tab Map (D4), a meio entre o último cartão e o fundo do ecrã.
+**FRI-R10 · Duas tabs.** Tocar num amigo abre o perfil, na tab Compatibility. No topo, "Back" numa cápsula com contorno fino (o mesmo desenho do "Expand" da mesa de grupo) e, à direita, o pin para fixar o amigo no Início (FRI-R10a); por baixo, ao centro, o avatar, o nome e a assinatura, o botão "Scan a wine for you two" (FRI-R12a) e as tabs Compatibility e Map, nessa ordem. Tudo isso fica fixo, como no You: só a página da tab rola, e cada tab abre no seu topo. "Remove friend" fica no fim da tab Map (D4), a meio entre o último cartão e o fundo do ecrã.
 
 **FRI-R10a · Fixar no Início.** O pin, à esquerda do `+`, fixa o amigo no card de match do Início (HOME-R11), no lugar do amigo de maior compatibilidade. Só um amigo fica fixado por vez: fixar outro desafixa o anterior. Um toast no topo diz o que aconteceu: "[nome] now stays pinned to the Home" (pt-BR "[nome] agora fica fixo na home") ou, quando havia outro fixado, "[nome] now stays pinned to the Home, in place of [anterior]" (pt-BR "[nome] agora fica fixo na home, no lugar de [anterior]"). Tocar de novo desafixa: "Unpinned. Your Home shows your best match again." O pin fica cheio no amigo fixado. O amigo fixado fica guardado no Personal store; remover esse amigo (D4) desafixa (2026-12-04).
 
 **FRI-R11 · Map.** Três cartões de vidro fosco, os mesmos da Home, com o título em RedGrapes:
 - **O mapa**, sem título: o mapa do paladar do amigo ocupando toda a largura do cartão; por baixo, a frase curta. Depois, "Each axis" (pt-BR "Cada eixo") com o botão "Expand" em cápsula à direita, como em "Reading by reading" (FRI-R12): a tela abre com os eixos escondidos, e o botão mostra e esconde as leituras de cada eixo (como na QUIZ-R16) (2026-12-04: o título "[Nome] Map" saiu e o mapa cresceu).
 - **Uvas e regiões de que gosta** (FRI-R11d).
-- **"Picks for [nome]":** o mesmo cartão de "Wines for your palate" da Home. As 3 garrafas do catálogo mais próximas do mapa do amigo, cada uma com o nome e o produtor e, por baixo, só a leitura forte do mapa dele em que mais se destaca e a intensidade do vinho nela ("High acidity", "Full body", "Medium fruit"), num texto mais leve que o da Home, e `›`. Tocar numa garrafa abre o **Friend Wine** (FRI-R11a). Sem garrafas, o cartão não aparece.
+- **"Picks for [nome]":** um cartão de vinhos. As 3 garrafas do catálogo mais próximas do mapa do amigo, cada uma com o nome e o produtor e, por baixo, só a leitura forte do mapa dele em que mais se destaca e a intensidade do vinho nela ("High acidity", "Full body", "Medium fruit"), num texto leve, e `›`. Tocar numa garrafa abre o **Friend Wine** (FRI-R11a). Sem garrafas, o cartão não aparece.
 
 **FRI-R11d · Uvas e regiões de que gosta.** Logo abaixo do cartão do mapa, um cartão com duas partes, cada uma com o título em RedGrapes e os nomes em chips:
 - **"Grapes [nome] likes"** (pt-BR "Uvas que [nome] gosta"): as uvas dos vinhos que o amigo provou e avaliou com Sim ou Talvez.
@@ -139,7 +139,7 @@ Por esta ordem, com bastante espaço entre as partes e o título de cada uma em 
 - **Open this together:** o mesmo cartão de "Picks for [nome]" (FRI-R11): 3 garrafas, cada uma com o nome e o produtor e, por baixo, só o eixo (FRI-R14) e a intensidade do vinho nele, e `›`. Tocar numa garrafa abre o Friend Wine lido nos dois mapas, como um vinho escaneado (FRI-R12a), com "Send to [nome]" ao pé.
 - **Set the perfect dinner** (FRI-R13a), cujo botão abre a mesa numa sheet (FRI-R13, R15a).
 
-**FRI-R12a · Scan a wine.** O `+` do topo do amigo abre a câmara e a leitura do rótulo da nota nova da adega (CELLAR-R16, R17, R21, R23), só para identificar o vinho: nada é guardado na adega. Lido o vinho, a câmara fecha e o vinho abre no Friend Wine, lido nos dois mapas: o match com o meio dos dois mapas (`crossed`), "match with your two maps", as frases da HOME-R10b com "your two maps" e "than you two usually drink", "This wine and you two" e, por baixo do produtor, o match de cada um ("YOU 68%", "MARINA 81%").
+**FRI-R12a · Scan a wine (2026-12-19).** O botão "Scan a wine for you two" (pt-BR "Escanear um vinho para vocês"), por baixo da assinatura do amigo, com o mesmo desenho do scan da Home (HOME-R03: cápsula branca com o ícone de scan), abre a câmara e a leitura do rótulo da nota nova da adega (CELLAR-R16, R17, R21, R23), só para identificar o vinho: nada é guardado na adega. Lido o vinho, a câmara fecha e o vinho abre no Friend Wine, lido nos dois mapas: o match com o meio dos dois mapas (`crossed`), "match with your two maps", as frases da HOME-R10b com "your two maps" e "than you two usually drink", "This wine and you two" e, por baixo do produtor, o match de cada um ("YOU 68%", "MARINA 81%").
 
 **FRI-R13 · Set a table.** "Set the perfect dinner" (FRI-R13a) abre a mesa para dois com esse amigo (secção 6) numa sheet: o menu, como fazer cada prato e os botões de partilha (FRI-R15a). Pôr a mesa guarda-a como a última mesa (FRI-R17). O cartão de match da Home (HOME-R11) abre o amigo na Compatibility, com a sheet da mesa já aberta.
 
@@ -205,13 +205,14 @@ Tocar numa miniatura reabre a mesa na sheet, só para leitura, sem os botões do
 - Há um máximo de pessoas por mesa [ver D6].
 
 **FRI-R19 · Resultado.** A mesa de grupo mostra:
+- **Cabeçalho** (2026-12-19): os rostos de quem está à mesa, "[n] maps · one bottle" e o scan (FRI-R12b), sem título: "The table" saiu, porque a feature agora é achar o vinho para todos (FRI-R18a).
 - **Compatibilidade da mesa** (`tableCompatibility`): "[X]% match across all [n] palate maps at the table".
 - **Frase**, como na FRI-R12, a partir de `agreements` e `widestAxis` de todos os mapas da mesa: "Everyone at the table likes [a] and [b]." (pt-BR: "Todos à mesa gostam de…"), seguido de "The biggest difference is in [eixo]." quando houver; sem eixos em comum, "Nothing lines up across all [n] — the menu is built on compromise."
 - **"Where the table lands":** o radar com a média de cada eixo, preenchido e em linha cheia, e "The boldest reading" (o valor mais alto de cada eixo) a tracejado.
 - **"Reading by reading":** começa recolhida e "Expand"/"Collapse" abre e fecha. Cada eixo tem a etiqueta de `axisSpread` (Same, Closest, Some give ou Widest), uma frase e o intervalo à mesa (do menor ao maior valor).
 - "Open this together" (FRI-R14) e "The perfect table" (o menu, como na FRI-R15), com o título "The perfect dinner for The [n] of you".
 
-**FRI-R20 · Entrada pela Home.** "Set a table with your friends", na Home, abre esta escolha (HOME-R11). Aberta assim, "Cancel" sai da escolha e volta para a Home; aberta pelo botão da mesa na própria Friends, "Cancel" só sai da escolha. Montar a mesa ("Find a bottle for these [n]") fica na Friends: fechar a mesa volta para a lista.
+**FRI-R20 · Entrada pela Home.** "Find the perfect wine for everyone", na Home, abre esta escolha (HOME-R11). Aberta assim, "Cancel" sai da escolha e volta para a Home; aberta pelo botão da mesa na própria Friends, "Cancel" só sai da escolha. Montar a mesa ("Find the wine for these [n]") fica na Friends: fechar a mesa volta para a lista.
 
 **Critérios**
 - Dado o modo de escolha com 1 amigo escolhido, então o botão diz "Pick at least two friends" e está inativo.
@@ -261,3 +262,13 @@ Estas dúvidas saíram daqui e ficam para quando o `match.md` for escrito:
 - Como se escolhem as garrafas e o menu de uma mesa (mapa médio? regras por curso?).
 - Limites de "perto", "alto" e das etiquetas Same, Closest, Some give e Widest, agora na escala 0–9.
 - Quando um amigo refaz o Quiz, as mesas antigas com ele são recalculadas?
+
+**FRI-R12c · Amigos no scanner (2026-12-19).** O scanner é o mesmo da Home (CELLAR-R16c): aberto num amigo ou numa mesa, eles já vêm escolhidos, e dá para juntar ou tirar amigos sem sair da câmara. O vinho é lido para quem foi escolhido e enviado a essas pessoas. Na Home ninguém vem escolhido.
+
+**FRI-R12b · Um toque para escanear (2026-12-19).** O scan deixa de ser um `+` no topo, no amigo e na mesa de grupo: passa a ser o botão da HOME-R03, fixo por baixo de quem está à mesa, visível em qualquer tab, com um texto que diz para quem o vinho é lido. No amigo, "Scan a wine for you two" (pt-BR "Escanear um vinho para vocês"); na mesa de grupo, "Scan a wine for everyone" (pt-BR "Escanear um vinho para todos"), por baixo de "[n] maps · one bottle". O `+` sai do topo dos dois (no amigo fica só o pin).
+
+**FRI-R18a · O vinho perfeito para todos (2026-12-19).** A escolha de quem vem serve para achar o vinho que agrada a todos; o jantar vem depois, na mesa. Os textos seguem essa ideia do card da Home até a mesa:
+- Card da Home (HOME-R11): "Find the perfect wine for everyone" (pt-BR "Ache o vinho perfeito para todos").
+- Escolha: "Who’s drinking? Pick your friends and we’ll find the wine everyone will love." (pt-BR "Quem vai beber? Escolha seus amigos e a UVVA acha o vinho que agrada a todos.").
+- Botão: "Find the wine for these [n]" (pt-BR "Achar o vinho para essas [n] pessoas").
+- VoiceOver do botão da mesa: "Find a wine for everyone"; abaixo de dois amigos, "Add at least two friends to find a wine for everyone."

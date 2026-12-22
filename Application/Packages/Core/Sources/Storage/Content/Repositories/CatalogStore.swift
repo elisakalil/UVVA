@@ -17,6 +17,18 @@ public actor CatalogStore: StoreActor, CatalogRepository, WineLookup, LabelCatal
     /// Where a wine scanned from a label, and not found in the catalog, came from (`WineEntity.source`).
     static let scannedSource = WineEntity.scannedSource
 
+    /// The sync's last change, the catalog's snapshot, and how many wines there are and how many were scanned: any
+    /// sync or scan changes it. Counts, not a read of the wines: cheap at every scanner.
+    public func catalogRevision() throws -> String {
+        let state = try modelContext.fetch(FetchDescriptor<CatalogStateEntity>()).first
+        let count = try modelContext.fetchCount(FetchDescriptor<WineEntity>())
+        let scanned = Self.scannedSource
+        let scannedCount = try modelContext.fetchCount(FetchDescriptor<WineEntity>(
+            predicate: #Predicate { $0.source == scanned }))
+        let change = state?.lastChange.map { String(Int($0.timeIntervalSince1970)) } ?? "-"
+        return "\(change).\(state?.snapshotVersion ?? "-").\(count).\(scannedCount)"
+    }
+
     public func allWines() throws -> [Wine] {
         try modelContext.fetch(FetchDescriptor<WineEntity>()).map(Self.wine)
     }

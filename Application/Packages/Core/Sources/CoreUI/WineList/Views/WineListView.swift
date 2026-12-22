@@ -8,10 +8,20 @@ import SwiftUI
 public struct WineListView<ViewModel: WineListViewModelProtocol>: View {
     @ObservedObject var viewModel: ViewModel
 
+    private var companions: ScanCompanionsUIModel?
+    private var onToggleCompanion: (String) -> Void = { _ in }
+
     private var model: WineListUIModel { viewModel.uiModel }
 
     public init(viewModel: ViewModel) {
         self.viewModel = viewModel
+    }
+
+    /// In the Home's scan: the friends chosen on the label's camera, here too (CELLAR-R16c).
+    init(viewModel: ViewModel, companions: ScanCompanionsUIModel, onToggleCompanion: @escaping (String) -> Void) {
+        self.viewModel = viewModel
+        self.companions = companions
+        self.onToggleCompanion = onToggleCompanion
     }
 
     public var body: some View {
@@ -26,13 +36,15 @@ public struct WineListView<ViewModel: WineListViewModelProtocol>: View {
 
     @ViewBuilder private var screen: some View {
         switch model.step {
-        case .checkingCamera:
-            NotePalette.cameraGround.ignoresSafeArea()
         case .cameraDenied:
             WineListDeniedView(model: model).transition(.opacity)
-        case .capture:
-            WineListCaptureView(model: model, onCapture: { photo in Task { await viewModel.capture(photo) } })
-                .transition(.opacity)
+        case .checkingCamera, .capture:
+            CameraGate(isAllowed: model.step != .checkingCamera) { camera in
+                WineListCaptureView(model: model, camera: camera, companions: companions,
+                                    onToggleCompanion: onToggleCompanion,
+                                    onCapture: { photo in Task { await viewModel.capture(photo) } })
+            }
+            .transition(.opacity)
         case .questions:
             WineListQuestionsView(model: model, onDish: viewModel.toggleDish, onType: viewModel.toggleType,
                                   onBudget: viewModel.chooseBudget, onPerson: viewModel.togglePerson,

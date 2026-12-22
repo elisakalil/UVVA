@@ -4,7 +4,6 @@ import Foundation
 struct GroupTableResourcesUIModel {
     var closeText = String(localized: "Close", bundle: .module)
     var closeIcon = "xmark"
-    var tableText = String(localized: "The table", bundle: .module)
     var whereItLandsText = String(localized: "Where the table lands", bundle: .module)
     var boldestText = String(localized: "The boldest reading", bundle: .module)
     var readingByReadingText = String(localized: "Reading by reading", bundle: .module)
@@ -13,7 +12,7 @@ struct GroupTableResourcesUIModel {
     var youText = String(localized: "You", bundle: .module)
     var rangeAtTableText = String(localized: "Range at the table", bundle: .module)
     var middleText = String(localized: "Middle", bundle: .module)
-    var scanButtonText = String(localized: "Scan a wine", bundle: .module)
+    var scanButtonText = String(localized: "Scan a wine for everyone", bundle: .module)
     var table = TableResourcesUIModel()
     var dinner = DinnerResourcesUIModel()
 

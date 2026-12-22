@@ -59,7 +59,7 @@ final class MockFriendsViewModel: FriendsViewModelProtocol {
         var model = uiModel
         if model.selectedIDs.contains(id) { model.selectedIDs.remove(id) } else { model.selectedIDs.insert(id) }
         model.canFindBottle = model.selectedIDs.count >= 2
-        model.selectButtonText = model.canFindBottle ? "Find a bottle for these \(model.selectedIDs.count)" : "Pick at least two friends"
+        model.selectButtonText = model.canFindBottle ? "Find the wine for these \(model.selectedIDs.count)" : "Pick at least two friends"
         uiModel = model
     }
     func findBottle() { groupTable = MockGroupTableViewModel() }

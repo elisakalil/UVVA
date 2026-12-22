@@ -1,5 +1,6 @@
 import Combine
 import Core
+import CoreUI
 import Foundation
 import OSLog
 
@@ -10,6 +11,16 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     @Published public private(set) var uiModel = FriendsUIModel()
     @Published public private(set) var profile: FriendProfileViewModel?
     @Published public private(set) var groupTable: GroupTableViewModel?
+    /// HOME-R11: the friend opened from the Home's match card, in a sheet over the Home; loading while the friends
+    /// are read.
+    @Published public private(set) var homeFriend: HomeFriend?
+    public var isFriendOverHome: Bool { homeFriend != nil }
+    /// CELLAR-R16c: the wine the Home's scanner read for friends, in Friend Wine over the Home.
+    @Published public private(set) var homeScannedWine: HomeScannedWine?
+    /// The scanned wine's host while its sheet goes away, for "Add to cellar" to run once it is gone.
+    private var dismissedScan: (any ScannedWineHost)?
+    /// True while a wine read at the Home goes to the Cellar: its new note opens over the Home.
+    public private(set) var isAddingScannedFromHome = false
 
     /// No push yet (D10): the requests are read when the tab opens, at most this often.
     static let refreshInterval: TimeInterval = 30
@@ -21,8 +32,6 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     private var isSelecting = false { didSet { refresh() } }
     /// FRI-R20: the choice was opened from the Home, so "Cancel" takes the user back there.
     private var selectionReturnsHome = false
-    /// HOME-R11: the profile was opened from the Home's match card, so going back takes the user back there.
-    private var profileReturnsHome = false
     /// In the order they were picked.
     private var selected: [String] = [] { didSet { refresh() } }
     private var query = "" { didSet { refresh() } }
@@ -210,8 +219,10 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         cellarWineKeys.insert(wineID)
         content.received.removeAll { $0.wine.id == wineID }
         async let profileUpdate: Void = profile?.cellarWineSaved(wineID) ?? ()
+        let homeProfile = homeFriend?.profile
+        async let homeUpdate: Void = homeProfile?.cellarWineSaved(wineID) ?? ()
         async let tableUpdate: Void = groupTable?.cellarWineSaved(wineID) ?? ()
-        _ = await (profileUpdate, tableUpdate)
+        _ = await (profileUpdate, homeUpdate, tableUpdate)
     }
 
     // MARK: FRI-R11c · Sent to you
@@ -230,8 +241,9 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         }
         guard let fetched else { return }
         // From a push, over whatever was open: it closes first, so the wine can open over the tab.
-        if profile != nil || groupTable != nil || isInviting {
+        if profile != nil || homeFriend != nil || groupTable != nil || isInviting {
             profile = nil
+            homeFriend = nil
             groupTable = nil
             isInviting = false
             try? await Task.sleep(for: .milliseconds(600))
@@ -403,12 +415,12 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         open(id)
     }
 
-    /// Closing a profile opened from the Home's match card goes back to the Home (HOME-R11).
+    /// Closes the friend on screen: the one over the Home (HOME-R11) first, since it covers the tab.
     public func closeFriend() {
-        profile = nil
-        if profileReturnsHome {
-            profileReturnsHome = false
-            onBackToHome()
+        if homeFriend != nil {
+            homeFriend = nil
+        } else {
+            profile = nil
         }
     }
 
@@ -420,11 +432,23 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         open(id)
     }
 
-    /// HOME-R11: the Home's match card opens that friend's profile, with no table set; going back returns to the Home.
+    /// HOME-R11: the Home's match card opens that friend's profile, with no table set, in a sheet over the Home. A
+    /// friend already read opens at once; otherwise the sheet shows the loading until the friends are read.
     public func openFriendFromHome(_ id: String) async {
+        if let ready = makeProfile(for: id) {
+            homeFriend = HomeFriend(id: id, profile: ready)
+            return
+        }
+        homeFriend = HomeFriend(id: id, profile: nil)
         await load()
-        open(id)
-        profileReturnsHome = profile != nil
+        if !content.snapshot.friends.contains(where: { $0.id == id }) { await reload() }
+        // Closed while the friends were read: it stays closed.
+        guard homeFriend?.id == id else { return }
+        if let ready = makeProfile(for: id) {
+            homeFriend = HomeFriend(id: id, profile: ready)
+        } else {
+            homeFriend = nil
+        }
     }
 
     /// HOME-R11, FRI-R17: the Home's match card opens the last table; before any, the table with the only friend.
@@ -447,15 +471,62 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
     }
 
     private func open(_ id: String, setsTable: Bool = false) {
-        guard let user = content.user, let friend = content.snapshot.friends.first(where: { $0.id == id }) else { return }
-        profileReturnsHome = false
-        profile = makeProfile(friend, user, setsTable, self)
+        guard let opened = makeProfile(for: id, setsTable: setsTable) else { return }
+        profile = opened
+    }
+
+    private func makeProfile(for id: String, setsTable: Bool = false) -> FriendProfileViewModel? {
+        guard let user = content.user, let friend = content.snapshot.friends.first(where: { $0.id == id }) else { return nil }
+        return makeProfile(friend, user, setsTable, self)
+    }
+
+    /// CELLAR-R16c: every friend, for the scanner of a friend or a table to choose from.
+    var allFriends: [Friend] { content.snapshot.friends }
+
+    /// CELLAR-R16c: the friends the Home's scanner offers, none of them chosen; read first when they are not yet.
+    public func scanCompanions() async -> [ScanCompanion] {
+        await load()
+        return ScanCompanions.offer(content.snapshot.friends, selected: [])
+    }
+
+    /// CELLAR-R16c: a wine read at the Home for friends chosen in the scanner opens straight in Friend Wine, over the
+    /// Home where the scanner was: on the two maps for one friend, on every map for more. No profile or table shows
+    /// first; they only read the wine against the maps and send it.
+    public func openScanned(_ wine: Wine, for ids: [String]) async {
+        await load()
+        let chosen = ScanCompanions.friends(ids, in: content.snapshot.friends)
+        guard let user = content.user, let first = chosen.first else { return }
+        if chosen.count == 1 {
+            guard let ready = makeProfile(for: first.id) else { return }
+            ready.openScanned(wine, for: chosen)
+            homeScannedWine = HomeScannedWine(id: wine.id, host: ready)
+        } else {
+            let table = makeGroupTable(chosen, user, self)
+            table.openScanned(wine, for: chosen)
+            homeScannedWine = HomeScannedWine(id: wine.id, host: table)
+        }
+    }
+
+    /// The scanned wine's sheet closes; "Add to cellar" runs once it is gone (`scannedWineDismissed`).
+    public func closeScannedWine() {
+        guard let scanned = homeScannedWine else { return }
+        dismissedScan = scanned.host
+        homeScannedWine = nil
+    }
+
+    /// The scanned wine's sheet is gone: a wine added to the Cellar opens its new note, over the Home.
+    public func scannedWineDismissed() {
+        guard let host = dismissedScan else { return }
+        dismissedScan = nil
+        isAddingScannedFromHome = true
+        host.wineDismissed()
+        isAddingScannedFromHome = false
     }
 
     /// D4: the friend leaves the list, and the profile closes.
     func friendRemoved(_ id: String) {
         profile = nil
-        profileReturnsHome = false
+        homeFriend = nil
         content.snapshot.friends.removeAll { $0.id == id }
         onFriendsChange()
     }
@@ -497,7 +568,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         isSelecting = true
     }
 
-    /// FRI-R20: "Set a table with your friends" on the Home. "Cancel" then goes back to the Home.
+    /// FRI-R20: "Find the perfect wine for everyone" on the Home. "Cancel" then goes back to the Home.
     public func startSelectingFromHome() {
         startSelecting()
         selectionReturnsHome = true
@@ -523,7 +594,7 @@ public final class FriendsViewModel: FriendsViewModelProtocol {
         }
     }
 
-    /// "Find a bottle for these [n]": opens the group table (FRI-R19).
+    /// "Find the wine for these [n]": opens the group table (FRI-R19).
     public func findBottle() {
         let members = selected.compactMap { id in content.snapshot.friends.first { $0.id == id } }
         guard members.count >= 2 else { return }

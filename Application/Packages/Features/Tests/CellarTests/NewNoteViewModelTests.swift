@@ -44,6 +44,21 @@ final class ReadLabelStub: ReadLabelUseCaseProtocol {
         suggested.append(wine)
         return dishes
     }
+    /// CELLAR-R16e: whether the front's lines are a wine label's.
+    var looksLikeLabel = true
+    func isLabel(_ lines: [LabelLine]) async -> Bool { looksLikeLabel }
+
+    /// What the recording's lines say (CELLAR-R16b): the name once a line holds "Ponto Forte", the alcohol once one
+    /// holds "% vol".
+    /// What the front says beyond its name, for every read (CELLAR-R17's attempts).
+    var facts: LabelFacts?
+    func identify(_ lines: [LabelLine]) async -> LabelFacts? {
+        var facts = self.facts ?? LabelFacts()
+        if lines.contains(where: { $0.text == "Ponto Forte" }) { facts.name = "Ponto Forte" }
+        if lines.contains(where: { $0.text.contains("% vol") }) { facts.alcohol = 14 }
+        if lines.contains(where: { $0.text == "Syrah" }) { facts.grapes = ["Syrah"] }
+        return facts
+    }
 }
 
 @MainActor
@@ -83,7 +98,8 @@ struct NewNoteViewModelTests {
 
     private func make(_ access: CameraAccess = .authorized) -> NewNoteViewModel {
         NewNoteViewModel(prepareCamera: PrepareCameraStub(access), readLabel: read, readManual: manual,
-                         saveNewNote: save, onSaved: { [events] _ in events.saved += 1 })
+                         saveNewNote: save, frontConfirmation: .zero, frontAttempts: 0, frontShowing: .zero,
+                         onSaved: { [events] _ in events.saved += 1 })
     }
 
     // MARK: CELLAR-R14a
@@ -183,6 +199,222 @@ struct NewNoteViewModelTests {
         #expect(!viewModel.uiModel.isScanCovered)
     }
 
+    @Test func CELLAR_R16b_theFrontIsFound_onceItsLinesNameTheWine_andTheChipsShowWhatWasRead() async {
+        let viewModel = make()
+        await viewModel.start()
+        viewModel.scannedFront([])
+        viewModel.scannedFront([LabelLine("Tejo")])
+        await settle()
+        #expect(!viewModel.uiModel.isFrontFound)
+        viewModel.scannedFront([LabelLine("Tejo"), LabelLine("Ponto Forte")])
+        await settle()
+        #expect(viewModel.uiModel.isFrontFound)
+        #expect(viewModel.uiModel.liveChips == ["Ponto Forte"])
+        // A new recording starts over.
+        viewModel.scannedFront([])
+        #expect(!viewModel.uiModel.isFrontFound)
+        #expect(viewModel.uiModel.liveChips.isEmpty)
+    }
+
+    @Test func CELLAR_R16b_aNameNotKnown_isFound_onlyOnceItHolds() async {
+        let viewModel = NewNoteViewModel(prepareCamera: PrepareCameraStub(.authorized), readLabel: read,
+                                         readManual: manual, saveNewNote: save,
+                                         frontConfirmation: .milliseconds(150), frontAttempts: 0,
+                                         frontShowing: .zero, onSaved: { _ in })
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte")])
+        await settle()
+        #expect(!viewModel.uiModel.isFrontFound)
+        // The same lines, nothing new: looked at again once the name has held.
+        try? await Task.sleep(for: .milliseconds(400))
+        await settle()
+        #expect(viewModel.uiModel.isFrontFound)
+    }
+
+    // MARK: CELLAR-R17 · As tentativas da frente
+
+    @Test func CELLAR_R17_onceTheNameHolds_theFrontIsReadAgain_untilTwoReadsSayNothingNew() async {
+        let viewModel = NewNoteViewModel(prepareCamera: PrepareCameraStub(.authorized), readLabel: read,
+                                         readManual: manual, saveNewNote: save, frontConfirmation: .zero,
+                                         frontAttempts: 4, frontShowing: .zero, onSaved: { _ in })
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte")])
+        await settle()
+        #expect(!viewModel.uiModel.isFrontFound)
+        viewModel.frontAttempted()
+        #expect(!viewModel.uiModel.isFrontFound)
+        viewModel.frontAttempted()
+        #expect(viewModel.uiModel.isFrontFound)
+    }
+
+    @Test func CELLAR_R17_aFrontThatSaysItAll_isFoundAtOnce() async {
+        read.facts = LabelFacts(name: "Ponto Forte", producer: "Ravasqueira", vintage: 2022, region: "Alentejo")
+        let viewModel = NewNoteViewModel(prepareCamera: PrepareCameraStub(.authorized), readLabel: read,
+                                         readManual: manual, saveNewNote: save, frontConfirmation: .zero,
+                                         frontAttempts: 4, frontShowing: .zero, onSaved: { _ in })
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte")])
+        await settle()
+        #expect(viewModel.uiModel.isFrontFound)
+    }
+
+    @Test func CELLAR_R16f_theFrontsTexts_showBeforeItIsFound_forLongEnoughToBeSeen() async {
+        let viewModel = NewNoteViewModel(prepareCamera: PrepareCameraStub(.authorized), readLabel: read,
+                                         readManual: manual, saveNewNote: save, frontConfirmation: .zero,
+                                         frontAttempts: 0, frontShowing: .milliseconds(200), onSaved: { _ in })
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte"), LabelLine("Syrah")])
+        await settle()
+        #expect(viewModel.uiModel.liveChips == ["Ponto Forte", "Syrah"])
+        #expect(!viewModel.uiModel.isFrontFound)
+        try? await Task.sleep(for: .milliseconds(500))
+        #expect(viewModel.uiModel.isFrontFound)
+    }
+
+    @Test func CELLAR_R16e_aNameOnTextThatIsNoWineLabel_isNotFound_andShowsNoChip() async {
+        read.looksLikeLabel = false
+        let viewModel = make()
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte")])
+        await settle()
+        #expect(!viewModel.uiModel.isFrontFound)
+        #expect(viewModel.uiModel.liveChips.isEmpty)
+    }
+
+    @Test func CELLAR_R16f_everyWine_turnsToTheBackLabel() async {
+        let viewModel = make()
+        await viewModel.start()
+        viewModel.scannedFront([LabelLine("Ponto Forte")])
+        await settle()
+        #expect(viewModel.uiModel.isFrontFound)
+        await viewModel.capture(Data([1]), reading: nil, scan: nil)
+        #expect(viewModel.uiModel.step == .back)
+    }
+
+    @Test func CELLAR_R16b_theBackLabel_addsItsChips_toTheFronts() async {
+        let viewModel = make()
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        viewModel.scanned([])
+        viewModel.scanned([LabelLine("Syrah", side: .back), LabelLine("14% vol", side: .back)])
+        await settle()
+        #expect(viewModel.uiModel.liveChips == ["Ponto Forte", "Syrah", "14%"])
+    }
+
+    @Test func CELLAR_R16c_theFriendOpenedFrom_comesChosen_othersCanBeAdded_andTheLastOneStays() {
+        let viewModel = make()
+        viewModel.offerCompanions([ScanCompanion(id: "bia", name: "Bia Rocha"),
+                                   ScanCompanion(id: "marina", name: "Marina Lopes"),
+                                   ScanCompanion(id: "ana", name: "Ana")], selected: ["marina"])
+        #expect(viewModel.companionIDs == ["marina"])
+        // The chosen first, then the others by name.
+        #expect(viewModel.uiModel.companions.map(\.id) == ["marina", "ana", "bia"])
+        #expect(viewModel.uiModel.companions.first?.initials == "ML")
+        viewModel.toggleCompanion("bia")
+        #expect(viewModel.companionIDs == ["marina", "bia"])
+        viewModel.toggleCompanion("marina")
+        #expect(viewModel.companionIDs == ["bia"])
+        // The last one stays: a wine for friends is read for one at least.
+        viewModel.toggleCompanion("bia")
+        #expect(viewModel.companionIDs == ["bia"])
+        viewModel.toggleCompanion("nobody")
+        #expect(viewModel.companionIDs == ["bia"])
+    }
+
+    @Test func CELLAR_R16c_theFriendsChosenOnTheMenu_areTheScans_inTheirOrder() {
+        let viewModel = make()
+        viewModel.offerCompanions([ScanCompanion(id: "bia", name: "Bia"), ScanCompanion(id: "rui", name: "Rui"),
+                                   ScanCompanion(id: "ana", name: "Ana")], selected: [], keepsOne: false)
+        viewModel.toggleCompanion("rui")
+        viewModel.chooseCompanions(["bia", "rui", "nobody"])
+        #expect(viewModel.companionIDs == ["rui", "bia"])
+        viewModel.chooseCompanions([])
+        #expect(viewModel.companionIDs.isEmpty)
+    }
+
+    @Test func CELLAR_R16c_whileTheFriendsAreRead_theRowLoads_untilTheyCome() {
+        let viewModel = make()
+        #expect(!viewModel.uiModel.isLoadingCompanions)
+        viewModel.awaitCompanions()
+        #expect(viewModel.uiModel.isLoadingCompanions)
+        // No friend at all: the loading ends too, and the row goes.
+        viewModel.offerCompanions([], selected: [], keepsOne: false)
+        #expect(!viewModel.uiModel.isLoadingCompanions)
+        #expect(viewModel.uiModel.companions.isEmpty)
+    }
+
+    @Test func CELLAR_R16c_fromTheHome_noneIsChosen_andAllCanBeTakenOut() {
+        let viewModel = make()
+        viewModel.offerCompanions([ScanCompanion(id: "bia", name: "Bia")], selected: [], keepsOne: false) { _, _, _, _ in }
+        #expect(viewModel.companionIDs.isEmpty)
+        #expect(viewModel.uiModel.companions.map(\.isSelected) == [false])
+        viewModel.toggleCompanion("bia")
+        viewModel.toggleCompanion("bia")
+        #expect(viewModel.companionIDs.isEmpty)
+    }
+
+    @Test func CELLAR_R16c_fromTheHome_withFriendsChosen_theWineGoesToThem_notOnPaper() async {
+        read.result = .read(Labels.pontoForte)
+        let viewModel = make()
+        var handed: (wine: String, ids: [String], front: Data?)?
+        viewModel.offerCompanions([ScanCompanion(id: "bia", name: "Bia"), ScanCompanion(id: "rui", name: "Rui")],
+                                  selected: [], keepsOne: false) { wine, ids, front, _ in
+            handed = (wine.id, ids, front)
+        }
+        viewModel.toggleCompanion("rui")
+        viewModel.toggleCompanion("bia")
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        await viewModel.capture(Data([2]))
+        #expect(handed?.wine == Labels.pontoForte.id)
+        #expect(handed?.ids == ["rui", "bia"])
+        #expect(handed?.front == Data([1]))
+        #expect(viewModel.uiModel.isScanOnly)
+    }
+
+    @Test func CELLAR_R16c_fromTheHome_withNoFriendChosen_theWineOpensOnPaper() async {
+        read.result = .read(Labels.pontoForte)
+        let viewModel = make()
+        var handed = false
+        viewModel.offerCompanions([ScanCompanion(id: "bia", name: "Bia")], selected: [], keepsOne: false) { _, _, _, _ in
+            handed = true
+        }
+        await viewModel.start()
+        await viewModel.capture(Data([1]))
+        await viewModel.capture(Data([2]))
+        #expect(!handed)
+        #expect(viewModel.uiModel.step == .note)
+        #expect(!viewModel.uiModel.isScanOnly)
+    }
+
+    @Test func CELLAR_R16b_aFrontTheCameraCannotRead_canBeFilledInByHand() async {
+        let viewModel = make()
+        await viewModel.start()
+        #expect(viewModel.uiModel.step == .front)
+        viewModel.fillInByHand()
+        #expect(viewModel.uiModel.step == .manual)
+    }
+
+    @Test func CELLAR_R16c_withoutCompanions_thereIsNoForRow() {
+        #expect(make().uiModel.companions.isEmpty)
+    }
+
+    @Test func CELLAR_R16b_theChips_followTheLabelsOrder_withoutRepeats() {
+        let facts = LabelFacts(name: "Chianti Classico", producer: "Isole e Olena", vintage: 2010,
+                               appellation: "Chianti Classico", region: "Tuscany",
+                               grapes: ["Sangiovese", "Canaiolo", "Colorino"], alcohol: 13.5)
+        let chips = NewNoteLiveChips.build(facts)
+        #expect(chips.first == "Chianti Classico")
+        #expect(chips.dropFirst().prefix(4) == ["Isole e Olena", "2010", "Sangiovese", "Canaiolo"])
+        #expect(chips.count == 7)
+        #expect(chips.last?.hasSuffix("%") == true)
+        #expect(NewNoteLiveChips.build(nil).isEmpty)
+        // The lines that prove a wine only when nothing before says them.
+        #expect(NewNoteLiveChips.build(LabelFacts(name: "Pássaros", appellation: "Vinho Verde DOC"),
+                                       provingLines: ["VINHO VERDE", "Quinta do Vale"])
+                == ["Pássaros", "Vinho Verde DOC", "Quinta do Vale"])
+    }
+
     @Test func CELLAR_R17_theNoteOpens_beforeTheModelsDishes_whichJoinThePairingsAfter() async throws {
         var wine = Labels.pontoForte
         wine.pairings = ["Grilled lamb"]
@@ -232,15 +464,14 @@ struct NewNoteViewModelTests {
         for _ in 0..<20 { await Task.yield() }
     }
 
-    @Test func CELLAR_R21_failedReading_showsTheMessage_tryAgainOpensTheFront() async {
+    @Test func CELLAR_R21_failedReading_backToTheScanner_withTheNotice() async {
         read.result = .failed
         let viewModel = make()
         await viewModel.start()
         await viewModel.capture(Data([1]))
         await viewModel.capture(Data([2]))
-        #expect(viewModel.uiModel.step == .readFailed)
-        viewModel.tryAgain()
         #expect(viewModel.uiModel.step == .front)
+        #expect(viewModel.uiModel.isNotIdentified)
     }
 
     // MARK: CELLAR-R23 · Preencher à mão
@@ -251,6 +482,9 @@ struct NewNoteViewModelTests {
         await viewModel.start()
         await viewModel.capture(Data([1]))
         await viewModel.capture(Data([2]))
+        // CELLAR-R21: the scanner first, with the notice; the button opens the form with what was read.
+        #expect(viewModel.uiModel.step == .front)
+        viewModel.fillInByHand()
         #expect(viewModel.uiModel.step == .manual)
         #expect(viewModel.uiModel.manualFields.map(\.text).contains("Ravasqueira"))
         #expect(!viewModel.uiModel.canContinue)

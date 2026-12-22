@@ -55,7 +55,7 @@ As validações são funções puras e separadas: `NameValidator`, `PhoneValidat
 
 ## 3. Entrada na app
 
-**ONB-R01 · Splash.** Toda abertura da app mostra o Splash: a animação dos cachos de uva sobre o fundo verde, sem texto. São 7 quadros, que trocam a cada 180 ms. Na primeira abertura, o conteúdo do bundle é copiado para o SwiftData enquanto o Splash e o Onboarding correm (ARCHITECTURE §2.2).
+**ONB-R01 · Splash.** Toda abertura da app mostra o Splash: a animação dos cachos de uva sobre o fundo verde, sem texto. São 7 quadros, que trocam a cada 180 ms. O cacho mede 120 × 168 pt, o mesmo de todo loading de tela inteira (2026-12-19; antes 60 × 84). Na primeira abertura, o conteúdo do bundle é copiado para o SwiftData enquanto o Splash e o Onboarding correm (ARCHITECTURE §2.2).
 
 **ONB-R02 · Para onde vai depois do Splash.**
 

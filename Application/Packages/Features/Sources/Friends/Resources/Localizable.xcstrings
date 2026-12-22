@@ -325,12 +325,12 @@
         }
       }
     },
-    "Add at least two friends to set a table." : {
+    "Add at least two friends to find a wine for everyone." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione pelo menos dois amigos para montar uma mesa."
+            "value" : "Adicione pelo menos dois amigos para achar um vinho para todos."
           }
         }
       }
@@ -451,16 +451,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais intenso que %@, onde nenhum eixo tem intensidade alta."
-          }
-        }
-      }
-    },
-    "Build a table" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Montar uma mesa"
           }
         }
       }
@@ -725,12 +715,12 @@
         }
       }
     },
-    "Find a bottle for these %lld" : {
+    "Find a wine for everyone" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encontrar uma garrafa para essas %lld pessoas"
+            "value" : "Achar um vinho para todos"
           }
         }
       }
@@ -751,6 +741,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encontrar o vinho"
+          }
+        }
+      }
+    },
+    "Find the wine for these %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achar o vinho para essas %lld pessoas"
           }
         }
       }
@@ -1425,16 +1425,6 @@
         }
       }
     },
-    "Pick who’s coming. We’ll set the perfect table: the bottles and the dinner everyone will love." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha quem vem. A UVVA monta a mesa com garrafas e pratos para agradar todo mundo."
-          }
-        }
-      }
-    },
     "Picks for %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -1665,12 +1655,22 @@
         }
       }
     },
-    "Scan a wine" : {
+    "Scan a wine for everyone" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear um vinho"
+            "value" : "Escanear um vinho para todos"
+          }
+        }
+      }
+    },
+    "Scan a wine for you two" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear um vinho para vocês"
           }
         }
       }
@@ -2128,16 +2128,6 @@
         }
       }
     },
-    "The table" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A mesa"
-          }
-        }
-      }
-    },
     "This is my wine palate" : {
       "localizations" : {
         "pt-BR" : {
@@ -2304,6 +2294,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O perfil da mesa"
+          }
+        }
+      }
+    },
+    "Who’s drinking? Pick your friends and we’ll find the wine everyone will love." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem vai beber? Escolha seus amigos e a UVVA acha o vinho que agrada a todos."
           }
         }
       }

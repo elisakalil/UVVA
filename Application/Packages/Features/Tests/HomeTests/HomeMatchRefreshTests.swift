@@ -61,11 +61,6 @@ struct HomeMatchRefreshTests {
         return card
     }
 
-    private func palateWines(_ model: HomeViewModel) -> [Wine] {
-        guard case let .winesForPalate(suggestions) = model.uiModel.content?.cards.first(where: { $0.kind == "winesForPalate" }) else { return [] }
-        return suggestions.map(\.wine)
-    }
-
     @Test func HOME_R10c_theMapMoved_onlyTheMatchIsReadAgain_underTheCurtain() async throws {
         let model = await loadedViewModel()
         let other = try #require(HomeContentModel.full.catalog.first { $0.id != topOfList(model)?.id })
@@ -120,9 +115,9 @@ struct HomeMatchRefreshTests {
         #expect(loader.calls == 1)
     }
 
-    @Test func HOME_R23_aWineThatWentToTheCellar_leavesTheList_withoutCurtainOrRanking() async throws {
+    @Test func HOME_R08a_aWineThatWentToTheCellar_leavesTheList_withoutCurtainOrRanking() async throws {
         let model = await loadedViewModel()
-        let listed = try #require(palateWines(model).first)
+        let listed = try #require(topOfList(model))
         var raised = false
         let subscription = model.$uiModel.sink { if $0.isRefreshingMatches { raised = true } }
         defer { subscription.cancel() }
@@ -134,7 +129,7 @@ struct HomeMatchRefreshTests {
         #expect(ranking.calls == 0)
         #expect(loader.calls == 1)
         #expect(model.uiModel.cellarWineKeys == [listed.id])
-        #expect(!palateWines(model).contains { $0.id == listed.id })
+        #expect(topOfList(model)?.id != listed.id)
     }
 
     @Test func HOME_R10c_aRatingThatLeftTheMapWhereItWas_rebuildsTheList_withoutRanking() async throws {

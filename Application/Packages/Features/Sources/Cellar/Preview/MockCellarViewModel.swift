@@ -24,7 +24,7 @@ final class MockCellarViewModel: CellarViewModelProtocol {
                                                 palate: profile(5))
         var model = CellarUIModel()
         model.state = builder.state
-        model.items = builder.items
+        model.items = builder.items(for: model.viewMode)
         model.chips = builder.chips
         model.areFiltersEnabled = true
         uiModel = model

@@ -36,6 +36,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     /// FRI-R12a: the label scanner, while it is open, and the wine it read, until it is gone.
     private var scanner: NewNoteViewModel? { didSet { refresh() } }
     private var scannedWine: Wine?
+    /// CELLAR-R16c: the friends chosen in the scanner for the wine it read.
+    private var scannedFor: [Friend] = []
     /// The wines the Cellar holds, read when a wine opens, and the one handed to the new note once Friend Wine is gone.
     private var cellarWineKeys: Set<String> = [] { didSet { refresh() } }
     private var wineForCellar: Wine?
@@ -43,8 +45,9 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private enum OpenedWine {
         /// A bottle of "Open this together".
         case table(String)
-        /// A wine just scanned.
-        case scanned(Wine)
+        /// A wine just scanned, read on the maps of the friends chosen in the scanner (CELLAR-R16c): the table's, by
+        /// default.
+        case scanned(Wine, for: [Friend])
     }
 
     private let friends: [Friend]
@@ -55,6 +58,8 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private let lastTable: any LastTableUseCaseProtocol
     private let shareWine: any ShareWineUseCaseProtocol
     private let makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)?
+    /// CELLAR-R16c: every friend, to choose in the scanner.
+    private let allFriends: () -> [Friend]
     private let cellarWines: any CellarWinesUseCaseProtocol
     /// "Add to cellar" on a wine for the table: the app opens the Cellar's new note over it.
     private let onAddToCellar: (Wine) -> Void
@@ -67,6 +72,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
          lastTable: any LastTableUseCaseProtocol,
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
+         allFriends: @escaping () -> [Friend] = { [] },
          cellarWines: any CellarWinesUseCaseProtocol = CellarWinesUseCase(cellar: nil),
          onAddToCellar: @escaping (Wine) -> Void = { _ in },
          onClose: @escaping () -> Void = {}) {
@@ -79,6 +85,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
         self.lastTable = lastTable
         self.shareWine = shareWine
         self.makeWineScan = makeWineScan
+        self.allFriends = allFriends
         self.cellarWines = cellarWines
         self.onAddToCellar = onAddToCellar
         self.onClose = onClose
@@ -233,10 +240,11 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
 
     public func loadWineSendStatus(_ wineID: String) async {
         guard sending[wineID] == nil,
-              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id, to: friends.map(\.id)),
+              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id,
+                                                        to: recipients(of: wineID).map(\.id)),
               !Task.isCancelled, sending[wineID] == nil else { return }
         reached[wineID] = sent
-        sending[wineID] = friends.allSatisfy { sent.contains($0.id) } ? .sent : .idle
+        sending[wineID] = recipients(of: wineID).allSatisfy { sent.contains($0.id) } ? .sent : .idle
     }
 
     /// Sends the open wine to everyone at the table; a failure says so and lets it be sent again, to those it did
@@ -246,7 +254,7 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
               status == .idle || status == .failed else { return }
         sending[wine.id] = .sending
         var failed = false
-        for friend in friends where reached[wine.id, default: []].contains(friend.id) == false {
+        for friend in recipients(of: wine.id) where reached[wine.id, default: []].contains(friend.id) == false {
             do {
                 try await shareWine.send(wine, from: user, to: friend.id)
                 reached[wine.id, default: []].insert(friend.id)
@@ -261,27 +269,47 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
     private func wine(_ opened: OpenedWine) -> Wine? {
         switch opened {
         case let .table(id): bottles?.first { $0.wine.id == id }?.wine
-        case let .scanned(wine): wine
+        case let .scanned(wine, _): wine
         }
+    }
+
+    /// Who the open wine goes to: the friends chosen for a scanned one, everyone at the table otherwise.
+    private func recipients(of wineID: String) -> [Friend] {
+        if case let .scanned(wine, chosen)? = openedWine, wine.id == wineID, !chosen.isEmpty { return chosen }
+        return friends
     }
 
     // MARK: FRI-R12a · Scan a wine
 
+    /// The scanner opens with everyone at the table chosen; any friend can be added or taken out (CELLAR-R16c).
     public func scanWine() {
         guard let makeWineScan, scanner == nil else { return }
-        scanner = makeWineScan { [weak self] wine in
-            self?.scannedWine = wine
-            self?.scanner = nil
+        let all = allFriends()
+        let pool = all + friends.filter { member in !all.contains { $0.id == member.id } }
+        let scan = makeWineScan { [weak self] wine in
+            guard let self else { return }
+            scannedWine = wine
+            scannedFor = ScanCompanions.friends(scanner?.companionIDs ?? [], in: pool)
+            scanner = nil
         }
+        scan.offerCompanions(ScanCompanions.offer(pool, selected: friends), selected: tableIDs)
+        scanner = scan
     }
 
     public func closeScanner() { scanner = nil }
+
+    /// CELLAR-R16c: a wine read by the Home's scanner for these friends opens here, on their maps.
+    public func openScanned(_ wine: Wine, for friends: [Friend]) {
+        openedWine = .scanned(wine, for: friends)
+        readCellar()
+    }
 
     /// The scanner is gone: the wine it read opens in Friend Wine, against every map at the table.
     public func scannerDismissed() {
         guard let wine = scannedWine else { return }
         scannedWine = nil
-        openedWine = .scanned(wine)
+        openedWine = .scanned(wine, for: scannedFor.isEmpty ? friends : scannedFor)
+        scannedFor = []
         readCellar()
     }
 
@@ -300,8 +328,16 @@ public final class GroupTableViewModel: GroupTableViewModelProtocol {
                                                     resources: model.resources)
         builder.build(into: &model)
         if pendingWineReplacements > 0 { model.togetherWines = nil }
-        model.friendWine = openedWine.flatMap(wine).map {
-            builder.friendWine($0, sending: sending[$0.id] ?? .checking, isInCellar: cellarWineKeys.contains($0.id))
+        model.friendWine = openedWine.flatMap { opened -> FriendWineUIModel? in
+            // CELLAR-R16c: scanned for other friends than the table, it is read on their maps.
+            if case let .scanned(wine, chosen) = opened, chosen.map(\.id) != tableIDs, !chosen.isEmpty {
+                return ScanCompanions.friendWine(wine, for: chosen, userMap: user.map,
+                                                 sending: sending[wine.id] ?? .checking,
+                                                 isInCellar: cellarWineKeys.contains(wine.id))
+            }
+            return wine(opened).map {
+                builder.friendWine($0, sending: sending[$0.id] ?? .checking, isInCellar: cellarWineKeys.contains($0.id))
+            }
         }
         model.scanner = scanner
         model.canScan = makeWineScan != nil

@@ -2,8 +2,7 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// The wine sheet over the Home (HOME-R28a), for a wine of "Wines for your palate" or the results of "Choose your
-/// wine". The wine scrolls; "Find the wine" and "Add to cellar" stay at the foot (HOME-R24). The sheet asks nothing:
+/// The wine sheet over the Home (HOME-R28a), for the results of "Choose your wine". The wine scrolls; "Find the wine" and "Add to cellar" stay at the foot (HOME-R24). The sheet asks nothing:
 /// "Add to cellar" leaves it for the Cellar's new note, which asks whether the wine was had and how it was
 /// (CELLAR-R14a).
 struct WineSheet: View {
@@ -49,9 +48,6 @@ struct WineSheet: View {
 
     private var model: WineDetailUIModel? {
         switch sheet {
-        case let .palate(suggestion):
-            return WineDetailUIModel(wine: suggestion.wine, source: .palate(suggestion), palateMap: palateMap,
-                                     history: tasteHistory, resources: resources)
         case let .discovery(suggestions, direction):
             guard !suggestions.isEmpty else { return nil }
             let index = resultIndex % suggestions.count
@@ -114,15 +110,6 @@ struct WineSheet: View {
 }
 
 #if DEBUG
-#Preview("Wines for your palate") {
-    Color.clear.sheet(isPresented: .constant(true)) {
-        let model = HomeContentModel.full
-        if let suggestion = HomeCardsBuilder().winesForPalate(model).first {
-            WineSheet(sheet: .palate(suggestion), palateMap: model.palateMap)
-        }
-    }
-}
-
 #Preview("Choose your wine") {
     Color.clear.sheet(isPresented: .constant(true)) {
         let model = HomeContentModel.full

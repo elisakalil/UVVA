@@ -37,6 +37,80 @@ public enum WineEvidence {
         return weak.filter { $0 }.count >= weakSignsNeeded
     }
 
+    /// CELLAR-R16e: whether what the camera reads is a wine's label, not any text that names a wine. A screen, a
+    /// page or a menu says "wine" too ("Let's find the wines you'll love"): the word alone proves nothing. A grape, or
+    /// the alcohol as wine writes it ("13% vol"), is enough, as for `isWine`; otherwise it takes two signs only a
+    /// label carries: a vintage, an appellation or region, an appellation category (DOC, IGP), a wine producer's word ("Quinta"), or a word for wine alone on a short
+    /// line ("VINHO VERDE", "Vin de France"). Never a label with a word of another drink and no grape.
+    public static func isLabel(_ text: LabelText, facts: LabelFacts) -> Bool {
+        let folded = WineText.folded(text.lines.map(\.text).joined(separator: " "))
+        let says = { (words: Set<String>) in words.contains { folded.contains(" \($0) ") } }
+        if says(otherProducts), facts.grapes.isEmpty { return false }
+        if !facts.grapes.isEmpty || LabelParser.labeledAlcohol(in: text.lines, within: wineStrength) != nil {
+            return true
+        }
+        let shortWineLine = text.lines.contains { line in
+            let tokens = WineText.tokens(line.text)
+            let lineFolded = " " + tokens.joined(separator: " ") + " "
+            return tokens.count <= 4 && wineWords.contains { lineFolded.contains(" \($0) ") }
+        }
+        let signs = [
+            facts.vintage != nil,
+            facts.appellation != nil || facts.region != nil,
+            text.lines.contains { CertificationKeywords.category(in: $0.text) != nil },
+            says(producerWords),
+            shortWineLine
+        ]
+        return signs.filter { $0 }.count >= 2
+    }
+
+    /// CELLAR-R16f: whether the front shows one field that proves a wine: a grape, the alcohol as wine writes it, a
+    /// place, a category (DOC, IGP), a producer's word ("Quinta") or a word for wine on a short line. A vintage alone
+    /// is a year on any page, and proves nothing. With the name, it is all the front needs.
+    public static func hasProof(_ text: LabelText, facts: LabelFacts) -> Bool {
+        if isOtherProduct(text), facts.grapes.isEmpty { return false }
+        return !facts.grapes.isEmpty
+            || LabelParser.labeledAlcohol(in: text.lines, within: wineStrength) != nil
+            || facts.appellation != nil || facts.region != nil
+            || text.lines.contains { CertificationKeywords.category(in: $0.text) != nil }
+            || !provingLines(in: text).isEmpty
+    }
+
+    /// The short lines that prove a wine as they are printed, to show them: "VINHO VERDE", "Quinta do Vale".
+    public static func provingLines(in text: LabelText) -> [String] {
+        text.lines.map(\.text).filter { line in
+            let tokens = WineText.tokens(line)
+            let folded = " " + tokens.joined(separator: " ") + " "
+            guard !folded.contains(" quinta feira ") else { return false }
+            return (tokens.count <= 4 && wineWords.contains { folded.contains(" \($0) ") })
+                || (tokens.count <= 6 && producerWords.contains { folded.contains(" \($0) ") })
+        }
+    }
+
+    private static func isOtherProduct(_ text: LabelText) -> Bool {
+        let folded = WineText.folded(text.lines.map(\.text).joined(separator: " "))
+        return otherProducts.union(oils).contains { folded.contains(" \($0) ") }
+    }
+
+    /// Olive oil has a place and a category as wine does ("Azeite do Alentejo DOP"). Only for the front: a back label
+    /// may pair the wine with it.
+    private static let oils: Set<String> = ["azeite", "olive oil", "aceite de oliva", "olio extra vergine", "huile d olive"]
+
+    /// CELLAR-R16e: any one sign of a wine label in the text, for the scanner to say it is reading one: a grape, the
+    /// alcohol, a vintage, a place, a category, a producer's word or the word wine. Less than `isLabel` asks: only
+    /// enough to tell a label being read from any text in view.
+    public static func hasLabelSign(_ text: LabelText, facts: LabelFacts) -> Bool {
+        let folded = WineText.folded(text.lines.map(\.text).joined(separator: " "))
+        let says = { (words: Set<String>) in words.contains { folded.contains(" \($0) ") } }
+        if says(otherProducts), facts.grapes.isEmpty { return false }
+        return !facts.grapes.isEmpty
+            || LabelParser.labeledAlcohol(in: text.lines, within: wineStrength) != nil
+            || facts.vintage != nil
+            || facts.appellation != nil || facts.region != nil
+            || text.lines.contains { CertificationKeywords.category(in: $0.text) != nil }
+            || says(producerWords) || says(wineWords)
+    }
+
     /// Folded, matched as whole words.
     static let wineWords: Set<String> = [
         "vinho", "vinhos", "wine", "wines", "vin", "vins", "vino", "vini", "vinos", "wein", "weine", "weisswein",

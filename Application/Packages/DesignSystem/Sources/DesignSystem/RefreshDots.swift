@@ -8,6 +8,8 @@ public struct RefreshDots: View {
     /// 0 to 1 while pulling: from one dot to the full square.
     var progress: CGFloat
     var isAnimating: Bool
+    /// The dots' color: cream on a page; another where the loading stands over a camera.
+    var color: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// When the cycle started: it starts on the square the pull left.
     @State private var start = Date()
@@ -21,9 +23,10 @@ public struct RefreshDots: View {
     /// Where in the cycle the square sits still, so the cycle can start on the square the pull made.
     static let squareStart = 0.45
 
-    public init(progress: CGFloat = 1, isAnimating: Bool = true) {
+    public init(progress: CGFloat = 1, isAnimating: Bool = true, color: Color = UVVAColor.creamFill) {
         self.progress = progress
         self.isAnimating = isAnimating
+        self.color = color
     }
 
     public var body: some View {
@@ -45,7 +48,7 @@ public struct RefreshDots: View {
             .opacity(pose.opacity)
             .frame(width: (Self.radius + Self.size) * 2, height: (Self.radius + Self.size) * 2)
         }
-        .foregroundStyle(UVVAColor.creamFill)
+        .foregroundStyle(color)
         .onChange(of: isAnimating) { _, isAnimating in
             if isAnimating { start = Date() }
         }

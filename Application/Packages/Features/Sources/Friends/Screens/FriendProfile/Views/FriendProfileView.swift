@@ -106,40 +106,23 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
         }
     }
 
-    /// "Back" in a pill and, on the right, the pin to the Home (FRI-R10a) and `+` to scan a wine (FRI-R12a), as the
-    /// `+` of the Cellar and the Home.
+    /// "Back" in a pill and, on the right, the pin to the Home (FRI-R10a). The scan is no longer a `+` here: it is
+    /// the pill under the friend (FRI-R12a), where it says what it does.
     private var topBar: some View {
         FriendsTopBar(caption: nil, backText: resources.table.backText, onBack: viewModel.close) {
-            // The pin sits close to `+`: their frames already leave the space between them.
-            HStack(spacing: -4) {
-                if model.canPin {
-                    Button { Task { await viewModel.togglePin() } } label: {
-                        Image(systemName: model.isPinned ? "pin.fill" : "pin")
-                            .font(.system(size: 18, weight: .light))
-                            .contentTransition(.symbolEffect(.replace))
-                            .frame(width: 44, height: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    // In line with `+`, not with "Back": the `+` of 38 pt sits on a line taller than its 44 pt
-                    // frame, so its cross is drawn 3.5 pt under the frame's middle. Offset, so the bar keeps its height.
-                    .offset(y: model.canScan ? 3.5 : 0)
-                    .accessibilityLabel(model.isPinned ? resources.unpinButtonText : resources.pinButtonText)
-                    .accessibilityAddTraits(model.isPinned ? .isSelected : [])
-                    // Without `+`, the pin meets the edge as `+` would.
-                    .padding(.trailing, model.canScan ? 0 : -10)
+            if model.canPin {
+                Button { Task { await viewModel.togglePin() } } label: {
+                    Image(systemName: model.isPinned ? "pin.fill" : "pin")
+                        .font(.system(size: 18, weight: .light))
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
-                if model.canScan {
-                    Button(action: viewModel.scanWine) {
-                        Text(verbatim: "+")
-                            .font(UVVAFont.sans(38, .ultraLight))
-                            .frame(width: 52, height: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(resources.scanButtonText)
-                    .padding(.trailing, -14)
-                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.isPinned ? resources.unpinButtonText : resources.pinButtonText)
+                .accessibilityAddTraits(model.isPinned ? .isSelected : [])
+                // The pin's glyph meets the edge of the page, in line with "Back" on the left.
+                .padding(.trailing, -10)
             }
         }
         .padding(.horizontal, 26)
@@ -173,6 +156,11 @@ struct FriendProfileView<ViewModel: FriendProfileViewModelProtocol>: View {
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(.top, 26)
+            // FRI-R12a: the scan, one tap from the friend whichever tab is open, drawn as the Home's.
+            if model.canScan {
+                FriendsScanPill(title: resources.scanButtonText, action: viewModel.scanWine)
+                    .padding(.top, 20)
+            }
         }
     }
 

@@ -15,8 +15,8 @@ public struct GrapeLoop: View {
         /// A sheet waiting.
         case sheet
 
-        var width: CGFloat { self == .screen ? 60 : 44 }
-        var height: CGFloat { self == .screen ? 84 : 62 }
+        var width: CGFloat { self == .screen ? 120 : 44 }
+        var height: CGFloat { self == .screen ? 168 : 62 }
     }
 
     public static let frameDuration = 0.18

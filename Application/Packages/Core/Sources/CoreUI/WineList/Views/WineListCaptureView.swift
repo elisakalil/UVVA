@@ -1,29 +1,45 @@
 #if os(iOS)
+import Core
 import DesignSystem
-import PhotosUI
 import SwiftUI
 
-/// "Scan · Menu" (WINELIST-R03), drawn as the label's camera: a bar of two steps at the top (the photo, the
-/// reading), "Wine menu" and what it is for, and the camera behind the same rounded frame, the rest darkened. Under
-/// it, as the label's lines read, only what went wrong with the last page. A page read with wines goes straight on to
-/// the ones to order, with no button between; back from there, another photo adds its wines to the ones read.
+/// "Scan · Menu" (WINELIST-R03): the label's camera, with the menu's words. The same header (`ScanHeader`), the same
+/// dots wandering while there is nothing to read, then on the text found, the same loading in the middle. There is no
+/// shutter and no photo library: the camera reads from the moment it opens, and takes the page on its own once it holds
+/// still with enough text on it. A page read with wines goes straight on to the ones to order; back from there, the
+/// camera waits for a different page (the last one's words do not count) and adds its wines to the ones read.
 struct WineListCaptureView: View {
     var model: WineListUIModel
+    /// Already running (`CameraGate`).
+    var camera: LabelCamera
+    /// CELLAR-R16c: the friends of the scan, the same ones as on the label; nil outside the Home's scan.
+    var companions: ScanCompanionsUIModel?
+    var onToggleCompanion: (String) -> Void = { _ in }
     var onCapture: (Data) -> Void
 
-    @Environment(\.reservesScanModes) private var reservesScanModes
-    @State private var cameraHolder = LabelCameraHolder()
-    private var camera: LabelCamera { cameraHolder.camera }
-    /// The page being read, decoded once.
-    @State private var readingImage: UIImage?
+    /// The list of friends is open over the camera: the page waits.
+    @State private var isChoosingCompanions = false
+    /// CELLAR-R16h: the picture too dark or shaky, with nothing new read for a while.
+    @State private var imageAdvice = LabelImageAdvice(at: .now)
     @State private var isTaking = false
-    @State private var picked: PhotosPickerItem?
-    @State private var flash = 0.0
     @State private var shots = 0
-    /// The frame on screen, to darken everything around it.
+    /// The area read on screen, and the camera's preview, to read only there.
     @State private var pageFrameRect: CGRect = .zero
-    /// The reading's segment, moving on while a page is read.
-    @State private var readingProgress = 0.0
+    @State private var previewFrame: CGRect = .zero
+    /// The page in view is being watched for text; the words found, and when they last changed.
+    @State private var isWatching = false
+    /// The scan this screen began last, to end only that one.
+    @State private var scanNumber = 0
+    @State private var words = 0
+    @State private var wordsChanged = Date()
+    @State private var dots: [CGPoint] = []
+    /// The text of the last page taken, so that the same page is not taken again.
+    @State private var lastPageLines: [LabelLine] = []
+    @State private var seenLines: [LabelLine] = []
+
+    /// The words a page needs, new ones, and how long they must hold still, before it is taken on its own.
+    private static let pageWords = 12
+    private static let steadyFor = 1.2
 
     private var resources: WineListResourcesUIModel { model.resources }
     private var isBusy: Bool { isTaking || model.isReading }
@@ -32,92 +48,54 @@ struct WineListCaptureView: View {
         ZStack {
             NotePalette.cameraGround.ignoresSafeArea()
             background.ignoresSafeArea()
-            dim.ignoresSafeArea()
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { previewFrame = $0 }
+            if isSearching {
+                SearchingDots(color: NotePalette.butter)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
             VStack(alignment: .leading, spacing: 0) {
-                progressBar
-                    .padding(.horizontal, 30)
-                    .padding(.top, 28)
-                header
-                    .padding(.horizontal, 30)
-                    .padding(.top, 22)
+                ScanHeader(companions: showsCompanions ? companions : nil, title: title,
+                           onChoose: { isChoosingCompanions = true })
+                // The same place as the label's.
                 pageWindow
                     .padding(.horizontal, 40)
                     .padding(.top, 22)
-                status
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: 44)
-                    .padding(.horizontal, 30)
                 Spacer(minLength: 8)
-                // The same foot as the label's, so the shutter and the modes over it stay put (WINELIST-R01).
-                if reservesScanModes {
-                    Color.clear.frame(height: ScanLayout.modesHeight)
-                }
+                // The same foot as the label's (WINELIST-R01).
                 foot
                     .frame(maxWidth: .infinity)
                     .frame(height: ScanLayout.footHeight)
                     .padding(.bottom, ScanLayout.footBottom)
             }
-            Color.white.opacity(flash).ignoresSafeArea().allowsHitTesting(false)
+            // The very middle of the screen: the loading while a page is read, as the label's.
+            Group {
+                if isBusy { RefreshDots(color: NotePalette.butter).transition(.opacity) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+            .animation(.easeOut(duration: 0.4), value: isBusy)
         }
-        .foregroundStyle(UVVAColor.creamFill)
+        .animation(.easeOut(duration: 0.5), value: isSearching)
+        .modifier(MenuCompanionsSheet(isPresented: $isChoosingCompanions, companions: companions,
+                                      onToggle: onToggleCompanion))
+        // Every word over the camera in the scanner's one yellow.
+        .foregroundStyle(NotePalette.butter)
         .preferredColorScheme(.dark)
         .sensoryFeedback(.impact(weight: .medium), trigger: shots)
         .sensoryFeedback(.success, trigger: model.wineCount) { old, new in new > old }
-        .onAppear { camera.start() }
-        .onDisappear { camera.stop() }
-        .task(id: model.readingPhoto) {
-            readingImage = if let data = model.readingPhoto { await LabelCamera.decoded(data) } else { nil }
+        .onDisappear {
+            stopWatching()
         }
-        .onChange(of: model.isReading) { _, reading in
-            guard reading else { return }
-            // No stages to follow here: it moves on, slower as it gets close, and the end fills it.
-            readingProgress = 0
-            withAnimation(.easeOut(duration: 8)) { readingProgress = 0.9 }
+        // As the camera opens, and again once a page is read and the camera shows again.
+        .task(id: canWatch) {
+            guard canWatch else { stopWatching(); return }
+            try? await Task.sleep(for: .milliseconds(450))
+            guard canWatch, !Task.isCancelled else { return }
+            startWatching()
+            await watch()
         }
-    }
-
-    // MARK: The two steps
-
-    /// The photo and the reading: the photo full once a page is taken, the reading as it goes, full once read.
-    private var progressBar: some View {
-        let hasPage = model.pagesRead > 0
-        return HStack(spacing: 6) {
-            segment(model.isReading || hasPage ? 1 : 0, isCurrent: !model.isReading)
-            segment(model.isReading ? readingProgress : hasPage ? 1 : 0, isCurrent: model.isReading)
-        }
-        .frame(height: 3)
-        .animation(.easeOut(duration: 0.3), value: hasPage)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(model.isReading ? resources.readingTitleText : resources.pageText(model.pagesRead + 1))
-    }
-
-    private func segment(_ fill: Double, isCurrent: Bool) -> some View {
-        Capsule()
-            .fill(UVVAColor.creamFill.opacity(isCurrent ? 0.3 : 0.14))
-            .overlay(alignment: .leading) {
-                GeometryReader { proxy in
-                    Capsule()
-                        .fill(UVVAColor.creamFill)
-                        .frame(width: proxy.size.width * fill)
-                }
-            }
-    }
-
-    // MARK: Title
-
-    /// As the label's camera: what this is, in a word or two, and what it is for.
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(resources.menuTitleText)
-                .font(UVVAFont.sans(26, .ultraLight))
-                .tracking(-0.4)
-                .accessibilityAddTraits(.isHeader)
-            Text(resources.menuSubtitleText)
-                .font(UVVAFont.sans(13))
-                .foregroundStyle(UVVAColor.creamFill.opacity(0.84))
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Camera
@@ -125,26 +103,21 @@ struct WineListCaptureView: View {
     private var background: some View {
         Color.clear
             .overlay {
-                if model.readingPhoto != nil, let image = readingImage {
-                    Image(uiImage: image).resizable().scaledToFill()
-                } else if camera.isAvailable {
-                    LabelCameraPreview(session: camera.session)
+                // Live also while the page is read: nothing freezes (as the label's camera).
+                if camera.isAvailable {
+                    LabelCameraPreview(camera: camera)
+                    // The picture as a film's frame: a little darker, in a warm grey.
+                    CameraFilmFilter()
                 }
             }
             .clipped()
             .allowsHitTesting(false)
     }
 
-    /// The page's frame, as the label's: rounded, in cream, a page's shape; while it is read, the white line sweeps
-    /// it.
+    /// Where the page is read, with nothing drawn: gold dots where text is found.
     private var pageWindow: some View {
-        RoundedRectangle(cornerRadius: 18)
-            .strokeBorder(UVVAColor.creamFill.opacity(0.9), lineWidth: 1)
-            .overlay {
-                if model.isReading {
-                    CaptureScanSweep(color: .white).transition(.opacity)
-                }
-            }
+        Color.clear
+            .overlay { if words > 0 { pageDots } }
             .overlay {
                 if !model.isReading, model.wineCount == 0, !camera.isAvailable, !WineListSample.isAvailable {
                     Text(resources.cameraUnavailableText).font(UVVAFont.sans(12)).opacity(0.7)
@@ -156,56 +129,54 @@ struct WineListCaptureView: View {
             .frame(maxWidth: .infinity)
     }
 
-    /// Everything outside the frame darkened, as on the label's camera.
-    private var dim: some View {
+    private var pageDots: some View {
         GeometryReader { proxy in
-            let origin = proxy.frame(in: .global).origin
-            let frame = pageFrameRect.offsetBy(dx: -origin.x, dy: -origin.y)
-            Path { path in
-                path.addRect(CGRect(origin: .zero, size: proxy.size).insetBy(dx: -100, dy: -100))
-                if frame != .zero { path.addRoundedRect(in: frame, cornerSize: CGSize(width: 18, height: 18)) }
+            ForEach(Array(dots.enumerated()), id: \.offset) { _, point in
+                Circle()
+                    .fill(NotePalette.readDot)
+                    .frame(width: 5, height: 5)
+                    .position(x: point.x * proxy.size.width, y: point.y * proxy.size.height)
             }
-            .fill(NotePalette.cameraGround.opacity(0.66), style: FillStyle(eoFill: true))
         }
+        .animation(.easeOut(duration: 0.25), value: dots)
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
-    // MARK: Under the frame
+    // MARK: What it says
 
-    /// What went wrong with the last page; nothing while a page is read. A page with wines goes straight on to the
-    /// ones to order.
-    @ViewBuilder private var status: some View {
-        if !model.isReading, let message = model.pageMessage {
-            Text(message)
-                .font(UVVAFont.sans(12))
-                .lineSpacing(3)
-                .multilineTextAlignment(.center)
-                .opacity(0.8)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 12)
-                .transition(.opacity)
+    /// What to do now, in the header, as on the label: where to point, that it is reading, what the picture needs, or what
+    /// went wrong with the last page.
+    private var title: String {
+        if isChoosingCompanions, let companions { return companions.resources.companionsWaitingText }
+        if isBusy { return resources.readingTitleText }
+        if let advice = adviceText { return advice }
+        if words > 0 { return resources.pageReadingText }
+        return model.pageMessage ?? resources.pagePointText
+    }
+
+    /// CELLAR-R16h, on a page.
+    private var adviceText: String? {
+        switch imageAdvice.kind {
+        case .dark: companions?.resources.tooDarkText
+        case .shaky: companions?.resources.shakyText
+        case nil: nil
         }
     }
 
-    // MARK: Shutter and library
+    /// Nothing to read yet: the dots wander while the line says where to point, as on the label.
+    private var isSearching: Bool { !isChoosingCompanions && title == resources.pagePointText }
+
+    private var showsCompanions: Bool { companions?.isOffered == true && !isBusy }
+
+    // MARK: Foot
 
     private var foot: some View {
-        ZStack {
-            if camera.isAvailable || WineListSample.isAvailable {
-                Button(action: shoot) {
-                    CaptureShutter(mode: .photo, progress: 0, isSettled: false, isBusy: isBusy)
-                }
-                .buttonStyle(.plain)
-                .disabled(isBusy)
-                .accessibilityLabel(resources.shutterText)
-            }
-            HStack {
-                library
-                Spacer()
-                pages
-            }
-            .padding(.horizontal, 40)
+        HStack {
+            Spacer()
+            pages
         }
+        .padding(.horizontal, 40)
     }
 
     /// The pages read so far, as stacked sheets.
@@ -231,34 +202,73 @@ struct WineListCaptureView: View {
         .accessibilityHidden(model.pagesRead == 0)
     }
 
-    private var library: some View {
-        PhotosPicker(selection: $picked, matching: .images) {
-            Image(systemName: resources.libraryIcon)
-                .font(.system(size: 17, weight: .light))
-                .frame(width: 48, height: 48)
-                .overlay { Circle().strokeBorder(UVVAColor.creamFill.opacity(0.55), lineWidth: 0.5) }
-                .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .disabled(isBusy)
-        .accessibilityLabel(resources.libraryText)
-        .onChange(of: picked) { _, item in
-            guard let item else { return }
-            picked = nil
-            isTaking = true
-            Task {
-                let data = try? await item.loadTransferable(type: Data.self)
-                await finish(data)
+    // MARK: Reading on its own
+
+    /// The camera shows, for a page: nothing is being read or taken.
+    private var canWatch: Bool {
+        model.step == .capture && !model.isReading && !isTaking && !isChoosingCompanions
+            && (camera.isAvailable || WineListSample.isAvailable)
+    }
+
+    /// Reads the page in view, frame after frame; after a page, its words are left out, so only a new one counts.
+    private func startWatching() {
+        isWatching = true
+        words = 0
+        wordsChanged = .now
+        dots = []
+        seenLines = []
+        imageAdvice = LabelImageAdvice(at: .now)
+        if camera.isAvailable {
+            camera.scanner.ignore(front: lastPageLines)
+            scanNumber = camera.scanner.begin(side: lastPageLines.isEmpty ? .front : .back, label: pageFrameRect,
+                                               preview: previewFrame) { progress in
+                // An accurate read brings lines only, no frame's dots.
+                if !progress.isFine { dots = progress.points }
+                if let quality = progress.quality {
+                    imageAdvice.update(quality, words: progress.words, canBeShaky: !progress.points.isEmpty, at: .now)
+                }
+                if progress.words != words {
+                    words = progress.words
+                    wordsChanged = .now
+                }
+                if let text = progress.text { seenLines = text }
             }
         }
     }
 
-    private func shoot() {
+    private func stopWatching() {
+        guard isWatching else { return }
+        isWatching = false
+        dots = []
+        words = 0
+        imageAdvice = LabelImageAdvice(at: .now)
+        if camera.isAvailable { _ = camera.scanner.finish(scanNumber) }
+    }
+
+    /// Takes the page once enough new text holds still; in the simulator, the drawn page after a moment.
+    private func watch() async {
+        let start = Date.now
+        while isWatching, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(100))
+            guard isWatching, canWatch else { return }
+            let isReady = if camera.isAvailable {
+                words >= Self.pageWords && Date.now.timeIntervalSince(wordsChanged) >= Self.steadyFor
+            } else {
+                Date.now.timeIntervalSince(start) >= 2
+            }
+            if isReady {
+                take()
+                return
+            }
+        }
+    }
+
+    /// The page, as a sharp photo for the small print.
+    private func take() {
+        lastPageLines = seenLines
+        stopWatching()
         isTaking = true
         shots += 1
-        withAnimation(.easeOut(duration: 0.06)) { flash = 0.8 } completion: {
-            withAnimation(.easeOut(duration: 0.35)) { flash = 0 }
-        }
         Task {
             await finish(camera.isAvailable ? await camera.takePhoto() : WineListSample.photo(page: model.pagesRead))
         }
@@ -272,4 +282,17 @@ struct WineListCaptureView: View {
     }
 }
 
+private struct MenuCompanionsSheet: ViewModifier {
+    @Binding var isPresented: Bool
+    var companions: ScanCompanionsUIModel?
+    var onToggle: (String) -> Void
+
+    func body(content: Content) -> some View {
+        if let companions {
+            content.companionsSheet($isPresented, companions: companions, onToggle: onToggle)
+        } else {
+            content
+        }
+    }
+}
 #endif

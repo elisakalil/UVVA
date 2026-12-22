@@ -71,7 +71,7 @@ enum WineDiscovery {
         let pairingTags = pairing?.tags
         let ranked = catalog.compactMap { wine -> (wine: Wine, similarity: Double)? in
             let matchesType = type == "Sweet"
-                ? PalateWineSuggestion.Level(wine.profile[.sweetness]) == .high
+                ? wine.profile[.sweetness] >= 7
                 : wine.type.caseInsensitiveCompare(type) == .orderedSame
             guard type == anyType || matchesType,
                   pairingTags.map({ !$0.isDisjoint(with: wine.pairings) }) ?? true,

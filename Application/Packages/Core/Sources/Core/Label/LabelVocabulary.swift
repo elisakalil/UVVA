@@ -2,7 +2,7 @@ import Foundation
 
 /// The names the parser looks for on a label, taken from the catalog: grapes, appellations, regions and countries
 /// as the catalog spells them, so what is read can be matched against the catalog afterwards.
-public struct LabelVocabulary: Sendable {
+public struct LabelVocabulary: Codable, Sendable {
     /// Every grape, with the type most of its wines are.
     public var grapeTypes: [String: String]
     /// Every appellation (the first part of `origin`), with the region and the type most of its wines have.
@@ -19,8 +19,11 @@ public struct LabelVocabulary: Sendable {
     public var aromas: [String: String]
     /// Every producer of the catalog, folded, as the catalog writes it.
     public var producers: [String: String]
+    /// The grapes a label may name, folded, as they are written (`GrapeVocabulary`): fixed, never learned from the
+    /// wines on the phone. `grapeTypes` only says which type each one mostly makes.
+    public var grapes: [String: String]
 
-    public struct AppellationInsight: Equatable, Sendable {
+    public struct AppellationInsight: Codable, Equatable, Sendable {
         public var insight: String
         public var isNotable: Bool
         /// The appellation with its category, as every catalog wine of it writes it ("Vinho Regional Lisboa"); nil
@@ -37,7 +40,8 @@ public struct LabelVocabulary: Sendable {
     public init(grapeTypes: [String: String] = [:], appellationRegions: [String: String] = [:],
                 appellationTypes: [String: String] = [:], regionCountries: [String: String] = [:],
                 countries: Set<String> = [], appellationInsights: [String: AppellationInsight] = [:],
-                aromas: [String: String] = AromaVocabulary.common, producers: [String: String] = [:]) {
+                aromas: [String: String] = AromaVocabulary.common, producers: [String: String] = [:],
+                grapes: [String: String] = GrapeVocabulary.known) {
         self.grapeTypes = grapeTypes
         self.appellationRegions = appellationRegions
         self.appellationTypes = appellationTypes
@@ -46,6 +50,14 @@ public struct LabelVocabulary: Sendable {
         self.appellationInsights = appellationInsights
         self.aromas = aromas
         self.producers = producers
+        self.grapes = grapes
+    }
+
+    /// The type a grape mostly makes in the catalog, whatever way the catalog spells it.
+    public func grapeType(of grape: String) -> String? {
+        if let type = grapeTypes[grape] { return type }
+        let key = GrapeVocabulary.key(grape)
+        return grapeTypes.first { GrapeVocabulary.key($0.key) == key }?.value
     }
 
     public init(wines: [Wine]) {
@@ -59,13 +71,27 @@ public struct LabelVocabulary: Sendable {
         // label that only says "Tejo" cannot be told apart, and the catalog's line on it may not be about this wine.
         var printed: [String: [String: String]] = [:]
         var producers: [String: String] = [:]
+        // The catalog repeats the same few hundred appellations and producers over 10 000 wines: each is split and
+        // folded once.
+        var splits: [String: (key: String, category: String?)] = [:]
+        var producerKeys: [String: String] = [:]
         for wine in wines {
-            let producer = WineText.tokens(wine.producer).joined(separator: " ")
+            let producer = producerKeys[wine.producer] ?? {
+                let key = WineText.tokens(wine.producer).joined(separator: " ")
+                producerKeys[wine.producer] = key
+                return key
+            }()
             if !producer.isEmpty, producers[producer] == nil { producers[producer] = wine.producer }
             if let appellation = wine.appellation, let insight = wine.appellationInsight, !insight.isEmpty {
-                let key = Self.appellationKey(appellation)
+                let split = splits[appellation] ?? {
+                    let parts = CertificationKeywords.split(appellation)
+                    let found = (WineText.tokens(parts.name ?? "").joined(separator: " "), parts.category)
+                    splits[appellation] = found
+                    return found
+                }()
+                let key = split.key
                 if !key.isEmpty {
-                    if let category = CertificationKeywords.split(appellation).category,
+                    if let category = split.category,
                        printed[key]?[category] == nil {
                         printed[key, default: [:]][category] = appellation
                     }

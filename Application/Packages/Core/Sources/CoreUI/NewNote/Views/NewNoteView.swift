@@ -25,15 +25,17 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
 
     @ViewBuilder private var screen: some View {
         switch model.step {
-        case .checkingCamera:
-            NotePalette.cameraGround.ignoresSafeArea()
-        case .front, .back, .reading:
-            NewNoteCaptureView(model: model, onCapture: { photo, scan in
-                Task { await viewModel.capture(photo.kept, reading: photo.reading, scan: scan) }
-            }, onScanLines: viewModel.scanned)
-                .transition(.opacity)
-        case .readFailed, .notWine, .cameraDenied:
-            NewNoteMessageView(model: model, onPrimary: viewModel.tryAgain, onFillInByHand: viewModel.fillInByHand)
+        case .checkingCamera, .front, .back, .reading:
+            CameraGate(isAllowed: model.step != .checkingCamera) { camera in
+                NewNoteCaptureView(model: model, camera: camera, onCapture: { photo, scan in
+                    Task { await viewModel.capture(photo.kept, reading: photo.reading, scan: scan) }
+                }, onScanLines: viewModel.scanned, onFrontLines: viewModel.scannedFront,
+                   onFrontAttempt: viewModel.frontAttempted, onImageMeasured: viewModel.imageMeasured,
+                   onToggleCompanion: viewModel.toggleCompanion, onFillInByHand: viewModel.fillInByHand)
+            }
+            .transition(.opacity)
+        case .cameraDenied:
+            NewNoteMessageView(model: model, onFillInByHand: viewModel.fillInByHand)
                 .transition(.opacity)
         case .manual:
             NewNoteManualView(model: model, onChange: viewModel.updateManual(_:text:), onPickType: viewModel.pickType,
@@ -53,6 +55,8 @@ public struct NewNoteView<ViewModel: NewNoteViewModelProtocol>: View {
                              onIntensity: viewModel.setIntensity,
                              onReplacePhoto: viewModel.replacePhoto(_:side:),
                              onSameWine: { isSame in Task { await viewModel.answerSameWine(isSame) } },
+                             onProducer: { producer in Task { await viewModel.confirmProducer(producer) } },
+                             onName: { name in Task { await viewModel.confirmName(name) } },
                              onSave: { Task { await viewModel.save() } })
                 .transition(.opacity)
         }
@@ -84,14 +88,6 @@ public extension View {
 
 #Preview("By hand") {
     NewNoteView(viewModel: MockNewNoteViewModel(step: .manual))
-}
-
-#Preview("Read failed") {
-    NewNoteView(viewModel: MockNewNoteViewModel(step: .readFailed))
-}
-
-#Preview("Not a wine") {
-    NewNoteView(viewModel: MockNewNoteViewModel(step: .notWine))
 }
 
 #Preview("Camera") {

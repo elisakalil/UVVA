@@ -118,6 +118,10 @@ struct RootTabView: View {
             if let home = coordinator.home {
                 HomeView(viewModel: home, tour: coordinator.tour, newNote: newNote(from: .home),
                          wineList: coordinator.wineList)
+                    // HOME-R11: the match card's friend opens over the Home; their new note keeps its origin.
+                    .homeFriendSheet(coordinator.friends, newNote: newNote(from: .friends))
+                    // CELLAR-R16c: the wine the Home's scanner read for friends, over the Home.
+                    .homeScannedWineSheet(coordinator.friends)
             }
         case .learn:
             if let learn = coordinator.learn { LearnView(viewModel: learn) }

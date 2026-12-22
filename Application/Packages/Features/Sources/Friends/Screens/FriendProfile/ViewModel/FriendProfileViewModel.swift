@@ -43,6 +43,10 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     /// FRI-R12a: the label scanner, while it is open, and the wine it read, until it is gone.
     private var scanner: NewNoteViewModel? { didSet { refresh() } }
     private var scannedWine: Wine?
+    /// CELLAR-R16c: the friends chosen in the scanner for the wine it read.
+    private var scannedFor: [Friend] = []
+    /// FRI-R11b: the friends each wine already reached, so that sending again after a failure only sends to the rest.
+    private var reached: [String: Set<String>] = [:]
     /// The wines the Cellar holds, read when a wine opens, and the one handed to the new note once Friend Wine is gone.
     private var cellarWineKeys: Set<String> = [] { didSet { refresh() } }
     private var wineForCellar: Wine?
@@ -52,8 +56,9 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         case gift(String)
         /// A bottle of "Open this together", read on both maps.
         case table(String)
-        /// A wine just scanned, read on both maps.
-        case scanned(Wine)
+        /// A wine just scanned, read on the maps of the friends chosen in the scanner (CELLAR-R16c): this friend's,
+        /// by default.
+        case scanned(Wine, for: [Friend])
     }
 
     private let friend: Friend
@@ -65,6 +70,8 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     private let removeFriend: any RemoveFriendUseCaseProtocol
     private let shareWine: any ShareWineUseCaseProtocol
     private let makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)?
+    /// CELLAR-R16c: every friend, to choose in the scanner.
+    private let allFriends: () -> [Friend]
     private let cellarWines: any CellarWinesUseCaseProtocol
     private let pinnedFriend: (any PinnedFriendUseCaseProtocol)?
     /// FRI-R10a: the pin moved, so the Home's match card follows it.
@@ -85,6 +92,7 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
          removeFriend: any RemoveFriendUseCaseProtocol,
          shareWine: any ShareWineUseCaseProtocol = ShareWineUseCase(sharing: nil, wines: nil),
          makeWineScan: ((@escaping (Wine) -> Void) -> NewNoteViewModel)? = nil,
+         allFriends: @escaping () -> [Friend] = { [] },
          cellarWines: any CellarWinesUseCaseProtocol = CellarWinesUseCase(cellar: nil),
          pinnedFriend: (any PinnedFriendUseCaseProtocol)? = nil, onPinChange: @escaping () -> Void = {},
          noticeDuration: Duration = .seconds(3),
@@ -104,6 +112,7 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         self.removeFriend = removeFriend
         self.shareWine = shareWine
         self.makeWineScan = makeWineScan
+        self.allFriends = allFriends
         self.cellarWines = cellarWines
         self.pinnedFriend = pinnedFriend
         self.onPinChange = onPinChange
@@ -296,51 +305,83 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
     // MARK: FRI-R11b · Send to [name]
 
     public func loadWineSendStatus(_ wineID: String) async {
+        let recipients = recipients(of: wineID)
         guard sending[wineID] == nil,
-              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id, to: [friend.id]),
+              let sent = await shareWine.sentRecipients(wineID: wineID, from: user.id, to: recipients.map(\.id)),
               !Task.isCancelled, sending[wineID] == nil else { return }
-        sending[wineID] = sent.contains(friend.id) ? .sent : .idle
+        reached[wineID] = sent
+        sending[wineID] = recipients.allSatisfy { sent.contains($0.id) } ? .sent : .idle
     }
 
-    /// Sends the open wine to the friend; a failure says so and lets it be sent again.
+    /// Sends the open wine to the friend, or to the friends chosen for a scanned one (CELLAR-R16c); a failure says so
+    /// and lets it be sent again, to those it did not reach.
     public func sendWine() async {
         guard let wine = openedWine.flatMap(wine), let status = sending[wine.id],
               status == .idle || status == .failed else { return }
         sending[wine.id] = .sending
-        do {
-            try await shareWine.send(wine, from: user, to: friend.id)
-            sending[wine.id] = .sent
-        } catch {
-            logger.error("Wine was not sent: \(error.localizedDescription, privacy: .public)")
-            sending[wine.id] = .failed
+        var failed = false
+        for recipient in recipients(of: wine.id) where reached[wine.id, default: []].contains(recipient.id) == false {
+            do {
+                try await shareWine.send(wine, from: user, to: recipient.id)
+                reached[wine.id, default: []].insert(recipient.id)
+            } catch {
+                logger.error("Wine was not sent: \(error.localizedDescription, privacy: .public)")
+                failed = true
+            }
         }
+        sending[wine.id] = failed ? .failed : .sent
+    }
+
+    /// Who the open wine goes to: the friends chosen for a scanned one, this friend otherwise.
+    private func recipients(of wineID: String) -> [Friend] {
+        if case let .scanned(wine, friends)? = openedWine, wine.id == wineID, !friends.isEmpty { return friends }
+        return [friend]
     }
 
     private func wine(_ opened: OpenedWine) -> Wine? {
         switch opened {
         case let .gift(id): giftWines?.first { $0.id == id }
         case let .table(id): bottles?.first { $0.wine.id == id }?.wine
-        case let .scanned(wine): wine
+        case let .scanned(wine, _): wine
         }
     }
 
     // MARK: FRI-R12a · Scan a wine
 
+    /// The scanner opens with this friend chosen; any friend can be added (CELLAR-R16c).
     public func scanWine() {
         guard let makeWineScan, scanner == nil else { return }
-        scanner = makeWineScan { [weak self] wine in
-            self?.scannedWine = wine
-            self?.scanner = nil
+        let pool = companionPool
+        let scan = makeWineScan { [weak self] wine in
+            guard let self else { return }
+            scannedWine = wine
+            scannedFor = ScanCompanions.friends(scanner?.companionIDs ?? [], in: pool)
+            scanner = nil
         }
+        scan.offerCompanions(ScanCompanions.offer(pool, selected: [friend]), selected: [friend.id])
+        scanner = scan
+    }
+
+    /// Every friend, this one included.
+    private var companionPool: [Friend] {
+        let all = allFriends()
+        return all.contains { $0.id == friend.id } ? all : [friend] + all
     }
 
     public func closeScanner() { scanner = nil }
+
+    /// CELLAR-R16c: a wine read by the Home's scanner for these friends opens here, on their maps.
+    public func openScanned(_ wine: Wine, for friends: [Friend]) {
+        openedWine = .scanned(wine, for: friends)
+        readCellar()
+    }
 
     /// The scanner is gone: the wine it read opens in Friend Wine, against the two maps.
     public func scannerDismissed() {
         guard let wine = scannedWine else { return }
         scannedWine = nil
-        openedWine = .scanned(wine)
+        openedWine = .scanned(wine, for: scannedFor.isEmpty ? [friend] : scannedFor)
+        scannedFor = []
         readCellar()
     }
 
@@ -404,7 +445,13 @@ public final class FriendProfileViewModel: FriendProfileViewModelProtocol {
         builder.build(into: &model)
         if pendingWineReplacements > 0 { model.togetherWines = nil }
         model.friendWine = openedWine.flatMap { opened in
-            wine(opened).map { wine in
+            // CELLAR-R16c: scanned for other friends than this one alone, it is read on their maps.
+            if case let .scanned(wine, friends) = opened, friends.map(\.id) != [friend.id], !friends.isEmpty {
+                return ScanCompanions.friendWine(wine, for: friends, userMap: user.map,
+                                                 sending: sending[wine.id] ?? .checking,
+                                                 isInCellar: cellarWineKeys.contains(wine.id))
+            }
+            return wine(opened).map { wine in
                 let isForBoth = if case .gift = opened { false } else { true }
                 return builder.friendWine(wine, isForBoth: isForBoth, sending: sending[wine.id] ?? .checking,
                                           isInCellar: cellarWineKeys.contains(wine.id))

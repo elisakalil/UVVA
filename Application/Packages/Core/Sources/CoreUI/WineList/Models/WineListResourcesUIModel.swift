@@ -8,25 +8,19 @@ struct WineListResourcesUIModel {
     var scanModeText = String(localized: "Scan mode", bundle: .module)
 
     // MARK: Camera (WINELIST-R03)
-    var menuTitleText = String(localized: "Wine menu", bundle: .module)
-    var menuSubtitleText = String(localized: "We’ll help you choose what to order at the restaurant.", bundle: .module)
     var captureTitleText = String(localized: "No wines yet", bundle: .module)
     var captureHintText = String(localized: "Fit one page in the frame, flat and in the light.", bundle: .module)
     var readingTitleText = String(localized: "Reading the list", bundle: .module)
-    /// The page the camera is on: the next one to read.
-    func pageText(_ number: Int) -> String { String(localized: "Page \(number)", bundle: .module) }
     func winesFoundText(_ count: Int) -> String {
         count == 1 ? String(localized: "1 wine found", bundle: .module)
             : String(localized: "\(count) wines found", bundle: .module)
     }
-    var noWinesText = String(localized: "No wines on this page. Try it closer, flat and in the light.", bundle: .module)
-    var notWineListText = String(localized: "This doesn’t look like a wine list. Point the camera at the wines page.",
-                                 bundle: .module)
+    var noWinesText = String(localized: "No wines on this page", bundle: .module)
+    var notWineListText = String(localized: "This doesn’t look like a wine menu", bundle: .module)
     var readFailedText = String(localized: "We couldn’t read this page. Try again.", bundle: .module)
     var useListText = String(localized: "Use this list", bundle: .module)
-    var shutterText = String(localized: "Take photo", bundle: .module)
-    var libraryText = String(localized: "Choose from library", bundle: .module)
-    var libraryIcon = "photo.on.rectangle"
+    var pagePointText = String(localized: "Point at the menu", bundle: .module)
+    var pageReadingText = String(localized: "Reading… hold steady", bundle: .module)
     var cameraUnavailableText = String(localized: "No camera on this device", bundle: .module)
     var deniedTitleText = String(localized: "The camera is off", bundle: .module)
     var deniedBodyText = String(localized: "UVVA needs the camera to read the wine list. Turn it on in Settings.", bundle: .module)

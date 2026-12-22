@@ -13,6 +13,9 @@ final class LabelCamera: NSObject, @unchecked Sendable {
     static let readingMaxSide: CGFloat = 4032
 
     let session = AVCaptureSession()
+    /// What it sees, on screen. Joined to the session here, while it is empty: joined to a running one from the main
+    /// thread, it held the main thread while the session was put together again.
+    let previewLayer: AVCaptureVideoPreviewLayer
     /// Reads the back label off the video while it moves over it (CELLAR-R17).
     let scanner = LabelScanner()
     private let output = AVCapturePhotoOutput()
@@ -23,11 +26,43 @@ final class LabelCamera: NSObject, @unchecked Sendable {
     /// False in the simulator and on a device without a back camera.
     let isAvailable = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
 
+    override init() {
+        previewLayer = AVCaptureVideoPreviewLayer(session: session)
+        previewLayer.videoGravity = .resizeAspectFill
+        super.init()
+    }
+
     func start() {
         guard isAvailable else { return }
         queue.async { [self] in
             configureIfNeeded()
             if !session.isRunning { session.startRunning() }
+        }
+    }
+
+    /// `start`, waiting until the video runs; false when it could not be started.
+    func run() async -> Bool {
+        guard isAvailable else { return true }
+        return await withCheckedContinuation { continuation in
+            queue.async { [self] in
+                configureIfNeeded()
+                if !session.isRunning { session.startRunning() }
+                continuation.resume(returning: session.isRunning)
+            }
+        }
+    }
+
+    /// Waits for the next picture of the video, `limit` at most.
+    func nextImage(within limit: Duration) async {
+        guard isAvailable else { return }
+        await scanner.nextFrame(within: limit)
+    }
+
+    /// The first question to the phone about its cameras in a run of the app is a slow one: asked in the background as
+    /// the app opens, so that the first scanner does not wait for it. It turns no camera on and asks for no permission.
+    static func warm() {
+        Task.detached(priority: .utility) {
+            _ = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
         }
     }
 
@@ -63,6 +98,7 @@ final class LabelCamera: NSObject, @unchecked Sendable {
         if session.canAddOutput(output) { session.addOutput(output) }
         if session.canAddOutput(scanner.output) { session.addOutput(scanner.output) }
         session.commitConfiguration()
+        scanner.watch(device)
         isConfigured = true
     }
 

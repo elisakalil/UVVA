@@ -9,7 +9,7 @@ struct PalateStateModel: Equatable, Sendable {
     var ratedVerdicts: [String: Verdict]
     /// HOME-R15: the last rating's moves.
     var lastRating: Rating?
-    /// HOME-R23: the wines in the Cellar, which leave "Wines for your palate".
+    /// HOME-R08a: the wines in the Cellar, which leave the suggestions.
     var cellarWineKeys: Set<String>
     /// HOME-R06: the wines of the Cellar with a verdict, painted on "Where your glass has been".
     var tasted: [CellarEntry] = []

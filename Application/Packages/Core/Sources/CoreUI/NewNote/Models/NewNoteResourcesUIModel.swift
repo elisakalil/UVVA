@@ -8,39 +8,40 @@ struct NewNoteResourcesUIModel {
     var rating = NoteRatingResources()
 
     // MARK: Photos (CELLAR-R16, R17): a word or two, the motion says the rest
-    var frontTitleText = String(localized: "Front label", bundle: .module)
+    /// CELLAR-R16b: the camera speaks as it records, one line at a time, in place of the steps: looking for a wine,
+    /// none yet, reading the front, then turning the bottle for the back label.
+    var frontTitleText = String(localized: "Looking for a wine", bundle: .module)
+    var frontReadingText = String(localized: "Reading… hold steady", bundle: .module)
+    /// The front read: the bottle is turned, and the back label is read under the same line.
+    var turnBottleText = String(localized: "Turn the bottle, let’s read the label", bundle: .module)
+    /// CELLAR-R16b: the small words beside the label as the bottle is to be turned.
+    var turnCueText = String(localized: "Now the back", bundle: .module)
+    /// CELLAR-R16e: no wine after a while: the camera says so, with "Fill in by hand" in the middle of the screen.
+    /// CELLAR-R16h: the picture holds the reading back.
+    var tooDarkText = String(localized: "It’s dark here. Try somewhere brighter", bundle: .module)
+    var shakyText = String(localized: "Hold steady, the picture is blurry", bundle: .module)
+    var frontNoLabelText = String(localized: "No wine found yet", bundle: .module)
+    /// CELLAR-R21: the reading found no wine: the scanner says so, with "Fill in by hand" in the middle.
+    var notIdentifiedText = String(localized: "I couldn’t identify this wine", bundle: .module)
     var backTitleText = String(localized: "Now the back", bundle: .module)
-    /// Inside the frame before the back label is recorded, in order: the bottle turned around, so its back label
-    /// faces the camera, then recorded while it turns slowly.
-    var backTurnHintText = String(localized: "Turn the bottle around", bundle: .module)
-    var backRecordHintText = String(localized: "Record, turning slowly", bundle: .module)
-    /// While the back label is recorded, and once the count stops growing.
-    var scanningTitleText = String(localized: "Turn slowly", bundle: .module)
-    var scanSettledTitleText = String(localized: "Tap to finish", bundle: .module)
-    var recordingText = String(localized: "REC", bundle: .module)
-    var scanStartButtonText = String(localized: "Start recording", bundle: .module)
-    var scanDoneText = String(localized: "Stop recording", bundle: .module)
+    /// CELLAR-R16c: who the wine is read for, over the camera, and the list to choose them.
+    var companionsLabelText = String(localized: "For", bundle: .module)
+    var companionsTitleText = String(localized: "Who’s the wine for?", bundle: .module)
+    /// CELLAR-R16c: the line while the list of friends is open: the reading waits.
+    var companionsWaitingText = String(localized: "Waiting for you to choose who’s drinking", bundle: .module)
+    var companionsYouText = String(localized: "You", bundle: .module)
+    var companionsChooseText = String(localized: "Choose friends", bundle: .module)
+    var companionsLoadingText = String(localized: "Loading friends", bundle: .module)
+    var companionsDoneText = String(localized: "Done", bundle: .module)
+    func companionsChosen(_ count: Int) -> String {
+        count == 1 ? String(localized: "You and 1 friend", bundle: .module)
+                   : String(localized: "You and \(count) friends", bundle: .module)
+    }
     func scannedLinesText(_ count: Int) -> String {
         count == 1 ? String(localized: "1 line", bundle: .module)
             : String(localized: "\(count) lines", bundle: .module)
     }
-    var readingTitleText = String(localized: "Reading", bundle: .module)
-    /// What each step of the reading is doing, and its end.
-    func readingStageText(_ stage: LabelReadStage?) -> String {
-        switch stage {
-        case .text, nil: String(localized: "Reading the text", bundle: .module)
-        case .wine: String(localized: "Understanding it", bundle: .module)
-        case .catalog: String(localized: "Finding the wine", bundle: .module)
-        }
-    }
-    var readingDoneText = String(localized: "Got it", bundle: .module)
-    func readingStageIcon(_ stage: LabelReadStage) -> String {
-        switch stage {
-        case .text: "text.viewfinder"
-        case .wine: "sparkles"
-        case .catalog: "magnifyingglass"
-        }
-    }
+    var readingTitleText = String(localized: "Building the wine’s profile", bundle: .module)
     var frontStepText = String(localized: "Front", bundle: .module)
     var backStepText = String(localized: "Back label", bundle: .module)
     var shutterText = String(localized: "Take photo", bundle: .module)
@@ -48,15 +49,6 @@ struct NewNoteResourcesUIModel {
     var cameraUnavailableText = String(localized: "No camera on this device", bundle: .module)
 
     // MARK: Messages (CELLAR-R21, R22)
-    var errorTitleText = String(localized: "We couldn’t read your label", bundle: .module)
-    var errorBodyText = String(localized: "Check these two things and try again.", bundle: .module)
-    var lightTitleText = String(localized: "Light", bundle: .module)
-    var lightBodyText = String(localized: "Move somewhere brighter and keep the label out of shadow.", bundle: .module)
-    var wholeLabelTitleText = String(localized: "Whole label", bundle: .module)
-    var wholeLabelBodyText = String(localized: "Fit the whole label inside the frame, flat and in focus.", bundle: .module)
-    var notWineTitleText = String(localized: "This doesn’t look like a wine", bundle: .module)
-    var notWineBodyText = String(localized: "UVVA read the label, but found no grape, no alcohol by volume and nothing else a wine label says. Photograph the bottle’s labels, front and back.", bundle: .module)
-    var tryAgainText = String(localized: "Try again", bundle: .module)
     var fillInByHandText = String(localized: "Fill in by hand", bundle: .module)
     var deniedTitleText = String(localized: "The camera is off", bundle: .module)
     var deniedBodyText = String(localized: "UVVA needs the camera to read labels. Turn it on in Settings, or add the wine by hand.", bundle: .module)
@@ -64,7 +56,7 @@ struct NewNoteResourcesUIModel {
 
     // MARK: By hand (CELLAR-R23)
     var manualBodyText = String(localized: "Type the name and choose the rest from the lists. The type and one more detail draw the map.", bundle: .module)
-    var wineFieldText = String(localized: "Wine", bundle: .module)
+    var nameFieldText = String(localized: "Name", bundle: .module)
     var producerFieldText = String(localized: "Producer", bundle: .module)
     var regionFieldText = String(localized: "Region", bundle: .module)
     var vintageFieldText = String(localized: "Vintage", bundle: .module)
@@ -175,6 +167,13 @@ struct NewNoteResourcesUIModel {
         }
     }
     var tastedQuestionText = String(localized: "Have you had this wine?", bundle: .module)
+    /// CELLAR-R17c: under a producer guessed from the label.
+    var producerQuestionText = String(localized: "Is this the producer?", bundle: .module)
+    /// CELLAR-R17d: when two texts of the label could be the name.
+    var nameQuestionText = String(localized: "Is this the name?", bundle: .module)
+    var correctReadingText = String(localized: "Correct it", bundle: .module)
+    var saveReadingText = String(localized: "Save", bundle: .module)
+    var cancelText = String(localized: "Cancel", bundle: .module)
     var yesText = String(localized: "Yes", bundle: .module)
     var noText = String(localized: "No", bundle: .module)
     var maybeText = String(localized: "Maybe", bundle: .module)

@@ -8,35 +8,69 @@ public enum LabelParser {
     /// The vintages a label can show: older years are founding dates or solera years.
     static let earliestVintage = 1900
 
-    public static func parse(_ text: LabelText, vocabulary: LabelVocabulary, currentYear: Int) -> LabelFacts {
+    /// `producers` finds who made the wine (CELLAR-R17c), with `raw`, the lines before the cleaning; without it only a
+    /// line that starts like a producer, or the name after "Bottled by", is one.
+    public static func parse(_ text: LabelText, vocabulary: LabelVocabulary, currentYear: Int,
+                             producers: ProducerFinder? = nil, raw: [LabelLine]? = nil) -> LabelFacts {
         let lines = text.front + text.back
         var remaining = WineText.folded(lines.map(\.text).joined(separator: " "))
 
-        let appellation = longestMatch(in: &remaining, among: Set(vocabulary.appellationRegions.keys)
-            .union(vocabulary.appellationTypes.keys))
+        // CELLAR-R17: an appellation only where a label says where the wine is from: a line with a category, or a
+        // short line that is no sentence; never "na boca é cheio", a tasting note, as the Boca DOC.
+        var places = WineText.folded(lines.filter(isPlaceLine).map(\.text).joined(separator: " | "))
+        let appellation = longestMatch(in: &places, among: Set(vocabulary.appellationRegions.keys)
+            .union(vocabulary.appellationTypes.keys).filter { name in
+                !LabelKeywords.placesThatAreWords.contains(WineText.tokens(name).joined(separator: " "))
+                    || lines.contains { line in
+                        CertificationKeywords.category(in: line.text) != nil
+                            && WineText.folded(line.text).contains(WineText.folded(name))
+                    }
+            })
+        if let appellation { remaining = remaining.replacingOccurrences(of: WineText.folded(appellation), with: " ") }
         var grapes: [String] = []
-        while let grape = longestMatch(in: &remaining, among: vocabulary.grapeTypes.keys) {
-            grapes.append(grape)
+        // Only the grapes of the fixed list (`GrapeVocabulary`), each as it is written, once.
+        while let found = longestMatch(in: &remaining, among: vocabulary.grapes.keys) {
+            let grape = vocabulary.grapes[found] ?? found
+            if !grapes.contains(grape) { grapes.append(grape) }
         }
+        // "Vinho Regional Alentejano": the region in its adjective.
+        let aliased = appellation == nil ? regionAlias(in: remaining, vocabulary: vocabulary) : nil
         let region = appellation.flatMap { vocabulary.appellationRegions[$0] }
-            ?? longestMatch(in: &remaining, among: vocabulary.regionCountries.keys)
+            ?? aliased
+            ?? longestMatch(in: &remaining, among: vocabulary.regionCountries.keys.filter { name in
+                !LabelKeywords.placesThatAreWords.contains(WineText.tokens(name).joined(separator: " "))
+            })
         let country = longestMatch(in: &remaining, among: vocabulary.countries)
             ?? localCountry(in: remaining)
             ?? region.flatMap { vocabulary.regionCountries[$0] }
 
         let type = keywordType(in: text, ignoring: grapes)
             ?? appellation.flatMap { vocabulary.appellationTypes[$0] }
-            ?? grapes.lazy.compactMap { vocabulary.grapeTypes[$0] }.first
+            ?? grapes.lazy.compactMap { vocabulary.grapeType(of: $0) }.first
 
         let designation = CertificationKeywords.designation(in: text.front.map(\.text).joined(separator: " "))
             ?? CertificationKeywords.designation(in: text.back.map(\.text).joined(separator: " "))
         let known = Set(([appellation, region, country, designation].compactMap { $0 } + grapes).flatMap(WineText.tokens))
         let titles = titleLines(text.front, known: known)
-        let producer = producerLine(front: text.front, back: text.back, titles: titles)
-        let name = titles.first { WineText.tokens($0) != WineText.tokens(producer ?? "") }
+        // CELLAR-R17d: the name is told once every other field is set aside, the producer's too.
+        var naming = NameFinder(grapes: grapes, places: [appellation, region, country].compactMap { $0 },
+                                designation: designation, likeness: producers?.likeness)
+        let finding = producers.flatMap { finder in
+            finder.find(in: text, raw: raw ?? lines, known: known,
+                        titleBlock: naming.find(front: text.front, back: text.back)?.name)
+        }
+        let marked = finding == nil ? producerLine(front: text.front, back: text.back, titles: titles) : nil
+        let lone = finding == nil && marked == nil ? naming.loneProducer(front: text.front) : nil
+        let producer = finding?.producer ?? marked ?? lone
+        naming.producer = producer
+        let named = naming.find(front: text.front, back: text.back, raw: raw)
 
-        return LabelFacts(name: name, producer: producer, vintage: vintage(in: lines, currentYear: currentYear),
-                          type: type, appellation: certified(lines, name: appellation ?? region) ?? appellation,
+        return LabelFacts(name: named?.name, nameProof: named?.proof, producer: producer,
+                          producerProof: finding?.proof ?? (producers != nil && producer != nil ? .likely : nil),
+                          vintage: vintage(in: lines, currentYear: currentYear),
+                          type: type,
+                          appellation: certified(lines, name: appellation ?? (aliased == nil ? region : nil))
+                              ?? appellation,
                           region: region, country: country, grapes: grapes, alcohol: alcohol(in: lines),
                           titleLines: titles, serving: serving(in: lines), designation: designation,
                           awards: awards(in: lines, currentYear: currentYear), oakAging: oakAging(in: lines),
@@ -235,6 +269,25 @@ public enum LabelParser {
         Double(text.replacingOccurrences(of: ",", with: "."))
     }
 
+    // MARK: Places
+
+    /// A line that can say where the wine is from: one with an appellation category, or a short one that does not
+    /// start like a sentence.
+    private static func isPlaceLine(_ line: LabelLine) -> Bool {
+        if CertificationKeywords.category(in: line.text) != nil { return true }
+        let tokens = WineText.tokens(line.text)
+        guard let first = tokens.first else { return false }
+        return tokens.count <= 5 && !LabelKeywords.sentenceStarts.contains(first)
+    }
+
+    /// The region a regional wine's adjective names, when the catalog has it: "Alentejano" → "Alentejo".
+    private static func regionAlias(in text: String, vocabulary: LabelVocabulary) -> String? {
+        LabelKeywords.regionAliases
+            .sorted { $0.key.count > $1.key.count }
+            .first { text.contains(" \($0.key) ") && vocabulary.regionCountries[$0.value] != nil }?
+            .value
+    }
+
     // MARK: Name and producer
 
     /// The front lines that could name the wine, biggest type first: lines with three letters or more that are not
@@ -264,10 +317,17 @@ public enum LabelParser {
     /// "Bottled by" on either label.
     private static func producerLine(front: [LabelLine], back: [LabelLine], titles: [String]) -> String? {
         if let marked = titles.first(where: { line in
-            WineText.tokens(line).first.map(LabelKeywords.producerMarks.contains) ?? false
+            // "QUINTA DO", its line cut there, is nobody yet.
+            (WineText.tokens(line).first.map(LabelKeywords.producerMarks.contains) ?? false)
+                && WineText.significantTokens(line).count >= 2
         }) {
             return marked
         }
+        return bottler(front: front, back: back)
+    }
+
+    /// The name after "Bottled by" on either label.
+    static func bottler(front: [LabelLine], back: [LabelLine]) -> String? {
         // Each label read as one text, so the producer can sit on the line after the phrase, and a phrase given in
         // several languages ("engarrafado por | bottled by | mis en bouteille par") can wrap.
         for side in [front, back] where !side.isEmpty {
@@ -280,7 +340,9 @@ public enum LabelParser {
                 let rest = droppingBottledBy(droppingWords(skipped, from: text[...]))
                 let producer = rest.split(whereSeparator: { ",.;|\n".contains($0) }).first
                     .map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
-                if producer.filter(\.isLetter).count >= 3 { return producer }
+                // "Engarrafado por EX-1234": a code, not a name.
+                let isCode = producer.filter(\.isNumber).count >= 3
+                if producer.filter(\.isLetter).count >= 3, !isCode { return producer }
             }
         }
         return nil

@@ -5,8 +5,6 @@ import Foundation
 /// What the wine sheet shows about one wine, and where it was opened from (HOME-R28a).
 struct WineDetailUIModel: Equatable {
     enum Source: Equatable {
-        /// A row of "Wines for your palate" (HOME-R22): the wine stands for one axis.
-        case palate(PalateWineSuggestion)
         /// A result of "Choose your wine" (HOME-R28): which one of how many, for the chosen type.
         case discovery(WineDiscovery.Direction, index: Int, count: Int)
     }
@@ -35,11 +33,7 @@ struct WineDetailUIModel: Equatable {
 
     /// "SOALHEIRO", under the name; a result of the form reads "Your pick · Soalheiro".
     var eyebrow: String {
-        switch source {
-        case .palate: wine.producer
-        case .discovery:
-            wine.producer.isEmpty ? resources.wineDetailPickTitle : "\(resources.wineDetailPickTitle) · \(wine.producer)"
-        }
+        wine.producer.isEmpty ? resources.wineDetailPickTitle : "\(resources.wineDetailPickTitle) · \(wine.producer)"
     }
 
     var title: String { wine.name }
@@ -119,12 +113,10 @@ struct WineDetailUIModel: Equatable {
 
 /// The sheet the Home has open over its cards, if any.
 enum WineSheetModel: Identifiable, Equatable {
-    case palate(PalateWineSuggestion)
     case discovery(suggestions: WineList, direction: WineDiscovery.Direction)
 
     var id: String {
         switch self {
-        case let .palate(suggestion): "palate.\(suggestion.axis.rawValue).\(suggestion.wine.id)"
         case let .discovery(suggestions, direction): "discovery.\(direction).\(suggestions.id)"
         }
     }

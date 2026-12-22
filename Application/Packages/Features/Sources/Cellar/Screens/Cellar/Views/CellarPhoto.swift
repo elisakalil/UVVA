@@ -120,6 +120,6 @@ enum CellarPhotoCache {
 
 extension CellarViewMode {
     var thumbnailPixels: Int { self == .grid ? 896 : 256 }
-    // Keep a complete three-column row at the end of each grid batch.
+    // Enough cards for a few rows of the grid in each batch.
     var photoBatchSize: Int { self == .grid ? 18 : 16 }
 }

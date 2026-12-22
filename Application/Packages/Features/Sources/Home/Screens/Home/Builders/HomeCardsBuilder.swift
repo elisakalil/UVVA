@@ -16,8 +16,6 @@ struct HomeCardsBuilder: Sendable {
         if let changed = axisChanged(model.lastRating) { cards.append(.changedMapCard(axis: changed.axis, delta: changed.delta)) }
         let lessons = dailyLessons(model, now: now)
         if !lessons.isEmpty { cards.append(.learnShortcuts(lessons)) }
-        let wines = winesForPalate(model)
-        if !wines.isEmpty { cards.append(.winesForPalate(wines)) }
         // The catalog holds only new wines already (HOME-R08a): "Choose yourself" takes it as it is.
         cards.append(.chooseYourWine(WineList(model.catalog)))
         return cards
@@ -100,25 +98,4 @@ struct HomeCardsBuilder: Sendable {
         return best ?? (PalateAxis.allCases[0], 0)
     }
 
-    // HOME-R22, R23, R25, R08a: only new wines; a rated one stays until it is kept in the Cellar.
-    func winesForPalate(_ model: HomeContentModel) -> [PalateWineSuggestion] {
-        let candidates = model.catalog.filter { !model.cellarWineKeys.contains($0.id) }
-        return PalateAxis.allCases.compactMap { axis in
-            let target = model.palateMap[axis]
-            guard let level = PalateWineSuggestion.Level(target) else { return nil }
-            let matches = candidates.lazy.filter { level.matches($0.profile[axis], target: target) }
-            let wine = matches.min { lhs, rhs in
-                let left = abs(lhs.profile[axis] - target)
-                let right = abs(rhs.profile[axis] - target)
-                if left != right { return left < right }
-                let leftSimilarity = Similarity.between(lhs.profile, model.palateMap)
-                let rightSimilarity = Similarity.between(rhs.profile, model.palateMap)
-                return leftSimilarity == rightSimilarity ? lhs.id < rhs.id : leftSimilarity > rightSimilarity
-            }
-            return wine.map {
-                PalateWineSuggestion(wine: $0, axis: axis, level: level,
-                                     match: Similarity.percent($0.profile, model.palateMap))
-            }
-        }
-    }
 }

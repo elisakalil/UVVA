@@ -7,6 +7,8 @@ public protocol FriendsViewModelProtocol: ObservableObject {
     var uiModel: FriendsUIModel { get }
     /// The friend open over the list (FRI-R10).
     var profile: ProfileModel? { get }
+    /// HOME-R11: a friend is open in a sheet over the Home.
+    var isFriendOverHome: Bool { get }
     func openFriend(_ id: String)
     func closeFriend()
     /// "Search by name".
@@ -42,4 +44,8 @@ public protocol FriendsViewModelProtocol: ObservableObject {
     /// "Add to cellar" on a wine received: closes it, then the Cellar's new note opens.
     func addReceivedToCellar()
     func receivedDismissed()
+}
+
+public extension FriendsViewModelProtocol {
+    var isFriendOverHome: Bool { false }
 }

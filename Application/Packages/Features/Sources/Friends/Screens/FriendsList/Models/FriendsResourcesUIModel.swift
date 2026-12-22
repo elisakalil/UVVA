@@ -10,7 +10,7 @@ struct FriendsResourcesUIModel {
     var dismissText = String(localized: "Not now", bundle: .module)
     var compareTitleText = String(localized: "Find out what your friends like to drink", bundle: .module)
     var addFriendsText = String(localized: "Invite friends", bundle: .module)
-    var needTwoFriendsText = String(localized: "Add at least two friends to set a table.", bundle: .module)
+    var needTwoFriendsText = String(localized: "Add at least two friends to find a wine for everyone.", bundle: .module)
     var inviteTitleText = String(localized: "Share your palate", bundle: .module)
     var inviteHeadingText = String(localized: "This is my wine palate", bundle: .module)
     var allowContactsText = String(localized: "Allow contacts", bundle: .module)
@@ -19,8 +19,8 @@ struct FriendsResourcesUIModel {
     var removeReceivedText = String(localized: "Remove received wine", bundle: .module)
     var dismissIcon = "xmark"
     var searchIcon = "magnifyingglass"
-    var pickPromptText = String(localized: "Pick who’s coming. We’ll set the perfect table: the bottles and the dinner everyone will love.", bundle: .module)
-    var buildTableText = String(localized: "Build a table", bundle: .module)
+    var pickPromptText = String(localized: "Who’s drinking? Pick your friends and we’ll find the wine everyone will love.", bundle: .module)
+    var buildTableText = String(localized: "Find a wine for everyone", bundle: .module)
     var cancelText = String(localized: "Cancel", bundle: .module)
     var pickAtLeastTwoText = String(localized: "Pick at least two friends", bundle: .module)
     var searchPromptText = String(localized: "Search by name or @handle", bundle: .module)
@@ -60,7 +60,7 @@ struct FriendsResourcesUIModel {
     var seeOnYourMapText = String(localized: "See it on your map", bundle: .module)
 
     func findBottle(_ count: Int) -> String {
-        String(localized: "Find a bottle for these \(count)", bundle: .module)
+        String(localized: "Find the wine for these \(count)", bundle: .module)
     }
 
     func tableFull(_ count: Int) -> String {

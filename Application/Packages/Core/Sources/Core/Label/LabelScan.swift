@@ -38,6 +38,9 @@ public struct LabelScan: Equatable, Sendable {
         var reads = 0
         var height = 0.0
         var confidence = 0.0
+        /// The line's place, from the reads that gave one: summed, with how many did.
+        var top = 0.0, left = 0.0, width = 0.0
+        var placed = 0
         /// When it was first read, to keep the label's order: the frame, then the line in it.
         var firstFrame: Int
         var firstLine: Int
@@ -108,6 +111,12 @@ public struct LabelScan: Equatable, Sendable {
                 group.reads = 1
                 group.height = line.height
                 group.confidence = line.confidence
+                if let top = line.top, let left = line.left, let width = line.width {
+                    group.top = top
+                    group.left = left
+                    group.width = width
+                    group.placed = 1
+                }
                 groups.append(group)
                 indexWords(of: groups.count - 1)
             }
@@ -123,7 +132,12 @@ public struct LabelScan: Equatable, Sendable {
     /// out (`ignoredWords`). They grow while new text of the back label passes the camera and stop once it has
     /// passed. Unlike the lines, a line read in pieces that never joined does not count twice: its words are the
     /// same words.
-    public var confirmedWords: Int {
+    public var confirmedWords: Int { newWords(isReal: { _ in true }) }
+
+    /// CELLAR-R17: `confirmedWords`, of real words only (`LabelLexicon`): the noise a turning bottle makes of the
+    /// front ("CONDF", "ARRAIOL") is neither new text nor a word. A word one or two letters off a front word is the
+    /// front's, misread.
+    public func newWords(isReal: (String) -> Bool) -> Int {
         guard frames >= Self.scanFrames else { return 0 }
         var words = Set<String>()
         for group in groups where group.frames.count >= Self.confirmingVotes {
@@ -131,7 +145,19 @@ public struct LabelScan: Equatable, Sendable {
                 words.insert(slot.key)
             }
         }
-        return words.subtracting(ignoredWords).count
+        return words.filter { !isFrontWord($0) && isReal($0) }.count
+    }
+
+    /// A front word, or one a letter off it (two for long words).
+    private func isFrontWord(_ word: String) -> Bool {
+        if ignoredWords.contains(word) { return true }
+        guard word.count >= 4 else { return false }
+        let limit = word.count <= 6 ? 1 : 2
+        let bytes = Array(word.utf8)
+        return ignoredWords.contains { front in
+            front.count >= 4 && abs(front.count - word.count) <= limit
+                && Self.distance(bytes, Array(front.utf8), limit: limit) <= limit
+        }
     }
 
     /// The words of some lines as `confirmedWords` counts them: folded, of three letters or more.
@@ -170,7 +196,11 @@ public struct LabelScan: Equatable, Sendable {
             } else {
                 mean * Self.doubt
             }
-            return LabelLine(text, side: side, height: group.height / reads, confidence: confidence)
+            let placed = Double(max(group.placed, 1))
+            return LabelLine(text, side: side, height: group.height / reads, confidence: confidence,
+                             top: group.placed > 0 ? group.top / placed : nil,
+                             left: group.placed > 0 ? group.left / placed : nil,
+                             width: group.placed > 0 ? group.width / placed : nil)
         }
     }
 
@@ -250,6 +280,12 @@ public struct LabelScan: Equatable, Sendable {
         group.reads += 1
         group.height += line.height
         group.confidence += line.confidence
+        if let top = line.top, let left = line.left, let width = line.width {
+            group.top += top
+            group.left += left
+            group.width += width
+            group.placed += 1
+        }
         groups[number] = group
         indexWords(of: number)
     }

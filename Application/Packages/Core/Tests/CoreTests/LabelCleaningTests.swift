@@ -53,6 +53,25 @@ struct LabelCleaningTests {
              profile: PalateMap([:]))
     ])
 
+    @Test func CELLAR_R17_onlyGrapesAreGrapes_asTheCatalogWritesThem() {
+        // The fixed list, not the catalog: an empty catalog still knows its grapes.
+        let grapes = LabelVocabulary()
+        // "var" is a word the on-device model cut short; a letter the camera got wrong still names the grape.
+        #expect(grapes.grapes(in: ["var", "var", "ALVARINHO", "Touriga Nacinal", "alvarinho", "Reserva"])
+            == ["Alvarinho", "Touriga Nacional"])
+        var facts = LabelFacts()
+        facts.grapes = ["var", "Syrah"]
+        #expect(grapes.cleaning(facts).grapes == ["Syrah"])
+    }
+
+    @Test func CELLAR_R17_aGrapeAScannedWineStored_teachesNothing() {
+        // A wine read before stored "var" as a grape: it is still no grape.
+        let poisoned = LabelVocabulary(wines: [Wine(id: "w", name: "Pássaros", producer: "Anselmo Mendes",
+                                                     origin: "Monção e Melgaço, Portugal", grapes: ["var", "Alvarinho"],
+                                                     profile: PalateMap([:]))])
+        #expect(poisoned.grapes(in: ["var", "Alvarinho"]) == ["Alvarinho"])
+    }
+
     @Test func CELLAR_R17_onlyAromasAreNotes() {
         #expect(vocabulary.aromas(in: ["Spicy", "Cocoa", "Firate", "Pe", "Eaten", "Black cherries", "plum", "Plum"])
             == ["Spice", "Cocoa", "Black cherry", "Plum"])

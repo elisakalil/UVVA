@@ -31,6 +31,28 @@ enum LabelKeywords {
     ]
 
     /// Words that start or mark the producer's line.
+    /// The adjective a regional wine's name makes of its region, folded, with the region as the catalog names it:
+    /// "Vinho Regional Alentejano" is from the Alentejo.
+    static let regionAliases: [String: String] = [
+        "alentejano": "Alentejo", "alentejana": "Alentejo", "duriense": "Douro", "transmontano": "Trás-os-Montes",
+        "minho": "Vinho Verde", "beira atlantico": "Beira", "terras da beira": "Beira", "terras do dao": "Dão",
+        "peninsula de setubal": "Península de Setúbal", "madeirense": "Madeira", "terras madeirenses": "Madeira"
+    ]
+
+    /// Places whose name is also an everyday word ("na boca" is in the mouth, not the Boca DOC): read as a place only
+    /// on a line that names an appellation category.
+    static let placesThatAreWords: Set<String> = [
+        "boca", "sol", "mar", "terra", "vale", "valle", "monte", "rio", "campo", "costa", "casa", "alto", "centro",
+        "sur", "sud", "nord", "norte", "este", "oeste", "mesa", "sierra", "colina", "lago", "fiano", "gran", "corte"
+    ]
+
+    /// The words a sentence starts with: a line that starts so is a tasting note or a story, not where the wine is
+    /// from.
+    static let sentenceStarts: Set<String> = [
+        "na", "no", "nas", "nos", "em", "com", "e", "o", "a", "os", "as", "um", "uma", "in", "on", "the", "with", "a",
+        "en", "dans", "le", "la", "les", "il", "lo", "el", "con", "nel", "nella", "im", "mit", "der", "die", "das"
+    ]
+
     static let producerMarks: Set<String> = [
         "quinta", "chateau", "domaine", "bodega", "bodegas", "herdade", "tenuta", "weingut", "casa", "cantina",
         "cantine", "maison", "estate", "winery", "vineyards", "vineyard", "adega", "caves", "clos", "fattoria",

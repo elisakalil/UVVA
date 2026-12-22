@@ -17,7 +17,7 @@ struct ReadManualUseCase: ReadManualUseCaseProtocol {
         var typed = canonical(facts, in: prepared.vocabulary)
         typed.titleLines = [typed.name, typed.producer].compactMap { $0 }
         let wine: Wine
-        if let match = LabelMatch.best(for: typed, in: prepared.index), match.isConfident {
+        if let match = LabelMatch.recognized(typed, in: prepared.index, words: prepared.nameWords) {
             wine = match.wine
         } else if let match = await catalog.publicMatch(for: typed) {
             wine = match.wine

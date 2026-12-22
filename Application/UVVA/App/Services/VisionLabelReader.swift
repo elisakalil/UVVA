@@ -15,11 +15,18 @@ struct VisionLabelReader: LabelReading {
         request.recognitionLanguages = Self.languages
             .map { Locale.Language(identifier: $0) }
             .filter { supported.contains($0.maximalIdentifier) }
+        // CELLAR-R17: the catalog's names, spelled as the catalog does.
+        if let words = LabelLexiconStore.shared.current?.customWords, !words.isEmpty {
+            request.customWords = words
+        }
         let observations = try await request.perform(on: photo)
         return observations.compactMap { observation in
-            guard let best = observation.topCandidates(1).first else { return nil }
-            return LabelLine(best.string, side: side, height: Double(observation.boundingBox.height),
-                             confidence: Double(best.confidence))
+            // The recognizer's other candidates: the one with real words may be right (`LabelLexicon`).
+            let candidates = observation.topCandidates(3)
+            guard let best = candidates.first else { return nil }
+            return LabelLine(best.string, side: side, confidence: Double(best.confidence),
+                             visionBox: observation.boundingBox.cgRect,
+                             alternatives: candidates.dropFirst().map(\.string))
         }
     }
 }

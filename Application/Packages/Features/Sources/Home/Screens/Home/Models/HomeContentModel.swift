@@ -11,10 +11,10 @@ struct HomeContentModel: Sendable {
     var lastRating: Rating?
     /// HOME-R24: the verdict of each wine rated since the Quiz.
     var ratedVerdicts: [String: Verdict]
-    /// HOME-R23: the wines in the Cellar, tasted or not.
+    /// HOME-R08a: the wines in the Cellar, tasted or not.
     var cellarWineKeys: Set<String> = []
-    /// The new wines of the catalog (none in the Cellar, HOME-R08a), closest to the map first: what "A wine for each
-    /// strong trait" and "Choose yourself" suggest from.
+    /// The new wines of the catalog (none in the Cellar, HOME-R08a), closest to the map first: what "Choose yourself"
+    /// suggests from.
     var catalog: [Wine]
     var notifications: [AppNotification]
     var lessonCatalog: [Course] = []

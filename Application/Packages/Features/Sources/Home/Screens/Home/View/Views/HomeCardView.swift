@@ -29,9 +29,6 @@ struct HomeCardView: View {
             .allowsHitTesting(!isReloading)
     }
 
-    /// The cards that follow the map also load when only the matches are read again.
-    private var followsMapLoading: Bool { isReloading || isRefreshingMatches }
-
     @ViewBuilder private var cardView: some View {
         switch card {
         case .header: EmptyView() // drawn by HomeHeader, pinned above the scroll
@@ -59,8 +56,6 @@ struct HomeCardView: View {
                 .onTapGesture(perform: onOpenMapHistory)
                 .accessibilityAddTraits(.isButton)
         case let .learnShortcuts(suggestions): LearnShortcutsCard(resources: resources, suggestions: suggestions, onOpen: onOpenLesson)
-        case let .winesForPalate(suggestions):
-            WinesForPalateCard(resources: resources, suggestions: suggestions, isLoading: followsMapLoading) { onOpenWine(.palate($0)) }
         case let .chooseYourWine(catalog):
             ChooseYourWineCard(resources: resources, palateMap: palateMap, catalog: catalog) { suggestions, direction in
                 onOpenWine(.discovery(suggestions: WineList(suggestions), direction: direction))

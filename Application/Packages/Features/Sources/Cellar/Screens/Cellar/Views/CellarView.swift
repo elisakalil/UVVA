@@ -200,7 +200,9 @@ public struct CellarView<ViewModel: CellarViewModelProtocol>: View {
                 if !visibleItems.isEmpty && visibleMode == model.viewMode {
                     switch model.viewMode {
                     case .grid:
-                        CellarGrid(items: visibleItems, photos: photos, onApproachEnd: requestMore,
+                        CellarGrid(items: visibleItems, photos: photos,
+                                   isComplete: visibleItems.count >= model.items.count,
+                                   onApproachEnd: requestMore,
                                    onOpen: viewModel.openNote)
                     case .list:
                         CellarList(items: visibleItems, photos: photos, onApproachEnd: requestMore,

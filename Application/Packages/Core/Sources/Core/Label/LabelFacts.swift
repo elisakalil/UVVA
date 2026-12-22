@@ -3,7 +3,11 @@ import Foundation
 /// The wine as read on its label (CELLAR-R17), before it is looked up in the catalog. Every field may be missing.
 public struct LabelFacts: Equatable, Sendable {
     public var name: String?
+    /// How the name was told (CELLAR-R17d); nil when the model or the person gave it.
+    public var nameProof: NameProof?
     public var producer: String?
+    /// What says so (CELLAR-R17c); nil when the parser alone, the model or the person gave it.
+    public var producerProof: ProducerProof?
     public var vintage: Int?
     /// Red, White, Rosé, Sparkling or Fortified, as in the catalog.
     public var type: String?
@@ -31,13 +35,16 @@ public struct LabelFacts: Equatable, Sendable {
     /// The woods it rested in, as `OakWood` writes them.
     public var oakWoods: [String]
 
-    public init(name: String? = nil, producer: String? = nil, vintage: Int? = nil, type: String? = nil,
+    public init(name: String? = nil, nameProof: NameProof? = nil, producer: String? = nil, producerProof: ProducerProof? = nil,
+                vintage: Int? = nil, type: String? = nil,
                 appellation: String? = nil, region: String? = nil, country: String? = nil, grapes: [String] = [],
                 alcohol: Double? = nil, titleLines: [String] = [], notes: [String] = [], pairings: [String] = [],
                 serving: ClosedRange<Int>? = nil, designation: String? = nil, awards: [WineAward] = [],
                 oakAging: OakAging? = nil, oakWoods: [String] = []) {
         self.name = name
+        self.nameProof = nameProof
         self.producer = producer
+        self.producerProof = producerProof
         self.vintage = vintage
         self.type = type
         self.appellation = appellation

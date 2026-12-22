@@ -27,8 +27,10 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     @Binding private var newNote: NewNoteViewModel?
 
     private var model: FriendsUIModel { viewModel.uiModel }
-    /// A friend or a group table is open over the tab: the new note is theirs to show.
-    private var isCovered: Bool { viewModel.profile != nil || viewModel.groupTable != nil }
+    /// A friend or a group table is open over the tab, or a friend over the Home: the new note is theirs to show.
+    private var isCovered: Bool {
+        viewModel.profile != nil || viewModel.groupTable != nil || viewModel.isFriendOverHome
+    }
     private var resources: FriendsResourcesUIModel { model.resources }
 
     public init(viewModel: ViewModel, newNote: Binding<NewNoteViewModel?> = .constant(nil)) {
@@ -180,7 +182,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
     /// Always there, so the tab looks the same from the first friend on; faded and inactive below two friends.
     private var tableButton: some View {
         Button(action: model.isSelecting ? viewModel.cancelSelecting : viewModel.startSelecting) {
-            // FRI-R18: sky blue while choosing, like "Pick who’s coming…".
+            // FRI-R18: sky blue while choosing, like "Who’s drinking?…".
             Group {
                 if model.isSelecting {
                     Text(resources.cancelText.uppercased())
@@ -285,7 +287,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         .animation(.easeOut(duration: 0.25), value: model.quickAdd)
     }
 
-    /// "Pick who’s coming…", in the brush lettering and the sky blue of the table button while choosing.
+    /// "Who’s drinking?…", in the brush lettering and the sky blue of the table button while choosing.
     private var pickPrompt: some View {
         Text(resources.pickPromptText.uppercased())
             .font(UVVAFont.redGrapes(15))
@@ -349,7 +351,7 @@ public struct FriendsView<ViewModel: FriendsViewModelProtocol>: View {
         }
     }
 
-    /// "Find a bottle for these [n]", over the bottom of the tab while choosing (FRI-R18).
+    /// "Find the wine for these [n]", over the bottom of the tab while choosing (FRI-R18).
     private var selectionBar: some View {
         VStack(spacing: 8) {
             if let full = model.tableFullText {

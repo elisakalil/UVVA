@@ -368,7 +368,8 @@ final class AppCoordinator {
             // FRI-R11c: "Add to cellar" on a wine a friend sent opens the same new note as the Home.
             onAddToCellar: { [weak self] wine in
                 self?.analytics.track(.noteStarted(from: .friend))
-                self?.openNewNote(from: .friends, for: wine)
+                // CELLAR-R16c: a wine read at the Home for friends goes to the Cellar from over the Home.
+                self?.openNewNote(from: self?.friends?.isAddingScannedFromHome == true ? .home : .friends, for: wine)
             },
             onHasFriends: { [weak self] in self?.friendsFound() },
             // FRI-R20: "Cancel" on the choice the Home opened goes back to the Home.
@@ -504,6 +505,7 @@ final class AppCoordinator {
     /// over the Onboarding, the catalog import starts, as the Onboarding has nothing to wait for it.
     func splashRevealed() {
         splashCovers = false
+        if home != nil { LabelRecognition.warmWhenIdle() }
         content.screenRevealed()
         if pushesAwaitReveal, route != .launching {
             pushesAwaitReveal = false
@@ -530,7 +532,14 @@ final class AppCoordinator {
     private func loadOtherTabs(reads: [Task<Void, Never>],
                                afterKeptFriends: @escaping @MainActor () async -> Void) async {
         let content = content
-        async let syncCatalog: Void = content.waitForDailySync()
+        // ARCHITECTURE §4.7: the label catalog opened under the Splash, for the first scanner to find it ready; and
+        // brought up to date once the day's changes are in.
+        let catalog = catalog
+        LabelRecognition.warm(catalog)
+        async let syncCatalog: Void = {
+            await content.waitForDailySync()
+            await LabelRecognition.warm(catalog)
+        }()
         async let contribute: Void = contributions()
         async let republish: Void = republishIfStale()
         async let refreshFriends: Void = afterKeptFriends()
@@ -581,6 +590,28 @@ final class AppCoordinator {
             photoFront: editing == nil ? photos?.front : nil, photoBack: editing == nil ? photos?.back : nil,
             onSaved: { [weak self] wineKey in self?.newNoteSaved(wineKey) }, analytics: analytics)
         newNote = (origin, model)
+        // CELLAR-R16c: the Home's scanner offers every friend, none chosen; with some chosen, the wine goes to them.
+        if readsWineList, let friends {
+            model.awaitCompanions()
+            Task { @MainActor [weak self, weak model] in
+                let companions = await friends.scanCompanions()
+                model?.offerCompanions(companions, selected: [], keepsOne: false) { wine, ids, front, back in
+                    self?.scannedForFriends(wine, ids: ids, front: front, back: back)
+                }
+            }
+        }
+    }
+
+    /// CELLAR-R16c: the wine read at the Home for friends. The scanner closes, then the wine opens on their maps in
+    /// Friend Wine, over the Home, for one friend or more. The label photos wait for "Add to cellar".
+    private func scannedForFriends(_ wine: Wine, ids: [String], front: Data?, back: Data?) {
+        scannedPhotos[wine.id] = (front, back)
+        newNote = nil
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(450))
+            guard let self, let friends else { return }
+            await friends.openScanned(wine, for: ids)
+        }
     }
 
     /// WINELIST.md: the wine list of a restaurant, read by the camera and ranked for tonight.
@@ -688,15 +719,14 @@ final class AppCoordinator {
         Task { await friends.reload() }
     }
 
-    /// FRI-R20: "Set a table with your friends" opens the choice of who comes.
+    /// FRI-R20: "Find the perfect wine for everyone" opens the choice of who comes.
     private func openFriendsSelection() {
         selectedTab = .friends
         friends?.startSelectingFromHome()
     }
 
-    /// HOME-R11: the match card opens that friend's profile, in the Friends tab, with no table set. Back returns home.
+    /// HOME-R11: the match card opens that friend's profile, with no table set, in a sheet over the Home.
     private func openFriendMatch(_ id: String) {
-        selectedTab = .friends
         guard let friends else { return }
         Task { await friends.openFriendFromHome(id) }
     }

@@ -86,14 +86,6 @@ struct WineDetailUIModelTests {
         WineDetailUIModel(wine: wine, source: source, palateMap: flat(5), now: now)
     }
 
-    @Test func HOME_R28a_palateRow_showsTitleAndProducer() {
-        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high, match: 80)
-        let detail = model(suggestion.wine, .palate(suggestion))
-        #expect(detail.eyebrow == "Soalheiro")
-        #expect(detail.title == "Alvarinho")
-        #expect(detail.resultCount == nil)
-    }
-
     @Test func HOME_R28a_theWine_factsInTheDesignOrder() {
         let detail = model(wine(), .discovery(.familiar, index: 0, count: 1))
         let facts = detail.facts
@@ -136,8 +128,7 @@ struct WineDetailUIModelTests {
     }
 
     @Test func theSheet_tellsTheGrapeAndTheRegion_onceTheCellarIsRead() {
-        let suggestion = PalateWineSuggestion(wine: wine(), axis: .acidity, level: .high, match: 80)
-        var detail = model(suggestion.wine, .palate(suggestion))
+        var detail = model(wine(), .discovery(.familiar, index: 0, count: 1))
         #expect(detail.insights.isEmpty)
         let rated = (0..<3).map { index in
             CellarEntry(id: "a\(index)", name: "A", region: "Douro", grapes: ["Alvarinho"], status: .tasted,
@@ -147,6 +138,6 @@ struct WineDetailUIModelTests {
         #expect(detail.insights.map(\.icon) == [.grape, .region, .palate])
         #expect(detail.insights[0].text == "You like **Alvarinho**")
         #expect(detail.insights[1].text == "**Monção e Melgaço** is new to you, worth exploring")
-        #expect(detail.matchPercent == Similarity.percent(suggestion.wine.profile, flat(5)))
+        #expect(detail.matchPercent == Similarity.percent(wine().profile, flat(5)))
     }
 }

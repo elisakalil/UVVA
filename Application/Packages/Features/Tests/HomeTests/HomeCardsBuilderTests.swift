@@ -18,7 +18,7 @@ struct HomeCardsBuilderTests {
     @Test func HOME_R01_withoutLessonCatalog_omitsSuggestions() {
         let kinds = builder.build(from: .full, now: now).map(\.kind)
         #expect(kinds == ["header", "glassMap", "friends", "continueLesson", "changedMapCard",
-                          "winesForPalate", "chooseYourWine"])
+                          "chooseYourWine"])
     }
 
     @Test func HOME_R01_noLessonNoRating_hidesThoseCardsAndKeepsOrder() {
@@ -27,7 +27,7 @@ struct HomeCardsBuilderTests {
         model.lastRating = nil
         let kinds = builder.build(from: model, now: now).map(\.kind)
         #expect(kinds == ["header", "glassMap", "friends",
-                          "winesForPalate", "chooseYourWine"])
+                          "chooseYourWine"])
     }
 
     // MARK: HOME-R04 · Sino
@@ -166,61 +166,6 @@ struct HomeCardsBuilderTests {
         #expect(builder.axisChanged(rating)?.axis == .body)
     }
 
-    // MARK: HOME-R22, R23, R25 · Vinhos para o seu paladar
-
-    @Test func HOME_R22_matchesEachExtremeAxis_includingBoundaryScores() {
-        var model = HomeContentModel.full
-        let scores = Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 5.0) })
-        model.palateMap = PalateMap(scores.merging([.floral: 7, .tannin: 4, .oak: 3]) { _, score in score })
-        model.catalog = [
-            Wine(id: "boundary", name: "Boundary", origin: "", profile: PalateMap([.floral: 7, .tannin: 4, .oak: 4])),
-            Wine(id: "near", name: "Near", origin: "", profile: PalateMap([.floral: 8, .tannin: 3, .oak: 5])),
-            Wine(id: "neutral", name: "Neutral", origin: "", profile: PalateMap([.floral: 6.9, .tannin: 4.1, .oak: 4.1]))
-        ]
-
-        let suggestions = builder.winesForPalate(model)
-        #expect(suggestions.map(\.axis) == [.floral, .tannin])
-        #expect(suggestions.map(\.level) == [.high, .low])
-        #expect(suggestions.map(\.wine.id) == ["boundary", "boundary"])
-    }
-
-    @Test func HOME_R22_eachWine_showsItsMatchWithTheMap_asOnItsSheet() {
-        let suggestions = builder.winesForPalate(.full)
-        #expect(!suggestions.isEmpty)
-        for suggestion in suggestions {
-            #expect(suggestion.match == Similarity.percent(suggestion.wine.profile, HomeContentModel.full.palateMap))
-            #expect(suggestion.match == WineDetailUIModel(wine: suggestion.wine, source: .palate(suggestion),
-                                                           palateMap: HomeContentModel.full.palateMap).matchPercent)
-        }
-    }
-
-    @Test func HOME_R23_wineInTheCellar_leavesAndNextEnters() throws {
-        var model = HomeContentModel.full
-        let before = try #require(builder.winesForPalate(model).first { $0.axis == .acidity })
-        model.cellarWineKeys.insert(before.wine.id)
-        let after = builder.winesForPalate(model)
-        #expect(after.allSatisfy { $0.wine.id != before.wine.id })
-        #expect(after.contains { $0.axis == .acidity })
-    }
-
-    @Test func HOME_R23_ratedWine_notInTheCellar_stays() throws {
-        var model = HomeContentModel.full
-        let before = builder.winesForPalate(model)
-        model.ratedVerdicts[try #require(before.first).wine.id] = .no
-        #expect(builder.winesForPalate(model) == before)
-    }
-
-    @Test func HOME_R25_noExtremeAxes_hidesCard() {
-        var model = HomeContentModel.full
-        model.palateMap = PalateMap(Dictionary(uniqueKeysWithValues: PalateAxis.allCases.map { ($0, 5) }))
-        #expect(!builder.build(from: model, now: now).map(\.kind).contains("winesForPalate"))
-    }
-
-    @Test func HOME_R25_everyWineInTheCellar_hidesCard() {
-        var model = HomeContentModel.full
-        model.cellarWineKeys = Set(model.catalog.map(\.id))
-        #expect(!builder.build(from: model, now: now).map(\.kind).contains("winesForPalate"))
-    }
 }
 
 private extension CourseProgress {

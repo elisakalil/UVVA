@@ -54,7 +54,7 @@ struct NewNotePhotoSheet: View {
         RoundedRectangle(cornerRadius: 18)
             .fill(NotePalette.cameraGround)
             .overlay {
-                if camera.isAvailable { LabelCameraPreview(session: camera.session) }
+                if camera.isAvailable { LabelCameraPreview(camera: camera) }
             }
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay {

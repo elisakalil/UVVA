@@ -52,8 +52,8 @@ struct DinnerResourcesUIModel {
         }
     }
 
-    /// FRI-R11, R12: under a wine of a card, the reading it leans on and how strong the wine is on it, as the
-    /// Home's "Wines for your palate" ("High acidity", "Full body").
+    /// FRI-R11, R12: under a wine of a card, the reading it leans on and how strong the wine is on it
+    /// ("High acidity", "Full body").
     func wineAxis(_ axis: PalateAxis, score: Double) -> String {
         let level = score >= 7 ? 2 : score <= 4 ? 0 : 1
         switch (axis, level) {

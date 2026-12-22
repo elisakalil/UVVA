@@ -14,7 +14,16 @@ public protocol NewNoteViewModelProtocol: ObservableObject {
     /// The back label's lines the scan is sure of so far, as the camera reads them (CELLAR-R17); an empty list starts
     /// a new scan. Once the label says what the reading needs, `uiModel.isScanCovered`.
     func scanned(_ lines: [LabelLine])
-    func tryAgain()
+    /// The front label's lines the recording is sure of so far (CELLAR-R16b); an empty list starts over. Once they
+    /// hold the wine's name, `uiModel.isFrontFound`, and the camera takes the front photo on its own.
+    func scannedFront(_ lines: [LabelLine])
+    /// CELLAR-R17: an accurate read of the front went by. Once the name holds, the front is read a few more times
+    /// for what else it says (the producer, the vintage, the place) before `uiModel.isFrontFound`.
+    func frontAttempted()
+    /// CELLAR-R16h: what was measured of a side's picture, for the note's debug table.
+    func imageMeasured(_ summary: String)
+    /// CELLAR-R16c: a friend chosen for the wine, or taken out; the last one stays.
+    func toggleCompanion(_ id: String)
     func fillInByHand()
     func updateManual(_ field: NewNoteField, text: String)
     func pickType(_ type: String)
@@ -32,6 +41,10 @@ public protocol NewNoteViewModelProtocol: ObservableObject {
     func continueManual() async
     /// A new photo of the wine over the note, from the camera or the library (CELLAR-R24).
     func replacePhoto(_ photo: Data, side: NewNotePhotoSide)
+    /// CELLAR-R17c: the producer guessed from the label, confirmed as it is or put right; empty for none.
+    func confirmProducer(_ producer: String) async
+    /// CELLAR-R17d: the same for the name, when two texts of the label could be it.
+    func confirmName(_ name: String) async
     func answer(hasTasted: Bool)
     func pick(_ verdict: Verdict)
     /// The rating sheet: the verdict and the score from 0 to 5, or none (CELLAR-R18).

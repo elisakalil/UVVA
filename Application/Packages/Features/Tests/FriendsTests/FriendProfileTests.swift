@@ -407,22 +407,38 @@ struct FriendProfileTests {
         #expect(list.profile?.uiModel.isTableOpen == true)
     }
 
-    @Test func HOME_R11_matchCard_opensTheProfile_withoutATable_andBackReturnsHome() async throws {
+    @Test func HOME_R11_matchCard_opensTheProfileOverTheHome_withoutATable() async throws {
         befriend("marina", "Marina", map: userMap)
         var wentHome = 0
         let list = makeList(onBackToHome: { wentHome += 1 })
         await list.openFriendFromHome("marina")
-        #expect(list.profile?.id == "marina")
-        await list.profile?.load()
-        #expect(list.profile?.uiModel.isTableOpen == false)
-        #expect(try await repository.lastTable() == nil)
-        list.profile?.close()
+        #expect(list.homeFriend?.id == "marina")
+        #expect(list.homeFriend?.profile?.id == "marina")
+        #expect(list.isFriendOverHome)
+        // Over the Home, not in the Friends tab.
         #expect(list.profile == nil)
-        #expect(wentHome == 1)
-        // Opened from the Friends list afterwards, going back stays in Friends.
-        list.openFriend("marina")
-        list.profile?.close()
-        #expect(wentHome == 1)
+        await list.homeFriend?.profile?.load()
+        #expect(list.homeFriend?.profile?.uiModel.isTableOpen == false)
+        #expect(try await repository.lastTable() == nil)
+        list.homeFriend?.profile?.close()
+        #expect(list.homeFriend == nil)
+        #expect(wentHome == 0)
+    }
+
+    @Test func HOME_R11_matchCard_showsTheLoading_untilTheFriendsAreRead() async {
+        befriend("marina", "Marina", map: userMap)
+        let list = makeList()
+        let opening = Task { await list.openFriendFromHome("marina") }
+        await Task.yield()
+        if list.homeFriend?.profile == nil { #expect(list.homeFriend?.id == "marina") }
+        await opening.value
+        #expect(list.homeFriend?.profile?.id == "marina")
+    }
+
+    @Test func HOME_R11_matchCard_unknownFriend_closesTheSheet() async {
+        let list = makeList()
+        await list.openFriendFromHome("nobody")
+        #expect(list.homeFriend == nil)
     }
 
     @Test func HOME_R04b_newFriendNotification_opensOnlyTheProfile_withoutATable() async throws {

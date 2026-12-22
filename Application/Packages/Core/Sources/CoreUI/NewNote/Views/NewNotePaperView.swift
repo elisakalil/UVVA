@@ -17,8 +17,14 @@ struct NewNotePaperView: View {
     var onReplacePhoto: (Data, NewNotePhotoSide) -> Void
     /// CELLAR-R13d: the answer to "Is it the same wine?".
     var onSameWine: (Bool) -> Void
+    /// CELLAR-R17c: the producer guessed, confirmed or put right.
+    var onProducer: (String) -> Void
+    /// CELLAR-R17d: the same for the name.
+    var onName: (String) -> Void
     var onSave: () -> Void
 
+    @State private var isCorrectingReading = false
+    @State private var readingDraft = ""
     @State private var chipField: NewNoteChipField?
     @State private var isExplainingIntensity = false
     @State private var photoSide: NewNotePhotoSide?
@@ -35,11 +41,18 @@ struct NewNotePaperView: View {
                 // the maps with what they show, the facts, the chips and the intensity. The rating is at the foot.
                 VStack(alignment: .leading, spacing: NotePaper.sectionSpacing) {
                     VStack(alignment: .leading, spacing: 28) {
-                        NotePaperTitle(title: content.title, producer: content.producer)
+                        VStack(alignment: .leading, spacing: 2) {
+                            NotePaperTitle(title: content.title, producer: content.producer)
+                            if let doubt = model.doubt { question(doubt, content) }
+                        }
+                        // Always two photos: without the back label's (a wine already known), the front twice, the
+                        // first close on the label, the second as taken.
+                        let frontOnly = model.photoBack == nil && model.photoFront != nil
                         NotePhotoPair {
-                            photo(model.photoFront, side: .front, label: resources.frontStepText)
+                            photo(model.photoFront, side: .front, label: resources.frontStepText, zoomed: frontOnly)
                         } back: {
-                            photo(model.photoBack, side: .back, label: resources.backStepText)
+                            photo(frontOnly ? model.photoFront : model.photoBack, side: .back,
+                                  label: resources.backStepText, isStandIn: frontOnly)
                         }
                     }
                     if let certificate = content.certificate {
@@ -65,6 +78,9 @@ struct NewNotePaperView: View {
                     #if DEBUG
                     if let text = model.readingDebugText {
                         NewNoteReadingDebugView(text: text, export: model.readingExport)
+                    }
+                    if !model.readingOCRRows.isEmpty {
+                        NewNoteReadingTables(ocr: model.readingOCRRows, considered: model.readingConsideredRows)
                     }
                     #endif
                 }
@@ -150,7 +166,10 @@ struct NewNotePaperView: View {
     }
 
     /// The photo or vineyard placeholder. The front placeholder shows the add prompt.
-    private func photo(_ data: Data?, side: NewNotePhotoSide, label: String) -> some View {
+    /// `zoomed`: closer on the middle of the photo, where the label is. `isStandIn`: the front shown in the back's
+    /// place, which still asks for the back photo when tapped.
+    private func photo(_ data: Data?, side: NewNotePhotoSide, label: String, zoomed: Bool = false,
+                       isStandIn: Bool = false) -> some View {
         Button {
             photoSide = side
         } label: {
@@ -159,6 +178,7 @@ struct NewNotePaperView: View {
                 .overlay {
                     if let data, let image = UIImage(data: data) {
                         Image(uiImage: image).resizable().scaledToFill()
+                            .scaleEffect(zoomed ? 1.8 : 1)
                     } else {
                         UVVAPhoto.background.resizable().scaledToFill()
                             .overlay {
@@ -181,8 +201,33 @@ struct NewNotePaperView: View {
                 .contentShape(RoundedRectangle(cornerRadius: 18))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(data == nil ? resources.addPhotoText : resources.changePhotoText)
+        .accessibilityLabel(data == nil || isStandIn ? resources.addPhotoText : resources.changePhotoText)
         .accessibilityHint(label)
+    }
+
+    /// "Is this the name?  Yes · Correct it", under what was only guessed from the label (CELLAR-R17c, R17d).
+    private func question(_ doubt: LabelDoubt, _ content: NotePaperContent) -> some View {
+        let isName = doubt == .name
+        let value = isName ? content.title : content.producer
+        let field = isName ? resources.nameFieldText : resources.producerFieldText
+        let answer = isName ? onName : onProducer
+        return HStack(spacing: 18) {
+            Text(isName ? resources.nameQuestionText : resources.producerQuestionText).opacity(0.62)
+            Button(resources.yesText) { answer(value) }.underline()
+            Button(resources.correctReadingText) {
+                readingDraft = value
+                isCorrectingReading = true
+            }
+            .underline()
+        }
+        .buttonStyle(.plain)
+        .font(UVVAFont.sans(12))
+        .frame(minHeight: 44)
+        .alert(field, isPresented: $isCorrectingReading) {
+            TextField(field, text: $readingDraft)
+            Button(resources.cancelText, role: .cancel) {}
+            Button(resources.saveReadingText) { answer(readingDraft) }
+        }
     }
 
     private func chipTitle(_ field: NewNoteChipField) -> String {

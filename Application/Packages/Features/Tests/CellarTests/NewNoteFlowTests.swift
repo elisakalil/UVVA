@@ -24,6 +24,30 @@ struct NewNoteFlowTests {
 
     // MARK: CELLAR-R14a · Vinho vindo da Home
 
+    @Test func CELLAR_R17c_aGuessedProducer_isConfirmed_orPutRight() {
+        func note() -> NewNoteFlow {
+            var flow = NewNoteFlow()
+            flow.cameraChecked(.authorized)
+            flow.capture(Data([1]))
+            flow.capture(Data([2]))
+            flow.labelRead(.readUnsure(Labels.pontoForte, [.producer]))
+            return flow
+        }
+        var confirmed = note()
+        #expect(confirmed.doubts.contains(.producer))
+        confirmed.confirmProducer("Ravasqueira")
+        #expect(!confirmed.doubts.contains(.producer))
+        #expect(confirmed.wine == Labels.pontoForte)
+
+        var corrected = note()
+        corrected.confirmProducer(" Outra Casa ")
+        #expect(corrected.wine?.producer == "Outra Casa")
+        #expect(corrected.wine?.id == "outra-casa-ponto-forte-2024")
+        // The dishes asked for the wine as read still reach it.
+        corrected.addSuggestedPairings(["Roast lamb"], to: Labels.pontoForte.id)
+        #expect(corrected.wine?.pairings.contains("Roast lamb") == true)
+    }
+
     @Test func CELLAR_R14a_aKnownWine_opensOnPaper_askingIfItWasHad() {
         var flow = NewNoteFlow(wine: Labels.pontoForte)
         #expect(flow.step == .note)
@@ -138,27 +162,38 @@ struct NewNoteFlowTests {
         #expect(flow.draft?.status == .wantToTry)
     }
 
-    @Test func CELLAR_R17_noName_opensFillByHand_withWhatWasRead() {
+    @Test func CELLAR_R21_noName_backToTheScanner_andTheButtonFillsTheFormWithWhatWasRead() {
         var flow = reading()
         flow.labelRead(.incomplete(LabelFacts(vintage: 2024, grapes: ["Syrah", "Alicante Bouschet"])))
+        // Never "Fill in by hand" on its own: the scanner, saying so.
+        #expect(flow.step == .front)
+        #expect(flow.isNotIdentified)
+        #expect(flow.photoFront == nil)
+        flow.fillInByHand()
         #expect(flow.step == .manual)
         #expect(flow.manual.name.isEmpty)
         #expect(!flow.canContinueManual)
         #expect(flow.manual.vintage == "2024")
         #expect(flow.manual.grapes == ["Syrah", "Alicante Bouschet"])
-        #expect(flow.photoFront == front)
     }
 
     // MARK: CELLAR-R21 · Rótulo não lido
 
-    @Test func CELLAR_R21_failed_tryAgain_opensTheFrontPhotoWithoutTheOldOnes() {
+    @Test func CELLAR_R21_failed_backToTheScanner_withoutTheOldPhotos() {
         var flow = reading()
         flow.labelRead(.failed)
-        #expect(flow.step == .readFailed)
-        flow.tryAgain()
         #expect(flow.step == .front)
+        #expect(flow.isNotIdentified)
         #expect(flow.photoFront == nil)
         #expect(flow.photoBack == nil)
+    }
+
+    @Test func CELLAR_R21_aFrontTakenAgain_clearsTheNotice() {
+        var flow = reading()
+        flow.labelRead(.notWine)
+        flow.capture(Data([9]))
+        #expect(!flow.isNotIdentified)
+        #expect(flow.step == .back)
     }
 
     @Test func CELLAR_R21_failed_fillByHand_startsEmpty() {
@@ -171,19 +206,14 @@ struct NewNoteFlowTests {
 
     // MARK: CELLAR-R21a · Não é um vinho
 
-    @Test func CELLAR_R21a_notWine_showsItsOwnMessage_andBothWaysOn() {
+    @Test func CELLAR_R21a_notWine_isTheSameNotice_onTheScanner() {
         var flow = reading()
         flow.labelRead(.notWine)
-        #expect(flow.step == .notWine)
-        flow.tryAgain()
         #expect(flow.step == .front)
-        #expect(flow.photoFront == nil)
-
-        var byHand = reading()
-        byHand.labelRead(.notWine)
-        byHand.fillInByHand()
-        #expect(byHand.step == .manual)
-        #expect(byHand.manual.isEmpty)
+        #expect(flow.isNotIdentified)
+        flow.fillInByHand()
+        #expect(flow.step == .manual)
+        #expect(flow.manual.isEmpty)
     }
 
     // MARK: CELLAR-R23 · Preencher à mão

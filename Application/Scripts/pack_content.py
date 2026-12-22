@@ -13,7 +13,8 @@ manifest.version is a hash of the packed files: the app imports the content agai
 by stable record ID and fall back to the English content wherever a translation is missing.
 The script stops with an error, and writes nothing, if the data breaks a rule.
 
-The wines are not in the bundle: they are the seed of the public catalog (ARCHITECTURE §4.1). The robot
+The wines are the seed of the public catalog (ARCHITECTURE §4.1); the app ships them only prepared for reading
+labels (§4.7, Scripts/pack_label_catalog.sh). The robot
 (Application/Robot, run by .github/workflows/catalog-robot.yml) asks for them, checked by the same rules:
 
     python3 Application/Scripts/pack_content.py --seed /path/to/seed.json

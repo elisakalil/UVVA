@@ -25,7 +25,7 @@ struct CellarPresentationBuilder {
 
     /// The order of `entries` is kept: newest first (CELLAR-R02).
     var items: [CellarItemUIModel] {
-        filtered.enumerated().map { index, entry in
+        filtered.map { entry in
             let tag = resources.tag(CellarTag(entry))
             let vintage = entry.vintage.map(String.init) ?? ""
             let percent = CellarMatch.percent(entry, palate: palate)
@@ -33,12 +33,16 @@ struct CellarPresentationBuilder {
             let place = [entry.region, entry.country].compactMap { $0 }.first { !$0.isEmpty } ?? ""
             return CellarItemUIModel(
                 id: entry.id, name: entry.name, vintage: vintage, match: match,
-                percent: percent.map { "\($0)%" } ?? "", place: place,
+                percent: percent.map { "\($0)%" } ?? "", matchPercent: percent, place: place,
                 tag: tag, photo: entry.photoFront, updatedAt: entry.updatedAt,
-                cover: .at(index),
                 accessibilityLabel: [entry.name, vintage, match, place, tag].filter { !$0.isEmpty }.joined(separator: ", ")
             )
         }
+    }
+
+    /// The list keeps the newest first; the grid rearranges the wines so their cards fit (CELLAR-R06).
+    func items(for mode: CellarViewMode) -> [CellarItemUIModel] {
+        mode == .grid ? CellarMosaic.arrange(items) : items
     }
 
     var chips: [CellarChipUIModel] {
